@@ -1,0 +1,21 @@
+{
+  "name": "arete-know-thyself-g2",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host",
+    "build": "tsc --noEmit && vite build",
+    "test": "node --test --experimental-strip-types src/*.test.ts",
+    "pack": "npm run build && evenhub pack app.json ./dist -o know-thyself.ehpk",
+    "qr": "evenhub qr --port 5173"
+  },
+  "dependencies": {
+    "@evenrealities/even_hub_sdk": "0.0.16",
+    "@supabase/supabase-js": "^2.99.1"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3",
+    "vite": "^6.0.0"
+  }
+}

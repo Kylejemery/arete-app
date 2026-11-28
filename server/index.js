@@ -62,6 +62,11 @@ const enchiridion = require('./routes/enchiridion');
 // (seminar/pipeline.js). Admin only; wired with init() below.
 const seminar = require('./routes/seminar');
 
+// Know Thyself on the Even Realities G2 glasses (glasses/know-thyself-g2/):
+// transcription, grounded three-line answers and listen-mode chime-ins.
+// Wired with init() below.
+const g2 = require('./routes/g2');
+
 // Canonical concept layer (Observatory repair Part 1) — every raw theme label
 // maps through concept_aliases to one canonical concept; the Observatory only
 // ever speaks canonical names. Unmapped labels resolve lazily and are never
@@ -697,6 +702,13 @@ async function pulseFromChunks(chunks, question) {
     console.warn('[observatory pulse] map failed:', err.message);
   }
 }
+
+// The G2 glasses plugin runs in the Even app's WebView, whose origin is not
+// one of ours (and is a LAN address during dev). Its routes take a Bearer
+// token and no cookies, so they answer any origin; mounted before the
+// site-wide CORS policy so its preflight handling does not reject them first.
+app.use('/api/g2', cors({ origin: true }));
+app.use(g2.router);
 
 app.use(cors({
   origin: [
@@ -8211,6 +8223,12 @@ agora.init({
 });
 
 seminar.init({ getAuthenticatedUserId, isAdmin, embedQuery });
+
+g2.init({
+  getAuthenticatedUserId,
+  getStoicContext,
+  claudeApiKey: CLAUDE_API_KEY,
+});
 
 enchiridion.init({
   getAuthenticatedUserId,
