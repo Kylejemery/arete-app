@@ -11,8 +11,12 @@ the Arete API, and the list of sources.
 | Home | hold (or tap) | record a question; release (or tap) to send |
 | Heard question | scroll + tap | numbered cabinet choice: `1 Aurelius`, `2 Epictetus` |
 | Answer | tap | back home. At most three lines, or "The sources don't answer this." |
-| Home or answer | double-tap | listen mode: pick a counselor, then the room is heard |
-| Listening | double-tap | stop. A chime-in shows for 20 s; tap dismisses it |
+| Home | double-tap | listen mode: pick a counselor, then the room is heard |
+| Listening | say "Epictetus, …" / "Marcus, …" | asks him directly, answered at once (the name alone waits 10 s for the question) |
+| Listening | (nothing) | chimes in when the room says something his texts speak to: at most once per 45 s, after 8 new words |
+| Listening | tap | dismiss a chime-in (it also clears itself after 20 s) |
+| Any screen but home | double-tap | back home: stops the mic and drops any answer still on its way |
+| Any screen | glasses menu → Home | back home (also a Home button on the phone) |
 
 Sources (author, work, section, an excerpt, a link) appear on the phone under
 each answer, marked primary or secondary.

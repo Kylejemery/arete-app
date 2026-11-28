@@ -10,6 +10,8 @@
 // Listen:  double-tap → pick a counselor → the room is transcribed in
 //          utterances; when the conversation touches something the
 //          counselor's texts speak to, a short grounded line appears.
+//          Saying a counselor's name ("Epictetus, ...") asks him directly.
+// Home:    double-tap from any screen but home, or Home in the glasses menu.
 
 import {
   AudioInputSource,
@@ -20,19 +22,24 @@ import {
   waitForEvenAppBridge,
 } from '@evenrealities/even_hub_sdk';
 import { createClient, type SupportedStorage } from '@supabase/supabase-js';
+import { addressedTo } from './address';
 import { Recorder, Segmenter, type Speaker, type Utterance } from './audio';
 import { ApiError, ask, chime, transcribe, type Citation, type CounselorSlug, type LensAnswer } from './api';
-import { Lens } from './lens';
+import { HOME_MENU_ID, Lens } from './lens';
 
-const COUNSELORS: { slug: CounselorSlug; label: string }[] = [
+type Counselor = { slug: CounselorSlug; label: string };
+const COUNSELORS: Counselor[] = [
   { slug: 'marcus-aurelius', label: 'Aurelius' },
   { slug: 'epictetus', label: 'Epictetus' },
 ];
+const bySlug = (s: CounselorSlug) => COUNSELORS.find(c => c.slug === s) ?? COUNSELORS[0];
 
-const CHIME_GAP_MS = 60_000;      // at most one interruption a minute
-const CHIME_MIN_NEW_WORDS = 20;   // and only after the room has said something new
+const CHIME_GAP_MS = 45_000;      // unasked interruptions: at most one per 45 s
+const CHIME_MIN_NEW_WORDS = 8;    // and only after the room has said something new
 const CHIME_SHOW_MS = 20_000;
 const TRANSCRIPT_WINDOW_MS = 150_000;
+const ADDRESS_WAIT_MS = 10_000;   // "Epictetus." … then the question
+const ADDRESS_MIN_WORDS = 3;
 
 // ── bridge & storage ───────────────────────────────────────────────────────
 
@@ -62,13 +69,17 @@ type Mode =
   | { kind: 'choosing'; purpose: 'ask'; question: string }
   | { kind: 'choosing'; purpose: 'listen' }
   | { kind: 'answer' }
-  | { kind: 'listening'; counselor: (typeof COUNSELORS)[number] };
+  | { kind: 'listening'; counselor: Counselor };
 
 let mode: Mode = { kind: 'home' };
 let bridge: EvenAppBridge | null = null;
 let lens: Lens;
 let token: string | null = null;
 let micOn = false;
+
+// Bumped every time the wearer goes home. An answer that arrives for an
+// older epoch is dropped, so going home always sticks.
+let epoch = 0;
 
 const recorder = new Recorder(30);
 let segmenter = new Segmenter();
@@ -78,6 +89,7 @@ let lastChimeAt = 0;
 let chimeInFlight = false;
 let chimeTimer: ReturnType<typeof setTimeout> | null = null;
 let utteranceQueue: Promise<void> = Promise.resolve();
+let pendingAddress: { counselor: Counselor; until: number } | null = null;
 
 async function mic(on: boolean): Promise<void> {
   if (!bridge || micOn === on) return;
@@ -148,6 +160,30 @@ function explain(err: unknown): string {
   return 'Could not reach Arete.';
 }
 
+// ── home ───────────────────────────────────────────────────────────────────
+
+async function toHome(note?: string): Promise<void> {
+  epoch++;
+  mode = { kind: 'home' };
+  await lens.home(!!token);
+  if (note) setStatus(note);
+}
+
+/** Leave whatever is happening and go home: stops the mic, drops pending work. */
+async function goHome(): Promise<void> {
+  if (chimeTimer) clearTimeout(chimeTimer);
+  chimeTimer = null;
+  pendingAddress = null;
+  if (mode.kind === 'listening') {
+    segmenter.flush();
+    transcript = [];
+    $('consent').hidden = true;
+  }
+  if (mode.kind === 'recording') recorder.take();
+  await mic(false);
+  await toHome('Home.');
+}
+
 // ── ask ────────────────────────────────────────────────────────────────────
 
 async function startRecording(): Promise<void> {
@@ -156,11 +192,12 @@ async function startRecording(): Promise<void> {
   recorder.take();
   await lens.recording();
   await mic(true);
-  setStatus('Recording your question…');
+  setStatus('Recording your question… (double-tap to cancel)');
 }
 
 async function stopRecording(): Promise<void> {
   if (mode.kind !== 'recording') return;
+  const my = epoch;
   await mic(false);
   mode = { kind: 'busy' };
   const pcm = recorder.take();
@@ -171,6 +208,7 @@ async function stopRecording(): Promise<void> {
   await lens.status('Hearing…');
   try {
     const question = await transcribe(token!, pcm);
+    if (my !== epoch) return;
     if (!question) {
       await toHome("Didn't catch that.");
       return;
@@ -179,59 +217,81 @@ async function stopRecording(): Promise<void> {
     setStatus(`Heard: ${question}`);
     await lens.choice(question, COUNSELORS.map(c => c.label));
   } catch (err) {
-    await toHome(explain(err));
+    if (my === epoch) await toHome(explain(err));
   }
 }
 
-async function answerWith(question: string, c: (typeof COUNSELORS)[number]): Promise<void> {
+async function answerWith(question: string, c: Counselor): Promise<void> {
+  const my = epoch;
   mode = { kind: 'busy' };
   await lens.status(`Consulting ${c.label}…`);
   try {
     const a = await ask(token!, question, c.slug);
+    if (my !== epoch) return;
     mode = { kind: 'answer' };
     await lens.answer(a.lines, a.answered);
     logEntry(question, c.label, a);
     setStatus(a.answered ? 'Answered from the sources.' : "The sources don't answer this.");
   } catch (err) {
-    await toHome(explain(err));
+    if (my === epoch) await toHome(explain(err));
   }
 }
 
 // ── listen ─────────────────────────────────────────────────────────────────
 
-async function startListening(c: (typeof COUNSELORS)[number]): Promise<void> {
+async function startListening(c: Counselor): Promise<void> {
   mode = { kind: 'listening', counselor: c };
   segmenter = new Segmenter();
   transcript = [];
   wordsSinceCheck = 0;
   lastChimeAt = 0;
+  pendingAddress = null;
   await lens.listening(c.label);
   await mic(true);
   $('consent').hidden = false;
-  setStatus(`Listening with ${c.label}. Transcripts stay on this phone and are not saved.`);
+  setStatus(`Listening with ${c.label}. Say "${c.label}, …" to ask him directly. Transcripts stay on this phone and are not saved.`);
 }
 
-async function stopListening(): Promise<void> {
+function backToListening(): void {
   if (chimeTimer) clearTimeout(chimeTimer);
-  chimeTimer = null;
-  segmenter.flush();
-  await mic(false);
-  transcript = [];
-  $('consent').hidden = true;
-  await toHome('Stopped listening.');
+  chimeTimer = setTimeout(() => {
+    if (mode.kind === 'listening') void lens.listening(mode.counselor.label);
+  }, CHIME_SHOW_MS);
 }
 
 function onUtterance(u: Utterance): void {
   // Serialise: transcribe in order so the transcript keeps the room's order.
   utteranceQueue = utteranceQueue.then(async () => {
     if (mode.kind !== 'listening' || !token) return;
+    const my = epoch;
     try {
       const text = await transcribe(token, u.pcm);
-      if (!text || mode.kind !== 'listening') return;
+      if (!text || my !== epoch || mode.kind !== 'listening') return;
       const now = Date.now();
+
+      // Spoken to by name: answer now, whatever the chime pacing says.
+      const addr = addressedTo(text);
+      if (addr) {
+        const c = bySlug(addr.counselor);
+        if (addr.rest.split(/\s+/).filter(Boolean).length >= ADDRESS_MIN_WORDS) {
+          await answerAddressed(addr.rest, c);
+        } else {
+          pendingAddress = { counselor: c, until: now + ADDRESS_WAIT_MS };
+          setStatus(`${c.label} is listening for your question…`);
+        }
+        return;
+      }
+      if (pendingAddress && now <= pendingAddress.until) {
+        const c = pendingAddress.counselor;
+        pendingAddress = null;
+        await answerAddressed(text, c);
+        return;
+      }
+      pendingAddress = null;
+
       transcript.push({ at: now, speaker: u.speaker, text });
       transcript = transcript.filter(t => now - t.at <= TRANSCRIPT_WINDOW_MS);
-      wordsSinceCheck += text.split(/\s+/).length;
+      wordsSinceCheck += text.split(/\s+/).filter(Boolean).length;
       await maybeChime();
     } catch (err) {
       setStatus(explain(err));
@@ -239,10 +299,32 @@ function onUtterance(u: Utterance): void {
   });
 }
 
+async function answerAddressed(question: string, c: Counselor): Promise<void> {
+  if (mode.kind !== 'listening') return;
+  const my = epoch;
+  const label = mode.counselor.label;
+  await lens.status(`Consulting ${c.label}…`);
+  let a: LensAnswer;
+  try {
+    a = await ask(token!, question, c.slug);
+  } catch (err) {
+    setStatus(explain(err));
+    if (my === epoch && mode.kind === 'listening') await lens.listening(label);
+    return;
+  }
+  if (my !== epoch || mode.kind !== 'listening') return;
+  lastChimeAt = Date.now();
+  wordsSinceCheck = 0;
+  await lens.chime(a.lines);
+  logEntry(question, c.label, a);
+  backToListening();
+}
+
 async function maybeChime(): Promise<void> {
   if (mode.kind !== 'listening' || chimeInFlight) return;
   if (Date.now() - lastChimeAt < CHIME_GAP_MS || wordsSinceCheck < CHIME_MIN_NEW_WORDS) return;
   const c = mode.counselor;
+  const my = epoch;
   chimeInFlight = true;
   wordsSinceCheck = 0;
   try {
@@ -250,14 +332,11 @@ async function maybeChime(): Promise<void> {
       .map(t => `[${t.speaker === 'me' ? 'me' : t.speaker === 'other' ? 'other' : 'speaker'}] ${t.text}`)
       .join('\n');
     const a = await chime(token!, text, c.slug);
-    if (!a || mode.kind !== 'listening') return;
+    if (!a || my !== epoch || mode.kind !== 'listening') return;
     lastChimeAt = Date.now();
     await lens.chime(a.lines);
     logEntry(`Chimed in: “…${transcript[transcript.length - 1]?.text.slice(-90) ?? ''}”`, c.label, a);
-    if (chimeTimer) clearTimeout(chimeTimer);
-    chimeTimer = setTimeout(() => {
-      if (mode.kind === 'listening') void lens.listening(mode.counselor.label);
-    }, CHIME_SHOW_MS);
+    backToListening();
   } catch (err) {
     setStatus(explain(err));
   } finally {
@@ -266,12 +345,6 @@ async function maybeChime(): Promise<void> {
 }
 
 // ── input ──────────────────────────────────────────────────────────────────
-
-async function toHome(note?: string): Promise<void> {
-  mode = { kind: 'home' };
-  await lens.home(!!token);
-  if (note) setStatus(note);
-}
 
 function eventTypeOf(e: EvenHubEvent): OsEventTypeList | undefined {
   const raw = e.listEvent?.eventType ?? e.textEvent?.eventType ?? e.sysEvent?.eventType;
@@ -299,39 +372,42 @@ async function onEvent(e: EvenHubEvent): Promise<void> {
     return;
   }
 
+  if (e.menuItemClickEvent?.itemID === HOME_MENU_ID) return goHome();
+
   const t = eventTypeOf(e);
   if (t === undefined) return;
   if (t === OsEventTypeList.FOREGROUND_EXIT_EVENT || t === OsEventTypeList.SYSTEM_EXIT_EVENT || t === OsEventTypeList.ABNORMAL_EXIT_EVENT) {
-    if (mode.kind === 'listening') await stopListening();
+    if (mode.kind === 'listening' || mode.kind === 'recording') await goHome();
     else await mic(false);
     return;
   }
   if (!token) return;
 
+  // Double-tap is "home" everywhere except home itself, where it starts listening.
+  if (t === OsEventTypeList.DOUBLE_CLICK_EVENT && mode.kind !== 'home') return goHome();
+
   switch (mode.kind) {
     case 'home':
-    case 'answer':
-      if (t === OsEventTypeList.LONG_PRESS_EVENT || t === OsEventTypeList.CLICK_EVENT) {
-        if (mode.kind === 'answer' && t === OsEventTypeList.CLICK_EVENT) return toHome();
-        return startRecording();
-      }
+      if (t === OsEventTypeList.LONG_PRESS_EVENT || t === OsEventTypeList.CLICK_EVENT) return startRecording();
       if (t === OsEventTypeList.DOUBLE_CLICK_EVENT) {
         mode = { kind: 'choosing', purpose: 'listen' };
         return lens.choice('Listen with which counselor?', COUNSELORS.map(c => c.label));
       }
       return;
+    case 'answer':
+      if (t === OsEventTypeList.CLICK_EVENT) return toHome();
+      if (t === OsEventTypeList.LONG_PRESS_EVENT) return startRecording();
+      return;
     case 'recording':
       if (t === OsEventTypeList.LONG_PRESS_RELEASE_EVENT || t === OsEventTypeList.CLICK_EVENT) return stopRecording();
       return;
     case 'choosing': {
-      if (t === OsEventTypeList.DOUBLE_CLICK_EVENT) return toHome();
       if (t !== OsEventTypeList.CLICK_EVENT || !e.listEvent) return;
       const i = e.listEvent.currentSelectItemIndex ?? 0;
       const c = COUNSELORS[i] ?? COUNSELORS[0];
       return mode.purpose === 'ask' ? answerWith(mode.question, c) : startListening(c);
     }
     case 'listening':
-      if (t === OsEventTypeList.DOUBLE_CLICK_EVENT) return stopListening();
       if (t === OsEventTypeList.CLICK_EVENT) {
         if (chimeTimer) clearTimeout(chimeTimer);
         return lens.listening(mode.counselor.label);
@@ -378,9 +454,10 @@ async function main(): Promise<void> {
     setStatus(error ? error.message : 'Signed in.');
   });
   $('signout').addEventListener('click', async () => {
-    if (mode.kind === 'listening') await stopListening();
+    await goHome();
     await supabase.auth.signOut();
   });
+  $('gohome').addEventListener('click', () => void goHome());
 
   if (bridge) bridge.onEvenHubEvent(ev => void onEvent(ev));
   await lens.home(!!token);
