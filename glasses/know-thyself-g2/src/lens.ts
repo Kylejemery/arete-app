@@ -1,0 +1,127 @@
+// What the G2 lens shows. Each screen is one rebuilt page; the lens never
+// carries more than a status line, a numbered choice, or an answer of at
+// most three lines. Sources live on the phone.
+//
+// Layout assumes the 576 x 288 G2 canvas. Exactly one container per page
+// captures input (SDK rule).
+
+import {
+  type EvenAppBridge,
+  CreateStartUpPageContainer,
+  RebuildPageContainer,
+  StartUpPageCreateResult,
+  type TextContainerProperty,
+  type ListContainerProperty,
+} from '@evenrealities/even_hub_sdk';
+
+const W = 576;
+const H = 288;
+export const MAX_LINES = 3;
+export const LINE_CHARS = 44;
+
+type Page = { textObject?: TextContainerProperty[]; listObject?: ListContainerProperty[] };
+
+function text(id: number, name: string, content: string, y: number, h: number, capture: 0 | 1, brightness = 4): TextContainerProperty {
+  return {
+    xPosition: 16,
+    yPosition: y,
+    width: W - 32,
+    height: h,
+    containerID: id,
+    containerName: name,
+    zOrderIndex: id,
+    content,
+    textColor: brightness,
+    isEventCapture: capture,
+  } as TextContainerProperty;
+}
+
+/** Client-side guard: the server already wraps, but never show a fourth line. */
+export function clampLines(lines: string[]): string {
+  const words = lines.join(' ').replace(/\s+/g, ' ').trim().split(' ').filter(Boolean);
+  const rows: string[] = [];
+  let row = '';
+  for (const w of words) {
+    if (!row) row = w;
+    else if (row.length + 1 + w.length <= LINE_CHARS) row += ` ${w}`;
+    else {
+      rows.push(row);
+      row = w;
+    }
+  }
+  if (row) rows.push(row);
+  if (rows.length > MAX_LINES) {
+    rows.length = MAX_LINES;
+    rows[MAX_LINES - 1] = rows[MAX_LINES - 1].replace(/\s*\S*$/, '') + ' …';
+  }
+  return rows.join('\n');
+}
+
+export class Lens {
+  private started = false;
+  constructor(private bridge: EvenAppBridge | null) {}
+
+  private async show(page: Page): Promise<void> {
+    if (!this.bridge) return;
+    const containerTotalNum = (page.textObject?.length ?? 0) + (page.listObject?.length ?? 0);
+    const payload = { containerTotalNum, ...page };
+    if (!this.started) {
+      const r = await this.bridge.createStartUpPageContainer(new CreateStartUpPageContainer(payload));
+      this.started = r === StartUpPageCreateResult.success;
+      if (!this.started) console.warn('[lens] startup page rejected', r);
+      return;
+    }
+    const ok = await this.bridge.rebuildPageContainer(new RebuildPageContainer(payload));
+    if (!ok) console.warn('[lens] rebuild rejected');
+  }
+
+  home(signedIn: boolean): Promise<void> {
+    const body = signedIn
+      ? 'ARETE  ·  Know Thyself\n\nHold or tap: ask a question\nDouble-tap: listen to the room'
+      : 'ARETE  ·  Know Thyself\n\nSign in on your phone to begin.';
+    return this.show({ textObject: [text(1, 'home', body, 60, 170, 1)] });
+  }
+
+  recording(): Promise<void> {
+    return this.show({ textObject: [text(1, 'rec', '● Listening to your question\n\nRelease or tap to send', 80, 130, 1)] });
+  }
+
+  status(line: string): Promise<void> {
+    return this.show({ textObject: [text(1, 'status', line, 110, 70, 1, 3)] });
+  }
+
+  /** The numbered cabinet choice under the heard question. */
+  choice(question: string, labels: string[]): Promise<void> {
+    const heard = question.length > 80 ? `${question.slice(0, 78)}…` : question;
+    return this.show({
+      textObject: [text(1, 'heard', `“${heard}”`, 16, 80, 0, 2)],
+      listObject: [{
+        xPosition: 16,
+        yPosition: 110,
+        width: W - 32,
+        height: H - 130,
+        containerID: 2,
+        containerName: 'cabinet',
+        zOrderIndex: 2,
+        itemContainer: {
+          itemCount: labels.length,
+          itemName: labels.map((l, i) => `${i + 1}  ${l}`),
+          isItemSelectBorderEn: 1,
+        },
+        isEventCapture: 1,
+      } as ListContainerProperty],
+    });
+  }
+
+  answer(lines: string[], answered: boolean): Promise<void> {
+    return this.show({ textObject: [text(1, 'answer', clampLines(lines), 70, 150, 1, answered ? 4 : 3)] });
+  }
+
+  listening(counselorLabel: string): Promise<void> {
+    return this.show({ textObject: [text(1, 'listen', `◦ listening  ·  ${counselorLabel}\n\nDouble-tap to stop`, 200, 80, 1, 1)] });
+  }
+
+  chime(lines: string[]): Promise<void> {
+    return this.show({ textObject: [text(1, 'chime', clampLines(lines), 70, 150, 1, 4)] });
+  }
+}

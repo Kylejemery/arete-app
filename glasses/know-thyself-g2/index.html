@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Know Thyself</title>
+    <link rel="stylesheet" href="./src/style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Know Thyself</h1>
+      <p class="sub">Arete on your G2. The lens shows the answer; the sources are here.</p>
+      <p id="host" class="sub"></p>
+    </header>
+
+    <form id="signin" hidden>
+      <label>Email <input id="email" type="email" autocomplete="username" required /></label>
+      <label>Password <input id="password" type="password" autocomplete="current-password" required /></label>
+      <button type="submit">Sign in with your Arete account</button>
+    </form>
+
+    <section id="signed" hidden>
+      <p>Signed in as <span id="who"></span> <button id="signout" type="button">Sign out</button></p>
+      <p class="how">On the glasses: hold or tap to ask, pick a counselor by number. Double-tap to listen to the room.</p>
+    </section>
+
+    <p id="consent" class="consent" hidden>
+      Listen mode is on. Tell the people you are talking with that your glasses are listening.
+      Speech is transcribed to find passages and is not saved.
+    </p>
+
+    <p id="state" class="state"></p>
+
+    <ul id="log" class="log"></ul>
+
+    <script type="module" src="./src/main.ts"></script>
+  </body>
+</html>
