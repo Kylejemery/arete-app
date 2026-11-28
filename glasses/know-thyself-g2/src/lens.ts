@@ -8,6 +8,8 @@
 import {
   type EvenAppBridge,
   CreateStartUpPageContainer,
+  MenuContainerProperty,
+  MenuItemProperty,
   RebuildPageContainer,
   StartUpPageCreateResult,
   type TextContainerProperty,
@@ -18,6 +20,12 @@ const W = 576;
 const H = 288;
 export const MAX_LINES = 3;
 export const LINE_CHARS = 44;
+
+/** The glasses' contextual menu carries one item on every page: Home. */
+export const HOME_MENU_ID = 1;
+const MENU = new MenuContainerProperty({
+  menuItems: [new MenuItemProperty({ itemName: 'Home', itemID: HOME_MENU_ID })],
+});
 
 type Page = { textObject?: TextContainerProperty[]; listObject?: ListContainerProperty[] };
 
@@ -64,7 +72,7 @@ export class Lens {
   private async show(page: Page): Promise<void> {
     if (!this.bridge) return;
     const containerTotalNum = (page.textObject?.length ?? 0) + (page.listObject?.length ?? 0);
-    const payload = { containerTotalNum, ...page };
+    const payload = { containerTotalNum, ...page, menuObject: MENU };
     if (!this.started) {
       const r = await this.bridge.createStartUpPageContainer(new CreateStartUpPageContainer(payload));
       this.started = r === StartUpPageCreateResult.success;

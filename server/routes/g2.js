@@ -326,7 +326,8 @@ router.post('/api/g2/chime', express.json({ limit: '64kb' }), async (req, res) =
   const transcript = String(req.body?.transcript || '').trim().slice(-4000);
   const counselor = BY_SLUG[req.body?.counselor];
   if (!counselor) return res.status(400).json({ error: 'unknown_counselor' });
-  if (transcript.split(/\s+/).length < 12) return res.json({ chime: false, reason: 'too_short' });
+  // Matches the plugin's 8-new-word trigger; the [me]/[other] tags count too.
+  if (transcript.split(/\s+/).length < 8) return res.json({ chime: false, reason: 'too_short' });
 
   try {
     const passages = await retrieve(transcript.slice(-700), counselor, CHIME_FLOOR);
