@@ -22,7 +22,7 @@ import {
   waitForEvenAppBridge,
 } from '@evenrealities/even_hub_sdk';
 import { createClient, type SupportedStorage } from '@supabase/supabase-js';
-import { addressedTo } from './address';
+import { addressedTo, isQuestion } from './address';
 import { Recorder, Segmenter, type Speaker, type Utterance } from './audio';
 import { ApiError, ask, chime, transcribe, type Citation, type CounselorSlug, type LensAnswer } from './api';
 import { HOME_MENU_ID, Lens } from './lens';
@@ -90,6 +90,7 @@ let chimeInFlight = false;
 let chimeTimer: ReturnType<typeof setTimeout> | null = null;
 let utteranceQueue: Promise<void> = Promise.resolve();
 let pendingAddress: { counselor: Counselor; until: number } | null = null;
+let lastHeard = '';
 
 async function mic(on: boolean): Promise<void> {
   if (!bridge || micOn === on) return;
@@ -246,6 +247,7 @@ async function startListening(c: Counselor): Promise<void> {
   wordsSinceCheck = 0;
   lastChimeAt = 0;
   pendingAddress = null;
+  lastHeard = '';
   await lens.listening(c.label);
   await mic(true);
   $('consent').hidden = false;
@@ -255,8 +257,16 @@ async function startListening(c: Counselor): Promise<void> {
 function backToListening(): void {
   if (chimeTimer) clearTimeout(chimeTimer);
   chimeTimer = setTimeout(() => {
-    if (mode.kind === 'listening') void lens.listening(mode.counselor.label);
+    chimeTimer = null;
+    if (mode.kind === 'listening') void lens.listening(mode.counselor.label, lastHeard);
   }, CHIME_SHOW_MS);
+}
+
+/** Redraw the listening screen with what was just heard, unless an answer is up. */
+function showHeard(text: string): void {
+  lastHeard = text;
+  setStatus(`Heard: ${text}`);
+  if (!chimeTimer && mode.kind === 'listening') void lens.listening(mode.counselor.label, text);
 }
 
 function onUtterance(u: Utterance): void {
@@ -289,6 +299,13 @@ function onUtterance(u: Utterance): void {
       }
       pendingAddress = null;
 
+      // Any question gets an answer at the pause, name or not.
+      if (isQuestion(text)) {
+        await answerAddressed(text, mode.counselor);
+        return;
+      }
+
+      showHeard(text);
       transcript.push({ at: now, speaker: u.speaker, text });
       transcript = transcript.filter(t => now - t.at <= TRANSCRIPT_WINDOW_MS);
       wordsSinceCheck += text.split(/\s+/).filter(Boolean).length;
@@ -309,7 +326,7 @@ async function answerAddressed(question: string, c: Counselor): Promise<void> {
     a = await ask(token!, question, c.slug);
   } catch (err) {
     setStatus(explain(err));
-    if (my === epoch && mode.kind === 'listening') await lens.listening(label);
+    if (my === epoch && mode.kind === 'listening') await lens.listening(label, lastHeard);
     return;
   }
   if (my !== epoch || mode.kind !== 'listening') return;
@@ -410,7 +427,8 @@ async function onEvent(e: EvenHubEvent): Promise<void> {
     case 'listening':
       if (t === OsEventTypeList.CLICK_EVENT) {
         if (chimeTimer) clearTimeout(chimeTimer);
-        return lens.listening(mode.counselor.label);
+        chimeTimer = null;
+        return lens.listening(mode.counselor.label, lastHeard);
       }
       return;
     case 'busy':

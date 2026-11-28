@@ -143,8 +143,11 @@ export class Lens {
     return this.show({ textObject: withQuestion(question, text(2, 'answer', clampLines(lines), 80, 150, 1, answered ? 4 : 3)) });
   }
 
-  listening(counselorLabel: string): Promise<void> {
-    return this.show({ textObject: [text(1, 'listen', `◦ listening  ·  ${counselorLabel}\n\nDouble-tap to stop`, 200, 80, 1, 1)] });
+  /** Listen mode at rest, with the last thing heard (dim) so the wearer knows it is working. */
+  listening(counselorLabel: string, heard?: string): Promise<void> {
+    const status = text(2, 'listen', `◦ listening  ·  ${counselorLabel}\nAsk anything; double-tap: home`, 200, 80, 1, 1);
+    const h = heard?.trim();
+    return this.show({ textObject: h ? [text(1, 'heard', questionLine(h), 120, 50, 0, 2), status] : [status] });
   }
 
   /** A listen-mode line; when the wearer asked by name, the question shows above it. */

@@ -1,6 +1,23 @@
 import test from 'node:test';
 import assert from 'node:assert';
-import { addressedTo } from './address.ts';
+import { addressedTo, isQuestion } from './address.ts';
+
+test('punctuated and unpunctuated questions are questions', () => {
+  assert.ok(isQuestion('Should I be afraid of dying?'));
+  assert.ok(isQuestion('how do I stop worrying about what people think'));
+  assert.ok(isQuestion('So what does he say about anger'));
+  assert.ok(isQuestion('I read the Meditations last week. Why does he keep returning to death'));
+  assert.ok(isQuestion('Tell me about the inner citadel'));
+});
+
+test('statements and fragments are not', () => {
+  assert.ok(!isQuestion('I think the meeting went fine today.'));
+  assert.ok(!isQuestion('What a day.'));
+  assert.ok(!isQuestion('What a strange thing to say about him'));
+  assert.ok(!isQuestion('Why not'));
+  assert.ok(!isQuestion('Is it raining. No, it stopped and the sun is out.'));
+  assert.ok(!isQuestion('Okay.'));
+});
 
 test('a name at the start is an address', () => {
   assert.deepStrictEqual(addressedTo('Epictetus, what is actually in my control?'), {

@@ -22,6 +22,25 @@ export interface Address {
   rest: string;
 }
 
+// Listen mode answers any question at the next pause, name or not. The
+// transcriber usually punctuates, so a '?' settles it; without one, a
+// sentence that opens like a question (or asks to be told something) counts.
+const OPENERS = String.raw`what|why|how|when|where|who|whom|whose|which|should|shall|is|are|am|was|were|can|could|would|will|do|does|did|has|have|may|might|must|ought|isn't|aren't|don't|doesn't|didn't|can't|won't|shouldn't`;
+const ASKS = String.raw`tell me|explain|help me (?:understand|see|think)|what do you think`;
+const QUESTION_OPENING = new RegExp(String.raw`^(?:(?:so|and|but|okay|ok|well|hey|then)[\s,]+)*(?:${OPENERS}|${ASKS})\b`, 'i');
+const MIN_QUESTION_WORDS = 3;
+
+/** Is this utterance a question worth answering on its own? */
+export function isQuestion(text: string): boolean {
+  const t = text.replace(/\s+/g, ' ').trim();
+  if (t.split(' ').filter(Boolean).length < MIN_QUESTION_WORDS) return false;
+  if (t.includes('?')) return true;
+  // Only the final sentence: "I read Meditations. How do I begin?" asks;
+  // "What a day. I'm tired." doesn't.
+  const last = t.split(/(?<=[.!;])\s+/).filter(Boolean).pop() ?? t;
+  return last.split(' ').length >= MIN_QUESTION_WORDS && QUESTION_OPENING.test(last) && !/^what an? /i.test(last);
+}
+
 export function addressedTo(text: string): Address | null {
   for (const slug of Object.keys(NAMES) as CounselorSlug[]) {
     const m = new RegExp(`${LEAD}${NAMES[slug]}\\b[\\s,.:;!?-]*(.*)$`, 'is').exec(text);
