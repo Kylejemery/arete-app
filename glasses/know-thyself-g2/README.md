@@ -51,7 +51,7 @@ npx @evenrealities/evenhub-cli qr --port 5173   # scan with the Even app (dev mo
 
 Simulator: `npx @evenrealities/evenhub-simulator http://localhost:5173`.
 
-Package: replace `REPLACE-WITH-ARETE-API-HOST` in `app.json` (the network
+Package: replace the API host in `app.json` (the network
 whitelist) and `.env.local`, then `npm run pack` (needs `evenhub` installed and
 `evenhub login`). This uses the public Even Hub SDK and public firmware; the
 Enterprise SDK alpha is not needed.

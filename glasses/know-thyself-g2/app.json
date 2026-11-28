@@ -16,7 +16,7 @@
       "desc": "Sends your sign-in and transcribed speech to Arete, which retrieves passages from its philosophy corpus and returns a short answer with sources.",
       "whitelist": [
         "https://zhaarabzemhantyxxckq.supabase.co",
-        "https://REPLACE-WITH-ARETE-API-HOST"
+        "https://arete-app-production.up.railway.app"
       ]
     }
   ],
