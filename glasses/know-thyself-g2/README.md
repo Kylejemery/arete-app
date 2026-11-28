@@ -12,6 +12,7 @@ the Arete API, and the list of sources.
 | Heard question | scroll + tap | numbered cabinet choice: `1 Aurelius`, `2 Epictetus` |
 | Answer | tap | back home. At most three lines, or "The sources don't answer this." |
 | Home | double-tap | listen mode: pick a counselor, then the room is heard |
+| Listening | ask any question, then pause | answered at the pause, no tap needed; the last thing heard shows dimly on the lens |
 | Listening | say "Epictetus, …" / "Marcus, …" | asks him directly, answered at once (the name alone waits 10 s for the question) |
 | Listening | (nothing) | chimes in when the room says something his texts speak to: at most once per 45 s, after 8 new words |
 | Listening | tap | dismiss a chime-in (it also clears itself after 20 s) |
