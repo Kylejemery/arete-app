@@ -1,6 +1,6 @@
-// What the G2 lens shows. Each screen is one rebuilt page; the lens never
-// carries more than a status line, a numbered choice, or an answer of at
-// most three lines. Sources live on the phone.
+// What the G2 lens shows. Each screen is one rebuilt page: a status line, a
+// numbered choice, an answer three rows at a time (tap for more), or a page
+// of a Library book. Sources live on the phone.
 //
 // Layout assumes the 576 x 288 G2 canvas. Exactly one container per page
 // captures input (SDK rule).
@@ -18,13 +18,20 @@ import {
 
 const W = 576;
 const H = 288;
-export const MAX_LINES = 3;
 export const LINE_CHARS = 44;
+/** Answer rows per lens page. */
+export const ANSWER_ROWS = 3;
+/** Book rows per lens page. */
+export const READ_ROWS = 4;
 
-/** The glasses' contextual menu carries one item on every page: Home. */
+/** The glasses' contextual menu, the same on every page. */
 export const HOME_MENU_ID = 1;
+export const CONTINUE_READING_MENU_ID = 2;
 const MENU = new MenuContainerProperty({
-  menuItems: [new MenuItemProperty({ itemName: 'Home', itemID: HOME_MENU_ID })],
+  menuItems: [
+    new MenuItemProperty({ itemName: 'Home', itemID: HOME_MENU_ID }),
+    new MenuItemProperty({ itemName: 'Continue reading', itemID: CONTINUE_READING_MENU_ID }),
+  ],
 });
 
 type Page = { textObject?: TextContainerProperty[]; listObject?: ListContainerProperty[] };
@@ -44,25 +51,50 @@ function text(id: number, name: string, content: string, y: number, h: number, c
   } as TextContainerProperty;
 }
 
-/** Client-side guard: the server already wraps, but never show a fourth line. */
-export function clampLines(lines: string[]): string {
-  const words = lines.join(' ').replace(/\s+/g, ' ').trim().split(' ').filter(Boolean);
+/** Word-wrap one paragraph into lens rows. A word longer than a row is split. */
+function wrapParagraph(p: string, width = LINE_CHARS): string[] {
   const rows: string[] = [];
   let row = '';
-  for (const w of words) {
-    if (!row) row = w;
-    else if (row.length + 1 + w.length <= LINE_CHARS) row += ` ${w}`;
-    else {
-      rows.push(row);
-      row = w;
+  for (let w of p.replace(/\s+/g, ' ').trim().split(' ').filter(Boolean)) {
+    while (w.length > width) {
+      if (row) { rows.push(row); row = ''; }
+      rows.push(w.slice(0, width));
+      w = w.slice(width);
     }
+    if (!row) row = w;
+    else if (row.length + 1 + w.length <= width) row += ` ${w}`;
+    else { rows.push(row); row = w; }
   }
   if (row) rows.push(row);
-  if (rows.length > MAX_LINES) {
-    rows.length = MAX_LINES;
-    rows[MAX_LINES - 1] = rows[MAX_LINES - 1].replace(/\s*\S*$/, '') + ' …';
+  return rows;
+}
+
+/** An answer's lines, rewrapped into lens rows. */
+export function answerRows(lines: string[]): string[] {
+  return wrapParagraph(lines.join(' '));
+}
+
+/**
+ * A book's text in lens rows. Paragraphs start indented instead of costing a
+ * blank row, so a page holds as much text as it can.
+ */
+export function bookRows(body: string): string[] {
+  const out: string[] = [];
+  for (const para of body.split(/\n\s*\n/)) {
+    const rows = wrapParagraph(para, LINE_CHARS - 2);
+    if (!rows.length) continue;
+    rows[0] = `  ${rows[0]}`;
+    out.push(...rows);
   }
-  return rows.join('\n');
+  return out;
+}
+
+export function pageCount(rows: number, perPage: number): number {
+  return Math.max(1, Math.ceil(rows / perPage));
+}
+
+export function pageOf(rows: string[], page: number, perPage: number): string[] {
+  return rows.slice(page * perPage, page * perPage + perPage);
 }
 
 /** The question as one lens row in quotes, cut at a word with an ellipsis. */
@@ -72,11 +104,6 @@ export function questionLine(question: string): string {
   if (q.length <= room) return `“${q}”`;
   const cut = q.slice(0, room - 1).replace(/\s+\S*$/, '');
   return `“${cut || q.slice(0, room - 1)}…”`;
-}
-
-function withQuestion(question: string | undefined, body: TextContainerProperty): TextContainerProperty[] {
-  const q = question?.trim();
-  return q ? [text(1, 'question', questionLine(q), 20, 50, 0, 2), body] : [body];
 }
 
 export class Lens {
@@ -102,9 +129,9 @@ export class Lens {
 
   home(signedIn: boolean): Promise<void> {
     const body = signedIn
-      ? 'ARETE  ·  Know Thyself\n\nHold or tap: ask a question\nDouble-tap: listen to the room'
+      ? 'ARETE  ·  Know Thyself\n\nHold or tap: ask a question\nDouble-tap: listen to the room\nMenu: continue reading'
       : 'ARETE  ·  Know Thyself\n\nSign in on your phone to begin.';
-    return this.show({ textObject: [text(1, 'home', body, 60, 170, 1)] });
+    return this.show({ textObject: [text(1, 'home', body, 50, 190, 1)] });
   }
 
   recording(): Promise<void> {
@@ -122,9 +149,9 @@ export class Lens {
       textObject: [text(1, 'heard', `“${heard}”`, 16, 80, 0, 2)],
       listObject: [{
         xPosition: 16,
-        yPosition: 110,
+        yPosition: 100,
         width: W - 32,
-        height: H - 130,
+        height: H - 116,
         containerID: 2,
         containerName: 'cabinet',
         zOrderIndex: 2,
@@ -138,9 +165,20 @@ export class Lens {
     });
   }
 
-  /** The answer, with the question it answers as one dim line above it. */
-  answer(lines: string[], answered: boolean, question?: string): Promise<void> {
-    return this.show({ textObject: withQuestion(question, text(2, 'answer', clampLines(lines), 80, 150, 1, answered ? 4 : 3)) });
+  /**
+   * One page of an answer: the question (dim) above, the rows, and when the
+   * answer runs on, "2/3 · tap: more" below.
+   */
+  answer(rows: string[], answered: boolean, question: string | undefined, page: number, pages: number): Promise<void> {
+    const parts: TextContainerProperty[] = [];
+    const q = question?.trim();
+    if (q) parts.push(text(1, 'question', questionLine(q), 16, 44, 0, 2));
+    parts.push(text(2, 'answer', rows.join('\n'), 66, 160, 1, answered ? 4 : 3));
+    if (pages > 1) {
+      const hint = page + 1 < pages ? 'tap: more' : 'tap: done';
+      parts.push(text(3, 'pager', `${page + 1}/${pages}  ·  ${hint}`, 236, 40, 0, 1));
+    }
+    return this.show({ textObject: parts });
   }
 
   /** Listen mode at rest, with the last thing heard (dim) so the wearer knows it is working. */
@@ -150,8 +188,14 @@ export class Lens {
     return this.show({ textObject: h ? [text(1, 'heard', questionLine(h), 120, 50, 0, 2), status] : [status] });
   }
 
-  /** A listen-mode line; when the wearer asked by name, the question shows above it. */
-  chime(lines: string[], question?: string): Promise<void> {
-    return this.show({ textObject: withQuestion(question, text(2, 'chime', clampLines(lines), 80, 150, 1, 4)) });
+  /** A page of a Library book: title (dim), rows, and where you are. */
+  reading(title: string, rows: string[], where: string): Promise<void> {
+    return this.show({
+      textObject: [
+        text(1, 'title', questionLine(title).replace(/[“”]/g, ''), 8, 36, 0, 1),
+        text(2, 'page', rows.join('\n'), 46, 200, 1, 4),
+        text(3, 'where', `${where}  ·  tap: next  ·  hold: back`, 248, 36, 0, 1),
+      ],
+    });
   }
 }

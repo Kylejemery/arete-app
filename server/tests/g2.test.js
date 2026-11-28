@@ -29,3 +29,20 @@ test('pcmToWav writes a 16 kHz mono 16-bit header', () => {
   assert.strictEqual(wav.readUInt16LE(34), 16);
   assert.strictEqual(wav.readUInt32LE(40), 3200);
 });
+
+const { ASK_MAX_LINES, CHIME_MAX_LINES, rules, COUNSELORS } = require('../routes/g2');
+
+test('an asked answer may run to several lens pages; a chime may not', () => {
+  const long = [Array(30).fill('opinion').join(' ')];   // 239 chars, 6 rows
+  assert.strictEqual(toLens(long, CHIME_MAX_LINES), null);
+  const rows = toLens(long, ASK_MAX_LINES);
+  assert.ok(rows && rows.length > CHIME_MAX_LINES && rows.length <= ASK_MAX_LINES);
+});
+
+test('the Library answers from many authors and must name each', () => {
+  const library = COUNSELORS.find(c => c.slug === 'library');
+  assert.ok(library && library.author === null);
+  assert.match(rules(library, ASK_MAX_LINES), /Name the author of every point/);
+  assert.match(rules(COUNSELORS[0], ASK_MAX_LINES), /Do not speak as Marcus Aurelius/);
+  assert.match(rules(COUNSELORS[0], CHIME_MAX_LINES), /at most 3 lines/);
+});

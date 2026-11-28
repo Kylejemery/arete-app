@@ -31,3 +31,10 @@ button { font: inherit; padding: 8px 14px; border: 1px solid var(--accent); bord
 .where a { color: var(--accent); }
 .tag { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); border: 1px solid var(--rule); border-radius: 4px; padding: 0 4px; }
 blockquote { margin: 4px 0 0; padding-left: 10px; border-left: 2px solid var(--rule); color: var(--muted); font-size: 15px; }
+.library { margin-top: 28px; border-top: 1px solid var(--rule); padding-top: 12px; }
+h2 { margin: 0 0 4px; font-size: 20px; font-weight: 500; }
+input[type=search] { width: 100%; }
+.shelf { list-style: none; padding: 0; margin: 8px 0 0; }
+.shelf li { margin: 0; border-bottom: 1px solid var(--rule); }
+.book { width: 100%; text-align: left; border: 0; border-radius: 0; padding: 10px 2px; color: var(--ink); }
+.book .title { font-weight: 500; }

@@ -12,6 +12,7 @@ import type { CounselorSlug } from './api';
 const NAMES: Record<CounselorSlug, string> = {
   'marcus-aurelius': String.raw`(?:marcus(?:\s+aure?l[iy][au]s)?|aure?l[iy][au]s)`,
   epictetus: String.raw`(?:epic\s?t[aei]t[aeiu]s)`,
+  library: String.raw`(?:the\s+)?library`,
 };
 
 const LEAD = String.raw`^\s*(?:(?:hey|ok(?:ay)?|so|and|well|oh)[\s,]+)?`;

@@ -9,14 +9,16 @@ the Arete API, and the list of sources.
 | Where | Input | Does |
 |---|---|---|
 | Home | hold (or tap) | record a question; release (or tap) to send |
-| Heard question | scroll + tap | numbered cabinet choice: `1 Aurelius`, `2 Epictetus` |
-| Answer | tap | back home. At most three lines, or "The sources don't answer this." |
+| Heard question | scroll + tap | numbered choice: `1 Aurelius`, `2 Epictetus`, `3 Library` (answers from every book, naming each author) |
+| Answer | tap | next page (`2/3 · tap: more`); after the last page, back home. Usually one page of three rows, up to twelve rows when the question needs it, or "The sources don't answer this." |
 | Home | double-tap | listen mode: pick a counselor, then the room is heard |
 | Listening | ask any question, then pause | answered at the pause, no tap needed; the last thing heard shows dimly on the lens |
 | Listening | say "Epictetus, …" / "Marcus, …" | asks him directly, answered at once (the name alone waits 10 s for the question) |
 | Listening | (nothing) | chimes in when the room says something his texts speak to: at most once per 45 s, after 8 new words |
 | Listening | tap | dismiss a chime-in (it also clears itself after 20 s) |
 | Any screen but home | double-tap | back home: stops the mic and drops any answer still on its way |
+| Reading | tap / hold | next page / previous page; folios load as you go and your place is saved |
+| Any screen | glasses menu → Continue reading | reopens the last book at your place (pick a book under Library on the phone first) |
 | Any screen | glasses menu → Home | back home (also a Home button on the phone) |
 
 Sources (author, work, section, an excerpt, a link) appear on the phone under

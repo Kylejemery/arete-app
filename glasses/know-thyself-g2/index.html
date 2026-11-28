@@ -32,6 +32,15 @@
 
     <p id="state" class="state"></p>
 
+    <section class="library">
+      <h2>Library</h2>
+      <p class="how">Pick a book to read it on the glasses: tap for the next page, hold for the previous one. "Continue reading" in the glasses menu picks up where you left off.</p>
+      <p><button id="continue" type="button">Continue reading</button></p>
+      <input id="libsearch" type="search" placeholder="Search by title or author" autocomplete="off" />
+      <p id="shelfcount" class="meta">Loading the shelves…</p>
+      <ul id="shelf" class="shelf"></ul>
+    </section>
+
     <ul id="log" class="log"></ul>
 
     <script type="module" src="./src/main.ts"></script>

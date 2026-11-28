@@ -708,6 +708,11 @@ async function pulseFromChunks(chunks, question) {
 // token and no cookies, so they answer any origin; mounted before the
 // site-wide CORS policy so its preflight handling does not reject them first.
 app.use('/api/g2', cors({ origin: true }));
+// The plugin also reads the Library on the lens. These three are public,
+// read-only GETs (the shelf, a page of a work, its outline); opening them to
+// any origin exposes nothing the public /library pages do not already show.
+// The Library's POST routes (related, debate, annotate) keep the site policy.
+app.use(['/api/library/texts', '/api/library/text', '/api/library/outline'], cors({ origin: true, methods: ['GET'] }));
 app.use(g2.router);
 
 app.use(cors({
