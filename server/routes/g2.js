@@ -31,9 +31,14 @@ const router = express.Router();
 const MODEL = process.env.G2_MODEL || 'claude-opus-5-5';
 const TRANSCRIBE_MODEL = process.env.G2_TRANSCRIBE_MODEL || 'gpt-4o-mini-transcribe';
 
-// The lens: three lines, each short enough to sit on one row of the G2
-// display at the default font. The plugin wraps again on its side.
-const MAX_LINES = 3;
+// The lens: rows short enough to sit on one line of the G2 display at the
+// default font. An asked answer may run to ASK_MAX_LINES rows, which the
+// plugin pages a few at a time (tap for more); most answers still fit on one
+// page. An unasked chime-in stays to CHIME_MAX_LINES, one page, so listen mode
+// never interrupts at length.
+const ASK_MAX_LINES = 12;
+const CHIME_MAX_LINES = 3;
+const MAX_LINES = ASK_MAX_LINES;
 const LINE_CHARS = 44;
 
 const ASK_FLOOR = 0.35;     // weakest passage similarity worth showing the model
@@ -51,12 +56,15 @@ const SAMPLE_RATE = 16000;
 const MAX_AUDIO_SECONDS = 45;
 const DAILY_CAP = { transcribe: 600, ask: 150, chime: 300 };
 
-// The two counselors the lens offers, in menu order. rag_corpus.author
-// values as agora.js has them (checked against the corpus 2026-09-13).
+// The choices the lens offers, in menu order. rag_corpus.author values as
+// agora.js has them (checked against the corpus 2026-09-13). The Library has
+// no author: it retrieves across every work on the counselor fence.
 const COUNSELORS = [
   { slug: 'marcus-aurelius', label: 'Aurelius', author: 'Marcus Aurelius' },
   { slug: 'epictetus', label: 'Epictetus', author: 'Epictetus' },
+  { slug: 'library', label: 'Library', author: null },
 ];
+const LIBRARY_PRIMARY_K = 5;
 const BY_SLUG = Object.fromEntries(COUNSELORS.map(c => [c.slug, c]));
 
 const NO_ANSWER_LINES = ["The sources don't answer this."];
@@ -105,6 +113,17 @@ async function guard(req, res, kind) {
 // ── retrieval ──────────────────────────────────────────────────────────────
 
 async function retrieve(query, counselor, floor) {
+  if (!counselor.author) {
+    // The whole Library: one wide search, primary texts of any author first.
+    const rows = (await deps.getStoicContext(query, 20, null)) || [];
+    const primary = rows
+      .filter(r => r.text_type === 'primary' && (r.similarity ?? 0) >= floor)
+      .slice(0, LIBRARY_PRIMARY_K);
+    const secondary = rows
+      .filter(r => SECONDARY_TEXT_TYPES.includes(r.text_type) && (r.similarity ?? 0) >= floor)
+      .slice(0, SECONDARY_K);
+    return [...primary, ...secondary].map((r, i) => ({ n: i + 1, ...r }));
+  }
   const [own, general] = await Promise.all([
     deps.getStoicContext(query, PRIMARY_K * 2, counselor.author),
     deps.getStoicContext(query, 10, null),
@@ -165,14 +184,21 @@ const CHIME_SCHEMA = {
   },
 };
 
-function rules(counselor) {
-  return `You answer from the numbered passages below and from nothing else. The reader sees your words on a smart-glasses lens: at most ${MAX_LINES} lines of at most ${LINE_CHARS} characters each.
+function rules(counselor, maxLines) {
+  const length = maxLines > CHIME_MAX_LINES
+    ? `The reader sees your words on a smart-glasses lens, ${CHIME_MAX_LINES} short lines at a time. Answer in as few lines as the question needs: usually 2 to 4, longer only when the passages genuinely support more and the question asks for it, and never more than ${maxLines} lines of at most ${LINE_CHARS} characters each.`
+    : `The reader sees your words on a smart-glasses lens: at most ${maxLines} lines of at most ${LINE_CHARS} characters each.`;
+  const voice = counselor.author
+    ? `- Do not speak as ${counselor.author} and do not put words in his mouth. Report what the texts say ("${counselor.label}: ...").
+- Primary passages are ${counselor.author}'s own words; secondary passages are scholarship about the tradition. Prefer primary; label a point that rests only on a secondary passage ("scholars: ...").`
+    : `- The passages come from many authors in the Library. Name the author of every point you make ("Seneca: ...", "Plato: ..."), and never blend two authors into one claim.
+- Primary passages are the authors' own words; secondary passages are scholarship. Prefer primary; label a point that rests only on a secondary passage ("scholars: ...").`;
+  return `You answer from the numbered passages below and from nothing else. ${length}
 
 Fidelity comes before fluency:
 - Say only what the passages say. Keep their words where you can; a short quoted phrase is better than a smooth paraphrase.
 - Do not add facts, examples or doctrine the passages do not contain, even if you know them to be true.
-- Do not speak as ${counselor.author} and do not put words in his mouth. Report what the texts say ("${counselor.label}: ...").
-- Primary passages are ${counselor.author}'s own words; secondary passages are scholarship about the tradition. Prefer primary; label a point that rests only on a secondary passage ("scholars: ...").
+${voice}
 - List in "used" the number of every passage your lines rely on. Cite nothing you did not use.
 - If the passages do not address the question, do not stretch them: set the answered/chime flag false and leave lines empty.`;
 }
@@ -207,9 +233,9 @@ async function callModel(system, user, schema) {
 }
 
 // Re-wrap whatever the model wrote into lens rows. Returns null when it does
-// not fit in MAX_LINES rows: the caller treats that as a failed answer rather
+// not fit in maxLines rows: the caller treats that as a failed answer rather
 // than truncating someone's words mid-sentence.
-function toLens(lines) {
+function toLens(lines, maxLines = CHIME_MAX_LINES) {
   const words = (lines || []).join(' ').replace(/\s+/g, ' ').trim().split(' ').filter(Boolean);
   if (!words.length) return null;
   const rows = [];
@@ -220,15 +246,15 @@ function toLens(lines) {
     else { rows.push(row); row = w; }
   }
   if (row) rows.push(row);
-  return rows.length <= MAX_LINES ? rows : null;
+  return rows.length <= maxLines ? rows : null;
 }
 
 // One model pass, checked; a second, stricter pass only if the first ran long.
-async function grounded(system, user, schema, flag) {
-  for (const extra of ['', `\n\nYour last answer was too long. Use at most ${MAX_LINES * LINE_CHARS - 10} characters in total.`]) {
+async function grounded(system, user, schema, flag, maxLines) {
+  for (const extra of ['', `\n\nYour last answer was too long. Use at most ${maxLines * LINE_CHARS - 10} characters in total.`]) {
     const out = await callModel(system + extra, user, schema);
     if (!out || !out[flag]) return { ok: false };
-    const lens = toLens(out.lines);
+    const lens = toLens(out.lines, maxLines);
     const used = [...new Set((out.used || []).filter(Number.isInteger))];
     if (lens) return { ok: true, lines: lens, used };
   }
@@ -285,7 +311,7 @@ router.post(
 );
 
 router.get('/api/g2/counselors', (_req, res) => {
-  res.json({ counselors: COUNSELORS.map(({ slug, label }) => ({ slug, label })), max_lines: MAX_LINES, line_chars: LINE_CHARS });
+  res.json({ counselors: COUNSELORS.map(({ slug, label }) => ({ slug, label })), max_lines: ASK_MAX_LINES, chime_max_lines: CHIME_MAX_LINES, line_chars: LINE_CHARS });
 });
 
 router.post('/api/g2/ask', express.json(), async (req, res) => {
@@ -302,10 +328,11 @@ router.post('/api/g2/ask', express.json(), async (req, res) => {
       return res.json({ answered: false, lines: NO_ANSWER_LINES, citations: [], reason: 'no_passages' });
     }
     const out = await grounded(
-      rules(counselor),
+      rules(counselor, ASK_MAX_LINES),
       `PASSAGES:\n\n${passageBlock(passages)}\n\nQUESTION: ${question}`,
       ANSWER_SCHEMA,
-      'answered'
+      'answered',
+      ASK_MAX_LINES
     );
     const valid = out.ok ? out.used.filter(n => passages.some(p => p.n === n)) : [];
     if (!out.ok || !valid.length) {
@@ -332,14 +359,15 @@ router.post('/api/g2/chime', express.json({ limit: '64kb' }), async (req, res) =
   try {
     const passages = await retrieve(transcript.slice(-700), counselor, CHIME_FLOOR);
     if (!passages.length) return res.json({ chime: false, reason: 'no_passages' });
-    const system = `${rules(counselor)}
+    const system = `${rules(counselor, CHIME_MAX_LINES)}
 
 You are listening to a conversation, not answering a question put to you. Set "chime" true only when the latest exchange makes a philosophical claim or asks a philosophical question that the passages speak to directly, and your lines would add something the speakers have not said. Small talk, logistics, or a loose fit: chime false. When in doubt, stay silent.`;
     const out = await grounded(
       system,
       `PASSAGES:\n\n${passageBlock(passages)}\n\nCONVERSATION (oldest first; [me] is the wearer, [other] anyone else):\n${transcript}`,
       CHIME_SCHEMA,
-      'chime'
+      'chime',
+      CHIME_MAX_LINES
     );
     const valid = out.ok ? out.used.filter(n => passages.some(p => p.n === n)) : [];
     if (!out.ok || !valid.length) return res.json({ chime: false, reason: out.ok ? 'uncited' : 'declined' });
@@ -350,4 +378,4 @@ You are listening to a conversation, not answering a question put to you. Set "c
   }
 });
 
-module.exports = { router, init, retrieve, toLens, pcmToWav, COUNSELORS, MAX_LINES, LINE_CHARS };
+module.exports = { router, init, retrieve, toLens, pcmToWav, COUNSELORS, MAX_LINES, ASK_MAX_LINES, CHIME_MAX_LINES, LINE_CHARS, rules };

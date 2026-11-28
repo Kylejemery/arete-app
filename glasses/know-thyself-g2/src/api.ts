@@ -1,6 +1,41 @@
 // The Arete API, called from the phone. The glasses never talk to it.
 
-export type CounselorSlug = 'marcus-aurelius' | 'epictetus';
+export type CounselorSlug = 'marcus-aurelius' | 'epictetus' | 'library';
+
+// ── the Library (public, read-only; no token) ──────────────────────────────
+
+export interface ShelfBook {
+  id: string;
+  author: string;
+  work: string;
+  title: string;
+  era?: string;
+  tradition?: string;
+  passages: number;
+}
+
+export interface BookPage {
+  author: string;
+  work: string;
+  title: string;
+  page: number;
+  totalPages: number;
+  body: string;
+}
+
+export async function shelf(): Promise<ShelfBook[]> {
+  const res = await fetch(`${BASE}/api/library/texts`);
+  if (!res.ok) throw new ApiError(res.status, 'shelf_failed');
+  const data = await res.json();
+  return (data.texts || []) as ShelfBook[];
+}
+
+export async function bookPage(author: string, work: string, page: number): Promise<BookPage> {
+  const q = new URLSearchParams({ author, work, page: String(page) });
+  const res = await fetch(`${BASE}/api/library/text?${q}`);
+  if (!res.ok) throw new ApiError(res.status, 'page_failed');
+  return (await res.json()) as BookPage;
+}
 
 export interface Citation {
   n: number;
