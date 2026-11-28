@@ -65,9 +65,26 @@ export function clampLines(lines: string[]): string {
   return rows.join('\n');
 }
 
+/** The question as one lens row in quotes, cut at a word with an ellipsis. */
+export function questionLine(question: string): string {
+  const q = question.replace(/\s+/g, ' ').trim();
+  const room = LINE_CHARS - 2;
+  if (q.length <= room) return `“${q}”`;
+  const cut = q.slice(0, room - 1).replace(/\s+\S*$/, '');
+  return `“${cut || q.slice(0, room - 1)}…”`;
+}
+
+function withQuestion(question: string | undefined, body: TextContainerProperty): TextContainerProperty[] {
+  const q = question?.trim();
+  return q ? [text(1, 'question', questionLine(q), 20, 50, 0, 2), body] : [body];
+}
+
 export class Lens {
   private started = false;
-  constructor(private bridge: EvenAppBridge | null) {}
+  private bridge: EvenAppBridge | null;
+  constructor(bridge: EvenAppBridge | null) {
+    this.bridge = bridge;
+  }
 
   private async show(page: Page): Promise<void> {
     if (!this.bridge) return;
@@ -121,15 +138,17 @@ export class Lens {
     });
   }
 
-  answer(lines: string[], answered: boolean): Promise<void> {
-    return this.show({ textObject: [text(1, 'answer', clampLines(lines), 70, 150, 1, answered ? 4 : 3)] });
+  /** The answer, with the question it answers as one dim line above it. */
+  answer(lines: string[], answered: boolean, question?: string): Promise<void> {
+    return this.show({ textObject: withQuestion(question, text(2, 'answer', clampLines(lines), 80, 150, 1, answered ? 4 : 3)) });
   }
 
   listening(counselorLabel: string): Promise<void> {
     return this.show({ textObject: [text(1, 'listen', `◦ listening  ·  ${counselorLabel}\n\nDouble-tap to stop`, 200, 80, 1, 1)] });
   }
 
-  chime(lines: string[]): Promise<void> {
-    return this.show({ textObject: [text(1, 'chime', clampLines(lines), 70, 150, 1, 4)] });
+  /** A listen-mode line; when the wearer asked by name, the question shows above it. */
+  chime(lines: string[], question?: string): Promise<void> {
+    return this.show({ textObject: withQuestion(question, text(2, 'chime', clampLines(lines), 80, 150, 1, 4)) });
   }
 }

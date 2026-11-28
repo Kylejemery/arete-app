@@ -229,7 +229,7 @@ async function answerWith(question: string, c: Counselor): Promise<void> {
     const a = await ask(token!, question, c.slug);
     if (my !== epoch) return;
     mode = { kind: 'answer' };
-    await lens.answer(a.lines, a.answered);
+    await lens.answer(a.lines, a.answered, question);
     logEntry(question, c.label, a);
     setStatus(a.answered ? 'Answered from the sources.' : "The sources don't answer this.");
   } catch (err) {
@@ -315,7 +315,7 @@ async function answerAddressed(question: string, c: Counselor): Promise<void> {
   if (my !== epoch || mode.kind !== 'listening') return;
   lastChimeAt = Date.now();
   wordsSinceCheck = 0;
-  await lens.chime(a.lines);
+  await lens.chime(a.lines, question);
   logEntry(question, c.label, a);
   backToListening();
 }
