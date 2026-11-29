@@ -148,17 +148,24 @@ async function getGroundingPassages(communityThemes) {
   const embedding = await embed(topTheme);
   if (!embedding) return [];
 
-  // match_rag_corpus_ids(query_embedding, match_count DEFAULT 8,
-  // filter_language DEFAULT 'english', exclude_text_types DEFAULT '{}')
-  // -> { id, author, work, chunk_text, similarity }.
-  // No match_threshold param — over-fetch and dedupe by author in JS.
+  // match_rag_corpus with no author goes straight to the HNSW index.
+  // match_rag_corpus_ids used to serve this, but it reads every vector in
+  // rag_corpus (about 216k buffers, 4.7s warm), so in production it hit the
+  // 8s statement timeout and every Dispatch went out with no passages.
+  // No match_threshold param: over-fetch and dedupe by author in JS.
   // The Daily Dispatch never carries the modern philosophy of mind layer
   // (server/lib/corpus-fence.js).
-  const { data: passages } = await supabase.rpc('match_rag_corpus_ids', {
+  const { data: passages, error } = await supabase.rpc('match_rag_corpus', {
     query_embedding: embedding,
     match_count: 12,
+    filter_author: null,
+    filter_language: 'english',
     ...modernFenceParams(),
   });
+  if (error) {
+    console.error(`  grounding retrieval failed for "${topTheme}": ${error.message}`);
+    return [];
+  }
 
   const byAuthor = {};
   for (const p of passages || []) {
