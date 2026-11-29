@@ -120,7 +120,66 @@ function existingBlock(memories) {
   return memories.map(m => `- id ${m.id} (${m.kind}, ${String(m.occurred_at).slice(0, 10)}): ${m.text}`).join('\n');
 }
 
+// ── recall (phase 2) ────────────────────────────────────────────────────────
+
+const STOP = new Set(('about after again also because been before being could does doing done from have just know like more much only other said should some something than that their them then there these they thing think this those what when where which while will with would your yours ' +
+  'what\'s didn\'t don\'t i\'m i\'ve really maybe still even into over want going')
+  .split(' '));
+
+function keywords(text) {
+  return [...new Set(String(text || '').toLowerCase().match(/[a-z][a-z']{3,}/g) || [])].filter(w => !STOP.has(w));
+}
+
+/**
+ * The wearer's recent words that share the most keywords with a question,
+ * newest first among equals. Utterances carry no embedding (they live 7
+ * days), so this is plain overlap; memories are recalled by embedding.
+ */
+function rankRecentWords(question, utterances, k = 8) {
+  const keys = keywords(question);
+  if (!keys.length) return [];
+  return (utterances || [])
+    .map(u => {
+      const text = String(u.text || '').toLowerCase();
+      return { u, score: keys.reduce((n, w) => n + (text.includes(w) ? 1 : 0), 0) };
+    })
+    .filter(x => x.score > 0)
+    .sort((a, b) => b.score - a.score || Date.parse(b.u.spoken_at) - Date.parse(a.u.spoken_at))
+    .slice(0, k)
+    .map(x => x.u);
+}
+
+/** A date the wearer would say, in their own time zone when it is valid. */
+function spokenDate(iso, timeZone) {
+  const d = new Date(iso);
+  const opts = { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' };
+  try {
+    return d.toLocaleString('en-US', { ...opts, timeZone: timeZone || 'UTC' });
+  } catch {
+    return d.toLocaleString('en-US', { ...opts, timeZone: 'UTC' });
+  }
+}
+
+/** Numbered recall items for a prompt: memories first, then recent words. */
+function recallItems(memories, words) {
+  return [
+    ...(memories || []).map(m => ({ type: 'memory', id: m.id, kind: m.kind, text: m.text, quote: m.quote, at: m.occurred_at })),
+    ...(words || []).map(w => ({ type: 'words', id: w.id, kind: null, text: w.text, quote: w.text, at: w.spoken_at })),
+  ].map((it, i) => ({ n: i + 1, ...it }));
+}
+
+function recallBlock(items, timeZone) {
+  return items.map(it => it.type === 'memory'
+    ? `[${it.n}] ${spokenDate(it.at, timeZone)}, ${it.kind}: ${it.text} They said: "${it.quote}"`
+    : `[${it.n}] ${spokenDate(it.at, timeZone)}, their words: "${it.text}"`).join('\n');
+}
+
 module.exports = {
+  keywords,
+  rankRecentWords,
+  spokenDate,
+  recallItems,
+  recallBlock,
   KINDS,
   MAX_PER_EXTRACTION,
   EXTRACT_AT_WORDS,

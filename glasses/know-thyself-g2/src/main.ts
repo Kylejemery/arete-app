@@ -26,11 +26,12 @@ import {
   waitForEvenAppBridge,
 } from '@evenrealities/even_hub_sdk';
 import { createClient, type SupportedStorage } from '@supabase/supabase-js';
-import { addressedTo, isQuestion } from './address';
+import { addressedTo, isQuestion, memoryQuestion } from './address';
 import { Recorder, Segmenter, type Speaker, type Utterance } from './audio';
 import {
   ApiError,
   ask,
+  askMemory,
   bookPage,
   brainStatus,
   chime,
@@ -68,6 +69,11 @@ const COUNSELORS: Counselor[] = [
   { slug: 'library', label: 'Library' },
 ];
 const bySlug = (s: CounselorSlug) => COUNSELORS.find(c => c.slug === s) ?? COUNSELORS[0];
+
+// Second brain, phase 2: ask mode offers the wearer's own memory as a fourth
+// choice. It is not a counselor and never appears in the listen-mode list.
+const MEMORY_CHOICE = { label: 'Memory' } as const;
+const ASK_CHOICES = [...COUNSELORS.map(c => c.label), MEMORY_CHOICE.label];
 
 const CHIME_GAP_MS = 45_000;      // unasked interruptions: at most one per 45 s
 const CHIME_MIN_NEW_WORDS = 8;    // and only after the room has said something new
@@ -187,6 +193,20 @@ function citationList(cs: Citation[]): HTMLElement {
     const item = document.createElement('li');
     const where = document.createElement('div');
     where.className = 'where';
+    if (c.type) {
+      // From the wearer's own second brain, never the corpus.
+      const when = new Date(c.at);
+      where.textContent = `${c.type === 'memory' ? `Your memory${c.kind ? ` (${c.kind})` : ''}` : 'Your words'}, ${when.toLocaleDateString()} ${when.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}`;
+      const tag = document.createElement('span');
+      tag.className = 'tag';
+      tag.textContent = 'you';
+      where.append(' ', tag);
+      const ex = document.createElement('blockquote');
+      ex.textContent = c.type === 'memory' ? `${c.text} “${c.quote}”` : `“${c.quote}”`;
+      item.append(where, ex);
+      ol.append(item);
+      continue;
+    }
     const label = [c.author, c.work, c.section].filter(Boolean).join(', ');
     if (c.source_url) {
       const a = document.createElement('a');
@@ -303,7 +323,24 @@ async function stopRecording(): Promise<void> {
     }
     mode = { kind: 'choosing', purpose: 'ask', question };
     setStatus(`Heard: ${question}`);
-    await lens.choice(question, COUNSELORS.map(c => c.label));
+    await lens.choice(question, ASK_CHOICES);
+  } catch (err) {
+    if (my === epoch) await toHome(explain(err));
+  }
+}
+
+/** Ask mode, choice "Memory": answered only from the wearer's own memories and recent words. */
+async function answerFromMemory(question: string): Promise<void> {
+  const my = epoch;
+  mode = { kind: 'busy' };
+  await lens.status('Searching your memory…');
+  try {
+    const a = await askMemory(token!, question);
+    if (my !== epoch) return;
+    mode = { kind: 'answer' };
+    await showAnswer(a, question);
+    logEntry(question, 'Your memory', a);
+    setStatus(a.answered ? 'Answered from your memory.' : 'Nothing in your memory about that yet.');
   } catch (err) {
     if (my === epoch) await toHome(explain(err));
   }
@@ -371,6 +408,14 @@ function onUtterance(u: Utterance): void {
       const now = Date.now();
       keepIfMine(text, u.speaker, now);
 
+      // A question about the wearer's own past goes to their memory.
+      const mq = memoryQuestion(text);
+      if (mq) {
+        pendingAddress = null;
+        await answerAddressed(mq, MEMORY_CHOICE);
+        return;
+      }
+
       // Spoken to by name: answer now, whatever the chime pacing says.
       const addr = addressedTo(text);
       if (addr) {
@@ -408,14 +453,15 @@ function onUtterance(u: Utterance): void {
   });
 }
 
-async function answerAddressed(question: string, c: Counselor): Promise<void> {
+async function answerAddressed(question: string, c: Counselor | typeof MEMORY_CHOICE): Promise<void> {
   if (mode.kind !== 'listening') return;
   const my = epoch;
   const label = listenLabel();
-  await lens.status(`Consulting ${c.label === 'Library' ? 'the Library' : c.label}…`);
+  const fromMemory = c === MEMORY_CHOICE;
+  await lens.status(fromMemory ? 'Searching your memory…' : `Consulting ${c.label === 'Library' ? 'the Library' : c.label}…`);
   let a: LensAnswer;
   try {
-    a = await ask(token!, question, c.slug);
+    a = fromMemory ? await askMemory(token!, question) : await ask(token!, question, (c as Counselor).slug);
   } catch (err) {
     setStatus(explain(err));
     if (my === epoch && mode.kind === 'listening') await lens.listening(label, lastHeard);
@@ -440,7 +486,7 @@ async function maybeChime(): Promise<void> {
     const text = transcript
       .map(t => `[${t.speaker === 'me' ? 'me' : t.speaker === 'other' ? 'other' : 'speaker'}] ${t.text}`)
       .join('\n');
-    const a = await chime(token!, text, c.slug);
+    const a = await chime(token!, text, c.slug, brainOn);
     if (!a || my !== epoch || mode.kind !== 'listening') return;
     lastChimeAt = Date.now();
     await showAnswer(a);
@@ -785,6 +831,7 @@ async function onEvent(e: EvenHubEvent): Promise<void> {
     case 'choosing': {
       if (t !== OsEventTypeList.CLICK_EVENT || !e.listEvent) return;
       const i = e.listEvent.currentSelectItemIndex ?? 0;
+      if (mode.purpose === 'ask' && i === COUNSELORS.length) return answerFromMemory(mode.question);
       const c = COUNSELORS[i] ?? COUNSELORS[0];
       return mode.purpose === 'ask' ? answerWith(mode.question, c) : startListening(c);
     }

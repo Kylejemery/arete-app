@@ -8241,6 +8241,8 @@ g2.init({
   getAuthenticatedUserId,
   getStoicContext,
   claudeApiKey: CLAUDE_API_KEY,
+  // Second brain, phase 2: chime-ins may connect the wearer's own memories.
+  recallMemories: brain.recallMemories,
 });
 
 enchiridion.init({

@@ -44,3 +44,23 @@ test('talking about him is not talking to him', () => {
   assert.strictEqual(addressedTo('What would Marcus say about this?'), null);
   assert.strictEqual(addressedTo('Epictetian ethics are strict'), null);
 });
+
+import { memoryQuestion } from './address.ts';
+
+test('questions about my own past go to memory', () => {
+  assert.strictEqual(memoryQuestion('What did I decide about the Denver offer?'), 'What did I decide about the Denver offer?');
+  assert.ok(memoryQuestion('When did I say I would call my sister'));
+  assert.ok(memoryQuestion('Remind me what I promised Sam'));
+  assert.ok(memoryQuestion('What have I been saying about work lately?'));
+  assert.ok(memoryQuestion('Did I already tell you about the move?'));
+  assert.strictEqual(memoryQuestion('Memory, what was the name of that book?'), 'what was the name of that book?');
+  assert.strictEqual(memoryQuestion('Hey memory: what did Priya say?'), 'what did Priya say?');
+});
+
+test('questions for the counselors are not memory questions', () => {
+  assert.strictEqual(memoryQuestion('What does Epictetus say about control?'), null);
+  assert.strictEqual(memoryQuestion('Should I be afraid of dying?'), null);
+  assert.strictEqual(memoryQuestion('I decided to go for a walk.'), null);
+  assert.strictEqual(memoryQuestion('Memory.'), null);
+  assert.strictEqual(memoryQuestion('How do I remember things better?'), null);
+});

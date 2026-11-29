@@ -68,6 +68,9 @@ const COUNSELORS = [
 const LIBRARY_PRIMARY_K = 5;
 const BY_SLUG = Object.fromEntries(COUNSELORS.map(c => [c.slug, c]));
 
+// A memory must be at least this close to the conversation to be offered to a chime-in.
+const MEMORY_CHIME_FLOOR = 0.35;
+
 const NO_ANSWER_LINES = ["The sources don't answer this."];
 
 let deps = null;
@@ -177,11 +180,12 @@ const ANSWER_SCHEMA = {
 const CHIME_SCHEMA = {
   type: 'object',
   additionalProperties: false,
-  required: ['chime', 'lines', 'used'],
+  required: ['chime', 'lines', 'used', 'used_memories'],
   properties: {
     chime: { type: 'boolean' },
     lines: { type: 'array', items: { type: 'string' } },
     used: { type: 'array', items: { type: 'integer' } },
+    used_memories: { type: 'array', items: { type: 'integer' } },
   },
 };
 
@@ -257,7 +261,8 @@ async function grounded(system, user, schema, flag, maxLines) {
     if (!out || !out[flag]) return { ok: false };
     const lens = toLens(out.lines, maxLines);
     const used = [...new Set((out.used || []).filter(Number.isInteger))];
-    if (lens) return { ok: true, lines: lens, used };
+    const usedMemories = [...new Set((out.used_memories || []).filter(Number.isInteger))];
+    if (lens) return { ok: true, lines: lens, used, usedMemories };
   }
   return { ok: false };
 }
@@ -360,23 +365,44 @@ router.post('/api/g2/chime', express.json({ limit: '64kb' }), async (req, res) =
   try {
     const passages = await retrieve(transcript.slice(-700), counselor, CHIME_FLOOR);
     if (!passages.length) return res.json({ chime: false, reason: 'no_passages' });
+
+    // Second brain, phase 2: the wearer's own past words may be connected,
+    // never in place of a passage. Only when the plugin says the wearer keeps
+    // a second brain, and never a sensitive memory: a chime-in is unasked and
+    // shows on the lens where others may see it (docs/second-brain.md, rule 5).
+    const memories = req.body?.memory === true && deps.recallMemories
+      ? await deps.recallMemories(userId, transcript.slice(-700), 3, { excludeSensitive: true, minSimilarity: MEMORY_CHIME_FLOOR }).catch(() => [])
+      : [];
+    const memoryBlock = memories.length
+      ? `\n\nTHE WEARER'S OWN PAST WORDS (their private memory: not the tradition, never a source for what the texts say):\n${memories
+        .map((m, i) => `[${i + 1}] ${String(m.occurred_at).slice(0, 10)}, ${m.kind}: ${m.text} They said: "${m.quote}"`)
+        .join('\n')}`
+      : '';
+    const memoryRule = memories.length
+      ? `\n\nYou may also connect the latest exchange to one of the wearer's own past words, when it bears on it directly ("you said on Tuesday ..."), and list its number in used_memories. A memory never stands in for a passage: what you say must still rest on at least one passage. Otherwise leave used_memories empty.`
+      : '\n\nLeave used_memories empty.';
+
     const system = `${rules(counselor, CHIME_MAX_LINES)}
 
-You are listening to a conversation, not answering a question put to you. Set "chime" true only when the latest exchange makes a philosophical claim or asks a philosophical question that the passages speak to directly, and your lines would add something the speakers have not said. Small talk, logistics, or a loose fit: chime false. When in doubt, stay silent.`;
+You are listening to a conversation, not answering a question put to you. Set "chime" true only when the latest exchange makes a philosophical claim or asks a philosophical question that the passages speak to directly, and your lines would add something the speakers have not said. Small talk, logistics, or a loose fit: chime false. When in doubt, stay silent.${memoryRule}`;
     const out = await grounded(
       system,
-      `PASSAGES:\n\n${passageBlock(passages)}\n\nCONVERSATION (oldest first; [me] is the wearer, [other] anyone else):\n${transcript}`,
+      `PASSAGES:\n\n${passageBlock(passages)}${memoryBlock}\n\nCONVERSATION (oldest first; [me] is the wearer, [other] anyone else):\n${transcript}`,
       CHIME_SCHEMA,
       'chime',
       CHIME_MAX_LINES
     );
     const valid = out.ok ? out.used.filter(n => passages.some(p => p.n === n)) : [];
     if (!out.ok || !valid.length) return res.json({ chime: false, reason: out.ok ? 'uncited' : 'declined' });
-    return res.json({ chime: true, counselor: counselor.slug, lines: out.lines, citations: citationsFor(passages, valid) });
+    const memoryCites = out.usedMemories
+      .filter(n => n >= 1 && n <= memories.length)
+      .map(n => memories[n - 1])
+      .map(m => ({ type: 'memory', kind: m.kind, text: m.text, quote: m.quote, at: m.occurred_at }));
+    return res.json({ chime: true, counselor: counselor.slug, lines: out.lines, citations: [...citationsFor(passages, valid), ...memoryCites] });
   } catch (err) {
     console.error('[/api/g2/chime]', err.message);
     return res.status(502).json({ error: 'chime_failed' });
   }
 });
 
-module.exports = { router, init, retrieve, toLens, pcmToWav, COUNSELORS, MAX_LINES, ASK_MAX_LINES, CHIME_MAX_LINES, LINE_CHARS, rules };
+module.exports = { router, init, retrieve, grounded, ANSWER_SCHEMA, toLens, pcmToWav, COUNSELORS, MAX_LINES, ASK_MAX_LINES, CHIME_MAX_LINES, LINE_CHARS, rules };
