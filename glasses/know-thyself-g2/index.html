@@ -33,6 +33,21 @@
     <p id="state" class="state"></p>
 
     <section class="library">
+      <h2>Second brain</h2>
+      <label class="switch"><input id="brainon" type="checkbox" /> Keep my words while listening</label>
+      <p class="how">When on, listen mode becomes Brain mode: only what the glasses hear as <em>you</em> is kept, as words for 7 days and as memories (insights, decisions, things to do, people) until you delete them. Other people's words are never kept. Audio is never stored. Leaving the Even app does not stop it; double-tap on the glasses does.</p>
+      <p id="brainstats" class="meta"></p>
+      <h2>Memories</h2>
+      <p>
+        <button id="memrefresh" type="button">Refresh</button>
+        <button id="deltoday" type="button">Delete today</button>
+        <button id="delall" type="button">Delete everything</button>
+      </p>
+      <p id="memcount" class="meta"></p>
+      <ul id="memories" class="log"></ul>
+    </section>
+
+    <section class="library">
       <h2>Library</h2>
       <p class="how">Pick a book to read it on the glasses: tap for the next page, hold for the previous one. "Continue reading" in the glasses menu picks up where you left off.</p>
       <p><button id="continue" type="button">Continue reading</button></p>

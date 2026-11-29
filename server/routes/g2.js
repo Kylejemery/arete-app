@@ -54,7 +54,8 @@ const SECONDARY_TEXT_TYPES = ['scholarship', 'paper_summary'];
 
 const SAMPLE_RATE = 16000;
 const MAX_AUDIO_SECONDS = 45;
-const DAILY_CAP = { transcribe: 600, ask: 150, chime: 300 };
+// transcribe covers Brain mode, which runs all day on speech only (docs/second-brain.md).
+const DAILY_CAP = { transcribe: 6000, ask: 300, chime: 600 };
 
 // The choices the lens offers, in menu order. rag_corpus.author values as
 // agora.js has them (checked against the corpus 2026-09-13). The Library has

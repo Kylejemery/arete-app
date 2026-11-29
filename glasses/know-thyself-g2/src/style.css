@@ -38,3 +38,5 @@ input[type=search] { width: 100%; }
 .shelf li { margin: 0; border-bottom: 1px solid var(--rule); }
 .book { width: 100%; text-align: left; border: 0; border-radius: 0; padding: 10px 2px; color: var(--ink); }
 .book .title { font-weight: 500; }
+.switch { display: flex; gap: 8px; align-items: center; font-size: 16px; color: var(--ink); }
+button.small { font-size: 13px; padding: 3px 8px; margin-top: 6px; }

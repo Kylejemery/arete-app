@@ -67,6 +67,10 @@ const seminar = require('./routes/seminar');
 // Wired with init() below.
 const g2 = require('./routes/g2');
 
+// The second brain (docs/second-brain.md): the wearer's words from G2 Brain
+// mode, and the memories kept from them. Wired with init() below.
+const brain = require('./routes/brain');
+
 // Canonical concept layer (Observatory repair Part 1) — every raw theme label
 // maps through concept_aliases to one canonical concept; the Observatory only
 // ever speaks canonical names. Unmapped labels resolve lazily and are never
@@ -708,6 +712,8 @@ async function pulseFromChunks(chunks, question) {
 // token and no cookies, so they answer any origin; mounted before the
 // site-wide CORS policy so its preflight handling does not reject them first.
 app.use('/api/g2', cors({ origin: true }));
+app.use('/api/brain', cors({ origin: true }));
+app.use(brain.router);
 // The plugin also reads the Library on the lens. These three are public,
 // read-only GETs (the shelf, a page of a work, its outline); opening them to
 // any origin exposes nothing the public /library pages do not already show.
@@ -8228,6 +8234,8 @@ agora.init({
 });
 
 seminar.init({ getAuthenticatedUserId, isAdmin, embedQuery });
+
+brain.init({ getAuthenticatedUserId, claudeApiKey: CLAUDE_API_KEY });
 
 g2.init({
   getAuthenticatedUserId,
