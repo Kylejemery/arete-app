@@ -99,7 +99,9 @@ export async function bookPage(author: string, work: string, page: number): Prom
   return (await res.json()) as BookPage;
 }
 
-export interface Citation {
+/** A passage of the corpus. */
+export interface CorpusCitation {
+  type?: undefined;
   n: number;
   author: string;
   work: string;
@@ -108,6 +110,17 @@ export interface Citation {
   source_url: string | null;
   excerpt: string;
 }
+
+/** Something from the wearer's own second brain: a memory, or their recent words. */
+export interface RecallCitation {
+  type: 'memory' | 'words';
+  kind: string | null;
+  text: string;
+  quote: string;
+  at: string;
+}
+
+export type Citation = CorpusCitation | RecallCitation;
 
 export interface LensAnswer {
   /** false: the sources don't answer, and the lines say so. */
@@ -152,15 +165,28 @@ export async function ask(token: string, question: string, counselor: CounselorS
   return { answered: !!out.answered, lines: out.lines || [], citations: out.citations || [] };
 }
 
+/** memory: the wearer keeps a second brain, so a chime-in may connect their (non-private) memories. */
 export async function chime(
   token: string,
   transcript: string,
-  counselor: CounselorSlug
+  counselor: CounselorSlug,
+  memory = false
 ): Promise<LensAnswer | null> {
   const out = await call<{ chime: boolean; lines?: string[]; citations?: Citation[] }>('/api/g2/chime', token, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ transcript, counselor }),
+    body: JSON.stringify({ transcript, counselor, memory }),
   });
   return out.chime ? { answered: true, lines: out.lines || [], citations: out.citations || [] } : null;
+}
+
+/** Ask the wearer's own memory; answered only from their memories and recent words. */
+export async function askMemory(token: string, question: string): Promise<LensAnswer> {
+  const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+  const out = await call<LensAnswer>('/api/brain/ask', token, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ question, tz }),
+  });
+  return { answered: !!out.answered, lines: out.lines || [], citations: out.citations || [] };
 }

@@ -78,3 +78,29 @@ test('a pass keeps at most the most important dozen, without duplicates', () => 
   assert.strictEqual(new Set(inserts.map(m => m.text.toLowerCase())).size, inserts.length);
   assert.ok(inserts[0].importance >= inserts[inserts.length - 1].importance);
 });
+
+const { keywords, rankRecentWords, spokenDate, recallItems, recallBlock } = require('../lib/brain-memories');
+
+test('recent words are ranked by shared keywords, newest first among equals', () => {
+  const words = [
+    { id: 'a', text: 'The Denver offer pays more but the commute is brutal.', spoken_at: '2026-11-27T10:00:00Z' },
+    { id: 'b', text: 'Lunch was fine.', spoken_at: '2026-11-28T10:00:00Z' },
+    { id: 'c', text: 'I keep thinking about the Denver offer.', spoken_at: '2026-11-28T11:00:00Z' },
+  ];
+  assert.deepStrictEqual(keywords('What did I decide about the Denver offer?'), ['decide', 'denver', 'offer']);
+  assert.deepStrictEqual(rankRecentWords('What did I decide about the Denver offer?', words).map(w => w.id), ['c', 'a']);
+  assert.deepStrictEqual(rankRecentWords('what did I say', words), []);
+});
+
+test('recall items number memories before words, dated in the wearer\'s zone', () => {
+  const items = recallItems(
+    [{ id: 'm', kind: 'decision', text: 'Turning down Denver.', quote: 'turn down the Denver offer', occurred_at: '2026-11-27T23:30:00Z' }],
+    [{ id: 'u', text: 'Denver again.', spoken_at: '2026-11-28T15:00:00Z' }],
+  );
+  assert.deepStrictEqual(items.map(i => [i.n, i.type]), [[1, 'memory'], [2, 'words']]);
+  assert.match(spokenDate('2026-11-27T23:30:00Z', 'America/Denver'), /Fri, Nov 27, 4:30\sPM/);
+  assert.match(spokenDate('2026-11-27T23:30:00Z', 'Not/AZone'), /Nov 27/);
+  const block = recallBlock(items, 'America/New_York');
+  assert.match(block, /\[1\] .*decision: Turning down Denver\. They said: "turn down the Denver offer"/);
+  assert.match(block, /\[2\] .*their words: "Denver again\."/);
+});

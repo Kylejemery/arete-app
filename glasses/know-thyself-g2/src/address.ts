@@ -23,6 +23,25 @@ export interface Address {
   rest: string;
 }
 
+// Second brain: a question about the wearer's own past goes to their memory,
+// not to a counselor. "What did I decide about Denver?", "When did I say
+// that?", "Remind me what I promised Sam", or "Memory, ...".
+const SELF_PAST = new RegExp(
+  String.raw`\b(?:did|have|had|was|were)\s+i\s+(?:ever\s+|already\s+|just\s+)?(?:say|said|decide|decided|tell|told|mention|mentioned|promise|promised|plan|planned|agree|agreed|commit|committed|think|thought|feel|felt|ask|asked|write|wrote|note|noted|want|wanted)\b` +
+  String.raw`|\bi\s+(?:said|decided|told|mentioned|promised|planned|agreed|committed)\b[^.?!]*\?` +
+  String.raw`|\bremind\s+me\b|\bmy\s+(?:memory|memories|notes)\b|\bhave\s+i\s+been\s+(?:saying|thinking|feeling|talking)\b`,
+  'i',
+);
+const MEMORY_ADDRESS = /^\s*(?:(?:hey|ok(?:ay)?|so)[\s,]+)?(?:my\s+)?memory\b[\s,.:;!?-]*(.*)$/is;
+
+/** The question for the wearer's memory, or null when it is not one. */
+export function memoryQuestion(text: string): string | null {
+  const t = text.replace(/\s+/g, ' ').trim();
+  const addressed = MEMORY_ADDRESS.exec(t);
+  if (addressed) return addressed[1].trim() || null;
+  return SELF_PAST.test(t) ? t : null;
+}
+
 // Listen mode answers any question at the next pause, name or not. The
 // transcriber usually punctuates, so a '?' settles it; without one, a
 // sentence that opens like a question (or asks to be told something) counts.

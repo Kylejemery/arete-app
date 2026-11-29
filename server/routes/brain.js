@@ -216,9 +216,86 @@ async function extractSession(userId, sessionId, { final = false } = {}) {
   }
 }
 
+// ── recall (phase 2) ────────────────────────────────────────────────────────
+
+/**
+ * The wearer's memories nearest a text. Used by /api/brain/ask and, through
+ * g2.init, by chime-ins. excludeSensitive drops private memories (anything
+ * unasked must never show them); minSimilarity drops loose matches.
+ */
+async function recallMemories(userId, text, k = 8, { excludeSensitive = false, minSimilarity = 0 } = {}) {
+  const [embedding] = await embed([String(text || '').slice(-6000)]);
+  const { data, error } = await supabase.rpc('match_user_memories', {
+    p_user_id: userId, p_embedding: embedding, p_k: excludeSensitive ? k * 3 : k, p_since: null,
+  });
+  if (error) throw error;
+  return (data || [])
+    .filter(m => (m.similarity ?? 0) >= minSimilarity && !(excludeSensitive && m.sensitive))
+    .slice(0, k);
+}
+
+const ASK_SYSTEM = `You answer a person's questions about their own past, from their private memory below and from nothing else. Each item is numbered and dated: a memory (something kept from what they said) or their own recent words.
+
+- Speak to them as "you", and give the day ("On Thursday you decided ...").
+- Say only what the items say. Quote their words briefly where it helps.
+- Do not guess, fill gaps, read motives into what they said, or advise.
+- If items disagree, say both, with their days; the later one is not automatically right.
+- List in "used" the number of every item your lines rely on. Cite nothing you did not use.
+- If the items do not answer the question, set "answered" false and leave lines empty.`;
+
+const NOTHING_LINES = ['Nothing in your memory about that yet.'];
+const ASK_MEMORY_CAP = 300;
+const askHits = new Map();
+function overAskCap(userId) {
+  const key = `${userId}:${new Date().toISOString().slice(0, 10)}`;
+  const n = (askHits.get(key) || 0) + 1;
+  askHits.set(key, n);
+  if (askHits.size > 20000) askHits.clear();
+  return n > ASK_MEMORY_CAP;
+}
+
 // ── routes ─────────────────────────────────────────────────────────────────
 
 router.use('/api/brain', express.json({ limit: '256kb' }));
+
+router.post('/api/brain/ask', async (req, res) => {
+  const userId = await requireUser(req, res);
+  if (!userId) return;
+  if (overAskCap(userId)) return res.status(429).json({ error: 'daily_limit' });
+  const question = String(req.body?.question || '').trim().slice(0, 600);
+  if (!question) return res.status(400).json({ error: 'question_required' });
+  const timeZone = typeof req.body?.tz === 'string' ? req.body.tz.slice(0, 64) : 'UTC';
+  try {
+    const since = new Date(Date.now() - 7 * 24 * 3600_000).toISOString();
+    const [memories, recent] = await Promise.all([
+      recallMemories(userId, question, 10, { minSimilarity: 0.2 }),
+      supabase.from('brain_utterances').select('id, text, spoken_at')
+        .eq('user_id', userId).eq('speaker', 'me').gte('spoken_at', since)
+        .order('spoken_at', { ascending: false }).limit(400)
+        .then(r => r.data || []),
+    ]);
+    const items = rules.recallItems(memories, rules.rankRecentWords(question, recent, 8));
+    if (!items.length) return res.json({ answered: false, lines: NOTHING_LINES, citations: [], reason: 'empty' });
+
+    const g2 = require('./g2');
+    const out = await g2.grounded(
+      `${ASK_SYSTEM}\n\nThe reader sees your words on a smart-glasses lens, ${g2.CHIME_MAX_LINES} short lines at a time. Use as few lines as the question needs: usually 1 to 3, never more than ${g2.ASK_MAX_LINES} lines of at most ${g2.LINE_CHARS} characters each.`,
+      `MEMORY (now is ${rules.spokenDate(new Date().toISOString(), timeZone)}):\n${rules.recallBlock(items, timeZone)}\n\nQUESTION: ${question}`,
+      g2.ANSWER_SCHEMA,
+      'answered',
+      g2.ASK_MAX_LINES
+    );
+    const used = out.ok ? out.used.filter(n => items.some(it => it.n === n)) : [];
+    if (!out.ok || !used.length) return res.json({ answered: false, lines: NOTHING_LINES, citations: [], reason: out.ok ? 'uncited' : 'not_answered' });
+    const citations = items.filter(it => used.includes(it.n)).map(it => ({
+      type: it.type, kind: it.kind, text: it.text, quote: it.quote, at: it.at,
+    }));
+    return res.json({ answered: true, lines: out.lines, citations });
+  } catch (err) {
+    console.error('[/api/brain/ask]', err.message);
+    return res.status(502).json({ error: 'ask_failed' });
+  }
+});
 
 async function ownSession(userId, id) {
   const { data } = await supabase.from('brain_sessions').select('id, ended_at').eq('id', id).eq('user_id', userId).maybeSingle();
@@ -335,4 +412,4 @@ router.delete('/api/brain/all', async (req, res) => {
   res.json({ deleted_memories: m.count || 0, deleted_utterances: u.count || 0, deleted_sessions: s.count || 0 });
 });
 
-module.exports = { router, init, extractSession, EXTRACT_SCHEMA, EXTRACT_SYSTEM };
+module.exports = { router, init, extractSession, recallMemories, EXTRACT_SCHEMA, EXTRACT_SYSTEM, ASK_SYSTEM };
