@@ -23,6 +23,68 @@ export interface BookPage {
   body: string;
 }
 
+// ── the second brain (docs/second-brain.md) ────────────────────────────────
+
+export interface Memory {
+  id: string;
+  kind: 'insight' | 'decision' | 'commitment' | 'question' | 'person' | 'fact' | 'feeling';
+  text: string;
+  quote: string;
+  occurred_at: string;
+  importance: number;
+  sensitive: boolean;
+  people: string[];
+  due_at: string | null;
+  status: 'open' | 'done' | null;
+}
+
+export async function startBrainSession(token: string, counselor: string): Promise<string> {
+  const out = await call<{ id: string }>('/api/brain/sessions', token, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ counselor }),
+  });
+  return out.id;
+}
+
+export async function endBrainSession(token: string, id: string): Promise<void> {
+  await call(`/api/brain/sessions/${encodeURIComponent(id)}/end`, token, { method: 'POST' });
+}
+
+/** Only ever the wearer's own words; the caller filters by speaker. */
+export async function sendMyWords(token: string, sessionId: string, utterances: { text: string; spoken_at: string }[]): Promise<number> {
+  const out = await call<{ stored: number }>('/api/brain/utterances', token, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ session_id: sessionId, utterances }),
+  });
+  return out.stored;
+}
+
+export async function listMemories(token: string, before?: string): Promise<Memory[]> {
+  const q = new URLSearchParams({ limit: '50' });
+  if (before) q.set('before', before);
+  const out = await call<{ memories: Memory[] }>(`/api/brain/memories?${q}`, token, { method: 'GET' });
+  return out.memories;
+}
+
+export async function brainStatus(token: string): Promise<{ memories: number; pending_utterances: number }> {
+  return call('/api/brain/status', token, { method: 'GET' });
+}
+
+export async function deleteMemory(token: string, id: string): Promise<void> {
+  await call(`/api/brain/memories/${encodeURIComponent(id)}`, token, { method: 'DELETE' });
+}
+
+export async function deleteSpan(token: string, from: Date, to: Date): Promise<void> {
+  const q = new URLSearchParams({ from: from.toISOString(), to: to.toISOString() });
+  await call(`/api/brain/memories?${q}`, token, { method: 'DELETE' });
+}
+
+export async function deleteEverything(token: string): Promise<void> {
+  await call('/api/brain/all', token, { method: 'DELETE' });
+}
+
 export async function shelf(): Promise<ShelfBook[]> {
   const res = await fetch(`${BASE}/api/library/texts`);
   if (!res.ok) throw new ApiError(res.status, 'shelf_failed');

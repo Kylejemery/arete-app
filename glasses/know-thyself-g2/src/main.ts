@@ -32,12 +32,21 @@ import {
   ApiError,
   ask,
   bookPage,
+  brainStatus,
   chime,
+  deleteEverything,
+  deleteMemory,
+  deleteSpan,
+  endBrainSession,
+  listMemories,
+  sendMyWords,
+  startBrainSession,
   shelf,
   transcribe,
   type Citation,
   type CounselorSlug,
   type LensAnswer,
+  type Memory,
   type ShelfBook,
 } from './api';
 import {
@@ -67,6 +76,9 @@ const TRANSCRIPT_WINDOW_MS = 150_000;
 const ADDRESS_WAIT_MS = 10_000;   // "Epictetus." … then the question
 const ADDRESS_MIN_WORDS = 3;
 const READING_KEY = 'g2.reading';
+const BRAIN_KEY = 'g2.brain';
+const BRAIN_FLUSH_MS = 60_000;    // send the wearer's words about once a minute
+const BRAIN_FLUSH_AT = 12;        // or sooner, once this many utterances wait
 const SHELF_SHOWN = 40;
 
 // ── bridge & storage ───────────────────────────────────────────────────────
@@ -120,6 +132,16 @@ let chimeTimer: ReturnType<typeof setTimeout> | null = null;
 let utteranceQueue: Promise<void> = Promise.resolve();
 let pendingAddress: { counselor: Counselor; until: number } | null = null;
 let lastHeard = '';
+
+// Second brain (docs/second-brain.md). When on, listen mode is Brain mode:
+// the wearer's own utterances (speaker role 'self' only) are kept as a
+// session and turned into memories on the server. Nobody else's words are
+// ever sent.
+let brainOn = false;
+let brainSession: string | null = null;
+let brainBuffer: { text: string; spoken_at: string }[] = [];
+let brainTimer: ReturnType<typeof setInterval> | null = null;
+let brainStats = { mine: 0, total: 0, stored: 0 };
 
 /** The answer on the lens, paged ANSWER_ROWS rows at a time. */
 let shown: { rows: string[]; page: number; question?: string; answered: boolean } | null = null;
@@ -218,6 +240,7 @@ async function stopActivity(): Promise<void> {
     segmenter.flush();
     transcript = [];
     $('consent').hidden = true;
+    await endBrain();
   }
   if (mode.kind === 'recording') recorder.take();
   await mic(false);
@@ -313,7 +336,8 @@ async function startListening(c: Counselor): Promise<void> {
   pendingAddress = null;
   lastHeard = '';
   shown = null;
-  await lens.listening(c.label);
+  if (brainOn) await beginBrain(c);
+  await lens.listening(listenLabel());
   await mic(true);
   $('consent').hidden = false;
   setStatus(`Listening with ${c.label}. Ask anything, then pause. Transcripts stay on this phone and are not saved.`);
@@ -325,7 +349,7 @@ function backToListening(): void {
   chimeTimer = setTimeout(() => {
     chimeTimer = null;
     shown = null;
-    if (mode.kind === 'listening') void lens.listening(mode.counselor.label, lastHeard);
+    if (mode.kind === 'listening') void lens.listening(listenLabel(), lastHeard);
   }, CHIME_SHOW_MS);
 }
 
@@ -333,7 +357,7 @@ function backToListening(): void {
 function showHeard(text: string): void {
   lastHeard = text;
   setStatus(`Heard: ${text}`);
-  if (!chimeTimer && mode.kind === 'listening') void lens.listening(mode.counselor.label, text);
+  if (!chimeTimer && mode.kind === 'listening') void lens.listening(listenLabel(), text);
 }
 
 function onUtterance(u: Utterance): void {
@@ -345,6 +369,7 @@ function onUtterance(u: Utterance): void {
       const text = await transcribe(token, u.pcm);
       if (!text || my !== epoch || mode.kind !== 'listening') return;
       const now = Date.now();
+      keepIfMine(text, u.speaker, now);
 
       // Spoken to by name: answer now, whatever the chime pacing says.
       const addr = addressedTo(text);
@@ -386,7 +411,7 @@ function onUtterance(u: Utterance): void {
 async function answerAddressed(question: string, c: Counselor): Promise<void> {
   if (mode.kind !== 'listening') return;
   const my = epoch;
-  const label = mode.counselor.label;
+  const label = listenLabel();
   await lens.status(`Consulting ${c.label === 'Library' ? 'the Library' : c.label}…`);
   let a: LensAnswer;
   try {
@@ -426,6 +451,153 @@ async function maybeChime(): Promise<void> {
   } finally {
     chimeInFlight = false;
   }
+}
+
+// ── second brain ───────────────────────────────────────────────────────────
+
+function listenLabel(): string {
+  const c = mode.kind === 'listening' ? mode.counselor.label : '';
+  return brainOn ? `◉ brain on  ·  ${c}` : c;
+}
+
+async function beginBrain(c: Counselor): Promise<void> {
+  if (!token || brainSession) return;
+  try {
+    brainSession = await startBrainSession(token, c.slug);
+    brainBuffer = [];
+    brainStats = { mine: 0, total: 0, stored: 0 };
+    if (brainTimer) clearInterval(brainTimer);
+    brainTimer = setInterval(() => void flushBrain(), BRAIN_FLUSH_MS);
+    renderBrainStats();
+  } catch (err) {
+    setStatus(`Brain mode could not start: ${explain(err)}`);
+  }
+}
+
+async function flushBrain(): Promise<void> {
+  if (!token || !brainSession || !brainBuffer.length) return;
+  const batch = brainBuffer;
+  brainBuffer = [];
+  try {
+    brainStats.stored += await sendMyWords(token, brainSession, batch);
+    renderBrainStats();
+  } catch (err) {
+    // Keep the words for the next try unless the session is gone.
+    if (!(err instanceof ApiError && (err.status === 404 || err.status === 409))) brainBuffer = [...batch, ...brainBuffer].slice(-200);
+    setStatus(`Could not save to your second brain: ${explain(err)}`);
+  }
+}
+
+async function endBrain(): Promise<void> {
+  if (brainTimer) clearInterval(brainTimer);
+  brainTimer = null;
+  if (!brainSession) return;
+  await flushBrain();
+  const id = brainSession;
+  brainSession = null;
+  if (token) await endBrainSession(token, id).catch(() => undefined);
+  setTimeout(() => void loadMemories(), 15_000); // the last extraction runs after the session ends
+}
+
+/** Keep the wearer's own words; everything else stays on the phone, briefly. */
+function keepIfMine(text: string, speaker: Speaker, at: number): void {
+  if (!brainOn || !brainSession) return;
+  brainStats.total++;
+  if (speaker !== 'me') {
+    renderBrainStats();
+    return;
+  }
+  brainStats.mine++;
+  brainBuffer.push({ text, spoken_at: new Date(at).toISOString() });
+  renderBrainStats();
+  if (brainBuffer.length >= BRAIN_FLUSH_AT) void flushBrain();
+}
+
+function renderBrainStats(): void {
+  const el = $('brainstats');
+  if (!brainOn) {
+    el.textContent = 'Off. Your words are not kept.';
+    return;
+  }
+  el.textContent = brainSession
+    ? `On. This session: ${brainStats.mine} of ${brainStats.total} utterances heard as yours, ${brainStats.stored} saved.`
+    : 'On. Starts the next time you listen (double-tap on the glasses).';
+}
+
+async function setBrain(on: boolean): Promise<void> {
+  brainOn = on;
+  try { window.localStorage.setItem(BRAIN_KEY, on ? '1' : '0'); } catch { /* private mode */ }
+  if (bridge) await bridge.setLocalStorage(BRAIN_KEY, on ? '1' : '0');
+  if (mode.kind === 'listening') {
+    if (on) await beginBrain(mode.counselor);
+    else await endBrain();
+    await lens.listening(listenLabel(), lastHeard);
+  }
+  renderBrainStats();
+}
+
+const KIND_LABEL: Record<Memory['kind'], string> = {
+  insight: 'insight', decision: 'decision', commitment: 'to do', question: 'question',
+  person: 'person', fact: 'fact', feeling: 'feeling',
+};
+
+let memories: Memory[] = [];
+
+function renderMemories(): void {
+  const list = $('memories');
+  list.replaceChildren();
+  for (const m of memories) {
+    const li = document.createElement('li');
+    const head = document.createElement('div');
+    head.className = 'meta';
+    const when = new Date(m.occurred_at);
+    head.textContent = `${KIND_LABEL[m.kind]}${m.sensitive ? ' · private' : ''} · ${when.toLocaleDateString()} ${when.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}`;
+    const text = document.createElement('div');
+    text.className = 'q';
+    text.textContent = m.text;
+    const quote = document.createElement('blockquote');
+    quote.textContent = `“${m.quote}”`;
+    const del = document.createElement('button');
+    del.type = 'button';
+    del.className = 'small';
+    del.textContent = 'Delete';
+    del.addEventListener('click', async () => {
+      if (!token) return;
+      await deleteMemory(token, m.id);
+      memories = memories.filter(x => x.id !== m.id);
+      renderMemories();
+    });
+    li.append(head, text, quote, del);
+    list.append(li);
+  }
+  $('memcount').textContent = memories.length ? '' : 'No memories yet. Turn on the second brain and talk with the glasses listening.';
+}
+
+async function loadMemories(): Promise<void> {
+  if (!token) return;
+  try {
+    memories = await listMemories(token);
+    renderMemories();
+    const s = await brainStatus(token);
+    $('memcount').textContent = `${s.memories} memor${s.memories === 1 ? 'y' : 'ies'}${s.pending_utterances ? `; ${s.pending_utterances} utterances waiting to be read` : ''}.`;
+  } catch (err) {
+    $('memcount').textContent = `Could not load memories: ${explain(err)}`;
+  }
+}
+
+async function deleteToday(): Promise<void> {
+  if (!token || !window.confirm('Delete everything kept today: memories and your words? This cannot be undone.')) return;
+  const from = new Date();
+  from.setHours(0, 0, 0, 0);
+  await deleteSpan(token, from, new Date(from.getTime() + 24 * 3600_000));
+  await loadMemories();
+}
+
+async function deleteAllBrain(): Promise<void> {
+  if (!token || !window.confirm('Delete every memory and every saved word, for good? This cannot be undone.')) return;
+  await endBrain();
+  await deleteEverything(token);
+  await loadMemories();
 }
 
 // ── read ───────────────────────────────────────────────────────────────────
@@ -574,6 +746,8 @@ async function onEvent(e: EvenHubEvent): Promise<void> {
   const t = eventTypeOf(e);
   if (t === undefined) return;
   if (t === OsEventTypeList.FOREGROUND_EXIT_EVENT || t === OsEventTypeList.SYSTEM_EXIT_EVENT || t === OsEventTypeList.ABNORMAL_EXIT_EVENT) {
+    // Brain mode is meant to run all day: leaving the foreground does not stop it.
+    if (mode.kind === 'listening' && brainOn) return;
     if (mode.kind === 'listening' || mode.kind === 'recording') await goHome();
     else await mic(false);
     return;
@@ -624,7 +798,7 @@ async function onEvent(e: EvenHubEvent): Promise<void> {
         if (chimeTimer) clearTimeout(chimeTimer);
         chimeTimer = null;
         shown = null;
-        return lens.listening(mode.counselor.label, lastHeard);
+        return lens.listening(listenLabel(), lastHeard);
       }
       return;
     case 'busy':
@@ -679,6 +853,19 @@ async function main(): Promise<void> {
   await lens.home(!!token);
   setStatus(token ? 'Ready.' : 'Sign in to begin.');
   void loadShelf();
+
+  let saved: string | null = null;
+  if (bridge) saved = (await bridge.getLocalStorage(BRAIN_KEY)) || null;
+  if (!saved) { try { saved = window.localStorage.getItem(BRAIN_KEY); } catch { /* private mode */ } }
+  brainOn = saved === '1';
+  const toggle = $<HTMLInputElement>('brainon');
+  toggle.checked = brainOn;
+  toggle.addEventListener('change', () => void setBrain(toggle.checked));
+  $('memrefresh').addEventListener('click', () => void loadMemories());
+  $('deltoday').addEventListener('click', () => void deleteToday());
+  $('delall').addEventListener('click', () => void deleteAllBrain());
+  renderBrainStats();
+  void loadMemories();
 }
 
 void main();
