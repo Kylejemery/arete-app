@@ -407,7 +407,17 @@ async function runJournalAnalysis(options = {}) {
   }
 
   const summary = { users: userIds.length, succeeded, failed, distressFlagged, distressQueued };
-  await supabase.rpc('finish_agent_run', { p_id: runId, p_status: 'succeeded', p_summary: summary });
+  // A run where every user with content failed (an expired key, an API
+  // outage) is a failed run, not a quiet success: record it as failed so the
+  // admin view and the morning brief see it, and exit non-zero so Railway
+  // reports it.
+  const allFailed = failed > 0 && succeeded === 0;
+  await supabase.rpc('finish_agent_run', {
+    p_id: runId,
+    p_status: allFailed ? 'failed' : 'succeeded',
+    p_summary: summary,
+  });
+  if (allFailed) throw new Error(`All ${failed} analyses failed; see the per-user errors above`);
 
   console.log(`\n=== Run Complete ===`);
   console.log(`Succeeded: ${succeeded} | Failed: ${failed} | Distress flagged: ${distressFlagged} | Newly queued: ${distressQueued}`);
