@@ -275,6 +275,19 @@ function resolveCounselorModel(requested) {
 const HAIKU_MODEL = 'claude-haiku-4-5';
 const PREMIUM_MODEL = 'claude-sonnet-4-6';
 
+// Model ids Anthropic has retired or is retiring. Older app builds and saved
+// requests can still send them; swap them at the edge instead of letting the
+// API 404. Opus 4.5 retires 2027-01-22; Sonnet 4.5 and Sonnet 4 are retired.
+const RETIRED_MODEL_REPLACEMENTS = {
+  'claude-opus-4-5': 'claude-opus-5-5',
+  'claude-sonnet-4-5': 'claude-sonnet-5-5',
+  'claude-sonnet-4-20250514': 'claude-sonnet-5-5',
+};
+
+function replaceRetiredModel(model) {
+  return RETIRED_MODEL_REPLACEMENTS[model] || model;
+}
+
 function resolveModelForTier(tier, requested) {
   if (tier === 'pro') {
     return requested === HAIKU_MODEL ? HAIKU_MODEL : resolveCounselorModel(requested);
@@ -2407,7 +2420,7 @@ async function handleCabinetChat(req, res) {
       }
     }
     console.warn(`[Models] No API key for ${model}; using default Claude for this chat`);
-    anthropicModel = 'claude-opus-4-5';
+    anthropicModel = DEFAULT_COUNSELOR_MODEL;
   }
 
   try {
@@ -3377,8 +3390,11 @@ app.post('/api/onboard', async (req, res) => {
   }
 
   try {
+    // Opus 5.5 always thinks, and thinking counts against max_tokens, so the
+    // call gets headroom and an explicit effort.
+    const onboardModel = replaceRetiredModel(model || 'claude-opus-5-5');
     const estimatedTokens = messages.reduce((sum, m) => sum + (typeof m.content === 'string' ? m.content.length : JSON.stringify(m.content).length), 0) / 4;
-    console.log(`[/api/onboard] messages: ${messages.length} | est. tokens: ${Math.round(estimatedTokens)} | model: ${model || 'claude-opus-4-5'}`);
+    console.log(`[/api/onboard] messages: ${messages.length} | est. tokens: ${Math.round(estimatedTokens)} | model: ${onboardModel}`);
     const response = await fetch('https://api.anthropic.com/v1/messages', {
       method: 'POST',
       headers: {
@@ -3387,8 +3403,9 @@ app.post('/api/onboard', async (req, res) => {
         'anthropic-version': '2023-06-01',
       },
       body: JSON.stringify({
-        model: model || 'claude-opus-4-5',
-        max_tokens: max_tokens || 2000,
+        model: onboardModel,
+        max_tokens: Math.max(max_tokens || 0, 8000),
+        ...(onboardModel === 'claude-opus-5-5' ? { output_config: { effort: 'medium' } } : {}),
         system,
         messages,
         ...(tools && tools.length > 0 ? { tools } : {}),
@@ -3775,7 +3792,7 @@ Where relevant, include 1-2 specific external resources (books or articles) that
 You must respond with ONLY valid JSON in exactly this format, nothing else:
 {"title": "<evocative title, 5–12 words>", "body": "<full article text, paragraphs separated by \\n\\n>"}`;
 
-  console.log(`[/api/scrolls/generate] messages: 1 | est. tokens: ${Math.round(goal.length / 4)} | model: claude-opus-4-5`);
+  console.log(`[/api/scrolls/generate] messages: 1 | est. tokens: ${Math.round(goal.length / 4)} | model: claude-opus-5-5`);
   const response = await fetch('https://api.anthropic.com/v1/messages', {
     method: 'POST',
     headers: {
@@ -3785,8 +3802,11 @@ You must respond with ONLY valid JSON in exactly this format, nothing else:
       'anthropic-beta': 'web-search-2025-03-05',
     },
     body: JSON.stringify({
-      model: 'claude-opus-4-5',
-      max_tokens: 1800,
+      model: 'claude-opus-5-5',
+      // Thinking shares max_tokens with the answer; 1800 would put the JSON
+      // at risk of being cut off once thinking is on.
+      max_tokens: 8000,
+      output_config: { effort: 'medium' },
       system: systemPrompt,
       tools: [
         {
@@ -4663,7 +4683,7 @@ app.post('/api/academy/seminar', async (req, res) => {
 
   try {
     const estimatedTokens = messages.reduce((sum, m) => sum + (typeof m.content === 'string' ? m.content.length : JSON.stringify(m.content).length), 0) / 4;
-    console.log(`[/api/academy/seminar] messages: ${messages.length} | est. tokens: ${Math.round(estimatedTokens)} | model: claude-opus-4-5`);
+    console.log(`[/api/academy/seminar] messages: ${messages.length} | est. tokens: ${Math.round(estimatedTokens)} | model: claude-opus-5-5`);
     const callClaude = () => fetch('https://api.anthropic.com/v1/messages', {
       method: 'POST',
       headers: {
@@ -4672,8 +4692,10 @@ app.post('/api/academy/seminar', async (req, res) => {
         'anthropic-version': '2023-06-01',
       },
       body: JSON.stringify({
-        model: 'claude-opus-4-5',
-        max_tokens: 1200,
+        model: 'claude-opus-5-5',
+        // Thinking shares max_tokens with the reply, so 1200 gets headroom.
+        max_tokens: 6000,
+        output_config: { effort: 'medium' },
         system: enrichedSystem,
         messages,
       }),
@@ -5844,8 +5866,10 @@ app.post('/ask', async (req, res) => {
         'anthropic-version': '2023-06-01',
       },
       body: JSON.stringify({
-        model: 'claude-sonnet-4-5',
+        model: 'claude-sonnet-5-5',
         max_tokens: 1024,
+        // No thinking, as on Sonnet 4.5, so the 1024 tokens all go to the answer.
+        thinking: { type: 'between_tools' },
         system: systemPrompt,
         messages: [{ role: 'user', content: question }],
       }),
@@ -5896,8 +5920,9 @@ app.post('/v1/chat/completions', async (req, res) => {
         'anthropic-version': '2023-06-01',
       },
       body: JSON.stringify({
-        model: 'claude-sonnet-4-5',
+        model: 'claude-sonnet-5-5',
         max_tokens: max_tokens || 1024,
+        thinking: { type: 'between_tools' },
         system: finalSystem,
         messages: userMessages,
       }),

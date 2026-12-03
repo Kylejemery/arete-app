@@ -23,7 +23,7 @@ const SUPABASE_SERVICE_ROLE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY;
 const ANTHROPIC_API_KEY       = process.env.ANTHROPIC_API_KEY;
 const KYLE_EMAIL              = 'kemery9585@gmail.com';
 const OUTPUT_FILE             = path.join(__dirname, 'cabinet_conversations_extracted.md');
-const MODEL                   = 'claude-sonnet-4-5';
+const MODEL                   = 'claude-sonnet-5-5';
 const MAX_TOKENS              = 2000;
 const RATE_LIMIT_MS           = 1000;
 
@@ -136,10 +136,13 @@ async function extractConversation(anthropic, conversationText) {
   const message = await anthropic.messages.create({
     model:      MODEL,
     max_tokens: MAX_TOKENS,
+    // No thinking, as on Sonnet 4.5 (retired Nov 30, 2026).
+    thinking:   { type: 'between_tools' },
     system:     SYSTEM_PROMPT,
     messages:   [{ role: 'user', content: conversationText }],
   });
-  return message.content[0].type === 'text' ? message.content[0].text : '';
+  const textBlock = message.content.find(b => b.type === 'text');
+  return textBlock ? textBlock.text : '';
 }
 
 // ── output ────────────────────────────────────────────────────────────────────
