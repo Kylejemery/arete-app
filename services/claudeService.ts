@@ -6,7 +6,7 @@ import { ThreadMessage, appendMessages, getContextWindow, loadThread } from './t
 import { checkInThreadBlock } from '../lib/checkinThread';
 import { getUserSettings, getTodayCheckin, getJournalEntries, getReadingData, getCounselorsBySlugs, getUserCabinet, getGoals, getKnowThyselfProfile, getKnowThyselfComplete, getConversationMemory, saveConversationMemory, getDailyQuestionCache, saveDailyQuestionCache, checkAndIncrementMessageCount, getSubscriptionTier, getProfileStreak, getRoutineTemplates, MAX_TOKENS_BY_TIER } from '../lib/db';
 import type { SubscriptionTier } from '../lib/types';
-import { modelForCounselor } from '../lib/llmModels';
+import { DEFAULT_COUNSELOR_MODEL, modelForCounselor } from '../lib/llmModels';
 import { buildAttendContext, getShareRoutinesWithCabinet } from '../lib/attend';
 import { buildFocusContext, buildMetaSignalsContext, takeCabinetWhatsNewNote } from '../lib/cabinetSignals';
 import { buildHealthContext } from '../lib/health';
@@ -852,7 +852,7 @@ The week has ended. Give me your honest assessment.`;
       ...(await authHeaders()),
     },
     body: JSON.stringify({
-      model: 'claude-opus-4-5',
+      model: DEFAULT_COUNSELOR_MODEL,
       max_tokens: 2000,
       system: systemPrompt,
       messages: [{ role: 'user', content: userMessage }],
@@ -998,7 +998,7 @@ export async function sendMessageToCabinet(
         ...(await authHeaders()),
       },
       body: JSON.stringify({
-        model: 'claude-opus-4-5',
+        model: DEFAULT_COUNSELOR_MODEL,
         counselorModels: cabinetSettings?.counselor_models ?? {},
         cabinetMembers: cabinetSettings?.cabinet_members ?? [],
         starterId: (() => { const id = nextStarterId; nextStarterId = null; return id; })(),
@@ -1175,7 +1175,7 @@ export async function sendCheckInToCabinet(
         ...(await authHeaders()),
       },
       body: JSON.stringify({
-        model: 'claude-opus-4-5',
+        model: DEFAULT_COUNSELOR_MODEL,
         max_tokens: 350,
         system: systemPrompt,
         messages: [{ role: 'user', content: userMessage }],
@@ -1445,7 +1445,7 @@ async function runDailyQuestionPrefetch(counselorId: string, question: string): 
       method: 'POST',
       headers: { 'Content-Type': 'application/json', ...(await authHeaders()) },
       body: JSON.stringify({
-        model: 'claude-opus-4-5',
+        model: DEFAULT_COUNSELOR_MODEL,
         max_tokens: 1500,
         system: systemPrompt,
         messages: [{ role: 'user', content: question }],
@@ -1522,7 +1522,7 @@ export async function sendBeliefJournalMessage(
     method: 'POST',
     headers: { 'Content-Type': 'application/json', ...(await authHeaders()) },
     body: JSON.stringify({
-      model: 'claude-opus-4-5',
+      model: DEFAULT_COUNSELOR_MODEL,
       max_tokens: 2000,
       system: systemPrompt,
       messages,

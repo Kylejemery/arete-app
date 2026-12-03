@@ -6,6 +6,7 @@ import { checkInThreadBlock } from './checkinThread';
 import { COUNSELOR_PROFILE_MAP } from './counselors';
 import { supabase } from '@/lib/supabase';
 import { readCabinetResponse, type CabinetStreamEvent } from './cabinetStream';
+import { DEFAULT_COUNSELOR_MODEL } from './llmModels';
 
 // What a check-in call comes back with. A failure is a value, never a string
 // that looks like a reply: callers must not save anything to check_ins unless
@@ -630,7 +631,7 @@ export async function sendMessageToCabinet(
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${cabinetSession?.access_token}` },
       body: JSON.stringify({
-        model: 'claude-opus-4-5',
+        model: DEFAULT_COUNSELOR_MODEL,
         counselorModels: settings?.counselor_models ?? {},
         cabinetMembers: settings?.cabinet_members ?? [],
         starterId: (() => { const id = nextStarterId; nextStarterId = null; return id; })(),
@@ -798,7 +799,7 @@ export async function sendCheckInToCabinet(
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${checkInSession?.access_token}` },
       body: JSON.stringify({
-        model: 'claude-opus-4-5',
+        model: DEFAULT_COUNSELOR_MODEL,
         max_tokens: 2000,
         system: systemPrompt,
         messages: [{ role: 'user', content: userMessage }],
@@ -853,7 +854,7 @@ export async function sendMessageToCounselor(
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${counselorSession?.access_token}` },
       body: JSON.stringify({
-        model: 'claude-opus-4-5',
+        model: DEFAULT_COUNSELOR_MODEL,
         max_tokens: 1500,
         system: fullSystem,
         messages: contextMessages.map((m) => ({ role: m.role, content: m.content })),
@@ -937,7 +938,7 @@ export async function sendBeliefJournalMessage(
     method: 'POST',
     headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${beliefSession?.access_token}` },
     body: JSON.stringify({
-      model: 'claude-opus-4-5',
+      model: DEFAULT_COUNSELOR_MODEL,
       max_tokens: 2000,
       system: systemPrompt,
       messages,

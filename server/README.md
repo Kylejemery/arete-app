@@ -29,11 +29,11 @@ Proxies a request to the Claude API.
   "system": "You are a helpful assistant...",
   "messages": [{ "role": "user", "content": "Hello" }],
   "max_tokens": 1500,
-  "model": "claude-opus-4-5"
+  "model": "claude-opus-5-5"
 }
 ```
 
-`max_tokens` and `model` are optional (defaults: `1500` and `claude-opus-4-5`).
+`max_tokens` and `model` are optional (defaults: `1500` and `claude-opus-5-5`).
 
 **Response:** The raw Claude API response object.
 
