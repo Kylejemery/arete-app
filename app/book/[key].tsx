@@ -1,6 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useFocusEffect, useLocalSearchParams, useRouter } from 'expo-router';
-import { useCallback, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   ActivityIndicator,
   Alert,
@@ -31,15 +32,27 @@ import {
   type BookNoteKind,
   type BookRef,
 } from '@/lib/bookNotes';
+import BookBoard from '@/components/BookBoard';
+import { getBoard, type BoardGroup, type BoardItem } from '@/lib/bookBoard';
+import { bookSheet, exportFileName } from '@/lib/bookExport';
+import { shareXlsx } from '@/lib/xlsx';
 
 /**
  * A book's own page, reached from its card in Focus or Progress: the reader's
  * commonplace book for it. Quotes, ideas and pages to return to, each with an
  * optional page number, and connections to the reader's other books. A
  * connection is one row shown on both books' pages.
+ *
+ * Two views, as on the web: a board of note cards the reader can move and
+ * group (components/BookBoard.tsx, the same layout the web shows), and a
+ * list. The choice is remembered. Either view can export to Excel through
+ * the share sheet.
  */
 
 type Filter = 'all' | BookNoteKind;
+type PageView = 'board' | 'list';
+
+const VIEW_KEY = 'arete.bookPage.view';
 
 const KIND_LABEL: Record<BookNoteKind, string> = { quote: 'Quote', idea: 'Idea', page: 'Page' };
 
@@ -59,6 +72,24 @@ export default function BookPage() {
   const [connections, setConnections] = useState<BookConnection[]>([]);
   const [loading, setLoading] = useState(true);
   const [filter, setFilter] = useState<Filter>('all');
+
+  // Board: where each card sits and the groups drawn around them.
+  const [view, setView] = useState<PageView>('board');
+  const [groups, setGroups] = useState<BoardGroup[]>([]);
+  const [items, setItems] = useState<BoardItem[]>([]);
+  const [boardOk, setBoardOk] = useState(true);
+  const [exporting, setExporting] = useState(false);
+
+  useEffect(() => {
+    AsyncStorage.getItem(VIEW_KEY)
+      .then(v => { if (v === 'board' || v === 'list') setView(v); })
+      .catch(() => {});
+  }, []);
+
+  const chooseView = (v: PageView) => {
+    setView(v);
+    AsyncStorage.setItem(VIEW_KEY, v).catch(() => {});
+  };
 
   // Note editor
   const [editorOpen, setEditorOpen] = useState(false);
@@ -85,10 +116,18 @@ export default function BookPage() {
 
   const load = useCallback(async () => {
     if (!key) return;
-    const [b, n, c] = await Promise.all([getMyBooks(), getBookNotes(key), getBookConnections(key)]);
+    const [b, n, c, board] = await Promise.all([
+      getMyBooks(),
+      getBookNotes(key),
+      getBookConnections(key),
+      getBoard(key),
+    ]);
     setBooks(b);
     setNotes(n);
     setConnections(c);
+    setGroups(board.groups);
+    setItems(board.items);
+    setBoardOk(board.ok);
     setLoading(false);
   }, [key]);
 
@@ -228,6 +267,34 @@ export default function BookPage() {
 
   const connectionsForNote = (noteId: string) => connections.filter(c => c.note_id === noteId);
 
+  /** A connection card on the board: open the other book, or remove the link. */
+  const openConnection = (c: BookConnection) => {
+    const other = otherSide(c, key);
+    Alert.alert(other.title, c.comment ?? undefined, [
+      { text: `Open ${other.title}`, onPress: () => openBook(other) },
+      { text: 'Remove connection', style: 'destructive', onPress: () => removeConnection(c) },
+      { text: 'Cancel', style: 'cancel' },
+    ]);
+  };
+
+  // ── Export ──────────────────────────────────────────────────────────────
+
+  const exportToExcel = async () => {
+    setExporting(true);
+    try {
+      const shared = await shareXlsx(
+        exportFileName(`${thisBook.title} notes`),
+        bookSheet({ book: thisBook, notes, connections, items, groups }),
+      );
+      if (!shared) Alert.alert('Export', 'This device cannot share files.');
+    } catch (e) {
+      console.error('book export error:', e);
+      Alert.alert('Export', 'The spreadsheet could not be made. Try again in a moment.');
+    } finally {
+      setExporting(false);
+    }
+  };
+
   // ── Render ──────────────────────────────────────────────────────────────
 
   const counts = {
@@ -237,143 +304,216 @@ export default function BookPage() {
     page: notes.filter(n => n.kind === 'page').length,
   };
 
+  const top = (compact: boolean) => (
+    <>
+      <Text style={styles.kicker}>{thisBook.status === 'finished' ? 'FINISHED' : 'READING'}</Text>
+      <Text style={[styles.title, compact && styles.titleCompact]} numberOfLines={compact ? 2 : undefined}>
+        {thisBook.title}
+      </Text>
+      {thisBook.author ? <Text style={styles.author}>{thisBook.author}</Text> : null}
+
+      <View style={[styles.addRow, compact && { marginTop: 12 }]}>
+        {NOTE_KINDS.map(k => (
+          <TouchableOpacity key={k.kind} style={styles.addChip} onPress={() => openNewNote(k.kind)}>
+            <Ionicons name={k.icon as any} size={16} color="#c9a84c" />
+            <Text style={styles.addChipText}>{k.label}</Text>
+          </TouchableOpacity>
+        ))}
+        {compact ? (
+          <TouchableOpacity style={styles.addChip} onPress={() => openLink(null)} accessibilityLabel="Connect to another book">
+            <Ionicons name="git-branch-outline" size={16} color="#c9a84c" />
+            <Text style={styles.addChipText}>Link</Text>
+          </TouchableOpacity>
+        ) : null}
+      </View>
+
+      {!loading && (
+        <View style={styles.viewRow}>
+          <View style={styles.segment}>
+            {(['board', 'list'] as PageView[]).map(v => (
+              <TouchableOpacity
+                key={v}
+                style={[styles.segmentBtn, view === v && styles.segmentBtnOn]}
+                onPress={() => chooseView(v)}
+                accessibilityState={{ selected: view === v }}
+              >
+                <Text style={[styles.segmentText, view === v && styles.segmentTextOn]}>
+                  {v === 'board' ? 'BOARD' : 'LIST'}
+                </Text>
+              </TouchableOpacity>
+            ))}
+          </View>
+          <View style={{ flex: 1 }} />
+          <TouchableOpacity
+            onPress={exportToExcel}
+            disabled={exporting || (notes.length === 0 && connections.length === 0)}
+            hitSlop={8}
+            accessibilityLabel="Export every card as an Excel sheet"
+          >
+            <Text
+              style={[
+                styles.exportText,
+                (exporting || (notes.length === 0 && connections.length === 0)) && { opacity: 0.4 },
+              ]}
+            >
+              {exporting ? 'EXPORTING' : 'EXPORT TO EXCEL'}
+            </Text>
+          </TouchableOpacity>
+        </View>
+      )}
+    </>
+  );
+
   return (
     <SafeAreaView style={styles.container}>
       <View style={styles.header}>
         <TouchableOpacity onPress={() => router.back()} hitSlop={12} accessibilityLabel="Back">
           <Ionicons name="chevron-back" size={26} color="#c9a84c" />
         </TouchableOpacity>
-        <TouchableOpacity onPress={() => openNewNote()} hitSlop={12} accessibilityLabel="Add a note">
-          <Ionicons name="add-circle-outline" size={26} color="#c9a84c" />
-        </TouchableOpacity>
+        <View style={styles.headerRight}>
+          <TouchableOpacity onPress={() => router.push('/notes' as any)} hitSlop={12} accessibilityLabel="All notes">
+            <Text style={styles.allNotesText}>ALL NOTES</Text>
+          </TouchableOpacity>
+          <TouchableOpacity onPress={() => openNewNote()} hitSlop={12} accessibilityLabel="Add a note">
+            <Ionicons name="add-circle-outline" size={26} color="#c9a84c" />
+          </TouchableOpacity>
+        </View>
       </View>
 
-      <ScrollView style={styles.scroll} contentContainerStyle={styles.scrollContent}>
-        <Text style={styles.kicker}>{thisBook.status === 'finished' ? 'FINISHED' : 'READING'}</Text>
-        <Text style={styles.title}>{thisBook.title}</Text>
-        {thisBook.author ? <Text style={styles.author}>{thisBook.author}</Text> : null}
-
-        <View style={styles.addRow}>
-          {NOTE_KINDS.map(k => (
-            <TouchableOpacity key={k.kind} style={styles.addChip} onPress={() => openNewNote(k.kind)}>
-              <Ionicons name={k.icon as any} size={16} color="#c9a84c" />
-              <Text style={styles.addChipText}>{k.label}</Text>
-            </TouchableOpacity>
-          ))}
+      {view === 'board' && !loading ? (
+        <View style={styles.boardPage}>
+          {top(true)}
+          <BookBoard
+            bookKey={key}
+            notes={notes}
+            connections={connections}
+            groups={groups}
+            items={items}
+            setGroups={setGroups}
+            setItems={setItems}
+            canSave={boardOk}
+            onOpenNote={openEditNote}
+            onOpenConnection={openConnection}
+            onError={msg => Alert.alert('Board', msg)}
+          />
         </View>
+      ) : (
+        <ScrollView style={styles.scroll} contentContainerStyle={styles.scrollContent}>
+          {top(false)}
 
-        {loading ? (
-          <ActivityIndicator color="#c9a84c" style={{ marginTop: 32 }} />
-        ) : (
-          <>
-            {/* Notes */}
-            <View style={styles.sectionHeader}>
-              <Text style={styles.sectionKicker}>MARGINALIA</Text>
-            </View>
-            {notes.length > 0 && (
-              <View style={styles.filterRow}>
-                {(['all', 'quote', 'idea', 'page'] as Filter[]).map(f => (
-                  <TouchableOpacity
-                    key={f}
-                    style={[styles.filterChip, filter === f && styles.filterChipActive]}
-                    onPress={() => setFilter(f)}
-                  >
-                    <Text style={[styles.filterText, filter === f && styles.filterTextActive]}>
-                      {f === 'all' ? 'All' : `${KIND_LABEL[f]}s`} · {counts[f]}
-                    </Text>
-                  </TouchableOpacity>
-                ))}
+          {loading ? (
+            <ActivityIndicator color="#c9a84c" style={{ marginTop: 32 }} />
+          ) : (
+            <>
+              {/* Notes */}
+              <View style={styles.sectionHeader}>
+                <Text style={styles.sectionKicker}>MARGINALIA</Text>
               </View>
-            )}
-
-            {shownNotes.length === 0 ? (
-              <Text style={styles.empty}>
-                {notes.length === 0
-                  ? 'Nothing kept from this book yet. A quote, an idea, a page to return to.'
-                  : `No ${KIND_LABEL[filter as BookNoteKind].toLowerCase()}s yet.`}
-              </Text>
-            ) : (
-              shownNotes.map(note => {
-                const links = connectionsForNote(note.id);
-                return (
-                  <TouchableOpacity
-                    key={note.id}
-                    style={styles.noteCard}
-                    onPress={() => openEditNote(note)}
-                    activeOpacity={0.8}
-                    accessibilityLabel={`Edit this ${KIND_LABEL[note.kind].toLowerCase()}`}
-                  >
-                    <View style={styles.noteMeta}>
-                      <Text style={styles.noteKind}>{KIND_LABEL[note.kind].toUpperCase()}</Text>
-                      {note.page != null ? <Text style={styles.notePage}>p. {note.page}</Text> : null}
-                    </View>
-                    {note.body ? (
-                      note.kind === 'quote' ? (
-                        <View style={styles.quoteRule}>
-                          <Text style={styles.quoteText}>{note.body}</Text>
-                        </View>
-                      ) : (
-                        <Text style={styles.noteBody}>{note.body}</Text>
-                      )
-                    ) : null}
-                    {links.length > 0 && (
-                      <View style={styles.noteLinks}>
-                        {links.map(c => {
-                          const other = otherSide(c, key);
-                          return (
-                            <TouchableOpacity key={c.id} style={styles.linkPill} onPress={() => openBook(other)}>
-                              <Ionicons name="git-branch-outline" size={12} color="#c9a84c" />
-                              <Text style={styles.linkPillText} numberOfLines={1}>{other.title}</Text>
-                            </TouchableOpacity>
-                          );
-                        })}
-                      </View>
-                    )}
-                  </TouchableOpacity>
-                );
-              })
-            )}
-
-            {/* Connections */}
-            <View style={[styles.sectionHeader, { marginTop: 28 }]}>
-              <Text style={styles.sectionKicker}>CONNECTIONS</Text>
-              <TouchableOpacity onPress={() => openLink(null)} hitSlop={10} accessibilityLabel="Connect to another book">
-                <Ionicons name="add" size={20} color="#c9a84c" />
-              </TouchableOpacity>
-            </View>
-            {connections.length === 0 ? (
-              <Text style={styles.empty}>
-                No connections yet. Link this book, or one of its notes, to another book you keep.
-              </Text>
-            ) : (
-              connections.map(c => {
-                const other = otherSide(c, key);
-                const fromHere = c.from_book_key === key;
-                return (
-                  <TouchableOpacity key={c.id} style={styles.connCard} onPress={() => openBook(other)} activeOpacity={0.8}>
-                    <View style={styles.connTop}>
-                      <Ionicons name="git-branch-outline" size={16} color="#c9a84c" />
-                      <Text style={styles.connTitle} numberOfLines={2}>{other.title}</Text>
-                      <TouchableOpacity onPress={() => removeConnection(c)} hitSlop={10} accessibilityLabel="Remove connection">
-                        <Ionicons name="close" size={18} color="#888" />
-                      </TouchableOpacity>
-                    </View>
-                    {c.note ? (
-                      <Text style={styles.connNote} numberOfLines={3}>
-                        {fromHere ? 'From your ' : `From ${other.title}, your `}
-                        {KIND_LABEL[c.note.kind].toLowerCase()}
-                        {c.note.page != null ? ` on p. ${c.note.page}` : ''}
-                        {c.note.body ? `: ${c.note.body}` : ''}
+              {notes.length > 0 && (
+                <View style={styles.filterRow}>
+                  {(['all', 'quote', 'idea', 'page'] as Filter[]).map(f => (
+                    <TouchableOpacity
+                      key={f}
+                      style={[styles.filterChip, filter === f && styles.filterChipActive]}
+                      onPress={() => setFilter(f)}
+                    >
+                      <Text style={[styles.filterText, filter === f && styles.filterTextActive]}>
+                        {f === 'all' ? 'All' : `${KIND_LABEL[f]}s`} · {counts[f]}
                       </Text>
-                    ) : null}
-                    {c.comment ? <Text style={styles.connComment}>{c.comment}</Text> : null}
-                  </TouchableOpacity>
-                );
-              })
-            )}
-          </>
-        )}
-      </ScrollView>
+                    </TouchableOpacity>
+                  ))}
+                </View>
+              )}
+
+              {shownNotes.length === 0 ? (
+                <Text style={styles.empty}>
+                  {notes.length === 0
+                    ? 'Nothing kept from this book yet. A quote, an idea, a page to return to.'
+                    : `No ${KIND_LABEL[filter as BookNoteKind].toLowerCase()}s yet.`}
+                </Text>
+              ) : (
+                shownNotes.map(note => {
+                  const links = connectionsForNote(note.id);
+                  return (
+                    <TouchableOpacity
+                      key={note.id}
+                      style={styles.noteCard}
+                      onPress={() => openEditNote(note)}
+                      activeOpacity={0.8}
+                      accessibilityLabel={`Edit this ${KIND_LABEL[note.kind].toLowerCase()}`}
+                    >
+                      <View style={styles.noteMeta}>
+                        <Text style={styles.noteKind}>{KIND_LABEL[note.kind].toUpperCase()}</Text>
+                        {note.page != null ? <Text style={styles.notePage}>p. {note.page}</Text> : null}
+                      </View>
+                      {note.body ? (
+                        note.kind === 'quote' ? (
+                          <View style={styles.quoteRule}>
+                            <Text style={styles.quoteText}>{note.body}</Text>
+                          </View>
+                        ) : (
+                          <Text style={styles.noteBody}>{note.body}</Text>
+                        )
+                      ) : null}
+                      {links.length > 0 && (
+                        <View style={styles.noteLinks}>
+                          {links.map(c => {
+                            const other = otherSide(c, key);
+                            return (
+                              <TouchableOpacity key={c.id} style={styles.linkPill} onPress={() => openBook(other)}>
+                                <Ionicons name="git-branch-outline" size={12} color="#c9a84c" />
+                                <Text style={styles.linkPillText} numberOfLines={1}>{other.title}</Text>
+                              </TouchableOpacity>
+                            );
+                          })}
+                        </View>
+                      )}
+                    </TouchableOpacity>
+                  );
+                })
+              )}
+
+              {/* Connections */}
+              <View style={[styles.sectionHeader, { marginTop: 28 }]}>
+                <Text style={styles.sectionKicker}>CONNECTIONS</Text>
+                <TouchableOpacity onPress={() => openLink(null)} hitSlop={10} accessibilityLabel="Connect to another book">
+                  <Ionicons name="add" size={20} color="#c9a84c" />
+                </TouchableOpacity>
+              </View>
+              {connections.length === 0 ? (
+                <Text style={styles.empty}>
+                  No connections yet. Link this book, or one of its notes, to another book you keep.
+                </Text>
+              ) : (
+                connections.map(c => {
+                  const other = otherSide(c, key);
+                  const fromHere = c.from_book_key === key;
+                  return (
+                    <TouchableOpacity key={c.id} style={styles.connCard} onPress={() => openBook(other)} activeOpacity={0.8}>
+                      <View style={styles.connTop}>
+                        <Ionicons name="git-branch-outline" size={16} color="#c9a84c" />
+                        <Text style={styles.connTitle} numberOfLines={2}>{other.title}</Text>
+                        <TouchableOpacity onPress={() => removeConnection(c)} hitSlop={10} accessibilityLabel="Remove connection">
+                          <Ionicons name="close" size={18} color="#888" />
+                        </TouchableOpacity>
+                      </View>
+                      {c.note ? (
+                        <Text style={styles.connNote} numberOfLines={3}>
+                          {fromHere ? 'From your ' : `From ${other.title}, your `}
+                          {KIND_LABEL[c.note.kind].toLowerCase()}
+                          {c.note.page != null ? ` on p. ${c.note.page}` : ''}
+                          {c.note.body ? `: ${c.note.body}` : ''}
+                        </Text>
+                      ) : null}
+                      {c.comment ? <Text style={styles.connComment}>{c.comment}</Text> : null}
+                    </TouchableOpacity>
+                  );
+                })
+              )}
+            </>
+          )}
+        </ScrollView>
+      )}
 
       {/* Note editor */}
       <Modal visible={editorOpen} transparent animationType="slide" onRequestClose={closeEditor}>
@@ -504,12 +644,26 @@ const styles = StyleSheet.create({
     paddingHorizontal: 16,
     paddingVertical: 12,
   },
+  headerRight: { flexDirection: 'row', alignItems: 'center', gap: 18 },
+  allNotesText: { color: GOLD, fontSize: 11, fontWeight: '700', letterSpacing: 1.5 },
+  boardPage: { flex: 1, paddingHorizontal: 16, paddingBottom: 12 },
+  titleCompact: { fontSize: 21, lineHeight: 26 },
+  viewRow: { flexDirection: 'row', alignItems: 'center', marginTop: 6, marginBottom: 10 },
+  segment: {
+    flexDirection: 'row', borderRadius: 14, overflow: 'hidden',
+    borderWidth: 1, borderColor: 'rgba(201,168,76,0.35)',
+  },
+  segmentBtn: { paddingHorizontal: 12, paddingVertical: 5 },
+  segmentBtnOn: { backgroundColor: GOLD },
+  segmentText: { color: GOLD, fontSize: 11, fontWeight: '700', letterSpacing: 1 },
+  segmentTextOn: { color: '#1a1a2e' },
+  exportText: { color: GOLD, fontSize: 11, fontWeight: '700', letterSpacing: 1 },
   scroll: { flex: 1 },
   scrollContent: { paddingHorizontal: 20, paddingBottom: 48 },
   kicker: { color: GOLD, fontSize: 11, fontWeight: '700', letterSpacing: 2, marginBottom: 6 },
   title: { color: '#fff', fontSize: 26, fontWeight: '700', lineHeight: 32 },
   author: { color: '#888', fontSize: 15, marginTop: 4 },
-  addRow: { flexDirection: 'row', gap: 8, marginTop: 18, marginBottom: 8 },
+  addRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 18, marginBottom: 8 },
   addChip: {
     flexDirection: 'row', alignItems: 'center', gap: 6,
     borderWidth: 1, borderColor: 'rgba(201,168,76,0.35)', borderRadius: 16,

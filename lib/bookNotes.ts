@@ -108,6 +108,19 @@ export async function getBookNotes(key: string): Promise<BookNote[]> {
   return (data ?? []) as BookNote[]
 }
 
+/** Every note from every book, newest first, for the All notes board. */
+export async function getAllBookNotes(): Promise<BookNote[]> {
+  const { data, error } = await supabase
+    .from('book_notes')
+    .select('*')
+    .order('created_at', { ascending: false })
+  if (error) {
+    console.error('getAllBookNotes error:', error)
+    return []
+  }
+  return (data ?? []) as BookNote[]
+}
+
 /** Note counts per book key, for the badges on the Focus book cards. */
 export async function getBookNoteCounts(): Promise<Record<string, number>> {
   const { data, error } = await supabase.from('book_notes').select('book_key')
@@ -187,6 +200,19 @@ export async function getBookConnections(key: string): Promise<BookConnection[]>
   if (to.error) console.error('getBookConnections error:', to.error)
   const rows = [...(from.data ?? []), ...(to.data ?? [])] as BookConnection[]
   return rows.sort((a, b) => b.created_at.localeCompare(a.created_at))
+}
+
+/** Every connection between any two books, newest first, for the All notes board. */
+export async function getAllBookConnections(): Promise<BookConnection[]> {
+  const { data, error } = await supabase
+    .from('book_connections')
+    .select('*, note:book_notes(id, kind, body, page)')
+    .order('created_at', { ascending: false })
+  if (error) {
+    console.error('getAllBookConnections error:', error)
+    return []
+  }
+  return (data ?? []) as BookConnection[]
 }
 
 export async function addBookConnection(args: {

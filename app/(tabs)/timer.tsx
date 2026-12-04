@@ -688,12 +688,21 @@ export default function TimerScreen() {
             <View style={styles.sectionCard}>
               <View style={styles.sectionHeader}>
                 <Text style={styles.sectionTitle}>Currently Reading</Text>
-                <TouchableOpacity
-                  style={styles.addSmallButton}
-                  onPress={() => setShowAddBookModal(true)}
-                >
-                  <Ionicons name="add" size={20} color="#1a1a2e" />
-                </TouchableOpacity>
+                <View style={styles.sectionActions}>
+                  <TouchableOpacity
+                    onPress={() => router.push('/notes' as any)}
+                    hitSlop={8}
+                    accessibilityLabel="All notes across your books"
+                  >
+                    <Text style={styles.allNotesLink}>ALL NOTES</Text>
+                  </TouchableOpacity>
+                  <TouchableOpacity
+                    style={styles.addSmallButton}
+                    onPress={() => setShowAddBookModal(true)}
+                  >
+                    <Ionicons name="add" size={20} color="#1a1a2e" />
+                  </TouchableOpacity>
+                </View>
               </View>
 
               {currentBooks.length === 0 ? (
@@ -1163,6 +1172,17 @@ const styles = StyleSheet.create({
     color: '#c9a84c',
     fontSize: 16,
     fontWeight: 'bold',
+  },
+  sectionActions: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 14,
+  },
+  allNotesLink: {
+    color: '#c9a84c',
+    fontSize: 11,
+    fontWeight: '700',
+    letterSpacing: 1,
   },
   addSmallButton: {
     backgroundColor: '#c9a84c',
