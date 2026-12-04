@@ -38,6 +38,7 @@ import {
   type ManualScreenMark,
 } from '@/lib/attend';
 import { paywallRoute } from '@/lib/paywall';
+import { bookKey } from '@/lib/bookNotes';
 
 // Native FamilyActivityPicker sheet — present only in builds that include the
 // device-activity module; older builds fall back to manual logging.
@@ -447,6 +448,7 @@ export default function ProgressScreen() {
   const addBook = async () => {
     if (!newBookTitle.trim()) { Alert.alert('Required', 'Please enter a book title.'); return; }
     const book = {
+      id: Date.now().toString(),
       title: newBookTitle.trim(),
       author: newBookAuthor.trim(),
       dateFinished: new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }),
@@ -469,6 +471,14 @@ export default function ProgressScreen() {
         }
       }
     ]);
+  };
+
+  // Each book's page of quotes, ideas, pages and connections (app/book/[key]).
+  const openBookPage = (book: any) => {
+    router.push({
+      pathname: '/book/[key]',
+      params: { key: bookKey(book), title: book.title, author: book.author ?? '' },
+    } as any);
   };
 
   const prevMonth = () => { const d = new Date(currentMonth); d.setMonth(d.getMonth() - 1); setCurrentMonth(d); };
@@ -881,7 +891,13 @@ export default function ProgressScreen() {
                 <Text style={styles.emptyText}>No books in progress. Start a session in the Timer!</Text>
               ) : (
                 currentBooks.map((book, i) => (
-                  <View key={book.title + (book.author || '')} style={styles.currentBookRow}>
+                  <TouchableOpacity
+                    key={book.title + (book.author || '')}
+                    style={styles.currentBookRow}
+                    onPress={() => openBookPage(book)}
+                    activeOpacity={0.7}
+                    accessibilityLabel={`Notes for ${book.title}`}
+                  >
                     <View style={styles.currentBookIcon}>
                       <Ionicons name="book-outline" size={18} color="#c9a84c" />
                     </View>
@@ -890,7 +906,8 @@ export default function ProgressScreen() {
                       {book.author ? <Text style={styles.bookAuthor}>by {book.author}</Text> : null}
                       <Text style={styles.bookDate}>Page {book.currentPage}</Text>
                     </View>
-                  </View>
+                    <Ionicons name="chevron-forward" size={16} color="#888" />
+                  </TouchableOpacity>
                 ))
               )}
             </View>
@@ -933,11 +950,16 @@ export default function ProgressScreen() {
                     <View style={styles.bookNumber}>
                       <Text style={styles.bookNumberText}>{books.length - i}</Text>
                     </View>
-                    <View style={styles.bookInfo}>
+                    <TouchableOpacity
+                      style={styles.bookInfo}
+                      onPress={() => openBookPage(book)}
+                      activeOpacity={0.7}
+                      accessibilityLabel={`Notes for ${book.title}`}
+                    >
                       <Text style={styles.bookTitle}>{book.title}</Text>
                       {book.author ? <Text style={styles.bookAuthor}>by {book.author}</Text> : null}
                       <Text style={styles.bookDate}>Finished {book.dateFinished}</Text>
-                    </View>
+                    </TouchableOpacity>
                     <TouchableOpacity onPress={() => deleteBook(book.id)}>
                       <Ionicons name="trash-outline" size={18} color="#ff4444" />
                     </TouchableOpacity>

@@ -1,5 +1,5 @@
 import { Ionicons } from '@expo/vector-icons';
-import { useFocusEffect } from 'expo-router';
+import { useFocusEffect, useRouter } from 'expo-router';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import {
     Alert, AppState, AppStateStatus, KeyboardAvoidingView, Modal,
@@ -16,6 +16,7 @@ import {
 import * as Notifications from 'expo-notifications';
 import { useSwipeNavigation } from '../../hooks/useSwipeNavigation';
 import { getReadingData, upsertReadingData } from '@/lib/db';
+import { bookKey, getBookNoteCounts } from '@/lib/bookNotes';
 import { startFocusBlock, stopFocusBlock } from '@/lib/attend';
 import { getPomodoroCountToday, setPomodoroCountToday } from '@/lib/cabinetSignals';
 import {
@@ -47,6 +48,9 @@ function getLocalDateString(): string {
 
 export default function TimerScreen() {
   const swipeHandlers = useSwipeNavigation('/timer');
+  const router = useRouter();
+  // Notes kept on each book's own page, keyed by bookKey().
+  const [noteCounts, setNoteCounts] = useState<Record<string, number>>({});
   const [activeTab, setActiveTab] = useState<'timer' | 'history'>('timer');
 
   // Current books
@@ -200,6 +204,8 @@ export default function TimerScreen() {
   }, [pomodoroRunning, pomodoroMode]);
 
   const loadData = async () => {
+    // Separate from the reading data so a notes failure never blocks the timer.
+    getBookNoteCounts().then(setNoteCounts).catch(() => {});
     try {
       const [readingData, pomodoroToday] = await Promise.all([
         getReadingData(),
@@ -454,6 +460,8 @@ export default function TimerScreen() {
     const readingData = await getReadingData();
     const booksRead = readingData?.books_read ?? [];
     const newBook = {
+      // Keep the id so the book's notes and connections follow it to Finished.
+      id: finishedBook.id,
       title: finishedBook.title,
       author: finishedBook.author,
       dateFinished: new Date().toLocaleDateString('en-US', {
@@ -717,6 +725,20 @@ export default function TimerScreen() {
                       {selectedBook?.id === book.id && (
                         <Ionicons name="checkmark-circle" size={22} color="#c9a84c" />
                       )}
+                      <TouchableOpacity
+                        style={styles.bookNotesBtn}
+                        onPress={() => router.push({
+                          pathname: '/book/[key]',
+                          params: { key: bookKey(book), title: book.title, author: book.author ?? '' },
+                        } as any)}
+                        hitSlop={8}
+                        accessibilityLabel={`Notes for ${book.title}`}
+                      >
+                        <Ionicons name="document-text-outline" size={20} color="#c9a84c" />
+                        {noteCounts[bookKey(book)] ? (
+                          <Text style={styles.bookNotesCount}>{noteCounts[bookKey(book)]}</Text>
+                        ) : null}
+                      </TouchableOpacity>
                       {!isRunning && (
                         <TouchableOpacity onPress={() => deleteBook(book.id)}>
                           <Ionicons name="trash-outline" size={18} color="#ff4444" />
@@ -1200,6 +1222,16 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 10,
+  },
+  bookNotesBtn: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 3,
+  },
+  bookNotesCount: {
+    color: '#c9a84c',
+    fontSize: 12,
+    fontWeight: '700',
   },
   sessionCard: {
     flexDirection: 'row',
