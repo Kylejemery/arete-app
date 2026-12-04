@@ -88,7 +88,7 @@ export async function getMyBooks(): Promise<BookRef[]> {
   if (!data) return []
   const seen = new Set<string>()
   const out: BookRef[] = []
-  const add = (b: any, status: BookRef['status']) => {
+  const add = (b: { id?: unknown; title?: unknown; author?: unknown } | null | undefined, status: BookRef['status']) => {
     if (!b?.title) return
     const key = bookKey(b)
     if (seen.has(key)) return
