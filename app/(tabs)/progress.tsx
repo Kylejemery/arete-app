@@ -38,7 +38,7 @@ import {
   type ManualScreenMark,
 } from '@/lib/attend';
 import { paywallRoute } from '@/lib/paywall';
-import { bookKey } from '@/lib/bookNotes';
+import { bookKey, withoutBook } from '@/lib/bookNotes';
 
 // Native FamilyActivityPicker sheet — present only in builds that include the
 // device-activity module; older builds fall back to manual logging.
@@ -460,14 +460,17 @@ export default function ProgressScreen() {
     setShowBookModal(false);
   };
 
-  const deleteBook = (id: string) => {
+  const deleteBook = (book: any) => {
     Alert.alert('Delete Book', 'Remove this book from your list?', [
       { text: 'Cancel', style: 'cancel' },
       {
         text: 'Delete', style: 'destructive', onPress: async () => {
-          const updated = books.filter((b: any) => b.id !== id);
+          // Work from the saved list, so a book finished elsewhere since this
+          // screen loaded is not written over, and remove only this one entry.
+          const saved = (await getReadingData())?.books_read ?? books;
+          const updated = withoutBook(saved, book);
           setBooks(updated);
-          await upsertReadingData({ books_read: updated });
+          if (updated !== saved) await upsertReadingData({ books_read: updated });
         }
       }
     ]);
@@ -946,7 +949,7 @@ export default function ProgressScreen() {
                 </TouchableOpacity>
               ) : (
                 books.map((book, i) => (
-                  <View key={book.id} style={styles.bookCard}>
+                  <View key={`${bookKey(book)}-${i}`} style={styles.bookCard}>
                     <View style={styles.bookNumber}>
                       <Text style={styles.bookNumberText}>{books.length - i}</Text>
                     </View>
@@ -960,7 +963,7 @@ export default function ProgressScreen() {
                       {book.author ? <Text style={styles.bookAuthor}>by {book.author}</Text> : null}
                       <Text style={styles.bookDate}>Finished {book.dateFinished}</Text>
                     </TouchableOpacity>
-                    <TouchableOpacity onPress={() => deleteBook(book.id)}>
+                    <TouchableOpacity onPress={() => deleteBook(book)}>
                       <Ionicons name="trash-outline" size={18} color="#ff4444" />
                     </TouchableOpacity>
                   </View>
