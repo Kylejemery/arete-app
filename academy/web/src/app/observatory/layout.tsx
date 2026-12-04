@@ -1,15 +1,8 @@
-import { Cormorant_Garamond, JetBrains_Mono } from 'next/font/google';
+import { JetBrains_Mono } from 'next/font/google';
+import { cormorant } from '@/fonts/cormorant';
 
 // Share pages for single Observatory pieces. Same house type as the Library
 // so a shared tension or dream reads as the thing itself, not a stub.
-const cormorant = Cormorant_Garamond({
-  subsets: ['latin'],
-  weight: ['400', '500', '600'],
-  style: ['normal', 'italic'],
-  variable: '--font-cormorant',
-  display: 'swap',
-});
-
 const jetbrains = JetBrains_Mono({
   subsets: ['latin'],
   weight: ['400', '500'],

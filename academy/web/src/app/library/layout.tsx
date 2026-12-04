@@ -1,13 +1,6 @@
 import type { Metadata } from 'next';
-import { Cormorant_Garamond, JetBrains_Mono } from 'next/font/google';
-
-const cormorant = Cormorant_Garamond({
-  subsets: ['latin'],
-  weight: ['400', '500', '600'],
-  style: ['normal', 'italic'],
-  variable: '--font-cormorant',
-  display: 'swap',
-});
+import { JetBrains_Mono } from 'next/font/google';
+import { cormorant } from '@/fonts/cormorant';
 
 const jetbrains = JetBrains_Mono({
   subsets: ['latin'],
