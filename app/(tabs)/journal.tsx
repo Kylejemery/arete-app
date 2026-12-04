@@ -20,6 +20,7 @@ import {
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useSwipeNavigation } from '../../hooks/useSwipeNavigation';
 import { useTierLimits } from '../../hooks/useTierLimits';
+import { defaultCardYear } from '@/lib/areteCard';
 import { getJournalEntries, createJournalEntry, updateJournalEntry, deleteJournalEntry, getGoals, upsertGoal, completeGoal, getReadingData } from '@/lib/db';
 import { supabase } from '@/lib/supabase';
 import { API_BASE_URL } from '../../services/claudeService';
@@ -885,6 +886,22 @@ export default function JournalScreen() {
                     contentContainerStyle={styles.goalsContent}
                     showsVerticalScrollIndicator={false}
                 >
+                    <TouchableOpacity
+                        style={styles.areteCardEntry}
+                        activeOpacity={0.85}
+                        onPress={() => router.push('/arete-card' as any)}
+                        accessibilityLabel={`Open your ${defaultCardYear()} Arete card`}
+                    >
+                        <View style={styles.areteCardLetters}>
+                            <Text style={styles.areteCardLettersText}>ARETE</Text>
+                        </View>
+                        <View style={{ flex: 1 }}>
+                            <Text style={styles.areteCardTitle}>{defaultCardYear()} Arete card</Text>
+                            <Text style={styles.areteCardSub}>25 goals for the year. Five in a line is an Arete.</Text>
+                        </View>
+                        <Ionicons name="chevron-forward" size={18} color="#c9a84c" />
+                    </TouchableOpacity>
+
                     {!goalsLoading && goals.length === 0 && (
                         <View style={styles.emptyContainer}>
                             <Ionicons name="flag-outline" size={52} color="#c9a84c22" />
@@ -1222,6 +1239,27 @@ const styles = StyleSheet.create({
     goalsSubHeader: {
         marginBottom: 10,
     },
+    areteCardEntry: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        gap: 12,
+        backgroundColor: 'rgba(201,168,76,0.08)',
+        borderRadius: 12,
+        borderWidth: 1,
+        borderColor: 'rgba(201,168,76,0.35)',
+        padding: 14,
+        marginBottom: 16,
+    },
+    areteCardLetters: {
+        borderRadius: 8,
+        borderWidth: 1,
+        borderColor: 'rgba(201,168,76,0.5)',
+        paddingHorizontal: 8,
+        paddingVertical: 6,
+    },
+    areteCardLettersText: { color: '#c9a84c', fontSize: 12, fontWeight: '800', letterSpacing: 2 },
+    areteCardTitle: { color: '#fff', fontSize: 16, fontWeight: '700' },
+    areteCardSub: { color: '#9aa0a6', fontSize: 12, marginTop: 2 },
     addButton: {
         flexDirection: 'row',
         alignItems: 'center',

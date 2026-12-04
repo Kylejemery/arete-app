@@ -1,12 +1,14 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { supabase } from '@/lib/supabase';
 import { getUserSettings, getGoals, completeGoal, deleteGoal } from '@/lib/db';
 import type { Goal } from '@/lib/types';
 import GlassCard from '@/components/GlassCard';
 import ChapterRule from '@/components/ChapterRule';
+import { defaultCardYear } from '@/lib/areteCard';
 
 function formatDate(iso: string): string {
   return new Date(iso).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
@@ -27,6 +29,7 @@ export default function GoalsPage() {
   const [goals, setGoals] = useState<Goal[]>([]);
   const [loading, setLoading] = useState(true);
   const [activeTab, setActiveTab] = useState<'active' | 'completed'>('active');
+  const cardYear = defaultCardYear();
 
   useEffect(() => {
     async function load() {
@@ -100,6 +103,34 @@ export default function GoalsPage() {
       </div>
 
       <ChapterRule className="mx-5" />
+
+      {/* ── The year's Arete card ───────────────────────────────── */}
+      <div className="px-4 pb-4 max-w-2xl">
+        <Link
+          href="/goals/card"
+          className="flex items-center gap-4 rounded-xl p-4 transition-colors hover:bg-white/[0.06]"
+          style={{ background: 'rgba(201,168,76,0.08)', border: '1px solid rgba(201,168,76,0.35)' }}
+        >
+          <span
+            className="text-[12px] tracking-[2px] px-2 py-1.5 rounded-md"
+            style={{ fontFamily: 'var(--font-mono, monospace)', color: '#c9a84c', border: '1px solid rgba(201,168,76,0.5)', fontWeight: 700 }}
+          >
+            ARETE
+          </span>
+          <span className="flex-1">
+            <span
+              className="block text-[17px] font-medium"
+              style={{ fontFamily: 'var(--font-serif, Georgia, serif)', color: '#e6eef8' }}
+            >
+              {cardYear} Arete card
+            </span>
+            <span className="block text-[12px] mt-0.5" style={{ color: '#9aa0a6' }}>
+              25 goals for the year. Five in a line is an Arete.
+            </span>
+          </span>
+          <span style={{ color: '#c9a84c' }}>›</span>
+        </Link>
+      </div>
 
       {/* ── Tab switcher ────────────────────────────────────────── */}
       <div className="px-4 pb-5">
