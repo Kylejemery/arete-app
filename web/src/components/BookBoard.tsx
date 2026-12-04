@@ -1,6 +1,6 @@
 'use client';
 
-import { useMemo, useRef, useState, type CSSProperties, type Dispatch, type PointerEvent, type SetStateAction } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type Dispatch, type PointerEvent, type SetStateAction } from 'react';
 import Link from 'next/link';
 import { otherSide, type BookConnection, type BookNote } from '@/lib/bookNotes';
 import {
@@ -29,6 +29,11 @@ import {
  * With allBooks set, the same board holds the cards of every book (the web
  * notes page, /focus/notes): each card names its book, and the board's places
  * and groups are kept under ALL_BOOKS_KEY rather than a book's key.
+ *
+ * The board zooms (the − and + buttons, a trackpad pinch or Ctrl/⌘ with the
+ * wheel, or two fingers on a touch screen) about the point in question, and
+ * scrolls itself when a card, group or corner is carried to its edge. Stored
+ * places are always in unzoomed board units, the same as the phone's.
  */
 
 export const CARD_W = 240;
@@ -38,6 +43,18 @@ const PAD = 24;
 const DRAG_THRESHOLD = 4;
 const MIN_GROUP_W = CARD_W + 32;
 const MIN_GROUP_H = CARD_H + 56;
+
+const ZOOMS = [0.35, 0.5, 0.65, 0.8, 1, 1.25, 1.5];
+const MIN_ZOOM = 0.3;
+const MAX_ZOOM = 1.6;
+const ZOOM_KEY = 'arete.board.zoom';
+/** How near the board's edge (px) a carried card starts it scrolling. */
+const EDGE = 48;
+/** Fastest the board scrolls under a carried card, in px a frame. */
+const EDGE_SPEED = 18;
+/** Spare board past the last card while something is carried, so there is
+ *  somewhere to scroll to. */
+const DRAG_ROOM = 720;
 
 const GOLD = '#c9a84c';
 const MONO = 'var(--font-mono, monospace)';
@@ -135,14 +152,25 @@ export function groupAt(p: Point, groups: BoardGroup[]): BoardGroup | null {
 
 const overlaps = (a: Rect, b: Rect) => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
 
+// start is where the pointer went down (screen) and scroll0 where the board
+// was scrolled to then, so a move is the pointer's travel plus the board's.
 type Drag =
-  | { type: 'card'; cardId: string; start: Point; origin: Point; moved: boolean }
-  | { type: 'group'; groupId: string; start: Point; origin: Rect; members: { id: string; origin: Point }[]; moved: boolean }
-  | { type: 'resize'; groupId: string; start: Point; origin: Rect; moved: boolean };
+  | { type: 'card'; cardId: string; start: Point; scroll0: Point; origin: Point; moved: boolean }
+  | { type: 'group'; groupId: string; start: Point; scroll0: Point; origin: Rect; members: { id: string; origin: Point }[]; moved: boolean }
+  | { type: 'resize'; groupId: string; start: Point; scroll0: Point; origin: Rect; moved: boolean };
 
 type Live = { cards: Record<string, Point>; group?: Rect & { id: string } };
 
 const clampPoint = (p: Point): Point => ({ x: Math.max(0, Math.round(p.x)), y: Math.max(0, Math.round(p.y)) });
+const clampZoom = (z: number) => Math.min(MAX_ZOOM, Math.max(MIN_ZOOM, Math.round(z * 100) / 100));
+
+/** How fast to scroll for a pointer at pos, in a box running from lo to hi:
+ *  nothing away from the edges, faster the deeper into an edge it goes. */
+const edgeSpeed = (pos: number, lo: number, hi: number) => {
+  if (pos < lo + EDGE) return -EDGE_SPEED * Math.min(1, (lo + EDGE - pos) / EDGE);
+  if (pos > hi - EDGE) return EDGE_SPEED * Math.min(1, (pos - (hi - EDGE)) / EDGE);
+  return 0;
+};
 
 // Pointer presses on a link, button or field act on that control, never drag.
 const fromControl = (e: PointerEvent) => !!(e.target as HTMLElement).closest('a, button, input, textarea');
@@ -247,66 +275,124 @@ export default function BookBoard(props: {
     }
   };
 
-  // ── Cards ───────────────────────────────────────────────────────────────
+  // ── Zoom ────────────────────────────────────────────────────────────────
+  // The canvas is drawn at full size and scaled; zooming keeps the board
+  // point under the pointer (or the view's centre, for the buttons) where it
+  // is, by scrolling once the new size is laid out. Several zoom steps can
+  // come in before React draws (a trackpad pinch sends many), so each one
+  // starts from the zoom and scroll the last one asked for.
 
-  const cardDown = (e: PointerEvent<HTMLDivElement>, card: BoardCard) => {
-    if (e.button !== 0 || fromControl(e)) return;
-    e.currentTarget.setPointerCapture(e.pointerId);
-    drag.current = { type: 'card', cardId: card.id, start: { x: e.clientX, y: e.clientY }, origin: posOf(card.id), moved: false };
+  const [zoom, setZoom] = useState(1);
+  const view = useRef<{ zoom: number; scroll: Point | null }>({ zoom: 1, scroll: null });
+
+  useEffect(() => {
+    try {
+      const z = Number(window.localStorage.getItem(ZOOM_KEY));
+      if (z >= MIN_ZOOM && z <= MAX_ZOOM) { view.current.zoom = z; setZoom(z); }
+    } catch { /* default zoom, which is fine */ }
+  }, []);
+
+  useLayoutEffect(() => {
+    const el = scroller.current;
+    const s = view.current.scroll;
+    view.current.scroll = null;
+    if (el && s) { el.scrollLeft = s.x; el.scrollTop = s.y; }
+  }, [zoom]);
+
+  /** Zoom to z keeping the board point at the view point (clientX/Y) still. */
+  const zoomAbout = (z: number, clientX: number, clientY: number) => {
+    const el = scroller.current;
+    if (!el) return;
+    const next = clampZoom(z);
+    const was = view.current.zoom;
+    if (next === was) return;
+    const box = el.getBoundingClientRect();
+    const fx = clientX - box.left;
+    const fy = clientY - box.top;
+    const scroll = view.current.scroll ?? { x: el.scrollLeft, y: el.scrollTop };
+    const at = { x: (scroll.x + fx) / was, y: (scroll.y + fy) / was };
+    view.current = { zoom: next, scroll: { x: Math.max(0, at.x * next - fx), y: Math.max(0, at.y * next - fy) } };
+    setZoom(next);
+    try { window.localStorage.setItem(ZOOM_KEY, String(next)); } catch { /* not kept */ }
   };
 
-  const cardMove = (e: PointerEvent<HTMLDivElement>) => {
+  const stepZoom = (dir: 1 | -1) => {
+    const el = scroller.current;
+    if (!el) return;
+    const z = view.current.zoom;
+    const next = dir > 0 ? ZOOMS.find(v => v > z + 0.001) : [...ZOOMS].reverse().find(v => v < z - 0.001);
+    if (next == null) return;
+    const box = el.getBoundingClientRect();
+    zoomAbout(next, box.left + box.width / 2, box.top + box.height / 2);
+  };
+
+  // A trackpad pinch arrives as a wheel event with Ctrl held (as does Ctrl or
+  // ⌘ with a mouse wheel); two fingers on a touch screen arrive as touches.
+  // Both are taken from the browser, which would otherwise zoom the page.
+  const zoomAboutRef = useRef(zoomAbout);
+  zoomAboutRef.current = zoomAbout;
+  useEffect(() => {
+    const el = scroller.current;
+    if (!el) return;
+    const onWheel = (e: WheelEvent) => {
+      if (!e.ctrlKey && !e.metaKey) return;
+      e.preventDefault();
+      zoomAboutRef.current(view.current.zoom * Math.exp(-e.deltaY * 0.01), e.clientX, e.clientY);
+    };
+    let pinch: { dist: number; zoom: number } | null = null;
+    const spread = (t: TouchList) => Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY);
+    // A second finger turns a press that has not yet moved a card into a
+    // pinch; a card already on the move keeps going.
+    const onTouchStart = (e: TouchEvent) => {
+      if (e.touches.length !== 2 || drag.current?.moved) return;
+      drag.current = null;
+      pinch = { dist: spread(e.touches), zoom: view.current.zoom };
+    };
+    const onTouchMove = (e: TouchEvent) => {
+      if (!pinch || e.touches.length !== 2) return;
+      e.preventDefault();
+      const [a, b] = [e.touches[0], e.touches[1]];
+      zoomAboutRef.current(pinch.zoom * (spread(e.touches) / pinch.dist), (a.clientX + b.clientX) / 2, (a.clientY + b.clientY) / 2);
+    };
+    const onTouchEnd = (e: TouchEvent) => { if (e.touches.length < 2) pinch = null; };
+    el.addEventListener('wheel', onWheel, { passive: false });
+    el.addEventListener('touchstart', onTouchStart, { passive: true });
+    el.addEventListener('touchmove', onTouchMove, { passive: false });
+    el.addEventListener('touchend', onTouchEnd);
+    el.addEventListener('touchcancel', onTouchEnd);
+    return () => {
+      el.removeEventListener('wheel', onWheel);
+      el.removeEventListener('touchstart', onTouchStart);
+      el.removeEventListener('touchmove', onTouchMove);
+      el.removeEventListener('touchend', onTouchEnd);
+      el.removeEventListener('touchcancel', onTouchEnd);
+    };
+  }, []);
+
+  // ── Carrying cards and groups ───────────────────────────────────────────
+
+  const scrollNow = (): Point => ({ x: scroller.current?.scrollLeft ?? 0, y: scroller.current?.scrollTop ?? 0 });
+
+  /** The pointer's travel since the drag began, in board units, counting any
+   *  scrolling of the board under it. */
+  const travel = (d: Drag, clientX: number, clientY: number): Point => {
+    const s = scrollNow();
+    return {
+      x: (clientX - d.start.x + s.x - d.scroll0.x) / zoom,
+      y: (clientY - d.start.y + s.y - d.scroll0.y) / zoom,
+    };
+  };
+
+  /** Show the carried card or group where the pointer has taken it. */
+  const carry = (clientX: number, clientY: number) => {
     const d = drag.current;
-    if (!d || d.type !== 'card') return;
-    const dx = e.clientX - d.start.x;
-    const dy = e.clientY - d.start.y;
-    if (!d.moved && Math.hypot(dx, dy) < DRAG_THRESHOLD) return;
-    if (!d.moved) { d.moved = true; setDraggingId(d.cardId); }
-    setLive({ cards: { [d.cardId]: clampPoint({ x: d.origin.x + dx, y: d.origin.y + dy }) } });
-  };
-
-  const cardUp = (e: PointerEvent<HTMLDivElement>, card: BoardCard) => {
-    const d = drag.current;
-    drag.current = null;
-    if (!d || d.type !== 'card') return;
-    if (!d.moved) {
-      if (card.note) onOpenNote(card.note);
-      return;
-    }
-    const p = clampPoint({ x: d.origin.x + e.clientX - d.start.x, y: d.origin.y + e.clientY - d.start.y });
-    reconcile(new Map([[d.cardId, p]]), groups);
-    setLive(null);
-    setDraggingId(null);
-  };
-
-  // ── Groups ──────────────────────────────────────────────────────────────
-
-  const groupDown = (e: PointerEvent<HTMLDivElement>, g: BoardGroup, type: 'group' | 'resize') => {
-    if (e.button !== 0 || (type === 'group' && fromControl(e))) return;
-    e.stopPropagation();
-    e.currentTarget.setPointerCapture(e.pointerId);
-    const origin = { x: g.x, y: g.y, w: g.w, h: g.h };
-    const start = { x: e.clientX, y: e.clientY };
-    drag.current = type === 'group'
-      ? {
-          type,
-          groupId: g.id,
-          start,
-          origin,
-          members: cards.filter(c => places.get(c.id)?.groupId === g.id).map(c => ({ id: c.id, origin: posOf(c.id) })),
-          moved: false,
-        }
-      : { type, groupId: g.id, start, origin, moved: false };
-  };
-
-  const groupMove = (e: PointerEvent<HTMLDivElement>) => {
-    const d = drag.current;
-    if (!d || d.type === 'card') return;
-    const dx = e.clientX - d.start.x;
-    const dy = e.clientY - d.start.y;
-    if (!d.moved && Math.hypot(dx, dy) < DRAG_THRESHOLD) return;
-    if (!d.moved) { d.moved = true; setDraggingId(`g:${d.groupId}`); }
-    if (d.type === 'group') {
+    if (!d) return;
+    const { x: dx, y: dy } = travel(d, clientX, clientY);
+    if (!d.moved && Math.hypot(dx * zoom, dy * zoom) < DRAG_THRESHOLD) return;
+    if (!d.moved) { d.moved = true; setDraggingId(d.type === 'card' ? d.cardId : `g:${d.groupId}`); }
+    if (d.type === 'card') {
+      setLive({ cards: { [d.cardId]: clampPoint({ x: d.origin.x + dx, y: d.origin.y + dy }) } });
+    } else if (d.type === 'group') {
       const x = Math.max(0, Math.round(d.origin.x + dx));
       const y = Math.max(0, Math.round(d.origin.y + dy));
       const sx = x - d.origin.x;
@@ -326,12 +412,118 @@ export default function BookBoard(props: {
         },
       });
     }
+    lastPointer.current = { x: clientX, y: clientY };
+    if (edgeFrame.current == null) edgeFrame.current = requestAnimationFrame(() => edgeTickRef.current());
+  };
+
+  // Scrolling under a carried card held near the board's edge: one step a
+  // frame, the card moved with the board, for as long as the pointer stays
+  // at the edge and there is board left to scroll to.
+  const lastPointer = useRef<Point | null>(null);
+  const edgeFrame = useRef<number | null>(null);
+  const edgeTick = () => {
+    edgeFrame.current = null;
+    const el = scroller.current;
+    const p = lastPointer.current;
+    if (!el || !p || !drag.current?.moved) return;
+    const box = el.getBoundingClientRect();
+    const vx = edgeSpeed(p.x, box.left, box.right);
+    const vy = edgeSpeed(p.y, box.top, box.bottom);
+    if (!vx && !vy) return;
+    const before = scrollNow();
+    el.scrollLeft = before.x + vx;
+    el.scrollTop = before.y + vy;
+    const after = scrollNow();
+    if (after.x === before.x && after.y === before.y) return;
+    carry(p.x, p.y);
+  };
+  const edgeTickRef = useRef(edgeTick);
+  edgeTickRef.current = edgeTick;
+
+  const endCarry = () => {
+    if (edgeFrame.current != null) cancelAnimationFrame(edgeFrame.current);
+    edgeFrame.current = null;
+    lastPointer.current = null;
+  };
+  useEffect(() => () => { if (edgeFrame.current != null) cancelAnimationFrame(edgeFrame.current); }, []);
+
+  // ── Cards ───────────────────────────────────────────────────────────────
+
+  const cardDown = (e: PointerEvent<HTMLDivElement>, card: BoardCard) => {
+    if (e.button !== 0 || fromControl(e)) return;
+    e.currentTarget.setPointerCapture(e.pointerId);
+    drag.current = {
+      type: 'card',
+      cardId: card.id,
+      start: { x: e.clientX, y: e.clientY },
+      scroll0: scrollNow(),
+      origin: posOf(card.id),
+      moved: false,
+    };
+  };
+
+  const cardMove = (e: PointerEvent<HTMLDivElement>) => {
+    if (drag.current?.type === 'card') carry(e.clientX, e.clientY);
+  };
+
+  const cardUp = (e: PointerEvent<HTMLDivElement>, card: BoardCard) => {
+    const d = drag.current;
+    endCarry();
+    if (!d || d.type !== 'card') { drag.current = null; return; }
+    const { x: dx, y: dy } = travel(d, e.clientX, e.clientY);
+    drag.current = null;
+    if (!d.moved) {
+      if (card.note) onOpenNote(card.note);
+      return;
+    }
+    reconcile(new Map([[d.cardId, clampPoint({ x: d.origin.x + dx, y: d.origin.y + dy })]]), groups);
+    setLive(null);
+    setDraggingId(null);
+  };
+
+  const cardCancel = () => {
+    endCarry();
+    drag.current = null;
+    setLive(null);
+    setDraggingId(null);
+  };
+
+  // ── Groups ──────────────────────────────────────────────────────────────
+
+  const groupDown = (e: PointerEvent<HTMLDivElement>, g: BoardGroup, type: 'group' | 'resize') => {
+    if (e.button !== 0 || (type === 'group' && fromControl(e))) return;
+    e.stopPropagation();
+    e.currentTarget.setPointerCapture(e.pointerId);
+    const origin = { x: g.x, y: g.y, w: g.w, h: g.h };
+    const start = { x: e.clientX, y: e.clientY };
+    const scroll0 = scrollNow();
+    drag.current = type === 'group'
+      ? {
+          type,
+          groupId: g.id,
+          start,
+          scroll0,
+          origin,
+          members: cards.filter(c => places.get(c.id)?.groupId === g.id).map(c => ({ id: c.id, origin: posOf(c.id) })),
+          moved: false,
+        }
+      : { type, groupId: g.id, start, scroll0, origin, moved: false };
+  };
+
+  const groupMove = (e: PointerEvent<HTMLDivElement>) => {
+    const d = drag.current;
+    if (d && d.type !== 'card') carry(e.clientX, e.clientY);
   };
 
   const groupUp = () => {
     const d = drag.current;
     drag.current = null;
-    if (!d || d.type === 'card' || !d.moved || !live?.group) return;
+    endCarry();
+    if (!d || d.type === 'card' || !d.moved || !live?.group) {
+      setLive(null);
+      setDraggingId(null);
+      return;
+    }
     const r = live.group;
     const fields = d.type === 'group' ? { x: r.x, y: r.y } : { w: r.w, h: r.h };
     const nextGroups = groups.map(g => (g.id === d.groupId ? { ...g, ...fields } : g));
@@ -350,9 +542,9 @@ export default function BookBoard(props: {
   const newGroup = async () => {
     const w = CARD_W * 2 + 64;
     const h = CARD_H + 96;
-    const view = scroller.current;
-    const left = (view?.scrollLeft ?? 0) + PAD;
-    const top = (view?.scrollTop ?? 0) + PAD;
+    const el = scroller.current;
+    const left = (el?.scrollLeft ?? 0) / zoom + PAD;
+    const top = (el?.scrollTop ?? 0) / zoom + PAD;
     const taken: Rect[] = [
       ...groups.map(g => ({ x: g.x, y: g.y, w: g.w, h: g.h })),
       ...cards.map(c => ({ ...posOf(c.id), w: CARD_W, h: CARD_H })),
@@ -367,7 +559,7 @@ export default function BookBoard(props: {
     if (!spot) spot = { x: PAD, y: Math.max(PAD, ...taken.map(t => t.y + t.h)) + 48 };
 
     const color = GROUP_COLORS[groups.length % GROUP_COLORS.length];
-    const fields = { name: `Group ${groups.length + 1}`, color, x: spot.x, y: spot.y, w, h };
+    const fields = { name: `Group ${groups.length + 1}`, color, x: Math.round(spot.x), y: Math.round(spot.y), w, h };
     let made: BoardGroup | null = null;
     if (canSave) {
       made = await addBoardGroup(bookKey, fields);
@@ -418,8 +610,11 @@ export default function BookBoard(props: {
     maxX = Math.max(maxX, r.x + r.w);
     maxY = Math.max(maxY, r.y + r.h);
   }
-  const canvasW = Math.max(1100, maxX + 320);
-  const canvasH = Math.max(640, maxY + 240);
+  // While something is carried there is spare board past the last card, for
+  // the edge scroll to move into; it goes again once the card is put down.
+  const room = draggingId ? DRAG_ROOM : 0;
+  const canvasW = Math.max(1100, maxX + 320) + room;
+  const canvasH = Math.max(640, maxY + 240) + room;
 
   const groupNames = new Map(groups.map(g => [g.id, g.name]));
   const shown = visible ? cards.filter(visible) : cards;
@@ -434,9 +629,34 @@ export default function BookBoard(props: {
         >
           + Group
         </button>
-        <span className="text-[11px]" style={{ fontFamily: MONO, color: MUTED }}>
-          Drag cards to arrange them. Drop one inside a group to add it.
+        <span className="text-[11px] flex-1 min-w-0" style={{ fontFamily: MONO, color: MUTED }}>
+          Drag cards to arrange them. Drop one inside a group to add it. Pinch or Ctrl/⌘ + scroll to zoom.
         </span>
+        <div className="flex items-center gap-2">
+          <button
+            onClick={() => stepZoom(-1)}
+            disabled={zoom <= ZOOMS[0]}
+            className="w-6 h-6 rounded-full text-[15px] leading-none transition-opacity hover:opacity-80 disabled:opacity-35"
+            style={{ fontFamily: MONO, color: GOLD, border: '1px solid rgba(201,168,76,0.35)' }}
+            aria-label="Zoom out"
+            title="Zoom out"
+          >
+            −
+          </button>
+          <span className="text-[10px] w-9 text-center" style={{ fontFamily: MONO, color: MUTED }}>
+            {Math.round(zoom * 100)}%
+          </span>
+          <button
+            onClick={() => stepZoom(1)}
+            disabled={zoom >= ZOOMS[ZOOMS.length - 1]}
+            className="w-6 h-6 rounded-full text-[15px] leading-none transition-opacity hover:opacity-80 disabled:opacity-35"
+            style={{ fontFamily: MONO, color: GOLD, border: '1px solid rgba(201,168,76,0.35)' }}
+            aria-label="Zoom in"
+            title="Zoom in"
+          >
+            +
+          </button>
+        </div>
       </div>
       {!canSave && (
         <p className="text-[11px] mb-2" style={{ fontFamily: MONO, color: '#e0b070' }}>
@@ -454,11 +674,14 @@ export default function BookBoard(props: {
           background: 'rgba(0,0,0,0.18)',
         }}
       >
+        <div style={{ width: canvasW * zoom, height: canvasH * zoom, position: 'relative' }}>
         <div
           className="relative"
           style={{
             width: canvasW,
             height: canvasH,
+            transform: `scale(${zoom})`,
+            transformOrigin: 'top left',
             backgroundImage: 'radial-gradient(rgba(255,255,255,0.07) 1px, transparent 1px)',
             backgroundSize: '24px 24px',
           }}
@@ -575,7 +798,7 @@ export default function BookBoard(props: {
                 onPointerDown={e => cardDown(e, card)}
                 onPointerMove={cardMove}
                 onPointerUp={e => cardUp(e, card)}
-                onPointerCancel={() => { drag.current = null; setLive(null); setDraggingId(null); }}
+                onPointerCancel={cardCancel}
                 title={card.note ? 'Drag to move. Click to edit.' : 'Drag to move.'}
               >
                 <div className="flex justify-between items-center mb-1.5 gap-2">
@@ -721,6 +944,7 @@ export default function BookBoard(props: {
               </div>
             );
           })}
+        </div>
         </div>
       </div>
     </div>
