@@ -217,20 +217,70 @@ export default function BookBoard(props: {
     setResizing(null);
   };
 
-  const holdPan = (start: (e: PanEvent) => Drag) =>
-    Gesture.Pan()
+  /** What a gesture is on: a card, a group's header, or a group's corner. */
+  type Target = { type: Drag['type']; id: string };
+
+  const startDrag = (t: Target, e: PanEvent): Drag | null => {
+    const start = { x: e.absoluteX, y: e.absoluteY };
+    if (t.type === 'card') return { type: 'card', id: t.id, start, origin: posOf(t.id) };
+    const g = groups.find(x => x.id === t.id);
+    if (!g) return null;
+    const origin = { x: g.x, y: g.y, w: g.w, h: g.h };
+    if (t.type === 'resize') return { type: 'resize', id: g.id, start, origin };
+    return {
+      type: 'group',
+      id: g.id,
+      start,
+      origin,
+      members: cards.filter(c => places.get(c.id)?.groupId === g.id).map(c => ({ id: c.id, origin: posOf(c.id) })),
+    };
+  };
+
+  const tapOn = (t: Target) => {
+    if (t.type === 'card') {
+      const card = cards.find(c => c.id === t.id);
+      if (card?.note) onOpenNote(card.note);
+      else if (card?.connection) onOpenConnection(card.connection);
+    } else if (t.type === 'group') {
+      const g = groups.find(x => x.id === t.id);
+      if (g) openGroup(g);
+    }
+  };
+
+  // Each card and group gets its gestures once and keeps them. The gestures
+  // reach this render's functions through a ref, so a re-render in the middle
+  // of a drag (the pick-up itself causes one) never reconfigures a gesture
+  // that is running.
+  const live = useRef({ startDrag, tapOn, pickUp, follow, putDown, drop });
+  live.current = { startDrag, tapOn, pickUp, follow, putDown, drop };
+  const gestures = useRef(new Map<string, ReturnType<typeof Gesture.Exclusive> | ReturnType<typeof Gesture.Pan>>()).current;
+
+  const gestureFor = (t: Target) => {
+    const key = `${t.type}:${t.id}`;
+    const have = gestures.get(key);
+    if (have) return have;
+    const pan = Gesture.Pan()
       .runOnJS(true)
       .activateAfterLongPress(HOLD_MS)
-      .onStart(e => pickUp(start(e)))
-      .onUpdate(follow)
-      .onEnd((e, success) => (success ? putDown(e) : drop()))
-      .onFinalize(drop);
-
-  const tapThen = (fn: () => void) =>
-    Gesture.Tap()
-      .runOnJS(true)
-      .maxDuration(HOLD_MS)
-      .onEnd((_e, success) => { if (success) fn(); });
+      .onStart(e => {
+        const d = live.current.startDrag(t, e);
+        if (d) live.current.pickUp(d);
+      })
+      .onUpdate(e => live.current.follow(e))
+      .onEnd((e, success) => (success ? live.current.putDown(e) : live.current.drop()))
+      .onFinalize(() => live.current.drop());
+    const made = t.type === 'resize'
+      ? pan
+      : Gesture.Exclusive(
+          pan,
+          Gesture.Tap()
+            .runOnJS(true)
+            .maxDuration(HOLD_MS)
+            .onEnd((_e, success) => { if (success) live.current.tapOn(t); }),
+        );
+    gestures.set(key, made);
+    return made;
+  };
 
   // ── Saving ──────────────────────────────────────────────────────────────
 
@@ -390,127 +440,135 @@ export default function BookBoard(props: {
   const shown = visible ? cards.filter(visible) : cards;
   const lift = { transform: offset.getTranslateTransform() };
 
-  const renderCard = (card: BoardCard) => {
-    const p = posOf(card.id);
-    const lifted = !!moving?.ids.has(card.id);
+  /** Where a card sits, its group and the colour of its top edge. */
+  const cardLook = (card: BoardCard) => {
     const groupId = places.get(card.id)?.groupId ?? null;
     const accent = groupId ? GROUP_HEX[groups.find(g => g.id === groupId)?.color ?? 'gold'] : GOLD;
-    const open = () => {
-      if (card.note) onOpenNote(card.note);
-      else if (card.connection) onOpenConnection(card.connection);
-    };
-    const gesture = Gesture.Exclusive(
-      holdPan(e => ({ type: 'card', id: card.id, start: { x: e.absoluteX, y: e.absoluteY }, origin: posOf(card.id) })),
-      tapThen(open),
-    );
+    return { p: posOf(card.id), groupId, accent };
+  };
+
+  const cardFace = (card: BoardCard, groupId: string | null) => {
     const links = card.note ? linksByNote.get(card.note.id) ?? [] : [];
     return (
-      <GestureDetector key={card.id} gesture={gesture}>
+      <>
+        <View style={styles.cardMeta}>
+          <Text style={styles.cardKind} numberOfLines={1}>
+            {CARD_KIND_LABEL[card.kind].toUpperCase()}
+            {groupId && groupNames.get(groupId) ? (
+              <Text style={{ color: MUTED }}> · {groupNames.get(groupId)}</Text>
+            ) : null}
+          </Text>
+          {card.note?.page != null ? <Text style={styles.cardPage}>p. {card.note.page}</Text> : null}
+        </View>
+
+        {card.note ? (
+          <>
+            {card.note.body ? (
+              card.note.kind === 'quote' ? (
+                <View style={styles.quoteRule}>
+                  <Text style={styles.quoteText} numberOfLines={allBooks ? 4 : 5}>{card.note.body}</Text>
+                </View>
+              ) : (
+                <Text style={styles.bodyText} numberOfLines={allBooks ? 4 : 5}>{card.note.body}</Text>
+              )
+            ) : (
+              <Text style={styles.emptyBody}>No words yet</Text>
+            )}
+            <View style={{ flex: 1 }} />
+            {allBooks ? (
+              <Text style={styles.bookLine} numberOfLines={1}>
+                {card.note.book_title}
+                {links.length > 0 ? <Text style={{ color: GOLD }}> · ↳ {links.length}</Text> : null}
+              </Text>
+            ) : links.length > 0 ? (
+              <View style={styles.pills}>
+                {links.slice(0, 2).map(c => (
+                  <Text key={c.id} style={styles.pill} numberOfLines={1}>↳ {otherSide(c, bookKey).title}</Text>
+                ))}
+              </View>
+            ) : null}
+          </>
+        ) : null}
+
+        {card.connection ? (() => {
+          const c = card.connection;
+          const fromHere = c.from_book_key === bookKey;
+          const other = otherSide(c, bookKey);
+          return (
+            <>
+              {allBooks ? (
+                <>
+                  <Text style={styles.connTitle} numberOfLines={1}>{c.from_book_title}</Text>
+                  <Text style={styles.connTitle} numberOfLines={1}>↳ {c.to_book_title}</Text>
+                </>
+              ) : (
+                <Text style={styles.connTitle} numberOfLines={1}>↳ {other.title}</Text>
+              )}
+              {c.note ? (
+                <Text style={styles.connNote} numberOfLines={2}>
+                  {allBooks ? 'Your ' : fromHere ? 'From your ' : `From ${other.title}, your `}
+                  {c.note.kind}
+                  {c.note.page != null ? ` on p. ${c.note.page}` : ''}
+                  {c.note.body ? `: ${c.note.body}` : ''}
+                </Text>
+              ) : null}
+              {c.comment ? (
+                <Text style={styles.connComment} numberOfLines={c.note ? (allBooks ? 1 : 2) : allBooks ? 3 : 4}>
+                  {c.comment}
+                </Text>
+              ) : null}
+            </>
+          );
+        })() : null}
+      </>
+    );
+  };
+
+  // A card picked up on its own is drawn by the lifted copy below, on top of
+  // the board, while the card itself stays where it is with nothing showing.
+  // Raising the card itself (zIndex) would move its view to the end of the
+  // board, and on iOS a view that moves while a finger is on it loses the
+  // touch, which ended every drag the moment it began.
+  const alone = moving && !moving.groupId ? cards.find(c => moving.ids.has(c.id)) ?? null : null;
+
+  const renderCard = (card: BoardCard) => {
+    const { p, groupId, accent } = cardLook(card);
+    const withGroup = !!moving?.groupId && moving.ids.has(card.id);
+    return (
+      <GestureDetector key={card.id} gesture={gestureFor({ type: 'card', id: card.id })}>
         <Animated.View
           style={[
             styles.card,
             { left: p.x, top: p.y, borderTopColor: accent },
-            lifted && styles.cardLifted,
-            lifted && lift,
+            alone?.id === card.id && styles.cardHidden,
+            withGroup && lift,
           ]}
           accessible
           accessibilityRole="button"
           accessibilityLabel={`${CARD_KIND_LABEL[card.kind]}. Tap to open, hold to move.`}
         >
-          <View style={styles.cardMeta}>
-            <Text style={styles.cardKind} numberOfLines={1}>
-              {CARD_KIND_LABEL[card.kind].toUpperCase()}
-              {groupId && groupNames.get(groupId) ? (
-                <Text style={{ color: MUTED }}> · {groupNames.get(groupId)}</Text>
-              ) : null}
-            </Text>
-            {card.note?.page != null ? <Text style={styles.cardPage}>p. {card.note.page}</Text> : null}
-          </View>
-
-          {card.note ? (
-            <>
-              {card.note.body ? (
-                card.note.kind === 'quote' ? (
-                  <View style={styles.quoteRule}>
-                    <Text style={styles.quoteText} numberOfLines={allBooks ? 4 : 5}>{card.note.body}</Text>
-                  </View>
-                ) : (
-                  <Text style={styles.bodyText} numberOfLines={allBooks ? 4 : 5}>{card.note.body}</Text>
-                )
-              ) : (
-                <Text style={styles.emptyBody}>No words yet</Text>
-              )}
-              <View style={{ flex: 1 }} />
-              {allBooks ? (
-                <Text style={styles.bookLine} numberOfLines={1}>
-                  {card.note.book_title}
-                  {links.length > 0 ? <Text style={{ color: GOLD }}> · ↳ {links.length}</Text> : null}
-                </Text>
-              ) : links.length > 0 ? (
-                <View style={styles.pills}>
-                  {links.slice(0, 2).map(c => (
-                    <Text key={c.id} style={styles.pill} numberOfLines={1}>↳ {otherSide(c, bookKey).title}</Text>
-                  ))}
-                </View>
-              ) : null}
-            </>
-          ) : null}
-
-          {card.connection ? (() => {
-            const c = card.connection;
-            const fromHere = c.from_book_key === bookKey;
-            const other = otherSide(c, bookKey);
-            return (
-              <>
-                {allBooks ? (
-                  <>
-                    <Text style={styles.connTitle} numberOfLines={1}>{c.from_book_title}</Text>
-                    <Text style={styles.connTitle} numberOfLines={1}>↳ {c.to_book_title}</Text>
-                  </>
-                ) : (
-                  <Text style={styles.connTitle} numberOfLines={1}>↳ {other.title}</Text>
-                )}
-                {c.note ? (
-                  <Text style={styles.connNote} numberOfLines={2}>
-                    {allBooks ? 'Your ' : fromHere ? 'From your ' : `From ${other.title}, your `}
-                    {c.note.kind}
-                    {c.note.page != null ? ` on p. ${c.note.page}` : ''}
-                    {c.note.body ? `: ${c.note.body}` : ''}
-                  </Text>
-                ) : null}
-                {c.comment ? (
-                  <Text style={styles.connComment} numberOfLines={c.note ? (allBooks ? 1 : 2) : allBooks ? 3 : 4}>
-                    {c.comment}
-                  </Text>
-                ) : null}
-              </>
-            );
-          })() : null}
+          {cardFace(card, groupId)}
         </Animated.View>
       </GestureDetector>
+    );
+  };
+
+  const renderLifted = (card: BoardCard) => {
+    const { p, groupId, accent } = cardLook(card);
+    return (
+      <Animated.View
+        key="lifted"
+        pointerEvents="none"
+        style={[styles.card, { left: p.x, top: p.y, borderTopColor: accent }, styles.cardLifted, lift]}
+      >
+        {cardFace(card, groupId)}
+      </Animated.View>
     );
   };
 
   const renderGroup = (g: BoardGroup) => {
     const r = rectOf(g);
     const hex = GROUP_HEX[g.color] ?? GOLD;
-    const lifted = moving?.groupId === g.id || resizing?.id === g.id;
-    const move = Gesture.Exclusive(
-      holdPan(e => ({
-        type: 'group',
-        id: g.id,
-        start: { x: e.absoluteX, y: e.absoluteY },
-        origin: { x: g.x, y: g.y, w: g.w, h: g.h },
-        members: cards.filter(c => places.get(c.id)?.groupId === g.id).map(c => ({ id: c.id, origin: posOf(c.id) })),
-      })),
-      tapThen(() => openGroup(g)),
-    );
-    const resize = holdPan(e => ({
-      type: 'resize',
-      id: g.id,
-      start: { x: e.absoluteX, y: e.absoluteY },
-      origin: { x: g.x, y: g.y, w: g.w, h: g.h },
-    }));
     return (
       <Animated.View
         key={g.id}
@@ -521,21 +579,20 @@ export default function BookBoard(props: {
             top: r.y,
             width: r.w,
             height: r.h,
-            zIndex: lifted ? 40 : 1,
             backgroundColor: `${hex}14`,
             borderColor: `${hex}88`,
           },
           moving?.groupId === g.id && lift,
         ]}
       >
-        <GestureDetector gesture={move}>
+        <GestureDetector gesture={gestureFor({ type: 'group', id: g.id })}>
           <View style={styles.groupHeader} accessible accessibilityRole="button" accessibilityLabel={`Group ${g.name}. Tap to rename, hold to move.`}>
             <View style={[styles.groupDot, { backgroundColor: hex }]} />
             <Text style={[styles.groupName, { color: hex }]} numberOfLines={1}>{g.name.toUpperCase()}</Text>
             <Text style={styles.groupCount}>{shown.filter(c => places.get(c.id)?.groupId === g.id).length}</Text>
           </View>
         </GestureDetector>
-        <GestureDetector gesture={resize}>
+        <GestureDetector gesture={gestureFor({ type: 'resize', id: g.id })}>
           <View style={styles.resizeHandle} accessibilityLabel="Hold and drag to resize the group">
             <View style={[styles.resizeMark, { borderColor: hex }]} />
           </View>
@@ -600,6 +657,7 @@ export default function BookBoard(props: {
                 )}
                 {groups.map(renderGroup)}
                 {shown.map(renderCard)}
+                {alone ? renderLifted(alone) : null}
               </View>
             </View>
           </ScrollView>
@@ -664,7 +722,7 @@ const styles = StyleSheet.create({
     borderWidth: 1, borderColor: 'rgba(255,255,255,0.07)', backgroundColor: 'rgba(0,0,0,0.18)',
   },
   empty: { position: 'absolute', width: 700, color: MUTED, fontStyle: 'italic', fontSize: 18, lineHeight: 26 },
-  group: { position: 'absolute', borderRadius: 16, borderWidth: 1, borderStyle: 'dashed' },
+  group: { position: 'absolute', zIndex: 1, borderRadius: 16, borderWidth: 1, borderStyle: 'dashed' },
   groupHeader: { height: HEADER_H, flexDirection: 'row', alignItems: 'center', gap: 8, paddingHorizontal: 12 },
   groupDot: { width: 12, height: 12, borderRadius: 6 },
   groupName: { flex: 1, fontSize: 14, fontWeight: '700', letterSpacing: 1.2 },
@@ -676,6 +734,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#16213e', borderRadius: 12, paddingHorizontal: 12, paddingVertical: 10,
     borderWidth: 1, borderColor: 'rgba(255,255,255,0.09)', borderTopWidth: 3,
   },
+  cardHidden: { opacity: 0 },
   cardLifted: {
     zIndex: 50, elevation: 8,
     shadowColor: '#000', shadowOpacity: 0.45, shadowRadius: 14, shadowOffset: { width: 0, height: 8 },
