@@ -1,13 +1,6 @@
 import type { Metadata } from 'next';
-import { JetBrains_Mono } from 'next/font/google';
+import { jetbrains } from '@/fonts/jetbrains-mono';
 import { cormorant } from '@/fonts/cormorant';
-
-const jetbrains = JetBrains_Mono({
-  subsets: ['latin'],
-  weight: ['400', '500'],
-  variable: '--font-jetbrains',
-  display: 'swap',
-});
 
 export const metadata: Metadata = {
   title: 'The Library of Arete — a living philosophical library',

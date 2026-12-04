@@ -1,5 +1,8 @@
 import type { Metadata } from 'next';
-import { Fraunces, Newsreader, IBM_Plex_Mono, IBM_Plex_Sans } from 'next/font/google';
+import { fraunces } from '@/fonts/fraunces';
+import { newsreader } from '@/fonts/newsreader';
+import { plexMono } from '@/fonts/ibm-plex-mono';
+import { plexSans } from '@/fonts/ibm-plex-sans';
 
 /**
  * The four families for Perspectives, loaded once for this route segment and
@@ -8,38 +11,11 @@ import { Fraunces, Newsreader, IBM_Plex_Mono, IBM_Plex_Sans } from 'next/font/go
  * the other was recorded (IBM Plex Mono).
  */
 
-// Display. The WONK/SOFT/opsz axes are used directly in perspectives.css, so
-// they must be requested here beyond the default weight axis.
-const fraunces = Fraunces({
-  subsets: ['latin'],
-  axes: ['SOFT', 'WONK', 'opsz'],
-  variable: '--font-fraunces',
-  display: 'swap',
-});
-
-// The notebook: a reading serif, because the father composed his words.
-const newsreader = Newsreader({
-  subsets: ['latin'],
-  style: ['normal', 'italic'],
-  variable: '--font-newsreader',
-  display: 'swap',
-});
-
-// The tapes: transcript type, because a machine captured his.
-const plexMono = IBM_Plex_Mono({
-  subsets: ['latin'],
-  weight: ['300', '400'],
-  variable: '--font-plex-mono',
-  display: 'swap',
-});
-
-// Dates, refs, labels: utility only.
-const plexSans = IBM_Plex_Sans({
-  subsets: ['latin'],
-  weight: ['400', '600'],
-  variable: '--font-plex-sans',
-  display: 'swap',
-});
+// Fraunces is the display face; its WONK/SOFT/opsz axes are used directly in
+// perspectives.css, so the font file carries them beyond the weight axis.
+// Newsreader is the notebook: a reading serif, because the father composed his words.
+// IBM Plex Mono is the tapes: transcript type, because a machine captured his.
+// IBM Plex Sans is for dates, refs and labels: utility only.
 
 export const metadata: Metadata = {
   title: 'Perspectives — Arete Academy',
