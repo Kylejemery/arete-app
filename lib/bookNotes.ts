@@ -64,6 +64,21 @@ export function bookKey(book: { id?: unknown; title?: unknown; author?: unknown 
   return `t:${norm(book.title)}|${norm(book.author)}`
 }
 
+/**
+ * The list without one book. Finished books saved before Dec 2026 carry no id,
+ * so matching on id alone removes every id-less book at once. Match on the
+ * book's key and finish date instead, and drop only the first match.
+ */
+export function withoutBook<T extends { id?: unknown; title?: unknown; author?: unknown; dateFinished?: unknown }>(
+  list: T[],
+  book: T,
+): T[] {
+  const key = bookKey(book)
+  const date = String(book.dateFinished ?? '')
+  const i = list.findIndex(b => bookKey(b) === key && String(b.dateFinished ?? '') === date)
+  return i === -1 ? list : [...list.slice(0, i), ...list.slice(i + 1)]
+}
+
 async function getUserId(): Promise<string | null> {
   try {
     const { data: { user } } = await supabase.auth.getUser()
