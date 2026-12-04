@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { getUserSettings, getReadingData, upsertReadingData } from '@/lib/db';
 import { supabase } from '@/lib/supabase';
+import { bookHref, bookKey, getBookNoteCounts } from '@/lib/bookNotes';
 import TimerOrbit from '@/components/TimerOrbit';
 import GlassCard from '@/components/GlassCard';
 import ChapterRule from '@/components/ChapterRule';
@@ -104,6 +105,8 @@ export default function FocusPage() {
   const [editStartPage, setEditStartPage] = useState('');
   const [editEndPage, setEditEndPage] = useState('');
   const readingTimerRef = useRef<NodeJS.Timeout | null>(null);
+  // Notes kept on each book's own page (/focus/book), keyed by bookKey().
+  const [noteCounts, setNoteCounts] = useState<Record<string, number>>({});
 
   // Saved lengths, once on mount (the timer is never running at mount).
   useEffect(() => {
@@ -120,6 +123,7 @@ export default function FocusPage() {
       if (!settings?.user_name) { router.replace('/setup'); return; }
       setCurrentBooks((readingData?.current_books || []) as Book[]);
       setReadingSessions((readingData?.reading_sessions || []) as ReadingSession[]);
+      getBookNoteCounts().then(setNoteCounts).catch(() => {});
     }
     load();
   }, [router]);
@@ -735,6 +739,14 @@ export default function FocusPage() {
                     )}
                     {!isReadingRunning && (
                       <div className="flex gap-3 flex-shrink-0" onClick={e => e.stopPropagation()}>
+                        <span
+                          onClick={() => router.push(bookHref({ key: bookKey(book), title: book.title, author: book.author }))}
+                          className="text-[10px] tracking-[1px] uppercase cursor-pointer transition-opacity hover:opacity-70"
+                          style={{ fontFamily: 'var(--font-mono, monospace)', color: '#c9a84c' }}
+                          title={`Notes for ${book.title}`}
+                        >
+                          Notes{noteCounts[bookKey(book)] ? ` · ${noteCounts[bookKey(book)]}` : ''}
+                        </span>
                         <span
                           onClick={() => finishBook(book.id)}
                           className="text-[10px] tracking-[1px] uppercase cursor-pointer transition-opacity hover:opacity-70"

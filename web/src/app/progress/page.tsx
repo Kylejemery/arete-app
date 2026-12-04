@@ -3,7 +3,9 @@
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { getUserSettings, hasCheckInToday, getReadingData, getCalendarData, getJournalEntries, checkAndResetStreakIfMissed } from '@/lib/db';
+import Link from 'next/link';
 import { supabase } from '@/lib/supabase';
+import { bookHref, bookKey } from '@/lib/bookNotes';
 import PageHeader from '@/components/PageHeader';
 import EnchiridionCard from '@/components/EnchiridionCard';
 
@@ -276,13 +278,18 @@ export default function ProgressPage() {
               <h3 className="text-arete-gold font-semibold mb-3">Currently Reading</h3>
               <div className="space-y-2">
                 {currentBooks.map((book, i) => (
-                  <div key={i} className="flex items-center justify-between">
+                  <Link
+                    key={i}
+                    href={bookHref({ key: bookKey(book), title: book.title, author: book.author })}
+                    className="flex items-center justify-between transition-opacity hover:opacity-80"
+                    title={`Notes for ${book.title}`}
+                  >
                     <div>
                       <p className="text-arete-text text-sm font-medium">{book.title}</p>
                       <p className="text-arete-muted text-xs">by {book.author}</p>
                     </div>
                     <p className="text-arete-gold text-sm">p. {book.currentPage || 0}</p>
-                  </div>
+                  </Link>
                 ))}
               </div>
             </div>
@@ -294,13 +301,18 @@ export default function ProgressPage() {
               <h3 className="text-arete-gold font-semibold mb-3">Books Finished</h3>
               <div className="space-y-2">
                 {booksRead.map((book, i) => (
-                  <div key={i} className="flex items-center justify-between">
+                  <Link
+                    key={i}
+                    href={bookHref({ key: bookKey(book), title: book.title, author: book.author })}
+                    className="flex items-center justify-between transition-opacity hover:opacity-80"
+                    title={`Notes for ${book.title}`}
+                  >
                     <div>
                       <p className="text-arete-text text-sm font-medium">{book.title}</p>
                       <p className="text-arete-muted text-xs">by {book.author}</p>
                     </div>
                     {book.dateFinished && <p className="text-arete-muted text-xs">{book.dateFinished}</p>}
-                  </div>
+                  </Link>
                 ))}
               </div>
             </div>
