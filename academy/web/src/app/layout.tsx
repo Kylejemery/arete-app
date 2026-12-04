@@ -1,18 +1,7 @@
 ﻿import type { Metadata } from 'next'
-import { Playfair_Display, Inter } from 'next/font/google'
+import { playfair } from '@/fonts/playfair-display'
+import { inter } from '@/fonts/inter'
 import './globals.css'
-
-const playfair = Playfair_Display({
-  subsets: ['latin'],
-  variable: '--font-playfair',
-  display: 'swap',
-})
-
-const inter = Inter({
-  subsets: ['latin'],
-  variable: '--font-inter',
-  display: 'swap',
-})
 
 // Site-wide defaults only. A page that sets no openGraph inherits this block
 // whole, so a title, description or url here would make every page share as
