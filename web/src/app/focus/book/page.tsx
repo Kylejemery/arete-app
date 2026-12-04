@@ -440,13 +440,22 @@ function BookPage() {
     <div className="min-h-screen pb-8">
       {/* ── Header ──────────────────────────────────────────────── */}
       <div className="px-5 pt-3 pb-5">
-        <Link
-          href="/focus"
-          className="inline-block text-[10px] tracking-[1.4px] uppercase mb-3 transition-opacity hover:opacity-70"
-          style={kicker(MUTED)}
-        >
-          ‹ Focus
-        </Link>
+        <div className="flex justify-between items-center mb-3">
+          <Link
+            href="/focus"
+            className="text-[10px] tracking-[1.4px] uppercase transition-opacity hover:opacity-70"
+            style={kicker(MUTED)}
+          >
+            ‹ Focus
+          </Link>
+          <Link
+            href="/focus/notes"
+            className="text-[10px] tracking-[1.4px] uppercase transition-opacity hover:opacity-70"
+            style={kicker()}
+          >
+            All notes ›
+          </Link>
+        </div>
         <div className="text-[10px] tracking-[1.8px] uppercase mb-1" style={kicker()}>
           {thisBook.status === 'finished' ? 'Finished' : 'Reading'}
         </div>

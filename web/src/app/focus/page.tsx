@@ -645,13 +645,23 @@ export default function FocusPage() {
               >
                 Currently Reading
               </span>
-              <button
-                onClick={() => setShowAddBook(s => !s)}
-                className="text-[10px] tracking-[1px] uppercase transition-opacity hover:opacity-70"
-                style={{ fontFamily: 'var(--font-mono, monospace)', color: '#c9a84c' }}
-              >
-                + Add Book
-              </button>
+              <div className="flex items-center gap-4">
+                <button
+                  onClick={() => router.push('/focus/notes')}
+                  className="text-[10px] tracking-[1px] uppercase transition-opacity hover:opacity-70"
+                  style={{ fontFamily: 'var(--font-mono, monospace)', color: '#c9a84c' }}
+                  title="Every note card, across all your books"
+                >
+                  All notes
+                </button>
+                <button
+                  onClick={() => setShowAddBook(s => !s)}
+                  className="text-[10px] tracking-[1px] uppercase transition-opacity hover:opacity-70"
+                  style={{ fontFamily: 'var(--font-mono, monospace)', color: '#c9a84c' }}
+                >
+                  + Add Book
+                </button>
+              </div>
             </div>
 
             {showAddBook && (

@@ -25,6 +25,10 @@ import {
  * A card that has never been moved is laid out in a column by kind, below
  * everything that has; the first move on the board fixes those in place too,
  * so later moves never shuffle them.
+ *
+ * With allBooks set, the same board holds the cards of every book (the web
+ * notes page, /focus/notes): each card names its book, and the board's places
+ * and groups are kept under ALL_BOOKS_KEY rather than a book's key.
  */
 
 export const CARD_W = 240;
@@ -165,10 +169,15 @@ export default function BookBoard(props: {
   onRemoveConnection: (c: BookConnection) => void;
   hrefFor: (other: { key: string; title: string }) => string;
   onError: (msg: string) => void;
+  /** Cards from every book: each card names its book. */
+  allBooks?: boolean;
+  /** Cards to draw. The rest keep their places but are hidden, so a filter
+   *  never moves anything. */
+  visible?: (card: BoardCard) => boolean;
 }) {
   const {
     bookKey, notes, connections, groups, items, setGroups, setItems, canSave,
-    editingNoteId, onOpenNote, onRemoveConnection, hrefFor, onError,
+    editingNoteId, onOpenNote, onRemoveConnection, hrefFor, onError, allBooks = false, visible,
   } = props;
 
   const cards = useMemo(() => boardCards(notes, connections), [notes, connections]);
@@ -413,6 +422,7 @@ export default function BookBoard(props: {
   const canvasH = Math.max(640, maxY + 240);
 
   const groupNames = new Map(groups.map(g => [g.id, g.name]));
+  const shown = visible ? cards.filter(visible) : cards;
 
   return (
     <div>
@@ -453,9 +463,13 @@ export default function BookBoard(props: {
             backgroundSize: '24px 24px',
           }}
         >
-          {cards.length === 0 && groups.length === 0 && (
+          {shown.length === 0 && groups.length === 0 && (
             <p className="absolute text-[13px] italic" style={{ left: PAD, top: PAD, fontFamily: SERIF, color: MUTED }}>
-              Nothing on the board yet. Add a quote, an idea or a page above, and it lands here as a card.
+              {cards.length > 0
+                ? 'No cards match these filters.'
+                : allBooks
+                  ? 'No notes yet. Open a book from Focus and keep a quote, an idea or a page, and it shows up here.'
+                  : 'Nothing on the board yet. Add a quote, an idea or a page above, and it lands here as a card.'}
             </p>
           )}
 
@@ -503,7 +517,7 @@ export default function BookBoard(props: {
                     aria-label="Group name"
                   />
                   <span className="text-[10px]" style={{ fontFamily: MONO, color: MUTED }}>
-                    {cards.filter(c => places.get(c.id)?.groupId === g.id).length}
+                    {shown.filter(c => places.get(c.id)?.groupId === g.id).length}
                   </span>
                   <button
                     onClick={() => removeGroup(g)}
@@ -535,7 +549,7 @@ export default function BookBoard(props: {
           })}
 
           {/* ── Cards ─────────────────────────────────────────────── */}
-          {cards.map(card => {
+          {shown.map(card => {
             const p = posOf(card.id);
             const lifted = draggingId === card.id;
             const editing = !!card.note && card.note.id === editingNoteId;
@@ -595,19 +609,31 @@ export default function BookBoard(props: {
                       card.note.kind === 'quote' ? (
                         <p
                           className="text-[14px] italic leading-snug pl-2 whitespace-pre-wrap"
-                          style={{ ...clamp(5), fontFamily: SERIF, color: '#e0d5b5', borderLeft: `2px solid ${GOLD}` }}
+                          style={{ ...clamp(allBooks ? 4 : 5), fontFamily: SERIF, color: '#e0d5b5', borderLeft: `2px solid ${GOLD}` }}
                         >
                           {card.note.body}
                         </p>
                       ) : (
-                        <p className="text-[13px] leading-snug whitespace-pre-wrap" style={{ ...clamp(5), fontFamily: SANS, color: '#e0e0e0' }}>
+                        <p className="text-[13px] leading-snug whitespace-pre-wrap" style={{ ...clamp(allBooks ? 4 : 5), fontFamily: SANS, color: '#e0e0e0' }}>
                           {card.note.body}
                         </p>
                       )
                     ) : (
                       <p className="text-[12px] italic" style={{ fontFamily: SERIF, color: MUTED }}>No words yet</p>
                     )}
-                    {(linksByNote.get(card.note.id)?.length ?? 0) > 0 && (
+                    {allBooks ? (
+                      <Link
+                        href={hrefFor({ key: card.note.book_key, title: card.note.book_title })}
+                        className="mt-auto pt-1 text-[11px] truncate transition-opacity hover:opacity-80"
+                        style={{ fontFamily: SERIF, color: TEXT }}
+                        title={`Open ${card.note.book_title}`}
+                      >
+                        {card.note.book_title}
+                        {(linksByNote.get(card.note.id)?.length ?? 0) > 0 && (
+                          <span style={{ fontFamily: MONO, color: GOLD }}> · ↳ {linksByNote.get(card.note.id)?.length}</span>
+                        )}
+                      </Link>
+                    ) : (linksByNote.get(card.note.id)?.length ?? 0) > 0 && (
                       <div className="mt-auto pt-1 flex gap-1 overflow-hidden">
                         {(linksByNote.get(card.note.id) ?? []).slice(0, 2).map(c => {
                           const other = otherSide(c, bookKey);
@@ -627,7 +653,43 @@ export default function BookBoard(props: {
                   </>
                 )}
 
-                {card.connection && (() => {
+                {card.connection && allBooks && (() => {
+                  const c = card.connection;
+                  const from = { key: c.from_book_key, title: c.from_book_title };
+                  const to = { key: c.to_book_key, title: c.to_book_title };
+                  return (
+                    <>
+                      <Link
+                        href={hrefFor(from)}
+                        className="text-[13px] font-medium truncate transition-opacity hover:opacity-80"
+                        style={{ fontFamily: SERIF, color: TEXT }}
+                      >
+                        {from.title}
+                      </Link>
+                      <Link
+                        href={hrefFor(to)}
+                        className="text-[13px] font-medium truncate transition-opacity hover:opacity-80"
+                        style={{ fontFamily: SERIF, color: TEXT }}
+                      >
+                        ↳ {to.title}
+                      </Link>
+                      {c.note && (
+                        <p className="text-[12px] leading-snug mt-1" style={{ ...clamp(2), fontFamily: SANS, color: '#e0d5b5' }}>
+                          Your {c.note.kind}
+                          {c.note.page != null ? ` on p. ${c.note.page}` : ''}
+                          {c.note.body ? `: ${c.note.body}` : ''}
+                        </p>
+                      )}
+                      {c.comment && (
+                        <p className="text-[12px] italic leading-snug mt-1" style={{ ...clamp(c.note ? 1 : 3), fontFamily: SERIF, color: '#b8bec6' }}>
+                          {c.comment}
+                        </p>
+                      )}
+                    </>
+                  );
+                })()}
+
+                {card.connection && !allBooks && (() => {
                   const c = card.connection;
                   const other = otherSide(c, bookKey);
                   const fromHere = c.from_book_key === bookKey;

@@ -10,6 +10,10 @@ import { supabase } from '@/lib/supabase'
  * been moved, and the page lays it out by kind.
  */
 
+/** The key the all-books board (/focus/notes) keeps its places and groups under.
+ *  No book has it: a book key is a book's id, or t: and its title and author. */
+export const ALL_BOOKS_KEY = '__all__'
+
 export type GroupColor = 'gold' | 'sage' | 'blue' | 'rose' | 'slate'
 
 export const GROUP_COLORS: GroupColor[] = ['gold', 'sage', 'blue', 'rose', 'slate']
