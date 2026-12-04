@@ -1,11 +1,14 @@
 'use client';
 
-import { Suspense, useCallback, useEffect, useMemo, useState } from 'react';
+import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { supabase } from '@/lib/supabase';
 import GlassCard from '@/components/GlassCard';
 import ChapterRule from '@/components/ChapterRule';
+import BookBoard, { boardCards, CARD_KIND_LABEL, layoutCards } from '@/components/BookBoard';
+import { getBoard, type BoardGroup, type BoardItem } from '@/lib/bookBoard';
+import { downloadXlsx, type CellValue } from '@/lib/xlsx';
 import {
   addBookConnection,
   addBookNote,
@@ -32,6 +35,9 @@ import {
  */
 
 type Filter = 'all' | BookNoteKind;
+type View = 'board' | 'list';
+
+const VIEW_KEY = 'arete.bookPage.view';
 
 const GOLD = '#c9a84c';
 const MONO = 'var(--font-mono, monospace)';
@@ -91,6 +97,27 @@ function BookPage() {
   const [linkNote, setLinkNote] = useState<BookNote | null>(null);
   const [linkComment, setLinkComment] = useState('');
 
+  // Board view: where each card sits and the groups drawn around them.
+  const [view, setView] = useState<View>('board');
+  const [groups, setGroups] = useState<BoardGroup[]>([]);
+  const [items, setItems] = useState<BoardItem[]>([]);
+  const [boardOk, setBoardOk] = useState(true);
+  const panelRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    try {
+      const saved = window.localStorage.getItem(VIEW_KEY);
+      if (saved === 'board' || saved === 'list') setView(saved);
+    } catch {
+      // Storage can be blocked; the board is the default either way.
+    }
+  }, []);
+
+  const chooseView = (v: View) => {
+    setView(v);
+    try { window.localStorage.setItem(VIEW_KEY, v); } catch { /* not kept, which is fine */ }
+  };
+
   const thisBook: BookRef = useMemo(() => {
     const found = books.find(b => b.key === key);
     return found ?? { key, title: paramTitle || 'Untitled', author: paramAuthor || null, status: 'reading' };
@@ -100,10 +127,13 @@ function BookPage() {
     const { data: { user } } = await supabase.auth.getUser();
     if (!user) { router.replace('/login'); return; }
     if (!key) { setLoading(false); return; }
-    const [b, n, c] = await Promise.all([getMyBooks(), getBookNotes(key), getBookConnections(key)]);
+    const [b, n, c, board] = await Promise.all([getMyBooks(), getBookNotes(key), getBookConnections(key), getBoard(key)]);
     setBooks(b);
     setNotes(n);
     setConnections(c);
+    setGroups(board.groups);
+    setItems(board.items);
+    setBoardOk(board.ok);
     setLoading(false);
   }, [key, router]);
 
@@ -218,6 +248,70 @@ function BookPage() {
     return bookHref({ key: other.key, title: ref?.title ?? other.title, author: ref?.author });
   };
 
+  // ── Board and export ────────────────────────────────────────────────────
+
+  // In the board view the editor and the link picker open above the board,
+  // which may be scrolled well out of sight, so bring them into view.
+  useEffect(() => {
+    if (view === 'board' && (editorFor || linkOpen)) {
+      panelRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }, [view, editorFor, linkOpen]);
+
+  /** Every card as a spreadsheet row, group by group in board order, then the
+   *  cards in no group, each read top to bottom. */
+  const exportToExcel = () => {
+    const cards = boardCards(notes, connections);
+    const places = layoutCards(cards, items, groups);
+    const at = (id: string) => places.get(id) ?? { x: 0, y: 0, groupId: null };
+    const byPlace = (a: { x: number; y: number }, b: { x: number; y: number }) => a.y - b.y || a.x - b.x;
+    const orderedGroups = [...groups].sort(byPlace);
+    const groupName = new Map(groups.map(g => [g.id, g.name]));
+    const sorted = [...cards].sort((a, b) => {
+      const ga = at(a.id).groupId;
+      const gb = at(b.id).groupId;
+      const ia = ga ? orderedGroups.findIndex(g => g.id === ga) : orderedGroups.length;
+      const ib = gb ? orderedGroups.findIndex(g => g.id === gb) : orderedGroups.length;
+      return ia - ib || byPlace(at(a.id), at(b.id));
+    });
+    const day = (iso: string) => {
+      const d = new Date(iso);
+      if (Number.isNaN(d.getTime())) return '';
+      const pad = (n: number) => String(n).padStart(2, '0');
+      return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+    };
+    const rows: CellValue[][] = sorted.map(card => {
+      const gid = at(card.id).groupId;
+      const group = gid ? groupName.get(gid) ?? '' : '';
+      if (card.note) {
+        const linked = connections
+          .filter(c => c.note_id === card.note?.id)
+          .map(c => otherSide(c, key).title)
+          .join('; ');
+        return [CARD_KIND_LABEL[card.kind], group, card.note.body, card.note.page, linked, '', day(card.created_at)];
+      }
+      const c = card.connection as BookConnection;
+      const from = c.note
+        ? `${KIND_LABEL[c.note.kind]}${c.note.page != null ? `, p. ${c.note.page}` : ''}${c.note.body ? `: ${c.note.body}` : ''}`
+        : '';
+      return [CARD_KIND_LABEL[card.kind], group, c.comment ?? '', c.note?.page ?? null, otherSide(c, key).title, from, day(card.created_at)];
+    });
+    const base = `${thisBook.title} notes`.replace(/[\\/:*?"<>|]+/g, ' ').replace(/\s+/g, ' ').trim() || 'Book notes';
+    downloadXlsx(`${base}.xlsx`, {
+      name: thisBook.title,
+      columns: [
+        { header: 'Type', width: 12 },
+        { header: 'Group', width: 18, wrap: true },
+        { header: 'Text', width: 70, wrap: true },
+        { header: 'Page', width: 8 },
+        { header: 'Connected book', width: 28, wrap: true },
+        { header: 'From note', width: 40, wrap: true },
+        { header: 'Added', width: 12 },
+      ],
+      rows,
+    });
+  };
+
   // ── Render ──────────────────────────────────────────────────────────────
 
   const editor = (
@@ -297,17 +391,71 @@ function BookPage() {
     </div>
   );
 
+  const linkPicker = (
+    <div className="flex flex-col gap-2 mb-4">
+      <p className="text-[12px]" style={{ fontFamily: MONO, color: MUTED }}>
+        {linkNote
+          ? `Your ${KIND_LABEL[linkNote.kind].toLowerCase()}${linkNote.page != null ? ` on p. ${linkNote.page}` : ''}${linkNote.body ? `: ${linkNote.body.slice(0, 120)}${linkNote.body.length > 120 ? '…' : ''}` : ''}`
+          : `${thisBook.title}, to another book`}
+      </p>
+      <input
+        className="px-4 py-3 rounded-xl text-[14px] outline-none"
+        style={inputStyle}
+        placeholder="How they connect (optional)"
+        value={linkComment}
+        onChange={e => setLinkComment(e.target.value)}
+      />
+      {otherBooks.length === 0 ? (
+        <p className="text-[13px] italic py-2" style={{ fontFamily: SERIF, color: MUTED }}>
+          Add another book in Focus and it will appear here.
+        </p>
+      ) : (
+        <div className="flex flex-col gap-1.5 max-h-[320px] overflow-y-auto">
+          {otherBooks.map(b => (
+            <button
+              key={b.key}
+              onClick={() => connectTo(b)}
+              className="w-full text-left px-3 py-2.5 rounded-xl transition-colors hover:bg-white/[0.06]"
+              style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.07)' }}
+            >
+              <p className="text-[14px] font-medium truncate" style={{ fontFamily: SERIF, color: TEXT }}>{b.title}</p>
+              <p className="text-[11px]" style={{ fontFamily: MONO, color: MUTED }}>
+                {[b.author, b.status === 'finished' ? 'Finished' : 'Reading'].filter(Boolean).join(' · ')}
+              </p>
+            </button>
+          ))}
+        </div>
+      )}
+      <button
+        onClick={() => { setLinkOpen(false); setLinkNote(null); }}
+        className="self-start text-[11px] tracking-[1px] uppercase transition-opacity hover:opacity-70"
+        style={kicker(MUTED)}
+      >
+        Cancel
+      </button>
+    </div>
+  );
+
   return (
     <div className="min-h-screen pb-8">
       {/* ── Header ──────────────────────────────────────────────── */}
       <div className="px-5 pt-3 pb-5">
-        <Link
-          href="/focus"
-          className="inline-block text-[10px] tracking-[1.4px] uppercase mb-3 transition-opacity hover:opacity-70"
-          style={kicker(MUTED)}
-        >
-          ‹ Focus
-        </Link>
+        <div className="flex justify-between items-center mb-3">
+          <Link
+            href="/focus"
+            className="text-[10px] tracking-[1.4px] uppercase transition-opacity hover:opacity-70"
+            style={kicker(MUTED)}
+          >
+            ‹ Focus
+          </Link>
+          <Link
+            href="/focus/notes"
+            className="text-[10px] tracking-[1.4px] uppercase transition-opacity hover:opacity-70"
+            style={kicker()}
+          >
+            All notes ›
+          </Link>
+        </div>
         <div className="text-[10px] tracking-[1.8px] uppercase mb-1" style={kicker()}>
           {thisBook.status === 'finished' ? 'Finished' : 'Reading'}
         </div>
@@ -329,6 +477,37 @@ function BookPage() {
             </button>
           ))}
         </div>
+        {key && !loading && (
+          <div className="flex items-center gap-3 mt-4 flex-wrap">
+            <div className="flex rounded-full overflow-hidden" style={{ border: '1px solid rgba(201,168,76,0.35)' }}>
+              {(['board', 'list'] as View[]).map(v => (
+                <button
+                  key={v}
+                  onClick={() => chooseView(v)}
+                  className="px-3 py-1 text-[10px] tracking-[1px] uppercase transition-opacity hover:opacity-80"
+                  style={{
+                    fontFamily: MONO,
+                    background: view === v ? GOLD : 'transparent',
+                    color: view === v ? '#0f1724' : GOLD,
+                  }}
+                  aria-pressed={view === v}
+                >
+                  {v === 'board' ? 'Board' : 'List'}
+                </button>
+              ))}
+            </div>
+            <span className="flex-1" />
+            <button
+              onClick={exportToExcel}
+              disabled={notes.length === 0 && connections.length === 0}
+              className="text-[10px] tracking-[1px] uppercase transition-opacity hover:opacity-70 disabled:opacity-40"
+              style={kicker()}
+              title="Download every card as an Excel sheet"
+            >
+              Export to Excel
+            </button>
+          </div>
+        )}
       </div>
 
       <ChapterRule className="mx-5" />
@@ -343,6 +522,61 @@ function BookPage() {
         </p>
       ) : loading ? (
         <p className="px-5 text-[13px]" style={{ fontFamily: MONO, color: MUTED }}>Loading</p>
+      ) : view === 'board' ? (
+        <>
+          {(editorFor || linkOpen) && (
+            <div ref={panelRef} className="px-4 pb-4 scroll-mt-4">
+              <GlassCard>
+                <div className="p-4">
+                  <div className="text-[10px] tracking-[1.8px] uppercase mb-3" style={kicker()}>
+                    {linkOpen
+                      ? 'Connect to a book'
+                      : editorFor === 'new'
+                        ? `New ${KIND_LABEL[draftKind].toLowerCase()}`
+                        : 'Edit note'}
+                  </div>
+                  {editorFor && editor}
+                  {linkOpen && linkPicker}
+                </div>
+              </GlassCard>
+            </div>
+          )}
+
+          {/* ── Board ──────────────────────────────────────────────── */}
+          <div className="px-4 pb-4">
+            <GlassCard>
+              <div className="p-4">
+                <div className="flex justify-between items-center mb-3">
+                  <span className="text-[10px] tracking-[1.8px] uppercase" style={kicker()}>Board</span>
+                  {!linkOpen && (
+                    <button
+                      onClick={() => openLink(null)}
+                      className="text-[10px] tracking-[1px] uppercase transition-opacity hover:opacity-70"
+                      style={kicker()}
+                    >
+                      + Connect
+                    </button>
+                  )}
+                </div>
+                <BookBoard
+                  bookKey={key}
+                  notes={notes}
+                  connections={connections}
+                  groups={groups}
+                  items={items}
+                  setGroups={setGroups}
+                  setItems={setItems}
+                  canSave={boardOk}
+                  editingNoteId={editorFor && editorFor !== 'new' ? editorFor : null}
+                  onOpenNote={openEditNote}
+                  onRemoveConnection={removeConnection}
+                  hrefFor={hrefFor}
+                  onError={setError}
+                />
+              </div>
+            </GlassCard>
+          </div>
+        </>
       ) : (
         <>
           {/* ── Marginalia ─────────────────────────────────────────── */}
@@ -459,50 +693,7 @@ function BookPage() {
                   )}
                 </div>
 
-                {linkOpen && (
-                  <div className="flex flex-col gap-2 mb-4">
-                    <p className="text-[12px]" style={{ fontFamily: MONO, color: MUTED }}>
-                      {linkNote
-                        ? `Your ${KIND_LABEL[linkNote.kind].toLowerCase()}${linkNote.page != null ? ` on p. ${linkNote.page}` : ''}${linkNote.body ? `: ${linkNote.body.slice(0, 120)}${linkNote.body.length > 120 ? '…' : ''}` : ''}`
-                        : `${thisBook.title}, to another book`}
-                    </p>
-                    <input
-                      className="px-4 py-3 rounded-xl text-[14px] outline-none"
-                      style={inputStyle}
-                      placeholder="How they connect (optional)"
-                      value={linkComment}
-                      onChange={e => setLinkComment(e.target.value)}
-                    />
-                    {otherBooks.length === 0 ? (
-                      <p className="text-[13px] italic py-2" style={{ fontFamily: SERIF, color: MUTED }}>
-                        Add another book in Focus and it will appear here.
-                      </p>
-                    ) : (
-                      <div className="flex flex-col gap-1.5 max-h-[320px] overflow-y-auto">
-                        {otherBooks.map(b => (
-                          <button
-                            key={b.key}
-                            onClick={() => connectTo(b)}
-                            className="w-full text-left px-3 py-2.5 rounded-xl transition-colors hover:bg-white/[0.06]"
-                            style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.07)' }}
-                          >
-                            <p className="text-[14px] font-medium truncate" style={{ fontFamily: SERIF, color: TEXT }}>{b.title}</p>
-                            <p className="text-[11px]" style={{ fontFamily: MONO, color: MUTED }}>
-                              {[b.author, b.status === 'finished' ? 'Finished' : 'Reading'].filter(Boolean).join(' · ')}
-                            </p>
-                          </button>
-                        ))}
-                      </div>
-                    )}
-                    <button
-                      onClick={() => { setLinkOpen(false); setLinkNote(null); }}
-                      className="self-start text-[11px] tracking-[1px] uppercase transition-opacity hover:opacity-70"
-                      style={kicker(MUTED)}
-                    >
-                      Cancel
-                    </button>
-                  </div>
-                )}
+                {linkOpen && linkPicker}
 
                 {connections.length === 0 ? (
                   !linkOpen && (
