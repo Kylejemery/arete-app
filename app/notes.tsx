@@ -1,6 +1,7 @@
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Ionicons } from '@expo/vector-icons';
 import { useFocusEffect, useRouter } from 'expo-router';
-import { useCallback, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   ActivityIndicator,
   Alert,
@@ -49,9 +50,17 @@ import { shareXlsx } from '@/lib/xlsx';
  * (places kept under ALL_BOOKS_KEY, apart from each book's own board, and the
  * same arrangement the web shows), edited, and exported to Excel through the
  * share sheet. New notes are added from a book's own page, which knows the book.
+ *
+ * The list view shows the same cards (same filters) as a reading list, book
+ * by book: the book with the newest card first, and within a book its notes
+ * then its connections, newest first, as a book page's own list does. The
+ * choice of view is remembered.
  */
 
 type KindFilter = 'all' | CardKind;
+type NotesView = 'board' | 'list';
+
+const VIEW_KEY = 'arete.allNotes.view';
 
 const KIND_FILTERS: KindFilter[] = ['all', 'quote', 'idea', 'page', 'connection'];
 
@@ -72,6 +81,17 @@ export default function AllNotesScreen() {
   const [boardOk, setBoardOk] = useState(true);
   const [loading, setLoading] = useState(true);
   const [exporting, setExporting] = useState(false);
+
+  const [view, setView] = useState<NotesView>('board');
+  useEffect(() => {
+    AsyncStorage.getItem(VIEW_KEY)
+      .then(v => { if (v === 'board' || v === 'list') setView(v); })
+      .catch(() => {});
+  }, []);
+  const chooseView = (v: NotesView) => {
+    setView(v);
+    AsyncStorage.setItem(VIEW_KEY, v).catch(() => {});
+  };
 
   const [bookFilter, setBookFilter] = useState<string>('all');
   const [kindFilter, setKindFilter] = useState<KindFilter>('all');
@@ -143,6 +163,33 @@ export default function AllNotesScreen() {
   const kindCount = (k: KindFilter) => (k === 'all' ? inBookCards.length : inBookCards.filter(c => c.kind === k).length);
   const bookCount = (key: string) => allCards.filter(c => inBook(c, key)).length;
   const shownCount = allCards.filter(visible).length;
+
+  // The list view: the cards in view, book by book. A connection sits under
+  // the book it starts from, or under the chosen book when one is chosen.
+  const sections = useMemo(() => {
+    const byBook = new Map<string, { notes: BookNote[]; connections: BookConnection[]; newest: string }>();
+    const add = (key: string, created: string) => {
+      const s = byBook.get(key) ?? { notes: [], connections: [], newest: '' };
+      if (created > s.newest) s.newest = created;
+      byBook.set(key, s);
+      return s;
+    };
+    for (const card of allCards) {
+      if (!visible(card)) continue;
+      if (card.note) add(card.note.book_key, card.created_at).notes.push(card.note);
+      else if (card.connection) {
+        const c = card.connection;
+        const key = bookFilter !== 'all' && c.to_book_key === bookFilter ? bookFilter : c.from_book_key;
+        add(key, card.created_at).connections.push(c);
+      }
+    }
+    const newestFirst = (a: { created_at: string }, b: { created_at: string }) => b.created_at.localeCompare(a.created_at);
+    return [...byBook.entries()]
+      .map(([key, s]) => ({ key, ...s, notes: s.notes.sort(newestFirst), connections: s.connections.sort(newestFirst) }))
+      .sort((a, b) => b.newest.localeCompare(a.newest));
+  }, [allCards, visible, bookFilter]);
+
+  const titleOf = (key: string, fallback: string) => bookByKey.get(key)?.title ?? fallback;
 
   const openBook = (other: { key: string; title: string }) => {
     const ref = bookByKey.get(other.key);
@@ -304,10 +351,26 @@ export default function AllNotesScreen() {
           <ActivityIndicator color={GOLD} style={{ marginTop: 32 }} />
         ) : (
           <>
-            <TouchableOpacity style={styles.bookPicker} onPress={() => setPickBook(true)} accessibilityLabel="Show cards from">
-              <Text style={styles.bookPickerText} numberOfLines={1}>{bookLabel}</Text>
-              <Ionicons name="chevron-down" size={16} color={GOLD} />
-            </TouchableOpacity>
+            <View style={styles.pickRowTop}>
+              <TouchableOpacity style={styles.bookPicker} onPress={() => setPickBook(true)} accessibilityLabel="Show cards from">
+                <Text style={styles.bookPickerText} numberOfLines={1}>{bookLabel}</Text>
+                <Ionicons name="chevron-down" size={16} color={GOLD} />
+              </TouchableOpacity>
+              <View style={styles.segment}>
+                {(['board', 'list'] as NotesView[]).map(v => (
+                  <TouchableOpacity
+                    key={v}
+                    style={[styles.segmentBtn, view === v && styles.segmentBtnOn]}
+                    onPress={() => chooseView(v)}
+                    accessibilityState={{ selected: view === v }}
+                  >
+                    <Text style={[styles.segmentText, view === v && styles.segmentTextOn]}>
+                      {v === 'board' ? 'BOARD' : 'LIST'}
+                    </Text>
+                  </TouchableOpacity>
+                ))}
+              </View>
+            </View>
 
             <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.chipScroll} contentContainerStyle={styles.chips}>
               {KIND_FILTERS.map(k => (
@@ -323,21 +386,125 @@ export default function AllNotesScreen() {
               ))}
             </ScrollView>
 
-            <BookBoard
-              bookKey={ALL_BOOKS_KEY}
-              allBooks
-              visible={visible}
-              notes={notes}
-              connections={connections}
-              groups={groups}
-              items={items}
-              setGroups={setGroups}
-              setItems={setItems}
-              canSave={boardOk}
-              onOpenNote={openNote}
-              onOpenConnection={openConnection}
-              onError={msg => Alert.alert('Board', msg)}
-            />
+            {view === 'board' ? (
+              <BookBoard
+                bookKey={ALL_BOOKS_KEY}
+                allBooks
+                visible={visible}
+                notes={notes}
+                connections={connections}
+                groups={groups}
+                items={items}
+                setGroups={setGroups}
+                setItems={setItems}
+                canSave={boardOk}
+                onOpenNote={openNote}
+                onOpenConnection={openConnection}
+                onError={msg => Alert.alert('Board', msg)}
+              />
+            ) : (
+              <ScrollView style={{ flex: 1 }} contentContainerStyle={{ paddingBottom: 32 }}>
+                {sections.length === 0 ? (
+                  <Text style={styles.empty}>
+                    {allCards.length > 0
+                      ? 'No cards match these filters.'
+                      : 'No notes yet. Open a book from Focus and keep a quote, an idea or a page, and it shows up here.'}
+                  </Text>
+                ) : (
+                  sections.map(sec => {
+                    const ref = bookByKey.get(sec.key);
+                    const title = ref?.title ?? sec.notes[0]?.book_title ?? sec.connections[0]?.from_book_title ?? 'Book';
+                    const count = sec.notes.length + sec.connections.length;
+                    return (
+                      <View key={sec.key} style={styles.section}>
+                        <TouchableOpacity
+                          style={styles.sectionHead}
+                          onPress={() => openBook({ key: sec.key, title })}
+                          accessibilityLabel={`Open ${title}`}
+                        >
+                          <View style={{ flex: 1 }}>
+                            <Text style={styles.sectionTitle} numberOfLines={2}>{title}</Text>
+                            <Text style={styles.sectionMeta} numberOfLines={1}>
+                              {[ref?.author, `${count} ${count === 1 ? 'card' : 'cards'}`].filter(Boolean).join(' · ')}
+                            </Text>
+                          </View>
+                          <Ionicons name="chevron-forward" size={18} color={GOLD} />
+                        </TouchableOpacity>
+
+                        {sec.notes.map(note => {
+                          const links = connections.filter(c => c.note_id === note.id);
+                          return (
+                            <TouchableOpacity
+                              key={note.id}
+                              style={styles.listCard}
+                              onPress={() => openNote(note)}
+                              activeOpacity={0.8}
+                              accessibilityLabel={`Edit this ${CARD_KIND_LABEL[note.kind].toLowerCase()}`}
+                            >
+                              <View style={styles.listMeta}>
+                                <Text style={styles.listKind}>{CARD_KIND_LABEL[note.kind].toUpperCase()}</Text>
+                                {note.page != null ? <Text style={styles.listPage}>p. {note.page}</Text> : null}
+                              </View>
+                              {note.body ? (
+                                note.kind === 'quote' ? (
+                                  <View style={styles.quoteRule}>
+                                    <Text style={styles.quoteText}>{note.body}</Text>
+                                  </View>
+                                ) : (
+                                  <Text style={styles.listBody}>{note.body}</Text>
+                                )
+                              ) : null}
+                              {links.length > 0 && (
+                                <View style={styles.listLinks}>
+                                  {links.map(c => {
+                                    const other = c.from_book_key === note.book_key
+                                      ? { key: c.to_book_key, title: titleOf(c.to_book_key, c.to_book_title) }
+                                      : { key: c.from_book_key, title: titleOf(c.from_book_key, c.from_book_title) };
+                                    return (
+                                      <TouchableOpacity key={c.id} style={styles.linkPill} onPress={() => openBook(other)}>
+                                        <Ionicons name="git-branch-outline" size={12} color={GOLD} />
+                                        <Text style={styles.linkPillText} numberOfLines={1}>{other.title}</Text>
+                                      </TouchableOpacity>
+                                    );
+                                  })}
+                                </View>
+                              )}
+                            </TouchableOpacity>
+                          );
+                        })}
+
+                        {sec.connections.map(c => (
+                          <TouchableOpacity
+                            key={c.id}
+                            style={styles.listCard}
+                            onPress={() => openConnection(c)}
+                            activeOpacity={0.8}
+                          >
+                            <View style={styles.listMeta}>
+                              <Text style={styles.listKind}>CONNECTION</Text>
+                            </View>
+                            <View style={styles.connTop}>
+                              <Ionicons name="git-branch-outline" size={16} color={GOLD} />
+                              <Text style={styles.connTitle} numberOfLines={2}>
+                                {titleOf(c.from_book_key, c.from_book_title)} ↳ {titleOf(c.to_book_key, c.to_book_title)}
+                              </Text>
+                            </View>
+                            {c.note ? (
+                              <Text style={styles.connNote} numberOfLines={3}>
+                                Your {CARD_KIND_LABEL[c.note.kind].toLowerCase()}
+                                {c.note.page != null ? ` on p. ${c.note.page}` : ''}
+                                {c.note.body ? `: ${c.note.body}` : ''}
+                              </Text>
+                            ) : null}
+                            {c.comment ? <Text style={styles.connComment}>{c.comment}</Text> : null}
+                          </TouchableOpacity>
+                        ))}
+                      </View>
+                    );
+                  })
+                )}
+              </ScrollView>
+            )}
           </>
         )}
       </View>
@@ -457,12 +624,49 @@ const styles = StyleSheet.create({
   kicker: { color: GOLD, fontSize: 11, fontWeight: '700', letterSpacing: 2, marginBottom: 6 },
   title: { color: '#fff', fontSize: 24, fontWeight: '700', lineHeight: 30 },
   count: { color: '#888', fontSize: 13, marginTop: 2 },
+  pickRowTop: { flexDirection: 'row', alignItems: 'center', gap: 10, marginTop: 12 },
   bookPicker: {
-    flexDirection: 'row', alignItems: 'center', gap: 6, alignSelf: 'flex-start', maxWidth: '100%',
-    marginTop: 12, paddingHorizontal: 12, paddingVertical: 7, borderRadius: 10,
+    flexDirection: 'row', alignItems: 'center', gap: 6, flexShrink: 1,
+    paddingHorizontal: 12, paddingVertical: 7, borderRadius: 10,
     backgroundColor: 'rgba(255,255,255,0.05)', borderWidth: 1, borderColor: 'rgba(255,255,255,0.1)',
   },
   bookPickerText: { color: '#e6eef8', fontSize: 14, flexShrink: 1 },
+  segment: {
+    flexDirection: 'row', borderRadius: 14, overflow: 'hidden', marginLeft: 'auto',
+    borderWidth: 1, borderColor: 'rgba(201,168,76,0.35)',
+  },
+  segmentBtn: { paddingHorizontal: 12, paddingVertical: 5 },
+  segmentBtnOn: { backgroundColor: GOLD },
+  segmentText: { color: GOLD, fontSize: 11, fontWeight: '700', letterSpacing: 1 },
+  segmentTextOn: { color: '#1a1a2e' },
+  empty: { color: '#888', fontStyle: 'italic', fontSize: 14, lineHeight: 21, textAlign: 'center', marginVertical: 16 },
+  section: { marginBottom: 18 },
+  sectionHead: {
+    flexDirection: 'row', alignItems: 'center', gap: 8, paddingVertical: 8, marginBottom: 6,
+    borderBottomWidth: 1, borderBottomColor: 'rgba(201,168,76,0.15)',
+  },
+  sectionTitle: { color: '#fff', fontSize: 16, fontWeight: '700' },
+  sectionMeta: { color: '#888', fontSize: 12, marginTop: 2 },
+  listCard: {
+    backgroundColor: '#16213e', borderRadius: 12, padding: 14, marginBottom: 10,
+    borderWidth: 1, borderColor: 'rgba(201,168,76,0.12)',
+  },
+  listMeta: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 8 },
+  listKind: { color: GOLD, fontSize: 10, fontWeight: '700', letterSpacing: 1.5 },
+  listPage: { color: GOLD, fontSize: 13, fontWeight: '700' },
+  quoteRule: { borderLeftWidth: 3, borderLeftColor: GOLD, paddingLeft: 12 },
+  quoteText: { color: '#e0d5b5', fontStyle: 'italic', fontSize: 14, lineHeight: 22 },
+  listBody: { color: '#e0e0e0', fontSize: 14, lineHeight: 21 },
+  listLinks: { flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginTop: 10 },
+  linkPill: {
+    flexDirection: 'row', alignItems: 'center', gap: 4, maxWidth: '100%',
+    backgroundColor: 'rgba(201,168,76,0.1)', borderRadius: 10, paddingHorizontal: 8, paddingVertical: 4,
+  },
+  linkPillText: { color: GOLD, fontSize: 12, flexShrink: 1 },
+  connTop: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+  connTitle: { color: '#fff', fontSize: 15, fontWeight: '600', flex: 1 },
+  connNote: { color: '#e0d5b5', fontSize: 13, lineHeight: 19, marginTop: 8 },
+  connComment: { color: '#aaa', fontSize: 13, lineHeight: 19, marginTop: 6, fontStyle: 'italic' },
   chipScroll: { flexGrow: 0, marginTop: 10, marginBottom: 10 },
   chips: { gap: 6 },
   chip: { paddingHorizontal: 10, paddingVertical: 5, borderRadius: 12, backgroundColor: 'rgba(201,168,76,0.08)' },

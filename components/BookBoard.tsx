@@ -1,6 +1,6 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as Haptics from 'expo-haptics';
-import { useEffect, useMemo, useRef, useState, type Dispatch, type SetStateAction } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ComponentRef, type ComponentType, type Dispatch, type RefObject, type SetStateAction } from 'react';
 import {
   Alert,
   Animated,
@@ -50,11 +50,13 @@ import { otherSide, type BookConnection, type BookNote } from '@/lib/bookNotes';
  * named groups. The phone twin of web/src/components/BookBoard.tsx, reading
  * and writing the same rows, so a board looks the same on both.
  *
- * The board is drawn at full size and scaled to fit the screen (the zoom
- * buttons change the scale), so stored places are the same units the web
- * uses. Touch rules for a board that also scrolls: hold a card, or a group's
- * header or corner, for a moment to pick it up, then drag; a quick swipe
- * scrolls; a tap opens the card or the group.
+ * The board is drawn at full size and scaled to fit the screen (pinch, or
+ * the zoom buttons, change the scale), so stored places are the same units
+ * the web uses. Touch rules for a board that also scrolls: hold a card, or a
+ * group's header or corner, for a moment to pick it up, then drag; a quick
+ * swipe scrolls; a tap opens the card or the group. Carrying a card to the
+ * board's edge scrolls the board under it, so a card can travel further than
+ * one screen.
  *
  * A card belongs to the group its centre sits in, as on the web: dropping a
  * card into a group joins it, dragging it out leaves, moving a group carries
@@ -72,17 +74,38 @@ const MUTED = '#9aa0a6';
 const TEXT = '#e6eef8';
 const HOLD_MS = 280;
 const HEADER_H = 44;
-const ZOOMS = [0.5, 0.65, 0.8, 1];
+const ZOOMS = [0.35, 0.5, 0.65, 0.8, 1, 1.25, 1.5];
+const MIN_ZOOM = 0.3;
+const MAX_ZOOM = 1.6;
 const ZOOM_KEY = 'arete.board.zoom';
+/** How near the board's edge (screen points) a dragged card starts it scrolling. */
+const EDGE = 56;
+/** Fastest the board scrolls under a dragged card, in screen points a frame. */
+const EDGE_SPEED = 16;
+/** Spare board beyond the last card while something is being dragged, so
+ *  there is somewhere to scroll to. */
+const DRAG_ROOM = 720;
 
+// start is where the finger went down (screen) and scroll0 where the board
+// was scrolled to then, so a move is the finger's travel plus the board's.
 type Drag =
-  | { type: 'card'; id: string; start: Point; origin: Point }
-  | { type: 'group'; id: string; start: Point; origin: Rect; members: { id: string; origin: Point }[] }
-  | { type: 'resize'; id: string; start: Point; origin: Rect };
+  | { type: 'card'; id: string; start: Point; scroll0: Point; origin: Point }
+  | { type: 'group'; id: string; start: Point; scroll0: Point; origin: Rect; members: { id: string; origin: Point }[] }
+  | { type: 'resize'; id: string; start: Point; scroll0: Point; origin: Rect };
 
 type PanEvent = { absoluteX: number; absoluteY: number };
 
 const clampPoint = (p: Point): Point => ({ x: Math.max(0, Math.round(p.x)), y: Math.max(0, Math.round(p.y)) });
+const clampZoom = (z: number) => Math.min(MAX_ZOOM, Math.max(MIN_ZOOM, Math.round(z * 100) / 100));
+const between = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
+
+/** How fast to scroll for a finger at pos, in a frame running from lo to hi:
+ *  nothing away from the edges, faster the deeper into an edge it goes. */
+const edgeSpeed = (pos: number, lo: number, hi: number) => {
+  if (pos < lo + EDGE) return -EDGE_SPEED * Math.min(1, (lo + EDGE - pos) / EDGE);
+  if (pos > hi - EDGE) return EDGE_SPEED * Math.min(1, (pos - (hi - EDGE)) / EDGE);
+  return 0;
+};
 
 export default function BookBoard(props: {
   bookKey: string;
@@ -116,51 +139,187 @@ export default function BookBoard(props: {
     return m;
   }, [connections]);
 
+  // ── The frame, its scroll and its size ──────────────────────────────────
+  // The board scrolls in two nested scroll views (up and down outside, across
+  // inside). Where they are scrolled to is kept here, both as the user
+  // scrolls and as the board scrolls itself (under a dragged card, or to keep
+  // a pinch centred).
+
+  const vScroll = useRef<ComponentRef<typeof ScrollView>>(null);
+  const hScroll = useRef<ComponentRef<typeof ScrollView>>(null);
+  const frameRef = useRef<View>(null);
+  const scrollAt = useRef<Point>({ x: 0, y: 0 });
+  /** The card, group or corner being carried, if any. */
+  const drag = useRef<Drag | null>(null);
+  // While a drag scrolls the board itself, the scroll views' own reports
+  // arrive late and would set it back, so they are only heard between drags.
+  const onScrollX = (e: NativeSyntheticEvent<NativeScrollEvent>) => {
+    if (!drag.current) scrollAt.current.x = e.nativeEvent.contentOffset.x;
+  };
+  const onScrollY = (e: NativeSyntheticEvent<NativeScrollEvent>) => {
+    if (!drag.current) scrollAt.current.y = e.nativeEvent.contentOffset.y;
+  };
+  /** The frame's size, from layout, and its place on screen, measured when a
+   *  drag starts (so it is right even after the page has scrolled). */
+  const frameSize = useRef({ w: 0, h: 0 });
+  const frameOnScreen = useRef<Rect | null>(null);
+  /** The board's drawn size (canvas times zoom), set each render. */
+  const contentSize = useRef({ w: 0, h: 0 });
+
+  const scrollTo = (x: number, y: number) => {
+    const maxX = Math.max(0, contentSize.current.w - frameSize.current.w);
+    const maxY = Math.max(0, contentSize.current.h - frameSize.current.h);
+    const nx = between(Math.round(x), 0, maxX);
+    const ny = between(Math.round(y), 0, maxY);
+    if (nx !== scrollAt.current.x) hScroll.current?.scrollTo({ x: nx, animated: false });
+    if (ny !== scrollAt.current.y) vScroll.current?.scrollTo({ y: ny, animated: false });
+    scrollAt.current = { x: nx, y: ny };
+  };
+
   // ── Zoom ────────────────────────────────────────────────────────────────
+  // Pinching scales the drawn board straight away (the scale and shift below,
+  // which move nothing but pixels), keeping the point between the fingers
+  // still. When the fingers lift, the zoom is kept and the board is scrolled
+  // so that the same point stays put, and the shift goes back to nothing in
+  // the same frame. The zoom buttons take the same path, about the centre.
 
   const [zoom, setZoom] = useState(0.65);
+  const scaleAnim = useRef(new Animated.Value(0.65)).current;
+  const shiftX = useRef(new Animated.Value(0)).current;
+  const shiftY = useRef(new Animated.Value(0)).current;
+  const pendingScroll = useRef<Point | null>(null);
+  const [pinching, setPinching] = useState(false);
+  const pinch = useRef<{ base: number; at: Point; focal: Point; scale: number } | null>(null);
+
   useEffect(() => {
     AsyncStorage.getItem(ZOOM_KEY)
       .then(v => {
         const z = Number(v);
-        if (ZOOMS.includes(z)) setZoom(z);
+        if (v != null && Number.isFinite(z) && z >= MIN_ZOOM && z <= MAX_ZOOM) setZoom(z);
       })
       .catch(() => {});
   }, []);
-  const stepZoom = (dir: 1 | -1) => {
-    const i = Math.max(0, Math.min(ZOOMS.length - 1, ZOOMS.indexOf(zoom) + dir));
-    setZoom(ZOOMS[i]);
-    AsyncStorage.setItem(ZOOM_KEY, String(ZOOMS[i])).catch(() => {});
+
+  // A new zoom is drawn by a new layout; once it is in, scroll to where the
+  // zoom asked to be and drop the temporary shift. Done on the next frame so
+  // the scroll views know their new size before they are asked to scroll.
+  useLayoutEffect(() => {
+    const target = pendingScroll.current;
+    pendingScroll.current = null;
+    scaleAnim.setValue(zoom);
+    if (!target) return;
+    const frame = requestAnimationFrame(() => {
+      scrollTo(target.x, target.y);
+      shiftX.setValue(0);
+      shiftY.setValue(0);
+    });
+    return () => cancelAnimationFrame(frame);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [zoom]);
+
+  /** Show the board at scale z, with the board point at kept still at the
+   *  frame point focal (both as they were at zoom base). */
+  const previewZoom = (base: number, at: Point, z: number) => {
+    scaleAnim.setValue(z);
+    shiftX.setValue(at.x * (base - z));
+    shiftY.setValue(at.y * (base - z));
   };
 
-  // ── Scroll position, so a new group lands in view ───────────────────────
+  const commitZoom = (base: number, at: Point, focal: Point, z: number) => {
+    if (z === base) {
+      shiftX.setValue(0);
+      shiftY.setValue(0);
+      scaleAnim.setValue(z);
+      return;
+    }
+    previewZoom(base, at, z);
+    pendingScroll.current = { x: at.x * z - focal.x, y: at.y * z - focal.y };
+    setZoom(z);
+    AsyncStorage.setItem(ZOOM_KEY, String(z)).catch(() => {});
+  };
 
-  const scrollAt = useRef<Point>({ x: 0, y: 0 });
-  const onScrollX = (e: NativeSyntheticEvent<NativeScrollEvent>) => { scrollAt.current.x = e.nativeEvent.contentOffset.x; };
-  const onScrollY = (e: NativeSyntheticEvent<NativeScrollEvent>) => { scrollAt.current.y = e.nativeEvent.contentOffset.y; };
+  /** Board point under a point of the frame, at the current zoom. */
+  const boardPointAt = (focal: Point): Point => ({
+    x: (scrollAt.current.x + focal.x) / zoom,
+    y: (scrollAt.current.y + focal.y) / zoom,
+  });
+
+  const stepZoom = (dir: 1 | -1) => {
+    const next = dir > 0 ? ZOOMS.find(z => z > zoom + 0.001) : [...ZOOMS].reverse().find(z => z < zoom - 0.001);
+    if (next == null) return;
+    const focal = { x: frameSize.current.w / 2, y: frameSize.current.h / 2 };
+    commitZoom(zoom, boardPointAt(focal), focal, next);
+  };
+
+  const pinchStart = (e: { focalX: number; focalY: number }) => {
+    if (drag.current) return;
+    const focal = { x: e.focalX, y: e.focalY };
+    pinch.current = { base: zoom, at: boardPointAt(focal), focal, scale: 1 };
+    setPinching(true);
+  };
+
+  const pinchMove = (e: { scale: number }) => {
+    const p = pinch.current;
+    if (!p) return;
+    p.scale = e.scale;
+    previewZoom(p.base, p.at, clampZoom(p.base * e.scale));
+  };
+
+  const pinchEnd = () => {
+    const p = pinch.current;
+    pinch.current = null;
+    setPinching(false);
+    if (p) commitZoom(p.base, p.at, p.focal, clampZoom(p.base * p.scale));
+  };
 
   // ── Dragging ────────────────────────────────────────────────────────────
   // While a card or group moves, its offset lives in an Animated value so the
   // board does not re-render on every frame. Resizing re-renders, which is
   // fine for one group.
 
-  const drag = useRef<Drag | null>(null);
   const offset = useRef(new Animated.ValueXY({ x: 0, y: 0 })).current;
   const [moving, setMoving] = useState<{ ids: Set<string>; groupId: string | null } | null>(null);
   const [resizing, setResizing] = useState<(Rect & { id: string }) | null>(null);
+  /** The finger's last place in a drag, for the edge scroll to carry on from. */
+  const lastPan = useRef<PanEvent | null>(null);
+  const edgeFrame = useRef<number | null>(null);
 
   const delta = (d: Drag, e: PanEvent): Point => ({
-    x: (e.absoluteX - d.start.x) / zoom,
-    y: (e.absoluteY - d.start.y) / zoom,
+    x: (e.absoluteX - d.start.x + scrollAt.current.x - d.scroll0.x) / zoom,
+    y: (e.absoluteY - d.start.y + scrollAt.current.y - d.scroll0.y) / zoom,
   });
 
   const posOf = (cardId: string): Point => places.get(cardId) ?? { x: BOARD_PAD, y: BOARD_PAD };
   const rectOf = (g: BoardGroup): Rect => (resizing?.id === g.id ? resizing : g);
 
+  const stopEdgeScroll = () => {
+    if (edgeFrame.current != null) cancelAnimationFrame(edgeFrame.current);
+    edgeFrame.current = null;
+    lastPan.current = null;
+  };
+
+  /** One frame of scrolling under a card held near the frame's edge. The
+   *  board moves, so the card is moved with it (follow), and follow asks for
+   *  the next frame for as long as the finger stays at the edge. */
+  const edgeTick = () => {
+    edgeFrame.current = null;
+    const e = lastPan.current;
+    const box = frameOnScreen.current;
+    if (!drag.current || !e || !box) return;
+    const vx = edgeSpeed(e.absoluteX, box.x, box.x + box.w);
+    const vy = edgeSpeed(e.absoluteY, box.y, box.y + box.h);
+    if (!vx && !vy) return;
+    const before = { ...scrollAt.current };
+    scrollTo(before.x + vx, before.y + vy);
+    if (scrollAt.current.x === before.x && scrollAt.current.y === before.y) return;
+    follow(e);
+  };
+
   const pickUp = (d: Drag) => {
     drag.current = d;
     offset.setValue({ x: 0, y: 0 });
     Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {});
+    frameRef.current?.measureInWindow((x, y, w, h) => { frameOnScreen.current = { x, y, w, h }; });
     if (d.type === 'card') setMoving({ ids: new Set([d.id]), groupId: null });
     else if (d.type === 'group') setMoving({ ids: new Set(d.members.map(m => m.id)), groupId: d.id });
     else setResizing({ id: d.id, ...d.origin });
@@ -169,6 +328,7 @@ export default function BookBoard(props: {
   const follow = (e: PanEvent) => {
     const d = drag.current;
     if (!d) return;
+    lastPan.current = { absoluteX: e.absoluteX, absoluteY: e.absoluteY };
     const { x, y } = delta(d, e);
     if (d.type === 'resize') {
       setResizing({
@@ -181,15 +341,17 @@ export default function BookBoard(props: {
     } else {
       offset.setValue({ x, y });
     }
+    if (edgeFrame.current == null) edgeFrame.current = requestAnimationFrame(() => live.current.edgeTick());
   };
 
   // The offset is left as it is when a drag ends: the re-render that puts the
   // card at its new place also takes the offset off it, in the same frame.
   const putDown = (e: PanEvent) => {
     const d = drag.current;
-    drag.current = null;
+    stopEdgeScroll();
     if (!d) return;
     const { x: dx, y: dy } = delta(d, e);
+    drag.current = null;
     if (d.type === 'card') {
       reconcile(new Map([[d.id, clampPoint({ x: d.origin.x + dx, y: d.origin.y + dy })]]), groups);
     } else if (d.type === 'group') {
@@ -210,6 +372,7 @@ export default function BookBoard(props: {
   };
 
   const drop = () => {
+    stopEdgeScroll();
     if (!drag.current) return;
     drag.current = null;
     offset.setValue({ x: 0, y: 0 });
@@ -217,20 +380,24 @@ export default function BookBoard(props: {
     setResizing(null);
   };
 
+  useEffect(() => () => stopEdgeScroll(), []);
+
   /** What a gesture is on: a card, a group's header, or a group's corner. */
   type Target = { type: Drag['type']; id: string };
 
   const startDrag = (t: Target, e: PanEvent): Drag | null => {
     const start = { x: e.absoluteX, y: e.absoluteY };
-    if (t.type === 'card') return { type: 'card', id: t.id, start, origin: posOf(t.id) };
+    const scroll0 = { ...scrollAt.current };
+    if (t.type === 'card') return { type: 'card', id: t.id, start, scroll0, origin: posOf(t.id) };
     const g = groups.find(x => x.id === t.id);
     if (!g) return null;
     const origin = { x: g.x, y: g.y, w: g.w, h: g.h };
-    if (t.type === 'resize') return { type: 'resize', id: g.id, start, origin };
+    if (t.type === 'resize') return { type: 'resize', id: g.id, start, scroll0, origin };
     return {
       type: 'group',
       id: g.id,
       start,
+      scroll0,
       origin,
       members: cards.filter(c => places.get(c.id)?.groupId === g.id).map(c => ({ id: c.id, origin: posOf(c.id) })),
     };
@@ -251,8 +418,8 @@ export default function BookBoard(props: {
   // reach this render's functions through a ref, so a re-render in the middle
   // of a drag (the pick-up itself causes one) never reconfigures a gesture
   // that is running.
-  const live = useRef({ startDrag, tapOn, pickUp, follow, putDown, drop });
-  live.current = { startDrag, tapOn, pickUp, follow, putDown, drop };
+  const live = useRef({ startDrag, tapOn, pickUp, follow, putDown, drop, edgeTick, pinchStart, pinchMove, pinchEnd });
+  live.current = { startDrag, tapOn, pickUp, follow, putDown, drop, edgeTick, pinchStart, pinchMove, pinchEnd };
   const gestures = useRef(new Map<string, ReturnType<typeof Gesture.Exclusive> | ReturnType<typeof Gesture.Pan>>()).current;
 
   const gestureFor = (t: Target) => {
@@ -261,6 +428,7 @@ export default function BookBoard(props: {
     if (have) return have;
     const pan = Gesture.Pan()
       .runOnJS(true)
+      .maxPointers(1)
       .activateAfterLongPress(HOLD_MS)
       .onStart(e => {
         const d = live.current.startDrag(t, e);
@@ -281,6 +449,25 @@ export default function BookBoard(props: {
     gestures.set(key, made);
     return made;
   };
+
+  // Two fingers on the board zoom it, alongside the scroll views (which stop
+  // scrolling while the pinch lasts). Made once, like the card gestures.
+  const pinchGesture = useMemo(
+    () =>
+      Gesture.Pinch()
+        .runOnJS(true)
+        // The gesture handler's scroll views hand their handler to the ref,
+        // which is what this takes; its types only name component refs.
+        .simultaneousWithExternalGesture(
+          vScroll as unknown as RefObject<ComponentType>,
+          hScroll as unknown as RefObject<ComponentType>,
+        )
+        .onStart(e => live.current.pinchStart(e))
+        .onUpdate(e => live.current.pinchMove(e))
+        .onFinalize(() => live.current.pinchEnd()),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [],
+  );
 
   // ── Saving ──────────────────────────────────────────────────────────────
 
@@ -433,8 +620,12 @@ export default function BookBoard(props: {
     maxX = Math.max(maxX, r.x + r.w);
     maxY = Math.max(maxY, r.y + r.h);
   }
-  const canvasW = Math.max(1100, maxX + 320);
-  const canvasH = Math.max(640, maxY + 240);
+  // While something is carried there is spare board past the last card, for
+  // the edge scroll to move into; it goes again once the card is put down.
+  const room = moving || resizing ? DRAG_ROOM : 0;
+  const canvasW = Math.max(1100, maxX + 320) + room;
+  const canvasH = Math.max(640, maxY + 240) + room;
+  contentSize.current = { w: canvasW * zoom, h: canvasH * zoom };
 
   const groupNames = new Map(groups.map(g => [g.id, g.name]));
   const shown = visible ? cards.filter(visible) : cards;
@@ -607,13 +798,13 @@ export default function BookBoard(props: {
         <TouchableOpacity style={styles.toolBtn} onPress={newGroup} accessibilityLabel="Add a group">
           <Text style={styles.toolBtnText}>+ GROUP</Text>
         </TouchableOpacity>
-        <Text style={styles.hint} numberOfLines={2}>Hold a card to move it. Drop it in a group to add it.</Text>
+        <Text style={styles.hint} numberOfLines={2}>Hold a card to move it. Drop it in a group to add it. Pinch to zoom.</Text>
         <View style={styles.zoom}>
-          <TouchableOpacity onPress={() => stepZoom(-1)} hitSlop={8} disabled={zoom === ZOOMS[0]} accessibilityLabel="Zoom out">
-            <Text style={[styles.zoomText, zoom === ZOOMS[0] && { opacity: 0.35 }]}>−</Text>
+          <TouchableOpacity onPress={() => stepZoom(-1)} hitSlop={8} disabled={zoom <= ZOOMS[0]} accessibilityLabel="Zoom out">
+            <Text style={[styles.zoomText, zoom <= ZOOMS[0] && { opacity: 0.35 }]}>−</Text>
           </TouchableOpacity>
-          <TouchableOpacity onPress={() => stepZoom(1)} hitSlop={8} disabled={zoom === ZOOMS[ZOOMS.length - 1]} accessibilityLabel="Zoom in">
-            <Text style={[styles.zoomText, zoom === ZOOMS[ZOOMS.length - 1] && { opacity: 0.35 }]}>+</Text>
+          <TouchableOpacity onPress={() => stepZoom(1)} hitSlop={8} disabled={zoom >= ZOOMS[ZOOMS.length - 1]} accessibilityLabel="Zoom in">
+            <Text style={[styles.zoomText, zoom >= ZOOMS[ZOOMS.length - 1] && { opacity: 0.35 }]}>+</Text>
           </TouchableOpacity>
         </View>
       </View>
@@ -621,29 +812,37 @@ export default function BookBoard(props: {
         <Text style={styles.warn}>The board can't save yet, so arrangements here last until you leave the page.</Text>
       )}
 
-      <View style={styles.frame}>
+      <GestureDetector gesture={pinchGesture}>
+      <View
+        ref={frameRef}
+        style={styles.frame}
+        collapsable={false}
+        onLayout={e => { frameSize.current = { w: e.nativeEvent.layout.width, h: e.nativeEvent.layout.height }; }}
+      >
         <ScrollView
+          ref={vScroll}
           style={{ flex: 1 }}
-          scrollEnabled={!moving && !resizing}
+          scrollEnabled={!moving && !resizing && !pinching}
           onScroll={onScrollY}
-          scrollEventThrottle={64}
+          scrollEventThrottle={16}
           nestedScrollEnabled
         >
           <ScrollView
+            ref={hScroll}
             horizontal
-            scrollEnabled={!moving && !resizing}
+            scrollEnabled={!moving && !resizing && !pinching}
             onScroll={onScrollX}
-            scrollEventThrottle={64}
+            scrollEventThrottle={16}
             nestedScrollEnabled
             showsHorizontalScrollIndicator={false}
           >
             <View style={{ width: canvasW * zoom, height: canvasH * zoom }}>
-              <View
+              <Animated.View
                 style={{
                   width: canvasW,
                   height: canvasH,
                   transformOrigin: 'top left',
-                  transform: [{ scale: zoom }],
+                  transform: [{ translateX: shiftX }, { translateY: shiftY }, { scale: scaleAnim }],
                 }}
               >
                 {shown.length === 0 && groups.length === 0 && (
@@ -658,11 +857,12 @@ export default function BookBoard(props: {
                 {groups.map(renderGroup)}
                 {shown.map(renderCard)}
                 {alone ? renderLifted(alone) : null}
-              </View>
+              </Animated.View>
             </View>
           </ScrollView>
         </ScrollView>
       </View>
+      </GestureDetector>
 
       {/* Group: name, colour, remove */}
       <Modal visible={!!editGroup} transparent animationType="slide" onRequestClose={closeGroup}>
