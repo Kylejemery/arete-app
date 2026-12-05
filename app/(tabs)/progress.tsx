@@ -39,6 +39,7 @@ import {
 } from '@/lib/attend';
 import { paywallRoute } from '@/lib/paywall';
 import { bookKey, withoutBook } from '@/lib/bookNotes';
+import { newestFirst } from '@/lib/readingSessions';
 
 // Native FamilyActivityPicker sheet — present only in builds that include the
 // device-activity module; older builds fall back to manual logging.
@@ -332,7 +333,7 @@ export default function ProgressScreen() {
         setBooks(readingData.books_read ?? []);
         setCurrentBooks(readingData.current_books ?? []);
         const sessions = readingData.reading_sessions ?? [];
-        setReadingSessions(sessions);
+        setReadingSessions(newestFirst(sessions));
         setTotalReadingSeconds(sessions.reduce((sum: number, s: any) => sum + s.duration, 0));
         setTotalPages(sessions.reduce((sum: number, s: any) => sum + s.pagesRead, 0));
 

@@ -16,6 +16,7 @@ import {
 import * as Notifications from 'expo-notifications';
 import { useSwipeNavigation } from '../../hooks/useSwipeNavigation';
 import { getReadingData, upsertReadingData } from '@/lib/db';
+import { newestFirst } from '@/lib/readingSessions';
 import { bookKey, getBookNoteCounts } from '@/lib/bookNotes';
 import { startFocusBlock, stopFocusBlock } from '@/lib/attend';
 import { getPomodoroCountToday, setPomodoroCountToday } from '@/lib/cabinetSignals';
@@ -213,11 +214,11 @@ export default function TimerScreen() {
       ]);
       if (readingData) {
         setCurrentBooks(readingData.current_books ?? []);
-        setSessions(readingData.reading_sessions ?? []);
+        setSessions(newestFirst(readingData.reading_sessions));
         const todayDate = getLocalDateString();
-        if (readingData.today_reading_date === todayDate) {
-          setTodaySeconds(readingData.today_reading_seconds ?? 0);
-        }
+        setTodaySeconds(
+          readingData.today_reading_date === todayDate ? (readingData.today_reading_seconds ?? 0) : 0
+        );
       }
       setPomodoroSessions(pomodoroToday);
     } catch (e) {
@@ -372,11 +373,19 @@ export default function TimerScreen() {
       }),
     };
 
-    const updatedSessions = [session, ...sessions];
+    // Build on the stored row, not the list loaded when the tab opened, so a
+    // session saved on the web in the meantime isn't overwritten.
+    const todayDate = getLocalDateString();
+    const fresh = await getReadingData().catch(() => null);
+    const baseSessions = fresh ? (fresh.reading_sessions ?? []) : sessions;
+    const updatedSessions = newestFirst([session, ...baseSessions]);
     setSessions(updatedSessions);
 
     // Update today's total
-    const newTodaySeconds = todaySeconds + duration;
+    const baseToday = fresh
+      ? (fresh.today_reading_date === todayDate ? (fresh.today_reading_seconds ?? 0) : 0)
+      : todaySeconds;
+    const newTodaySeconds = baseToday + duration;
     setTodaySeconds(newTodaySeconds);
 
     // Update current book's current page
@@ -386,7 +395,6 @@ export default function TimerScreen() {
     setCurrentBooks(updatedBooks);
     setSelectedBook({ ...selectedBook, currentPage: endPageNum });
 
-    const todayDate = getLocalDateString();
     await upsertReadingData({
       current_books: updatedBooks,
       reading_sessions: updatedSessions,

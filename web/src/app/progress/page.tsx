@@ -6,6 +6,7 @@ import { getUserSettings, hasCheckInToday, getReadingData, getCalendarData, getJ
 import Link from 'next/link';
 import { supabase } from '@/lib/supabase';
 import { bookHref, bookKey } from '@/lib/bookNotes';
+import { newestFirst } from '@/lib/readingSessions';
 import PageHeader from '@/components/PageHeader';
 import EnchiridionCard from '@/components/EnchiridionCard';
 
@@ -103,7 +104,7 @@ export default function ProgressPage() {
       setBooksRead(readingData?.books_read || []);
       setCurrentBooks(readingData?.current_books || []);
       const sessions = (readingData?.reading_sessions || []) as ReadingSession[];
-      setReadingSessions(sessions);
+      setReadingSessions(newestFirst(sessions));
       setReadingStreak(computeReadingStreak(sessions));
 
       // Merge today's check-in status into calendar data
@@ -323,7 +324,7 @@ export default function ProgressPage() {
             <div className="bg-arete-surface rounded-lg border border-arete-border p-4">
               <h3 className="text-arete-gold font-semibold mb-3">Recent Sessions</h3>
               <div className="space-y-2">
-                {readingSessions.slice(-10).reverse().map((s, i) => (
+                {readingSessions.slice(0, 10).map((s, i) => (
                   <div key={i} className="flex items-center justify-between text-sm">
                     <div>
                       <p className="text-arete-text font-medium">{s.bookTitle}</p>

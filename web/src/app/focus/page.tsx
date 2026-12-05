@@ -5,6 +5,8 @@ import { useRouter } from 'next/navigation';
 import { getUserSettings, getReadingData, upsertReadingData } from '@/lib/db';
 import { supabase } from '@/lib/supabase';
 import { bookHref, bookKey, getBookNoteCounts } from '@/lib/bookNotes';
+import { newestFirst } from '@/lib/readingSessions';
+import { localDate } from '@/lib/yesterday';
 import TimerOrbit from '@/components/TimerOrbit';
 import GlassCard from '@/components/GlassCard';
 import ChapterRule from '@/components/ChapterRule';
@@ -20,6 +22,7 @@ interface ReadingSession {
   id: string;
   bookId?: string; // set by the mobile app; web sessions match books by title
   bookTitle: string;
+  bookAuthor?: string;
   startPage: number;
   endPage: number;
   pagesRead: number;
@@ -122,7 +125,7 @@ export default function FocusPage() {
       const [settings, readingData] = await Promise.all([getUserSettings(), getReadingData()]);
       if (!settings?.user_name) { router.replace('/setup'); return; }
       setCurrentBooks((readingData?.current_books || []) as Book[]);
-      setReadingSessions((readingData?.reading_sessions || []) as ReadingSession[]);
+      setReadingSessions(newestFirst((readingData?.reading_sessions || []) as ReadingSession[]));
       getBookNoteCounts().then(setNoteCounts).catch(() => {});
     }
     load();
@@ -260,6 +263,7 @@ export default function FocusPage() {
       id: Date.now().toString(),
       bookId: selectedBook.id,
       bookTitle: selectedBook.title,
+      bookAuthor: selectedBook.author,
       startPage,
       endPage,
       pagesRead,
@@ -269,14 +273,27 @@ export default function FocusPage() {
       date: new Date().toDateString(),
       dateFormatted: new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }),
     };
-    const updatedSessions = [...readingSessions, session];
+    // New sessions go first, the order the phone app keeps, and build on the
+    // stored row rather than the list loaded with the page, so a session saved
+    // on the phone since then isn't overwritten. Today's total is the same
+    // field the phone's Focus and Progress tabs read.
+    const todayDate = localDate(0);
+    const fresh = await getReadingData().catch(() => null);
+    const baseSessions = fresh ? ((fresh.reading_sessions || []) as ReadingSession[]) : readingSessions;
+    const updatedSessions = newestFirst([session, ...baseSessions]);
     setReadingSessions(updatedSessions);
+    const baseToday = fresh?.today_reading_date === todayDate ? (fresh.today_reading_seconds ?? 0) : 0;
     const updatedBooks = currentBooks.map(b =>
       b.id === selectedBook.id ? { ...b, currentPage: endPage } : b
     );
     setCurrentBooks(updatedBooks);
     setSelectedBook({ ...selectedBook, currentPage: endPage });
-    await upsertReadingData({ reading_sessions: updatedSessions, current_books: updatedBooks });
+    await upsertReadingData({
+      reading_sessions: updatedSessions,
+      current_books: updatedBooks,
+      today_reading_seconds: baseToday + readingSeconds,
+      today_reading_date: todayDate,
+    });
     setReadingSeconds(0);
     setEndPageInput('');
     setEndStartPageInput('');
@@ -790,7 +807,7 @@ export default function FocusPage() {
                 Recent Sessions
               </div>
               <div className="flex flex-col gap-3">
-                {readingSessions.slice(-5).reverse().map(s => (
+                {readingSessions.slice(0, 5).map(s => (
                   editingSessionId === s.id ? (
                     <div key={s.id} className="flex flex-col gap-2">
                       <p
