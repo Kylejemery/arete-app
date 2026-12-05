@@ -37,6 +37,24 @@ export function defaultCardYear(now: Date = new Date()): number {
   return now.getMonth() === 11 ? now.getFullYear() + 1 : now.getFullYear()
 }
 
+/**
+ * The New Year banner on Home: shown from December 15 through January 31,
+ * pointing to the card for defaultCardYear() (the coming year in December,
+ * the current year in January). It stops showing once this many goal squares
+ * have words in them, or once the reader dismisses it for that year.
+ */
+export const BANNER_FILLED_ENOUGH = 3
+
+export function isCardBannerSeason(now: Date = new Date()): boolean {
+  const month = now.getMonth()
+  return (month === 11 && now.getDate() >= 15) || month === 0
+}
+
+/** Storage key for a dismissed banner, per user and per card year. */
+export function cardBannerDismissKey(userId: string, year: number): string {
+  return `arete:card_banner_dismissed:${userId}:${year}`
+}
+
 export function blankSquare(position: number): CardSquare {
   return position === CENTER
     ? { position, body: DEFAULT_CENTER_TEXT, is_free: true, completed_at: null }

@@ -6,6 +6,7 @@ import { KeyboardAvoidingView, Modal, Platform, ScrollView, StyleSheet, Text, Te
 import { useSwipeNavigation } from '../../hooks/useSwipeNavigation';
 import SideMenu from '../../components/SideMenu';
 import DispatchNudge from '../../components/DispatchNudge';
+import AreteCardBanner from '../../components/AreteCardBanner';
 import YesterdayCard from '../../components/YesterdayCard';
 import { fetchFollowup, isYesterdayAnswered, localDate, markYesterdayCardSeenToday, type YesterdayCard as YesterdayCardData } from '@/lib/yesterday';
 import WhatsNewModal from '../../components/WhatsNewModal';
@@ -281,6 +282,9 @@ export default function HomeScreen() {
       {yesterdayCard && <YesterdayCard card={yesterdayCard} />}
 
       <DispatchNudge />
+
+      {/* New Year: points to the coming year's Arete card, Dec 15 to Jan 31 */}
+      <AreteCardBanner />
 
       {/* Quote Card */}
       {quote ? (
