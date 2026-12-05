@@ -11,6 +11,7 @@ import { buildAttendContext, getShareRoutinesWithCabinet } from '../lib/attend';
 import { buildFocusContext, buildMetaSignalsContext, takeCabinetWhatsNewNote } from '../lib/cabinetSignals';
 import { buildHealthContext } from '../lib/health';
 import { buildCalendarContext } from '../lib/calendar';
+import { newestFirst } from '../lib/readingSessions';
 
 // What a check-in call comes back with. A failure is a value, never a string
 // that looks like a reply: callers must not save anything to check_ins unless
@@ -559,8 +560,7 @@ export async function gatherAppContext(): Promise<string> {
 
   // Recent reading sessions
   try {
-    const sessions = readingData?.reading_sessions ?? [];
-    const recentSessions = sessions.slice(-5);
+    const recentSessions = newestFirst(readingData?.reading_sessions).slice(0, 5);
     lines.push('');
     lines.push('RECENT READING SESSIONS (last 5):');
     if (recentSessions.length === 0) {

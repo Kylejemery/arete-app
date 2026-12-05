@@ -7,6 +7,7 @@ import { COUNSELOR_PROFILE_MAP } from './counselors';
 import { supabase } from '@/lib/supabase';
 import { readCabinetResponse, type CabinetStreamEvent } from './cabinetStream';
 import { DEFAULT_COUNSELOR_MODEL } from './llmModels';
+import { newestFirst } from './readingSessions';
 
 // What a check-in call comes back with. A failure is a value, never a string
 // that looks like a reply: callers must not save anything to check_ins unless
@@ -329,8 +330,7 @@ export async function gatherAppContext(): Promise<string> {
 
   // Recent reading sessions
   try {
-    const sessions = readingData?.reading_sessions || [];
-    const recentSessions = sessions.slice(-5);
+    const recentSessions = newestFirst(readingData?.reading_sessions).slice(0, 5);
     lines.push('');
     lines.push('RECENT READING SESSIONS (last 5):');
     if (recentSessions.length === 0) {
