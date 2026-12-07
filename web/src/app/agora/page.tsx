@@ -4,7 +4,7 @@ import { Suspense, useEffect, useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { supabase } from '@/lib/supabase';
 import {
-  AGORA_TOPICS, getAgoraViewer, listPublishedEssays, listReviewQueue, shortDate,
+  AGORA_TOPICS, getAgoraViewer, listBlocked, listOpenReports, listPublishedEssays, listReviewQueue, shortDate,
   type AgoraEssaySummary, type AgoraViewer,
 } from '@/lib/agora';
 import { ag, AcademyButton, EmptyNote, EssayIndexCard, GoldRule, Kicker, TextLink } from '@/components/agora';
@@ -25,6 +25,8 @@ function AgoraIndex() {
   const [essays, setEssays] = useState<AgoraEssaySummary[]>([]);
   const [viewer, setViewer] = useState<AgoraViewer | null>(null);
   const [queue, setQueue] = useState(0);
+  const [reports, setReports] = useState(0);
+  const [blocked, setBlocked] = useState(0);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -37,8 +39,10 @@ function AgoraIndex() {
       setEssays(list);
       setViewer(v);
       if (v?.isEditor) {
-        const q = await listReviewQueue();
-        if (!cancelled) setQueue(q.length);
+        const [q, r] = await Promise.all([listReviewQueue(), listOpenReports().catch(() => [])]);
+        if (!cancelled) { setQueue(q.length); setReports(r.length); }
+      } else if (v) {
+        listBlocked().then(b => { if (!cancelled) setBlocked(b.length); }).catch(() => {});
       }
       setLoading(false);
     })();
@@ -67,7 +71,12 @@ function AgoraIndex() {
           <TextLink onClick={() => router.push('/agora/mine')}>Your essays</TextLink>
           {viewer?.isEditor && (
             <TextLink onClick={() => router.push('/agora/review')}>
-              Review queue{queue ? ` · ${queue}` : ''}
+              Review queue{queue ? ` · ${queue}` : ''}{reports ? ` · ${reports === 1 ? '1 report' : `${reports} reports`}` : ''}
+            </TextLink>
+          )}
+          {blocked > 0 && (
+            <TextLink onClick={() => router.push('/agora/blocked')} style={{ color: ag.muted }}>
+              Blocked · {blocked}
             </TextLink>
           )}
         </div>

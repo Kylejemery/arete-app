@@ -1,7 +1,10 @@
 import { Ionicons } from '@expo/vector-icons';
-import type { ReactNode } from 'react';
-import { StyleSheet, Text, TextInput, TouchableOpacity, View, type StyleProp, type ViewStyle } from 'react-native';
-import type { EssayStatus } from '@/lib/agora';
+import { useEffect, useState, type ReactNode } from 'react';
+import {
+  KeyboardAvoidingView, Modal, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View,
+  type StyleProp, type ViewStyle,
+} from 'react-native';
+import { REPORT_REASONS, type EssayStatus, type ReportReason } from '@/lib/agora';
 
 // The Agora's building blocks, ported from the design kit
 // (.claude/skills/arete-design/components/agora). Ink and gold: flat
@@ -57,17 +60,26 @@ export function EssayRow({
 }
 
 export function Comment({
-  author, time, counselor, body, onRemove,
-}: { author: string; time: string; counselor?: boolean; body: string; onRemove?: () => void }) {
+  author, time, counselor, body, onRemove, onMore,
+}: {
+  author: string; time: string; counselor?: boolean; body: string; onRemove?: () => void;
+  /** Report or block: shown on other readers' comments. */
+  onMore?: () => void;
+}) {
   return (
     <View style={counselor ? s.commentCounselor : undefined}>
       <View style={s.commentHead}>
         <Text style={counselor ? s.kicker : s.commentAuthor}>{author}</Text>
-        <View style={{ flexDirection: 'row', alignItems: 'baseline', gap: 12 }}>
+        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
           <Text style={s.commentTime}>{time}</Text>
           {onRemove && (
             <TouchableOpacity onPress={onRemove} hitSlop={8}>
               <Text style={s.commentRemove}>Remove</Text>
+            </TouchableOpacity>
+          )}
+          {onMore && (
+            <TouchableOpacity onPress={onMore} hitSlop={10} accessibilityLabel={`Report or block ${author}`}>
+              <Ionicons name="ellipsis-horizontal" size={15} color="#888" />
             </TouchableOpacity>
           )}
         </View>
@@ -141,6 +153,61 @@ export function GoldButton({
   );
 }
 
+/**
+ * Report an essay or a comment: pick a reason, add a line if you like, send.
+ * The editor reviews every report.
+ */
+export function ReportSheet({
+  visible, title, onClose, onSubmit, busy,
+}: {
+  visible: boolean; title: string; onClose: () => void;
+  onSubmit: (reason: ReportReason, details: string) => void; busy?: boolean;
+}) {
+  const [reason, setReason] = useState<ReportReason | null>(null);
+  const [details, setDetails] = useState('');
+  useEffect(() => { if (visible) { setReason(null); setDetails(''); } }, [visible]);
+  const can = !!reason && !busy;
+  return (
+    <Modal visible={visible} transparent animationType="slide" onRequestClose={onClose}>
+      <KeyboardAvoidingView style={s.sheetBackdrop} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
+        <Pressable style={{ flex: 1 }} onPress={onClose} accessibilityLabel="Close" />
+        <View style={s.sheet}>
+          <ScrollView keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}>
+            <Text style={s.sheetTitle}>{title}</Text>
+            <Text style={s.sheetSub}>The editor reads every report and decides what stays in the Agora.</Text>
+            <View style={{ marginTop: 14 }}>
+              {REPORT_REASONS.map(r => {
+                const on = r.value === reason;
+                return (
+                  <TouchableOpacity key={r.value} onPress={() => setReason(r.value)} activeOpacity={0.8} style={s.reasonRow}
+                    accessibilityRole="radio" accessibilityState={{ selected: on }}>
+                    <Ionicons name={on ? 'radio-button-on' : 'radio-button-off'} size={18} color={on ? GOLD : '#555'} />
+                    <Text style={[s.reasonText, on && { color: '#fff' }]}>{r.label}</Text>
+                  </TouchableOpacity>
+                );
+              })}
+            </View>
+            <TextInput
+              value={details}
+              onChangeText={setDetails}
+              placeholder="Anything the editor should know (optional)"
+              placeholderTextColor="#555"
+              multiline
+              maxLength={1000}
+              style={[s.input, { minHeight: 70, textAlignVertical: 'top', marginTop: 12 }]}
+            />
+            <GoldButton label={busy ? 'Sending' : 'Send report'} disabled={!can}
+              onPress={() => reason && onSubmit(reason, details)} style={{ marginTop: 14 }} />
+            <TouchableOpacity onPress={onClose} style={{ alignItems: 'center', paddingVertical: 14 }}>
+              <Text style={{ color: '#888', fontSize: 14 }}>Cancel</Text>
+            </TouchableOpacity>
+          </ScrollView>
+        </View>
+      </KeyboardAvoidingView>
+    </Modal>
+  );
+}
+
 export const s = StyleSheet.create({
   kicker: { color: GOLD, fontSize: 10, fontWeight: '700', letterSpacing: 1.2, textTransform: 'uppercase' },
   chip: {
@@ -187,4 +254,13 @@ export const s = StyleSheet.create({
   btnSecondary: { backgroundColor: '#c9a84c22', borderWidth: 1, borderColor: '#c9a84c88' },
   btnText: { color: INK, fontSize: 15, fontWeight: '700' },
   btnTextSecondary: { color: GOLD },
+  sheetBackdrop: { flex: 1, backgroundColor: '#000000aa' },
+  sheet: {
+    backgroundColor: CARD, borderTopLeftRadius: 18, borderTopRightRadius: 18,
+    borderTopWidth: 1, borderColor: '#c9a84c33', padding: 20, paddingBottom: 28, maxHeight: '85%',
+  },
+  sheetTitle: { color: '#fff', fontSize: 18, fontWeight: '700' },
+  sheetSub: { color: '#888', fontSize: 13, lineHeight: 19, marginTop: 6 },
+  reasonRow: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 11 },
+  reasonText: { color: '#ccc', fontSize: 15 },
 });
