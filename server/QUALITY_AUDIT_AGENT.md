@@ -13,7 +13,7 @@ commits, no pushes. Every finding names what to do; a person decides whether to.
 
 ## What it checks
 
-Thirty-two probes across four domains. A probe is a named check that knows one
+Thirty-three probes across four domains. A probe is a named check that knows one
 thing, returns findings, and never writes.
 
 ### `corpus` — the standing rules
@@ -73,6 +73,13 @@ than `synthesis_export_stale_days` ago (info for other modes, which readers do
 not see), and gives info for an exported draft still not in the corpus after
 `synthesis_ingest_stale_days`, which usually means the export PR is unmerged.
 Keyed `approved:<draft id>` or `exported:<draft id>`.
+
+`library.agora_reports` reports every open reader report in `agora_reports`
+(an Agora essay or comment flagged for harassment, spam and the like). It is
+`info` while a report is fresh and a `warning` once it has been open longer
+than `agora_report_stale_hours`, because Apple's user-generated content
+guideline expects reported content to be acted on within a day. The editor
+decides reports on the Agora review desk, phone or web. Keyed by report id.
 
 ### `repo` — the code
 
@@ -280,6 +287,7 @@ the agent:
 | `locator_min_chunks` | `30` | Below this many chunks a work is too short for that median to mean anything. |
 | `queue_stale_days` | `7` | How long a pending queue row may sit. |
 | `synthesis_export_stale_days` | `3` | Days an approved synthesis draft may wait for export before `library.synthesis_unexported` reports it. |
+| `agora_report_stale_hours` | `24` | Hours an Agora report may stay open before `library.agora_reports` warns. |
 | `synthesis_ingest_stale_days` | `14` | Days an exported draft may wait to be loaded into the corpus before it is reported. |
 | `exhibit_reach_timeout_ms` | `8000` | Per-request timeout when checking that a gallery exhibit's page loads, and when fetching the Stoic QCA evidence. |
 | `academy_url` | `https://academy.pursuearete.com` | Where `library.qca_evidence` reads the published evidence from. |

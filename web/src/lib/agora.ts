@@ -263,6 +263,165 @@ export async function deleteComment(id: string): Promise<void> {
 }
 
 // ---------------------------------------------------------------------------
+// Reports and blocks (supabase/migrations/20261207150000_agora_report_block.sql).
+// Any signed-in reader can report an essay or a comment; the editor reviews
+// open reports on the review desk. A block hides that person's essays and
+// comments from the blocker, enforced in RLS, so a refetch is all a screen
+// needs after blocking.
+// ---------------------------------------------------------------------------
+
+export type ReportReason = 'spam' | 'harassment' | 'hate' | 'sexual' | 'violence' | 'self_harm' | 'other';
+export type ReportStatus = 'open' | 'removed' | 'dismissed';
+
+export const REPORT_REASONS: { value: ReportReason; label: string }[] = [
+  { value: 'harassment', label: 'Harassment or abuse' },
+  { value: 'hate', label: 'Hate or discrimination' },
+  { value: 'violence', label: 'Violence or threats' },
+  { value: 'sexual', label: 'Sexual content' },
+  { value: 'self_harm', label: 'Self-harm' },
+  { value: 'spam', label: 'Spam or advertising' },
+  { value: 'other', label: 'Something else' },
+];
+
+export function reportReasonLabel(reason: ReportReason): string {
+  return REPORT_REASONS.find(r => r.value === reason)?.label ?? reason;
+}
+
+export interface AgoraReport {
+  id: string;
+  reporter_id: string | null;
+  target: 'essay' | 'comment';
+  essay_id: string | null;
+  comment_id: string | null;
+  reported_user_id: string | null;
+  reported_name: string | null;
+  essay_title: string | null;
+  excerpt: string | null;
+  reason: ReportReason;
+  details: string | null;
+  status: ReportStatus;
+  resolution_note: string | null;
+  reviewed_at: string | null;
+  created_at: string;
+}
+
+export type ReportTarget = { essayId: string } | { commentId: string };
+
+/**
+ * Report an essay or a comment. Returns 'already' when this reader has an
+ * open report on the same thing, which the caller should treat as success.
+ */
+export async function reportContent(
+  target: ReportTarget,
+  reason: ReportReason,
+  details?: string,
+): Promise<'reported' | 'already'> {
+  const { data: { user } } = await supabase.auth.getUser();
+  if (!user) throw new Error('Sign in to report.');
+  const row = 'commentId' in target
+    ? { target: 'comment', comment_id: target.commentId }
+    : { target: 'essay', essay_id: target.essayId };
+  const { error } = await supabase
+    .from('agora_reports')
+    .insert({ ...row, reporter_id: user.id, reason, details: details?.trim() || null });
+  if (error) {
+    if (error.code === '23505') return 'already';
+    throw new Error(friendlyError(error.message));
+  }
+  return 'reported';
+}
+
+/** Editor only: reports waiting for a decision, oldest first. */
+export async function listOpenReports(): Promise<AgoraReport[]> {
+  const { data, error } = await supabase
+    .from('agora_reports')
+    .select('*')
+    .eq('status', 'open')
+    .order('created_at', { ascending: true });
+  if (error) throw error;
+  return (data ?? []) as AgoraReport[];
+}
+
+/** Editor only: close a report without acting on the content. */
+export async function dismissReport(id: string): Promise<void> {
+  const { error } = await supabase.from('agora_reports').update({ status: 'dismissed' }).eq('id', id);
+  if (error) throw new Error(friendlyError(error.message));
+}
+
+/**
+ * Editor only: take the reported thing down and close every open report on
+ * it. A comment is deleted. An essay is returned to its author with a note,
+ * so the text is kept and can come back through the review queue.
+ */
+export async function takeDownReported(report: AgoraReport): Promise<void> {
+  if (report.target === 'comment') {
+    if (report.comment_id) {
+      // Close the reports first: deleting the comment sets comment_id to null.
+      const { error } = await supabase
+        .from('agora_reports')
+        .update({ status: 'removed' })
+        .eq('comment_id', report.comment_id)
+        .eq('status', 'open');
+      if (error) throw new Error(friendlyError(error.message));
+      await deleteComment(report.comment_id);
+      return;
+    }
+  } else if (report.essay_id) {
+    await returnEssay(
+      report.essay_id,
+      'Taken out of the Agora after a reader reported it. Edit it and submit it again if you would like it reconsidered.',
+    );
+    const { error } = await supabase
+      .from('agora_reports')
+      .update({ status: 'removed' })
+      .eq('essay_id', report.essay_id)
+      .eq('target', 'essay')
+      .eq('status', 'open');
+    if (error) throw new Error(friendlyError(error.message));
+    return;
+  }
+  // Already gone (deleted by its author or by the editor): just close it.
+  const { error } = await supabase.from('agora_reports').update({ status: 'removed' }).eq('id', report.id);
+  if (error) throw new Error(friendlyError(error.message));
+}
+
+export interface AgoraBlock {
+  blocked_id: string;
+  blocked_name: string;
+  created_at: string;
+}
+
+/** Stop seeing someone's essays and comments. Idempotent. */
+export async function blockAuthor(userId: string): Promise<void> {
+  const { data: { user } } = await supabase.auth.getUser();
+  if (!user) throw new Error('Sign in to block someone.');
+  const { error } = await supabase
+    .from('agora_blocks')
+    .insert({ blocker_id: user.id, blocked_id: userId });
+  if (error && error.code !== '23505') throw new Error(friendlyError(error.message));
+}
+
+export async function unblockAuthor(userId: string): Promise<void> {
+  const { data: { user } } = await supabase.auth.getUser();
+  if (!user) return;
+  const { error } = await supabase
+    .from('agora_blocks')
+    .delete()
+    .eq('blocker_id', user.id)
+    .eq('blocked_id', userId);
+  if (error) throw new Error(friendlyError(error.message));
+}
+
+export async function listBlocked(): Promise<AgoraBlock[]> {
+  const { data, error } = await supabase
+    .from('agora_blocks')
+    .select('blocked_id, blocked_name, created_at')
+    .order('created_at', { ascending: false });
+  if (error) throw error;
+  return (data ?? []) as AgoraBlock[];
+}
+
+// ---------------------------------------------------------------------------
 // Counselor answers: the pipeline lives on the Railway server
 // (server/routes/agora.js). The editor invites a counselor; the server
 // screens the essay, grounds the answer in the corpus, writes it in the
@@ -336,5 +495,7 @@ function friendlyError(message: string): string {
   if (/char_length\(title\)/.test(message)) return 'A title runs from one to two hundred characters.';
   if (/char_length\(body\)/.test(message)) return 'An essay runs from one to sixty thousand characters.';
   if (/agora_comments_body_check/.test(message)) return 'A comment runs from one to four thousand characters.';
+  if (/agora_reports_details_check/.test(message)) return 'A report note runs to a thousand characters.';
+  if (/^(Sign in to|You cannot|The editor cannot|That (essay|comment) is not)/.test(message)) return `${message}.`;
   return message;
 }

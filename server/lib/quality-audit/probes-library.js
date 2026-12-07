@@ -584,6 +584,49 @@ const probes = [
       return out;
     },
   },
+
+  {
+    // Apple's guideline 1.2 expects reports on user-generated content to be
+    // acted on promptly (within a day is the usual reading). Reports land in
+    // agora_reports and show on the editor's review desk; this is the
+    // reminder for one that has sat there. Keyed by report id, so a report
+    // clears from the diff the night after it is decided.
+    id: 'library.agora_reports',
+    domain: DOMAIN,
+    title: 'Agora reports are decided within a day',
+    needs: ['db'],
+    async run(ctx) {
+      const staleHours = Number(ctx.config?.agora_report_stale_hours ?? 24);
+      const { data, error } = await ctx.supabase
+        .from('agora_reports')
+        .select('id, target, reason, reported_name, essay_title, created_at')
+        .eq('status', 'open')
+        .order('created_at', { ascending: true });
+      if (error) throw new Error(`agora_reports read failed: ${error.message}`);
+
+      const now = Date.now();
+      return (data || []).map(r => {
+        const hours = (now - new Date(r.created_at).getTime()) / 3600000;
+        const stale = hours > staleHours;
+        const what = r.target === 'comment' ? 'comment' : 'essay';
+        return finding({
+          probe: 'library.agora_reports',
+          domain: DOMAIN,
+          severity: stale ? 'warning' : 'info',
+          key: r.id,
+          title: `Open Agora report: ${r.reason} on ${what === 'essay' ? 'an' : 'a'} ${what} by ${r.reported_name || 'a reader'}`,
+          detail:
+            `Reported ${String(r.created_at).slice(0, 16).replace('T', ' ')} UTC` +
+            (r.essay_title ? ` on "${r.essay_title}"` : '') + '. ' +
+            (stale
+              ? `It has been open more than ${staleHours} hours; Apple expects reported content to be acted on within a day.`
+              : 'It is waiting on the editor\'s review desk.'),
+          evidence: [`agora_reports ${r.id}`],
+          action: 'Open the Agora review desk (phone or web, editor only) and take it down or keep it up.',
+        });
+      });
+    },
+  },
 ];
 
 module.exports = { probes };

@@ -14,11 +14,11 @@ import {
     View,
 } from 'react-native';
 import {
-    deleteComment, GateDeclinedError, getAgoraViewer, getEssay, inviteCounselor, listAnswerCounselors, listComments,
-    paragraphs, postComment, readingMinutes, relativeTime, removeCounselorAnswer, shortDate,
-    type AgoraComment, type AgoraEssay, type AgoraViewer, type AnswerCounselor,
+    blockAuthor, deleteComment, GateDeclinedError, getAgoraViewer, getEssay, inviteCounselor, listAnswerCounselors, listComments,
+    paragraphs, postComment, readingMinutes, relativeTime, removeCounselorAnswer, reportContent, shortDate,
+    type AgoraComment, type AgoraEssay, type AgoraViewer, type AnswerCounselor, type ReportReason, type ReportTarget,
 } from '@/lib/agora';
-import { Chip, Comment, CommentComposer, GOLD, GoldButton, Kicker, SubmissionNotice } from '../../components/agora/AgoraUI';
+import { Chip, Comment, CommentComposer, GOLD, GoldButton, Kicker, ReportSheet, SubmissionNotice } from '../../components/agora/AgoraUI';
 import { paywallRoute } from '@/lib/paywall';
 
 /**
@@ -41,6 +41,9 @@ export default function EssayScreen() {
     const [showInvite, setShowInvite] = useState(false);
     const [inviting, setInviting] = useState(false);
     const [declined, setDeclined] = useState<string | null>(null);
+    // What the report sheet is about: the target, the person, and how to name it.
+    const [reporting, setReporting] = useState<{ target: ReportTarget; userId: string; name: string; what: string } | null>(null);
+    const [reportBusy, setReportBusy] = useState(false);
 
     useEffect(() => {
         let cancelled = false;
@@ -95,6 +98,72 @@ export default function EssayScreen() {
 
     const unlock = () => router.push(paywallRoute('agora_comment'));
 
+    // Block someone: their essays and comments stop appearing for this reader
+    // (the database hides them). Blocking the essay's author leaves the essay.
+    const block = (userId: string, name: string) => {
+        Alert.alert(
+            `Block ${name}?`,
+            'You will no longer see their essays or comments in the Agora. They are not told. You can unblock them from the Agora page.',
+            [
+                { text: 'Cancel', style: 'cancel' },
+                {
+                    text: 'Block', style: 'destructive',
+                    onPress: async () => {
+                        try {
+                            await blockAuthor(userId);
+                            if (essay?.author_id === userId) { router.back(); return; }
+                            setComments(prev => prev.filter(c => c.user_id !== userId));
+                        } catch (err) {
+                            Alert.alert('Not blocked', err instanceof Error ? err.message : 'Could not block them.');
+                        }
+                    },
+                },
+            ],
+        );
+    };
+
+    const sendReport = async (reason: ReportReason, details: string) => {
+        if (!reporting || reportBusy) return;
+        const { target, userId, name, what } = reporting;
+        setReportBusy(true);
+        try {
+            const result = await reportContent(target, reason, details);
+            setReporting(null);
+            Alert.alert(
+                result === 'already' ? 'Already reported' : 'Thank you',
+                result === 'already'
+                    ? `You have already reported this ${what}. The editor will look at it.`
+                    : `The editor will review this ${what}, usually within a day.`,
+                [
+                    { text: 'Done', style: 'cancel' },
+                    { text: `Block ${name}`, style: 'destructive', onPress: () => block(userId, name) },
+                ],
+            );
+        } catch (err) {
+            Alert.alert('Not sent', err instanceof Error ? err.message : 'The report did not go through.');
+        } finally { setReportBusy(false); }
+    };
+
+    // Report or block, offered on what other readers wrote. The editor's own
+    // essays can be reported but not blocked.
+    const moreForEssay = () => {
+        if (!essay) return;
+        const name = essay.author_name;
+        Alert.alert(essay.title, undefined, [
+            { text: 'Report this essay', onPress: () => setReporting({ target: { essayId: essay.id }, userId: essay.author_id, name, what: 'essay' }) },
+            ...(essay.is_editorial ? [] : [{ text: `Block ${name}`, style: 'destructive' as const, onPress: () => block(essay.author_id, name) }]),
+            { text: 'Cancel', style: 'cancel' as const },
+        ]);
+    };
+
+    const moreForComment = (c: AgoraComment) => {
+        Alert.alert(`Comment by ${c.author_name}`, undefined, [
+            { text: 'Report this comment', onPress: () => setReporting({ target: { commentId: c.id }, userId: c.user_id, name: c.author_name, what: 'comment' }) },
+            { text: `Block ${c.author_name}`, style: 'destructive', onPress: () => block(c.user_id, c.author_name) },
+            { text: 'Cancel', style: 'cancel' },
+        ]);
+    };
+
     const invite = async (opts: { force?: boolean; override?: boolean } = {}) => {
         if (!essay || !inviteSlug || inviting) return;
         setInviting(true); setDeclined(null);
@@ -137,6 +206,10 @@ export default function EssayScreen() {
                         style={styles.headerBtn} hitSlop={8}
                     >
                         <Ionicons name="create-outline" size={22} color={GOLD} />
+                    </TouchableOpacity>
+                ) : viewer && essay?.status === 'published' ? (
+                    <TouchableOpacity onPress={moreForEssay} style={styles.headerBtn} hitSlop={8} accessibilityLabel="Report or block">
+                        <Ionicons name="ellipsis-horizontal" size={22} color={GOLD} />
                     </TouchableOpacity>
                 ) : <View style={styles.headerBtn} />}
             </View>
@@ -241,6 +314,8 @@ export default function EssayScreen() {
                                             counselor={c.is_counselor}
                                             body={c.body}
                                             onRemove={c.user_id === viewer?.userId || viewer?.isEditor ? () => remove(c.id) : undefined}
+                                            onMore={viewer && !viewer.isEditor && c.user_id !== viewer.userId && !c.is_counselor
+                                                ? () => moreForComment(c) : undefined}
                                         />
                                     ))}
                                 </View>
@@ -257,6 +332,14 @@ export default function EssayScreen() {
                     </ScrollView>
                 </KeyboardAvoidingView>
             )}
+
+            <ReportSheet
+                visible={!!reporting}
+                title={reporting?.what === 'comment' ? 'Report this comment' : 'Report this essay'}
+                onClose={() => setReporting(null)}
+                onSubmit={sendReport}
+                busy={reportBusy}
+            />
         </SafeAreaView>
     );
 }

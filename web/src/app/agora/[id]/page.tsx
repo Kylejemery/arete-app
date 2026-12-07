@@ -4,12 +4,12 @@ import { useEffect, useState } from 'react';
 import { useParams, useRouter } from 'next/navigation';
 import { supabase } from '@/lib/supabase';
 import {
-  deleteComment, GateDeclinedError, getAgoraViewer, getEssay, inviteCounselor, listAnswerCounselors, listComments,
-  paragraphs, postComment, postCounselorComment, readingMinutes, relativeTime, removeCounselorAnswer, shortDate,
-  unpublishEssay, type AgoraComment, type AgoraEssay, type AgoraViewer, type AnswerCounselor,
+  blockAuthor, deleteComment, GateDeclinedError, getAgoraViewer, getEssay, inviteCounselor, listAnswerCounselors, listComments,
+  paragraphs, postComment, postCounselorComment, readingMinutes, relativeTime, removeCounselorAnswer, reportContent, shortDate,
+  unpublishEssay, type AgoraComment, type AgoraEssay, type AgoraViewer, type AnswerCounselor, type ReportTarget,
 } from '@/lib/agora';
 import {
-  ag, AcademyButton, Comment, CommentComposer, EmptyNote, fieldStyle, GoldRule, Kicker, SubmissionNotice, TextLink,
+  ag, AcademyButton, Comment, CommentComposer, EmptyNote, fieldStyle, GoldRule, Kicker, ReportDialog, SubmissionNotice, TextLink,
 } from '@/components/agora';
 import { upgradeHref } from '@/lib/paywall';
 
@@ -31,6 +31,7 @@ export default function EssayPage() {
   const [showInvite, setShowInvite] = useState(false);
   const [inviting, setInviting] = useState(false);
   const [declined, setDeclined] = useState<string | null>(null);
+  const [reporting, setReporting] = useState<{ target: ReportTarget; userId: string; name: string; what: string } | null>(null);
 
   useEffect(() => {
     let cancelled = false;
@@ -99,6 +100,20 @@ export default function EssayPage() {
     }
   };
 
+  // Block someone: their essays and comments stop appearing for this reader
+  // (the database hides them). Blocking the essay's author leaves the essay.
+  const block = async (userId: string, name: string) => {
+    if (!confirm(`Block ${name}? You will no longer see their essays or comments in the Agora. They are not told. You can unblock them from the Agora page.`)) return;
+    setError(null);
+    try {
+      await blockAuthor(userId);
+      if (essay?.author_id === userId) { router.push('/agora'); return; }
+      setComments(prev => prev.filter(c => c.user_id !== userId));
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Could not block them.');
+    }
+  };
+
   const unpublish = async () => {
     if (!essay || !confirm('Take this essay down? It returns to a draft.')) return;
     try { await unpublishEssay(essay.id); router.push('/agora'); }
@@ -139,6 +154,20 @@ export default function EssayPage() {
         {essay.author_name}
         <span style={{ color: ag.muted }}> · {shortDate(essay.published_at ?? essay.created_at)} · {readingMinutes(essay.body)} min</span>
       </div>
+      {viewer && !own && !viewer.isEditor && published && (
+        <div style={{ display: 'flex', gap: 18, marginTop: 10, fontSize: 11, fontFamily: ag.ui }}>
+          <span role="button" style={{ color: ag.faint, cursor: 'pointer', letterSpacing: '0.1em', textTransform: 'uppercase' }}
+            onClick={() => setReporting({ target: { essayId: essay.id }, userId: essay.author_id, name: essay.author_name, what: 'essay' })}>
+            Report
+          </span>
+          {!essay.is_editorial && (
+            <span role="button" style={{ color: ag.faint, cursor: 'pointer', letterSpacing: '0.1em', textTransform: 'uppercase' }}
+              onClick={() => block(essay.author_id, essay.author_name)}>
+              Block {essay.author_name}
+            </span>
+          )}
+        </div>
+      )}
       <GoldRule />
 
       <div style={{ fontSize: 18, lineHeight: 1.8, color: ag.body, maxWidth: 640, fontFamily: ag.ui }}>
@@ -229,7 +258,11 @@ export default function EssayPage() {
             {comments.length === 0 && <EmptyNote>No one has answered yet.</EmptyNote>}
             {comments.map(c => (
               <Comment key={c.id} author={c.author_name} time={relativeTime(c.created_at)} counselor={c.is_counselor}
-                onRemove={c.user_id === viewer?.userId || viewer?.isEditor ? () => remove(c.id) : undefined}>
+                onRemove={c.user_id === viewer?.userId || viewer?.isEditor ? () => remove(c.id) : undefined}
+                onReport={viewer && !viewer.isEditor && c.user_id !== viewer.userId && !c.is_counselor
+                  ? () => setReporting({ target: { commentId: c.id }, userId: c.user_id, name: c.author_name, what: 'comment' }) : undefined}
+                onBlock={viewer && !viewer.isEditor && c.user_id !== viewer.userId && !c.is_counselor
+                  ? () => block(c.user_id, c.author_name) : undefined}>
                 {c.body}
               </Comment>
             ))}
@@ -244,6 +277,16 @@ export default function EssayPage() {
           </div>
         </>
       )}
+
+      <ReportDialog
+        open={!!reporting}
+        title={reporting?.what === 'comment' ? 'Report this comment' : 'Report this essay'}
+        authorName={reporting?.name}
+        onClose={() => setReporting(null)}
+        onSubmit={(reason, details) => reportContent(reporting!.target, reason, details)}
+        onBlock={reporting && !(reporting.what === 'essay' && essay.is_editorial)
+          ? () => { const r = reporting; void block(r.userId, r.name); } : undefined}
+      />
     </div>
   );
 }

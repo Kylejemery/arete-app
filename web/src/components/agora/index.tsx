@@ -4,8 +4,8 @@
 // (.claude/skills/arete-design/components/agora). Academy idiom: navy,
 // Playfair Display titles, 2px card radius, tracked gold kickers, no
 // shadows, no avatars. Every value here traces to the kit's tokens.
-import type { CSSProperties, ReactNode } from 'react';
-import type { EssayStatus } from '@/lib/agora';
+import { useEffect, useState, type CSSProperties, type ReactNode } from 'react';
+import { REPORT_REASONS, type EssayStatus, type ReportReason } from '@/lib/agora';
 
 export const ag = {
   bg: '#0a1628',
@@ -99,8 +99,12 @@ export function EssayIndexCard({
 }
 
 export function Comment({
-  author, time, counselor, children, onRemove,
-}: { author: ReactNode; time?: ReactNode; counselor?: boolean; children: ReactNode; onRemove?: () => void }) {
+  author, time, counselor, children, onRemove, onReport, onBlock,
+}: {
+  author: ReactNode; time?: ReactNode; counselor?: boolean; children: ReactNode; onRemove?: () => void;
+  /** Shown on other readers' comments. */
+  onReport?: () => void; onBlock?: () => void;
+}) {
   return (
     <div style={{ paddingLeft: counselor ? 20 : 0, borderLeft: counselor ? `3px solid ${ag.gold}` : 'none' }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: 6, gap: 12 }}>
@@ -110,6 +114,8 @@ export function Comment({
         <span style={{ fontSize: 11, color: ag.faint, fontFamily: ag.ui, whiteSpace: 'nowrap' }}>
           {time}
           {onRemove && <span onClick={onRemove} style={{ marginLeft: 12, cursor: 'pointer', color: ag.muted }}>Remove</span>}
+          {onReport && <span onClick={onReport} role="button" style={{ marginLeft: 12, cursor: 'pointer', color: ag.muted }}>Report</span>}
+          {onBlock && <span onClick={onBlock} role="button" style={{ marginLeft: 12, cursor: 'pointer', color: ag.muted }}>Block</span>}
         </span>
       </div>
       <div style={{
@@ -198,5 +204,100 @@ export function PageTitle({ children }: { children: ReactNode }) {
     <h1 style={{ fontFamily: ag.serif, fontSize: 40, fontWeight: 400, color: ag.text, lineHeight: 1.15, margin: '10px 0 0' }}>
       {children}
     </h1>
+  );
+}
+
+/**
+ * Report an essay or a comment: pick a reason, add a line if you like, send.
+ * After sending it thanks the reader and offers to block the author too.
+ */
+export function ReportDialog({
+  open, title, authorName, onClose, onSubmit, onBlock,
+}: {
+  open: boolean; title: string; authorName?: string; onClose: () => void;
+  onSubmit: (reason: ReportReason, details: string) => Promise<'reported' | 'already'>;
+  onBlock?: () => void;
+}) {
+  const [reason, setReason] = useState<ReportReason | null>(null);
+  const [details, setDetails] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [done, setDone] = useState<'reported' | 'already' | null>(null);
+
+  useEffect(() => {
+    if (open) { setReason(null); setDetails(''); setBusy(false); setError(null); setDone(null); }
+  }, [open]);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose(); };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [open, onClose]);
+
+  if (!open) return null;
+
+  const send = async () => {
+    if (!reason || busy) return;
+    setBusy(true); setError(null);
+    try { setDone(await onSubmit(reason, details)); }
+    catch (err) { setError(err instanceof Error ? err.message : 'The report did not go through.'); }
+    finally { setBusy(false); }
+  };
+
+  return (
+    <div onClick={onClose} style={{
+      position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.6)', zIndex: 1000,
+      display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 20,
+    }}>
+      <div role="dialog" aria-modal="true" aria-label={title} onClick={e => e.stopPropagation()} style={{
+        background: ag.card, border: `1px solid ${ag.gold27}`, borderRadius: 2, padding: 28,
+        width: '100%', maxWidth: 460, maxHeight: '90vh', overflowY: 'auto', fontFamily: ag.ui,
+      }}>
+        {done ? (
+          <>
+            <Kicker>{done === 'already' ? 'Already reported' : 'Thank you'}</Kicker>
+            <p style={{ fontSize: 15, lineHeight: 1.6, color: ag.body, margin: '12px 0 22px' }}>
+              {done === 'already'
+                ? 'You have already reported this. The editor will look at it.'
+                : 'The editor will review it, usually within a day.'}
+            </p>
+            <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
+              <AcademyButton onClick={onClose}>Done</AcademyButton>
+              {onBlock && authorName && (
+                <AcademyButton variant="outline" onClick={() => { onClose(); onBlock(); }}>Block {authorName}</AcademyButton>
+              )}
+            </div>
+          </>
+        ) : (
+          <>
+            <Kicker>{title}</Kicker>
+            <p style={{ fontSize: 14, lineHeight: 1.6, color: ag.muted, margin: '10px 0 16px' }}>
+              The editor reads every report and decides what stays in the Agora.
+            </p>
+            <div role="radiogroup" style={{ display: 'flex', flexDirection: 'column', gap: 2, marginBottom: 14 }}>
+              {REPORT_REASONS.map(r => (
+                <label key={r.value} style={{
+                  display: 'flex', gap: 10, alignItems: 'center', padding: '8px 0', cursor: 'pointer',
+                  color: reason === r.value ? ag.text : ag.body, fontSize: 15,
+                }}>
+                  <input type="radio" name="agora-report-reason" checked={reason === r.value}
+                    onChange={() => setReason(r.value)} style={{ accentColor: ag.gold }} />
+                  {r.label}
+                </label>
+              ))}
+            </div>
+            <textarea value={details} onChange={e => setDetails(e.target.value)} rows={3} maxLength={1000}
+              placeholder="Anything the editor should know (optional)"
+              style={{ ...fieldStyle, resize: 'vertical', lineHeight: 1.6, marginBottom: 16 }} />
+            {error && <p style={{ color: '#f87171', fontSize: 13, margin: '0 0 12px' }}>{error}</p>}
+            <div style={{ display: 'flex', gap: 12, alignItems: 'center' }}>
+              <AcademyButton onClick={send} disabled={!reason || busy}>{busy ? 'Sending' : 'Send report'}</AcademyButton>
+              <TextLink onClick={onClose} style={{ color: ag.muted }}>Cancel</TextLink>
+            </div>
+          </>
+        )}
+      </div>
+    </div>
   );
 }

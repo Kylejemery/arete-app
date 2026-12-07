@@ -12,7 +12,7 @@ import {
     View,
 } from 'react-native';
 import {
-    getAgoraViewer, listMyEssays, listPublishedEssays, listReviewQueue, shortDate,
+    getAgoraViewer, listBlocked, listMyEssays, listOpenReports, listPublishedEssays, listReviewQueue, shortDate,
     type AgoraEssaySummary, type AgoraViewer, type EssayStatus,
 } from '@/lib/agora';
 import { Chip, EssayRow, GOLD, Kicker } from '../../components/agora/AgoraUI';
@@ -27,6 +27,15 @@ const STATUS_LABEL: Record<EssayStatus, string> = {
     returned: 'Returned with notes',
 };
 
+/** The editor's card: essays to read and reports to decide, in one line. */
+function deskLine(essays: number, reports: number): string {
+    if (essays === 0 && reports === 0) return 'The desk is clear';
+    const parts: string[] = [];
+    if (essays) parts.push(essays === 1 ? 'One essay' : `${essays} essays`);
+    if (reports) parts.push(reports === 1 ? (essays ? 'one report' : 'One report') : `${reports} reports`);
+    return `${parts.join(' and ')} waiting for you`;
+}
+
 /**
  * The Agora feed: essays by the editor and by readers, open to argument.
  * Reached from the side menu (the tab bar is full). Reading is free; the
@@ -38,6 +47,8 @@ export default function AgoraScreen() {
     const [mine, setMine] = useState<AgoraEssaySummary[]>([]);
     const [viewer, setViewer] = useState<AgoraViewer | null>(null);
     const [queue, setQueue] = useState(0);
+    const [reports, setReports] = useState(0);
+    const [blocked, setBlocked] = useState(0);
     const [filter, setFilter] = useState<Filter>('All');
     const [search, setSearch] = useState('');
     const [loading, setLoading] = useState(true);
@@ -52,8 +63,10 @@ export default function AgoraScreen() {
                     if (cancelled) return;
                     setEssays(list); setMine(own); setViewer(v); setError(null);
                     if (v?.isEditor) {
-                        const q = await listReviewQueue();
-                        if (!cancelled) setQueue(q.length);
+                        const [q, r] = await Promise.all([listReviewQueue(), listOpenReports().catch(() => [])]);
+                        if (!cancelled) { setQueue(q.length); setReports(r.length); }
+                    } else if (v) {
+                        listBlocked().then(b => { if (!cancelled) setBlocked(b.length); }).catch(() => {});
                     }
                 } catch {
                     if (!cancelled) setError('The Agora could not be reached.');
@@ -120,7 +133,7 @@ export default function AgoraScreen() {
                         <TouchableOpacity style={styles.reviewCard} onPress={() => router.push('/agora/review' as any)} activeOpacity={0.85}>
                             <Ionicons name="reader-outline" size={18} color={GOLD} />
                             <Text style={styles.reviewText}>
-                                {queue === 0 ? 'The desk is clear' : queue === 1 ? 'One essay waiting for you' : `${queue} essays waiting for you`}
+                                {deskLine(queue, reports)}
                             </Text>
                             <Ionicons name="chevron-forward" size={16} color="#555" />
                         </TouchableOpacity>
@@ -170,6 +183,13 @@ export default function AgoraScreen() {
                     </View>
 
                     <Text style={styles.footnote}>Every essay is read by an editor before it appears.</Text>
+                    {blocked > 0 && (
+                        <TouchableOpacity onPress={() => router.push('/agora/blocked' as any)} hitSlop={8} style={{ alignSelf: 'center', marginTop: 14 }}>
+                            <Text style={styles.blockedLink}>
+                                {blocked === 1 ? 'You have blocked one reader' : `You have blocked ${blocked} readers`}
+                            </Text>
+                        </TouchableOpacity>
+                    )}
                 </ScrollView>
             )}
         </SafeAreaView>
@@ -204,5 +224,6 @@ const styles = StyleSheet.create({
     searchInput: { flex: 1, color: '#fff', fontSize: 15 },
     chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginBottom: 16 },
     empty: { color: '#888', fontSize: 14, fontStyle: 'italic', textAlign: 'center', paddingVertical: 24, lineHeight: 21 },
+    blockedLink: { color: GOLD, fontSize: 13, fontWeight: '600' },
     footnote: { color: '#888', fontSize: 13, fontStyle: 'italic', textAlign: 'center', marginTop: 24 },
 });
