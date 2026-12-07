@@ -15,8 +15,10 @@ import {
 // calls into this module — effects/handlers only.
 import * as Notifications from 'expo-notifications';
 import { useSwipeNavigation } from '../../hooks/useSwipeNavigation';
-import { getReadingData, upsertReadingData } from '@/lib/db';
+import { getReadingData, saveReadingTarget, upsertReadingData } from '@/lib/db';
 import { newestFirst } from '@/lib/readingSessions';
+import { readReadingTarget, type ReadingTarget } from '@/lib/readingTarget';
+import ReadingTargetCard from '@/components/ReadingTargetCard';
 import { bookKey, getBookNoteCounts } from '@/lib/bookNotes';
 import { startFocusBlock, stopFocusBlock } from '@/lib/attend';
 import { getPomodoroCountToday, setPomodoroCountToday } from '@/lib/cabinetSignals';
@@ -67,6 +69,8 @@ export default function TimerScreen() {
   const [isPaused, setIsPaused] = useState(false);
   const [sessionSeconds, setSessionSeconds] = useState(0);
   const [todaySeconds, setTodaySeconds] = useState(0);
+  // Daily reading target (reading_data.reading_target); null when none is set.
+  const [readingTarget, setReadingTarget] = useState<ReadingTarget | null>(null);
   const [startPage, setStartPage] = useState('');
   const [showStartPageModal, setShowStartPageModal] = useState(false);
   const [showEndPageModal, setShowEndPageModal] = useState(false);
@@ -215,6 +219,7 @@ export default function TimerScreen() {
       if (readingData) {
         setCurrentBooks(readingData.current_books ?? []);
         setSessions(newestFirst(readingData.reading_sessions));
+        setReadingTarget(readReadingTarget(readingData.reading_target));
         const todayDate = getLocalDateString();
         setTodaySeconds(
           readingData.today_reading_date === todayDate ? (readingData.today_reading_seconds ?? 0) : 0
@@ -643,13 +648,16 @@ export default function TimerScreen() {
                 ? `${timeLabel} today · ${pagesPerHour} pg/hr`
                 : timeLabel;
               return (
-                <View style={styles.todayCard}>
-                  <Ionicons name="time-outline" size={22} color="#c9a84c" />
-                  <View>
-                    <Text style={styles.todayLabel}>Today's Reading Time</Text>
-                    <Text style={styles.todayTime}>{statLine}</Text>
-                  </View>
-                </View>
+                <ReadingTargetCard
+                  sessions={sessions}
+                  target={readingTarget}
+                  statLine={statLine}
+                  onSaveTarget={async next => {
+                    const ok = await saveReadingTarget(next);
+                    if (ok) setReadingTarget(next);
+                    return ok;
+                  }}
+                />
               );
             })()}
 
@@ -1093,26 +1101,6 @@ const styles = StyleSheet.create({
   content: {
     padding: 25,
     paddingTop: 15,
-  },
-  todayCard: {
-    backgroundColor: '#16213e',
-    borderRadius: 12,
-    padding: 15,
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 12,
-    marginBottom: 20,
-    borderWidth: 1,
-    borderColor: '#c9a84c22',
-  },
-  todayLabel: {
-    color: '#888',
-    fontSize: 12,
-  },
-  todayTime: {
-    color: '#c9a84c',
-    fontSize: 18,
-    fontWeight: 'bold',
   },
   timerCard: {
     backgroundColor: '#16213e',
