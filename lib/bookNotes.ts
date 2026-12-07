@@ -36,6 +36,12 @@ export interface BookNote {
   page: number | null
   created_at: string
   updated_at: string
+  // Passage to keep: the one Cabinet question asked about a kept quote.
+  // Null until asked, and cleared when the quote's words change.
+  question?: string | null
+  question_counselor_id?: string | null
+  question_counselor_name?: string | null
+  question_at?: string | null
 }
 
 export interface BookConnection {
@@ -174,13 +180,23 @@ export async function addBookNote(
   return data as BookNote
 }
 
+/**
+ * Saves an edited note. Pass the note as it was (`prev`): when a quote that
+ * carries a Cabinet question has its words or kind changed, the question no
+ * longer fits, so it is cleared and can be asked again.
+ */
 export async function updateBookNote(
   id: string,
   note: { kind: BookNoteKind; body: string; page: number | null },
+  prev?: Pick<BookNote, 'kind' | 'body' | 'question'> | null,
 ): Promise<BookNote | null> {
+  const clearQuestion = !!prev?.question && (prev.kind !== note.kind || prev.body.trim() !== note.body.trim())
+  const questionFields = clearQuestion
+    ? { question: null, question_counselor_id: null, question_counselor_name: null, question_at: null }
+    : {}
   const { data, error } = await supabase
     .from('book_notes')
-    .update({ ...note, updated_at: new Date().toISOString() })
+    .update({ ...note, ...questionFields, updated_at: new Date().toISOString() })
     .eq('id', id)
     .select('*')
     .single()

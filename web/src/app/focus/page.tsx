@@ -9,6 +9,9 @@ import { newestFirst } from '@/lib/readingSessions';
 import { readReadingTarget, type ReadingTarget } from '@/lib/readingTarget';
 import ReadingTargetCard from '@/components/ReadingTargetCard';
 import WeeklyRecapCard from '@/components/WeeklyRecapCard';
+import KeepPassagePanel from '@/components/KeepPassagePanel';
+import KeptPassageCard from '@/components/KeptPassageCard';
+import { latestKeptPassage } from '@/lib/keptPassages';
 import { isRecapDay } from '@/lib/weeklyRecap';
 import { localDate } from '@/lib/yesterday';
 import TimerOrbit from '@/components/TimerOrbit';
@@ -118,6 +121,15 @@ export default function FocusPage() {
   const [readingTarget, setReadingTarget] = useState<ReadingTarget | null>(null);
   // For the weekly recap: every book note, and the finished books list.
   const [allNotes, setAllNotes] = useState<BookNote[]>([]);
+  // Passage to keep: the panel in the reading card, and the newest kept quote.
+  const [showKeepPassage, setShowKeepPassage] = useState(false);
+  const keptPassage = latestKeptPassage(allNotes);
+  // A note kept or given its question: put it in (or update it in) the list.
+  const mergeNote = (note: BookNote) => {
+    setAllNotes(prev => (prev.some(n => n.id === note.id)
+      ? prev.map(n => (n.id === note.id ? note : n))
+      : [note, ...prev]));
+  };
   const [booksRead, setBooksRead] = useState<{ title?: string; author?: string; dateFinished?: string }[]>([]);
 
   // Saved lengths, once on mount (the timer is never running at mount).
@@ -694,6 +706,31 @@ export default function FocusPage() {
               </div>
             )}
 
+            {/* Passage to keep */}
+            {showKeepPassage ? (
+              <KeepPassagePanel
+                books={currentBooks}
+                initialBookId={selectedBook?.id ?? null}
+                onClose={() => setShowKeepPassage(false)}
+                onKept={note => {
+                  mergeNote(note);
+                  setNoteCounts(prev => ({ ...prev, [note.book_key]: (prev[note.book_key] ?? 0) + 1 }));
+                }}
+                onUpdated={mergeNote}
+              />
+            ) : currentBooks.length > 0 && !showStartConfig && !showEndPageInput ? (
+              <div className="flex justify-center -mt-1 mb-4">
+                <button
+                  onClick={() => setShowKeepPassage(true)}
+                  className="text-[10px] tracking-[1.2px] uppercase transition-opacity hover:opacity-70"
+                  style={{ fontFamily: 'var(--font-mono, monospace)', color: '#c9a84c' }}
+                  title="Keep a line from what you're reading, and get a question from your Cabinet"
+                >
+                  + Keep a passage
+                </button>
+              </div>
+            ) : null}
+
             {/* Book list */}
             <div className="flex justify-between items-center mb-2">
               <span
@@ -837,6 +874,9 @@ export default function FocusPage() {
           </div>
         </GlassCard>
       </div>
+
+      {/* ── Passage you kept ────────────────────────────────────── */}
+      {keptPassage && <KeptPassageCard note={keptPassage} onUpdated={mergeNote} />}
 
       {/* ── Weekly Recap ────────────────────────────────────────── */}
       {!(isRecapDay() && readingSessions.length > 0) && weeklyRecap}

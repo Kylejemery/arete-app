@@ -20,6 +20,9 @@ import { newestFirst } from '@/lib/readingSessions';
 import { readReadingTarget, type ReadingTarget } from '@/lib/readingTarget';
 import ReadingTargetCard from '@/components/ReadingTargetCard';
 import WeeklyRecapCard from '@/components/WeeklyRecapCard';
+import KeepPassageSheet from '@/components/KeepPassageSheet';
+import KeptPassageCard from '@/components/KeptPassageCard';
+import { latestKeptPassage } from '@/lib/keptPassages';
 import { isRecapDay } from '@/lib/weeklyRecap';
 import { bookKey, getAllBookNotes, getBookNoteCounts, type BookNote } from '@/lib/bookNotes';
 import { startFocusBlock, stopFocusBlock } from '@/lib/attend';
@@ -105,6 +108,15 @@ export default function TimerScreen() {
   const [sessions, setSessions] = useState<any[]>([]);
   // For the weekly recap: every book note, and the finished books list.
   const [allNotes, setAllNotes] = useState<BookNote[]>([]);
+  // Passage to keep: the sheet from the timer card, and the newest kept quote.
+  const [showKeepPassage, setShowKeepPassage] = useState(false);
+  const keptPassage = latestKeptPassage(allNotes);
+  // A note kept or given its question: put it in (or update it in) the list.
+  const mergeNote = (note: BookNote) => {
+    setAllNotes(prev => (prev.some(n => n.id === note.id)
+      ? prev.map(n => (n.id === note.id ? note : n))
+      : [note, ...prev]));
+  };
   const [booksRead, setBooksRead] = useState<any[]>([]);
 
   // Finish book modal
@@ -718,6 +730,16 @@ export default function TimerScreen() {
                   </TouchableOpacity>
                 </View>
               )}
+              {currentBooks.length > 0 && (
+                <TouchableOpacity
+                  style={styles.keepPassageBtn}
+                  onPress={() => setShowKeepPassage(true)}
+                  accessibilityLabel="Keep a passage from what you're reading"
+                >
+                  <Ionicons name="bookmark-outline" size={16} color="#c9a84c" />
+                  <Text style={styles.keepPassageText}>Keep a passage</Text>
+                </TouchableOpacity>
+              )}
             </View>
 
             {/* Currently Reading */}
@@ -794,6 +816,17 @@ export default function TimerScreen() {
                 ))
               )}
             </View>
+
+            {keptPassage && (
+              <KeptPassageCard
+                note={keptPassage}
+                onUpdated={mergeNote}
+                onOpenBook={n => router.push({
+                  pathname: '/book/[key]',
+                  params: { key: n.book_key, title: n.book_title, author: n.book_author ?? '' },
+                } as any)}
+              />
+            )}
           </>
         )}
 
@@ -845,6 +878,18 @@ export default function TimerScreen() {
         )}
 
       </ScrollView>
+
+      <KeepPassageSheet
+        visible={showKeepPassage}
+        books={currentBooks}
+        initialBookId={selectedBook?.id ?? null}
+        onClose={() => setShowKeepPassage(false)}
+        onKept={note => {
+          mergeNote(note);
+          setNoteCounts(prev => ({ ...prev, [note.book_key]: (prev[note.book_key] ?? 0) + 1 }));
+        }}
+        onUpdated={mergeNote}
+      />
 
       {/* Start Page Modal */}
       <Modal visible={showStartPageModal} transparent animationType="slide">
@@ -1161,6 +1206,19 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     gap: 2,
     marginTop: 5,
+  },
+  keepPassageBtn: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+    paddingVertical: 6,
+    paddingHorizontal: 12,
+  },
+  keepPassageText: {
+    color: '#c9a84c',
+    fontSize: 13,
+    fontWeight: '600',
+    letterSpacing: 0.5,
   },
   timerButtonRow: {
     flexDirection: 'row',
