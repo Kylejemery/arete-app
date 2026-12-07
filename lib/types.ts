@@ -127,6 +127,9 @@ export interface ReadingData {
   reading_sessions: ReadingSession[];
   today_reading_seconds: number;
   today_reading_date: string | null;
+  // Daily target for Focus ({ unit: 'pages' | 'minutes', amount }), or null.
+  // Read it through readReadingTarget in readingTarget.ts.
+  reading_target?: { unit: string; amount: number } | null;
   created_at?: string;
   updated_at?: string;
 }
