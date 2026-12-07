@@ -617,6 +617,29 @@ export async function upsertReadingData(data: Partial<Omit<ReadingData, 'id' | '
   }
 }
 
+// Sets or clears the daily reading target. Unlike upsertReadingData it says
+// whether the save worked, so Focus can tell the reader when it did not.
+export async function saveReadingTarget(target: { unit: 'pages' | 'minutes'; amount: number } | null): Promise<boolean> {
+  const userId = await getUserId()
+  if (!userId) return false
+  try {
+    const { error } = await supabase
+      .from('reading_data')
+      .upsert(
+        { reading_target: target, user_id: userId, updated_at: new Date().toISOString() },
+        { onConflict: 'user_id' }
+      )
+    if (error) {
+      console.error('saveReadingTarget error:', error)
+      return false
+    }
+    return true
+  } catch (e) {
+    console.error('saveReadingTarget exception:', e)
+    return false
+  }
+}
+
 // ----------------------------------------------------------------
 // CALENDAR DATA (not stored in Supabase — stub)
 // ----------------------------------------------------------------

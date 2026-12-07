@@ -2,10 +2,12 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { getUserSettings, getReadingData, upsertReadingData } from '@/lib/db';
+import { getUserSettings, getReadingData, saveReadingTarget, upsertReadingData } from '@/lib/db';
 import { supabase } from '@/lib/supabase';
 import { bookHref, bookKey, getBookNoteCounts } from '@/lib/bookNotes';
 import { newestFirst } from '@/lib/readingSessions';
+import { readReadingTarget, type ReadingTarget } from '@/lib/readingTarget';
+import ReadingTargetCard from '@/components/ReadingTargetCard';
 import { localDate } from '@/lib/yesterday';
 import TimerOrbit from '@/components/TimerOrbit';
 import GlassCard from '@/components/GlassCard';
@@ -110,6 +112,8 @@ export default function FocusPage() {
   const readingTimerRef = useRef<NodeJS.Timeout | null>(null);
   // Notes kept on each book's own page (/focus/book), keyed by bookKey().
   const [noteCounts, setNoteCounts] = useState<Record<string, number>>({});
+  // Daily reading target (reading_data.reading_target); null when none is set.
+  const [readingTarget, setReadingTarget] = useState<ReadingTarget | null>(null);
 
   // Saved lengths, once on mount (the timer is never running at mount).
   useEffect(() => {
@@ -126,6 +130,7 @@ export default function FocusPage() {
       if (!settings?.user_name) { router.replace('/setup'); return; }
       setCurrentBooks((readingData?.current_books || []) as Book[]);
       setReadingSessions(newestFirst((readingData?.reading_sessions || []) as ReadingSession[]));
+      setReadingTarget(readReadingTarget(readingData?.reading_target));
       getBookNoteCounts().then(setNoteCounts).catch(() => {});
     }
     load();
@@ -495,6 +500,19 @@ export default function FocusPage() {
       </div>
 
       <ChapterRule className="mx-5" />
+
+      {/* ── Daily Target ────────────────────────────────────────── */}
+      <div className="px-4 pb-4">
+        <ReadingTargetCard
+          sessions={readingSessions}
+          target={readingTarget}
+          onSaveTarget={async next => {
+            const ok = await saveReadingTarget(next);
+            if (ok) setReadingTarget(next);
+            return ok;
+          }}
+        />
+      </div>
 
       {/* ── Reading Timer ───────────────────────────────────────── */}
       <div className="px-4 pb-4">
