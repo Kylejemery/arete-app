@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { supabase } from '@/lib/supabase';
 import ChapterRule from '@/components/ChapterRule';
+import AreteCardShare from '@/components/AreteCardShare';
 import {
   ARETE_LETTERS,
   CARD_SIZE,
@@ -54,6 +55,7 @@ function AreteCardPage() {
   const [draftFree, setDraftFree] = useState(false);
   const [cheer, setCheer] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [sharing, setSharing] = useState(false);
   const cheerTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const load = useCallback(async (y: number) => {
@@ -198,6 +200,14 @@ function AreteCardPage() {
           >
             ›
           </button>
+          <button
+            onClick={() => setSharing(true)}
+            disabled={loading}
+            className="ml-2 px-3 py-1.5 rounded-lg text-[10px] tracking-[1px] uppercase disabled:opacity-40"
+            style={{ fontFamily: MONO, fontWeight: 700, color: GOLD, border: '1px solid rgba(201,168,76,0.5)' }}
+          >
+            Share
+          </button>
         </div>
       </div>
 
@@ -332,6 +342,10 @@ function AreteCardPage() {
           </p>
         </div>
       </div>
+
+      {sharing && (
+        <AreteCardShare squares={squares} year={year} onClose={() => setSharing(false)} />
+      )}
 
       {/* ── Square editor ──────────────────────────────────────── */}
       {editing && (
