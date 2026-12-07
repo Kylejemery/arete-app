@@ -3,6 +3,7 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type Dispatch, type PointerEvent, type SetStateAction } from 'react';
 import Link from 'next/link';
 import { otherSide, type BookConnection, type BookNote } from '@/lib/bookNotes';
+import { BoardPassageQuestion } from '@/components/PassageQuestionBlock';
 import {
   addBoardGroup,
   deleteBoardGroup,
@@ -781,7 +782,7 @@ export default function BookBoard(props: {
             return (
               <div
                 key={card.id}
-                className="absolute rounded-xl px-3 py-2.5 flex flex-col cursor-grab active:cursor-grabbing select-none"
+                className="absolute rounded-xl px-3 py-2.5 flex flex-col overflow-hidden cursor-grab active:cursor-grabbing select-none"
                 style={{
                   left: p.x,
                   top: p.y,
@@ -826,13 +827,20 @@ export default function BookBoard(props: {
                   )}
                 </div>
 
-                {card.note && (
+                {card.note && (() => {
+                  const note = card.note;
+                  const links = linksByNote.get(note.id) ?? [];
+                  // A kept passage with the Cabinet's question gives the
+                  // quote fewer lines, so the question and Answer fit the card.
+                  const asked = note.kind === 'quote' && !!note.question;
+                  return (
                   <>
-                    {card.note.body ? (
-                      card.note.kind === 'quote' ? (
+                    {note.body ? (
+                      note.kind === 'quote' ? (
                         <p
                           className="text-[14px] italic leading-snug pl-2 whitespace-pre-wrap"
-                          style={{ ...clamp(allBooks ? 4 : 5), fontFamily: SERIF, color: '#e0d5b5', borderLeft: `2px solid ${GOLD}` }}
+                          style={{ ...clamp(asked ? (allBooks ? 1 : 2) : allBooks ? 4 : 5), fontFamily: SERIF, color: '#e0d5b5', borderLeft: `2px solid ${GOLD}` }}
+                          title={asked ? note.body : undefined}
                         >
                           {card.note.body}
                         </p>
@@ -844,7 +852,24 @@ export default function BookBoard(props: {
                     ) : (
                       <p className="text-[12px] italic" style={{ fontFamily: SERIF, color: MUTED }}>No words yet</p>
                     )}
-                    {allBooks ? (
+                    {asked ? (
+                      <BoardPassageQuestion
+                        note={note}
+                        linkCount={allBooks ? 0 : links.length}
+                        linkTitles={links.map(c => otherSide(c, bookKey).title).join(', ')}
+                        above={allBooks ? (
+                          <Link
+                            href={hrefFor({ key: note.book_key, title: note.book_title })}
+                            className="text-[11px] truncate transition-opacity hover:opacity-80"
+                            style={{ fontFamily: SERIF, color: TEXT }}
+                            title={`Open ${note.book_title}`}
+                          >
+                            {note.book_title}
+                            {links.length > 0 && <span style={{ fontFamily: MONO, color: GOLD }}> · ↳ {links.length}</span>}
+                          </Link>
+                        ) : undefined}
+                      />
+                    ) : allBooks ? (
                       <Link
                         href={hrefFor({ key: card.note.book_key, title: card.note.book_title })}
                         className="mt-auto pt-1 text-[11px] truncate transition-opacity hover:opacity-80"
@@ -874,7 +899,8 @@ export default function BookBoard(props: {
                       </div>
                     )}
                   </>
-                )}
+                  );
+                })()}
 
                 {card.connection && allBooks && (() => {
                   const c = card.connection;

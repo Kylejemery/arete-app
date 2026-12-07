@@ -6,6 +6,7 @@ import { useRouter } from 'next/navigation';
 import { supabase } from '@/lib/supabase';
 import GlassCard from '@/components/GlassCard';
 import ChapterRule from '@/components/ChapterRule';
+import PassageQuestionBlock from '@/components/PassageQuestionBlock';
 import BookBoard, { boardCards, CARD_KIND_LABEL, layoutCards, type BoardCard, type CardKind } from '@/components/BookBoard';
 import {
   bookHref,
@@ -570,12 +571,20 @@ export default function AllNotesPage() {
                                     )}
                                   </div>
                                   {note.body && (note.kind === 'quote' ? (
-                                    <p
-                                      className="text-[16px] italic leading-relaxed pl-3 whitespace-pre-wrap"
-                                      style={{ fontFamily: SERIF, color: '#e0d5b5', borderLeft: `3px solid ${GOLD}` }}
-                                    >
-                                      {note.body}
-                                    </p>
+                                    <>
+                                      <p
+                                        className="text-[16px] italic leading-relaxed pl-3 whitespace-pre-wrap"
+                                        style={{ fontFamily: SERIF, color: '#e0d5b5', borderLeft: `3px solid ${GOLD}` }}
+                                      >
+                                        {note.body}
+                                      </p>
+                                      {note.question && (
+                                        <PassageQuestionBlock
+                                          note={note}
+                                          onUpdated={n => setNotes(prev => prev.map(x => (x.id === n.id ? n : x)))}
+                                        />
+                                      )}
+                                    </>
                                   ) : (
                                     <p className="text-[14px] leading-relaxed whitespace-pre-wrap" style={{ fontFamily: SANS, color: '#e0e0e0' }}>
                                       {note.body}

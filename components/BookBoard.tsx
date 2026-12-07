@@ -43,6 +43,7 @@ import {
   type Rect,
 } from '@/lib/bookBoard';
 import { otherSide, type BookConnection, type BookNote } from '@/lib/bookNotes';
+import { useAnswerInCabinet } from '@/components/PassageQuestionBlock';
 
 /**
  * The board view of a book page on the phone: every quote, idea, page note and
@@ -94,6 +95,8 @@ type Drag =
   | { type: 'resize'; id: string; start: Point; scroll0: Point; origin: Rect };
 
 type PanEvent = { absoluteX: number; absoluteY: number };
+/** Where a tap landed, in the tapped view's own points. */
+type TapEvent = { x: number; y: number };
 
 const clampPoint = (p: Point): Point => ({ x: Math.max(0, Math.round(p.x)), y: Math.max(0, Math.round(p.y)) });
 const clampZoom = (z: number) => Math.min(MAX_ZOOM, Math.max(MIN_ZOOM, Math.round(z * 100) / 100));
@@ -403,10 +406,27 @@ export default function BookBoard(props: {
     };
   };
 
-  const tapOn = (t: Target) => {
+  // A kept passage with the Cabinet's question has an Answer row at the foot
+  // of its card. The card's own tap decides between that row and the note,
+  // by where the finger landed: a button inside the card would race the
+  // card's tap and hold gestures. answerTop is the row's top, in card points.
+  const answerTop = useRef(new Map<string, number>()).current;
+  const answerInCabinet = useAnswerInCabinet();
+  const [openingId, setOpeningId] = useState<string | null>(null);
+  const answer = async (note: BookNote) => {
+    if (openingId) return;
+    setOpeningId(note.id);
+    const ok = await answerInCabinet(note);
+    setOpeningId(null);
+    if (!ok) onError("The Cabinet couldn't open just now. Try again in a moment.");
+  };
+
+  const tapOn = (t: Target, e?: TapEvent) => {
     if (t.type === 'card') {
       const card = cards.find(c => c.id === t.id);
-      if (card?.note) onOpenNote(card.note);
+      const top = answerTop.get(t.id);
+      if (card?.note?.question && top != null && e && e.y >= top - 6) void answer(card.note);
+      else if (card?.note) onOpenNote(card.note);
       else if (card?.connection) onOpenConnection(card.connection);
     } else if (t.type === 'group') {
       const g = groups.find(x => x.id === t.id);
@@ -444,7 +464,7 @@ export default function BookBoard(props: {
           Gesture.Tap()
             .runOnJS(true)
             .maxDuration(HOLD_MS)
-            .onEnd((_e, success) => { if (success) live.current.tapOn(t); }),
+            .onEnd((e, success) => { if (success) live.current.tapOn(t, { x: e.x, y: e.y }); }),
         );
     gestures.set(key, made);
     return made;
@@ -640,6 +660,9 @@ export default function BookBoard(props: {
 
   const cardFace = (card: BoardCard, groupId: string | null) => {
     const links = card.note ? linksByNote.get(card.note.id) ?? [] : [];
+    // A kept passage with the Cabinet's question: the quote gives up lines so
+    // the question, who asks it and Answer fit the card.
+    const asked = card.note?.kind === 'quote' && !!card.note.question;
     return (
       <>
         <View style={styles.cardMeta}>
@@ -657,7 +680,7 @@ export default function BookBoard(props: {
             {card.note.body ? (
               card.note.kind === 'quote' ? (
                 <View style={styles.quoteRule}>
-                  <Text style={styles.quoteText} numberOfLines={allBooks ? 4 : 5}>{card.note.body}</Text>
+                  <Text style={styles.quoteText} numberOfLines={asked ? (allBooks ? 1 : 2) : allBooks ? 4 : 5}>{card.note.body}</Text>
                 </View>
               ) : (
                 <Text style={styles.bodyText} numberOfLines={allBooks ? 4 : 5}>{card.note.body}</Text>
@@ -665,8 +688,28 @@ export default function BookBoard(props: {
             ) : (
               <Text style={styles.emptyBody}>No words yet</Text>
             )}
+            {asked ? <Text style={styles.question} numberOfLines={2}>{card.note.question}</Text> : null}
             <View style={{ flex: 1 }} />
-            {allBooks ? (
+            {asked ? (
+              <>
+                {allBooks ? (
+                  <Text style={styles.bookLine} numberOfLines={1}>
+                    {card.note.book_title}
+                    {links.length > 0 ? <Text style={{ color: GOLD }}> · ↳ {links.length}</Text> : null}
+                  </Text>
+                ) : null}
+                <View
+                  style={styles.answerRow}
+                  onLayout={ev => answerTop.set(card.id, ev.nativeEvent.layout.y)}
+                >
+                  <Text style={styles.asker} numberOfLines={1}>{card.note.question_counselor_name || 'Your Cabinet'}</Text>
+                  {!allBooks && links.length > 0 ? <Text style={styles.linkCount}>↳ {links.length}</Text> : null}
+                  <View style={styles.answerPill}>
+                    <Text style={styles.answerText}>{openingId === card.note.id ? 'OPENING…' : 'ANSWER'}</Text>
+                  </View>
+                </View>
+              </>
+            ) : allBooks ? (
               <Text style={styles.bookLine} numberOfLines={1}>
                 {card.note.book_title}
                 {links.length > 0 ? <Text style={{ color: GOLD }}> · ↳ {links.length}</Text> : null}
@@ -737,6 +780,11 @@ export default function BookBoard(props: {
           accessible
           accessibilityRole="button"
           accessibilityLabel={`${CARD_KIND_LABEL[card.kind]}. Tap to open, hold to move.`}
+          accessibilityHint={card.note?.question ? `${card.note.question_counselor_name || 'Your Cabinet'} asks: ${card.note.question}` : undefined}
+          accessibilityActions={card.note?.question ? [{ name: 'answer', label: 'Answer in the Cabinet' }] : undefined}
+          onAccessibilityAction={ev => {
+            if (ev.nativeEvent.actionName === 'answer' && card.note) void answer(card.note);
+          }}
         >
           {cardFace(card, groupId)}
         </Animated.View>
@@ -952,6 +1000,12 @@ const styles = StyleSheet.create({
     color: GOLD, fontSize: 12, maxWidth: 110, backgroundColor: 'rgba(201,168,76,0.1)',
     borderRadius: 10, paddingHorizontal: 8, paddingVertical: 2, overflow: 'hidden',
   },
+  question: { color: TEXT, fontSize: 13, lineHeight: 18, marginTop: 6 },
+  answerRow: { flexDirection: 'row', alignItems: 'center', gap: 8, paddingTop: 4 },
+  asker: { flex: 1, color: 'rgba(201,168,76,0.75)', fontSize: 10, fontWeight: '600', letterSpacing: 1.2, textTransform: 'uppercase' },
+  linkCount: { color: GOLD, fontSize: 12 },
+  answerPill: { backgroundColor: GOLD, borderRadius: 999, paddingVertical: 4, paddingHorizontal: 12 },
+  answerText: { color: '#1a1a2e', fontSize: 10, fontWeight: '700', letterSpacing: 1.2 },
   connTitle: { color: TEXT, fontSize: 15, fontWeight: '600' },
   connNote: { color: '#e0d5b5', fontSize: 13, lineHeight: 18, marginTop: 4 },
   connComment: { color: '#b8bec6', fontStyle: 'italic', fontSize: 13, lineHeight: 18, marginTop: 4 },

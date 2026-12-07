@@ -17,6 +17,7 @@ import {
   View,
 } from 'react-native';
 import BookBoard from '@/components/BookBoard';
+import PassageQuestionBlock from '@/components/PassageQuestionBlock';
 import {
   ALL_BOOKS_KEY,
   boardCards,
@@ -447,9 +448,18 @@ export default function AllNotesScreen() {
                               </View>
                               {note.body ? (
                                 note.kind === 'quote' ? (
-                                  <View style={styles.quoteRule}>
-                                    <Text style={styles.quoteText}>{note.body}</Text>
-                                  </View>
+                                  <>
+                                    <View style={styles.quoteRule}>
+                                      <Text style={styles.quoteText}>{note.body}</Text>
+                                    </View>
+                                    {note.question ? (
+                                      <PassageQuestionBlock
+                                        note={note}
+                                        compact
+                                        onUpdated={n => setNotes(prev => prev.map(x => (x.id === n.id ? n : x)))}
+                                      />
+                                    ) : null}
+                                  </>
                                 ) : (
                                   <Text style={styles.listBody}>{note.body}</Text>
                                 )
