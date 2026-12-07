@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, type MouseEvent } from 'react';
+import { useState, type MouseEvent, type ReactNode } from 'react';
 import { useRouter } from 'next/navigation';
 import type { BookNote } from '@/lib/bookNotes';
 import { requestPassageQuestion, seedPassageIntoCabinet, withQuestion } from '@/lib/keptPassages';
@@ -21,9 +21,7 @@ export default function PassageQuestionBlock({
   note: BookNote;
   onUpdated?: (note: BookNote) => void;
 }) {
-  const router = useRouter();
   const [asking, setAsking] = useState(false);
-  const [opening, setOpening] = useState(false);
   const [failed, setFailed] = useState<string | null>(null);
 
   const ask = async (e: MouseEvent) => {
@@ -40,17 +38,13 @@ export default function PassageQuestionBlock({
     onUpdated?.(withQuestion(note, q));
   };
 
-  const answer = async (e: MouseEvent) => {
+  const { opening, answer: openCabinet } = useAnswerInCabinet(note, () =>
+    setFailed("The Cabinet couldn't open just now. Try again in a moment."),
+  );
+  const answer = (e: MouseEvent) => {
     e.stopPropagation();
-    if (opening) return;
-    setOpening(true);
-    const ok = await seedPassageIntoCabinet(note);
-    if (!ok) {
-      setOpening(false);
-      setFailed("The Cabinet couldn't open just now. Try again in a moment.");
-      return;
-    }
-    router.push('/cabinet?focus=1');
+    setFailed(null);
+    void openCabinet();
   };
 
   const error = failed ? (
@@ -94,5 +88,80 @@ export default function PassageQuestionBlock({
       </div>
       {error}
     </div>
+  );
+}
+
+/** Answer in the Cabinet: puts the question into the Cabinet thread as the
+ *  member who asked it, then opens the Cabinet with the cursor in the box.
+ *  Shared by the block above and the board card below. */
+function useAnswerInCabinet(note: BookNote, onFail: () => void) {
+  const router = useRouter();
+  const [opening, setOpening] = useState(false);
+  const answer = async () => {
+    if (opening) return;
+    setOpening(true);
+    const ok = await seedPassageIntoCabinet(note);
+    if (!ok) {
+      setOpening(false);
+      onFail();
+      return;
+    }
+    router.push('/cabinet?focus=1');
+  };
+  return { opening, answer };
+}
+
+/**
+ * The Cabinet's question on a kept passage, sized for a card on the notes
+ * board (components/BookBoard.tsx): the question in two lines, then who asks
+ * it and Answer. The board card is a fixed size, so the whole question shows
+ * on hover and in the book page's list view. The button is a real button, so
+ * the board neither drags the card nor opens the note when it is pressed.
+ */
+export function BoardPassageQuestion({ note, linkCount = 0, linkTitles, above }: {
+  note: BookNote;
+  /** Connections from this note, shown as a count when the card has no room for their pills. */
+  linkCount?: number;
+  linkTitles?: string;
+  /** A line at the foot of the card above who asks (All notes puts the book's name there). */
+  above?: ReactNode;
+}) {
+  const [failed, setFailed] = useState(false);
+  const { opening, answer } = useAnswerInCabinet(note, () => setFailed(true));
+  if (!note.question) return null;
+  return (
+    <>
+      <p
+        className="mt-1.5 text-[12px] leading-snug"
+        style={{ display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden', fontFamily: SERIF, color: '#e6eef8' }}
+        title={note.question}
+      >
+        {note.question}
+      </p>
+      <div className="mt-auto" />
+      {above}
+      <div className="pt-1 flex items-center gap-2 min-w-0">
+        <span
+          className="flex-1 min-w-0 truncate text-[9px] tracking-[1.2px] uppercase"
+          style={{ fontFamily: MONO, color: failed ? '#f87171' : 'rgba(201,168,76,0.75)' }}
+        >
+          {failed ? "Couldn't open. Try again." : note.question_counselor_name || 'Your Cabinet'}
+        </span>
+        {linkCount > 0 && (
+          <span className="shrink-0 text-[10px]" style={{ fontFamily: MONO, color: '#c9a84c' }} title={linkTitles}>
+            ↳ {linkCount}
+          </span>
+        )}
+        <button
+          onClick={e => { e.stopPropagation(); setFailed(false); void answer(); }}
+          disabled={opening}
+          className="shrink-0 px-2.5 py-1 rounded-full text-[9px] tracking-[1.2px] uppercase font-semibold disabled:opacity-60 transition-opacity hover:opacity-85"
+          style={{ background: 'linear-gradient(135deg, #e3c77a, #8a6f27)', color: '#0f1724', fontFamily: MONO }}
+          title={`Answer ${note.question_counselor_name || 'your Cabinet'} in the Cabinet`}
+        >
+          {opening ? 'Opening…' : 'Answer'}
+        </button>
+      </div>
+    </>
   );
 }

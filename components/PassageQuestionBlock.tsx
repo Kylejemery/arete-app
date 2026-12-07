@@ -8,7 +8,8 @@ import { requestPassageQuestion, seedPassageIntoCabinet, withQuestion } from '@/
 // question, it shows the question and who asks it, and Answer in the Cabinet
 // puts it into the Cabinet thread and opens the Cabinet with the cursor in
 // the box. Without one, Ask the Cabinet makes it (one model call, stored on
-// the note). Used on the Focus card, in the keep sheet and on the book page.
+// the note). Used on the Focus card, in the keep sheet and on the book page;
+// the notes board draws its own smaller version and shares useAnswerInCabinet.
 // Web twin: web/src/components/PassageQuestionBlock.tsx.
 export default function PassageQuestionBlock({
   note,
@@ -22,7 +23,7 @@ export default function PassageQuestionBlock({
   onOpening?: () => void;
   compact?: boolean;
 }) {
-  const router = useRouter();
+  const answerInCabinet = useAnswerInCabinet();
   const [asking, setAsking] = useState(false);
   const [opening, setOpening] = useState(false);
   const [failed, setFailed] = useState(false);
@@ -43,15 +44,9 @@ export default function PassageQuestionBlock({
   const answer = async () => {
     if (opening) return;
     setOpening(true);
-    const ok = await seedPassageIntoCabinet(note);
+    const ok = await answerInCabinet(note, onOpening);
     setOpening(false);
-    if (!ok) {
-      setFailed(true);
-      return;
-    }
-    onOpening?.();
-    // cabinetSeed folds the new line into the view and focuses the input.
-    router.push({ pathname: '/(tabs)/cabinet', params: { cabinetSeed: '1' } } as any);
+    if (!ok) setFailed(true);
   };
 
   if (!note.question) {
@@ -84,6 +79,24 @@ export default function PassageQuestionBlock({
       {failed ? <Text style={styles.failed}>The Cabinet couldn't open just now. Try again in a moment.</Text> : null}
     </View>
   );
+}
+
+/**
+ * Answer in the Cabinet: puts the question into the Cabinet thread as the
+ * member who asked it, then opens the Cabinet with the cursor in the box.
+ * Resolves false when the question could not be put there. Shared by the
+ * block above and the notes board (components/BookBoard.tsx).
+ */
+export function useAnswerInCabinet() {
+  const router = useRouter();
+  return async (note: BookNote, onOpening?: () => void): Promise<boolean> => {
+    const ok = await seedPassageIntoCabinet(note);
+    if (!ok) return false;
+    onOpening?.();
+    // cabinetSeed folds the new line into the view and focuses the input.
+    router.push({ pathname: '/(tabs)/cabinet', params: { cabinetSeed: '1' } } as any);
+    return true;
+  };
 }
 
 const styles = StyleSheet.create({
