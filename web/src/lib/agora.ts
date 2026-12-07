@@ -263,7 +263,7 @@ export async function deleteComment(id: string): Promise<void> {
 }
 
 // ---------------------------------------------------------------------------
-// Reports and blocks (supabase/migrations/20261207150000_agora_report_block.sql).
+// Reports and blocks (supabase/migrations/20261207151351_agora_report_block.sql).
 // Any signed-in reader can report an essay or a comment; the editor reviews
 // open reports on the review desk. A block hides that person's essays and
 // comments from the blocker, enforced in RLS, so a refetch is all a screen
