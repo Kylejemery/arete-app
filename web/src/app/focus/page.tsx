@@ -4,10 +4,12 @@ import { useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { getUserSettings, getReadingData, saveReadingTarget, upsertReadingData } from '@/lib/db';
 import { supabase } from '@/lib/supabase';
-import { bookHref, bookKey, getBookNoteCounts } from '@/lib/bookNotes';
+import { bookHref, bookKey, getAllBookNotes, getBookNoteCounts, type BookNote } from '@/lib/bookNotes';
 import { newestFirst } from '@/lib/readingSessions';
 import { readReadingTarget, type ReadingTarget } from '@/lib/readingTarget';
 import ReadingTargetCard from '@/components/ReadingTargetCard';
+import WeeklyRecapCard from '@/components/WeeklyRecapCard';
+import { isRecapDay } from '@/lib/weeklyRecap';
 import { localDate } from '@/lib/yesterday';
 import TimerOrbit from '@/components/TimerOrbit';
 import GlassCard from '@/components/GlassCard';
@@ -114,6 +116,9 @@ export default function FocusPage() {
   const [noteCounts, setNoteCounts] = useState<Record<string, number>>({});
   // Daily reading target (reading_data.reading_target); null when none is set.
   const [readingTarget, setReadingTarget] = useState<ReadingTarget | null>(null);
+  // For the weekly recap: every book note, and the finished books list.
+  const [allNotes, setAllNotes] = useState<BookNote[]>([]);
+  const [booksRead, setBooksRead] = useState<{ title?: string; author?: string; dateFinished?: string }[]>([]);
 
   // Saved lengths, once on mount (the timer is never running at mount).
   useEffect(() => {
@@ -131,7 +136,9 @@ export default function FocusPage() {
       setCurrentBooks((readingData?.current_books || []) as Book[]);
       setReadingSessions(newestFirst((readingData?.reading_sessions || []) as ReadingSession[]));
       setReadingTarget(readReadingTarget(readingData?.reading_target));
+      setBooksRead(readingData?.books_read || []);
       getBookNoteCounts().then(setNoteCounts).catch(() => {});
+      getAllBookNotes().then(setAllNotes).catch(() => {});
     }
     load();
   }, [router]);
@@ -232,6 +239,7 @@ export default function FocusPage() {
     booksRead.push({ ...book, dateFinished: new Date().toLocaleDateString() });
     const updatedBooks = currentBooks.filter(b => b.id !== id);
     setCurrentBooks(updatedBooks);
+    setBooksRead([...booksRead]);
     await upsertReadingData({ current_books: updatedBooks, books_read: booksRead });
   };
 
@@ -341,6 +349,17 @@ export default function FocusPage() {
 
   const pomodoroTotal = durations[mode] * 60;
   const pomodoroElapsed = pomodoroTotal - timeLeft;
+
+  const weeklyRecap = (
+    <div className="px-4 pb-4">
+      <WeeklyRecapCard
+        sessions={readingSessions}
+        notes={allNotes}
+        finished={booksRead}
+        target={readingTarget}
+      />
+    </div>
+  );
 
   return (
     <div className="min-h-screen pb-8">
@@ -513,6 +532,9 @@ export default function FocusPage() {
           }}
         />
       </div>
+
+      {/* ── Weekly Recap, brought up under the target on Sundays ───── */}
+      {isRecapDay() && readingSessions.length > 0 && weeklyRecap}
 
       {/* ── Reading Timer ───────────────────────────────────────── */}
       <div className="px-4 pb-4">
@@ -815,6 +837,9 @@ export default function FocusPage() {
           </div>
         </GlassCard>
       </div>
+
+      {/* ── Weekly Recap ────────────────────────────────────────── */}
+      {!(isRecapDay() && readingSessions.length > 0) && weeklyRecap}
 
       {/* ── Recent Sessions ─────────────────────────────────────── */}
       {readingSessions.length > 0 && (

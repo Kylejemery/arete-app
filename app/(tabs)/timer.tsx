@@ -19,7 +19,9 @@ import { getReadingData, saveReadingTarget, upsertReadingData } from '@/lib/db';
 import { newestFirst } from '@/lib/readingSessions';
 import { readReadingTarget, type ReadingTarget } from '@/lib/readingTarget';
 import ReadingTargetCard from '@/components/ReadingTargetCard';
-import { bookKey, getBookNoteCounts } from '@/lib/bookNotes';
+import WeeklyRecapCard from '@/components/WeeklyRecapCard';
+import { isRecapDay } from '@/lib/weeklyRecap';
+import { bookKey, getAllBookNotes, getBookNoteCounts, type BookNote } from '@/lib/bookNotes';
 import { startFocusBlock, stopFocusBlock } from '@/lib/attend';
 import { getPomodoroCountToday, setPomodoroCountToday } from '@/lib/cabinetSignals';
 import {
@@ -101,6 +103,9 @@ export default function TimerScreen() {
 
   // History
   const [sessions, setSessions] = useState<any[]>([]);
+  // For the weekly recap: every book note, and the finished books list.
+  const [allNotes, setAllNotes] = useState<BookNote[]>([]);
+  const [booksRead, setBooksRead] = useState<any[]>([]);
 
   // Finish book modal
   const [showFinishModal, setShowFinishModal] = useState(false);
@@ -211,6 +216,7 @@ export default function TimerScreen() {
   const loadData = async () => {
     // Separate from the reading data so a notes failure never blocks the timer.
     getBookNoteCounts().then(setNoteCounts).catch(() => {});
+    getAllBookNotes().then(setAllNotes).catch(() => {});
     try {
       const [readingData, pomodoroToday] = await Promise.all([
         getReadingData(),
@@ -219,6 +225,7 @@ export default function TimerScreen() {
       if (readingData) {
         setCurrentBooks(readingData.current_books ?? []);
         setSessions(newestFirst(readingData.reading_sessions));
+        setBooksRead(readingData.books_read ?? []);
         setReadingTarget(readReadingTarget(readingData.reading_target));
         const todayDate = getLocalDateString();
         setTodaySeconds(
@@ -484,6 +491,7 @@ export default function TimerScreen() {
     const updatedRead = [newBook, ...booksRead];
     const updatedCurrent = currentBooks.filter(b => b.id !== finishedBook.id);
     setCurrentBooks(updatedCurrent);
+    setBooksRead(updatedRead);
     await upsertReadingData({ books_read: updatedRead, current_books: updatedCurrent });
     if (selectedBook?.id === finishedBook.id) setSelectedBook(null);
 
@@ -553,6 +561,18 @@ export default function TimerScreen() {
         {/* TIMER TAB */}
         {activeTab === 'timer' && (
           <>
+            {/* Sundays: the week so far, opening the full recap on History */}
+            {isRecapDay() && sessions.length > 0 && (
+              <WeeklyRecapCard
+                compact
+                sessions={sessions}
+                notes={allNotes}
+                finished={booksRead}
+                target={readingTarget}
+                onOpen={() => setActiveTab('history')}
+              />
+            )}
+
             {/* Pomodoro Timer */}
             <View style={styles.pomodoroCard}>
               {/* Mode Toggle */}
@@ -779,6 +799,13 @@ export default function TimerScreen() {
 
         {/* HISTORY TAB */}
         {activeTab === 'history' && (
+          <>
+          <WeeklyRecapCard
+            sessions={sessions}
+            notes={allNotes}
+            finished={booksRead}
+            target={readingTarget}
+          />
           <View style={styles.sectionCard}>
             <Text style={styles.sectionTitle}>Session History</Text>
             {sessions.length === 0 ? (
@@ -814,6 +841,7 @@ export default function TimerScreen() {
               ))
             )}
           </View>
+          </>
         )}
 
       </ScrollView>
