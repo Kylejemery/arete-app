@@ -25,6 +25,8 @@ export type ProductEvent =
   | 'dispatch_opened'
   | 'kt_reflection_viewed'
   | 'kt_reflection_answered'
+  | 'passage_kept'
+  | 'passage_question_answered'
   | 'kt_field_filled'
   | 'cabinet_starter_used'
   | 'kt_fact_removed'

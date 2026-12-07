@@ -25,6 +25,7 @@ const { FREE_COUNSELOR_SLUGS, FUTURE_SELF_SLUGS, isFreeCounselorSlug } = require
 const { createEventLog, appBuildFromUserAgent } = require('./lib/events');
 const { minIosBuildFromEnv } = require('./lib/min-build');
 const { createSseReply, createMarkerGuard, streamAnthropicMessage } = require('./lib/cabinet-stream');
+const { buildPassageQuestionSystem, passageUserMessage, parsePassageQuestion } = require('./lib/passage-question');
 const { randomUUID } = require('crypto');
 const libraryHelpers = require('./library');
 
@@ -3610,6 +3611,107 @@ app.post('/api/checkin/followup', async (req, res) => {
   } catch (err) {
     console.error('[/api/checkin/followup] failed:', err.message || err);
     return res.status(502).json({ error: 'followup_failed' });
+  }
+});
+
+// ─── Passage to keep: one Cabinet question on a kept line ────────────────────
+//
+// A reader keeps a passage from Focus as a quote note (book_notes, kind
+// 'quote'). One member of their Cabinet, the one whose thought bears most on
+// the passage, asks one question about it. One model call per passage, on
+// Sonnet 5.5 with thinking off: the job is a single short line, and Sonnet is
+// the house default for new calls. About 600 tokens in and 80 out, so well
+// under a cent a passage. The question is stored on the note, so asking again
+// returns it at no cost. Exempt from the message cap; a per-user daily ceiling
+// stops a loop.
+
+const PASSAGE_QUESTION_MODEL = 'claude-sonnet-5-5';
+const PASSAGE_QUESTIONS_PER_DAY = 30;
+
+app.post('/api/book-notes/:id/question', async (req, res) => {
+  if (!CLAUDE_API_KEY) {
+    return res.status(500).json({ error: 'Server configuration error: CLAUDE_API_KEY not set' });
+  }
+  const userId = await requireVerifiedUser(req, res);
+  if (!userId) return;
+  const noteId = String(req.params.id || '');
+  if (!/^[0-9a-f-]{36}$/i.test(noteId)) return res.status(400).json({ error: 'bad_note_id' });
+
+  const { data: note, error } = await supabase
+    .from('book_notes')
+    .select('id, user_id, kind, body, page, book_title, book_author, question, question_counselor_id, question_counselor_name, question_at')
+    .eq('id', noteId)
+    .eq('user_id', userId)
+    .maybeSingle();
+  if (error) {
+    console.error('[/api/book-notes/question] read failed:', error.message);
+    return res.status(500).json({ error: 'read_failed' });
+  }
+  if (!note) return res.status(404).json({ error: 'no_note' });
+  if (note.kind !== 'quote') return res.status(400).json({ error: 'not_a_passage' });
+  const passage = String(note.body || '').trim();
+  if (!passage) return res.status(400).json({ error: 'empty_passage' });
+
+  if (typeof note.question === 'string' && note.question.trim()) {
+    return res.json({
+      question: note.question.trim(),
+      counselorId: note.question_counselor_id,
+      counselorName: note.question_counselor_name,
+      questionAt: note.question_at,
+    });
+  }
+  if (!consumeDailyUserCap(userId, PASSAGE_QUESTIONS_PER_DAY, res, 'passage_question_limit_reached')) return;
+
+  const settings = await loadKnowThyselfSettings(userId);
+  const roster = await getCabinetRoster();
+  const members = filterRosterToCabinet(roster, settings?.cabinet_members).filter(c => c.id !== 'future-self');
+  const chair = chairForSettings(settings, roster);
+  const voices = members.length > 0 ? members : [chair];
+  const goals = typeof settings?.kt_goals === 'string' && settings.kt_goals.trim()
+    ? settings.kt_goals.trim().slice(0, 400)
+    : null;
+  const system = buildPassageQuestionSystem({ name: settings?.user_name, voices, goals });
+
+  try {
+    const response = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'x-api-key': CLAUDE_API_KEY, 'anthropic-version': '2023-06-01' },
+      body: JSON.stringify({
+        model: PASSAGE_QUESTION_MODEL,
+        max_tokens: 300,
+        // Thinking off: one short line. Sonnet 5.5 rejects type 'disabled'.
+        thinking: { type: 'between_tools' },
+        system,
+        messages: [{ role: 'user', content: passageUserMessage(note) }],
+      }),
+    });
+    if (!response.ok) {
+      console.error('[/api/book-notes/question] Claude API error:', response.status, await response.text());
+      return res.status(502).json({ error: 'question_failed' });
+    }
+    const data = await response.json();
+    if (data?.stop_reason === 'refusal') {
+      console.warn(`[/api/book-notes/question] refusal | user ${userId}`);
+      return res.status(502).json({ error: 'question_failed' });
+    }
+    const text = (data?.content || []).filter(b => b.type === 'text').map(b => b.text).join('\n').trim();
+    const parsed = parsePassageQuestion(text, voices, chair);
+    if (!parsed) return res.status(502).json({ error: 'question_failed' });
+    const { question, asker } = parsed;
+
+    const now = new Date().toISOString();
+    const { error: saveError } = await supabase
+      .from('book_notes')
+      .update({ question, question_counselor_id: asker.id, question_counselor_name: asker.name, question_at: now })
+      .eq('id', note.id)
+      .eq('user_id', userId);
+    if (saveError) console.error('[/api/book-notes/question] save failed:', saveError.message);
+    eventLog.logEvent(userId, 'passage_question_generated', { counselor: asker.id, chars: question.length }, { platform: eventLog.platformFromRequest(req) });
+    console.log(`[/api/book-notes/question] ${asker.id} | ${question.split(' ').length} words | user ${userId}`);
+    return res.json({ question, counselorId: asker.id, counselorName: asker.name, questionAt: now });
+  } catch (err) {
+    console.error('[/api/book-notes/question] failed:', err.message || err);
+    return res.status(502).json({ error: 'question_failed' });
   }
 });
 

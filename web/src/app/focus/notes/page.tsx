@@ -222,7 +222,7 @@ export default function AllNotesPage() {
       return;
     }
     setSaving(true);
-    const saved = await updateBookNote(editing.id, { kind: draftKind, body, page: pageNum });
+    const saved = await updateBookNote(editing.id, { kind: draftKind, body, page: pageNum }, editing);
     setSaving(false);
     if (!saved) { setError('The note could not be saved. Try again in a moment.'); return; }
     setNotes(prev => prev.map(n => (n.id === saved.id ? saved : n)));

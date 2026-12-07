@@ -36,6 +36,7 @@ import BookBoard from '@/components/BookBoard';
 import { getBoard, type BoardGroup, type BoardItem } from '@/lib/bookBoard';
 import { bookSheet, exportFileName } from '@/lib/bookExport';
 import { shareXlsx } from '@/lib/xlsx';
+import PassageQuestionBlock from '@/components/PassageQuestionBlock';
 
 /**
  * A book's own page, reached from its card in Focus or Progress: the reader's
@@ -176,7 +177,7 @@ export default function BookPage() {
     setSaving(true);
     const fields = { kind: draftKind, body, page: pageNum };
     const saved = editing
-      ? await updateBookNote(editing.id, fields)
+      ? await updateBookNote(editing.id, fields, editing)
       : await addBookNote(thisBook, fields);
     setSaving(false);
     if (!saved) {
@@ -448,9 +449,16 @@ export default function BookPage() {
                       </View>
                       {note.body ? (
                         note.kind === 'quote' ? (
-                          <View style={styles.quoteRule}>
-                            <Text style={styles.quoteText}>{note.body}</Text>
-                          </View>
+                          <>
+                            <View style={styles.quoteRule}>
+                              <Text style={styles.quoteText}>{note.body}</Text>
+                            </View>
+                            <PassageQuestionBlock
+                              note={note}
+                              compact
+                              onUpdated={n => setNotes(prev => prev.map(x => (x.id === n.id ? n : x)))}
+                            />
+                          </>
                         ) : (
                           <Text style={styles.noteBody}>{note.body}</Text>
                         )

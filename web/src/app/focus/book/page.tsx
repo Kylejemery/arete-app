@@ -6,6 +6,7 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import { supabase } from '@/lib/supabase';
 import GlassCard from '@/components/GlassCard';
 import ChapterRule from '@/components/ChapterRule';
+import PassageQuestionBlock from '@/components/PassageQuestionBlock';
 import BookBoard, { boardCards, CARD_KIND_LABEL, layoutCards } from '@/components/BookBoard';
 import { getBoard, type BoardGroup, type BoardItem } from '@/lib/bookBoard';
 import { downloadXlsx, type CellValue } from '@/lib/xlsx';
@@ -191,7 +192,7 @@ function BookPage() {
     setSaving(true);
     const fields = { kind: draftKind, body, page: pageNum };
     const saved = editingNote
-      ? await updateBookNote(editingNote.id, fields)
+      ? await updateBookNote(editingNote.id, fields, editingNote)
       : await addBookNote(thisBook, fields);
     setSaving(false);
     if (!saved) { setError('The note could not be saved. Try again in a moment.'); return; }
@@ -639,12 +640,18 @@ function BookPage() {
                             )}
                           </div>
                           {note.body && (note.kind === 'quote' ? (
-                            <p
-                              className="text-[16px] italic leading-relaxed pl-3 whitespace-pre-wrap"
-                              style={{ fontFamily: SERIF, color: '#e0d5b5', borderLeft: `3px solid ${GOLD}` }}
-                            >
-                              {note.body}
-                            </p>
+                            <>
+                              <p
+                                className="text-[16px] italic leading-relaxed pl-3 whitespace-pre-wrap"
+                                style={{ fontFamily: SERIF, color: '#e0d5b5', borderLeft: `3px solid ${GOLD}` }}
+                              >
+                                {note.body}
+                              </p>
+                              <PassageQuestionBlock
+                                note={note}
+                                onUpdated={n => setNotes(prev => prev.map(x => (x.id === n.id ? n : x)))}
+                              />
+                            </>
                           ) : (
                             <p className="text-[14px] leading-relaxed whitespace-pre-wrap" style={{ fontFamily: SANS, color: '#e0e0e0' }}>
                               {note.body}
