@@ -16,6 +16,7 @@ import {
   View,
   useWindowDimensions,
 } from 'react-native';
+import AreteCardShareModal from '@/components/AreteCardShareModal';
 import { supabase } from '@/lib/supabase';
 import {
   ARETE_LETTERS,
@@ -65,6 +66,7 @@ export default function AreteCardScreen() {
   const [draftFree, setDraftFree] = useState(false);
   const [saving, setSaving] = useState(false);
   const [cheer, setCheer] = useState<string | null>(null);
+  const [sharing, setSharing] = useState(false);
   const cheerTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const load = useCallback(async (y: number) => {
@@ -163,6 +165,15 @@ export default function AreteCardScreen() {
           <TouchableOpacity onPress={() => setYear(y => y + 1)} hitSlop={10} accessibilityLabel="Next year">
             <Ionicons name="chevron-forward" size={18} color="#888" />
           </TouchableOpacity>
+          <TouchableOpacity
+            onPress={() => setSharing(true)}
+            disabled={loading}
+            hitSlop={10}
+            accessibilityLabel="Share your card as an image"
+            style={[styles.shareBtn, loading && { opacity: 0.4 }]}
+          >
+            <Ionicons name="share-outline" size={18} color={GOLD} />
+          </TouchableOpacity>
         </View>
       </View>
 
@@ -260,6 +271,13 @@ export default function AreteCardScreen() {
         <Text style={styles.hint}>Tap a square to write a goal or mark it done.</Text>
       </ScrollView>
 
+      <AreteCardShareModal
+        visible={sharing}
+        onClose={() => setSharing(false)}
+        squares={squares}
+        year={year}
+      />
+
       <Modal visible={!!editing} transparent animationType="fade" onRequestClose={closeEditor}>
         <KeyboardAvoidingView
           style={styles.modalWrap}
@@ -347,6 +365,7 @@ const styles = StyleSheet.create({
     paddingVertical: 12,
   },
   yearRow: { flexDirection: 'row', alignItems: 'center', gap: 10 },
+  shareBtn: { marginLeft: 8 },
   yearText: { color: '#e6eef8', fontSize: 15, fontWeight: '700', letterSpacing: 1 },
   body: { paddingHorizontal: 16, paddingBottom: 40 },
   kicker: { color: GOLD, fontSize: 11, fontWeight: '700', letterSpacing: 2, marginBottom: 6 },
