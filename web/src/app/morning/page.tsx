@@ -24,6 +24,7 @@ function defaultTasksFor(createdAt: string | null): Task[] {
 }
 import GlassCard from '@/components/GlassCard';
 import CounselorMarkdown from '@/components/CounselorMarkdown';
+import CheckinPremiumCard from '@/components/CheckinPremiumCard';
 import ChapterRule from '@/components/ChapterRule';
 
 // The quote this page shows. Passed into the check-in prompt so the Cabinet is
@@ -573,6 +574,8 @@ export default function MorningPage() {
               </div>
             </div>
           </GlassCard>
+          {/* Free members only: what Premium would add to this check-in. */}
+          <CheckinPremiumCard kind="morning" />
         </div>
       )}
 

@@ -21,6 +21,7 @@ import {
 import { Swipeable } from 'react-native-gesture-handler';
 import { useSwipeNavigation } from '../../hooks/useSwipeNavigation';
 import { sendCheckInToCabinet } from '../../services/claudeService';
+import CheckinPremiumCard from '../../components/CheckinPremiumCard';
 import { logEvent } from '@/lib/events';
 import { primeTodaysFollowup } from '@/lib/yesterday';
 import {
@@ -422,6 +423,8 @@ export default function EveningScreen() {
               </TouchableOpacity>
             </View>
           )}
+          {/* Free members only: what Premium would add to this check-in. */}
+          {checkinResponse && !checkinLoading && <CheckinPremiumCard kind="evening" />}
 
         </ScrollView>
       </KeyboardAvoidingView>

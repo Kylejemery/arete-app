@@ -34,6 +34,8 @@ export const PAYWALL_SOURCES = [
   'whats_new_cabinet_sight',
   // Settings
   'settings_upgrade',
+  // The quiet card under the Cabinet's check-in reply, free members only
+  'checkin_card',
   // The Academy inside the app (its upgrade and manage controls)
   'academy_upgrade',
   // Your practices: the free-tier practice limit (run C, Part C6)

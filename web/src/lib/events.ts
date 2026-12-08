@@ -30,6 +30,11 @@ export type ProductEvent =
   | 'home_yesterday_card_tapped'
   | 'checkin_continue_tapped'
   | 'module_limit_upgrade_click'
+  // The Premium card under the Cabinet's check-in reply (shown once a day
+  // per check-in kind, tapped, or snoozed with Not now).
+  | 'checkin_upsell_shown'
+  | 'checkin_upsell_tapped'
+  | 'checkin_upsell_dismissed'
   | 'onboarding_step_viewed'
   | 'onboarding_committed'
   // Purchase funnel (retention plan R11). checkout_started, trial_started,
