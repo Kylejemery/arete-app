@@ -10,15 +10,20 @@ const assert = require('node:assert/strict');
 const path = require('path');
 
 const { renderSynthesisMarkdown, slugify, cleanHeading } = require('../lib/synthesis-markdown');
-const { withReviewedBy, statusSummary, addReadmeRow } = require('../../academy/corpus-ingestion/export-synthesis-drafts');
 
+// Both academy modules load dotenv at the top, so without academy/corpus-ingestion's
+// npm install they throw on require. Load them here, skip the tests that need
+// them, and keep the renderer tests running either way.
 let parseSynthesis = null;
+let exporter = null;
 try {
   ({ parseSynthesis } = require(path.join(__dirname, '../../academy/corpus-ingestion/ingest-synthesis')));
+  exporter = require(path.join(__dirname, '../../academy/corpus-ingestion/export-synthesis-drafts'));
 } catch (err) {
-  console.warn(`skipping round trips: ${err.message}`);
+  console.warn(`skipping round trips and export checks: ${err.message}`);
 }
-const needsParser = { skip: !parseSynthesis && 'academy/corpus-ingestion dependencies not installed' };
+const { withReviewedBy, statusSummary, addReadmeRow } = exporter || {};
+const needsParser = { skip: !(parseSynthesis && exporter) && 'academy/corpus-ingestion dependencies not installed' };
 
 const base = () => ({
   doc_key: 'stoic-life-courage',
@@ -84,7 +89,7 @@ test('the export sets reviewed_by and the file still parses', needsParser, () =>
   assert.match(statusSummary(chunks), /corpus_verified/);
 });
 
-test('the README row lands after the last row of the Documents table', () => {
+test('the README row lands after the last row of the Documents table', needsParser, () => {
   const readme = '# x\n\n| File | Chunks | Status |\n| --- | --- | --- |\n| `a.v1.md` | 2 | 2 corpus_verified |\n\nAfter.\n';
   const out = addReadmeRow(readme, '| `b.v1.md` | 3 | 3 interpretive |');
   assert.match(out, /\| `a\.v1\.md` \| 2 \| 2 corpus_verified \|\n\| `b\.v1\.md` \| 3 \| 3 interpretive \|\n\nAfter\./);

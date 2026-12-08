@@ -311,11 +311,14 @@ const { spawnSync } = require('child_process');
 // hiding once answered (a deliberate Home change), and again on 2026-09-30
 // for R12 (commit 82d7440), whose streak line on both Homes now says a
 // morning alone does not extend the chain, and on 2026-10-06 for D9, which
-// restores the one Know Thyself prompt on both Homes. Recompute the same way whenever
-// Home is changed on purpose.
+// restores the one Know Thyself prompt on both Homes. Recomputed on 2026-12-08
+// for three cards added on purpose since then: the New Year Arete card banner
+// (#477, both Homes), the Academy card (#485, phone only) and the free Premium
+// week banner (#495, both Homes); each adds only its import and its one tag.
+// Recompute the same way whenever Home is changed on purpose.
 const HOME_BEFORE_RUN_C = {
-  'app/(tabs)/index.tsx': '349d7a71f1a8adc58b3d7d2cc3480e8678d532412c88c30c65ffab672177881d',
-  'web/src/app/page.tsx': '1a65596b4e48ccde3bb89a61a887adde0a7f4353ebed8c3e2e4a13526ea2bba3',
+  'app/(tabs)/index.tsx': '584559bfa11f5e6a618bb0d26b77ea025571856d6a39bae4c7c28b744a02a220',
+  'web/src/app/page.tsx': 'cbc84d846e8278358b3d814599197849a10ac4cb4e4037941ac99998ba61873f',
 };
 
 test('Home minus the Your practices lines is byte-for-byte the Home from before run C', () => {
