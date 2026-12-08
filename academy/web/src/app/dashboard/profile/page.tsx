@@ -6,6 +6,7 @@ import { supabase } from '@/lib/supabase';
 import { getEnrollment } from '@/lib/db';
 import { TIER_LABEL, useEntitlement, type AreteTier } from '@/lib/entitlement';
 import { openAppSubscription, useInApp } from '@/lib/inApp';
+import { formatFreeWeekEnd, trialLine, useFreeWeek } from '@/lib/freeWeek';
 import { Card, CardLabel } from '@/components/ui/Card';
 import { Button } from '@/components/ui/Button';
 import Topbar from '@/components/navigation/Topbar';
@@ -64,6 +65,7 @@ function ProfileContent() {
   const { tier, isPremium, isAdmin, loading: entitlementLoading } = useEntitlement();
   // Inside the Arete app, plans and billing belong to the app (lib/inApp).
   const inApp = useInApp();
+  const freeWeek = useFreeWeek();
 
   const [email, setEmail] = useState('');
   const [enrollment, setEnrollment] = useState<Enrollment | null>(null);
@@ -161,6 +163,37 @@ function ProfileContent() {
     await supabase.auth.signOut();
     router.replace('/login');
   };
+
+  // The plan picker, shared by a free member and one in the free week.
+  const plans = (
+    <>
+      <div className="grid sm:grid-cols-3 gap-3">
+        {PLANS.map(plan => (
+          <button
+            key={plan.key}
+            onClick={() => startCheckout(plan.key)}
+            disabled={busy !== null}
+            className={`text-left rounded-lg border p-4 transition-colors disabled:opacity-50 ${
+              plan.best ? 'border-academy-gold bg-academy-gold/5' : 'border-academy-border hover:border-academy-gold'
+            }`}
+          >
+            {plan.best && (
+              <p className="text-[10px] font-bold tracking-widest uppercase text-academy-gold mb-1">Best value</p>
+            )}
+            <p className="text-academy-text font-semibold text-sm">{plan.name}</p>
+            <p className="text-academy-gold text-sm mt-0.5">{plan.price}</p>
+            <p className="text-academy-muted text-xs mt-2">{plan.note}</p>
+            <p className="text-academy-text text-xs mt-3 font-semibold">
+              {busy === plan.key ? 'Opening checkout…' : 'Choose →'}
+            </p>
+          </button>
+        ))}
+      </div>
+      <p className="text-academy-muted text-xs mt-4 italic">
+        Payment is handled securely by Stripe. Subscriptions auto-renew; cancel anytime from this page.
+      </p>
+    </>
+  );
 
   if (!loaded || entitlementLoading) {
     return (
@@ -296,39 +329,33 @@ function ProfileContent() {
                 </div>
               ) : (
               <>
-              <p className="text-academy-gold text-xs mb-5">New members start with a 7-day free trial.</p>
-              <div className="grid sm:grid-cols-3 gap-3">
-                {PLANS.map(plan => (
-                  <button
-                    key={plan.key}
-                    onClick={() => startCheckout(plan.key)}
-                    disabled={busy !== null}
-                    className={`text-left rounded-lg border p-4 transition-colors disabled:opacity-50 ${
-                      plan.best ? 'border-academy-gold bg-academy-gold/5' : 'border-academy-border hover:border-academy-gold'
-                    }`}
-                  >
-                    {plan.best && (
-                      <p className="text-[10px] font-bold tracking-widest uppercase text-academy-gold mb-1">Best value</p>
-                    )}
-                    <p className="text-academy-text font-semibold text-sm">{plan.name}</p>
-                    <p className="text-academy-gold text-sm mt-0.5">{plan.price}</p>
-                    <p className="text-academy-muted text-xs mt-2">{plan.note}</p>
-                    <p className="text-academy-text text-xs mt-3 font-semibold">
-                      {busy === plan.key ? 'Opening checkout…' : 'Choose →'}
-                    </p>
-                  </button>
-                ))}
-              </div>
-              <p className="text-academy-muted text-xs mt-4 italic">
-                Payment is handled securely by Stripe. Subscriptions auto-renew; cancel anytime from this page.
+              <p className="text-academy-gold text-xs mb-5">
+                {freeWeek.loaded ? trialLine(freeWeek.state) : ''}
               </p>
+              {plans}
               </>
               )}
             </>
           ) : (
             <>
               <CardLabel>Subscription</CardLabel>
-              {billing?.source === 'granted' ? (
+              {billing?.source === 'granted' && freeWeek.state === 'active' && freeWeek.endsAt ? (
+                inApp ? (
+                  <>
+                    <p className="text-academy-muted text-sm leading-relaxed mb-4">
+                      Premium is free until {formatFreeWeekEnd(freeWeek.endsAt)}. Pick a plan to keep it after your free week.
+                    </p>
+                    <Button onClick={() => openAppSubscription()}>See Premium</Button>
+                  </>
+                ) : (
+                  <>
+                    <p className="text-academy-gold text-xs mb-5">
+                      Premium is free until {formatFreeWeekEnd(freeWeek.endsAt)}. Pick a plan now to keep it after that. Nothing is charged until your free week ends.
+                    </p>
+                    {plans}
+                  </>
+                )
+              ) : billing?.source === 'granted' ? (
                 <p className="text-academy-muted text-sm leading-relaxed">
                   This plan was granted directly by Arete
                   {billing.until
