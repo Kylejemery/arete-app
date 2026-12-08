@@ -17,23 +17,23 @@
 
 import { useEffect, useState, useCallback } from 'react';
 import { supabase } from '@/lib/supabase';
-import { isDoctoralCourse } from '@/lib/doctoral';
+import {
+  answerIsValid,
+  emptyAnswer,
+  gradeChoice,
+  isOpenQuestion as isOpen,
+  passThresholdFor,
+  scorePercent,
+  type AnswerValue,
+  type GradeResult,
+  type QuizQuestion,
+  type Verdict,
+} from '@/lib/quiz-scoring';
 
-// Open questions may omit `type` — all pre-existing course data is open-text.
-export type QuizQuestion =
-  | { type?: 'open'; question: string; answer: string }
-  | { type: 'mc'; question: string; options: string[]; correct: number; explanation?: string }
-  | { type: 'msq'; question: string; options: string[]; correct: number[]; explanation?: string };
-
-type AnswerValue = string | number | number[] | null;
-
-export type Verdict = 'correct' | 'partial' | 'incorrect';
-
-interface GradeResult {
-  index: number;
-  verdict: Verdict;
-  feedback: string;
-}
+// The question types and scoring live in lib/quiz-scoring.ts, shared with the
+// Arete app's quiz API. Re-exported here for the pages that import them from
+// this component.
+export type { QuizQuestion, Verdict };
 
 interface Props {
   courseId: string;
@@ -43,50 +43,6 @@ interface Props {
 }
 
 type SubmissionStatus = 'not_started' | 'completed' | 'passed' | 'failed';
-
-// Doctoral research seminars (phil-8xx, sem-8xx) require 80%; every other course 70%.
-const passThresholdFor = (courseId: string) => (isDoctoralCourse(courseId) ? 80 : 70);
-
-const VERDICT_SCORE: Record<Verdict, number> = { correct: 1, partial: 0.5, incorrect: 0 };
-
-function isOpen(q: QuizQuestion): q is { type?: 'open'; question: string; answer: string } {
-  return q.type === undefined || q.type === 'open';
-}
-
-function emptyAnswer(q: QuizQuestion): AnswerValue {
-  if (isOpen(q)) return '';
-  if (q.type === 'mc') return null;
-  return [];
-}
-
-function answerIsValid(q: QuizQuestion, a: AnswerValue): boolean {
-  if (isOpen(q)) return typeof a === 'string' && a.trim().length >= 10;
-  if (q.type === 'mc') return typeof a === 'number';
-  return Array.isArray(a) && a.length > 0;
-}
-
-// Deterministic grading for choice questions. MSQ: exact set = correct;
-// a non-empty subset of the correct set = partial; any wrong pick = incorrect.
-function gradeChoice(q: QuizQuestion, a: AnswerValue, index: number): GradeResult {
-  if (q.type === 'mc') {
-    const ok = a === q.correct;
-    return {
-      index,
-      verdict: ok ? 'correct' : 'incorrect',
-      feedback: q.explanation ?? '',
-    };
-  }
-  // msq
-  const sel = Array.isArray(a) ? [...a].sort() : [];
-  const cor = [...(q as { correct: number[] }).correct].sort();
-  const exact = sel.length === cor.length && sel.every((v, i) => v === cor[i]);
-  const subset = sel.length > 0 && sel.every(v => cor.includes(v));
-  return {
-    index,
-    verdict: exact ? 'correct' : subset ? 'partial' : 'incorrect',
-    feedback: (q as { explanation?: string }).explanation ?? '',
-  };
-}
 
 // ── Verdict badge ─────────────────────────────────────────────────────────────
 
@@ -237,9 +193,7 @@ export default function StudentQuiz({ courseId, sessionId, questions, onSubmitte
       results.sort((a, b) => a.index - b.index);
 
       // 3. Score and persist
-      const pct = Math.round(
-        (results.reduce((n, r) => n + VERDICT_SCORE[r.verdict], 0) / questions.length) * 100
-      );
+      const pct = scorePercent(results, questions.length);
       const newStatus: SubmissionStatus = pct >= passThresholdFor(courseId) ? 'passed' : 'failed';
 
       const { error } = await supabase
