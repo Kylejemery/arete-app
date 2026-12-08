@@ -197,3 +197,9 @@ export const PARALLEL_CURRICULUM: CurriculumCourse[] = [
     readings: {},
   },
 ];
+
+// Courses open to the free standing. Everything else (PHIL 702 to 801, the
+// logic and language tracks) is Arete Premium (tier 'scholar' and up, see
+// lib/entitlement) unless the admin bypass is active. Read by the web Course
+// Catalog and by the app's Academy API (lib/app-academy.ts).
+export const OPEN_ACCESS_COURSES: ReadonlySet<string> = new Set(['phil-701']);

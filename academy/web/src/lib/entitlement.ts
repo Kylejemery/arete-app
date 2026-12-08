@@ -19,14 +19,10 @@ import type { Tier } from '@/types';
 // academy_enrollments.tier still exists but is no longer authoritative;
 // getEnrollment() overlays this mapping on top of it.
 
-export type AreteTier = 'free' | 'premium' | 'pro';
-
-export function normalizeTier(raw: unknown, isPremium?: boolean | null): AreteTier {
-  const value = typeof raw === 'string' ? raw.toLowerCase() : '';
-  if (value === 'pro') return 'pro';
-  if (value === 'premium' || value === 'arete' || value === 'scholar') return 'premium';
-  return isPremium ? 'premium' : 'free';
-}
+// normalizeTier lives in lib/tier.ts (no 'use client') so server routes can
+// share it; re-exported here for the existing client imports.
+import { normalizeTier, type AreteTier } from '@/lib/tier';
+export { normalizeTier, type AreteTier };
 
 export const ACADEMY_TIER_FOR: Record<AreteTier, Tier> = {
   free: 'auditor',

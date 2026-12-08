@@ -25,7 +25,10 @@ import { RELEASED_PLAYGROUND, SHARE_PARAM, shareCookieName, verifyShareToken } f
 // /auth/confirm covers the token_hash variant, and /reset-password lets the
 // user set a new password (guarded by that session).
 const PUBLIC_ROUTES = ['/', '/waitlist', '/login', '/signup', '/forgot-password', '/reset-password', '/auth/callback', '/auth/confirm', '/library', '/observatory', '/api/oracle', '/api/linkedin-callback', '/api/cron/post-due']
-const PUBLIC_PREFIXES = ['/api/library/', '/api/observatory/', '/observatory/', '/perspectives/', '/api/playground/', '/research/']
+// The phone app's Academy API (/api/app/*) carries the member's Supabase
+// token as a bearer header, not a cookie, so the cookie check here would send
+// it to /login. Every route under it authenticates itself (lib/app-academy-auth.ts).
+const PUBLIC_PREFIXES = ['/api/library/', '/api/observatory/', '/observatory/', '/perspectives/', '/api/playground/', '/research/', '/api/app/']
 
 // The Playground opens one piece at a time. Only the slugs in
 // RELEASED_PLAYGROUND (lib/playground-share.ts) are reachable; every other

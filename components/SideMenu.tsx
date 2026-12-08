@@ -18,6 +18,7 @@ const PANEL_WIDTH = Math.min(300, Dimensions.get('window').width * 0.8);
 
 const ROUTES = {
   academy: '/academy',
+  courses: '/courses',
   library: '/library',
   agora: '/agora',
   garden: '/garden',
@@ -28,7 +29,7 @@ type Destination = keyof typeof ROUTES;
 
 /**
  * Right-slide drawer for the destinations beyond the core tabs: the Academy
- * (web), the Library, the Agora and the Garden (in-app), and the Scale of
+ * (web), its Courses read natively (app/courses), the Library, the Agora and the Garden (in-app), and the Scale of
  * Happiness, which is now a Garden exhibit and opens in the exhibit
  * template. The Garden's own exhibits are generated from the exhibits
  * table, so nothing here needs to change when one is added; the Scale keeps
@@ -97,6 +98,21 @@ export default function SideMenu({ visible, onClose }: { visible: boolean; onClo
               </View>
               <Text style={styles.itemSubtitle}>
                 Courses and structured study in the classical tradition.
+              </Text>
+            </View>
+            <Ionicons name="chevron-forward" size={16} color="#555" />
+          </TouchableOpacity>
+
+          <TouchableOpacity style={styles.item} onPress={() => open('courses')} activeOpacity={0.8}>
+            <View style={styles.itemIcon}>
+              <Ionicons name="book-outline" size={22} color="#c9a84c" />
+            </View>
+            <View style={styles.itemBody}>
+              <View style={styles.itemTitleRow}>
+                <Text style={styles.itemTitle}>Courses</Text>
+              </View>
+              <Text style={styles.itemSubtitle}>
+                Read your Academy lessons right in the app.
               </Text>
             </View>
             <Ionicons name="chevron-forward" size={16} color="#555" />
