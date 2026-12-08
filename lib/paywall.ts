@@ -36,6 +36,9 @@ export const PAYWALL_SOURCES = [
   'settings_upgrade',
   // The quiet card under the Cabinet's check-in reply, free members only
   'checkin_card',
+  // The free Premium week banner on Home: during the week, and after it ends
+  'free_week',
+  'free_week_ended',
   // The Academy inside the app (its upgrade and manage controls)
   'academy_upgrade',
   // Your practices: the free-tier practice limit (run C, Part C6)

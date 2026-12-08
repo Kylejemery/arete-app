@@ -6,6 +6,7 @@ import {
   requireEnv,
 } from '@/lib/supabaseServer'
 import { isPaywallSource } from '@/lib/paywall'
+import { checkoutTrial, CHECKOUT_IDEMPOTENCY_WINDOW_MS } from '@/lib/checkoutTrial'
 
 export const dynamic = 'force-dynamic'
 
@@ -58,11 +59,22 @@ export async function POST(req: NextRequest) {
       .maybeSingle()
     if (lookupError) throw lookupError
 
-    // 7-day free trial for first-time subscribers only. A row that has ever
-    // held a subscription id means this user subscribed before, so a
-    // cancel-and-resubscribe never re-trials. Checkout still collects the
-    // card up front, so trials convert automatically unless cancelled.
-    const trialEligible = !existing?.stripe_subscription_id
+    // The trial: 7 days for a first-time subscriber who never had the free
+    // Premium week; to the end of the week for one who is in it; none for
+    // anyone who subscribed before or has used the week (lib/checkoutTrial).
+    // Checkout still collects the card up front, so trials convert
+    // automatically unless cancelled.
+    const { data: trialProfile, error: trialProfileError } = await admin
+      .from('profiles')
+      .select('free_week_ends_at')
+      .eq('id', user.id)
+      .maybeSingle()
+    if (trialProfileError) throw trialProfileError
+    const trial = checkoutTrial({
+      subscribedBefore: !!existing?.stripe_subscription_id,
+      freeWeekEndsAt: (trialProfile as { free_week_ends_at?: string | null } | null)?.free_week_ends_at,
+    })
+    const trialEligible = trial.kind === 'card_trial' || trial.kind === 'free_week'
 
     let customerId = existing?.stripe_customer_id ?? null
 
@@ -109,7 +121,7 @@ export async function POST(req: NextRequest) {
     const appUrl = req.headers.get('origin') ?? FALLBACK_APP_URL
     // Idempotency: a double-click or client retry inside the same 10-minute
     // window returns the same session instead of minting duplicates.
-    const idempotencyKey = `checkout:${user.id}:${resolvedPriceId}:${Math.floor(Date.now() / 600_000)}`
+    const idempotencyKey = `checkout:${user.id}:${resolvedPriceId}:${Math.floor(Date.now() / CHECKOUT_IDEMPOTENCY_WINDOW_MS)}`
     const session = await stripe.checkout.sessions.create({
       mode: 'subscription',
       customer: customerId,
@@ -122,7 +134,7 @@ export async function POST(req: NextRequest) {
       metadata: { supabase_user_id: user.id, source, plan: planKey },
       subscription_data: {
         metadata: { supabase_user_id: user.id, source, plan: planKey },
-        ...(trialEligible ? { trial_period_days: 7 } : {}),
+        ...trial.subscriptionData,
       },
     },
     { idempotencyKey })
@@ -131,7 +143,7 @@ export async function POST(req: NextRequest) {
     const { error: eventError } = await admin.from('product_events').insert({
       user_id: user.id,
       event: 'checkout_started',
-      props: { plan: planKey, source, trial_eligible: trialEligible },
+      props: { plan: planKey, source, trial_eligible: trialEligible, trial_kind: trial.kind },
       platform: 'web',
     })
     if (eventError) console.error('[/api/create-checkout] checkout_started insert failed:', eventError.message)

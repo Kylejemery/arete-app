@@ -7,7 +7,8 @@ import { useSubscription } from '@/lib/useSubscription';
 import { supabase } from '@/lib/supabase';
 import { logEvent, logEventNow } from '@/lib/events';
 import { isPaywallSource } from '@/lib/paywall';
-import { headerCopyForSource, PREMIUM_BENEFITS } from '@/lib/paywallCopy';
+import { headerCopyForSource, PREMIUM_BENEFITS, trialCopy } from '@/lib/paywallCopy';
+import { useFreeWeek } from '@/lib/freeWeek';
 import { takeLimitReturn } from '@/lib/limitDraft';
 import Link from 'next/link';
 import { useEffect, useRef } from 'react';
@@ -62,6 +63,12 @@ function UpgradeContent() {
   // the same copy the mobile paywall shows for this source.
   const headerCopy = headerCopyForSource(srcParam, searchParams.get('counselor'));
   const { tier, isPremium, loading } = useSubscription();
+  // The free Premium week (migration premium_free_week). A member in it is
+  // Premium, but the plans still show, so they can keep Premium: checkout
+  // bills when the week ends. After the week, the plan starts right away.
+  const freeWeek = useFreeWeek();
+  const onFreeWeek = freeWeek.state === 'active' && !freeWeek.subscribed;
+  const trial = trialCopy(freeWeek.state, freeWeek.endsAt);
   const { status: ageStatus, isTeen } = useAgeStatus();
   // One-tap checkout from the phone paywall: ?plan= names the plan already
   // chosen in the app, and the page opens Stripe for it at once instead of
@@ -154,7 +161,7 @@ function UpgradeContent() {
   const autoStartedRef = useRef(false);
   const [autoOpening, setAutoOpening] = useState<PlanKey | null>(null);
   useEffect(() => {
-    if (!autoPlan || status || loading || isPremium || !ageStatus || isTeen || autoStartedRef.current) return;
+    if (!autoPlan || status || loading || !freeWeek.loaded || (isPremium && !onFreeWeek) || !ageStatus || isTeen || autoStartedRef.current) return;
     autoStartedRef.current = true;
     setAutoOpening(autoPlan);
     // Drop ?plan= from this history entry, so Back from Stripe lands on the
@@ -169,7 +176,7 @@ function UpgradeContent() {
     void startCheckout(autoPlan, 'mobile_one_tap');
     // startCheckout is recreated every render; the ref makes this run once.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [autoPlan, status, loading, isPremium, ageStatus, isTeen]);
+  }, [autoPlan, status, loading, isPremium, freeWeek.loaded, onFreeWeek, ageStatus, isTeen]);
 
   const openPortal = async () => {
     setError(null);
@@ -185,7 +192,7 @@ function UpgradeContent() {
     }
   };
 
-  if (loading) {
+  if (loading || (isPremium && !freeWeek.loaded)) {
     return (
       <div className="min-h-screen bg-arete-bg flex items-center justify-center">
         <p className="text-arete-muted">Loading...</p>
@@ -230,9 +237,11 @@ function UpgradeContent() {
             <p className="font-mono text-[12px] text-arete-muted mt-1">
               Unlock the full cabinet and every premium feature
             </p>
-            <p className="font-mono text-[12px] text-arete-gold mt-1">
-              New members start with a 7-day free trial
-            </p>
+            {trial.line && (
+              <p className="font-mono text-[12px] text-arete-gold mt-1">
+                {trial.line}
+              </p>
+            )}
           </div>
         </div>
 
@@ -260,7 +269,7 @@ function UpgradeContent() {
         )}
         {error && <p className="text-red-400 text-sm mb-6">{error}</p>}
 
-        {isPremium ? (
+        {isPremium && !onFreeWeek ? (
           <div className="rounded-xl border border-arete-border bg-arete-surface p-8 max-w-lg">
             <p className="font-mono text-[11px] uppercase tracking-widest text-arete-muted mb-2">
               Current plan
@@ -340,15 +349,13 @@ function UpgradeContent() {
                       : 'border border-arete-gold text-arete-gold'
                   }`}
                 >
-                  {busyPlan === plan.key ? 'Redirecting…' : 'Start free trial'}
+                  {busyPlan === plan.key ? 'Redirecting…' : trial.cta}
                 </button>
               </div>
             ))}
           </div>
           <p className="text-arete-muted text-xs mt-6 max-w-lg">
-            New subscribers get 7 days free on any plan. Cancel anytime during the trial
-            and you won&apos;t be charged. If you&apos;ve subscribed before, checkout
-            starts your plan immediately.
+            {trial.note}
           </p>
           </>
         )}

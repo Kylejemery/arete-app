@@ -15,7 +15,8 @@ import { supabase } from '@/lib/supabase';
 import { getSubscriptionTier } from '@/lib/db';
 import { logEvent } from '@/lib/events';
 import { isPaywallSource } from '@/lib/paywall';
-import { headerCopyForSource, LIMIT_SOURCES, PREMIUM_BENEFITS } from '@/lib/paywallCopy';
+import { headerCopyForSource, LIMIT_SOURCES, PREMIUM_BENEFITS, trialCopy } from '@/lib/paywallCopy';
+import { useFreeWeek } from '@/lib/freeWeek';
 import { refreshTier } from '@/lib/useSubscription';
 import { openWebSignedIn } from '@/lib/webHandoff';
 
@@ -112,6 +113,10 @@ export default function PaywallScreen() {
   const insets = useSafeAreaInsets();
   const params = useLocalSearchParams<{ src?: string; counselor?: string }>();
   const { isTeen } = useAgeStatus();
+  // The trial wording follows the member's free Premium week: during it,
+  // checkout bills when the week ends; after it, the plan starts right away.
+  const freeWeek = useFreeWeek();
+  const trial = trialCopy(freeWeek.state, freeWeek.endsAt);
   // A daily limit mid-conversation (activation 7.1): speak to that exact
   // conversation, name the counselor, and say it is kept where it stopped.
   const isLimitSource = LIMIT_SOURCES.has(String(params.src ?? ''));
@@ -213,8 +218,8 @@ export default function PaywallScreen() {
             {headerCopy?.subtitle ??
               'More counselors. More conversations.\nThe discipline to actually use them.'}
           </Text>
-          {IS_US_STOREFRONT && (
-            <Text style={styles.trialLine}>New members start with a 7-day free trial</Text>
+          {IS_US_STOREFRONT && trial.line && (
+            <Text style={styles.trialLine}>{trial.line}</Text>
           )}
         </View>
 
@@ -287,12 +292,12 @@ export default function PaywallScreen() {
 
         {/* CTA: opens the web checkout for the selected plan */}
         <TouchableOpacity style={styles.subscribeButton} onPress={() => openWebCheckout(selectedPlan)} activeOpacity={0.85}>
-          <Text style={styles.subscribeButtonText}>Start free trial</Text>
+          <Text style={styles.subscribeButtonText}>{trial.cta}</Text>
         </TouchableOpacity>
 
         <Text style={styles.syncNote}>
           Checkout opens at pursuearete.com, and your subscription unlocks this app automatically.{'\n'}
-          New subscribers get 7 days free. If you&apos;ve subscribed before, your plan starts right away.
+          {trial.note}
         </Text>
 
         <Text style={styles.legal}>
