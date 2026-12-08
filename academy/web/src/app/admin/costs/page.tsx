@@ -193,7 +193,7 @@ export default function CostsPage() {
         <div className={styles.card}>
           <p className={styles.errText}>
             The running_costs table is not in the database yet, so amounts can&rsquo;t be entered. Apply
-            migration 20261208153000_running_costs.sql.
+            migration 20261208154425_running_costs.sql.
           </p>
         </div>
       )}
