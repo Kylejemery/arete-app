@@ -9,7 +9,7 @@ import {
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { getLocales } from 'expo-localization';
 import { supabase } from '@/lib/supabase';
 import { getSubscriptionTier } from '@/lib/db';
@@ -37,6 +37,15 @@ const IS_US_STOREFRONT = (getLocales()[0]?.regionCode ?? 'US') === 'US';
 // Guidelines at each submission.
 
 const UPGRADE_PATH = '/upgrade';
+
+// What the phone calls each plan, mapped to the plan key /upgrade and
+// /api/create-checkout take. Passing it lets the web page go straight to
+// Stripe for the plan chosen here instead of asking the member to pick again.
+const WEB_PLAN_KEY: Record<string, 'monthly' | 'yearly' | 'pro'> = {
+  premium_monthly: 'monthly',
+  premium_yearly: 'yearly',
+  pro_monthly: 'pro',
+};
 
 interface PlanDisplay {
   identifier: string;
@@ -109,6 +118,9 @@ export default function PaywallScreen() {
   const headerCopy = headerCopyForSource(params.src, params.counselor);
   const source: string = isPaywallSource(params.src) ? params.src : 'unknown';
   const loggedRef = useRef(false);
+  // The plan the checkout button buys. Annual starts selected, as the best
+  // value; tapping a card selects it.
+  const [selectedPlan, setSelectedPlan] = useState<string>('premium_yearly');
 
   // Funnel telemetry: one row per view, labeled with what triggered it, so we
   // can see which gate actually converts. Fire-and-forget; never blocks UI.
@@ -140,12 +152,18 @@ export default function PaywallScreen() {
   // The web page receives the same src, so the paywall_viewed there, the
   // checkout metadata, and the subscription_events row all carry the gate
   // that produced the trial (retention plan R11).
-  const openWebCheckout = async (plan?: string) => {
-    if (plan) logEvent('paywall_plan_tapped', { plan, source, surface: 'mobile_paywall' });
-    logEvent('checkout_opened', { plan: plan ?? null, source, surface: 'mobile_paywall' });
-    const path = isPaywallSource(params.src)
-      ? `${UPGRADE_PATH}?src=${encodeURIComponent(params.src)}`
-      : UPGRADE_PATH;
+  //
+  // One-tap checkout: the chosen plan rides along as ?plan=, and /upgrade
+  // opens Stripe for it straight away, so the member never picks it twice.
+  const openWebCheckout = async (plan: string) => {
+    logEvent('paywall_plan_tapped', { plan, source, surface: 'mobile_paywall' });
+    logEvent('checkout_opened', { plan, source, surface: 'mobile_paywall' });
+    const query = new URLSearchParams();
+    if (isPaywallSource(params.src)) query.set('src', params.src);
+    const webPlan = WEB_PLAN_KEY[plan];
+    if (webPlan) query.set('plan', webPlan);
+    const qs = query.toString();
+    const path = qs ? `${UPGRADE_PATH}?${qs}` : UPGRADE_PATH;
     await openWebSignedIn(path);
     refreshTier();
     // Back to the conversation the limit interrupted, which resumes with the
@@ -240,9 +258,11 @@ export default function PaywallScreen() {
           {PLAN_DISPLAY.map(plan => (
             <TouchableOpacity
               key={plan.identifier}
-              style={[styles.planCard, plan.highlighted && styles.planCardHighlighted]}
-              onPress={() => openWebCheckout(plan.identifier)}
+              style={[styles.planCard, selectedPlan === plan.identifier && styles.planCardHighlighted]}
+              onPress={() => setSelectedPlan(plan.identifier)}
               activeOpacity={0.8}
+              accessibilityRole="radio"
+              accessibilityState={{ selected: selectedPlan === plan.identifier }}
             >
               {plan.badge && (
                 <View style={styles.badge}>
@@ -265,14 +285,14 @@ export default function PaywallScreen() {
           ))}
         </View>
 
-        {/* CTA — opens the web checkout */}
-        <TouchableOpacity style={styles.subscribeButton} onPress={() => openWebCheckout()} activeOpacity={0.85}>
-          <Text style={styles.subscribeButtonText}>Subscribe on the Web</Text>
+        {/* CTA: opens the web checkout for the selected plan */}
+        <TouchableOpacity style={styles.subscribeButton} onPress={() => openWebCheckout(selectedPlan)} activeOpacity={0.85}>
+          <Text style={styles.subscribeButtonText}>Start free trial</Text>
         </TouchableOpacity>
 
         <Text style={styles.syncNote}>
-          Payment is handled securely at pursuearete.com.{'\n'}
-          Your subscription unlocks this app automatically.
+          Checkout opens at pursuearete.com, and your subscription unlocks this app automatically.{'\n'}
+          New subscribers get 7 days free. If you&apos;ve subscribed before, your plan starts right away.
         </Text>
 
         <Text style={styles.legal}>
