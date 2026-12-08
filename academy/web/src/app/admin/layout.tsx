@@ -21,6 +21,7 @@ const TAB_GROUPS: { label: string; tabs: { href: string; label: string }[] }[] =
     tabs: [
       { href: '/admin', label: 'Overview' },
       { href: '/admin/usage', label: 'Usage' },
+      { href: '/admin/costs', label: 'Costs' },
       { href: '/admin/quality', label: 'Quality' },
       { href: '/admin/architecture', label: 'Architecture' },
     ],
