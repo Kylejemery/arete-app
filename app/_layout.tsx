@@ -1,4 +1,5 @@
 import AgeGate from '../components/AgeGate';
+import NewVersionPrompt from '../components/NewVersionPrompt';
 import { ErrorBoundary } from '@/components/ErrorBoundary';
 import { breadcrumb, startBootDiagnostics } from '@/lib/crashCapture';
 import { markNotificationNavigation } from '@/lib/launchIntent';
@@ -235,6 +236,7 @@ export default function RootLayout() {
           <NotificationTapHandler />
           <Slot />
           <AgeGate userId={session?.user?.id ?? null} />
+          <NewVersionPrompt />
         </SessionContext.Provider>
       </GestureHandlerRootView>
     </ErrorBoundary>

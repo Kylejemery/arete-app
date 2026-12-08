@@ -34,7 +34,11 @@ export type ProductEvent =
   | 'checkin_continue_tapped'
   | 'module_limit_upgrade_click'
   | 'onboarding_step_viewed'
-  | 'onboarding_committed';
+  | 'onboarding_committed'
+  // Build 101 OTA: the new version prompt (components/NewVersionPrompt.tsx).
+  | 'update_prompt_shown'
+  | 'update_prompt_tapped'
+  | 'update_prompt_dismissed';
 
 export type EventProps = Record<string, string | number | boolean | null | undefined>;
 
