@@ -9,7 +9,7 @@ import { paywallRoute } from '@/lib/paywall';
 import {
     AcademyError, assessProctor, cachedAcademyCourse, getAcademyProctor, loadProctorState, saveProctorState,
     sendProctorMessage, type AcademyProctor, type ObjectiveStatus, type ProctorMessage, type ProctorObjective,
-    type ProctorState,
+    type ProctorState, isSeminarCourse,
 } from '@/lib/academyNative';
 import { BODY, CARD, GOLD, MUTED, Prose, WARM, academy as s } from '@/components/academy/AcademyUI';
 
@@ -126,6 +126,7 @@ export default function ProctorScreen() {
 
     const shown = objectives.filter(o => o.status === 'demonstrated').length;
     const started = messages.some(m => m.role === 'user');
+    const unitWord = isSeminarCourse(courseId) ? 'Unit' : 'Session';
 
     return (
         <SafeAreaView style={s.screen}>
@@ -134,7 +135,7 @@ export default function ProctorScreen() {
                     <Ionicons name="chevron-back" size={22} color={GOLD} />
                 </TouchableOpacity>
                 <Text style={s.headerTitle} numberOfLines={1}>
-                    {courseCode ? `${courseCode} · Session ${sessionId}` : `Session ${sessionId}`}
+                    {courseCode ? `${courseCode} · ${unitWord} ${sessionId}` : `${unitWord} ${sessionId}`}
                 </Text>
                 <View style={s.headerButton} />
             </View>
@@ -201,7 +202,9 @@ export default function ProctorScreen() {
 
                         {!started && messages.length === 0 ? (
                             <Text style={[s.meta, { textAlign: 'center' }]}>
-                                Begin with your answer to the question above. The Proctor will not lecture; it will question what you say.
+                                {data.session.prompt
+                                    ? 'Begin with your answer to the question above. The Proctor will not lecture; it will question what you say.'
+                                    : 'Read, then come and defend what you think the reading shows. The Proctor will not lecture; it will question what you say.'}
                             </Text>
                         ) : null}
 

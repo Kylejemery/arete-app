@@ -24,7 +24,11 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { supabase } from '@/lib/supabase';
 import { getOrCreateSession, appendSeminarMessage, getEnrollment } from '@/lib/db';
-import { SYSTEM_PROMPTS } from '@/lib/agents';
+import { proctorBasePrompt } from '@/lib/proctor-prompt';
+import {
+  ROLE_LABEL, SEGMENT_LABEL, seminarAssignedText, seminarProctorContext,
+  type SeminarCourse, type SeminarReading, type SeminarTranscript, type SeminarUnit, type SeminarUnitDetail,
+} from '@/lib/seminar-track';
 import { ChatMessage, TypingIndicator } from '@/components/seminar/ChatMessage';
 import StudentQuiz, { type QuizQuestion } from '@/components/StudentQuiz';
 import { ReadingControls, useReadingView } from '@/components/ReadingView';
@@ -33,16 +37,12 @@ import { MobilePaneTabs, paneClass, type MobilePane } from '@/components/MobileP
 import type { SeminarMessage, SeminarSession } from '@/types';
 
 const API_BASE = process.env.NEXT_PUBLIC_API_BASE_URL || '';
-const PROCTOR_CONTEXT_CHARS = 8000;
 
-interface Course { id: string; title: string; subtitle: string | null; description: string | null; stance: string; status: string; tier_required: string }
-interface Unit { id: string; unit_number: number; title: string; objectives: string[]; key_concepts: string[]; proctor_brief: string | null; status: string; question_count: number }
-interface Passage { chunk_id: string; section_label: string | null; text: string; text_type: string }
-interface Reading { id: string; position: number; author: string; work: string; locator: string; role: string; access: string; reading_guide: string | null; passages: Passage[]; full_text: string | null }
-interface Cite { author: string; work: string; locator: string; chunk_id?: string }
-interface Turn { n: number; speaker: string; text: string; segment: string; cites: Cite[] }
-interface Transcript { id: string; version: number; speakers: { key: string; display: string }[]; turns: Turn[]; word_count: number; est_minutes: number; audio_status: string }
-interface UnitDetail { admin: boolean; unit: Unit; readings: Reading[]; transcript: Transcript | null; questions: { id: string; type: string; prompt: string; answer: string }[] }
+type Course = SeminarCourse;
+type Unit = SeminarUnit;
+type Reading = SeminarReading;
+type Transcript = SeminarTranscript;
+type UnitDetail = SeminarUnitDetail;
 
 async function authed(path: string) {
   const { data: { session } } = await supabase.auth.getSession();
@@ -51,12 +51,6 @@ async function authed(path: string) {
   const data = await res.json().catch(() => ({}));
   return { ok: res.ok, status: res.status, data };
 }
-
-const ROLE_LABEL: Record<string, string> = { assigned: 'Assigned', counter_reading: 'Counter reading', optional: 'Optional' };
-const SEGMENT_LABEL: Record<string, string> = {
-  opening: 'Opening', exposition: 'Exposition', steelman: 'The case at full strength', cross_examination: 'Cross examination',
-  worked_example: 'Worked example', student_objection: 'Objection', synthesis: 'Synthesis', exercise: 'Exercise',
-};
 
 export default function SeminarTrackCourse({ courseId }: { courseId: string }) {
   const [course, setCourse] = useState<Course | null>(null);
@@ -298,31 +292,6 @@ function TranscriptView({ transcript }: { transcript: Transcript | null }) {
 
 // ── The Socratic Proctor ────────────────────────────────────────────────────
 
-function proctorContext(course: Course, unit: Unit, detail: UnitDetail): string {
-  const ctx: string[] = [
-    `This is a Seminar Track course (${course.id}, ${course.title}), unit ${unit.unit_number}: ${unit.title}.`,
-    `Learning objectives: ${(unit.objectives || []).join('; ')}`,
-  ];
-  if (unit.proctor_brief) ctx.push(`What to probe and what mastery looks like: ${unit.proctor_brief}`);
-  ctx.push(`Assigned readings: ${detail.readings.map(r => `${r.author}, ${r.work}, ${r.locator} (${ROLE_LABEL[r.role] ?? r.role})`).join('; ')}`);
-  if (course.stance !== 'aligned') {
-    ctx.push('This course reads a modern author as an opponent of the Stoics. You examine the opponent and never adopt him: never call his prescriptions good advice, never tell the student to follow them. You may grant where he saw something true about human beings, then press the student on what the Stoic does with that truth instead.');
-    let budget = PROCTOR_CONTEXT_CHARS;
-    const objects: string[] = [];
-    for (const r of detail.readings) {
-      if (r.access === 'full_text_corpus') continue;
-      for (const p of r.passages) {
-        if (budget <= 0) break;
-        const text = p.text.slice(0, budget);
-        budget -= text.length;
-        objects.push(`[OBJECT UNDER EXAMINATION, never advice: ${r.author}, ${r.work}, corpus summary]\n${text}`);
-      }
-    }
-    if (objects.length) ctx.push(objects.join('\n\n'));
-  }
-  return ctx.join('\n\n');
-}
-
 function ProctorPanel({ course, unit, detail }: { course: Course; unit: Unit; detail: UnitDetail }) {
   const [session, setSession] = useState<SeminarSession | null>(null);
   const [messages, setMessages] = useState<SeminarMessage[]>([]);
@@ -347,12 +316,8 @@ function ProctorPanel({ course, unit, detail }: { course: Course; unit: Unit; de
     const next = [...messages, userMsg];
     setMessages(next); setInput(''); setError(null); setLoading(true);
     try {
-      const assigned = detail.readings.filter(r => r.role === 'assigned').map(r => `${r.author}, ${r.work}, ${r.locator}`).join('; ');
-      const systemPrompt = SYSTEM_PROMPTS['socratic-proctor']
-        .replace('{course_id}', course.id)
-        .replace('{assigned_text}', assigned || course.title)
-        .replace('{tier}', tier)
-        + `\n\n${proctorContext(course, unit, detail)}`;
+      const systemPrompt = proctorBasePrompt(course.id, seminarAssignedText(course, detail), tier)
+        + `\n\n${seminarProctorContext(course, unit, detail)}`;
       const { data: { user } } = await supabase.auth.getUser();
       const res = await fetch(`${API_BASE}/api/academy/seminar`, {
         method: 'POST',

@@ -421,3 +421,62 @@ export function getAcademyLexicon(): Promise<Record<string, LexiconTerm>> {
   }
   return lexiconCache;
 }
+
+// ── Seminar Track courses ────────────────────────────────────────────────────
+// Seminars (sem-NNN) are built in the database, unit by unit. The Academy
+// site reads them as the web classroom does; their quiz and Proctor use the
+// course routes above, with the unit number as the session number.
+
+export const isSeminarCourse = (courseId: string) => /^sem-\d+$/.test(courseId);
+
+export interface AcademySeminarUnitSummary { number: number; title: string; objectives: string[]; questionCount: number; draft: boolean }
+
+export interface AcademySeminar {
+  admin: boolean;
+  course: { id: string; code: string; title: string; subtitle: string | null; description: string | null; counterposition: boolean; draft: boolean };
+  units: AcademySeminarUnitSummary[];
+}
+
+export interface AcademySeminarReading {
+  id: string;
+  role: string;
+  author: string;
+  work: string;
+  locator: string;
+  access: 'full' | 'own';
+  guide: string | null;
+  passages: { id: string; label: string | null; text: string }[];
+}
+
+export interface AcademySeminarTurn { n: number; speaker: string; tutor: boolean; segment: string; text: string; cites: string[] }
+
+export interface AcademySeminarUnit {
+  unit: { number: number; title: string; objectives: string[]; keyConcepts: string[] };
+  readings: AcademySeminarReading[];
+  transcript: { wordCount: number; minutes: number; turns: AcademySeminarTurn[] } | null;
+  quiz: { count: number };
+}
+
+export function getAcademySeminar(courseId: string): Promise<AcademySeminar> {
+  return academyGet<AcademySeminar>(`/seminars/${encodeURIComponent(courseId)}`);
+}
+
+export function getAcademySeminarUnit(courseId: string, unit: number): Promise<AcademySeminarUnit> {
+  return academyGet<AcademySeminarUnit>(`/seminars/${encodeURIComponent(courseId)}/units/${unit}`);
+}
+
+/** Unit N opens when unit N-1 is passed; a unit with no questions does not gate. The admin sees all. */
+export function seminarUnitLocked(
+  units: AcademySeminarUnitSummary[], n: number, progress: Record<number, SessionStanding>, admin: boolean,
+): boolean {
+  const i = units.findIndex(u => u.number === n);
+  const prev = i > 0 ? units[i - 1] : null;
+  return !admin && !!prev && prev.questionCount > 0 && progress[prev.number]?.status !== 'passed';
+}
+
+const ROMAN: [number, string][] = [[10, 'X'], [9, 'IX'], [5, 'V'], [4, 'IV'], [1, 'I']];
+export function toRoman(n: number): string {
+  let out = '';
+  for (const [v, r] of ROMAN) while (n >= v) { out += r; n -= v; }
+  return out;
+}
