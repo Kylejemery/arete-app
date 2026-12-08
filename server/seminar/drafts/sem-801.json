@@ -1,0 +1,925 @@
+{
+  "objectives": [
+    "Present each of the 48 laws fairly, with Greene's own historical cases and his Reversals, before answering it.",
+    "Cross examine the laws from the Stoic texts: Epictetus, Seneca, Marcus Aurelius, Musonius Rufus, Cicero and Plutarch, with Plato's Gorgias.",
+    "Say precisely where Greene borrows Stoic means for non Stoic ends, and where the borrowing breaks.",
+    "Defend, in a final paper, a verdict on whether the sage is powerless and what survives of the 48 laws."
+  ],
+  "units": [
+    {
+      "unit_number": 1,
+      "title": "The court as the world",
+      "objectives": [
+        "State the Preface's picture of power as strongly as Greene states it: helplessness is unbearable, everyone wants more power, and civility is a court where duplicity is the price of survival.",
+        "Draw Epictetus's line between what is up to us and what is not, and place Greene's kind of power on one side of it.",
+        "Say which of Greene's premises a Stoic must deny and which she can grant as an accurate description of how people behave."
+      ],
+      "key_concepts": [
+        "what is up to us (eph' hemin)",
+        "prohairesis",
+        "externals",
+        "the indifferents"
+      ],
+      "proctor_brief": "Before any rebuttal, have the student restate the Preface's opening claim that the feeling of having no power over people and events is unbearable, and that no one wants less power. Then ask whether power over people and events is, in Epictetus's terms, up to us at all, and whether the misery of helplessness is a fact or a judgment. Mastery: the student can say exactly what Greene means by power, show that every part of it lies among externals, and still grant what is true in his portrait of the court.",
+      "readings": [
+        {
+          "source": "indexed",
+          "author": "Robert Greene",
+          "work": "The 48 Laws of Power",
+          "section_key": "preface",
+          "role": "assigned",
+          "reading_guide": "Read the Preface as the thesis of the whole book. Mark every place where Greene makes a claim about human nature rather than about tactics, because those are the claims this seminar will cross examine."
+        },
+        {
+          "source": "corpus",
+          "author": "Epictetus",
+          "work": "Enchiridion",
+          "section_labels": [
+            "1",
+            "1–2"
+          ],
+          "role": "counter_reading",
+          "reading_guide": "The first chapter divides everything into what is up to us and what is not. Ask where Greene's power over people and events falls, and what Epictetus promises the person who takes only what is his own."
+        },
+        {
+          "source": "corpus",
+          "author": "Epictetus",
+          "work": "Discourses",
+          "section_labels": [
+            "1.1",
+            "1.1–1.2"
+          ],
+          "role": "counter_reading",
+          "reading_guide": "Of the things in our power and not in our power. Notice the stories of Agrippinus at the end: a man facing trial before the Senate who refuses to hinder himself. Hold him beside Greene's courtier."
+        }
+      ]
+    },
+    {
+      "unit_number": 2,
+      "title": "Masks: concealment and seeming",
+      "objectives": [
+        "Present Laws 3, 4, 21, 25 and 30 with Greene's own historical cases and Reversals.",
+        "Explain the Stoic account of impression and assent, and use it to describe exactly what a mask does to the person who sees it.",
+        "Distinguish reserve, which a Stoic may practise, from deception, and argue whether concealment as such is a vice."
+      ],
+      "key_concepts": [
+        "impression (phantasia)",
+        "assent (synkatathesis)",
+        "integrity",
+        "role (prosopon)"
+      ],
+      "proctor_brief": "Have the student state each mask law as Greene would, then ask what the mask works on: other people's impressions and their readiness to assent. Press on the Reversals: Law 3 concedes that a known deceiver must play the honest rogue, Law 4 that talk can serve as a smoke screen, Law 21 that a show of intelligence can cover a deception. Ask what these concessions reveal about whose judgment the mask depends on. Law 25 claims no Reversal; test that claim. Mastery: the student separates Stoic reserve from deception and can explain why Marcus thinks fair dealing should show in conduct rather than be announced.",
+      "readings": [
+        {
+          "source": "indexed",
+          "author": "Robert Greene",
+          "work": "The 48 Laws of Power",
+          "section_key": "law-3",
+          "role": "assigned",
+          "reading_guide": "Conceal your intentions. Read the Reversal closely: Greene admits that a reputation for deception defeats concealment, and recommends the honest rogue instead."
+        },
+        {
+          "source": "indexed",
+          "author": "Robert Greene",
+          "work": "The 48 Laws of Power",
+          "section_key": "law-4",
+          "role": "assigned",
+          "reading_guide": "Always say less than necessary. The Reversal turns the law inside out: talk can mesmerise as well as silence can. Ask what stays constant across the two."
+        },
+        {
+          "source": "indexed",
+          "author": "Robert Greene",
+          "work": "The 48 Laws of Power",
+          "section_key": "law-21",
+          "role": "assigned",
+          "reading_guide": "Seem dumber than your mark. Note what the law assumes about vanity in the mark, and what the Reversal says about covering a deception with a show of intelligence."
+        },
+        {
+          "source": "indexed",
+          "author": "Robert Greene",
+          "work": "The 48 Laws of Power",
+          "section_key": "law-25",
+          "role": "assigned",
+          "reading_guide": "Re-create yourself. Greene says this law has no Reversal because bad theatre is bad theatre. Ask whether a self that is wholly performance can have an inside at all."
+        },
+        {
+          "source": "indexed",
+          "author": "Robert Greene",
+          "work": "The 48 Laws of Power",
+          "section_key": "law-30",
+          "role": "assigned",
+          "reading_guide": "Make your accomplishments seem effortless. The Reversal warns against taking secrecy too seriously. Ask whether the Stoic ideal of ease looks like this from outside, and where it differs."
+        },
+        {
+          "source": "corpus",
+          "author": "Epictetus",
+          "work": "Discourses",
+          "section_labels": [
+            "1.28"
+          ],
+          "role": "counter_reading",
+          "reading_guide": "Epictetus on assent: we cannot assent to what appears false, and people act on what appears right to them. Ask what this means for the person who builds masks, and for the one taken in by them."
+        },
+        {
+          "source": "corpus",
+          "author": "Marcus Aurelius",
+          "work": "Meditations",
+          "section_labels": [
+            "11.15"
+          ],
+          "role": "counter_reading",
+          "reading_guide": "A short passage on the man who announces that he will deal fairly with you. Compare it with Law 12's selective honesty and with every law in this unit that manages appearances."
+        },
+        {
+          "source": "corpus",
+          "author": "Seneca",
+          "work": "Clemency",
+          "section_labels": [
+            "On Clemency 1.1–On Clemency 1.2"
+          ],
+          "role": "counter_reading",
+          "reading_guide": "Seneca to Nero on why fictitious qualities do not last and true ones grow. Weigh this as a claim about how masks fail, and notice who it is addressed to."
+        }
+      ]
+    },
+    {
+      "unit_number": 3,
+      "title": "Reputation and spectacle",
+      "objectives": [
+        "Reconstruct Greene's claims that reputation is the cornerstone of power and that what is unseen counts for nothing.",
+        "Explain Marcus's arguments about present and posthumous fame and Epictetus's treatment of honour as something not up to us.",
+        "Assess whether a Stoic can select a good name as a preferred indifferent without making it a good, and say what that looks like in practice."
+      ],
+      "key_concepts": [
+        "opinion and repute (doxa)",
+        "preferred indifferents",
+        "fame",
+        "honour"
+      ],
+      "proctor_brief": "Law 5 and Law 37 claim there is no Reversal; Law 5 argues that by not caring how you are perceived you let others decide it for you. Ask the student whether Epictetus accepts that consequence and why it does not trouble him. Law 6's Reversal warns against appearing greedy for attention, and Law 34's against humiliating others to rise; ask whether these limits come from virtue or only from risk. Mastery: the student can distinguish selecting reputation from needing it and can say what a Stoic gives up, and keeps, by refusing to guard it with her life.",
+      "readings": [
+        {
+          "source": "indexed",
+          "author": "Robert Greene",
+          "work": "The 48 Laws of Power",
+          "section_key": "law-5",
+          "role": "assigned",
+          "reading_guide": "So much depends on reputation. Greene says the law has no Reversal. Note his argument for that and keep it for the seminar."
+        },
+        {
+          "source": "indexed",
+          "author": "Robert Greene",
+          "work": "The 48 Laws of Power",
+          "section_key": "law-6",
+          "role": "assigned",
+          "reading_guide": "Court attention at all cost. The Reversal comes at the end of the chapter rather than under its own heading: never appear greedy for attention, and retreat before a king."
+        },
+        {
+          "source": "indexed",
+          "author": "Robert Greene",
+          "work": "The 48 Laws of Power",
+          "section_key": "law-16",
+          "role": "assigned",
+          "reading_guide": "Use absence to increase respect. The Reversal says absence only works once presence is established. Ask what this implies about how much of the self is made of other people's attention."
+        },
+        {
+          "source": "indexed",
+          "author": "Robert Greene",
+          "work": "The 48 Laws of Power",
+          "section_key": "law-34",
+          "role": "assigned",
+          "reading_guide": "Be royal in your own fashion. Read the Reversal on Charles I and the danger of an aristocratic pose."
+        },
+        {
+          "source": "indexed",
+          "author": "Robert Greene",
+          "work": "The 48 Laws of Power",
+          "section_key": "law-37",
+          "role": "assigned",
+          "reading_guide": "Create compelling spectacles. Greene again claims no Reversal. Ask whether Marcus, an emperor who staged spectacles, could agree."
+        },
+        {
+          "source": "corpus",
+          "author": "Marcus Aurelius",
+          "work": "Meditations",
+          "section_labels": [
+            "4.3",
+            "4.19",
+            "4.33",
+            "8.44"
+          ],
+          "role": "counter_reading",
+          "reading_guide": "Marcus on retreat into oneself, on the desire for posthumous fame, on names that become antiquated, and on securing the present. Track the argument he gives each time, not only the mood."
+        },
+        {
+          "source": "corpus",
+          "author": "Epictetus",
+          "work": "Enchiridion",
+          "section_labels": [
+            "21–24",
+            "24–25"
+          ],
+          "role": "counter_reading",
+          "reading_guide": "Epictetus on being laughed at for taking up philosophy, and on the worry that you will live unhonoured and be nobody. Ask what he says a person's proper good is, and what he will not trade for honour."
+        }
+      ]
+    },
+    {
+      "unit_number": 4,
+      "title": "Using people",
+      "objectives": [
+        "State the laws of using people, including Greene's claim that a former enemy is more loyal than a friend, with his historical cases and Reversals.",
+        "Explain Seneca's account of true and false friendship in Letters 3 and 9, including why the wise man, though self sufficient, still wants friends.",
+        "Use Cicero's principle in De Officiis 3 that nothing morally wrong is expedient to cross examine Laws 14, 15 and 26."
+      ],
+      "key_concepts": [
+        "friendship (philia)",
+        "the honourable and the expedient",
+        "justice",
+        "oikeiosis"
+      ],
+      "proctor_brief": "Have the student read each Reversal and ask one question of all of them: does Greene ever give a reason for restraint other than the risk of being found out? Law 2's Reversal keeps the friend in reserve as a scapegoat; Law 26's warns that the puppet master may be seen; Law 13's admits that some people prefer to exercise mercy. Bring Cicero's test in Book 3, the act no one would ever discover, against those answers. Mastery: the student can show where Greene's prudence and Cicero's honestum come apart, and can say what Seneca means when he says that suspicion teaches others to deceive.",
+      "readings": [
+        {
+          "source": "indexed",
+          "author": "Robert Greene",
+          "work": "The 48 Laws of Power",
+          "section_key": "law-2",
+          "role": "assigned",
+          "reading_guide": "Never put too much trust in friends. Read the Reversal on the fall of the favourite: the friend kept close but not too close, for use as a scapegoat."
+        },
+        {
+          "source": "indexed",
+          "author": "Robert Greene",
+          "work": "The 48 Laws of Power",
+          "section_key": "law-7",
+          "role": "assigned",
+          "reading_guide": "Get others to do the work but take the credit. The Reversal on Kissinger and Nixon shows credit given upward and taken downward. Ask what justice would say about each direction."
+        },
+        {
+          "source": "indexed",
+          "author": "Robert Greene",
+          "work": "The 48 Laws of Power",
+          "section_key": "law-12",
+          "role": "assigned",
+          "reading_guide": "Selective honesty and generosity. The Reversal tells the con artist to act dishonest when honesty would look suspicious. Notice that honesty here is only ever a tactic."
+        },
+        {
+          "source": "indexed",
+          "author": "Robert Greene",
+          "work": "The 48 Laws of Power",
+          "section_key": "law-13",
+          "role": "assigned",
+          "reading_guide": "Appeal to self interest, never to mercy or gratitude. The Reversal concedes that some people would rather show mercy. Keep this concession for the seminar."
+        },
+        {
+          "source": "indexed",
+          "author": "Robert Greene",
+          "work": "The 48 Laws of Power",
+          "section_key": "law-14",
+          "role": "assigned",
+          "reading_guide": "Pose as a friend, work as a spy. The Reversal recommends a bodyguard of lies. Ask what friendship can mean once this law is general."
+        },
+        {
+          "source": "indexed",
+          "author": "Robert Greene",
+          "work": "The 48 Laws of Power",
+          "section_key": "law-15",
+          "role": "assigned",
+          "reading_guide": "Crush your enemy totally. The Reversal allows letting an enemy destroy himself. Ask whether that is mercy or the same law by other means."
+        },
+        {
+          "source": "indexed",
+          "author": "Robert Greene",
+          "work": "The 48 Laws of Power",
+          "section_key": "law-26",
+          "role": "assigned",
+          "reading_guide": "Keep your hands clean. The Reversal on Catherine de' Medici shows what happens when the hidden hand is seen."
+        },
+        {
+          "source": "corpus",
+          "author": "Seneca",
+          "work": "Letters",
+          "section_labels": [
+            "2–3",
+            "3–4"
+          ],
+          "role": "counter_reading",
+          "reading_guide": "Letter 3, on true and false friendship. Seneca argues that by their suspicions some have given their friend the right to do wrong. Set this directly against Law 2."
+        },
+        {
+          "source": "corpus",
+          "author": "Seneca",
+          "work": "Letters",
+          "section_labels": [
+            "8–9",
+            "9",
+            "9–10"
+          ],
+          "role": "counter_reading",
+          "reading_guide": "Letter 9, on whether the wise man needs friends. Follow the distinction between needing friends and wanting them, and the saying of Stilpo near the end."
+        },
+        {
+          "source": "corpus",
+          "author": "Cicero",
+          "work": "De Officiis",
+          "search": "nothing morally wrong can be expedient, the ring of Gyges and the example of Regulus",
+          "locator": "Book 3",
+          "role": "counter_reading",
+          "reading_guide": "Book 3 asks what to do when the honourable and the expedient seem to conflict, and answers that nothing wrong is ever truly expedient. Read the ring of Gyges and Regulus as tests of Greene's laws. The passage was located by search; check it before approving."
+        }
+      ]
+    },
+    {
+      "unit_number": 5,
+      "title": "Dependence and desire",
+      "objectives": [
+        "State how Laws 11, 27, 32, 33 and 40 work on other people's needs, fantasies and weaknesses.",
+        "Reconstruct Callicles's case in the Gorgias that the strong should rule and satisfy their appetites, and Socrates's reply.",
+        "Explain the Stoic account of passion as assent to a judgment (On Anger, Book 2) and say what it implies about a person whose thumbscrew can be found.",
+        "Use On Benefits to judge Law 40's claim that every free gift is a trap."
+      ],
+      "key_concepts": [
+        "passion (pathos)",
+        "first movements (propatheiai)",
+        "appetite (epithumia)",
+        "benefit (beneficium)"
+      ],
+      "proctor_brief": "Turn the Reversals on the manipulator. Law 11's Reversal admits that whoever makes others dependent becomes dependent on them; Law 33's that playing on a weakness can unleash what you cannot control. Ask the student who, on Greene's own account, is the slave. Then bring Callicles: is Greene's ideal the strong man of the Gorgias, and does Socrates's reply reach him? Mastery: the student can show that a thumbscrew is a judgment the Stoic can withdraw assent from, and that Law 40 confuses a benefit with what Seneca calls a base usury.",
+      "readings": [
+        {
+          "source": "indexed",
+          "author": "Robert Greene",
+          "work": "The 48 Laws of Power",
+          "section_key": "law-11",
+          "role": "assigned",
+          "reading_guide": "Keep people dependent on you. Read the Reversal: the drive to need no one ends in isolation, so Greene settles for mutual dependence."
+        },
+        {
+          "source": "indexed",
+          "author": "Robert Greene",
+          "work": "The 48 Laws of Power",
+          "section_key": "law-27",
+          "role": "assigned",
+          "reading_guide": "Create a cultlike following. The Reversal warns that a deceived crowd can turn and tear you to pieces."
+        },
+        {
+          "source": "indexed",
+          "author": "Robert Greene",
+          "work": "The 48 Laws of Power",
+          "section_key": "law-32",
+          "role": "assigned",
+          "reading_guide": "Play to people's fantasies. The Reversal tells you never to come too close to the place where results are expected."
+        },
+        {
+          "source": "indexed",
+          "author": "Robert Greene",
+          "work": "The 48 Laws of Power",
+          "section_key": "law-33",
+          "role": "assigned",
+          "reading_guide": "Discover each man's thumbscrew. Ask what a thumbscrew is in Stoic terms. The Reversal admits that the weakness you exploit can overturn your plans."
+        },
+        {
+          "source": "indexed",
+          "author": "Robert Greene",
+          "work": "The 48 Laws of Power",
+          "section_key": "law-40",
+          "role": "assigned",
+          "reading_guide": "Despise the free lunch. Greene treats every free favour as a hidden debt. Hold this against Seneca on benefits."
+        },
+        {
+          "source": "corpus",
+          "author": "Plato",
+          "work": "Gorgias",
+          "section_labels": [
+            "Socrates and Polus / Socrates and Callicles",
+            "Socrates and Callicles"
+          ],
+          "role": "counter_reading",
+          "reading_guide": "Callicles's speech on natural justice and the strong man, and Socrates's long reply. This is the longest reading in the course (about 24,000 words); read Callicles's opening speech closely and the rest for the shape of the argument."
+        },
+        {
+          "source": "corpus",
+          "author": "Seneca",
+          "work": "On Anger",
+          "section_labels": [
+            "2.1–2.2",
+            "2.2–2.3",
+            "2.3–2.4",
+            "2.4–2.5"
+          ],
+          "role": "counter_reading",
+          "reading_guide": "Seneca asks whether anger follows the impression by itself or needs the mind's consent, and answers that it needs consent; first movements are not yet passions. Apply this to every law in the unit that works on someone's weakness."
+        },
+        {
+          "source": "corpus",
+          "author": "Seneca",
+          "work": "On Benefits",
+          "section_labels": [
+            "1.1–1.2",
+            "1.2–1.3"
+          ],
+          "role": "counter_reading",
+          "reading_guide": "The opening of On Benefits, where Seneca calls it a base usury to regard a benefit as an investment. Use it to separate a gift from the free lunch Greene warns against."
+        }
+      ]
+    },
+    {
+      "unit_number": 6,
+      "title": "Enemies: provocation, terror and the mirror",
+      "objectives": [
+        "State Greene's arts of conflict, from baiting and unpredictability to striking the shepherd and the Mirror Effect.",
+        "Explain Seneca's case against anger and Marcus's practice for meeting those who offend.",
+        "Assess Musonius's claim that a philosopher will not prosecute for personal injury, and whether it leaves the Stoic defenceless."
+      ],
+      "key_concepts": [
+        "anger (orge)",
+        "injury and insult",
+        "kinship (syngeneia)",
+        "retaliation"
+      ],
+      "proctor_brief": "Law 39 counsels keeping your own temper while stirring up anger in others. Ask whether this calm is Stoic freedom from passion or a tactic that still assumes the enemy can harm you. Law 19 claims no Reversal; Law 42's Reversal quotes Machiavelli on harming only those who cannot take revenge. Bring Marcus 6.6 against the Mirror Effect of Law 44. Mastery: the student can explain why, for Seneca and Marcus, the offender is not an enemy in Greene's sense, and can say what a Stoic would actually do when attacked.",
+      "readings": [
+        {
+          "source": "indexed",
+          "author": "Robert Greene",
+          "work": "The 48 Laws of Power",
+          "section_key": "law-8",
+          "role": "assigned",
+          "reading_guide": "Make other people come to you. The Reversal recommends sudden attack when time is against you. Note that both tactics aim at the same thing: making the enemy react."
+        },
+        {
+          "source": "indexed",
+          "author": "Robert Greene",
+          "work": "The 48 Laws of Power",
+          "section_key": "law-17",
+          "role": "assigned",
+          "reading_guide": "Keep others in suspended terror. The Reversal shows predictability used as a lure, with Ali and Foreman."
+        },
+        {
+          "source": "indexed",
+          "author": "Robert Greene",
+          "work": "The 48 Laws of Power",
+          "section_key": "law-19",
+          "role": "assigned",
+          "reading_guide": "Know who you are dealing with. Greene says there is no Reversal. Ask what kind of knowledge of people this law wants, and what kind Marcus wants."
+        },
+        {
+          "source": "indexed",
+          "author": "Robert Greene",
+          "work": "The 48 Laws of Power",
+          "section_key": "law-39",
+          "role": "assigned",
+          "reading_guide": "Stir up waters to catch fish. Greene's advice to stay calm while angering others sounds Stoic. Mark the differences you can find."
+        },
+        {
+          "source": "indexed",
+          "author": "Robert Greene",
+          "work": "The 48 Laws of Power",
+          "section_key": "law-42",
+          "role": "assigned",
+          "reading_guide": "Strike the shepherd and the sheep will scatter. Read the Reversal on Andrew Johnson and Grant."
+        },
+        {
+          "source": "indexed",
+          "author": "Robert Greene",
+          "work": "The 48 Laws of Power",
+          "section_key": "law-44",
+          "role": "assigned",
+          "reading_guide": "Disarm and infuriate with the Mirror Effect. A long chapter with its own typology; read the opening section on mirrors closely."
+        },
+        {
+          "source": "corpus",
+          "author": "Seneca",
+          "work": "On Anger",
+          "section_labels": [
+            "3.5–3.6",
+            "3.25–3.26",
+            "3.26"
+          ],
+          "role": "counter_reading",
+          "reading_guide": "Book 3: anger urges us to do harm where our nature urges us to do good, and the wise bear injury as they bear the ravings of the sick. Ask what this does to Greene's whole category of the enemy."
+        },
+        {
+          "source": "corpus",
+          "author": "Marcus Aurelius",
+          "work": "Meditations",
+          "section_labels": [
+            "2.1",
+            "6.6",
+            "11.18"
+          ],
+          "role": "counter_reading",
+          "reading_guide": "The morning exercise of 2.1, the one sentence of 6.6 on the best way of avenging yourself, and the long list in 11.18 for when anyone offends you. Set 6.6 directly against Law 44."
+        },
+        {
+          "source": "corpus",
+          "author": "Musonius Rufus",
+          "work": "Lectures",
+          "section_labels": [
+            "X"
+          ],
+          "role": "counter_reading",
+          "reading_guide": "Will the philosopher prosecute anyone for personal injury? Musonius says no. Decide whether this is weakness or a different idea of what can be injured."
+        }
+      ]
+    },
+    {
+      "unit_number": 7,
+      "title": "The master and the courtier",
+      "objectives": [
+        "Reconstruct Greene's courtier across Laws 1, 18, 20, 22, 24, 41 and 46, including the Reversal of Law 1 and the Reversal of Law 22 on martyrdom.",
+        "Read Seneca's On Clemency as a philosopher's address to an absolute ruler and judge what it concedes to the court.",
+        "Compare Cato at Utica and Helvidius Priscus before Vespasian with Greene's courtier, using Epictetus's account of roles."
+      ],
+      "key_concepts": [
+        "role (prosopon)",
+        "clemency",
+        "frankness (parrhesia)",
+        "integrity"
+      ],
+      "proctor_brief": "Seneca wrote On Clemency to Nero, and Greene could fairly call that perfect courtiership. Make the student face this before defending Seneca. Law 1's Reversal advises hastening a weak master's fall; Law 22's calls martyrdom messy, selfish and unpredictable. Ask whether Cato refusing to owe his life to Caesar, or Helvidius telling Vespasian he must go into the Senate while he is a senator, is martyrdom in Greene's sense, and what Epictetus means by a person's own role. Mastery: the student can say what the Stoic courtier owes the master and what he cannot give, and can tell surrender in Law 22 from the Stoic's acceptance of what is not up to him.",
+      "readings": [
+        {
+          "source": "indexed",
+          "author": "Robert Greene",
+          "work": "The 48 Laws of Power",
+          "section_key": "law-1",
+          "role": "assigned",
+          "reading_guide": "Never outshine the master. Read the Reversal carefully: be selectively cruel, and hasten a weak master's downfall."
+        },
+        {
+          "source": "indexed",
+          "author": "Robert Greene",
+          "work": "The 48 Laws of Power",
+          "section_key": "law-18",
+          "role": "assigned",
+          "reading_guide": "Do not build fortresses. The Reversal allows isolation as a temporary means to think, with Machiavelli writing The Prince in exile."
+        },
+        {
+          "source": "indexed",
+          "author": "Robert Greene",
+          "work": "The 48 Laws of Power",
+          "section_key": "law-20",
+          "role": "assigned",
+          "reading_guide": "Do not commit to anyone. The Reversal keeps inner independence while appearing committed. Compare it with the Stoic's inner freedom and ask where they differ."
+        },
+        {
+          "source": "indexed",
+          "author": "Robert Greene",
+          "work": "The 48 Laws of Power",
+          "section_key": "law-22",
+          "role": "assigned",
+          "reading_guide": "Use the surrender tactic. The Reversal is on martyrdom, which Greene calls messy and inexact. Keep it for Cato."
+        },
+        {
+          "source": "indexed",
+          "author": "Robert Greene",
+          "work": "The 48 Laws of Power",
+          "section_key": "law-24",
+          "role": "assigned",
+          "reading_guide": "Play the perfect courtier. The longest statement of the courtier's code; note each rule that concerns appearance rather than service."
+        },
+        {
+          "source": "indexed",
+          "author": "Robert Greene",
+          "work": "The 48 Laws of Power",
+          "section_key": "law-41",
+          "role": "assigned",
+          "reading_guide": "Avoid stepping into a great man's shoes. Read the Reversal on Napoleon III."
+        },
+        {
+          "source": "indexed",
+          "author": "Robert Greene",
+          "work": "The 48 Laws of Power",
+          "section_key": "law-46",
+          "role": "assigned",
+          "reading_guide": "Never appear too perfect. The Reversal recommends flaunting perfection once envy has taken root."
+        },
+        {
+          "source": "corpus",
+          "author": "Seneca",
+          "work": "Clemency",
+          "section_labels": [
+            "On Clemency 1.1",
+            "On Clemency 1.11–On Clemency 1.12",
+            "On Clemency 1.12–On Clemency 1.13"
+          ],
+          "role": "counter_reading",
+          "reading_guide": "Seneca speaks in the ruler's voice and then argues that clemency is what distinguishes a king from a tyrant. Read it twice: once as philosophy, once as Greene would read it."
+        },
+        {
+          "source": "corpus",
+          "author": "Plutarch",
+          "work": "Life of Cato the Younger",
+          "section_labels": [
+            "Chapter 66",
+            "Chapter 67",
+            "Chapter 68",
+            "Chapter 69",
+            "Chapter 70, sections 1–4",
+            "Chapter 70, sections 5–6",
+            "Chapter 71",
+            "Chapter 72"
+          ],
+          "role": "counter_reading",
+          "reading_guide": "Cato's last days at Utica, from the embassy to Caesar to Caesar's response. Read it beside Law 22's Reversal."
+        },
+        {
+          "source": "corpus",
+          "author": "Epictetus",
+          "work": "Discourses",
+          "section_labels": [
+            "1.2",
+            "1.2–1.3"
+          ],
+          "role": "counter_reading",
+          "reading_guide": "How a person keeps to his own role, with Helvidius Priscus and Vespasian. Ask whether Epictetus's role is Greene's mask."
+        }
+      ]
+    },
+    {
+      "unit_number": 8,
+      "title": "Timing, formlessness and fortune",
+      "objectives": [
+        "State Greene's laws of timing and adaptation, noting which he says admit no Reversal.",
+        "Reconstruct the archer analogy in De Finibus 3 and explain why the Stoic end lies in the aiming rather than the hit.",
+        "Explain the reserve clause and judge whether Law 48's formlessness is the Stoic reservation or its counterfeit."
+      ],
+      "key_concepts": [
+        "end and target (telos and skopos)",
+        "reserve clause (hupexairesis)",
+        "providence and fate",
+        "timing (kairos)"
+      ],
+      "proctor_brief": "Law 35 claims no Reversal because there is no power in letting go of the reins; Law 10 claims none because misery is contagious. Ask the student to answer both from On Providence, where the good man matched with evil fortune is a spectacle worth a god's attention. Then bring the archer: Greene's laws all aim at the hit, the Stoic's at the shot. Ask whether Law 48's formlessness, adapting to whatever comes, is the same as acting with reservation. Mastery: the student can say precisely how the reserve clause differs from Greene's flexibility, and why a Stoic can plan to the end (Law 29) without hanging her good on the outcome.",
+      "readings": [
+        {
+          "source": "indexed",
+          "author": "Robert Greene",
+          "work": "The 48 Laws of Power",
+          "section_key": "law-10",
+          "role": "assigned",
+          "reading_guide": "Avoid the unhappy and unlucky. Greene says this law admits no Reversal. Hold it against Seneca on Providence."
+        },
+        {
+          "source": "indexed",
+          "author": "Robert Greene",
+          "work": "The 48 Laws of Power",
+          "section_key": "law-23",
+          "role": "assigned",
+          "reading_guide": "Concentrate your forces. The Reversal allows dispersion for the weaker side, and warns against tying yourself to a single source of power."
+        },
+        {
+          "source": "indexed",
+          "author": "Robert Greene",
+          "work": "The 48 Laws of Power",
+          "section_key": "law-28",
+          "role": "assigned",
+          "reading_guide": "Enter action with boldness. Ask what kind of courage this is and how it differs from Stoic courage."
+        },
+        {
+          "source": "indexed",
+          "author": "Robert Greene",
+          "work": "The 48 Laws of Power",
+          "section_key": "law-29",
+          "role": "assigned",
+          "reading_guide": "Plan all the way to the end. The Reversal concedes the need for alternatives, then dismisses the Reversal. Compare with the reserve clause."
+        },
+        {
+          "source": "indexed",
+          "author": "Robert Greene",
+          "work": "The 48 Laws of Power",
+          "section_key": "law-31",
+          "role": "assigned",
+          "reading_guide": "Control the options. The Reversal admits that limiting others' options can limit your own."
+        },
+        {
+          "source": "indexed",
+          "author": "Robert Greene",
+          "work": "The 48 Laws of Power",
+          "section_key": "law-35",
+          "role": "assigned",
+          "reading_guide": "Master the art of timing. Greene claims no Reversal: you must guide time or be its victim."
+        },
+        {
+          "source": "indexed",
+          "author": "Robert Greene",
+          "work": "The 48 Laws of Power",
+          "section_key": "law-45",
+          "role": "assigned",
+          "reading_guide": "Preach the need for change, but never reform too much at once. Read the Reversal on Napoleon's sober court."
+        },
+        {
+          "source": "indexed",
+          "author": "Robert Greene",
+          "work": "The 48 Laws of Power",
+          "section_key": "law-48",
+          "role": "assigned",
+          "reading_guide": "Assume formlessness. The last law; its Reversal brings back concentration. Ask what, if anything, remains formed in the formless man."
+        },
+        {
+          "source": "corpus",
+          "author": "Cicero",
+          "work": "De Finibus",
+          "search": "the archer ought to do all in his power to aim straight at the target",
+          "locator": "Book 3",
+          "role": "counter_reading",
+          "reading_guide": "Cato's exposition of Stoic ethics in Book 3, including the archer whose end is to do everything to aim straight. The passage was located by search; check it before approving."
+        },
+        {
+          "source": "corpus",
+          "author": "Seneca",
+          "work": "On Providence",
+          "section_labels": [
+            "On Providence 2"
+          ],
+          "role": "counter_reading",
+          "reading_guide": "Why good men suffer: it matters not what you bear but how you bear it, and the good man matched with evil fortune. Read it against Law 10."
+        },
+        {
+          "source": "corpus",
+          "author": "Seneca",
+          "work": "On Peace of Mind",
+          "section_labels": [
+            "On Peace of Mind 13–On Peace of Mind 14"
+          ],
+          "role": "counter_reading",
+          "reading_guide": "Seneca on why nothing befalls the wise man that he did not expect: he acts with the reservation, if nothing prevents it. This is the reserve clause; compare it with Law 48."
+        },
+        {
+          "source": "corpus",
+          "author": "Marcus Aurelius",
+          "work": "Meditations",
+          "section_labels": [
+            "5.20"
+          ],
+          "role": "counter_reading",
+          "reading_guide": "When people obstruct my proper acts, they become indifferent to me; the mind turns the obstacle to its own purpose. Ask whether this is formlessness."
+        }
+      ]
+    },
+    {
+      "unit_number": 9,
+      "title": "Where Greene sounds Stoic",
+      "objectives": [
+        "Identify, law by law, the Stoic practice Greene borrows: Law 9 and Epictetus's counsel to show by action, Law 38 and Seneca's inward difference with outward conformity, Law 36 and indifference to what we cannot have, Law 47 and measure.",
+        "Locate exactly where each borrowing breaks, using each law's Reversal.",
+        "Explain Seneca's claim in On a Happy Life that virtue is not an instrument of pleasure or advantage, and apply it to Greene."
+      ],
+      "key_concepts": [
+        "virtue as the only good",
+        "final and instrumental goods",
+        "propriety (decorum)",
+        "indifference"
+      ],
+      "proctor_brief": "This is the hardest unit, because each law here can be read as Stoic advice. Make the student state the Stoic parallel first and as strongly as possible, then find the break. Law 9's Reversal uses argument to cover a lie; Law 47's Reversal says to crush the enemy completely and restrain yourself only from needless new enemies; Law 38's shows conformity dropped once power is secure. Ask in each case what the behaviour is for. Mastery: the student can show that Greene borrows Stoic means for non Stoic ends, and can say, with On a Happy Life, why virtue used as an instrument is no longer virtue.",
+      "readings": [
+        {
+          "source": "indexed",
+          "author": "Robert Greene",
+          "work": "The 48 Laws of Power",
+          "section_key": "law-9",
+          "role": "assigned",
+          "reading_guide": "Win through your actions, never through argument. Compare with Epictetus's counsel to show your principles by action. The Reversal shows argument used to cover a lie."
+        },
+        {
+          "source": "indexed",
+          "author": "Robert Greene",
+          "work": "The 48 Laws of Power",
+          "section_key": "law-36",
+          "role": "assigned",
+          "reading_guide": "Disdain things you cannot have. The Reversal says contempt must be played with care, because ignored problems grow. Ask whether this is indifference or its performance."
+        },
+        {
+          "source": "indexed",
+          "author": "Robert Greene",
+          "work": "The 48 Laws of Power",
+          "section_key": "law-38",
+          "role": "assigned",
+          "reading_guide": "Think as you like but behave like others. Read beside Seneca Letter 5. The Reversal shows the powerful dropping conformity, Caligula included."
+        },
+        {
+          "source": "indexed",
+          "author": "Robert Greene",
+          "work": "The 48 Laws of Power",
+          "section_key": "law-43",
+          "role": "assigned",
+          "reading_guide": "Work on the hearts and minds of others. Greene says there is no Reversal. Ask what the Stoics thought it means to change someone's mind."
+        },
+        {
+          "source": "indexed",
+          "author": "Robert Greene",
+          "work": "The 48 Laws of Power",
+          "section_key": "law-47",
+          "role": "assigned",
+          "reading_guide": "Do not go past the mark; in victory, learn when to stop. Measure sounds Stoic. Read the Reversal before deciding whether it is."
+        },
+        {
+          "source": "corpus",
+          "author": "Epictetus",
+          "work": "Enchiridion",
+          "section_labels": [
+            "46–48"
+          ],
+          "role": "counter_reading",
+          "reading_guide": "Never call yourself a philosopher; show your principles by action, as Socrates avoided all ostentation. Set this beside Law 9 and find where they part."
+        },
+        {
+          "source": "corpus",
+          "author": "Seneca",
+          "work": "Letters",
+          "section_labels": [
+            "5",
+            "5–6"
+          ],
+          "role": "counter_reading",
+          "reading_guide": "Letter 5, the philosopher's mean: inwardly different in all respects, outwardly conforming. This is the closest Stoic text to Law 38. Ask what the inward difference is for."
+        },
+        {
+          "source": "corpus",
+          "author": "Seneca",
+          "work": "On a Happy Life",
+          "section_labels": [
+            "On a Happy Life 9–On a Happy Life 11",
+            "On a Happy Life 15"
+          ],
+          "role": "counter_reading",
+          "reading_guide": "Seneca against making virtue serve pleasure, and on liberty that stays unconquered only while it knows nothing more valuable than itself. Use this to judge every law in the unit."
+        }
+      ]
+    },
+    {
+      "unit_number": 10,
+      "title": "Is the sage powerless?",
+      "objectives": [
+        "State the Stoic paradoxes that only the wise man is free and only the wise man is rich, and the Stoic definition of freedom as the power of independent action.",
+        "Construct the strongest case that the sage is powerless in Greene's world, then answer it.",
+        "Write a final paper deciding what survives of the 48 Laws, with reasons drawn from the course's readings."
+      ],
+      "key_concepts": [
+        "freedom (eleutheria)",
+        "the sage",
+        "the Stoic paradoxes",
+        "power and virtue"
+      ],
+      "proctor_brief": "This unit is synthesis and leads to the final paper. Begin with the objection in its strongest form: Greene would say the Stoic sage is the courtier who loses, the man who will not mirror, bait or crush, and so is ruled by those who will. Have the student answer it from the paradoxes, from the Stoic definition of freedom in Diogenes Laertius 7.121, and from Stilpo in On Constancy, who has lost everything and says his goods are intact. Mastery: the student can say what power the sage has that Greene's player lacks, concede honestly what the sage cannot do, and defend a verdict on which laws, if any, a Stoic may use.",
+      "readings": [
+        {
+          "source": "corpus",
+          "author": "Cicero",
+          "work": "Paradoxa Stoicorum",
+          "section_labels": [
+            "Paradox 4–Paradox 5",
+            "Paradox 5",
+            "Paradox 5–Paradox 6",
+            "Paradox 6"
+          ],
+          "role": "assigned",
+          "reading_guide": "Paradox 5, that only the wise man is free, and Paradox 6, that only the wise man is rich. Cicero argues them as a Roman politician to Roman politicians; read them as his answer to the court."
+        },
+        {
+          "source": "corpus",
+          "author": "Diogenes Laërtius",
+          "work": "Lives of Eminent Philosophers, Book VII",
+          "section_labels": [
+            "7.121–7.123"
+          ],
+          "role": "counter_reading",
+          "reading_guide": "The Stoic sage takes part in politics if nothing hinders him, and alone is free, freedom being the power of independent action. Ask whether this is a definition of power."
+        },
+        {
+          "source": "corpus",
+          "author": "Seneca",
+          "work": "On Constancy",
+          "section_labels": [
+            "On Constancy 5–On Constancy 6",
+            "On Constancy 6",
+            "On Constancy 6–On Constancy 7",
+            "On Constancy 7"
+          ],
+          "role": "counter_reading",
+          "reading_guide": "Why no injury touches the wise man, with Stilpo before Demetrius the Besieger of Cities. The strongest single text against the claim that the sage is powerless."
+        },
+        {
+          "source": "corpus",
+          "author": "Epictetus",
+          "work": "Discourses",
+          "section_labels": [
+            "4.1"
+          ],
+          "role": "optional",
+          "reading_guide": "On freedom, the longest discourse on the subject. Optional, but the best preparation for the final paper."
+        },
+        {
+          "source": "indexed",
+          "author": "Robert Greene",
+          "work": "The 48 Laws of Power",
+          "section_key": "preface",
+          "role": "optional",
+          "reading_guide": "Reread the Preface at the end of the course and decide which of its claims about human nature you now accept, and why."
+        }
+      ]
+    }
+  ]
+}
