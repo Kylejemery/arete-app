@@ -6,14 +6,15 @@ import { ActivityIndicator, SafeAreaView, ScrollView, Text, TouchableOpacity, Vi
 import { paywallRoute } from '@/lib/paywall';
 import {
     AcademyError, getAcademyCatalog, getAcademyLesson, getCourseProgress, hasCompletedFast, lockReasonFor,
-    saveLastLesson, type AcademyCourse, type AcademyLesson, type AcademyTable, type LockReason,
+    NATIVE_PROCTOR_COURSES, saveLastLesson, type AcademyCourse, type AcademyLesson, type AcademyTable, type LockReason,
 } from '@/lib/academyNative';
 import { GOLD, MUTED, Prose, WARM, academy as s } from '@/components/academy/AcademyUI';
 
 /**
  * The lesson reader: one session's text, read natively from the Academy's
- * app API. The quiz and the Proctor stay on the web course page for now, so
- * those buttons open that page in the in-app Academy at this session.
+ * app API. The quiz and the Proctor open natively; the Proctor for PHIL 705
+ * and the language courses stays on the web course page, so that button opens
+ * the page in the in-app Academy at this session.
  */
 export default function LessonScreen() {
     const router = useRouter();
@@ -259,10 +260,18 @@ export default function LessonScreen() {
                                 <Text style={s.primaryButtonText}>{passed ? 'Review the quiz' : 'Take the quiz'}</Text>
                             </TouchableOpacity>
                         )}
-                        <TouchableOpacity style={s.secondaryButton} onPress={openOnWeb}>
-                            <Text style={s.secondaryButtonText}>Discuss with the Proctor</Text>
-                        </TouchableOpacity>
-                        <Text style={[s.meta, { textAlign: 'center' }]}>The Proctor opens on the Academy page for this session.</Text>
+                        {NATIVE_PROCTOR_COURSES.has(lesson.courseId) ? (
+                            <TouchableOpacity style={s.secondaryButton} onPress={() => router.push(`/courses/${courseId}/proctor/${sessionId}` as any)}>
+                                <Text style={s.secondaryButtonText}>Discuss with the Proctor</Text>
+                            </TouchableOpacity>
+                        ) : (
+                            <>
+                                <TouchableOpacity style={s.secondaryButton} onPress={openOnWeb}>
+                                    <Text style={s.secondaryButtonText}>Discuss with the Proctor</Text>
+                                </TouchableOpacity>
+                                <Text style={[s.meta, { textAlign: 'center' }]}>The Proctor for this course opens on the Academy page.</Text>
+                            </>
+                        )}
                     </View>
 
                     <View style={[s.row, { marginTop: 28 }]}>

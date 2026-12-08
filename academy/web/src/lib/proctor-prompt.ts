@@ -1,0 +1,147 @@
+import { SYSTEM_PROMPTS } from '@/lib/agents';
+import type { Objective } from '@/data/objectives';
+
+// The Socratic Proctor's system prompt for one seminar session: the agent's
+// base prompt, then the session context (the discussion prompt and the open
+// objectives fed back from the Evaluator). Shared by the web course page and
+// the Arete app's Proctor route, so both put the same words in front of the
+// model.
+
+export interface ProctorTarget { description: string; note?: string }
+
+export interface ProctorContextInput {
+  courseId: string;
+  sessionId: number;
+  sessionTitle?: string;
+  discussionPrompt?: string | null;
+  rubric: Objective[];
+  objectiveStatus: Record<string, { status: string; note?: string }>;
+  /** An objective still open after an evaluation, to be asked about directly. */
+  target: ProctorTarget | null;
+  suggestedRemediate: boolean;
+  capstone: boolean;
+  /** PHIL 706: recent practicum log entries, one line each. */
+  practicumRecent: string | null;
+}
+
+/** The agent's base prompt with the course placeholders filled in. */
+export function proctorBasePrompt(courseId: string, assignedText: string, tier: string): string {
+  return SYSTEM_PROMPTS['socratic-proctor']
+    .replace('{course_id}', courseId)
+    .replace('{assigned_text}', assignedText)
+    .replace('{tier}', tier);
+}
+
+/** The session context paragraphs appended to the base prompt. */
+export function proctorContext(input: ProctorContextInput): string[] {
+  const {
+    courseId, sessionId: activeSessionId, sessionTitle, discussionPrompt, rubric, objectiveStatus,
+    target, suggestedRemediate, capstone, practicumRecent,
+  } = input;
+  const sessionMeta = sessionTitle ? { title: sessionTitle } : undefined;
+  const ctx: string[] = [
+    `Current seminar session: Session ${activeSessionId}${sessionMeta ? ` — ${sessionMeta.title}` : ''}.`,
+  ];
+  if (discussionPrompt) ctx.push(`Session briefing / discussion prompt: ${discussionPrompt}`);
+  if (rubric.length > 0) {
+    const open = rubric.filter(o => objectiveStatus[o.id]?.status !== 'demonstrated');
+    if (open.length === 0) {
+      ctx.push(
+        'Every learning objective for this session has been demonstrated by the student. Conclude the seminar: deliver a closing synthesis naming what the student established in their own words, note one thing worth deepening, and direct them to the session quiz. This closing message may end without a question.'
+      );
+    } else {
+      ctx.push(
+        `Objectives still open for this session — steer the dialogue toward these without announcing you are doing so:\n${open.map(o => `- ${o.description}`).join('\n')}`
+      );
+      ctx.push(
+        'Demand application, not recitation: press the student to apply concepts to cases and generate their own examples. Do not supply answers; scaffolded answers do not count as mastery.'
+      );
+      ctx.push(
+        'Do not conclude or close the seminar while any of these objectives is open: do not say the session is over, deliver a closing synthesis, or send the student away. Whether an objective is met is decided by a separate assessment, not by you. If you judge that the student has now done what the open objectives require, say so plainly and tell them to press "Assess my understanding" in the objectives panel (or to ask "am I done"); otherwise keep questioning.'
+      );
+      if (target) {
+        ctx.push(
+          `This objective is still open after an assessment of the dialogue so far:\n- ${target.description}` +
+          (target.note ? `\nWhat the assessment found missing: ${target.note}` : '') +
+          '\nIn this reply, stop steering toward it indirectly. Respond briefly to what the student just said, then end with one direct question that asks the student to do exactly what this objective requires, in their own words and applied to a case. Do not name the objective, mention an assessment, or supply any part of the answer: no definitions, distinctions or examples the student could simply agree with.'
+        );
+      }
+    }
+    if (suggestedRemediate) {
+      ctx.push(
+        'The student has repeatedly failed to demonstrate one or more of the open objectives. Change your approach: replace abstract questioning with one concrete everyday scenario, or suggest the student revisit the session material before continuing.'
+      );
+    }
+    if (capstone) {
+      ctx.push(
+        'This is the course capstone dialogue: pose novel scenarios not covered verbatim in the course material and require transfer of the doctrines to them.'
+      );
+    }
+    // PHIL 706: ground the dialogue in the student's own practicum data.
+    if (courseId === 'phil-706' && practicumRecent) {
+      ctx.push(
+        `Recent entries from the student's anger practicum log (most recent first). Use them to ground the dialogue in the student's actual episodes rather than hypotheticals; in the capstone, examine the student on this data — their most frequent constituting judgment and the standing belief beneath it:\n${practicumRecent}`
+      );
+    }
+  }
+  return ctx;
+}
+
+// ── Thread and evaluation helpers, shared with the app route ────────────────
+
+export interface ThreadMessage { role: 'user' | 'assistant'; content: string }
+
+// Threads saved before October 2026 can hold each Proctor reply twice (the
+// server and the page both wrote it) and "temporarily unavailable" notices
+// saved as replies. Read past both so neither is shown, sent back to the
+// model, or assessed; the stored rows are left as they are.
+const UNAVAILABLE = /^The seminar room is temporarily unavailable\./;
+export function cleanThread<T extends ThreadMessage>(msgs: T[]): T[] {
+  const out: T[] = [];
+  for (const m of msgs) {
+    if (m.role === 'assistant' && UNAVAILABLE.test(m.content)) continue;
+    const prev = out[out.length - 1];
+    if (prev && prev.role === m.role && prev.content === m.content) continue;
+    out.push(m);
+  }
+  return out;
+}
+
+/** One PHIL 706 practicum log entry as a line of Proctor context. */
+export function practicumLine(episode: Record<string, unknown>, createdAt: string): string {
+  const e = episode;
+  const day = new Date(createdAt).toISOString().slice(0, 10);
+  if (e.type === 'episode') {
+    return `- [${day}] episode (assent: ${e.assent}): flash: ${e.flash}; judgment: "${e.judgment}"; offender's good: ${e.offenders_good}; corrected response: ${e.corrected_response}`;
+  }
+  return `- [${day}] evening review: cured: ${e.habit_cured || '—'}; resisted: ${e.fault_resisted || '—'}; better: ${e.respect_better || '—'}`;
+}
+
+/** A student message that asks to be assessed. */
+export const ASKS_FOR_ASSESSMENT = /am i done|check my understanding|how am i doing|assess (me|my)|have i (demonstrated|passed)/i;
+
+/** The Evaluator runs every 5 student turns, or when the student asks. */
+export function evaluationDue(studentTurns: number, lastEvalTurn: number, lastStudentText: string): boolean {
+  return ASKS_FOR_ASSESSMENT.test(lastStudentText) || studentTurns - lastEvalTurn >= 5;
+}
+
+/** A Proctor reply that sends the student to "Assess my understanding". */
+export const SENDS_TO_ASSESSMENT = /assess my understanding/i;
+
+/**
+ * The objective the Proctor asks about directly next: the least demonstrated
+ * one, rotating away from the last target when another is equally open, so
+ * one objective does not monopolise the dialogue.
+ */
+export function pickTarget(
+  rubric: Objective[],
+  status: Record<string, { status: string; note?: string }>,
+  lastTargetId: string | null,
+): (Objective & { note?: string }) | null {
+  const rank: Record<string, number> = { not_demonstrated: 0, partial: 1 };
+  const open = rubric
+    .filter(o => status[o.id] && status[o.id].status !== 'demonstrated')
+    .sort((a, b) => rank[status[a.id].status] - rank[status[b.id].status]);
+  const pick = open.find(o => o.id !== lastTargetId && rank[status[o.id].status] === rank[status[open[0].id].status]) ?? open[0];
+  return pick ? { id: pick.id, description: pick.description, note: status[pick.id].note } : null;
+}

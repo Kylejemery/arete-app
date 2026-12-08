@@ -308,3 +308,116 @@ export async function getLastLesson(): Promise<LastLesson | null> {
     return null;
   }
 }
+
+// ── The Socratic Proctor ─────────────────────────────────────────────────────
+// The same thread and objective standing as the Academy page, so a seminar
+// started on the web goes on in the app and the other way round. The site
+// builds the Proctor's prompt and runs the assessment; the app keeps only the
+// small state the web page keeps between turns.
+
+export type ObjectiveStatus = 'not_demonstrated' | 'partial' | 'demonstrated';
+
+export interface ProctorObjective { id: string; description: string; status: ObjectiveStatus; note: string | null }
+
+export interface ProctorMessage { role: 'user' | 'assistant'; content: string }
+
+export interface ProctorState {
+  targetId: string | null;
+  lastTargetId: string | null;
+  stagnation: Record<string, number>;
+  suggestedRemediate: boolean;
+  lastEvalTurn: number;
+}
+
+export const EMPTY_PROCTOR_STATE: ProctorState = {
+  targetId: null,
+  lastTargetId: null,
+  stagnation: {},
+  suggestedRemediate: false,
+  lastEvalTurn: 0,
+};
+
+export interface AcademyProctor {
+  proctor: { name: string; tagline: string };
+  session: { title: string; prompt: string | null; capstone: boolean };
+  messages: ProctorMessage[];
+  objectives: ProctorObjective[];
+}
+
+export interface ProctorReply { reply: string; assessNudge: boolean; assessDue: boolean; targetUsed: string | null }
+
+export interface ProctorAssessment { objectives: ProctorObjective[]; state: ProctorState }
+
+// The courses whose Proctor runs in the app. PHIL 705 and the language courses
+// keep their own chat on the Academy page.
+export const NATIVE_PROCTOR_COURSES = new Set([
+  'phil-701', 'phil-702', 'phil-703', 'phil-704', 'phil-706', 'phil-707', 'phil-801',
+]);
+
+const proctorPath = (courseId: string, sessionId: number) =>
+  `/courses/${encodeURIComponent(courseId)}/sessions/${sessionId}/proctor`;
+
+export function getAcademyProctor(courseId: string, sessionId: number): Promise<AcademyProctor> {
+  return academyGet<AcademyProctor>(proctorPath(courseId, sessionId));
+}
+
+export function sendProctorMessage(
+  courseId: string, sessionId: number, message: string, state: ProctorState,
+): Promise<ProctorReply> {
+  return academyRequest<ProctorReply>(proctorPath(courseId, sessionId), { method: 'POST', body: { message, state } });
+}
+
+export function assessProctor(courseId: string, sessionId: number, state: ProctorState): Promise<ProctorAssessment> {
+  return academyRequest<ProctorAssessment>(proctorPath(courseId, sessionId), { method: 'POST', body: { action: 'assess', state } });
+}
+
+// The between-turn state, kept on this device so that reopening a seminar
+// does not run an assessment the student already had.
+const proctorStateKey = (userId: string, courseId: string, sessionId: number) =>
+  `academy:native:proctor-state:${userId}:${courseId}:${sessionId}`;
+
+export async function loadProctorState(courseId: string, sessionId: number): Promise<ProctorState> {
+  const { data: { session } } = await supabase.auth.getSession();
+  if (!session?.user) return EMPTY_PROCTOR_STATE;
+  try {
+    const raw = await AsyncStorage.getItem(proctorStateKey(session.user.id, courseId, sessionId));
+    const parsed = raw ? (JSON.parse(raw) as Partial<ProctorState>) : null;
+    return parsed && typeof parsed === 'object' ? { ...EMPTY_PROCTOR_STATE, ...parsed } : EMPTY_PROCTOR_STATE;
+  } catch {
+    return EMPTY_PROCTOR_STATE;
+  }
+}
+
+export async function saveProctorState(courseId: string, sessionId: number, state: ProctorState): Promise<void> {
+  const { data: { session } } = await supabase.auth.getSession();
+  if (!session?.user) return;
+  try {
+    await AsyncStorage.setItem(proctorStateKey(session.user.id, courseId, sessionId), JSON.stringify(state));
+  } catch {}
+}
+
+// ── The Lexicon ──────────────────────────────────────────────────────────────
+
+export interface LexiconTerm {
+  id: string;
+  greek: string;
+  transliteration: string;
+  pronunciation: string;
+  partOfSpeech: string;
+  literalMeaning: string;
+  stoicMeaning: string;
+  translationNote: string | null;
+  relatedTerms: string[];
+}
+
+// The lexicon changes only with a site deploy, so one copy per app session.
+let lexiconCache: Promise<Record<string, LexiconTerm>> | null = null;
+
+export function getAcademyLexicon(): Promise<Record<string, LexiconTerm>> {
+  if (!lexiconCache) {
+    lexiconCache = academyGet<{ terms: LexiconTerm[] }>('/lexicon')
+      .then(({ terms }) => Object.fromEntries(terms.map(t => [t.id, t])))
+      .catch(err => { lexiconCache = null; throw err; });
+  }
+  return lexiconCache;
+}
