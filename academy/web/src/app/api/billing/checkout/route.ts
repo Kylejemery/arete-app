@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { getStripe, requireEnv } from '@/lib/stripe'
 import { createClient } from '@/lib/supabase-server'
 import { createAdminClient } from '@/lib/supabase-admin'
+import { checkoutTrial, CHECKOUT_IDEMPOTENCY_WINDOW_MS } from '@/lib/checkoutTrial'
 
 export const dynamic = 'force-dynamic'
 export const runtime = 'nodejs'
@@ -45,10 +46,20 @@ export async function POST(req: NextRequest) {
       .maybeSingle()
     if (lookupError) throw lookupError
 
-    // First-time subscribers only: a row that has ever held a subscription id
-    // means this user subscribed before, so a cancel-and-resubscribe never
-    // re-trials.
-    const trialEligible = !existing?.stripe_subscription_id
+    // Same trial rule as the app's checkout (lib/checkoutTrial): 7 days for a
+    // first-time subscriber who never had the free Premium week, to the end
+    // of the week for one who is in it, none for anyone who subscribed before
+    // or has used the week.
+    const { data: trialProfile, error: trialProfileError } = await admin
+      .from('profiles')
+      .select('free_week_ends_at')
+      .eq('id', user.id)
+      .maybeSingle()
+    if (trialProfileError) throw trialProfileError
+    const trial = checkoutTrial({
+      subscribedBefore: !!existing?.stripe_subscription_id,
+      freeWeekEndsAt: (trialProfile as { free_week_ends_at?: string | null } | null)?.free_week_ends_at,
+    })
 
     let customerId = existing?.stripe_customer_id ?? null
     if (customerId) {
@@ -84,7 +95,7 @@ export async function POST(req: NextRequest) {
     }
 
     const origin = req.headers.get('origin') ?? FALLBACK_URL
-    const idempotencyKey = `academy-checkout:${user.id}:${priceId}:${Math.floor(Date.now() / 600_000)}`
+    const idempotencyKey = `academy-checkout:${user.id}:${priceId}:${Math.floor(Date.now() / CHECKOUT_IDEMPOTENCY_WINDOW_MS)}`
     const session = await stripe.checkout.sessions.create(
       {
         mode: 'subscription',
@@ -96,7 +107,7 @@ export async function POST(req: NextRequest) {
         metadata: { supabase_user_id: user.id },
         subscription_data: {
           metadata: { supabase_user_id: user.id },
-          ...(trialEligible ? { trial_period_days: 7 } : {}),
+          ...trial.subscriptionData,
         },
       },
       { idempotencyKey }

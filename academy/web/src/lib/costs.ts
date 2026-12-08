@@ -170,7 +170,12 @@ export function countMembers(
     const status = s.status ?? ''
 
     if (source === 'manual') {
-      if (!internal && status === 'active') compUsers.add(s.user_id)
+      // The free Premium week is a manual row marked price_id 'free_week'
+      // (migration premium_free_week): a trial, not a comp.
+      if (!internal && status === 'active') {
+        if (s.price_id === 'free_week') trialUsers.add(s.user_id)
+        else compUsers.add(s.user_id)
+      }
       continue
     }
     if (source !== 'stripe' && source !== 'apple') continue

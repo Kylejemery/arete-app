@@ -19,6 +19,7 @@ import CabinetReplay from '@/components/CabinetReplay';
 import YesterdayCard from '@/components/YesterdayCard';
 import YourPractices from '@/components/YourPractices';
 import AreteCardBanner from '@/components/AreteCardBanner';
+import FreeWeekBanner from '@/components/FreeWeekBanner';
 import { fetchFollowup, isYesterdayAnswered, localDate, type YesterdayCard as YesterdayCardData } from '@/lib/yesterday';
 
 // ── Counselor display metadata ────────────────────────────────────
@@ -304,6 +305,9 @@ export default function HomePage() {
 
       {/* ── Yesterday card (R8): top position when yesterday has a check-in */}
       {yesterdayCard && <YesterdayCard card={yesterdayCard} />}
+
+      {/* ── Free Premium week: countdown, then one offer once it ends ── */}
+      <FreeWeekBanner />
 
       {/* ── New Year: the coming year's Arete card, Dec 15 to Jan 31 ── */}
       <AreteCardBanner />

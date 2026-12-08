@@ -127,6 +127,14 @@ export const SOURCE_COPY: Record<string, PaywallHeaderCopy> = {
     title: 'Let them see the day you live',
     subtitle: 'Premium lets your counselors read your sleep and today\'s calendar before they answer your check in, and shows the whole pattern in your Weekly Insight.',
   },
+  free_week: {
+    title: 'Keep Premium after this week',
+    subtitle: 'Your first week of Premium is free. Choose a plan now and nothing is charged until the week is over.',
+  },
+  free_week_ended: {
+    title: 'Your Premium week is over',
+    subtitle: 'Everything you wrote is still here. Premium brings back the full Cabinet, longer conversations and the whole Weekly Insight.',
+  },
   academy_upgrade: {
     title: 'The whole Academy',
     subtitle: 'Premium opens the full curriculum, the Practicum, Papers and the Composer. One subscription covers the Academy and the app.',
@@ -158,6 +166,70 @@ export const CHECKIN_CARD_COPY: Record<CheckinKind, { line: string; cta: string 
 // "Not now" hides the card for this many days, so it stays quiet for anyone
 // who has said no rather than appearing under every check-in.
 export const CHECKIN_CARD_SNOOZE_DAYS = 7;
+
+// Premium first week. A new adult member gets seven days of Premium with no
+// card (migration premium_free_week). The banner on Home counts the week
+// down and, once it ends, offers Premium once more. The trial lines on the
+// paywall and /upgrade follow the member's week: during it, checkout bills
+// when the week ends; after it, checkout starts the plan right away, because
+// the free week took the place of the card trial.
+export type FreeWeekState = 'none' | 'active' | 'ended';
+
+export function freeWeekState(endsAt: number | null, now: number = Date.now()): FreeWeekState {
+  if (endsAt == null || !Number.isFinite(endsAt)) return 'none';
+  return endsAt > now ? 'active' : 'ended';
+}
+
+// Whole days left, counting a part day as a day ("1 day left" on the last day).
+export function freeWeekDaysLeft(endsAt: number, now: number = Date.now()): number {
+  return Math.max(1, Math.ceil((endsAt - now) / 86_400_000));
+}
+
+export function formatFreeWeekDate(endsAt: number): string {
+  return new Date(endsAt).toLocaleDateString('en-US', { month: 'long', day: 'numeric' });
+}
+
+// The banner shows the ended offer for this many days after the week, then
+// goes quiet for good.
+export const FREE_WEEK_ENDED_OFFER_DAYS = 14;
+// The X on the countdown hides it for this many days.
+export const FREE_WEEK_BANNER_SNOOZE_DAYS = 3;
+
+export function freeWeekBannerCopy(state: 'active' | 'ended', endsAt: number, now: number = Date.now()): { kicker: string; text: string } {
+  if (state === 'active') {
+    const days = freeWeekDaysLeft(endsAt, now);
+    return {
+      kicker: 'Your Premium week',
+      text: `Premium is free for your first week. ${days} ${days === 1 ? 'day' : 'days'} left.`,
+    };
+  }
+  return { kicker: 'Your Premium week', text: 'Your free week is over. Keep Premium?' };
+}
+
+// The trial wording on the paywall and /upgrade. `line` sits under the
+// header (null hides it), `note` under the plans, `cta` on the buy button.
+export function trialCopy(state: FreeWeekState, endsAt: number | null): { line: string | null; note: string; cta: string } {
+  if (state === 'active' && endsAt != null) {
+    const date = formatFreeWeekDate(endsAt);
+    return {
+      line: `Your free Premium week runs until ${date}`,
+      note: `Choose a plan now and nothing is charged until your free week ends on ${date}. Cancel before then and you won't be charged.`,
+      cta: 'Keep Premium',
+    };
+  }
+  if (state === 'ended') {
+    return {
+      line: null,
+      note: 'You had your free week, so checkout starts your plan right away.',
+      cta: 'Subscribe',
+    };
+  }
+  return {
+    line: 'New members start with a 7-day free trial',
+    note: "New subscribers get 7 days free. If you've subscribed before, your plan starts right away.",
+    cta: 'Start free trial',
+  };
+}
 
 // The header for a paywall opened from `src`. Limit sources name the
 // counselor; other known sources use SOURCE_COPY; anything else gets null

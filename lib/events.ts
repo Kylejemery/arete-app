@@ -40,6 +40,9 @@ export type ProductEvent =
   | 'checkin_upsell_shown'
   | 'checkin_upsell_tapped'
   | 'checkin_upsell_dismissed'
+  | 'free_week_banner_shown'
+  | 'free_week_banner_tapped'
+  | 'free_week_banner_dismissed'
   | 'onboarding_step_viewed'
   | 'onboarding_committed'
   // Purchase funnel (retention plan R11). checkout_started, trial_started,

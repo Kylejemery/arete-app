@@ -7,6 +7,7 @@ import { useSwipeNavigation } from '../../hooks/useSwipeNavigation';
 import SideMenu from '../../components/SideMenu';
 import DispatchNudge from '../../components/DispatchNudge';
 import AreteCardBanner from '../../components/AreteCardBanner';
+import FreeWeekBanner from '../../components/FreeWeekBanner';
 import YesterdayCard from '../../components/YesterdayCard';
 import { fetchFollowup, isYesterdayAnswered, localDate, markYesterdayCardSeenToday, type YesterdayCard as YesterdayCardData } from '@/lib/yesterday';
 import WhatsNewModal from '../../components/WhatsNewModal';
@@ -283,6 +284,9 @@ export default function HomeScreen() {
       {yesterdayCard && <YesterdayCard card={yesterdayCard} />}
 
       <DispatchNudge />
+
+      {/* Free Premium week: countdown, then one offer once it ends */}
+      <FreeWeekBanner />
 
       {/* New Year: points to the coming year's Arete card, Dec 15 to Jan 31 */}
       <AreteCardBanner />
