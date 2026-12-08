@@ -88,9 +88,9 @@ export default function CoursesPage() {
           const track = TRACK_BADGE[course.id] ?? (course.id.startsWith('sem-') ? { label: 'Seminar', color: '#6b5a2a' } : undefined);
           return (
             <Card key={course.id} gold={isCurrent} className={accessible ? '' : 'opacity-60'}>
-              <div className="flex items-start justify-between gap-4">
-                <div className="flex-1">
-                  <div className="flex items-center gap-3 mb-2">
+              <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
+                <div className="flex-1 min-w-0">
+                  <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 mb-2">
                     <CardLabel>{course.code}</CardLabel>
                     {isCurrent && (
                       <span className="text-xs bg-academy-gold/20 text-academy-gold px-2 py-0.5 rounded-full border border-academy-gold/30">
@@ -117,7 +117,7 @@ export default function CoursesPage() {
                     ))}
                   </div>
                 </div>
-                <div className="flex-shrink-0">
+                <div className="flex-shrink-0 self-start">
                   {accessible ? (
                     <Link
                       href={`/dashboard/courses/${course.id}`}
