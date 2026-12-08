@@ -1,5 +1,5 @@
 import { Ionicons } from '@expo/vector-icons';
-import { useRouter } from 'expo-router';
+import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { ActivityIndicator, SafeAreaView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { WebView, type WebViewMessageEvent, type WebViewNavigation } from 'react-native-webview';
@@ -19,6 +19,15 @@ const IN_APP_UA_MARK = 'AreteApp';
 // buttons in the app; this catches anything that still navigates there.
 const STRIPE_HOSTS = new Set(['checkout.stripe.com', 'billing.stripe.com']);
 
+// A page the native Academy screens (app/courses/*) ask to open, e.g. a
+// session's quiz: /dashboard/courses/phil-702?session=3. Only Academy
+// dashboard paths are accepted; anything else falls back to the resume place.
+function requestedPath(raw: unknown): string | null {
+    const value = Array.isArray(raw) ? raw[0] : raw;
+    if (typeof value !== 'string') return null;
+    return /^\/dashboard\/[A-Za-z0-9/_-]*(\?[A-Za-z0-9=&_-]*)?$/.test(value) ? value : null;
+}
+
 function hostOf(url: string): string | null {
     try { return new URL(url).host; } catch { return null; }
 }
@@ -36,6 +45,8 @@ function hostOf(url: string): string | null {
  */
 export default function AcademyScreen() {
     const router = useRouter();
+    const params = useLocalSearchParams<{ path?: string }>();
+    const askedPath = requestedPath(params.path);
     const webRef = useRef<WebView>(null);
     const [loading, setLoading] = useState(true);
     const [canGoBack, setCanGoBack] = useState(false);
@@ -45,12 +56,12 @@ export default function AcademyScreen() {
     useEffect(() => {
         let cancelled = false;
         (async () => {
-            const place = await getAcademyPlace();
-            const url = await signedInUrl('academy', place?.path ?? '/dashboard');
+            const place = askedPath ? null : await getAcademyPlace();
+            const url = await signedInUrl('academy', askedPath ?? place?.path ?? '/dashboard');
             if (!cancelled) setStartUrl(url);
         })();
         return () => { cancelled = true; };
-    }, []);
+    }, [askedPath]);
 
     // Free members see the app's paywall; paid members manage their plan the
     // way Settings does, on the web.
