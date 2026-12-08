@@ -19,6 +19,7 @@ import {
 import { Swipeable } from 'react-native-gesture-handler';
 import { useSwipeNavigation } from '../../hooks/useSwipeNavigation';
 import CounselorText from '../../components/CounselorText';
+import CheckinPremiumCard from '../../components/CheckinPremiumCard';
 import { sendCheckInToCabinet } from '../../services/claudeService';
 import { logEvent } from '@/lib/events';
 import { intentionQuestion } from '@/lib/intentionQuestion';
@@ -517,6 +518,8 @@ export default function MorningScreen() {
             )}
           </View>
         )}
+        {/* Free members only: what Premium would add to this check-in. */}
+        {checkinResponse && !checkinLoading && <CheckinPremiumCard kind="morning" />}
 
         </ScrollView>
       </KeyboardAvoidingView>

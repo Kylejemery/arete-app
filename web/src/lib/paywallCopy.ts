@@ -123,11 +123,41 @@ export const SOURCE_COPY: Record<string, PaywallHeaderCopy> = {
     title: 'Everything Premium opens',
     subtitle: 'More counselors, more conversations, and a Cabinet that sees the day you actually lived.',
   },
+  checkin_card: {
+    title: 'Let them see the day you live',
+    subtitle: 'Premium lets your counselors read your sleep and today\'s calendar before they answer your check in, and shows the whole pattern in your Weekly Insight.',
+  },
   academy_upgrade: {
     title: 'The whole Academy',
     subtitle: 'Premium opens the full curriculum, the Practicum, Papers and the Composer. One subscription covers the Academy and the app.',
   },
 };
+
+// The card under the Cabinet's check-in reply (free members only). The
+// check-in is what free members use most, and it was the one place they
+// never met Premium. One line on what Premium would add to the check-in
+// they just did: in the morning, the context the counselors could read
+// before answering; at night, the week the check-ins add up to. Both are
+// true today: gatherAppContext adds Health and Calendar to the check-in for
+// paid tiers, check-in replies are saved to the Cabinet thread that the
+// nightly journal agent reads for the Weekly Insight, and free sees that
+// insight as a three line preview.
+export type CheckinKind = 'morning' | 'evening';
+
+export const CHECKIN_CARD_COPY: Record<CheckinKind, { line: string; cta: string }> = {
+  morning: {
+    line: 'With Premium, your counselors can read your sleep and today\'s calendar before they answer, so they speak to the day you actually have.',
+    cta: 'See what Premium adds',
+  },
+  evening: {
+    line: 'Each week your counselors look back over your journal and these check ins for a Weekly Insight. Free shows a three line preview. Premium shows the whole pattern they noticed.',
+    cta: 'See what Premium adds',
+  },
+};
+
+// "Not now" hides the card for this many days, so it stays quiet for anyone
+// who has said no rather than appearing under every check-in.
+export const CHECKIN_CARD_SNOOZE_DAYS = 7;
 
 // The header for a paywall opened from `src`. Limit sources name the
 // counselor; other known sources use SOURCE_COPY; anything else gets null

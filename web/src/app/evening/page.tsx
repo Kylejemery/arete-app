@@ -18,6 +18,7 @@ import { logEvent } from '@/lib/events';
 import { primeTodaysFollowup } from '@/lib/yesterday';
 import GlassCard from '@/components/GlassCard';
 import CounselorMarkdown from '@/components/CounselorMarkdown';
+import CheckinPremiumCard from '@/components/CheckinPremiumCard';
 import ChapterRule from '@/components/ChapterRule';
 
 interface Task {
@@ -527,6 +528,8 @@ export default function EveningPage() {
                     </div>
                   </div>
                 </GlassCard>
+                {/* Free members only: what Premium would add to this check-in. */}
+                <CheckinPremiumCard kind="evening" />
               </div>
             )}
           </>
