@@ -5,6 +5,7 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import { supabase } from '@/lib/supabase';
 import { getEnrollment } from '@/lib/db';
 import { TIER_LABEL, useEntitlement, type AreteTier } from '@/lib/entitlement';
+import { openAppSubscription, useInApp } from '@/lib/inApp';
 import { Card, CardLabel } from '@/components/ui/Card';
 import { Button } from '@/components/ui/Button';
 import Topbar from '@/components/navigation/Topbar';
@@ -61,6 +62,8 @@ function ProfileContent() {
   const searchParams = useSearchParams();
   const status = searchParams.get('status');
   const { tier, isPremium, isAdmin, loading: entitlementLoading } = useEntitlement();
+  // Inside the Arete app, plans and billing belong to the app (lib/inApp).
+  const inApp = useInApp();
 
   const [email, setEmail] = useState('');
   const [enrollment, setEnrollment] = useState<Enrollment | null>(null);
@@ -253,7 +256,7 @@ function ProfileContent() {
           <div className="flex items-center justify-between mb-4">
             <div>
               <p className="font-serif text-2xl text-academy-text">{TIER_LABEL[tier]}</p>
-              <p className="text-academy-gold text-sm">{standing.price}</p>
+              {!inApp && <p className="text-academy-gold text-sm">{standing.price}</p>}
             </div>
             <div className="text-3xl">{isPremium ? '🎓' : '📜'}</div>
           </div>
@@ -287,6 +290,12 @@ function ProfileContent() {
                 Premium opens the full curriculum, the Practicum, Papers, the Composer, and the corpus&apos;s voice in the margins of the Library.
                 One subscription covers the Academy and the Arete app.
               </p>
+              {inApp ? (
+                <div className="mt-4">
+                  <Button onClick={() => openAppSubscription()}>See Premium</Button>
+                </div>
+              ) : (
+              <>
               <p className="text-academy-gold text-xs mb-5">New members start with a 7-day free trial.</p>
               <div className="grid sm:grid-cols-3 gap-3">
                 {PLANS.map(plan => (
@@ -313,6 +322,8 @@ function ProfileContent() {
               <p className="text-academy-muted text-xs mt-4 italic">
                 Payment is handled securely by Stripe. Subscriptions auto-renew; cancel anytime from this page.
               </p>
+              </>
+              )}
             </>
           ) : (
             <>
@@ -330,7 +341,10 @@ function ProfileContent() {
                   <p className="text-academy-muted text-sm leading-relaxed mb-4">
                     Change plan, update your card, or cancel through the billing portal.
                   </p>
-                  <Button onClick={openPortal} disabled={busy === 'portal' || billing === null}>
+                  <Button
+                    onClick={() => { if (!openAppSubscription()) openPortal(); }}
+                    disabled={busy === 'portal' || (!inApp && billing === null)}
+                  >
                     {busy === 'portal' ? 'Opening…' : 'Manage subscription'}
                   </Button>
                 </>

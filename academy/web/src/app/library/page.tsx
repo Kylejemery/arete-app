@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import Link from 'next/link';
 import { supabase } from '@/lib/supabase';
+import { openAppSubscription } from '@/lib/inApp';
 import ReaderView, { type ReaderTarget } from './Reader';
 import { SERIF, SANS, MONO, GOLD, GOLD_L, IVORY, TEXT, MUTED, foldText } from './theme';
 
@@ -877,7 +878,12 @@ function Symposium(props: {
               ? '5 dialogues a day free · 50 with Arete Premium'
               : `${remaining} of ${quotaLimit ?? 5} dialogues remaining today`}
           {(quotaUpgrade || (remaining !== null && quotaTier === 'free')) && (
-            <a href="/dashboard/profile#upgrade" style={{ display: 'block', marginTop: 6, color: GOLD, textDecoration: 'none', letterSpacing: '0.14em' }}>
+            <a
+              href="/dashboard/profile#upgrade"
+              // In the Arete app the app's own paywall takes over (lib/inApp).
+              onClick={e => { if (openAppSubscription()) e.preventDefault(); }}
+              style={{ display: 'block', marginTop: 6, color: GOLD, textDecoration: 'none', letterSpacing: '0.14em' }}
+            >
               Premium: 50 a day →
             </a>
           )}

@@ -123,6 +123,10 @@ export const SOURCE_COPY: Record<string, PaywallHeaderCopy> = {
     title: 'Everything Premium opens',
     subtitle: 'More counselors, more conversations, and a Cabinet that sees the day you actually lived.',
   },
+  academy_upgrade: {
+    title: 'The whole Academy',
+    subtitle: 'Premium opens the full curriculum, the Practicum, Papers and the Composer. One subscription covers the Academy and the app.',
+  },
 };
 
 // The header for a paywall opened from `src`. Limit sources name the
