@@ -52,6 +52,10 @@ export default function CoursesScreen() {
             router.push(paywallRoute('academy_upgrade'));
             return;
         }
+        if (course.track === 'seminar') {
+            router.push(`/seminars/${course.id}` as any);
+            return;
+        }
         if (!course.native) {
             router.push({ pathname: '/academy', params: { path: `/dashboard/courses/${course.id}` } } as any);
             return;
@@ -129,7 +133,7 @@ export default function CoursesScreen() {
                                                     <Ionicons name="lock-closed" size={10} color={GOLD} />
                                                     <Text style={s.badgeText}>Premium</Text>
                                                 </View>
-                                            ) : !course.native ? (
+                                            ) : !course.native && course.track !== 'seminar' ? (
                                                 <Text style={s.meta}>On the web</Text>
                                             ) : course.openAccess && !catalog.standing.isPremium ? (
                                                 <Text style={s.meta}>Open to everyone</Text>

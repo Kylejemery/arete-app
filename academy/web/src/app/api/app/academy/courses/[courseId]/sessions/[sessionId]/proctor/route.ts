@@ -13,6 +13,8 @@ import {
   type StatusMap,
   type StoredMessage,
 } from '@/lib/app-proctor';
+import { bearerOf, isSeminarCourse, seminarErrorResponse, seminarUnit, type SeminarUnitView } from '@/lib/app-seminar';
+import { seminarAssignedText, seminarProctorContext } from '@/lib/seminar-track';
 import { evaluateDialogue, EvaluatorUnavailable, type Status } from '@/lib/proctor-evaluator';
 import {
   evaluationDue,
@@ -39,6 +41,10 @@ import {
 // `state` is what the web page keeps in memory between turns: the objective
 // to ask about directly, the last one asked about, how many evaluations each
 // open objective has gone without progress, and the turn of the last one.
+//
+// Seminar Track units (sem-NNN) have the web classroom's Proctor: the unit's
+// readings and brief as context (lib/seminar-track.ts), no objectives and no
+// assessment.
 
 export const dynamic = 'force-dynamic';
 export const maxDuration = 120;
@@ -56,19 +62,25 @@ interface ClientState {
   lastEvalTurn?: number;
 }
 
-async function resolve(request: Request, { params }: Params): Promise<
-  { caller: AppCaller; seminar: ProctorSession } | Response
-> {
+type Resolved =
+  | { kind: 'course'; caller: AppCaller; seminar: ProctorSession }
+  | { kind: 'track'; caller: AppCaller; track: SeminarUnitView };
+
+async function resolve(request: Request, { params }: Params): Promise<Resolved | Response> {
   const caller = await appCaller(request);
   const { courseId, sessionId } = await params;
   const n = Number(sessionId);
   if (!Number.isInteger(n) || n < 1) return Response.json({ error: 'No such session.' }, { status: 404 });
+  if (isSeminarCourse(courseId)) {
+    // A Seminar Track unit, read as the web classroom reads it.
+    return { kind: 'track', caller, track: await seminarUnit(bearerOf(request), courseId, n) };
+  }
   if (!canOpenCourse(courseId, caller)) {
     return Response.json({ error: 'This course is part of Arete Premium.', upgrade: true }, { status: 403 });
   }
   const seminar = proctorSession(courseId, n);
   if (!seminar) return Response.json({ error: 'The Proctor for this session is on the Academy site.' }, { status: 404 });
-  return { caller, seminar };
+  return { kind: 'course', caller, seminar };
 }
 
 function objectivesOut(seminar: ProctorSession, status: StatusMap) {
@@ -101,6 +113,18 @@ export async function GET(request: Request, ctx: Params) {
   try {
     const r = await resolve(request, ctx);
     if (r instanceof Response) return r;
+    if (r.kind === 'track') {
+      const { caller, track } = r;
+      const thread = await getOrCreateThread(caller.db, caller.userId, track.course.id, track.unit.unit_number);
+      // The web classroom's Proctor panel: no discussion prompt and no
+      // objective assessment, only the conversation about the readings.
+      return Response.json({
+        proctor: { name: 'The Socratic Proctor', tagline: 'Bring the objection the seminar leaves standing.' },
+        session: { title: track.unit.title, prompt: null, capstone: false },
+        messages: visibleThread(thread).map(m => ({ role: m.role, content: m.content })),
+        objectives: [],
+      }, { headers: NO_STORE });
+    }
     const { caller, seminar } = r;
     const [thread, status] = await Promise.all([
       getOrCreateThread(caller.db, caller.userId, seminar.courseId, seminar.sessionId),
@@ -113,7 +137,7 @@ export async function GET(request: Request, ctx: Params) {
       objectives: objectivesOut(seminar, status),
     }, { headers: NO_STORE });
   } catch (err) {
-    return appError(err);
+    return seminarErrorResponse(err) ?? appError(err);
   }
 }
 
@@ -121,22 +145,91 @@ export async function POST(request: Request, ctx: Params) {
   try {
     const r = await resolve(request, ctx);
     if (r instanceof Response) return r;
-    const { caller, seminar } = r;
     const body = await request.json().catch(() => null) as { message?: unknown; action?: unknown; state?: unknown } | null;
     if (!body) return Response.json({ error: 'Send a message.' }, { status: 400 });
+    if (r.kind === 'track') {
+      if (body.action === 'assess') {
+        return Response.json({ error: 'This seminar has no objectives to assess.' }, { status: 400 });
+      }
+      return sendTrack(r.caller, r.track, body.message);
+    }
+    const { caller, seminar } = r;
     const state = cleanState(body.state);
     if (body.action === 'assess') return assess(caller, seminar, state);
     return send(caller, seminar, state, body.message);
   } catch (err) {
-    return appError(err);
+    return seminarErrorResponse(err) ?? appError(err);
   }
 }
 
-async function send(caller: AppCaller, seminar: ProctorSession, state: ClientState, raw: unknown): Promise<Response> {
+/**
+ * One turn with the Proctor on the Railway seminar endpoint (the web's model
+ * and corpus retrieval). As on the web, the thread is written only once the
+ * exchange succeeded. Returns the reply, or null when there was none.
+ */
+async function askProctor(
+  caller: AppCaller,
+  courseId: string,
+  sessionNumber: number,
+  threadId: string,
+  systemPrompt: string,
+  newMessages: { role: string; content: string }[],
+  userMsg: StoredMessage,
+): Promise<string | null> {
+  let reply: string | undefined;
+  try {
+    const res = await fetch(`${SEMINAR_BACKEND}/api/academy/seminar`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        courseId,
+        agentId: 'socratic-proctor',
+        sessionId: threadId,
+        systemPrompt,
+        userId: caller.userId,
+        sessionNumber,
+        messages: newMessages.map(m => ({ role: m.role, content: m.content })),
+      }),
+    });
+    const data = await res.json().catch(() => ({}));
+    reply = res.ok ? (data.content?.[0]?.text ?? data.response) : undefined;
+  } catch (e) {
+    console.error('[api/app/academy/proctor] seminar', e);
+  }
+  if (!reply) return null;
+  const assistantMsg: StoredMessage = { role: 'assistant', content: reply, timestamp: Date.now() };
+  await appendToThread(caller.db, threadId, [userMsg, assistantMsg]);
+  return reply;
+}
+
+function checkMessage(raw: unknown): string | Response {
   const text = typeof raw === 'string' ? raw.trim() : '';
   if (!text) return Response.json({ error: 'Write something to send.' }, { status: 400 });
   if (text.length > MAX_MESSAGE) return Response.json({ error: 'That message is too long to send.' }, { status: 400 });
   if (!SEMINAR_BACKEND) return Response.json({ error: 'The seminar room is not configured.' }, { status: 503 });
+  return text;
+}
+
+/** A turn in a Seminar Track unit, with the web classroom's prompt. */
+async function sendTrack(caller: AppCaller, track: SeminarUnitView, raw: unknown): Promise<Response> {
+  const text = checkMessage(raw);
+  if (text instanceof Response) return text;
+  const { course, unit, detail } = track;
+  const thread = await getOrCreateThread(caller.db, caller.userId, course.id, unit.unit_number);
+  const userMsg: StoredMessage = { role: 'user', content: text, timestamp: Date.now() };
+  const newMessages = [...visibleThread(thread), userMsg];
+  const systemPrompt = proctorBasePrompt(course.id, seminarAssignedText(course, detail), ACADEMY_TIER[caller.tier]) +
+    '\n\n' + seminarProctorContext(course, unit, detail);
+  const reply = await askProctor(caller, course.id, unit.unit_number, thread.id, systemPrompt, newMessages, userMsg);
+  if (!reply) {
+    return Response.json({ error: 'The Proctor could not answer just now. Send your message again.' }, { status: 502 });
+  }
+  return Response.json({ reply, assessNudge: false, assessDue: false, targetUsed: null }, { headers: NO_STORE });
+}
+
+async function send(caller: AppCaller, seminar: ProctorSession, state: ClientState, raw: unknown): Promise<Response> {
+  const text = checkMessage(raw);
+  if (text instanceof Response) return text;
 
   const [thread, status, practicum] = await Promise.all([
     getOrCreateThread(caller.db, caller.userId, seminar.courseId, seminar.sessionId),
@@ -166,33 +259,10 @@ async function send(caller: AppCaller, seminar: ProctorSession, state: ClientSta
       practicumRecent: practicum,
     }).join('\n\n');
 
-  let reply: string | undefined;
-  try {
-    const res = await fetch(`${SEMINAR_BACKEND}/api/academy/seminar`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        courseId: seminar.courseId,
-        agentId: 'socratic-proctor',
-        sessionId: thread.id,
-        systemPrompt,
-        userId: caller.userId,
-        sessionNumber: seminar.sessionId,
-        messages: newMessages.map(m => ({ role: m.role, content: m.content })),
-      }),
-    });
-    const data = await res.json().catch(() => ({}));
-    reply = res.ok ? (data.content?.[0]?.text ?? data.response) : undefined;
-  } catch (e) {
-    console.error('[api/app/academy/proctor] seminar', e);
-  }
+  const reply = await askProctor(caller, seminar.courseId, seminar.sessionId, thread.id, systemPrompt, newMessages, userMsg);
   if (!reply) {
     return Response.json({ error: 'The Proctor could not answer just now. Send your message again.' }, { status: 502 });
   }
-
-  // As on the web, the thread is written only once the exchange succeeded.
-  const assistantMsg: StoredMessage = { role: 'assistant', content: reply, timestamp: Date.now() };
-  await appendToThread(caller.db, thread.id, [userMsg, assistantMsg]);
 
   const studentTurns = newMessages.filter(m => m.role === 'user').length;
   return Response.json({

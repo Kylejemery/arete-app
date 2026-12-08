@@ -10,6 +10,7 @@ import {
     AcademyError, getAcademyCatalog, getAcademyQuiz, loadQuizDraft, retakeAcademyQuiz, saveQuizDraft,
     submitAcademyQuiz, type AcademyQuiz, type AcademyQuizGrade, type AcademyQuizReveal, type QuizAnswer,
     type QuizVerdict,
+    isSeminarCourse, getAcademySeminar,
 } from '@/lib/academyNative';
 import { BODY, CARD, GOLD, MUTED, Prose, WARM, academy as s } from '@/components/academy/AcademyUI';
 
@@ -60,11 +61,22 @@ export default function QuizScreen() {
     const load = useCallback(async () => {
         setError(null);
         try {
-            const [q, catalog] = await Promise.all([getAcademyQuiz(courseId, sessionId), getAcademyCatalog()]);
-            const course = catalog.courses.find(c => c.id === courseId);
-            setCourseCode(course?.code ?? null);
-            const idx = course ? course.sessions.findIndex(x => x.id === sessionId) : -1;
-            setNextSession(course && idx >= 0 ? course.sessions[idx + 1]?.id ?? null : null);
+            let q: AcademyQuiz;
+            if (isSeminarCourse(courseId)) {
+                // A seminar's units come from the seminar itself, not the catalog.
+                const [quiz, sem] = await Promise.all([getAcademyQuiz(courseId, sessionId), getAcademySeminar(courseId)]);
+                q = quiz;
+                setCourseCode(sem.course.code);
+                const idx = sem.units.findIndex(u => u.number === sessionId);
+                setNextSession(idx >= 0 ? sem.units[idx + 1]?.number ?? null : null);
+            } else {
+                const [quiz, catalog] = await Promise.all([getAcademyQuiz(courseId, sessionId), getAcademyCatalog()]);
+                q = quiz;
+                const course = catalog.courses.find(c => c.id === courseId);
+                setCourseCode(course?.code ?? null);
+                const idx = course ? course.sessions.findIndex(x => x.id === sessionId) : -1;
+                setNextSession(course && idx >= 0 ? course.sessions[idx + 1]?.id ?? null : null);
+            }
             setData(q);
             const blank = q.quiz.questions.map(x => emptyFor(x.type));
             if (q.saved?.answers && q.saved.grading && q.reveal && typeof q.saved.score === 'number') {
@@ -149,6 +161,7 @@ export default function QuizScreen() {
     const gradeOf = (i: number) => graded?.grading.find(g => g.index === i) ?? null;
     const revealOf = (i: number) => graded?.reveal.find(r => r.index === i) ?? null;
     const passed = graded?.status === 'passed';
+    const unitWord = isSeminarCourse(courseId) ? 'Unit' : 'Session';
     const style = data?.quiz.style;
 
     return (
@@ -158,7 +171,7 @@ export default function QuizScreen() {
                     <Ionicons name="chevron-back" size={22} color={GOLD} />
                 </TouchableOpacity>
                 <Text style={s.headerTitle} numberOfLines={1}>
-                    {courseCode ? `${courseCode} · Session ${sessionId} quiz` : `Session ${sessionId} quiz`}
+                    {courseCode ? `${courseCode} · ${unitWord} ${sessionId} quiz` : `${unitWord} ${sessionId} quiz`}
                 </Text>
                 <View style={s.headerButton} />
             </View>
@@ -188,7 +201,7 @@ export default function QuizScreen() {
                                 <Text style={[s.cardTitle, { fontSize: 28, lineHeight: 34 }]}>{graded.score}%</Text>
                                 <Text style={[s.body, { fontSize: 15, lineHeight: 22 }]}>
                                     {passed
-                                        ? nextSession ? `You need ${data.quiz.passMark}% to pass, and session ${nextSession} is now open.` : `You need ${data.quiz.passMark}% to pass.`
+                                        ? nextSession ? `You need ${data.quiz.passMark}% to pass, and ${unitWord.toLowerCase()} ${nextSession} is now open.` : `You need ${data.quiz.passMark}% to pass.`
                                         : `You need ${data.quiz.passMark}% to pass. Review the feedback below, then take it again.`}
                                 </Text>
                                 {best && best.score > graded.score && (
@@ -199,9 +212,9 @@ export default function QuizScreen() {
                                     {passed && nextSession ? (
                                         <TouchableOpacity
                                             style={[s.primaryButton, { flex: 1 }]}
-                                            onPress={() => router.replace(`/courses/${courseId}/${nextSession}` as any)}
+                                            onPress={() => router.replace((isSeminarCourse(courseId) ? `/seminars/${courseId}/${nextSession}` : `/courses/${courseId}/${nextSession}`) as any)}
                                         >
-                                            <Text style={s.primaryButtonText}>Go to session {nextSession}</Text>
+                                            <Text style={s.primaryButtonText}>Go to {unitWord.toLowerCase()} {nextSession}</Text>
                                         </TouchableOpacity>
                                     ) : null}
                                     {(!passed || style === 'drill') && (
@@ -219,10 +232,10 @@ export default function QuizScreen() {
                             </View>
                         ) : (
                             <View style={{ marginBottom: 20, gap: 6 }}>
-                                <Text style={s.kicker}>Session quiz</Text>
+                                <Text style={s.kicker}>{unitWord} quiz</Text>
                                 <Text style={[s.body, { fontSize: 15, lineHeight: 22, color: '#bbb' }]}>
                                     {hasWritten
-                                        ? `Answer every question, then submit. The Proctor grades your written answers against the course material. ${data.quiz.passMark}% or better passes and opens the next session.`
+                                        ? `Answer every question, then submit. The Proctor grades your written answers against the course material. ${data.quiz.passMark}% or better passes and opens the next ${unitWord.toLowerCase()}.`
                                         : `Answer every question, then submit. ${data.quiz.passMark}% or better passes.`}
                                 </Text>
                                 {best && (

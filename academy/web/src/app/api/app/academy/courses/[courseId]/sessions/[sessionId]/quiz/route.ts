@@ -9,6 +9,7 @@ import {
   sessionQuiz,
   type SessionQuiz,
 } from '@/lib/app-quiz';
+import { bearerOf, isSeminarCourse, seminarErrorResponse, seminarQuiz, seminarUnit } from '@/lib/app-seminar';
 import { gradeOpenAnswers, GradingError } from '@/lib/proctor-grading';
 import type { GradeResult } from '@/lib/quiz-scoring';
 
@@ -16,6 +17,8 @@ import type { GradeResult } from '@/lib/quiz-scoring';
 // for the Arete app's native quiz screen. Bearer-authenticated (see
 // lib/app-academy-auth.ts); session_progress is read and written as the
 // member, under row-level security, exactly as the web quiz writes it.
+// Seminar Track units (sem-NNN) take their questions from the Railway
+// server, as the web classroom's StudentQuiz does.
 //
 //   GET     the questions (no answers) and the saved attempt. A graded
 //           Proctor attempt also returns its grading and what it reveals.
@@ -47,10 +50,17 @@ async function resolve(request: Request, { params }: Params): Promise<
   const { courseId, sessionId } = await params;
   const n = Number(sessionId);
   if (!Number.isInteger(n) || n < 1) return Response.json({ error: 'No such session.' }, { status: 404 });
-  if (!canOpenCourse(courseId, caller)) {
-    return Response.json({ error: 'This course is part of Arete Premium.', upgrade: true }, { status: 403 });
+  let quiz: SessionQuiz | null;
+  if (isSeminarCourse(courseId)) {
+    // A Seminar Track unit: its approved questions, as the server shows them
+    // to this member (published, within their standing).
+    quiz = seminarQuiz(courseId, (await seminarUnit(bearerOf(request), courseId, n)).detail.questions);
+  } else {
+    if (!canOpenCourse(courseId, caller)) {
+      return Response.json({ error: 'This course is part of Arete Premium.', upgrade: true }, { status: 403 });
+    }
+    quiz = sessionQuiz(courseId, n);
   }
-  const quiz = sessionQuiz(courseId, n);
   if (!quiz) return Response.json({ error: 'This session has no quiz.' }, { status: 404 });
   return { caller, courseId, n, quiz };
 }
@@ -100,7 +110,7 @@ export async function GET(request: Request, ctx: Params) {
       { headers: NO_STORE },
     );
   } catch (err) {
-    return appError(err);
+    return seminarErrorResponse(err) ?? appError(err);
   }
 }
 
@@ -187,7 +197,7 @@ export async function POST(request: Request, ctx: Params) {
       { headers: NO_STORE },
     );
   } catch (err) {
-    return appError(err);
+    return seminarErrorResponse(err) ?? appError(err);
   }
 }
 
@@ -217,6 +227,6 @@ export async function DELETE(request: Request, ctx: Params) {
     if (error) throw error;
     return Response.json({ ok: true }, { headers: NO_STORE });
   } catch (err) {
-    return appError(err);
+    return seminarErrorResponse(err) ?? appError(err);
   }
 }
