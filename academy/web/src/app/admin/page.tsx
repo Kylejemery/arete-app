@@ -109,6 +109,14 @@ function timeAgo(iso: string | null): string {
 
 type Metric = { label: string; value: React.ReactNode }
 
+type CostsSummary = {
+  members: { paying: number; mrr: number }
+  missing: string[]
+  economics: { totalCost: number; breakEvenMembers: number; shortfall: number; margin: number }
+}
+
+const usd0 = (n: number) => n.toLocaleString('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 })
+
 function AgentCard({
   icon, name, status, statusKind, metrics, footer, href, action,
 }: {
@@ -331,6 +339,15 @@ export default function AdminOverviewPage() {
 
   useEffect(() => { load() }, [load])
 
+  // Costs card: running cost against paying members, from /admin/costs.
+  const [costs, setCosts] = useState<CostsSummary | null>(null)
+  useEffect(() => {
+    fetch('/api/admin/costs', { cache: 'no-store' })
+      .then(r => (r.ok ? r.json() : null))
+      .then(j => setCosts(j))
+      .catch(() => setCosts(null))
+  }, [])
+
   // Run the Consolidation Agent from the dashboard: fires the Railway run
   // (202 immediately), then refreshes the overview so new pending-review
   // counts and the fresh morning report show up.
@@ -367,6 +384,22 @@ export default function AdminOverviewPage() {
 
       {data && (
         <div className={styles.agentGrid}>
+          <AgentCard
+            icon="💵"
+            name="Costs"
+            status={!costs ? 'no data' : costs.economics.margin >= 0 ? 'covered' : `${usd0(-costs.economics.margin)}/mo short`}
+            statusKind={!costs ? 'idle' : costs.economics.margin >= 0 ? 'ok' : 'warn'}
+            metrics={[
+              { label: 'Monthly cost', value: costs ? usd0(costs.economics.totalCost) : '—' },
+              { label: 'Paying', value: costs?.members.paying ?? '—' },
+              { label: 'Break-even', value: costs?.economics.breakEvenMembers ?? '—' },
+            ]}
+            footer={!costs ? 'Running cost against paying members'
+              : costs.missing.length ? `MRR ${usd0(costs.members.mrr)} · ${costs.missing.length} costs not entered`
+              : `MRR ${usd0(costs.members.mrr)}`}
+            href="/admin/costs"
+          />
+
           <AgentCard
             icon="📚"
             name="RAG Corpus"
