@@ -1,4 +1,7 @@
+import { useState } from 'react';
 import { StyleSheet, Text, type StyleProp, type TextStyle } from 'react-native';
+
+import { TermSheet } from './TermSheet';
 
 // Shared look for the native Academy screens (app/courses/*): the app's ink
 // and gold, flat #16213e cards with gold hairlines, kickers in tracked gold
@@ -12,27 +15,42 @@ export const WARM = '#e0d5b5';
 export const BODY = '#e0e0e0';
 export const MUTED = '#888';
 
-// The Academy marks a lexicon term as {{id|shown text}}. Phase one shows the
-// text in gold; definitions come with the native Lexicon.
+// The Academy marks a lexicon term as {{id|shown text}}. The text shows in
+// gold, and a tap opens its definition from the Lexicon (TermSheet).
 const TERM = /\{\{([^|}]+)\|([^}]+)\}\}/g;
 
 export function Prose({ text, style }: { text: string; style?: StyleProp<TextStyle> }) {
-  const out: (string | { term: string; key: number })[] = [];
+  const [open, setOpen] = useState<{ id: string; shown: string } | null>(null);
+  const out: (string | { id: string; term: string; key: number })[] = [];
   let last = 0;
   let m: RegExpExecArray | null;
   TERM.lastIndex = 0;
   while ((m = TERM.exec(text)) !== null) {
     if (m.index > last) out.push(text.slice(last, m.index));
-    out.push({ term: m[2], key: m.index });
+    out.push({ id: m[1].trim(), term: m[2], key: m.index });
     last = TERM.lastIndex;
   }
   if (last < text.length) out.push(text.slice(last));
   return (
-    <Text style={[academy.body, style]}>
-      {out.map((seg, i) =>
-        typeof seg === 'string' ? seg : <Text key={`t${seg.key}-${i}`} style={academy.term}>{seg.term}</Text>
-      )}
-    </Text>
+    <>
+      <Text style={[academy.body, style]}>
+        {out.map((seg, i) =>
+          typeof seg === 'string' ? seg : (
+            <Text
+              key={`t${seg.key}-${i}`}
+              style={[academy.term, academy.termTappable]}
+              onPress={() => setOpen({ id: seg.id, shown: seg.term })}
+              accessibilityRole="button"
+              accessibilityHint="Opens the definition"
+              suppressHighlighting
+            >
+              {seg.term}
+            </Text>
+          )
+        )}
+      </Text>
+      {open ? <TermSheet termId={open.id} shown={open.shown} onClose={() => setOpen(null)} /> : null}
+    </>
   );
 }
 
@@ -77,6 +95,7 @@ export const academy = StyleSheet.create({
   meta: { color: MUTED, fontSize: 12 },
   body: { color: BODY, fontSize: 16, lineHeight: 25 },
   term: { color: GOLD },
+  termTappable: { textDecorationLine: 'underline', textDecorationStyle: 'dotted', textDecorationColor: '#c9a84c88' },
   link: { color: GOLD, fontSize: 14, fontWeight: '600' },
   badge: {
     flexDirection: 'row',
