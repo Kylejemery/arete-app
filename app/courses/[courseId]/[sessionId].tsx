@@ -62,7 +62,7 @@ export default function LessonScreen() {
     }, [courseId, sessionId]);
 
     useEffect(() => { setLesson(null); setError(null); setShown({}); }, [courseId, sessionId]);
-    // Re-read on return: the quiz is taken on the web page and may open the next session.
+    // Re-read on return: a passed quiz opens the next session.
     useFocusEffect(useCallback(() => { load(); }, [load]));
 
     const idx = course ? course.sessions.findIndex(x => x.id === sessionId) : -1;
@@ -255,16 +255,14 @@ export default function LessonScreen() {
 
                     <View style={{ marginTop: 28, gap: 10 }}>
                         {lesson.quiz.count > 0 && (
-                            <TouchableOpacity style={s.primaryButton} onPress={openOnWeb}>
-                                <Text style={s.primaryButtonText}>{passed ? 'Retake the quiz' : 'Take the quiz'}</Text>
+                            <TouchableOpacity style={s.primaryButton} onPress={() => router.push(`/courses/${courseId}/quiz/${sessionId}` as any)}>
+                                <Text style={s.primaryButtonText}>{passed ? 'Review the quiz' : 'Take the quiz'}</Text>
                             </TouchableOpacity>
                         )}
                         <TouchableOpacity style={s.secondaryButton} onPress={openOnWeb}>
                             <Text style={s.secondaryButtonText}>Discuss with the Proctor</Text>
                         </TouchableOpacity>
-                        {lesson.quiz.count > 0 && (
-                            <Text style={[s.meta, { textAlign: 'center' }]}>The quiz and the Proctor open on the Academy page for this session.</Text>
-                        )}
+                        <Text style={[s.meta, { textAlign: 'center' }]}>The Proctor opens on the Academy page for this session.</Text>
                     </View>
 
                     <View style={[s.row, { marginTop: 28 }]}>

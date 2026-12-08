@@ -72,13 +72,19 @@ export class AcademyError extends Error {
   }
 }
 
-async function academyGet<T>(path: string): Promise<T> {
+async function academyRequest<T>(path: string, init?: { method: 'POST' | 'DELETE'; body?: unknown }): Promise<T> {
   const { data: { session } } = await supabase.auth.getSession();
   if (!session?.access_token) throw new AcademyError('Sign in to open the Academy.', 401);
   let res: Response;
   try {
     res = await fetch(`${ACADEMY_ORIGIN}/api/app/academy${path}`, {
-      headers: { Authorization: `Bearer ${session.access_token}`, Accept: 'application/json' },
+      method: init?.method ?? 'GET',
+      headers: {
+        Authorization: `Bearer ${session.access_token}`,
+        Accept: 'application/json',
+        ...(init?.body !== undefined ? { 'Content-Type': 'application/json' } : {}),
+      },
+      body: init?.body !== undefined ? JSON.stringify(init.body) : undefined,
     });
   } catch {
     throw new AcademyError('The Academy could not be reached. Check your connection.', 0);
@@ -93,6 +99,8 @@ async function academyGet<T>(path: string): Promise<T> {
   }
   return body as T;
 }
+
+const academyGet = <T,>(path: string) => academyRequest<T>(path);
 
 // The catalog changes only with a site deploy, so one copy per app session
 // is enough; a pull to refresh asks again.
@@ -119,6 +127,78 @@ export async function getAcademyLesson(courseId: string, sessionId: number): Pro
   );
   lessonCache.set(key, lesson);
   return lesson;
+}
+
+// ─── Quizzes ─────────────────────────────────────────────────────────────────
+// The session quiz is graded on the Academy site (route .../quiz, shaped by
+// academy/web/src/lib/app-quiz.ts): choice questions there, written answers
+// by the Proctor. Answers reach the app only once an attempt is graded.
+
+export type QuizAnswer = string | number | number[] | null;
+export type QuizVerdict = 'correct' | 'partial' | 'incorrect';
+
+export interface AcademyQuizQuestion { type: 'open' | 'mc' | 'msq'; question: string; options: string[] }
+export interface AcademyQuizGrade { index: number; verdict: QuizVerdict; feedback: string }
+export interface AcademyQuizReveal { index: number; correct: number[]; answer: string | null }
+
+export interface AcademyQuiz {
+  quiz: { style: 'proctor' | 'drill'; passMark: number; questions: AcademyQuizQuestion[] };
+  saved: {
+    status: string;
+    score: number | null;
+    answers: QuizAnswer[] | null;
+    grading: AcademyQuizGrade[] | null;
+    adminNotes: string | null;
+  } | null;
+  reveal: AcademyQuizReveal[] | null;
+}
+
+export interface AcademyQuizResult {
+  attempt: { status: 'passed' | 'failed'; score: number; grading: AcademyQuizGrade[] };
+  best: { status: string; score: number };
+  reveal: AcademyQuizReveal[];
+}
+
+const quizPath = (courseId: string, sessionId: number) =>
+  `/courses/${encodeURIComponent(courseId)}/sessions/${sessionId}/quiz`;
+
+export function getAcademyQuiz(courseId: string, sessionId: number): Promise<AcademyQuiz> {
+  return academyGet<AcademyQuiz>(quizPath(courseId, sessionId));
+}
+
+export function submitAcademyQuiz(courseId: string, sessionId: number, answers: QuizAnswer[]): Promise<AcademyQuizResult> {
+  return academyRequest<AcademyQuizResult>(quizPath(courseId, sessionId), { method: 'POST', body: { answers } });
+}
+
+/** Clears a graded Proctor attempt so it can be taken again (the web Retake). */
+export function retakeAcademyQuiz(courseId: string, sessionId: number): Promise<{ ok: true }> {
+  return academyRequest<{ ok: true }>(quizPath(courseId, sessionId), { method: 'DELETE' });
+}
+
+// A quiz in progress, kept on this device like the web quiz's draft.
+const draftKey = (userId: string, courseId: string, sessionId: number) =>
+  `academy:native:quiz-draft:${userId}:${courseId}:${sessionId}`;
+
+export async function loadQuizDraft(courseId: string, sessionId: number, count: number): Promise<QuizAnswer[] | null> {
+  const { data: { session } } = await supabase.auth.getSession();
+  if (!session?.user) return null;
+  try {
+    const raw = await AsyncStorage.getItem(draftKey(session.user.id, courseId, sessionId));
+    const parsed: unknown = raw ? JSON.parse(raw) : null;
+    return Array.isArray(parsed) && parsed.length === count ? (parsed as QuizAnswer[]) : null;
+  } catch {
+    return null;
+  }
+}
+
+export async function saveQuizDraft(courseId: string, sessionId: number, answers: QuizAnswer[] | null): Promise<void> {
+  const { data: { session } } = await supabase.auth.getSession();
+  if (!session?.user) return;
+  const key = draftKey(session.user.id, courseId, sessionId);
+  try {
+    if (answers) await AsyncStorage.setItem(key, JSON.stringify(answers));
+    else await AsyncStorage.removeItem(key);
+  } catch {}
 }
 
 // ─── Progress ────────────────────────────────────────────────────────────────
