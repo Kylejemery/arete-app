@@ -127,9 +127,24 @@ ${catalogBlock(catalog)}`;
   return { draft, abridged, source_chars: total };
 }
 
+// The draft as the no dash rule sees it. A corpus reading's section_labels
+// are copied exactly from rag_corpus, where many labels are ranges written
+// with an en dash ("1.1\u20131.2"), so they are keys, not prose, and are left
+// out of the check. Everything written for students is still checked, and
+// approval writes no dash into a locator (see resolveReadings).
+function dashCheckView(draft) {
+  if (!draft || !Array.isArray(draft.units)) return draft;
+  return {
+    ...draft,
+    units: draft.units.map(u => (u && Array.isArray(u.readings)
+      ? { ...u, readings: u.readings.map(r => { if (!r || typeof r !== 'object') return r; const { section_labels, ...rest } = r; return rest; }) }
+      : u)),
+  };
+}
+
 // Structural problems in a (possibly hand edited) draft, before approval.
 function validateSyllabus(draft) {
-  const problems = [...findDashes(draft, 'syllabus').map(p => p.detail)];
+  const problems = [...findDashes(dashCheckView(draft), 'syllabus').map(p => p.detail)];
   const units = Array.isArray(draft?.units) ? draft.units : [];
   if (units.length < UNITS.min || units.length > UNITS.max) problems.push(`${units.length} units; a syllabus has ${UNITS.min} to ${UNITS.max}`);
   units.forEach((u, i) => {
@@ -208,9 +223,9 @@ async function resolveReadings(supabase, course, draft, search) {
       if (!chunks.length) { problems.push(`${at}: nothing found`); continue; }
       chunks.sort((a, b) => a.chunk_index - b.chunk_index);
       const layer = chunks[0].text_type;
-      const locator = r.section_labels?.length
+      const locator = (r.section_labels?.length
         ? (r.section_labels.length === 1 ? r.section_labels[0] : `${r.section_labels[0]} to ${r.section_labels[r.section_labels.length - 1]}`)
-        : (r.locator || r.search);
+        : (r.locator || r.search)).replace(/[\u2013\u2014]/g, '-');
       unitRows.push({ ...base, locator, access: FULL_TEXT_TYPES.has(layer) ? 'full_text_corpus' : 'own_copy', rag_chunk_ids: chunks.map(c => c.id) });
     }
     rows.push(unitRows);
@@ -278,6 +293,6 @@ async function publishCourse(supabase, courseId) {
 
 module.exports = {
   SYLLABUS_MODEL, UNITS, SEARCH_CHUNKS,
-  loadIndexedSources, proposeSyllabus, validateSyllabus, summaryCoversLaw, resolveReadings,
+  loadIndexedSources, proposeSyllabus, validateSyllabus, dashCheckView, summaryCoversLaw, resolveReadings,
   approveSyllabus, publishUnit, publishCourse,
 };

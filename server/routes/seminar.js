@@ -154,7 +154,8 @@ router.patch('/api/admin/seminar/courses/:id', handle(async (req, res) => {
       ...(req.body.notes !== undefined ? { notes: String(req.body.notes) } : {}),
     };
   }
-  if (dashRefusal(res, patch, 'course')) return;
+  const checked = patch.syllabus_draft ? { ...patch, syllabus_draft: { ...patch.syllabus_draft, proposal: syllabus.dashCheckView(patch.syllabus_draft.proposal) } } : patch;
+  if (dashRefusal(res, checked, 'course')) return;
   const course = await must(db().from('seminar_courses').update(patch).eq('id', req.params.id).select().single(), 'update course');
   const problems = course.syllabus_draft?.proposal ? syllabus.validateSyllabus(course.syllabus_draft.proposal) : [];
   res.json({ ok: true, course, problems });

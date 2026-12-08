@@ -92,6 +92,34 @@ test('syllabus: validation catches unit counts, numbering, missing parts and das
   assert.ok(p.some(x => /needs section_labels or a search phrase/.test(x)));
 });
 
+test('syllabus: a corpus section label may hold an en dash; prose may not', () => {
+  const d = proposal();
+  d.units[1].readings[1] = { ...epictetus, section_labels: ['1–2'] };
+  assert.deepEqual(S.validateSyllabus(d), [], 'labels are copied exactly from the corpus');
+  d.units[1].readings[1].reading_guide = 'Up to us – or not';
+  assert.ok(S.validateSyllabus(d).some(x => /dash in syllabus\.units\[1\]\.readings\[1\]\.reading_guide/.test(x)));
+});
+
+test('approve: a locator built from en dash labels carries a hyphen instead', async () => {
+  const t = tables(); const db = fakeDb(t, rpcs);
+  t.rag_corpus.push({ id: 'e2', author: 'Epictetus', work: 'Enchiridion', section_label: '1–2', chunk_index: 1, text_type: 'primary', deprecated: false });
+  const d = proposal();
+  d.units[1].readings[1] = { ...epictetus, section_labels: ['1', '1–2'] };
+  t.seminar_courses[0].syllabus_draft = { proposal: d };
+  const out = await S.approveSyllabus(db, 'sem-801', { search });
+  assert.equal(out.ok, true, JSON.stringify(out.problems));
+  const r = t.seminar_readings.filter(x => x.unit_id === t.seminar_units[1].id);
+  assert.equal(r[1].locator, '1 to 1-2');
+  assert.deepEqual(r[1].rag_chunk_ids, ['e1', 'e2']);
+});
+
+test('drafts: the SEM 801 proposal passes validation and places each of the 48 laws once', () => {
+  const draft = require('../seminar/drafts/sem-801.json');
+  assert.deepEqual(S.validateSyllabus(draft), []);
+  const laws = draft.units.flatMap(u => u.readings).map(r => (String(r.section_key || '').match(/^law-(\d+)$/) || [])[1]).filter(Boolean).map(Number);
+  assert.deepEqual([...laws].sort((a, b) => a - b), Array.from({ length: 48 }, (_, i) => i + 1));
+});
+
 test('syllabus: Greene summary chunks are matched to a law by their law range', () => {
   assert.ok(S.summaryCoversLaw('Laws 13-16 (Self-Interest, Spying, Crushing Enemies, Absence), pp. 1-8', 15));
   assert.ok(!S.summaryCoversLaw('Laws 13-16 (...), pp. 1-8', 17));
