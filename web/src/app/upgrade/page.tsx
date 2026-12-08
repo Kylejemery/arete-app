@@ -62,7 +62,12 @@ function UpgradeContent() {
   // the same copy the mobile paywall shows for this source.
   const headerCopy = headerCopyForSource(srcParam, searchParams.get('counselor'));
   const { tier, isPremium, loading } = useSubscription();
-  const { isTeen } = useAgeStatus();
+  const { status: ageStatus, isTeen } = useAgeStatus();
+  // One-tap checkout from the phone paywall: ?plan= names the plan already
+  // chosen in the app, and the page opens Stripe for it at once instead of
+  // asking again. Only a known plan key counts.
+  const planParam = searchParams.get('plan');
+  const autoPlan: PlanKey | null = PLANS.some(p => p.key === planParam) ? (planParam as PlanKey) : null;
   const [busyPlan, setBusyPlan] = useState<PlanKey | 'portal' | null>(null);
   const [error, setError] = useState<string | null>(null);
   // Activation 7.1: after checkout, back to the conversation the daily limit
@@ -117,10 +122,11 @@ function UpgradeContent() {
     return () => { cancelled = true; };
   }, [isPremium]);
 
-  const startCheckout = async (plan: PlanKey) => {
+  const startCheckout = async (plan: PlanKey, surface: 'upgrade_page' | 'mobile_one_tap' = 'upgrade_page') => {
     setError(null);
     setBusyPlan(plan);
-    logEvent('paywall_plan_tapped', { plan, source, surface: 'upgrade_page' });
+    // A one-tap arrival already logged its plan tap on the phone paywall.
+    if (surface === 'upgrade_page') logEvent('paywall_plan_tapped', { plan, source, surface });
     try {
       // source rides into the Stripe session and subscription metadata, so
       // the trial can be traced back to the gate that produced it (R11).
@@ -132,13 +138,38 @@ function UpgradeContent() {
       const data = await res.json();
       if (!res.ok || !data.url) throw new Error(data.error ?? 'Checkout failed');
       // Awaited: the full page navigation to Stripe would cancel a pending insert.
-      await logEventNow('checkout_opened', { plan, source, surface: 'upgrade_page' });
+      await logEventNow('checkout_opened', { plan, source, surface });
       window.location.assign(data.url);
     } catch (e) {
       setError(e instanceof Error ? e.message : 'Checkout failed. Please try again.');
       setBusyPlan(null);
     }
   };
+
+  // One-tap arrival: open Stripe once, for a free member who is signed in and
+  // not a teen (age status must have loaded, so a teen never reaches
+  // checkout while it is still unknown). Not on a return from Stripe, so a
+  // cancelled checkout lands on the plans rather than reopening Stripe. If it
+  // fails, the page shows the plans and the error, as for any checkout.
+  const autoStartedRef = useRef(false);
+  const [autoOpening, setAutoOpening] = useState<PlanKey | null>(null);
+  useEffect(() => {
+    if (!autoPlan || status || loading || isPremium || !ageStatus || isTeen || autoStartedRef.current) return;
+    autoStartedRef.current = true;
+    setAutoOpening(autoPlan);
+    // Drop ?plan= from this history entry, so Back from Stripe lands on the
+    // plans instead of opening checkout again.
+    try {
+      const url = new URL(window.location.href);
+      url.searchParams.delete('plan');
+      window.history.replaceState(window.history.state, '', url.toString());
+    } catch { /* best effort */ }
+    // On success the page navigates to Stripe; on failure startCheckout sets
+    // the error, which ends the "Opening checkout" screen below.
+    void startCheckout(autoPlan, 'mobile_one_tap');
+    // startCheckout is recreated every render; the ref makes this run once.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [autoPlan, status, loading, isPremium, ageStatus, isTeen]);
 
   const openPortal = async () => {
     setError(null);
@@ -171,6 +202,16 @@ function UpgradeContent() {
           <p className="text-arete-muted mb-6">This part of Arete isn&apos;t part of your account. Everything in your Cabinet is here for you.</p>
           <Link href="/cabinet" className="text-arete-gold underline">Go to your Cabinet</Link>
         </div>
+      </div>
+    );
+  }
+
+  // One-tap arrival on its way to Stripe: say so rather than flash the plans.
+  if (autoOpening && !error) {
+    const planName = PLANS.find(p => p.key === autoOpening)?.name ?? 'your plan';
+    return (
+      <div className="min-h-screen bg-arete-bg flex items-center justify-center p-6">
+        <p className="text-arete-muted text-center">Opening checkout for {planName}…</p>
       </div>
     );
   }
