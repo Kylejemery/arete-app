@@ -11,6 +11,7 @@ import YesterdayCard from '../../components/YesterdayCard';
 import { fetchFollowup, isYesterdayAnswered, localDate, markYesterdayCardSeenToday, type YesterdayCard as YesterdayCardData } from '@/lib/yesterday';
 import WhatsNewModal from '../../components/WhatsNewModal';
 import YourPractices from '../../components/YourPractices';
+import AcademyCard from '../../components/AcademyCard';
 import { getUserSettings, getTodayCheckin, getRandomCabinetQuote, checkAndResetStreakIfMissed, upsertUserSettings, getKnowThyselfComplete } from '@/lib/db';
 import { useSubscription } from '@/lib/useSubscription';
 import { normalizeCounselorId } from '../../services/threadService';
@@ -392,6 +393,9 @@ export default function HomeScreen() {
           </TouchableOpacity>
         );
       })()}
+
+      {/* The Academy: courses, or the page the student was last on */}
+      <AcademyCard />
 
       {/* Your practices (run C): below everything else; nothing when none are on. */}
       <YourPractices />

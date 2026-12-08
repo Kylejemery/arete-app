@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { useEntitlement } from '@/lib/entitlement';
+import { openAppSubscription, useInApp } from '@/lib/inApp';
 import { Card, CardLabel } from '@/components/ui/Card';
 
 // What the free standing includes, so the locked card can say precisely what
@@ -29,6 +30,7 @@ interface PremiumGateProps {
  */
 export function PremiumGate({ feature, description, children }: PremiumGateProps) {
   const { isPremium, isAdmin, loading } = useEntitlement();
+  const inApp = useInApp();
 
   if (loading) {
     return (
@@ -56,15 +58,28 @@ export function PremiumGate({ feature, description, children }: PremiumGateProps
             <li key={line} className="flex gap-2"><span className="text-academy-gold">✓</span><span>{line}</span></li>
           ))}
         </ul>
-        <Link
-          href="/dashboard/profile#upgrade"
-          className="inline-block bg-academy-gold text-academy-bg font-semibold rounded-lg px-5 py-2.5 text-sm hover:opacity-90 transition-opacity"
-        >
-          Upgrade to Premium
-        </Link>
-        <p className="text-academy-muted text-xs mt-3 italic">
-          New members start with a 7-day free trial. Cancel anytime.
-        </p>
+        {inApp ? (
+          // In the Arete app the app's own paywall takes over (see lib/inApp).
+          <button
+            type="button"
+            onClick={() => openAppSubscription()}
+            className="inline-block bg-academy-gold text-academy-bg font-semibold rounded-lg px-5 py-2.5 text-sm hover:opacity-90 transition-opacity"
+          >
+            Upgrade to Premium
+          </button>
+        ) : (
+          <>
+            <Link
+              href="/dashboard/profile#upgrade"
+              className="inline-block bg-academy-gold text-academy-bg font-semibold rounded-lg px-5 py-2.5 text-sm hover:opacity-90 transition-opacity"
+            >
+              Upgrade to Premium
+            </Link>
+            <p className="text-academy-muted text-xs mt-3 italic">
+              New members start with a 7-day free trial. Cancel anytime.
+            </p>
+          </>
+        )}
       </Card>
     </div>
   );

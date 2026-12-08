@@ -1,9 +1,27 @@
 import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { ActivityIndicator, SafeAreaView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
-import { WebView } from 'react-native-webview';
-import { signedInUrl } from '@/lib/webHandoff';
+import { WebView, type WebViewMessageEvent, type WebViewNavigation } from 'react-native-webview';
+import type { ShouldStartLoadRequest } from 'react-native-webview/lib/WebViewTypes';
+import { ACADEMY_ORIGIN, getAcademyPlace, placeFromUrl, saveAcademyPlace } from '@/lib/academyResume';
+import { paywallRoute } from '@/lib/paywall';
+import { refreshTier, useSubscription } from '@/lib/useSubscription';
+import { openWebSignedIn, signedInUrl } from '@/lib/webHandoff';
+
+// Tells the Academy it is inside the app (academy/web/src/lib/inApp.ts reads
+// it). Keep the two identical.
+const IN_APP_UA_MARK = 'AreteApp';
+
+// Stripe's hosted checkout and billing portal never open inside the app:
+// purchases here follow App Review Guideline 3.1.1, and the app's paywall
+// decides by storefront what it may show. The Academy hides its own Stripe
+// buttons in the app; this catches anything that still navigates there.
+const STRIPE_HOSTS = new Set(['checkout.stripe.com', 'billing.stripe.com']);
+
+function hostOf(url: string): string | null {
+    try { return new URL(url).host; } catch { return null; }
+}
 
 /**
  * The Academy, inside the app: a WebView over academy.pursuearete.com with
@@ -11,6 +29,10 @@ import { signedInUrl } from '@/lib/webHandoff';
  * load goes through a one-time sign-in link (lib/webHandoff) and the student
  * lands on the dashboard already signed in; sharedCookiesEnabled keeps that
  * web session across visits. In-page history gets its own back button.
+ *
+ * It reopens on the last Academy page the student was on (lib/academyResume),
+ * and every upgrade or manage-subscription control in the Academy hands off
+ * to the app's own paywall or subscription page instead of Stripe.
  */
 export default function AcademyScreen() {
     const router = useRouter();
@@ -18,12 +40,51 @@ export default function AcademyScreen() {
     const [loading, setLoading] = useState(true);
     const [canGoBack, setCanGoBack] = useState(false);
     const [startUrl, setStartUrl] = useState<string | null>(null);
+    const { tier } = useSubscription();
 
     useEffect(() => {
         let cancelled = false;
-        signedInUrl('academy', '/dashboard').then(url => { if (!cancelled) setStartUrl(url); });
+        (async () => {
+            const place = await getAcademyPlace();
+            const url = await signedInUrl('academy', place?.path ?? '/dashboard');
+            if (!cancelled) setStartUrl(url);
+        })();
         return () => { cancelled = true; };
     }, []);
+
+    // Free members see the app's paywall; paid members manage their plan the
+    // way Settings does, on the web.
+    const openSubscription = useCallback(() => {
+        if (tier === 'free') {
+            router.push(paywallRoute('academy_upgrade'));
+        } else {
+            openWebSignedIn('/upgrade').finally(() => { refreshTier(); });
+        }
+    }, [router, tier]);
+
+    const onNavigationStateChange = useCallback((nav: WebViewNavigation) => {
+        setCanGoBack(nav.canGoBack);
+        if (nav.loading) return;
+        const place = placeFromUrl(nav.url);
+        if (place) saveAcademyPlace(place);
+    }, []);
+
+    const onMessage = useCallback((event: WebViewMessageEvent) => {
+        // Only the Academy's own pages may ask for anything.
+        if (!event.nativeEvent.url?.startsWith(`${ACADEMY_ORIGIN}/`)) return;
+        let message: { type?: unknown } | null = null;
+        try { message = JSON.parse(event.nativeEvent.data); } catch { return; }
+        if (message?.type === 'open-subscription') openSubscription();
+    }, [openSubscription]);
+
+    const onShouldStartLoadWithRequest = useCallback((req: ShouldStartLoadRequest) => {
+        const host = hostOf(req.url);
+        if (host && STRIPE_HOSTS.has(host)) {
+            openSubscription();
+            return false;
+        }
+        return true;
+    }, [openSubscription]);
 
     return (
         <SafeAreaView style={styles.container}>
@@ -50,9 +111,12 @@ export default function AcademyScreen() {
                 source={{ uri: startUrl }}
                 style={styles.web}
                 sharedCookiesEnabled
+                applicationNameForUserAgent={IN_APP_UA_MARK}
+                onMessage={onMessage}
+                onShouldStartLoadWithRequest={onShouldStartLoadWithRequest}
                 onLoadStart={() => setLoading(true)}
                 onLoadEnd={() => setLoading(false)}
-                onNavigationStateChange={nav => setCanGoBack(nav.canGoBack)}
+                onNavigationStateChange={onNavigationStateChange}
                 allowsBackForwardNavigationGestures
                 startInLoadingState
                 renderLoading={() => (
