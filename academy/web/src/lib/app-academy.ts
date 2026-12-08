@@ -202,7 +202,7 @@ function phil701Session1(): AppLesson {
 }
 
 // PHIL 702, 703, 704, 706, 707 and 801 share the Phil702Session shape.
-const PHIL_702_SHAPE: Record<string, { sessions: ReadonlyArray<Phil702Session>; reading: Record<number, ReadingItem[]> }> = {
+export const PHIL_702_SHAPE: Record<string, { sessions: ReadonlyArray<Phil702Session>; reading: Record<number, ReadingItem[]> }> = {
   'phil-702': { sessions: PHIL_702_SESSIONS, reading: PHIL702_READING },
   'phil-703': { sessions: PHIL_703_SESSIONS, reading: PHIL703_READING },
   'phil-704': { sessions: PHIL_704_SESSIONS, reading: PHIL704_READING },
@@ -211,7 +211,7 @@ const PHIL_702_SHAPE: Record<string, { sessions: ReadonlyArray<Phil702Session>; 
   'phil-801': { sessions: PHIL_801_SESSIONS, reading: PHIL801_READING },
 };
 
-const LANGUAGE_SESSIONS: Record<string, ReadonlyArray<LanguageSession | LatinSession>> = {
+export const LANGUAGE_SESSIONS: Record<string, ReadonlyArray<LanguageSession | LatinSession>> = {
   'grek-101': GREK_101_SESSIONS,
   'grek-201': GREK_201_SESSIONS,
   'latn-101': LATN_101_SESSIONS,
