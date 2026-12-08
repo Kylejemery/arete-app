@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { useEntitlement } from '@/lib/entitlement';
 import { openAppSubscription, useInApp } from '@/lib/inApp';
+import { trialLine, useFreeWeek } from '@/lib/freeWeek';
 import { Card, CardLabel } from '@/components/ui/Card';
 
 // What the free standing includes, so the locked card can say precisely what
@@ -31,6 +32,7 @@ interface PremiumGateProps {
 export function PremiumGate({ feature, description, children }: PremiumGateProps) {
   const { isPremium, isAdmin, loading } = useEntitlement();
   const inApp = useInApp();
+  const freeWeek = useFreeWeek();
 
   if (loading) {
     return (
@@ -75,9 +77,11 @@ export function PremiumGate({ feature, description, children }: PremiumGateProps
             >
               Upgrade to Premium
             </Link>
-            <p className="text-academy-muted text-xs mt-3 italic">
-              New members start with a 7-day free trial. Cancel anytime.
-            </p>
+            {freeWeek.loaded && (
+              <p className="text-academy-muted text-xs mt-3 italic">
+                {trialLine(freeWeek.state)}
+              </p>
+            )}
           </>
         )}
       </Card>
