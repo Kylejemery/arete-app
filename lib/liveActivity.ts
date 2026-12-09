@@ -17,7 +17,7 @@ export type TimerActivityKind = 'reading' | 'pomodoro';
 
 export type TimerActivityState = {
   mode: 'focus' | 'break' | 'reading';
-  /** "Focus", "Break" or the book's title. */
+  /** The focus subject ("Work", "Meeting" ...), "Break" or the book's title. */
   title: string;
   /** A short second line, such as "from p. 42". */
   detail?: string;

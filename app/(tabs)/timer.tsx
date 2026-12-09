@@ -33,6 +33,14 @@ import {
   getFocusDurations, parseFocusMinutes, setFocusDurations,
   type FocusDurations, type FocusMode,
 } from '@/lib/focusDurations';
+import {
+  buildFocusLog, cleanSubject, formatFocusTime, startOfDay, subjectChoices,
+  todayFocusSeconds, totalsBySubject, MAX_SUBJECT_LENGTH, READING_SUBJECT,
+  type FocusSessionRow, type LogEntry,
+} from '@/lib/focusLog';
+import {
+  MIN_LOGGED_SECONDS, addFocusSession, deleteFocusSession, getFocusSessions, updateFocusSession,
+} from '@/lib/focusSessions';
 
 // The timer owns exactly one scheduled notification, under this identifier.
 // Every schedule and cancel runs through one queue, in the order the user
@@ -137,6 +145,26 @@ export default function TimerScreen() {
   const [focusDurations, setFocusDurationsState] = useState<FocusDurations>(DEFAULT_FOCUS_DURATIONS);
   const focusDurationsRef = useRef<FocusDurations>(DEFAULT_FOCUS_DURATIONS);
   const [showDurationModal, setShowDurationModal] = useState(false);
+
+  // Focus sessions: each finished work block is saved with its subject
+  // (focus_sessions). Reading sessions are merged in for the log.
+  const [focusRows, setFocusRows] = useState<FocusSessionRow[]>([]);
+  const [focusSubject, setFocusSubject] = useState('');
+  const focusSubjectRef = useRef('');
+  // Set by the member (not just defaulted from their last session).
+  const subjectChosenRef = useRef(false);
+  const [showSubjectModal, setShowSubjectModal] = useState(false);
+  const [subjectInput, setSubjectInput] = useState('');
+  // The work block in progress: when it first started, its set length and
+  // the subject. Cleared once it is logged, reset or switched away from, so
+  // a block is never logged twice.
+  const focusBlockRef = useRef<{ startedAt: number; plannedSeconds: number } | null>(null);
+  // History: which subject the list shows (null = all), and the focus
+  // session being edited.
+  const [historySubject, setHistorySubject] = useState<string | null>(null);
+  const [editingFocus, setEditingFocus] = useState<FocusSessionRow | null>(null);
+  const [editFocusSubject, setEditFocusSubject] = useState('');
+  const [editFocusMinutes, setEditFocusMinutes] = useState('');
   const [workMinutesInput, setWorkMinutesInput] = useState(String(DEFAULT_FOCUS_DURATIONS.work));
   const [breakMinutesInput, setBreakMinutesInput] = useState(String(DEFAULT_FOCUS_DURATIONS.break));
   const secondsFor = (mode: FocusMode) => focusDurationsRef.current[mode] * 60;
@@ -190,6 +218,7 @@ export default function TimerScreen() {
             endTimerActivity('pomodoro');
             if (pomodoroModeRef.current === 'work') {
               stopFocusBlock().catch(() => {});
+              logWorkBlock(0);
               setPomodoroSessions(s => s + 1);
               setPomodoroMode('break');
               setPomodoroTimeLeft(secondsFor('break'));
@@ -216,6 +245,7 @@ export default function TimerScreen() {
           endTimerActivity('pomodoro');
           if (pomodoroModeRef.current === 'work') {
             stopFocusBlock().catch(() => {});
+            logWorkBlock(0);
             setPomodoroSessions(s => s + 1);
             setPomodoroMode('break');
             setPomodoroTimeLeft(secondsFor('break'));
@@ -235,6 +265,15 @@ export default function TimerScreen() {
     // Separate from the reading data so a notes failure never blocks the timer.
     getBookNoteCounts().then(setNoteCounts).catch(() => {});
     getAllBookNotes().then(setAllNotes).catch(() => {});
+    getFocusSessions().then(rows => {
+      setFocusRows(rows);
+      // Start from the subject used last, until the member picks one.
+      if (!subjectChosenRef.current) {
+        const first = subjectChoices(rows)[0] ?? 'Work';
+        focusSubjectRef.current = first;
+        setFocusSubject(first);
+      }
+    }).catch(() => {});
     try {
       const [readingData, pomodoroToday] = await Promise.all([
         getReadingData(),
@@ -254,6 +293,39 @@ export default function TimerScreen() {
     } catch (e) {
       console.error(e);
     }
+  };
+
+  const chooseSubject = (raw: string) => {
+    const subject = cleanSubject(raw);
+    if (!subject) return false;
+    subjectChosenRef.current = true;
+    focusSubjectRef.current = subject;
+    setFocusSubject(subject);
+    return true;
+  };
+
+  /**
+   * Saves the work block in progress with the current subject. `remaining`
+   * is the seconds the countdown still had (0 when it ran out). Safe to call
+   * twice: the block is taken before anything is awaited.
+   */
+  const logWorkBlock = (remaining: number) => {
+    const block = focusBlockRef.current;
+    focusBlockRef.current = null;
+    if (!block) return;
+    const duration = Math.max(0, block.plannedSeconds - Math.max(0, remaining));
+    if (duration < MIN_LOGGED_SECONDS) return;
+    addFocusSession({
+      subject: focusSubjectRef.current || 'Focus',
+      startedAt: new Date(block.startedAt),
+      endedAt: new Date(),
+      durationSeconds: duration,
+      plannedSeconds: block.plannedSeconds,
+      source: 'phone',
+    }).then(row => {
+      if (row) setFocusRows(prev => [row, ...prev]);
+      else Alert.alert('Not saved', 'This focus session could not be saved. Check your connection.');
+    });
   };
 
   const formatTime = (seconds: number) => {
@@ -280,6 +352,8 @@ export default function TimerScreen() {
     });
 
   const resetPomodoro = () => {
+    // A reset block is not logged.
+    focusBlockRef.current = null;
     setPomodoroRunning(false);
     cancelTimerNotification();
     endTimerActivity('pomodoro');
@@ -293,6 +367,7 @@ export default function TimerScreen() {
     cancelTimerNotification();
     endTimerActivity('pomodoro');
     stopFocusBlock().catch(() => {});
+    logWorkBlock(Math.max(0, Math.floor((pomodoroEndTimeRef.current - Date.now()) / 1000)));
     setPomodoroSessions(s => s + 1);
     setPomodoroMode('break');
     setPomodoroTimeLeft(secondsFor('break'));
@@ -336,8 +411,8 @@ export default function TimerScreen() {
   const showPomodoroActivity = (mode: 'work' | 'break', endMs: number, pausedSeconds?: number) => {
     showTimerActivity('pomodoro', {
       mode: mode === 'work' ? 'focus' : 'break',
-      title: mode === 'work' ? 'Focus' : 'Break',
-      detail: mode === 'work' ? `Session ${pomodoroSessions + 1} today` : 'Rest, then back to it',
+      title: mode === 'work' ? (focusSubjectRef.current || 'Focus') : 'Break',
+      detail: mode === 'work' ? `Focus session ${pomodoroSessions + 1} today` : 'Rest, then back to it',
       startMs: Date.now(),
       endMs,
       pausedSeconds,
@@ -585,6 +660,72 @@ export default function TimerScreen() {
     ]);
   };
 
+  // Every focus session, reading included, newest first.
+  const focusLog = buildFocusLog(focusRows, sessions);
+  const focusTodaySeconds = todayFocusSeconds(focusLog);
+  const weekTotals = totalsBySubject(focusLog, startOfDay(6));
+  const weekTotalSeconds = weekTotals.reduce((sum, t) => sum + t.seconds, 0);
+  const historySubjects = totalsBySubject(focusLog).map(t => t.subject);
+  const shownLog = historySubject
+    ? focusLog.filter(e => e.subject.toLowerCase() === historySubject.toLowerCase())
+    : focusLog;
+
+  const openSubjectModal = () => {
+    setSubjectInput('');
+    setShowSubjectModal(true);
+  };
+
+  const openFocusEdit = (row: FocusSessionRow) => {
+    setEditingFocus(row);
+    setEditFocusSubject(row.subject);
+    setEditFocusMinutes(String(Math.max(1, Math.round(row.duration_seconds / 60))));
+  };
+
+  const saveFocusEdit = async () => {
+    if (!editingFocus) return;
+    const subject = cleanSubject(editFocusSubject);
+    const minutes = parseInt(editFocusMinutes, 10);
+    if (!subject) {
+      Alert.alert('Subject', 'Give the session a subject.');
+      return;
+    }
+    if (!Number.isFinite(minutes) || minutes < 1 || minutes > 1440) {
+      Alert.alert('Invalid', 'Enter whole minutes between 1 and 1440.');
+      return;
+    }
+    const row = await updateFocusSession(editingFocus.id, { subject, durationSeconds: minutes * 60 });
+    if (!row) {
+      Alert.alert('Not saved', 'The change could not be saved. Check your connection.');
+      return;
+    }
+    setFocusRows(prev => prev.map(r => (r.id === row.id ? row : r)));
+    setEditingFocus(null);
+  };
+
+  const removeFocusSession = () => {
+    if (!editingFocus) return;
+    const target = editingFocus;
+    Alert.alert('Delete session', `Delete this ${target.subject} session from your history?`, [
+      { text: 'Cancel', style: 'cancel' },
+      {
+        text: 'Delete', style: 'destructive', onPress: async () => {
+          const ok = await deleteFocusSession(target.id);
+          if (!ok) {
+            Alert.alert('Not deleted', 'The session could not be deleted. Check your connection.');
+            return;
+          }
+          setFocusRows(prev => prev.filter(r => r.id !== target.id));
+          setEditingFocus(null);
+        },
+      },
+    ]);
+  };
+
+  const formatLogWhen = (e: LogEntry) => {
+    const d = new Date(e.at);
+    return `${d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })} · ${d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' })}`;
+  };
+
   return (
     <View style={styles.container} {...swipeHandlers}>
       {/* Header */}
@@ -634,6 +775,7 @@ export default function TimerScreen() {
                     onPress={() => {
                       cancelTimerNotification();
                       endTimerActivity('pomodoro');
+                      focusBlockRef.current = null;
                       setPomodoroMode(m);
                       setPomodoroTimeLeft(secondsFor(m));
                       setPomodoroRunning(false);
@@ -653,6 +795,18 @@ export default function TimerScreen() {
                   <Ionicons name="create-outline" size={18} color="#c9a84c" />
                 </TouchableOpacity>
               </View>
+
+              {/* Subject of the work block: saved with it when it finishes. */}
+              <TouchableOpacity
+                style={styles.subjectChip}
+                onPress={openSubjectModal}
+                accessibilityRole="button"
+                accessibilityLabel={`Focus subject: ${focusSubject || 'Work'}. Change subject`}
+              >
+                <Text style={styles.subjectChipLabel}>FOCUSING ON</Text>
+                <Text style={styles.subjectChipText} numberOfLines={1}>{focusSubject || 'Work'}</Text>
+                <Ionicons name="chevron-down" size={14} color="#c9a84c" />
+              </TouchableOpacity>
 
               {/* Countdown. Tapping it opens the length editor: the pencil
                   beside the mode pills is a small target and gets pushed off
@@ -676,6 +830,9 @@ export default function TimerScreen() {
                   style={styles.pomodoroStartBtn}
                   onPress={() => {
                     if (!pomodoroRunning) {
+                      if (pomodoroMode === 'work' && !focusBlockRef.current) {
+                        focusBlockRef.current = { startedAt: Date.now(), plannedSeconds: pomodoroTimeLeft };
+                      }
                       pomodoroEndTimeRef.current = Date.now() + pomodoroTimeLeft * 1000;
                       scheduleTimerNotification(pomodoroTimeLeft * 1000, pomodoroMode === 'work' ? 'Focus' : 'Break');
                       if (pomodoroMode === 'work') startFocusBlock().catch(() => {});
@@ -705,9 +862,14 @@ export default function TimerScreen() {
               </View>
 
               {/* Sessions */}
-              <Text style={styles.pomodoroSessions}>
-                Sessions completed today: <Text style={styles.pomodoroSessionsCount}>{pomodoroSessions}</Text>
-              </Text>
+              <View style={styles.pomodoroStats}>
+                <Text style={styles.pomodoroSessions}>
+                  Sessions completed today: <Text style={styles.pomodoroSessionsCount}>{pomodoroSessions}</Text>
+                </Text>
+                <Text style={styles.pomodoroSessions}>
+                  Focus today, reading included: <Text style={styles.pomodoroSessionsCount}>{formatFocusTime(focusTodaySeconds)}</Text>
+                </Text>
+              </View>
             </View>
 
             {/* Today's Stats */}
@@ -884,38 +1046,112 @@ export default function TimerScreen() {
             finished={booksRead}
             target={readingTarget}
           />
+          {/* Focus this week, by subject (reading included) */}
+          {weekTotals.length > 0 && (
+            <View style={styles.sectionCard}>
+              <Text style={styles.sectionTitle}>Focus This Week</Text>
+              <Text style={styles.focusWeekTotal}>
+                {formatFocusTime(weekTotalSeconds)} over the last 7 days
+              </Text>
+              {weekTotals.map(t => (
+                <View key={t.subject} style={styles.focusWeekRow}>
+                  <View style={styles.focusWeekLabelRow}>
+                    <Text style={styles.focusWeekSubject} numberOfLines={1}>
+                      {t.subject === READING_SUBJECT ? '📖 ' : ''}{t.subject}
+                    </Text>
+                    <Text style={styles.focusWeekTime}>{formatFocusTime(t.seconds)}</Text>
+                  </View>
+                  <View style={styles.focusWeekTrack}>
+                    <View
+                      style={[
+                        styles.focusWeekBar,
+                        { width: `${Math.max(4, Math.round((t.seconds / Math.max(1, weekTotals[0].seconds)) * 100))}%` },
+                      ]}
+                    />
+                  </View>
+                </View>
+              ))}
+            </View>
+          )}
+
           <View style={styles.sectionCard}>
             <Text style={styles.sectionTitle}>Session History</Text>
-            {sessions.length === 0 ? (
+            {historySubjects.length > 1 && (
+              <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.filterRow}>
+                {[null, ...historySubjects].map(subj => {
+                  const active = (historySubject ?? null) === subj
+                    || (subj != null && historySubject != null && subj.toLowerCase() === historySubject.toLowerCase());
+                  return (
+                    <TouchableOpacity
+                      key={subj ?? '__all'}
+                      style={[styles.filterChip, active && styles.filterChipActive]}
+                      onPress={() => setHistorySubject(subj)}
+                    >
+                      <Text style={[styles.filterChipText, active && styles.filterChipTextActive]}>
+                        {subj ?? 'All'}
+                      </Text>
+                    </TouchableOpacity>
+                  );
+                })}
+              </ScrollView>
+            )}
+            {shownLog.length === 0 ? (
               <View style={styles.emptyBooks}>
                 <Ionicons name="time-outline" size={24} color="#c9a84c" />
-                <Text style={styles.emptyBooksText}>No sessions yet. Start reading!</Text>
+                <Text style={styles.emptyBooksText}>No sessions yet. Start a focus block or read!</Text>
               </View>
             ) : (
-              sessions.map((session, i) => (
-                <TouchableOpacity
-                  key={session.id ?? i}
-                  style={styles.sessionCard}
-                  onPress={() => openSessionEdit(session)}
-                  activeOpacity={0.7}
-                  accessibilityLabel="Edit this session's page numbers"
-                >
-                  <View style={styles.sessionLeft}>
-                    <Text style={styles.sessionBook}>{session.bookTitle}</Text>
-                    {session.bookAuthor ? (
-                      <Text style={styles.sessionAuthor}>by {session.bookAuthor}</Text>
-                    ) : null}
-                    <Text style={styles.sessionDate}>{session.dateFormatted}</Text>
-                    <Text style={styles.sessionPages}>
-                      p.{session.startPage} → p.{session.endPage} • {session.pagesRead} pages
-                    </Text>
-                  </View>
-                  <View style={styles.sessionRight}>
-                    <Ionicons name="time-outline" size={16} color="#c9a84c" />
-                    <Text style={styles.sessionTime}>{formatTimeReadable(session.duration)}</Text>
-                    <Ionicons name="create-outline" size={14} color="#888" />
-                  </View>
-                </TouchableOpacity>
+              shownLog.map(entry => (
+                entry.kind === 'reading' && entry.reading ? (
+                  <TouchableOpacity
+                    key={entry.key}
+                    style={styles.sessionCard}
+                    onPress={() => openSessionEdit(entry.reading)}
+                    activeOpacity={0.7}
+                    accessibilityLabel="Edit this session's page numbers"
+                  >
+                    <View style={styles.sessionLeft}>
+                      <Text style={styles.sessionSubject}>📖 {READING_SUBJECT}</Text>
+                      <Text style={styles.sessionBook}>{entry.reading.bookTitle}</Text>
+                      {entry.reading.bookAuthor ? (
+                        <Text style={styles.sessionAuthor}>by {entry.reading.bookAuthor}</Text>
+                      ) : null}
+                      <Text style={styles.sessionDate}>{(entry.reading as any).dateFormatted}</Text>
+                      <Text style={styles.sessionPages}>
+                        p.{entry.reading.startPage} → p.{entry.reading.endPage} • {entry.reading.pagesRead} pages
+                      </Text>
+                    </View>
+                    <View style={styles.sessionRight}>
+                      <Ionicons name="time-outline" size={16} color="#c9a84c" />
+                      <Text style={styles.sessionTime}>{formatTimeReadable(entry.seconds)}</Text>
+                      <Ionicons name="create-outline" size={14} color="#888" />
+                    </View>
+                  </TouchableOpacity>
+                ) : entry.focus ? (
+                  <TouchableOpacity
+                    key={entry.key}
+                    style={styles.sessionCard}
+                    onPress={() => openFocusEdit(entry.focus!)}
+                    activeOpacity={0.7}
+                    accessibilityLabel={`Edit this ${entry.subject} session`}
+                  >
+                    <View style={styles.sessionLeft}>
+                      <Text style={styles.sessionSubject}>⏱️ Focus</Text>
+                      <Text style={styles.sessionBook}>{entry.subject}</Text>
+                      <Text style={styles.sessionDate}>{formatLogWhen(entry)}</Text>
+                      {entry.focus.planned_seconds != null && entry.seconds < entry.focus.planned_seconds - 30 ? (
+                        <Text style={styles.sessionPages}>
+                          Ended early, of a {Math.round(entry.focus.planned_seconds / 60)} min block
+                        </Text>
+                      ) : null}
+                    </View>
+                    <View style={styles.sessionRight}>
+                      <Ionicons name="time-outline" size={16} color="#c9a84c" />
+                      <Text style={styles.sessionTime}>{formatFocusTime(entry.seconds)}</Text>
+                      <Ionicons name="create-outline" size={14} color="#888" />
+                    </View>
+                  </TouchableOpacity>
+                ) : null
               ))
             )}
           </View>
@@ -1048,6 +1284,103 @@ export default function TimerScreen() {
                 <Text style={styles.modalSaveText}>Save</Text>
               </TouchableOpacity>
             </View>
+          </View>
+        </View>
+        </KeyboardAvoidingView>
+      </Modal>
+
+      {/* Focus Subject Modal */}
+      <Modal visible={showSubjectModal} transparent animationType="slide">
+        <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : 'height'}>
+        <View style={styles.modalOverlay}>
+          <View style={styles.modalCard}>
+            <Text style={styles.modalTitle}>What are you focusing on?</Text>
+            <Text style={styles.modalSubtitle}>Saved with each focus session. Reading is logged by the reading timer.</Text>
+            <View style={styles.subjectOptions}>
+              {subjectChoices(focusRows).map(option => {
+                const active = option.toLowerCase() === focusSubject.toLowerCase();
+                return (
+                  <TouchableOpacity
+                    key={option}
+                    style={[styles.filterChip, active && styles.filterChipActive]}
+                    onPress={() => { chooseSubject(option); setShowSubjectModal(false); }}
+                  >
+                    <Text style={[styles.filterChipText, active && styles.filterChipTextActive]}>{option}</Text>
+                  </TouchableOpacity>
+                );
+              })}
+            </View>
+            <Text style={styles.modalFieldLabel}>Something else</Text>
+            <TextInput
+              style={styles.modalInput}
+              placeholder="e.g. Team meeting, Taxes, Spanish"
+              placeholderTextColor="#888"
+              value={subjectInput}
+              onChangeText={setSubjectInput}
+              maxLength={MAX_SUBJECT_LENGTH}
+              returnKeyType="done"
+              onSubmitEditing={() => { if (chooseSubject(subjectInput)) setShowSubjectModal(false); }}
+            />
+            <View style={styles.modalButtons}>
+              <TouchableOpacity style={styles.modalCancel} onPress={() => setShowSubjectModal(false)}>
+                <Text style={styles.modalCancelText}>Cancel</Text>
+              </TouchableOpacity>
+              <TouchableOpacity
+                style={styles.modalSave}
+                onPress={() => {
+                  if (chooseSubject(subjectInput)) setShowSubjectModal(false);
+                  else Alert.alert('Subject', 'Type a subject, or pick one above.');
+                }}
+              >
+                <Text style={styles.modalSaveText}>Use this</Text>
+              </TouchableOpacity>
+            </View>
+          </View>
+        </View>
+        </KeyboardAvoidingView>
+      </Modal>
+
+      {/* Edit Focus Session Modal */}
+      <Modal visible={editingFocus != null} transparent animationType="slide">
+        <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : 'height'}>
+        <View style={styles.modalOverlay}>
+          <View style={styles.modalCard}>
+            <Text style={styles.modalTitle}>✏️ Edit Focus Session</Text>
+            <Text style={styles.modalSubtitle}>
+              {editingFocus ? new Date(editingFocus.ended_at).toLocaleString('en-US', {
+                month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit',
+              }) : ''}
+            </Text>
+            <Text style={styles.modalFieldLabel}>Subject</Text>
+            <TextInput
+              style={styles.modalInput}
+              placeholder="Subject"
+              placeholderTextColor="#888"
+              value={editFocusSubject}
+              onChangeText={setEditFocusSubject}
+              maxLength={MAX_SUBJECT_LENGTH}
+            />
+            <Text style={styles.modalFieldLabel}>Minutes focused</Text>
+            <TextInput
+              style={styles.modalInput}
+              placeholder="Minutes"
+              placeholderTextColor="#888"
+              keyboardType="number-pad"
+              value={editFocusMinutes}
+              onChangeText={setEditFocusMinutes}
+            />
+            <View style={styles.modalButtons}>
+              <TouchableOpacity style={styles.modalCancel} onPress={() => setEditingFocus(null)}>
+                <Text style={styles.modalCancelText}>Cancel</Text>
+              </TouchableOpacity>
+              <TouchableOpacity style={styles.modalSave} onPress={saveFocusEdit}>
+                <Text style={styles.modalSaveText}>Save</Text>
+              </TouchableOpacity>
+            </View>
+            <TouchableOpacity style={styles.focusDeleteBtn} onPress={removeFocusSession}>
+              <Ionicons name="trash-outline" size={16} color="#ff4444" />
+              <Text style={styles.focusDeleteText}>Delete session</Text>
+            </TouchableOpacity>
           </View>
         </View>
         </KeyboardAvoidingView>
@@ -1594,5 +1927,119 @@ const styles = StyleSheet.create({
   pomodoroSessionsCount: {
     color: '#c9a84c',
     fontWeight: 'bold',
+  },
+  pomodoroStats: {
+    alignItems: 'center',
+    gap: 4,
+  },
+  subjectChip: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+    maxWidth: '100%',
+    paddingVertical: 8,
+    paddingHorizontal: 14,
+    borderRadius: 20,
+    borderWidth: 1,
+    borderColor: '#c9a84c55',
+    backgroundColor: '#c9a84c11',
+  },
+  subjectChipLabel: {
+    color: '#888',
+    fontSize: 10,
+    fontWeight: '600',
+    letterSpacing: 1,
+  },
+  subjectChipText: {
+    color: '#fff',
+    fontSize: 15,
+    fontWeight: '600',
+    flexShrink: 1,
+  },
+  subjectOptions: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: 8,
+  },
+  filterRow: {
+    flexGrow: 0,
+    marginTop: 10,
+    marginBottom: 4,
+  },
+  filterChip: {
+    paddingVertical: 6,
+    paddingHorizontal: 12,
+    borderRadius: 16,
+    borderWidth: 1,
+    borderColor: '#c9a84c44',
+    marginRight: 8,
+  },
+  filterChipActive: {
+    backgroundColor: '#c9a84c',
+    borderColor: '#c9a84c',
+  },
+  filterChipText: {
+    color: '#c9a84c',
+    fontSize: 13,
+  },
+  filterChipTextActive: {
+    color: '#1a1a2e',
+    fontWeight: '700',
+  },
+  sessionSubject: {
+    color: '#888',
+    fontSize: 10,
+    fontWeight: '600',
+    letterSpacing: 1,
+    textTransform: 'uppercase',
+    marginBottom: 2,
+  },
+  focusWeekTotal: {
+    color: '#888',
+    fontSize: 12,
+    marginTop: 4,
+    marginBottom: 12,
+  },
+  focusWeekRow: {
+    marginBottom: 10,
+  },
+  focusWeekLabelRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    marginBottom: 4,
+    gap: 8,
+  },
+  focusWeekSubject: {
+    color: '#fff',
+    fontSize: 13,
+    fontWeight: '600',
+    flexShrink: 1,
+  },
+  focusWeekTime: {
+    color: '#c9a84c',
+    fontSize: 13,
+    fontWeight: 'bold',
+  },
+  focusWeekTrack: {
+    height: 6,
+    borderRadius: 3,
+    backgroundColor: '#c9a84c22',
+    overflow: 'hidden',
+  },
+  focusWeekBar: {
+    height: 6,
+    borderRadius: 3,
+    backgroundColor: '#c9a84c',
+  },
+  focusDeleteBtn: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 6,
+    paddingVertical: 6,
+  },
+  focusDeleteText: {
+    color: '#ff4444',
+    fontSize: 14,
   },
 });
