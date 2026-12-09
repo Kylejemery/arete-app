@@ -23,6 +23,9 @@ const ROUTES = {
   agora: '/agora',
   garden: '/garden',
   scale: '/garden/scale-of-happiness',
+  // The assessment lives on the Academy site (academy/web, /dashboard/stoic-week)
+  // and opens in the signed-in Academy view, like the Academy itself.
+  stoicWeek: '/academy?path=/dashboard/stoic-week',
 } as const;
 
 type Destination = keyof typeof ROUTES;
@@ -173,6 +176,21 @@ export default function SideMenu({ visible, onClose }: { visible: boolean; onClo
               </View>
               <Text style={styles.itemSubtitle}>
                 Find where you stand, from disturbance to ataraxia.
+              </Text>
+            </View>
+            <Ionicons name="chevron-forward" size={16} color="#555" />
+          </TouchableOpacity>
+
+          <TouchableOpacity style={styles.item} onPress={() => open('stoicWeek')} activeOpacity={0.8}>
+            <View style={styles.itemIcon}>
+              <Ionicons name="compass-outline" size={22} color="#c9a84c" />
+            </View>
+            <View style={styles.itemBody}>
+              <View style={styles.itemTitleRow}>
+                <Text style={styles.itemTitle}>How Stoic is your week?</Text>
+              </View>
+              <Text style={styles.itemSubtitle}>
+                Twenty seven scenes, and what to practice this week.
               </Text>
             </View>
             <Ionicons name="chevron-forward" size={16} color="#555" />

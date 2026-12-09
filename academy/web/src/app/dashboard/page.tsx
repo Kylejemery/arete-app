@@ -173,6 +173,22 @@ export default function DashboardPage() {
         </p>
       )}
 
+      {/* How Stoic is your week? The full assessment, free for every member */}
+      <Link href="/dashboard/stoic-week">
+        <Card className="mb-6 hover:border-academy-gold transition-colors cursor-pointer">
+          <div className="flex items-center justify-between gap-4">
+            <div>
+              <CardLabel>Assessment</CardLabel>
+              <p className="font-serif text-academy-text text-base">How Stoic is your week?</p>
+              <p className="text-academy-muted text-xs mt-1">Twenty seven scenes, your weakest discipline, and three practices for the week.</p>
+            </div>
+            <span className="text-academy-gold text-sm font-semibold whitespace-nowrap">
+              Begin &rarr;
+            </span>
+          </div>
+        </Card>
+      </Link>
+
       {/* The Paidagōgos — academic advisor: completed work, next task, readings due */}
       <AdvisorPanel userName={userName} />
 
