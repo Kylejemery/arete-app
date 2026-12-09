@@ -323,10 +323,23 @@
           "source": "corpus",
           "author": "Cicero",
           "work": "De Officiis",
-          "search": "nothing morally wrong can be expedient, the ring of Gyges and the example of Regulus",
-          "locator": "Book 3",
+          "chunk_ranges": [
+            [
+              224,
+              226
+            ],
+            [
+              275,
+              276
+            ],
+            [
+              284,
+              286
+            ]
+          ],
+          "locator": "Book 3, sections 37 to 39, 99 to 100 and 110 to 111",
           "role": "counter_reading",
-          "reading_guide": "Book 3 asks what to do when the honourable and the expedient seem to conflict, and answers that nothing wrong is ever truly expedient. Read the ring of Gyges and Regulus as tests of Greene's laws. The passage was located by search; check it before approving."
+          "reading_guide": "Book 3 asks what to do when the honourable and the expedient seem to conflict, and answers that nothing wrong is ever truly expedient. Read the ring of Gyges (sections 37 to 39), where Cicero says a good man with the ring would do no more wrong than without it, and Regulus (sections 99 to 100 and 110 to 111), who keeps his oath to his enemies. Test Greene's laws against both."
         }
       ]
     },
@@ -722,10 +735,15 @@
           "source": "corpus",
           "author": "Cicero",
           "work": "De Finibus",
-          "search": "the archer ought to do all in his power to aim straight at the target",
-          "locator": "Book 3",
+          "chunk_ranges": [
+            [
+              111,
+              113
+            ]
+          ],
+          "locator": "Book 3, sections 20 to 24",
           "role": "counter_reading",
-          "reading_guide": "Cato's exposition of Stoic ethics in Book 3, including the archer whose end is to do everything to aim straight. The passage was located by search; check it before approving."
+          "reading_guide": "Cato's exposition of Stoic ethics in Book 3, from the first duty to the archer whose end is to do everything to aim straight, and the point that wisdom, like acting or dancing, has its end in the performance itself."
         },
         {
           "source": "corpus",

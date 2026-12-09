@@ -26,7 +26,7 @@ interface Course {
 }
 interface ProposalReading {
   source: 'indexed' | 'corpus'; author: string; work: string; role: string
-  section_key?: string; section_labels?: string[]; search?: string; locator?: string; reading_guide?: string
+  section_key?: string; section_labels?: string[]; chunk_ranges?: number[][]; search?: string; locator?: string; reading_guide?: string
 }
 interface ProposalUnit {
   unit_number: number; title: string; objectives: string[]; key_concepts: string[]
@@ -372,6 +372,13 @@ function SyllabusEditor({ course, onSave, onApprove, problems }: {
                 <div className={styles.fieldRow} style={{ gap: 8 }}>
                   <label className={styles.fieldLabel}>Section</label>
                   <input className={styles.textInput} value={r.section_key ?? ''} onChange={e => setReading(i, k, { section_key: e.target.value })} />
+                </div>
+              ) : r.chunk_ranges?.length ? (
+                <div className={styles.fieldRow} style={{ gap: 8 }}>
+                  <label className={styles.fieldLabel}>Pinned chunks</label>
+                  <span className={styles.passageSource}>{r.chunk_ranges.map(([a, b]) => (a === b ? `${a}` : `${a} to ${b}`)).join(', ')}</span>
+                  <label className={styles.fieldLabel}>Locator</label>
+                  <input className={styles.textInput} style={{ flex: 1 }} value={r.locator ?? ''} onChange={e => setReading(i, k, { locator: e.target.value })} />
                 </div>
               ) : r.section_labels?.length ? (
                 <div className={styles.field}><label className={styles.fieldLabel}>Section labels (one per line, exactly as in the corpus)</label>

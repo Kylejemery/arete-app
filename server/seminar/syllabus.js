@@ -19,7 +19,9 @@
 // read in full; a paper summary is the student's own copy with the summary).
 // A corpus reading is resolved to chunk ids by its section labels, or, for a
 // work whose chunks carry no labels, by a search inside that work, which the
-// builder marks for Kyle to check.
+// builder marks for Kyle to check. A hand edited draft can pin such a reading
+// instead with chunk_ranges, [from, to] pairs of chunk_index in that work,
+// plus a locator; approval then reads exactly those chunks, in text order.
 
 const { extractJson } = require('../synthesis/shared');
 const { callClaudeStream, readReply, glimpse } = require('./claude');
@@ -158,11 +160,32 @@ function validateSyllabus(draft) {
       const rat = `${at}, reading ${j + 1}`;
       if (!['assigned', 'counter_reading', 'optional'].includes(r.role)) problems.push(`${rat}: role "${r.role}"`);
       if (r.source === 'indexed' && !r.section_key) problems.push(`${rat}: an indexed reading needs a section_key`);
-      if (r.source === 'corpus' && !(r.section_labels?.length || r.search)) problems.push(`${rat}: a corpus reading needs section_labels or a search phrase`);
+      if (r.source === 'corpus' && !(r.section_labels?.length || r.chunk_ranges?.length || r.search)) problems.push(`${rat}: a corpus reading needs section_labels, chunk_ranges or a search phrase`);
+      if (r.source === 'corpus' && r.chunk_ranges?.length) {
+        const idx = chunkIndexes(r.chunk_ranges);
+        if (!idx) problems.push(`${rat}: chunk_ranges must be [from, to] pairs of chunk numbers, from no greater than to`);
+        else if (idx.length > MAX_PINNED_CHUNKS) problems.push(`${rat}: ${idx.length} pinned chunks; a reading pins at most ${MAX_PINNED_CHUNKS}`);
+        if (!String(r.locator || '').trim()) problems.push(`${rat}: a reading with chunk_ranges needs a locator`);
+      }
       if (r.source !== 'indexed' && r.source !== 'corpus') problems.push(`${rat}: source "${r.source}"`);
     });
   });
   return problems;
+}
+
+// A pinned reading names its chunks as [from, to] ranges of chunk_index in
+// one work. Returns the chunk numbers in order, or null when a range is
+// malformed.
+const MAX_PINNED_CHUNKS = 24;
+function chunkIndexes(ranges) {
+  if (!Array.isArray(ranges)) return null;
+  const out = new Set();
+  for (const pair of ranges) {
+    if (!Array.isArray(pair) || pair.length !== 2 || !pair.every(n => Number.isInteger(n) && n >= 0) || pair[0] > pair[1]) return null;
+    if (pair[1] - pair[0] >= MAX_PINNED_CHUNKS) return Array.from({ length: MAX_PINNED_CHUNKS + 1 }, (_, i) => pair[0] + i);
+    for (let n = pair[0]; n <= pair[1]; n++) out.add(n);
+  }
+  return [...out].sort((a, b) => a - b);
 }
 
 // Greene's summaries are grouped by law ranges ("Laws 13-16 (...)"); these
@@ -208,7 +231,18 @@ async function resolveReadings(supabase, course, draft, search) {
         continue;
       }
       let chunks;
-      if (r.section_labels?.length) {
+      if (r.chunk_ranges?.length) {
+        // Pinned passage in a work whose chunks carry no labels: exactly
+        // these chunks, by their place in the work.
+        const idx = chunkIndexes(r.chunk_ranges) || [];
+        chunks = idx.length ? await must(
+          supabase.from('rag_corpus').select('id, section_label, chunk_index, text_type').eq('author', r.author).eq('work', r.work).eq('deprecated', false).in('chunk_index', idx),
+          `chunks of ${r.work}`
+        ) : [];
+        const found = new Set(chunks.map(c => c.chunk_index));
+        const missing = idx.filter(n => !found.has(n));
+        if (missing.length) problems.push(`${at}: no live chunk numbered ${missing.join(', ')}`);
+      } else if (r.section_labels?.length) {
         chunks = await must(
           supabase.from('rag_corpus').select('id, section_label, chunk_index, text_type').eq('author', r.author).eq('work', r.work).eq('deprecated', false).in('section_label', r.section_labels),
           `chunks of ${r.work}`
@@ -223,7 +257,7 @@ async function resolveReadings(supabase, course, draft, search) {
       if (!chunks.length) { problems.push(`${at}: nothing found`); continue; }
       chunks.sort((a, b) => a.chunk_index - b.chunk_index);
       const layer = chunks[0].text_type;
-      const locator = (r.section_labels?.length
+      const locator = (r.chunk_ranges?.length ? r.locator : r.section_labels?.length
         ? (r.section_labels.length === 1 ? r.section_labels[0] : `${r.section_labels[0]} to ${r.section_labels[r.section_labels.length - 1]}`)
         : (r.locator || r.search)).replace(/[\u2013\u2014]/g, '-');
       unitRows.push({ ...base, locator, access: FULL_TEXT_TYPES.has(layer) ? 'full_text_corpus' : 'own_copy', rag_chunk_ids: chunks.map(c => c.id) });
@@ -292,7 +326,7 @@ async function publishCourse(supabase, courseId) {
 }
 
 module.exports = {
-  SYLLABUS_MODEL, UNITS, SEARCH_CHUNKS,
-  loadIndexedSources, proposeSyllabus, validateSyllabus, dashCheckView, summaryCoversLaw, resolveReadings,
+  SYLLABUS_MODEL, UNITS, SEARCH_CHUNKS, MAX_PINNED_CHUNKS,
+  loadIndexedSources, chunkIndexes, proposeSyllabus, validateSyllabus, dashCheckView, summaryCoversLaw, resolveReadings,
   approveSyllabus, publishUnit, publishCourse,
 };
