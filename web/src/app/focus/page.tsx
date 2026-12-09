@@ -17,6 +17,14 @@ import { localDate } from '@/lib/yesterday';
 import TimerOrbit from '@/components/TimerOrbit';
 import GlassCard from '@/components/GlassCard';
 import ChapterRule from '@/components/ChapterRule';
+import {
+  buildFocusLog, cleanSubject, formatFocusTime, startOfDay, subjectChoices,
+  todayFocusSeconds, totalsBySubject, MAX_SUBJECT_LENGTH, READING_SUBJECT,
+  type FocusSessionRow, type LogEntry,
+} from '@/lib/focusLog';
+import {
+  MIN_LOGGED_SECONDS, addFocusSession, deleteFocusSession, getFocusSessions, updateFocusSession,
+} from '@/lib/focusSessions';
 
 interface Book {
   id: string;
@@ -92,6 +100,24 @@ export default function FocusPage() {
   const [breakMinutesInput, setBreakMinutesInput] = useState(String(DEFAULT_FOCUS_DURATIONS.break));
   const [durationError, setDurationError] = useState('');
 
+  // Focus sessions: each finished work block is saved with its subject
+  // (focus_sessions). Reading sessions are merged in for the log.
+  const [focusRows, setFocusRows] = useState<FocusSessionRow[]>([]);
+  const [focusSubject, setFocusSubject] = useState('');
+  const focusSubjectRef = useRef('');
+  const subjectChosenRef = useRef(false);
+  const [showSubjectPicker, setShowSubjectPicker] = useState(false);
+  const [subjectInput, setSubjectInput] = useState('');
+  // The work block in progress; cleared once logged, reset or switched away
+  // from, so a block is never logged twice.
+  const focusBlockRef = useRef<{ startedAt: number; plannedSeconds: number } | null>(null);
+  const [focusSaveError, setFocusSaveError] = useState('');
+  // Editing a focus session in the Focus Log.
+  const [editingFocusId, setEditingFocusId] = useState<string | null>(null);
+  const [editFocusSubject, setEditFocusSubject] = useState('');
+  const [editFocusMinutes, setEditFocusMinutes] = useState('');
+  const [showAllLog, setShowAllLog] = useState(false);
+
   // Reading tracker
   const [currentBooks, setCurrentBooks] = useState<Book[]>([]);
   const [readingSessions, setReadingSessions] = useState<ReadingSession[]>([]);
@@ -151,6 +177,15 @@ export default function FocusPage() {
       setBooksRead(readingData?.books_read || []);
       getBookNoteCounts().then(setNoteCounts).catch(() => {});
       getAllBookNotes().then(setAllNotes).catch(() => {});
+      getFocusSessions().then(rows => {
+        setFocusRows(rows);
+        // Start from the subject used last, until the member picks one.
+        if (!subjectChosenRef.current) {
+          const first = subjectChoices(rows)[0] ?? 'Work';
+          focusSubjectRef.current = first;
+          setFocusSubject(first);
+        }
+      }).catch(() => {});
     }
     load();
   }, [router]);
@@ -164,6 +199,7 @@ export default function FocusPage() {
             clearInterval(intervalRef.current!);
             setIsRunning(false);
             if (mode === 'work') {
+              logWorkBlock(0);
               setSessions(s => s + 1);
               setMode('break');
               return durations.break * 60;
@@ -193,7 +229,90 @@ export default function FocusPage() {
     return () => { if (readingTimerRef.current) clearInterval(readingTimerRef.current); };
   }, [isReadingRunning, isReadingPaused]);
 
+  const chooseSubject = (raw: string) => {
+    const subject = cleanSubject(raw);
+    if (!subject) return false;
+    subjectChosenRef.current = true;
+    focusSubjectRef.current = subject;
+    setFocusSubject(subject);
+    setShowSubjectPicker(false);
+    setSubjectInput('');
+    return true;
+  };
+
+  /**
+   * Saves the work block in progress with the current subject. `remaining`
+   * is the seconds the countdown still had (0 when it ran out). Safe to call
+   * twice: the block is taken before anything is awaited.
+   */
+  const logWorkBlock = (remaining: number) => {
+    const block = focusBlockRef.current;
+    focusBlockRef.current = null;
+    if (!block) return;
+    const duration = Math.max(0, block.plannedSeconds - Math.max(0, remaining));
+    if (duration < MIN_LOGGED_SECONDS) return;
+    addFocusSession({
+      subject: focusSubjectRef.current || 'Focus',
+      startedAt: new Date(block.startedAt),
+      endedAt: new Date(),
+      durationSeconds: duration,
+      plannedSeconds: block.plannedSeconds,
+      source: 'web',
+    }).then(row => {
+      if (row) {
+        setFocusRows(prev => [row, ...prev]);
+        setFocusSaveError('');
+      } else {
+        setFocusSaveError('That focus session could not be saved. Check your connection.');
+      }
+    });
+  };
+
+  const startOrPause = () => {
+    if (!isRunning && mode === 'work' && !focusBlockRef.current) {
+      focusBlockRef.current = { startedAt: Date.now(), plannedSeconds: timeLeft };
+    }
+    setIsRunning(r => !r);
+  };
+
+  // Ends the work block early: it is logged for the time spent, then the break starts.
+  const finishBlockEarly = () => {
+    if (intervalRef.current) clearInterval(intervalRef.current);
+    setIsRunning(false);
+    logWorkBlock(timeLeft);
+    setSessions(s => s + 1);
+    setMode('break');
+    setTimeLeft(durations.break * 60);
+  };
+
+  const openFocusEdit = (row: FocusSessionRow) => {
+    setEditingFocusId(row.id);
+    setEditFocusSubject(row.subject);
+    setEditFocusMinutes(String(Math.max(1, Math.round(row.duration_seconds / 60))));
+  };
+
+  const saveFocusEdit = async () => {
+    if (!editingFocusId) return;
+    const subject = cleanSubject(editFocusSubject);
+    const minutes = parseInt(editFocusMinutes, 10);
+    if (!subject || !Number.isFinite(minutes) || minutes < 1 || minutes > 1440) return;
+    const row = await updateFocusSession(editingFocusId, { subject, durationSeconds: minutes * 60 });
+    if (!row) return;
+    setFocusRows(prev => prev.map(r => (r.id === row.id ? row : r)));
+    setEditingFocusId(null);
+  };
+
+  const removeFocusSession = async (row: FocusSessionRow) => {
+    if (!window.confirm(`Delete this ${row.subject} session from your history?`)) return;
+    const ok = await deleteFocusSession(row.id);
+    if (!ok) return;
+    setFocusRows(prev => prev.filter(r => r.id !== row.id));
+    setEditingFocusId(null);
+  };
+
   const resetTimer = () => {
+    // A reset block is not logged.
+    focusBlockRef.current = null;
     setIsRunning(false);
     setTimeLeft(durations[mode] * 60);
   };
@@ -359,6 +478,17 @@ export default function FocusPage() {
     await upsertReadingData({ reading_sessions: updatedSessions, current_books: updatedBooks });
   };
 
+  // Every focus session, reading included, newest first.
+  const focusLog = buildFocusLog(focusRows, readingSessions);
+  const focusTodaySeconds = todayFocusSeconds(focusLog);
+  const weekTotals = totalsBySubject(focusLog, startOfDay(6));
+  const weekTotalSeconds = weekTotals.reduce((sum, t) => sum + t.seconds, 0);
+  const shownLog = showAllLog ? focusLog.slice(0, 50) : focusLog.slice(0, 8);
+  const formatLogWhen = (e: LogEntry) => {
+    const d = new Date(e.at);
+    return `${d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })} · ${d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' })}`;
+  };
+
   const pomodoroTotal = durations[mode] * 60;
   const pomodoroElapsed = pomodoroTotal - timeLeft;
 
@@ -411,7 +541,7 @@ export default function FocusPage() {
               {(['work', 'break'] as const).map(m => (
                 <button
                   key={m}
-                  onClick={() => { setMode(m); setTimeLeft(durations[m] * 60); setIsRunning(false); }}
+                  onClick={() => { focusBlockRef.current = null; setMode(m); setTimeLeft(durations[m] * 60); setIsRunning(false); }}
                   className="flex-1 py-2 rounded-lg text-[11px] tracking-[1px] uppercase transition-all"
                   style={
                     mode === m
@@ -491,6 +621,73 @@ export default function FocusPage() {
               </div>
             )}
 
+            {/* Subject of the work block: saved with it when it finishes. */}
+            <div className="mb-4">
+              <button
+                onClick={() => setShowSubjectPicker(v => !v)}
+                className="w-full flex items-center justify-between gap-3 px-4 py-2.5 rounded-xl transition-opacity hover:opacity-90"
+                style={{ background: 'rgba(201,168,76,0.07)', border: '1px solid rgba(201,168,76,0.3)' }}
+                aria-expanded={showSubjectPicker}
+              >
+                <span className="text-[10px] tracking-[1.4px] uppercase" style={{ fontFamily: 'var(--font-mono, monospace)', color: '#9aa0a6' }}>
+                  Focusing on
+                </span>
+                <span className="flex-1 text-left truncate text-[15px] font-medium" style={{ fontFamily: 'var(--font-serif, Georgia, serif)', color: '#e6eef8' }}>
+                  {focusSubject || 'Work'}
+                </span>
+                <span className="text-[10px] tracking-[1px] uppercase" style={{ fontFamily: 'var(--font-mono, monospace)', color: '#c9a84c' }}>
+                  {showSubjectPicker ? 'Close' : 'Change'}
+                </span>
+              </button>
+              {showSubjectPicker && (
+                <div className="flex flex-col gap-2 mt-2">
+                  <div className="flex flex-wrap gap-2">
+                    {subjectChoices(focusRows).map(option => {
+                      const active = option.toLowerCase() === focusSubject.toLowerCase();
+                      return (
+                        <button
+                          key={option}
+                          onClick={() => chooseSubject(option)}
+                          className="px-3 py-1.5 rounded-full text-[12px] transition-opacity hover:opacity-80"
+                          style={active
+                            ? { background: '#c9a84c', color: '#0f1724', fontWeight: 700 }
+                            : { border: '1px solid rgba(201,168,76,0.35)', color: '#c9a84c' }}
+                        >
+                          {option}
+                        </button>
+                      );
+                    })}
+                  </div>
+                  <div className="flex gap-2">
+                    <input
+                      className="flex-1 px-3 py-2 rounded-xl text-[14px] outline-none"
+                      style={{
+                        background: 'rgba(255,255,255,0.05)',
+                        border: '1px solid rgba(201,168,76,0.2)',
+                        color: '#e6eef8',
+                        fontFamily: 'var(--font-sans, system-ui)',
+                      }}
+                      placeholder="Something else, e.g. Team meeting"
+                      maxLength={MAX_SUBJECT_LENGTH}
+                      value={subjectInput}
+                      onChange={e => setSubjectInput(e.target.value)}
+                      onKeyDown={e => e.key === 'Enter' && chooseSubject(subjectInput)}
+                    />
+                    <button
+                      onClick={() => chooseSubject(subjectInput)}
+                      className="rounded-xl px-4 py-1.5 text-[11px] tracking-[1px] uppercase font-bold transition-opacity hover:opacity-90"
+                      style={{ background: 'linear-gradient(135deg, #e3c77a, #8a6f27)', color: '#0f1724', fontFamily: 'var(--font-mono, monospace)' }}
+                    >
+                      Use
+                    </button>
+                  </div>
+                  <p className="text-[11px] italic" style={{ color: '#9aa0a6', fontFamily: 'var(--font-serif, Georgia, serif)' }}>
+                    Reading is logged by the reading timer below.
+                  </p>
+                </div>
+              )}
+            </div>
+
             {/* Orbit timer */}
             <div className="flex justify-center mb-3">
               <TimerOrbit elapsed={pomodoroElapsed} total={pomodoroTotal} isRunning={isRunning} size={200} />
@@ -499,7 +696,7 @@ export default function FocusPage() {
             {/* Controls */}
             <div className="flex gap-3 justify-center mb-3">
               <button
-                onClick={() => setIsRunning(r => !r)}
+                onClick={startOrPause}
                 className="rounded-2xl px-8 py-3 font-bold text-[15px] transition-opacity hover:opacity-90"
                 style={{ background: 'linear-gradient(135deg, #e3c77a, #8a6f27)', color: '#0f1724' }}
               >
@@ -517,6 +714,21 @@ export default function FocusPage() {
               >
                 Reset
               </button>
+              {isRunning && mode === 'work' && (
+                <button
+                  onClick={finishBlockEarly}
+                  className="rounded-2xl px-6 py-3 text-[13px] transition-all hover:opacity-80"
+                  style={{
+                    background: 'rgba(201,168,76,0.08)',
+                    border: '1px solid rgba(201,168,76,0.35)',
+                    color: '#c9a84c',
+                    fontFamily: 'var(--font-mono, monospace)',
+                  }}
+                  title="End this block now and log the time spent"
+                >
+                  ✓ Done
+                </button>
+              )}
             </div>
 
             <p
@@ -526,6 +738,18 @@ export default function FocusPage() {
               Sessions today:{' '}
               <span style={{ color: '#c9a84c', fontWeight: 700 }}>{sessions}</span>
             </p>
+            <p
+              className="text-center text-[11px] tracking-[1px] uppercase mt-1"
+              style={{ fontFamily: 'var(--font-mono, monospace)', color: '#9aa0a6' }}
+            >
+              Focus today, reading included:{' '}
+              <span style={{ color: '#c9a84c', fontWeight: 700 }}>{formatFocusTime(focusTodaySeconds)}</span>
+            </p>
+            {focusSaveError && (
+              <p className="text-center text-[11px] mt-2" style={{ color: '#f87171', fontFamily: 'var(--font-mono, monospace)' }}>
+                {focusSaveError}
+              </p>
+            )}
           </div>
         </GlassCard>
       </div>
@@ -881,13 +1105,13 @@ export default function FocusPage() {
       {/* ── Weekly Recap ────────────────────────────────────────── */}
       {!(isRecapDay() && readingSessions.length > 0) && weeklyRecap}
 
-      {/* ── Recent Sessions ─────────────────────────────────────── */}
+      {/* ── Recent Reading ──────────────────────────────────────── */}
       {readingSessions.length > 0 && (
         <div className="px-4 pb-4">
           <GlassCard>
             <div className="p-4">
               <div className="text-[10px] tracking-[1.8px] uppercase mb-3" style={{ fontFamily: 'var(--font-mono, monospace)', color: '#c9a84c' }}>
-                Recent Sessions
+                Recent Reading
               </div>
               <div className="flex flex-col gap-3">
                 {readingSessions.slice(0, 5).map(s => (
@@ -984,6 +1208,142 @@ export default function FocusPage() {
                   )
                 ))}
               </div>
+            </div>
+          </GlassCard>
+        </div>
+      )}
+
+      {/* ── Focus Log: every session, reading included ──────────── */}
+      {focusLog.length > 0 && (
+        <div className="px-4 pb-4">
+          <GlassCard>
+            <div className="p-4">
+              <div className="text-[10px] tracking-[1.8px] uppercase mb-1" style={{ fontFamily: 'var(--font-mono, monospace)', color: '#c9a84c' }}>
+                Focus Log
+              </div>
+              {weekTotals.length > 0 && (
+                <div className="mb-4">
+                  <p className="text-[11px] mb-2" style={{ fontFamily: 'var(--font-mono, monospace)', color: '#9aa0a6' }}>
+                    {formatFocusTime(weekTotalSeconds)} over the last 7 days
+                  </p>
+                  <div className="flex flex-col gap-2">
+                    {weekTotals.map(t => (
+                      <div key={t.subject}>
+                        <div className="flex justify-between gap-3 text-[13px] mb-1">
+                          <span className="truncate" style={{ fontFamily: 'var(--font-serif, Georgia, serif)', color: '#e6eef8' }}>
+                            {t.subject === READING_SUBJECT ? '📖 ' : ''}{t.subject}
+                          </span>
+                          <span style={{ fontFamily: 'var(--font-mono, monospace)', color: '#c9a84c' }}>{formatFocusTime(t.seconds)}</span>
+                        </div>
+                        <div className="h-1.5 rounded-full overflow-hidden" style={{ background: 'rgba(201,168,76,0.15)' }}>
+                          <div
+                            className="h-full rounded-full"
+                            style={{
+                              background: '#c9a84c',
+                              width: `${Math.max(4, Math.round((t.seconds / Math.max(1, weekTotals[0].seconds)) * 100))}%`,
+                            }}
+                          />
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+              <div className="flex flex-col gap-3">
+                {shownLog.map(e => (
+                  e.focus && editingFocusId === e.focus.id ? (
+                    <div key={e.key} className="flex flex-col gap-2">
+                      <div className="flex gap-2">
+                        <label className="flex-[2] flex flex-col gap-1">
+                          <span className="text-[10px] tracking-[1.4px] uppercase" style={{ fontFamily: 'var(--font-mono, monospace)', color: '#9aa0a6' }}>Subject</span>
+                          <input
+                            className="px-3 py-2 rounded-xl text-[14px] outline-none"
+                            style={{ background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(201,168,76,0.2)', color: '#e6eef8', fontFamily: 'var(--font-sans, system-ui)' }}
+                            maxLength={MAX_SUBJECT_LENGTH}
+                            value={editFocusSubject}
+                            onChange={ev => setEditFocusSubject(ev.target.value)}
+                            onKeyDown={ev => ev.key === 'Enter' && saveFocusEdit()}
+                          />
+                        </label>
+                        <label className="flex-1 flex flex-col gap-1">
+                          <span className="text-[10px] tracking-[1.4px] uppercase" style={{ fontFamily: 'var(--font-mono, monospace)', color: '#9aa0a6' }}>Minutes</span>
+                          <input
+                            className="px-3 py-2 rounded-xl text-[14px] outline-none"
+                            style={{ background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(201,168,76,0.2)', color: '#e6eef8', fontFamily: 'var(--font-sans, system-ui)' }}
+                            type="number"
+                            min={1}
+                            max={1440}
+                            value={editFocusMinutes}
+                            onChange={ev => setEditFocusMinutes(ev.target.value)}
+                            onKeyDown={ev => ev.key === 'Enter' && saveFocusEdit()}
+                          />
+                        </label>
+                      </div>
+                      <div className="flex gap-2 items-center">
+                        <button
+                          onClick={() => setEditingFocusId(null)}
+                          className="text-[11px] tracking-[1px] uppercase transition-opacity hover:opacity-70"
+                          style={{ fontFamily: 'var(--font-mono, monospace)', color: '#9aa0a6' }}
+                        >
+                          Cancel
+                        </button>
+                        <button
+                          onClick={saveFocusEdit}
+                          className="rounded-xl px-4 py-1.5 text-[11px] tracking-[1px] uppercase font-bold transition-opacity hover:opacity-90"
+                          style={{ background: 'linear-gradient(135deg, #e3c77a, #8a6f27)', color: '#0f1724', fontFamily: 'var(--font-mono, monospace)' }}
+                        >
+                          Save
+                        </button>
+                        <button
+                          onClick={() => removeFocusSession(e.focus!)}
+                          className="ml-auto text-[11px] tracking-[1px] uppercase transition-opacity hover:opacity-70"
+                          style={{ fontFamily: 'var(--font-mono, monospace)', color: '#f87171' }}
+                        >
+                          Delete
+                        </button>
+                      </div>
+                    </div>
+                  ) : (
+                    <div key={e.key} className="flex items-center justify-between gap-3">
+                      <div className="min-w-0">
+                        <p className="text-[14px] font-medium truncate" style={{ fontFamily: 'var(--font-serif, Georgia, serif)', color: '#e6eef8' }}>
+                          {e.kind === 'reading' ? `📖 ${READING_SUBJECT}` : e.subject}
+                        </p>
+                        <p className="text-[10px] mt-0.5 truncate" style={{ fontFamily: 'var(--font-mono, monospace)', color: '#9aa0a6' }}>
+                          {formatLogWhen(e)}
+                          {e.kind === 'reading' && e.reading?.bookTitle ? ` · ${e.reading.bookTitle}` : ''}
+                          {e.focus?.planned_seconds != null && e.seconds < e.focus.planned_seconds - 30 ? ' · ended early' : ''}
+                          {e.focus && (
+                            <>
+                              {' '}
+                              <button
+                                onClick={() => openFocusEdit(e.focus!)}
+                                className="underline underline-offset-2 transition-opacity hover:opacity-70"
+                                style={{ color: '#c9a84c' }}
+                                aria-label={`Edit this ${e.subject} session`}
+                              >
+                                edit
+                              </button>
+                            </>
+                          )}
+                        </p>
+                      </div>
+                      <p className="text-[14px] font-medium shrink-0" style={{ fontFamily: 'var(--font-serif, Georgia, serif)', color: '#c9a84c' }}>
+                        {formatFocusTime(e.seconds)}
+                      </p>
+                    </div>
+                  )
+                ))}
+              </div>
+              {focusLog.length > 8 && (
+                <button
+                  onClick={() => setShowAllLog(v => !v)}
+                  className="mt-3 text-[11px] tracking-[1px] uppercase transition-opacity hover:opacity-70"
+                  style={{ fontFamily: 'var(--font-mono, monospace)', color: '#c9a84c' }}
+                >
+                  {showAllLog ? 'Show less' : 'Show more'}
+                </button>
+              )}
             </div>
           </GlassCard>
         </div>
