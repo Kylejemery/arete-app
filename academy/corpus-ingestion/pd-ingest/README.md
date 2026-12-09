@@ -124,3 +124,14 @@ holds a whole chapter is cited `Plut. Cat. Min. 5`, part of one
 `Plut. Cat. Min. 9.1–3` (`locatorOf` and `sectionLabelOf` in `sources.js`,
 which `build.js` now hands the parsed sections). Staged only. Admission
 record: `docs/corpus/ADMISSIONS_2026-10-03_PLUTARCH_CATO_MINOR.md`.
+
+## Epictetus, Encheiridion, Long 1890 (2026-12-09)
+
+`epictetus-enchiridion-long-1890`: Long's translation from the Perseus TEI
+(PerseusDL/canonical-greekLit at a pinned commit, through `localFiles`:
+Gutenberg was refused by the egress proxy). The TEI has chapters and no
+sections, so `perseus-tei.js` now takes a chapter with no section divisions as
+its own citation: one chunk per chapter, locator "1" to "53". Eleven
+transcription slips are corrected in `parse.fixes`. A second translation
+beside Higginson's, which stays live. Built only, not staged. Admission
+record: `docs/corpus/ADMISSIONS_2026-12-09_ENCHIRIDION_LONG.md`.

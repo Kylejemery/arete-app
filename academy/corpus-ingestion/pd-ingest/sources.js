@@ -564,6 +564,52 @@ const SOURCES = [
       { question_id: 'Q05', role: 'complicates', position: 'Cato is famed for firmness against pleasures and fears, yet grieves for Caepio with lamentation and a costly funeral; Plutarch defends the grief as tenderness mingled with inflexibility rather than a lapse (11.2–3), so the Stoic ideal of freedom from passion meets a case its admirers would not call a fault.' },
     ],
   },
+
+  // Requested by Kyle, 2026-12-09, so that "How Stoic is your week?" can quote
+  // the Encheiridion in Long's words (the quiz's own decision). A second
+  // translation beside Higginson's, which stays live: nothing is superseded.
+  // Gutenberg was refused by the session's egress proxy, so the text is the
+  // Perseus Digital Library's TEI of Long, read from PerseusDL/canonical-
+  // greekLit at a pinned commit (data/raw/<slug>/manifest.json). Admission
+  // record: docs/corpus/ADMISSIONS_2026-12-09_ENCHIRIDION_LONG.md.
+  {
+    slug: 'epictetus-enchiridion-long-1890', batch: 'enchiridion-long-2026-12', citedBy: ['Requested by Kyle, 2026-12-09'],
+    tier: 1, author: 'Epictetus', work: 'Enchiridion (tr. Long)',
+    language: 'english', translator: 'George Long',
+    edition: 'The Discourses of Epictetus, with the Encheiridion and Fragments (London: George Bell and Sons, 1890; Long\'s translation first published 1877)', edition_year: 1890,
+    text_type: 'primary', quotable_on_air: true, license_status: PD_US,
+    urls: [], localFiles: ['tlg0557.tlg002.perseus-eng3.xml'],
+    sourceUrl: 'https://github.com/PerseusDL/canonical-greekLit/blob/8eaad8b8140c96ff6dbbb3aa750af81b88e46807/data/tlg0557/tlg002/tlg0557.tlg002.perseus-eng3.xml',
+    licenseEvidence: 'George Long, tr., The Discourses of Epictetus, with the Encheiridion and Fragments. London: George Bell and Sons, 1890 (the translation was first published in 1877). Published before 1931: public domain in the United States. The text is the Perseus Digital Library\'s digitisation (urn:cts:greekLit:tlg0557.tlg002.perseus-eng3, Trustees of Tufts University), whose TEI header reads: "Available under a Creative Commons Attribution-ShareAlike (CC BY-SA) license." That license covers Perseus\'s encoding; the 1890 translation it carries is public domain. Attribution: Perseus Digital Library, Tufts University.',
+    parser: 'perseus-tei',
+    parse: {
+      labelOf: (c) => `Chapter ${c}`,
+      // Slips in the Perseus transcription (a stray full stop, a word broken
+      // across a line or page, one misread letter). None is Long's wording.
+      // Not checked against the printed page: archive.org was not reachable.
+      fixes: [
+        [/And add this\. reflection/g, 'And add this reflection', 'stray full stop (9, "And add this reflection")'],
+        [/and were so\. called\./g, 'and were so called.', 'stray full stop (15, "so called")'],
+        [/either when a\. child/g, 'either when a child', 'stray full stop (16, "a child")'],
+        [/that you do not\. lament/g, 'that you do not lament', 'stray full stop (16, "do not lament")'],
+        [/man’s child\. or wife/g, 'man’s child or wife', 'stray full stop (26, "child or wife")'],
+        [/earnestness is about\. it:/g, 'earnestness is about it:', 'stray full stop (52, "about it")'],
+        [/an ill- instructed man/g, 'an ill-instructed man', 'line-break space in "ill-instructed" (5)'],
+        [/a philo- <pb n="394"\/> sopher/g, '<pb n="394"/>a philosopher', 'word broken across pages 393 and 394 ("philosopher", 22)'],
+        [/your asso- siates/g, 'your associates', 'word broken across a line and misread ("associates", 33)'],
+        [/we lie; out the demonstration/g, 'we lie; but the demonstration', '"out" for "but" (52)'],
+        [/φεωρήματα/g, 'θεωρήματα', 'φ for θ in θεωρήματα (52)'],
+      ],
+    },
+    expect: ['George Long', 'Encheiridion', 'George Bell'],
+    cleaningNote: 'From the Perseus TEI: one chunk per chapter, cited by Long\'s chapter number (1 to 53, the standard numbering). Long\'s footnotes (<note>) leave the body and are staged as note chunks linked to their chapter; the note on the title sits in the <head> and is dropped with it. Quotation marks are restored from <q> markup and verse lines (53) joined with " / ". Eleven transcription slips are corrected (parse.fixes: stray full stops, words broken across a line or page, "out" for "but" and φ for θ in 52), unchecked against the printed page. Long\'s own parenthetical glosses and Greek words are kept as printed.',
+    registrations: [
+      { question_id: 'Q04', role: 'defends', position: 'The Encheiridion opens by dividing things into those in our power (opinion, movement toward a thing, desire, aversion) and those not (body, property, reputation, office): whoever takes only his own as his own can never be compelled, hindered or harmed (1), and the person making progress expects all advantage and harm from himself, not from externals (48).' },
+      { question_id: 'Q05', role: 'defends', position: 'Men are disturbed not by what happens but by their opinions about it (5); faced with another\'s grief, one should see that the opinion, not the event, afflicts him, and may sympathise and even lament with him in words while not lamenting inwardly (16).' },
+      { question_id: 'Q07', role: 'states', position: 'Wish things to happen as they do happen and life will flow smoothly (8); the handbook closes with Cleanthes\'s prayer to be led by Zeus and Destiny, following willingly since the unwilling must follow all the same, and with Socrates\'s word that Anytus and Meletus can kill him but cannot harm him (53).' },
+      { question_id: 'Q14', role: 'defends', position: 'Philosophy is shown in what one does: do not call yourself a philosopher or talk theorems among the uninstructed, but act on them (46); being able to explain Chrysippus is nothing to be proud of, using his precepts is (49); and people spend their effort on the theory of demonstration while neglecting the first and most necessary part, the use of precepts, so that they lie with the proof that one ought not to lie ready to hand (52).' },
+    ],
+  },
 ];
 
 // Cato the Younger: a chunk is cited by chapter when it holds the whole

@@ -48,3 +48,42 @@ test('Cato the Younger: 73 chapters, 318 sections, every word of the TEI body ke
   assert.equal(body.find((c) => c.locator === 'Plut. Cat. Min. 9.1–3').section_label, 'Chapter 9, sections 1–3');
   assert.match(body.find((c) => c.locator === 'Plut. Cat. Min. 56').chunk_text, /the march lasted for seven days consecutively/);
 });
+
+test('a chapter with no section divisions is one section, cited by its number', () => {
+  const xml = `<TEI><text><body><head>Title<note>On the title.</note></head>
+<div type="textpart" subtype="chapter" n="1"><p>First chapter.<note>A note.</note></p></div>
+<div type="textpart" subtype="chapter" n="2"><p>Second.</p><p>Still second.</p></div>
+</body></text></TEI>`;
+  const r = tei.parse(xml);
+  assert.deepEqual(r.sections.map((s) => [s.cite, s.parent]), [['1', '1'], ['2', '2']]);
+  assert.equal(r.sections[0].text, 'First chapter.');
+  assert.deepEqual(r.notes, [{ id: 'note1', text: 'A note.', annotates: '1' }]);
+});
+
+test('Long\'s Encheiridion: 53 chapters, one chunk each, every word of the TEI body kept', () => {
+  const ENCH = 'epictetus-enchiridion-long-1890';
+  const ench = SOURCES.find((s) => s.slug === ENCH);
+  const encFiles = ench.localFiles.map((n) => getLocal(ENCH, n));
+  const r = build(ench, encFiles);
+  assert.ok(r.ok, r.reasons && r.reasons.join('; '));
+  const body = r.chunks.filter((c) => c.kind === 'body');
+  assert.deepEqual(body.map((c) => c.locator), Array.from({ length: 53 }, (_, i) => String(i + 1)));
+  assert.ok(body.every((c) => c.section_label === `Chapter ${c.locator}`));
+  assert.equal(r.stats.noteChunks, 41);
+  // Every transcription fix still matches the file.
+  assert.equal(r.warnings.filter((w) => w.startsWith('fix: ')).length, ench.parse.fixes.length);
+  assert.ok(body.every((c) => !/[<>\u0002\u0003\u0004]|\w\. [a-z]|\w- \w/.test(c.chunk_text)));
+  assert.match(body[4].chunk_text, /^Men are disturbed not by the things which happen, but by the opinions about the things/);
+  assert.match(body[0].chunk_text, /You are an appearance, and in no manner what you appear to be\./);
+  assert.match(body[51].chunk_text, /Therefore we lie; but the demonstration/);
+  // The words of the body, notes and head aside, all reach the chunks in order.
+  const xml = encFiles[0].body.toString('utf8');
+  const words = (s) => s.replace(/[^\p{L}\p{N}]+/gu, ' ').trim().split(/\s+/);
+  const teiWords = words(require('../lib').htmlToText(
+    xml.slice(xml.indexOf('<body'), xml.lastIndexOf('</body>'))
+      .replace(/<head\b[\s\S]*?<\/head>/g, ' ').replace(/<note\b[\s\S]*?<\/note>/g, ' ')
+      .replace(/philo- <pb n="394"\/> sopher/, 'philosopher').replace('asso- siates', 'associates')
+      .replace('ill- instructed', 'ill-instructed').replace('; out the', '; but the').replace('φεωρήματα', 'θεωρήματα'),
+  ));
+  assert.deepEqual(words(body.map((c) => c.chunk_text).join(' ')), teiWords);
+});

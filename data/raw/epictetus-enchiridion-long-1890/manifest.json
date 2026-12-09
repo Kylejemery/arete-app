@@ -1,0 +1,11 @@
+{
+  "files": {
+    "tlg0557.tlg002.perseus-eng3.xml": {
+      "url": "https://github.com/PerseusDL/canonical-greekLit/blob/8eaad8b8140c96ff6dbbb3aa750af81b88e46807/data/tlg0557/tlg002/tlg0557.tlg002.perseus-eng3.xml",
+      "retrieved_at": "2026-12-09T21:10:00Z",
+      "sha256": "bb8befcde4dab99b2326c3d4d5510bb3bd3391cfbd1d595023e1eb9b656b0fe4",
+      "bytes": 61575,
+      "note": "The Perseus Digital Library's TEI of George Long's translation of the Encheiridion (urn:cts:greekLit:tlg0557.tlg002.perseus-eng3), read from a sparse git clone of PerseusDL/canonical-greekLit at commit 8eaad8b8140c96ff6dbbb3aa750af81b88e46807 (2026-12-08). Its header names the printed source: The Discourses of Epictetus, with the Encheridion and Fragments, tr. George Long, London: George Bell and Sons, 1890. The session's egress proxy refused www.gutenberg.org, so fetch.js was not used and the file is read through localFiles, as for Perrin's Cato the Younger."
+    }
+  }
+}
