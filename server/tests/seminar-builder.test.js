@@ -89,7 +89,7 @@ test('syllabus: validation catches unit counts, numbering, missing parts and das
   assert.ok(p.some(x => /unit 3 is numbered 7/.test(x)));
   assert.ok(p.some(x => /unit 4 has no assigned reading/.test(x)));
   assert.ok(p.some(x => /dash in syllabus\.units\[4\]\.proctor_brief/.test(x)));
-  assert.ok(p.some(x => /needs section_labels or a search phrase/.test(x)));
+  assert.ok(p.some(x => /needs section_labels, chunk_ranges or a search phrase/.test(x)));
 });
 
 test('syllabus: a corpus section label may hold an en dash; prose may not', () => {
@@ -111,6 +111,54 @@ test('approve: a locator built from en dash labels carries a hyphen instead', as
   const r = t.seminar_readings.filter(x => x.unit_id === t.seminar_units[1].id);
   assert.equal(r[1].locator, '1 to 1-2');
   assert.deepEqual(r[1].rag_chunk_ids, ['e1', 'e2']);
+});
+
+test('syllabus: a pinned reading needs well formed chunk ranges and a locator', () => {
+  const pinned = extra => ({ ...cicero, search: undefined, chunk_ranges: [[200, 210]], locator: 'Book 3', ...extra });
+  const check = r => S.validateSyllabus({ objectives: ['x'], units: Array.from({ length: 6 }, (_, i) => unit(i + 1, [greene('law-15'), r])) });
+  assert.deepEqual(check(pinned()), []);
+  assert.ok(check(pinned({ chunk_ranges: [[210, 200]] })).some(x => /chunk_ranges must be/.test(x)));
+  assert.ok(check(pinned({ chunk_ranges: [[1.5, 3]] })).some(x => /chunk_ranges must be/.test(x)));
+  assert.ok(check(pinned({ chunk_ranges: [[0, 40]] })).some(x => /pins at most/.test(x)));
+  assert.ok(check(pinned({ locator: '' })).some(x => /needs a locator/.test(x)));
+  assert.deepEqual(S.chunkIndexes([[5, 6], [2, 2], [6, 7]]), [2, 5, 6, 7]);
+});
+
+test('approve: a pinned reading gets exactly its chunks, in text order, and is not searched', async () => {
+  const t = tables(); const db = fakeDb(t, rpcs);
+  t.rag_corpus.push({ id: 'c3', author: 'Cicero', work: 'De Officiis', section_label: '', chunk_index: 201, text_type: 'primary', deprecated: false });
+  const pinned = { ...cicero, search: undefined, chunk_ranges: [[200, 201], [210, 210]], locator: 'Book 3, sections 37 to 39' };
+  const draft = { objectives: ['x'], units: Array.from({ length: 6 }, (_, i) => unit(i + 1, [greene('law-15'), pinned])) };
+  t.seminar_courses[0].syllabus_draft = { proposal: draft };
+  let searches = 0;
+  const out = await S.approveSyllabus(db, 'sem-801', { search: async () => { searches++; return []; } });
+  assert.equal(out.ok, true, JSON.stringify(out.problems));
+  assert.equal(searches, 0);
+  assert.deepEqual(out.searched, []);
+  const r = t.seminar_readings.find(x => x.unit_id === t.seminar_units[0].id && x.work === 'De Officiis');
+  assert.deepEqual(r.rag_chunk_ids, ['c1', 'c3', 'c2']);
+  assert.equal(r.locator, 'Book 3, sections 37 to 39');
+  assert.equal(r.access, 'full_text_corpus');
+});
+
+test('approve: refused when a pinned chunk is missing', async () => {
+  const t = tables(); const db = fakeDb(t, rpcs);
+  const pinned = { ...cicero, search: undefined, chunk_ranges: [[200, 202]], locator: 'Book 3' };
+  t.seminar_courses[0].syllabus_draft = { proposal: { objectives: ['x'], units: Array.from({ length: 6 }, (_, i) => unit(i + 1, [greene('law-15'), pinned])) } };
+  const out = await S.approveSyllabus(db, 'sem-801', { search });
+  assert.equal(out.ok, false);
+  assert.ok(out.problems.some(x => /no live chunk numbered 201, 202/.test(x)));
+  assert.equal(t.seminar_units.length, 0);
+});
+
+test('drafts: SEM 801 pins its two Cicero readings and searches nothing', () => {
+  const draft = require('../seminar/drafts/sem-801.json');
+  const corpus = draft.units.flatMap(u => u.readings).filter(r => r.source === 'corpus');
+  assert.equal(corpus.filter(r => r.search).length, 0);
+  const off = corpus.find(r => r.work === 'De Officiis');
+  const fin = corpus.find(r => r.work === 'De Finibus');
+  assert.deepEqual(S.chunkIndexes(off.chunk_ranges), [224, 225, 226, 275, 276, 284, 285, 286]);
+  assert.deepEqual(S.chunkIndexes(fin.chunk_ranges), [111, 112, 113]);
 });
 
 test('drafts: the SEM 801 proposal passes validation and places each of the 48 laws once', () => {
