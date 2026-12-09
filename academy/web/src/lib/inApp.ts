@@ -48,3 +48,16 @@ export function openAppSubscription(): boolean {
   b.postMessage(JSON.stringify({ type: 'open-subscription' }));
   return true;
 }
+
+/**
+ * Ask the app to open a Cabinet chat with a counselor's question already
+ * asked (app/academy.tsx handles it; builds before that handler ignore the
+ * message). Returns false when not in the app, so callers can fall back to
+ * the web app's chat.
+ */
+export function openAppCabinet(counselor: string, question: string): boolean {
+  const b = isInApp() ? bridge() : null;
+  if (!b) return false;
+  b.postMessage(JSON.stringify({ type: 'open-cabinet', counselor, question }));
+  return true;
+}

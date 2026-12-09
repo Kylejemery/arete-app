@@ -28,6 +28,9 @@ function requestedPath(raw: unknown): string | null {
     return /^\/dashboard\/[A-Za-z0-9/_-]*(\?[A-Za-z0-9=&_-]*)?$/.test(value) ? value : null;
 }
 
+// Counselors an Academy page may open a chat with (see onMessage).
+const CABINET_FROM_ACADEMY = new Set(['marcus']);
+
 function hostOf(url: string): string | null {
     try { return new URL(url).host; } catch { return null; }
 }
@@ -83,10 +86,20 @@ export default function AcademyScreen() {
     const onMessage = useCallback((event: WebViewMessageEvent) => {
         // Only the Academy's own pages may ask for anything.
         if (!event.nativeEvent.url?.startsWith(`${ACADEMY_ORIGIN}/`)) return;
-        let message: { type?: unknown } | null = null;
+        let message: { type?: unknown; counselor?: unknown; question?: unknown } | null = null;
         try { message = JSON.parse(event.nativeEvent.data); } catch { return; }
         if (message?.type === 'open-subscription') openSubscription();
-    }, [openSubscription]);
+        // "How Stoic is your week?" (academy /dashboard/stoic-week) asks the
+        // result's Cabinet question. Only counselors listed here, and only a
+        // short plain question, are accepted.
+        if (message?.type === 'open-cabinet') {
+            const counselor = typeof message.counselor === 'string' ? message.counselor : '';
+            const question = typeof message.question === 'string' ? message.question.trim() : '';
+            if (CABINET_FROM_ACADEMY.has(counselor) && question && question.length <= 200) {
+                router.push({ pathname: '/counselor-chat', params: { id: counselor, initialMessage: question } } as any);
+            }
+        }
+    }, [openSubscription, router]);
 
     const onShouldStartLoadWithRequest = useCallback((req: ShouldStartLoadRequest) => {
         const host = hostOf(req.url);

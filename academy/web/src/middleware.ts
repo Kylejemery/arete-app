@@ -20,11 +20,14 @@ import { RELEASED_PLAYGROUND, SHARE_PARAM, shareCookieName, verifyShareToken } f
 // Research (/research/*) is public working papers: the page and its
 // downloadable data files under public/research/, which the matcher below
 // would otherwise send to /login.
+// The "How Stoic is your week?" quiz (/stoic-week) is public: eighteen
+// scenes scored in the browser, nothing stored, made to be shared. Its
+// member version lives under /dashboard and stays behind sign in.
 // Password-reset surfaces are public: /forgot-password requests the email,
 // /auth/callback exchanges the emailed ?code= for a recovery session (PKCE),
 // /auth/confirm covers the token_hash variant, and /reset-password lets the
 // user set a new password (guarded by that session).
-const PUBLIC_ROUTES = ['/', '/waitlist', '/login', '/signup', '/forgot-password', '/reset-password', '/auth/callback', '/auth/confirm', '/library', '/observatory', '/api/oracle', '/api/linkedin-callback', '/api/cron/post-due']
+const PUBLIC_ROUTES = ['/', '/waitlist', '/stoic-week', '/login', '/signup', '/forgot-password', '/reset-password', '/auth/callback', '/auth/confirm', '/library', '/observatory', '/api/oracle', '/api/linkedin-callback', '/api/cron/post-due']
 // The phone app's Academy API (/api/app/*) carries the member's Supabase
 // token as a bearer header, not a cookie, so the cookie check here would send
 // it to /login. Every route under it authenticates itself (lib/app-academy-auth.ts).
