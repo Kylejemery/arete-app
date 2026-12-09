@@ -11,6 +11,7 @@ import * as Linking from 'expo-linking';
 import * as SplashScreen from 'expo-splash-screen';
 import * as Notifications from 'expo-notifications';
 import { createContext, useContext, useEffect, useRef, useState } from 'react';
+import { endAllTimerActivities } from '@/lib/liveActivity';
 import { ActivityIndicator, AppState, Platform, View } from 'react-native';
 import { seedFromNotification, seedMissedCounselorLines } from '@/lib/counselorLines';
 import { logEvent } from '@/lib/events';
@@ -156,6 +157,9 @@ export default function RootLayout() {
 
   useEffect(() => {
     breadcrumb('root layout mounted');
+    // A Focus timer card left on the lock screen from before the app was
+    // closed shows a timer that no longer exists (timers live in the app).
+    endAllTimerActivities();
   }, []);
 
   // Foreground notification presentation. Registered in an effect (after the

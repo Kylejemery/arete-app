@@ -26,6 +26,7 @@ import { latestKeptPassage } from '@/lib/keptPassages';
 import { isRecapDay } from '@/lib/weeklyRecap';
 import { bookKey, getAllBookNotes, getBookNoteCounts, type BookNote } from '@/lib/bookNotes';
 import { startFocusBlock, stopFocusBlock } from '@/lib/attend';
+import { endAllTimerActivities, endTimerActivity, showTimerActivity } from '@/lib/liveActivity';
 import { getPomodoroCountToday, setPomodoroCountToday } from '@/lib/cabinetSignals';
 import {
   DEFAULT_FOCUS_DURATIONS, MAX_FOCUS_MINUTES, MIN_FOCUS_MINUTES,
@@ -158,6 +159,9 @@ export default function TimerScreen() {
     return () => {
       clearInterval(intervalRef.current);
       if (pomodoroRef.current) clearInterval(pomodoroRef.current);
+      // The timers live in this screen: when it goes, so do their lock
+      // screen cards.
+      endAllTimerActivities();
     };
   }, []);
 
@@ -183,6 +187,7 @@ export default function TimerScreen() {
             clearInterval(pomodoroRef.current);
             setPomodoroRunning(false);
             cancelTimerNotification();
+            endTimerActivity('pomodoro');
             if (pomodoroModeRef.current === 'work') {
               stopFocusBlock().catch(() => {});
               setPomodoroSessions(s => s + 1);
@@ -208,6 +213,7 @@ export default function TimerScreen() {
           clearInterval(pomodoroRef.current);
           setPomodoroRunning(false);
           cancelTimerNotification();
+          endTimerActivity('pomodoro');
           if (pomodoroModeRef.current === 'work') {
             stopFocusBlock().catch(() => {});
             setPomodoroSessions(s => s + 1);
@@ -276,6 +282,7 @@ export default function TimerScreen() {
   const resetPomodoro = () => {
     setPomodoroRunning(false);
     cancelTimerNotification();
+    endTimerActivity('pomodoro');
     stopFocusBlock().catch(() => {});
     setPomodoroTimeLeft(secondsFor(pomodoroMode));
   };
@@ -284,6 +291,7 @@ export default function TimerScreen() {
     clearInterval(pomodoroRef.current);
     setPomodoroRunning(false);
     cancelTimerNotification();
+    endTimerActivity('pomodoro');
     stopFocusBlock().catch(() => {});
     setPomodoroSessions(s => s + 1);
     setPomodoroMode('break');
@@ -313,6 +321,29 @@ export default function TimerScreen() {
     await setFocusDurations(next);
   };
 
+  // Lock screen cards (Live Activities). The clock on each card runs by
+  // itself from these dates; they only change when the timer changes state.
+  const showReadingActivity = (startPageNum: number, pausedSeconds?: number) => {
+    showTimerActivity('reading', {
+      mode: 'reading',
+      title: selectedBook?.title || 'Reading',
+      detail: startPageNum > 0 ? `from p. ${startPageNum}` : '',
+      startMs: sessionStartTime.current + pausedDurationRef.current,
+      pausedSeconds,
+    });
+  };
+
+  const showPomodoroActivity = (mode: 'work' | 'break', endMs: number, pausedSeconds?: number) => {
+    showTimerActivity('pomodoro', {
+      mode: mode === 'work' ? 'focus' : 'break',
+      title: mode === 'work' ? 'Focus' : 'Break',
+      detail: mode === 'work' ? `Session ${pomodoroSessions + 1} today` : 'Rest, then back to it',
+      startMs: Date.now(),
+      endMs,
+      pausedSeconds,
+    });
+  };
+
   const handleStartPress = () => {
     if (!selectedBook) {
       Alert.alert('Select a Book', 'Please select a book you are reading first.');
@@ -336,6 +367,7 @@ export default function TimerScreen() {
     // Focus shield: block the user's chosen distraction apps for the session
     // (opt-in, configured in Settings; no-op when off or unsupported).
     startFocusBlock().catch(() => {});
+    showReadingActivity(parseInt(startPage));
     intervalRef.current = setInterval(() => {
       setSessionSeconds(Math.floor((Date.now() - sessionStartTime.current - pausedDurationRef.current) / 1000));
     }, 1000);
@@ -345,11 +377,16 @@ export default function TimerScreen() {
     clearInterval(intervalRef.current);
     pauseStartRef.current = Date.now();
     setIsPaused(true);
+    showReadingActivity(
+      sessionStartPage,
+      (pauseStartRef.current - sessionStartTime.current - pausedDurationRef.current) / 1000,
+    );
   };
 
   const handleResumePress = () => {
     pausedDurationRef.current += Date.now() - pauseStartRef.current;
     setIsPaused(false);
+    showReadingActivity(sessionStartPage);
     intervalRef.current = setInterval(() => {
       setSessionSeconds(Math.floor((Date.now() - sessionStartTime.current - pausedDurationRef.current) / 1000));
     }, 1000);
@@ -360,6 +397,7 @@ export default function TimerScreen() {
     setIsRunning(false);
     setIsPaused(false);
     stopFocusBlock().catch(() => {});
+    endTimerActivity('reading');
     setEndStartPage(String(sessionStartPage));
     setShowEndPageModal(true);
   };
@@ -595,6 +633,7 @@ export default function TimerScreen() {
                     style={[styles.pomodoroModeBtn, pomodoroMode === m && styles.pomodoroModeBtnActive]}
                     onPress={() => {
                       cancelTimerNotification();
+                      endTimerActivity('pomodoro');
                       setPomodoroMode(m);
                       setPomodoroTimeLeft(secondsFor(m));
                       setPomodoroRunning(false);
@@ -640,9 +679,15 @@ export default function TimerScreen() {
                       pomodoroEndTimeRef.current = Date.now() + pomodoroTimeLeft * 1000;
                       scheduleTimerNotification(pomodoroTimeLeft * 1000, pomodoroMode === 'work' ? 'Focus' : 'Break');
                       if (pomodoroMode === 'work') startFocusBlock().catch(() => {});
+                      showPomodoroActivity(pomodoroMode, pomodoroEndTimeRef.current);
                     } else {
                       cancelTimerNotification();
                       stopFocusBlock().catch(() => {});
+                      showPomodoroActivity(
+                        pomodoroMode,
+                        pomodoroEndTimeRef.current,
+                        Math.max(0, (pomodoroEndTimeRef.current - Date.now()) / 1000),
+                      );
                     }
                     setPomodoroRunning(r => !r);
                   }}
