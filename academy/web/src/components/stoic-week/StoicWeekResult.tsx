@@ -5,7 +5,7 @@ import { DISCIPLINES, DISCIPLINE_LABEL, DISCIPLINE_GLOSS, VIRTUES, VIRTUE_LABEL,
 import type { Score } from '@/lib/stoic-week/scoring';
 import {
   PROFILES, TAG_LINES, COLD_NOTE, BAND_TEXT, CABINET_COUNSELOR,
-  practicesFor, freePractice, lessonHref, type Lesson, type Practice,
+  practicesFor, freePractice, lessonHref, quoteCitation, type Lesson, type Practice,
 } from '@/lib/stoic-week/results';
 import { openAppCabinet } from '@/lib/inApp';
 
@@ -40,6 +40,14 @@ function PracticeCard({ practice, publicPage }: { practice: Practice; publicPage
     <Panel>
       <p className="font-serif text-lg text-academy-text mb-1">{practice.name}</p>
       <p className="text-sm text-academy-text/90 leading-relaxed">{practice.text}</p>
+      {practice.quote && (
+        <figure className="mt-3 border-l-2 border-academy-gold/40 pl-3">
+          <blockquote className="font-serif text-sm text-academy-text/90 leading-relaxed italic">
+            &ldquo;{practice.quote.text}&rdquo;
+          </blockquote>
+          <figcaption className="text-xs text-academy-muted mt-1">{quoteCitation(practice.quote)}</figcaption>
+        </figure>
+      )}
       <p className="text-xs text-academy-muted mt-2 italic">Read {practice.reading}.</p>
       {practice.lesson && <LessonLink lesson={practice.lesson} publicPage={publicPage} />}
     </Panel>

@@ -3,6 +3,8 @@
 
 import { QUESTIONS, FREE_QUESTIONS, DISCIPLINES, type Question } from '../lib/stoic-week/questions'
 import { score, isComplete, showOrder, answerOrder, questionsFor, type Responses, type Version } from '../lib/stoic-week/scoring'
+import { readFileSync } from 'node:fs'
+import { resolve } from 'node:path'
 import { PROFILES, TAG_LINES, COLD_NOTE, practicesFor, freePractice } from '../lib/stoic-week/results'
 
 let pass = 0
@@ -48,10 +50,38 @@ check('tag C in 1,5,6,7,9,15', QUESTIONS.filter(q => q.answers.some(a => a.tag =
 // 2. No dashes anywhere in user facing copy.
 const copy: string[] = []
 for (const q of QUESTIONS) copy.push(q.title, q.scene, ...q.answers.map(a => a.text))
-for (const p of Object.values(PROFILES)) copy.push(p.heading, p.body, p.cabinetQuestion, ...p.practices.flatMap(x => [x.name, x.text, x.reading]))
+for (const p of Object.values(PROFILES)) copy.push(p.heading, p.body, p.cabinetQuestion, ...p.practices.flatMap(x => [x.name, x.text, x.reading, x.quote?.text ?? '']))
 for (const t of Object.values(TAG_LINES)) copy.push(t.line)
 copy.push(COLD_NOTE.text)
 for (const s of copy) check('no dashes', !/[–—]| - /.test(s), s)
+
+// 2b. Every quote is George Long's wording, checked against the Perseus TEI
+// committed for the corpus (data/raw/epictetus-enchiridion-long-1890), and
+// each sits under the chapter it cites. Run from academy/web.
+{
+  const tei = readFileSync(resolve(process.cwd(), '../../data/raw/epictetus-enchiridion-long-1890/tlg0557.tlg002.perseus-eng3.xml'), 'utf8')
+  const chapters = new Map<string, string>()
+  for (const m of tei.slice(tei.indexOf('<body')).matchAll(/<div[^>]*subtype="chapter"[^>]*n="(\d+)"[^>]*>([\s\S]*?)<\/div>/g)) {
+    const text = m[2].replace(/<note[\s\S]*?<\/note>/g, '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').replace(/\s+([,.;:?!])/g, '$1')
+    chapters.set(m[1], text.toLowerCase())
+  }
+  check('Long TEI has 53 chapters', chapters.size === 53, chapters.size)
+  const quoted = new Set<string>()
+  const practices = Object.values(PROFILES).flatMap(p => p.practices)
+  for (const tag of ['D3', 'A4'] as const) practices.push(...practicesFor(tag === 'D3' ? 'desire' : 'action', tag))
+  for (const p of practices) {
+    if (!p.quote || quoted.has(p.name)) continue
+    quoted.add(p.name)
+    const chapter = chapters.get(p.quote.chapter.split('.')[0]) ?? ''
+    for (const piece of p.quote.text.split(' … ')) {
+      const words = piece.replace(/[.;:,]$/, '').toLowerCase()
+      check(`${p.name}: Long's words in chapter ${p.quote.chapter}`, chapter.includes(words), piece)
+    }
+    check(`${p.name}: the reading names the quoted chapter`, p.reading.includes(`Enchiridion ${p.quote.chapter}`) || p.reading.includes(`and ${p.quote.chapter}`), p.reading)
+  }
+  check('seven practices quote Long', quoted.size === 7, [...quoted])
+  for (const d of ['desire', 'action', 'assent', 'steady'] as const) check(`free ${d} practice has a quote`, !!freePractice(d).quote)
+}
 
 // 3. Scoring.
 const top = score('full', all('full', 3))

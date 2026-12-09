@@ -6,7 +6,10 @@
 //
 // What it does with the file:
 //   - one section per <div subtype="section">, cited "<chapter>.<section>",
-//     with the chapter as the parent a chunk never crosses;
+//     with the chapter as the parent a chunk never crosses. A chapter that
+//     holds no section divisions (Long's Encheiridion, tlg0557.tlg002.
+//     perseus-eng3) is one section cited "<chapter>", so each chapter is a
+//     chunk of its own;
 //   - <note> (the translator's footnotes, inline in the TEI) leaves the body
 //     and is returned as a note linked to the section that holds it, as the
 //     LacusCurtius parser does with its notes block. An empty <note/> is
@@ -76,8 +79,14 @@ function parse(xml, options = {}) {
   let chapter = null;
   for (let i = 0; i < opens.length; i++) {
     const o = opens[i];
-    if (o.chapter != null) { chapter = o.chapter; continue; }
     const next = opens[i + 1] ? opens[i + 1].at : body.length;
+    if (o.chapter != null) {
+      chapter = o.chapter;
+      // A chapter with no section divisions (the Encheiridion's) is itself
+      // the citation: cited by its number, and its own parent.
+      if (!opens[i + 1] || opens[i + 1].section == null) raw.push({ cite: String(chapter), html: body.slice(o.end, next) });
+      continue;
+    }
     raw.push({ cite: `${chapter}.${o.section}`, html: body.slice(o.end, next) });
   }
 

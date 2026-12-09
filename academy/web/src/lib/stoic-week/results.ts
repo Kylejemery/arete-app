@@ -1,7 +1,8 @@
 // ─── "How Stoic is your week?": the result text ──────────────────────────────
 // Profiles, practices, readings, "where you go wrong" lines and Academy
 // lessons, from the Results and "Academy lessons for each result" sections of
-// the assessment doc. Copy rule: no dashes.
+// the assessment doc. Copy rule: no dashes. Quotes are Epictetus in George
+// Long's words (the doc's translation decision).
 //
 // Lessons link to the course page, not the session itself, with "start at
 // session N" beside the link: sessions unlock in order once the previous
@@ -23,6 +24,25 @@ export interface Practice {
   text: string;
   reading: string;
   lesson: Lesson | null;
+  /** A passage from the reading, verbatim in George Long's translation. */
+  quote?: Quote;
+}
+
+/**
+ * Epictetus in George Long's translation (The Discourses of Epictetus, with
+ * the Encheiridion and Fragments, 1890), the quiz's chosen translation. Each
+ * quote is checked word for word against the source file in
+ * data/raw/epictetus-enchiridion-long-1890 by the smoke script. Pieces of one
+ * chapter that are not contiguous are joined with " … ".
+ */
+export interface Quote {
+  text: string;
+  /** The Encheiridion chapter, or chapter.section, the text comes from. */
+  chapter: string;
+}
+
+export function quoteCitation(quote: Quote): string {
+  return `Epictetus, Enchiridion ${quote.chapter}, tr. George Long`;
 }
 
 export type ProfileKey = Discipline | 'steady';
@@ -53,12 +73,14 @@ const MORNING_SORT: Practice = {
   name: 'Morning sort',
   text: 'Each morning, write the three things on your mind. Mark each as up to you or not. For each one that is not, write the part of it that is.',
   reading: 'Enchiridion 1 and Discourses 1.1',
+  quote: { chapter: '1', text: 'Of things some are in our power, and others are not. … And the things in our power are by nature free, not subject to restraint nor hindrance: but the things not in our power are weak, slavish, subject to restraint, in the power of others.' },
   lesson: L('phil-701', 4, 'The Discipline of Desire'),
 };
 const GIVE_IT_BACK: Practice = {
   name: 'Give it back',
   text: 'When you feel a loss or the fear of one, say to yourself that it was lent, not owned.',
   reading: 'Enchiridion 3 and 11',
+  quote: { chapter: '11', text: 'Never say about any thing, I have lost it, but say I have restored it. … So long as he may allow you, take care of it as a thing which belongs to another, as travellers do with their inn.' },
   lesson: L('phil-703', 8, 'The Cynic Ideal and the Inviolable Self'),
 };
 const PRACTICE_FEAR: Practice = {
@@ -71,6 +93,7 @@ const LOOK_ODD: Practice = {
   name: 'Look odd for a good reason',
   text: 'Do one thing this week you think is right that will look odd to others.',
   reading: 'Enchiridion 13 and Meditations 12.4',
+  quote: { chapter: '13', text: 'If you would improve, submit to be considered without sense and foolish with respect to externals.' },
   lesson: L('phil-707', 3, 'The Opinion of Others, Industrialized'),
 };
 
@@ -78,12 +101,14 @@ const ROLES_LIST: Practice = {
   name: 'Roles list',
   text: 'Write down your roles: parent, partner, colleague, friend, neighbour, citizen. Next to each, one thing you owe this week. Do them.',
   reading: 'Discourses 2.10 and Enchiridion 30',
+  quote: { chapter: '30', text: 'Does a brother wrong you? Maintain then your own position towards him, and do not examine what he is doing, but what you must do that your will shall be conformable to nature.' },
   lesson: L('phil-701', 5, 'The Discipline of Action, Living Among Others'),
 };
 const RESERVE_CLAUSE: Practice = {
   name: 'Reserve clause',
   text: 'Before each important task, say "I will do this, if nothing prevents it," and judge yourself on how you did it, not on how it landed.',
   reading: 'Enchiridion 4 and Seneca, On Tranquility of Mind 13',
+  quote: { chapter: '4', text: 'If any hindrance to bathing shall happen, let this thought be ready: it was not this only that I intended, but I intended also to maintain my will in a way conformable to nature; but I shall not maintain it so, if I am vexed at what happens.' },
   lesson: L('phil-702', 4, 'The Discipline of Action'),
 };
 const DO_IT_FIRST: Practice = {
@@ -103,6 +128,7 @@ const THE_PAUSE: Practice = {
   name: 'The pause',
   text: 'When something jolts you, say "You are an impression, not the thing itself," and ask whether it concerns what is up to you.',
   reading: 'Enchiridion 1.5 and Discourses 2.18',
+  quote: { chapter: '1.5', text: 'Straightway then practise saying to every harsh appearance, You are an appearance, and in no manner what you appear to be.' },
   lesson: L('phil-701', 3, 'Impressions, Assent, and the Ruling Faculty'),
 };
 const TWO_LINES: Practice = {
@@ -123,6 +149,7 @@ const SIGNS_OF_PROGRESS: Practice = {
   name: 'Signs of progress',
   text: 'At the end of the week, read Epictetus\'s signs of a person making progress and mark the ones that were true of you.',
   reading: 'Enchiridion 48',
+  quote: { chapter: '48', text: 'The signs (marks) of one who is making progress are these: he censures no man, he praises no man, he blames no man, he accuses no man, he says nothing about himself as if he were somebody or knew something.' },
   lesson: L('phil-701', 9, 'The Stoic Sage and the Prokopton'),
 };
 const COUNT_THE_DAYS: Practice = {
