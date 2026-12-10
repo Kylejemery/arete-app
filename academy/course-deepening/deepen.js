@@ -12,7 +12,11 @@
 //   node deepen.js --course phil-702 --dry-run       build the prompts, call no model
 //
 // Options: --max-usd 40 (stop before spending more), --effort high,
-// --model claude-fable-5-2, --force (rewrite a session that already has a draft).
+// --model claude-fable-5-2, --force (rewrite a session that already has a draft),
+// --emit (also print each draft to stdout, gzipped and base64'd in DRAFT lines,
+// for a one-off container whose disk is thrown away; read it back with
+// node collect.js <saved log>). With --emit the process always exits 0, so a
+// restart policy never runs a paid job twice.
 //
 // Reads CLAUDE_API_KEY (or ANTHROPIC_API_KEY), OPENAI_API_KEY (query
 // embeddings), SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY from the
@@ -64,6 +68,7 @@ function parseArgs(argv) {
     else if (a === '--max-usd') args.maxUsd = Number(next());
     else if (a === '--effort') args.effort = next();
     else if (a === '--model') args.model = next();
+    else if (a === '--emit') args.emit = true;
     else throw new Error(`Unknown option ${a}`);
   }
   if (!args.course || !COURSES[args.course]) {
@@ -75,6 +80,17 @@ function parseArgs(argv) {
 function requireEnv(names) {
   const missing = names.filter(n => !process.env[n]);
   if (missing.length) throw new Error(`Missing ${missing.join(', ')} (set in the environment or server/.env)`);
+}
+
+const EMIT_CHUNK = 1500;
+
+// Prints a draft as DRAFT lines: "DRAFT <course> <session> <i>/<n> <base64 of gzip>".
+function emitDraft(course, sessionId, draft) {
+  const b64 = require('zlib').gzipSync(Buffer.from(JSON.stringify(draft))).toString('base64');
+  const n = Math.ceil(b64.length / EMIT_CHUNK);
+  for (let i = 0; i < n; i++) {
+    console.log(`DRAFT ${course} ${sessionId} ${i + 1}/${n} ${b64.slice(i * EMIT_CHUNK, (i + 1) * EMIT_CHUNK)}`);
+  }
 }
 
 class Ledger {
@@ -272,6 +288,7 @@ async function deepenSession({ client, corpus, args, course, session, outline, s
   };
   fs.writeFileSync(path.join(outDir, `session-${session.id}.json`), `${JSON.stringify(draft, null, 2)}\n`);
   fs.writeFileSync(path.join(outDir, `session-${session.id}.md`), markdownOf(draft));
+  if (args.emit) emitDraft(args.course, session.id, draft);
   return { draft };
 }
 
@@ -329,7 +346,10 @@ async function main() {
 }
 
 if (require.main === module) {
-  main().catch(err => { console.error(err.message); process.exit(1); });
+  const emit = process.argv.includes('--emit');
+  main()
+    .then(() => { if (emit) process.exit(0); })
+    .catch(err => { console.error(err.message); process.exit(emit ? 0 : 1); });
 }
 
-module.exports = { parseArgs, sourcesOf, markdownOf, Ledger };
+module.exports = { parseArgs, sourcesOf, markdownOf, Ledger, emitDraft };
