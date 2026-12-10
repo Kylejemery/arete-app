@@ -33,6 +33,7 @@ import { PHIL704_READING } from '@/data/phil704_reading';
 import { PHIL706_READING } from '@/data/phil706_reading';
 import { PHIL707_READING } from '@/data/phil707_reading';
 import { PHIL801_READING } from '@/data/phil801_reading';
+import { readingLink, type ReadingLink } from '@/data/reading-links';
 
 // ── Shapes sent to the app ───────────────────────────────────────────────────
 
@@ -69,7 +70,13 @@ export interface AppLesson {
   parts: AppLessonPart[];
   vocabulary: { term: string; pronunciation: string | null; english: string }[];
   exercises: { label: string; prompt: string; answer: string | null }[];
-  readings: { source: string; passage: string | null; note: string | null }[];
+  /**
+   * link: where the reading opens. A corpus text opens in the app's Library
+   * reader at the passage; scholarship opens its publisher or DOI page. Absent
+   * for readings the Academy cannot open (books outside the corpus, the
+   * student's own work). Older app builds ignore it.
+   */
+  readings: { source: string; passage: string | null; note: string | null; link: ReadingLink | null }[];
   prompt: string | null;
   practice: { coreIdea: string; assignment: string; duration: string; terms: string | null } | null;
   quiz: { count: number; kinds: ('open' | 'mc' | 'msq')[] };
@@ -160,7 +167,7 @@ function fromLessonParts(parts: Omit<LanguageSession, 'vocabulary'>['parts']): A
 }
 
 function readingsOf(items: ReadonlyArray<ReadingItem> | undefined): AppLesson['readings'] {
-  return (items ?? []).map(r => ({ source: r.source, passage: r.passage || null, note: r.note || null }));
+  return (items ?? []).map(r => ({ source: r.source, passage: r.passage || null, note: r.note || null, link: readingLink(r) }));
 }
 
 function practiceOf(pa: { coreIdea: string; assignment: string; duration: string; greekTerms?: string } | undefined): AppLesson['practice'] {

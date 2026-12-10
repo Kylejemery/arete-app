@@ -5,8 +5,8 @@ import { useCallback, useEffect, useState } from 'react';
 import { ActivityIndicator, SafeAreaView, ScrollView, Text, TouchableOpacity, View } from 'react-native';
 import { paywallRoute } from '@/lib/paywall';
 import {
-    AcademyError, getAcademyCatalog, getAcademyLesson, getCourseProgress, hasCompletedFast, lockReasonFor,
-    NATIVE_PROCTOR_COURSES, saveLastLesson, type AcademyCourse, type AcademyLesson, type AcademyTable, type LockReason,
+    AcademyError, getAcademyCatalog, getAcademyLesson, getCourseProgress, hasCompletedFast, libraryReaderRoute, lockReasonFor,
+    NATIVE_PROCTOR_COURSES, saveLastLesson, type AcademyCourse, type AcademyLesson, type AcademyReadingLink, type AcademyTable, type LockReason,
 } from '@/lib/academyNative';
 import { GOLD, MUTED, Prose, WARM, academy as s } from '@/components/academy/AcademyUI';
 
@@ -235,6 +235,7 @@ export default function LessonScreen() {
                                     <Text style={{ color: '#fff', fontSize: 15, fontWeight: '600' }}>{r.source}</Text>
                                     {r.passage ? <Text style={s.meta}>{r.passage}</Text> : null}
                                     {r.note ? <Prose text={r.note} style={{ fontSize: 15 }} /> : null}
+                                    {r.link ? <ReadingLinkButton link={r.link} /> : null}
                                 </View>
                             ))}
                         </Section>
@@ -298,6 +299,23 @@ export default function LessonScreen() {
                 </ScrollView>
             )}
         </SafeAreaView>
+    );
+}
+
+// An assigned reading's way in: a corpus text opens in the Library reader at
+// the passage, scholarship opens its publisher or DOI page in the browser.
+function ReadingLinkButton({ link }: { link: AcademyReadingLink }) {
+    const router = useRouter();
+    const library = link.kind === 'library';
+    const open = () => {
+        if (link.kind === 'library') router.push(libraryReaderRoute(link) as any);
+        else WebBrowser.openBrowserAsync(link.url).catch(() => {});
+    };
+    return (
+        <TouchableOpacity onPress={open} hitSlop={8} style={{ flexDirection: 'row', alignItems: 'center', gap: 4, alignSelf: 'flex-start' }}>
+            <Text style={s.link}>{library ? 'Read in the Library' : 'Publisher page'}</Text>
+            <Ionicons name={library ? 'book-outline' : 'open-outline'} size={14} color={GOLD} />
+        </TouchableOpacity>
     );
 }
 

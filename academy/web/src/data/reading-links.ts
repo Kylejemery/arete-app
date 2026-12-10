@@ -41,6 +41,9 @@ const CORPUS_LINKS: Record<string, CorpusLink> = {
   "Epictetus || Discourses III.1–5 (on God and nature)": ["Epictetus::Discourses", '6c74e73c-4d59-4c2c-b56c-e9c425481315'],
   "Epictetus || Discourses III.22–24 (the Cynic and the philosopher)": ["Epictetus::Discourses", '31064731-97d6-4a8b-b679-95c7b819317c'],
   "Epictetus || Discourses IV.1 (complete — on freedom; the longest discourse)": ["Epictetus::Discourses", '89af926d-92e7-41b9-9eac-0d7ff9ff1419'],
+  // The fragments are Appendix A of Crossley's Golden Sayings, the only
+  // collection of them the corpus holds.
+  "Epictetus || Fragments (selected)": ["Epictetus::Golden Sayings", '0a3ef746-70ba-46e4-9f0d-dd64b7e99a50', 'A life entangled with Fortune'],
   "Epictetus || Encheiridion (complete — read as a unified text, not passage by passage)": ["Epictetus::Enchiridion", 'd7bbd147-7ea2-4e29-83fc-36186f6e1211'],
   // PHIL 704
   "Seneca || Epistulae Morales Ep. 1–5 (complete)": ["Seneca::Letters", '9622a69e-ea3f-438a-8d79-b24c0974a9ec'],
@@ -55,9 +58,9 @@ const CORPUS_LINKS: Record<string, CorpusLink> = {
   "Seneca || De Clementia I (complete)": ["Seneca::Clemency", '89e4f25c-b906-4b9e-873b-1a92e708ec9a'],
   "Seneca || Epistulae Morales Ep. 124 (complete — on virtue and the good)": ["Seneca::Letters", '4d29dbaa-736d-46a7-aa9a-123a07d4f7b6'],
   // PHIL 706
-  "Plato || Protagoras 352a–358d (no one is overcome by pleasure against knowledge)": ["Plato::Protagoras"],
-  "Plato || Gorgias 466d–468e (tyrants do what seems best, not what they will)": ["Plato::Gorgias"],
-  "Plato || Meno 77b–78b (no one desires bad things)": ["Plato::Meno"],
+  "Plato || Protagoras 352a–358d (no one is overcome by pleasure against knowledge)": ["Plato::Protagoras", '5057738b-21c0-4fd1-9d8a-37340c0a8a58', 'reveal your opinion about knowledge'],
+  "Plato || Gorgias 466d–468e (tyrants do what seems best, not what they will)": ["Plato::Gorgias", 'cc3f7174-172b-4bee-abf5-d4f0cd16c142', 'they have the least power of all the citizens'],
+  "Plato || Meno 77b–78b (no one desires bad things)": ["Plato::Meno", 'c52dc7f1-3793-41e7-9c88-1b67c4d2a885', 'Do not all men, my dear sir, desire good'],
   "Epictetus || Discourses 1.18 (that we should not be angry with those who err)": ["Epictetus::Discourses", '6f1c56e5-c295-4357-b85f-76437d3acbc4'],
   "Epictetus || Discourses 1.28 (that we should not be angry with humanity)": ["Epictetus::Discourses", 'dea7b615-8cb2-4fae-abf2-3eae8fa22f39'],
   "Epictetus || Discourses 2.26 (every error involves a contradiction the agent doesn't see)": ["Epictetus::Discourses", '767598ce-8dab-4374-9dfe-b14b861a3027'],
@@ -105,7 +108,7 @@ const CORPUS_LINKS: Record<string, CorpusLink> = {
   "Diogenes Laertius || Lives VII.77-78, 195": ["Diogenes Laërtius::Lives of Eminent Philosophers, Book VII", '0b12119b-5019-4600-98b9-20bc2cc1139a'],
   "Diogenes Laertius || Lives VII.79-81": ["Diogenes Laërtius::Lives of Eminent Philosophers, Book VII", 'f9d254ff-01b0-4b37-b98d-9d71132839a9'],
   "Diogenes Laertius || Lives VII.70, 75, 78, 187": ["Diogenes Laërtius::Lives of Eminent Philosophers, Book VII", '0188bfdf-30f2-4517-8244-1fa27d5ae588'],
-  "Cicero || Academica II.92-95": ["Cicero::Academica"],
+  "Cicero || Academica II.92-95": ["Cicero::Academica", 'dc6299a6-98fb-450b-abd5-e19a5d96a49b', 'are we to be blamed for that viciousness'],
   // PHIL 701
   "Epictetus || Encheiridion §§1–2 (complete)": ["Epictetus::Enchiridion", 'd7bbd147-7ea2-4e29-83fc-36186f6e1211'],
   "Diogenes Laertius || Lives VII.101–104 (on goods and indifferents)": ["Diogenes Laërtius::Lives of Eminent Philosophers, Book VII", 'f796fb00-33da-4e38-96ff-084da75b85d7'],
@@ -131,8 +134,8 @@ const CORPUS_LINKS: Record<string, CorpusLink> = {
   "Epictetus || Encheiridion §49": ["Epictetus::Enchiridion", 'd7d629f2-7229-4f2b-9f7b-0f470423eedb'],
   "Review: Encheiridion §§1–2, 5, 8, 14, 17, 20, 53 || see text": ["Epictetus::Enchiridion", 'd7bbd147-7ea2-4e29-83fc-36186f6e1211'],
   "Review: Encheiridion §§1–5, 8, 17, 53; Discourses I.1, I.4 || see text": ["Epictetus::Enchiridion", 'd7bbd147-7ea2-4e29-83fc-36186f6e1211'],
-  "Cicero || De Finibus III.16–22 and 41–48; IV.20–23": ["Cicero::De Finibus"],
-  "Aristotle || Nicomachean Ethics I.8–10": ["Aristotle::Nicomachean Ethics"],
+  "Cicero || De Finibus III.16–22 and 41–48; IV.20–23": ["Cicero::De Finibus", '951ea011-b5d9-4989-9d6f-147029f59b62', 'whose system I approve of'],
+  "Aristotle || Nicomachean Ethics I.8–10": ["Aristotle::Nicomachean Ethics", 'f8737408-7861-43c0-bdfb-8af9058a4f03', 'what is commonly said about it'],
   "Cicero || De Fato 28–30, 40–43": ["Cicero::De Fato", 'd8ea8fd5-952c-41c3-9f58-105f3050a3e3'],
   "Plutarch || On Common Conceptions 1060B–1063 (selections)": ["Plutarch::Against the Stoics on Common Conceptions"],
   "Musonius Rufus || Lecture 5, 'Which is more effective, theory or practice?'": ["Musonius Rufus::Lectures", '8520da28-d4a4-4ac8-bd1c-013bf1640fd0'],
@@ -170,17 +173,37 @@ const SCHOLARSHIP_LINKS: [RegExp, string][] = [
   [/^Williamson Vagueness/, 'https://doi.org/10.4324/9780203014264'],
 ];
 
-export function readingHref(r: { source: string; passage: string }): string | null {
+// Where a reading opens, in a form both the web and the Arete app can act on:
+// a corpus passage (the app's reader takes the same chunk and quote) or a
+// scholarship page on the open web.
+export type ReadingLink =
+  | { kind: 'library'; author: string; work: string; chunk: string | null; quote: string | null }
+  | { kind: 'web'; url: string };
+
+export function readingLink(r: { source: string; passage: string }): ReadingLink | null {
   const corpus = CORPUS_LINKS[`${r.source} || ${r.passage}`];
   if (corpus) {
     const [text, chunk, quote] = corpus;
-    const sp = new URLSearchParams();
-    if (chunk) sp.set('chunk', chunk);
-    if (quote) sp.set('q', quote);
-    sp.set('text', text);
-    return `/library?${sp.toString()}`;
+    const [author, work] = text.split('::');
+    return { kind: 'library', author, work, chunk: chunk ?? null, quote: quote ?? null };
   }
   const cite = `${r.source} ${r.passage}`;
-  for (const [pattern, url] of SCHOLARSHIP_LINKS) if (pattern.test(cite)) return url;
+  for (const [pattern, url] of SCHOLARSHIP_LINKS) if (pattern.test(cite)) return { kind: 'web', url };
   return null;
+}
+
+// The Library address of a corpus passage: the chunk it starts in, the cited
+// words to land on, and the work to fall back to.
+export function libraryHref(l: { author: string; work: string; chunk: string | null; quote: string | null }): string {
+  const sp = new URLSearchParams();
+  if (l.chunk) sp.set('chunk', l.chunk);
+  if (l.quote) sp.set('q', l.quote);
+  sp.set('text', `${l.author}::${l.work}`);
+  return `/library?${sp.toString()}`;
+}
+
+export function readingHref(r: { source: string; passage: string }): string | null {
+  const link = readingLink(r);
+  if (!link) return null;
+  return link.kind === 'library' ? libraryHref(link) : link.url;
 }
