@@ -120,6 +120,26 @@ test('citations: locator parsing reads laws, page ranges and sections', () => {
   assert.ok(!V.locatorWithin('Plutarch', 'Laws 1 to 4'), 'a word starting with p is not a page');
 });
 
+test('citations: a section range holds every section in it', () => {
+  assert.ok(V.locatorWithin('7.122', '7.121-7.123'));
+  assert.ok(V.locatorWithin('23', '21-25'));
+  assert.ok(V.locatorWithin('2.1 to 2.2', '2.1 to 2.3'));
+  assert.ok(!V.locatorWithin('7.124', '7.121-7.123'));
+  assert.ok(!V.locatorWithin('26', '21 to 25'));
+  assert.ok(V.locatorWithin('Paradox 5', 'Paradox 4-Paradox 5 to Paradox 6'));
+});
+
+test('citations: a corpus range label is stored without a dash', () => {
+  const { resolveCite } = require('../seminar/context');
+  const ctx = {
+    passages: new Map([['P1', { chunk_id: 'c1', author: 'Seneca', work: 'On Clemency', section_label: 'On Clemency 1.1–On Clemency 1.2' }]]),
+    sections: new Map([['R1', { author: 'Diogenes Laertius', work: 'Lives', locator: '7.121–7.123' }]]),
+  };
+  const p = resolveCite({ ref: 'P1' }, ctx);
+  assert.equal(p.locator, 'On Clemency 1.1 to On Clemency 1.2');
+  assert.deepEqual(V.findDashes([{ cites: [p, resolveCite({ ref: 'R1' }, ctx)] }], 'turns'), []);
+});
+
 // ── 3. Quotation limits ─────────────────────────────────────────────────────
 
 const SOURCE = Array.from({ length: 200 }, (_, i) => `power${i}`).join(' ');
