@@ -11,5 +11,337 @@
 import type { DeepenedSession } from '@/data/deepened';
 
 export const PHIL702_DEEPENED: Record<number, DeepenedSession> = {
-
+  1: {
+    "briefing": "Most readers come to the Meditations as to a book of wisdom: a quarry of fine sentences, to be admired and now and then quoted. Pierre Hadot's argument in The Inner Citadel, which you are reading alongside this session, is that this is precisely the wrong way to read them, and his reason is a matter of fact before it is a matter of taste. The Meditations were never meant to be a book. They have no preface, no reader in view, and no addressee except their author, who spends most of them telling himself what to do: \"Begin the morning by saying to thyself, I shall meet with the busybody, the ungrateful, arrogant, deceitful, envious, unsocial.\" Twice in the assigned reading a bare note of place survives, as a place name survives at the foot of a page of field notes: one at the close of Book I, locating the writer among the Quadi on the river Granua, and one at the close of Book II that reads simply \"This in Carnuntum\". Both belong to the Danube frontier, where Marcus spent much of his last decade at war. What we hold is a private notebook of self-formation, kept by a ruling emperor in the intervals of his work. Read as aphorisms, its entries look like conclusions. Read as what they are, they are instructions, reminders and reproaches, issued by a man who does not regard himself as finished.\n\nThe difference changes what counts as understanding the text. Of an aphorism you ask whether it is true and well put. Of an exercise you ask what it is for, what resistance in the writer it is aimed at, and what it would take to perform it yourself. Marcus is on the side of the second set of questions. His teacher Rusticus, he records, taught him to be wary of the forms in which philosophy turns into something to display: he learned from him not to be drawn \"to writing on speculative matters, nor to delivering little hortatory orations\". And Book II has hardly begun before he orders himself, twice within three entries, to put his books aside, on the ground that time is short and he has delayed too long: \"Remember how long thou hast been putting off these things\". So the problem this session works on is not a question about one emperor's habits. It is the question of what separates holding a philosophy from training in one, and why a man who had accepted the Stoic doctrines long before still found it necessary to write them out again, to himself, on campaign.\n\nRead Book I and then Book II slowly, and bring three observations to the seminar. First, notice who is speaking to whom. Book I is written in the first person, as a ledger of debts to the people who formed him; Book II turns to the second person and largely stays there. Second, do not skim the repetitions. Mark each place where Marcus says again what he said a page earlier, because the session will argue that repetition is the method and not a flaw. Third, for each entry in Book II, try to name the pressure that produced it. An entry that begins by predicting ungrateful and arrogant people was written by someone who expected to be tempted to anger before noon. These three features, the self-address, the repetition and the absence of any system, are the signature of the genre, and together they fix the method of PHIL 702. You are here less to learn what Marcus concluded than to learn how he trained, and each session will end by asking you to perform one of his exercises. The first is the morning exercise of Meditations 2.1, rewritten in your own hand for your own day.",
+    "parts": [
+      {
+        "title": "A Notebook, Not a Book",
+        "content": [
+          "Marcus Aurelius was emperor of Rome for nineteen years, years of frontier war, plague and unremitting administration. At some point in them, certainly during the northern campaigns, he wrote the notes we call the Meditations. The first thing to settle is what kind of writing they are, and the text settles it. It is full of allusions no reader was meant to follow. In the portrait of his adoptive father he writes, \"We know how he behaved to the toll-collector at Tusculum who asked his pardon\", and stops. We do not know, and he does not tell us, because the only person addressed already does. He thanks the gods that he never touched Benedicta or Theodotus and leaves the names unexplained. In Meditations 3.14 he lists \"thy own memoirs\" among the things he will not live to reread; the Greek behind Long's word is the ordinary term for personal notes (hypomnemata), and Hadot takes it as the name of the genre to which the whole work belongs. One correction to a common picture: we do not know that Marcus wrote every day. Nothing in the text fixes a rhythm. What it does fix is the audience, which is one man.",
+          "The second-person address is the first clue to what the notes are for. Long's thou and thee are simply the English singular you. Look at the grammar of Book II. Its sentences are commands: \"Throw away thy books; no longer distract thyself\", \"Remember how long thou hast been putting off these things\", and in 2.6 the bitter, doubled \"Do wrong to thyself, do wrong to thyself, my soul\". No one records conclusions in this mood. A conclusion is stated in the indicative: such and such is the case. A command presupposes someone not yet complying. The address therefore divides the writer in two, the one who knows what reason requires and the one who has still to be brought to do it, and the notebook is where the first drills the second. For a Stoic these are not two parts of the soul, a rational master and an irrational beast. There is one ruling faculty (the hegemonikon), and \"The ruling principle is that which rouses and turns itself\". The second person is reason recalling itself to what it has already assented to. Sometimes both voices are audible: \"Hast thou reason? I have.\" In 5.1 a voice from under the bedclothes protests that staying there is pleasanter and is cross-examined until it yields. Even where Marcus writes I, the structure holds. In 2.1 the command is in the second person and the speech commanded is in the first: say to thyself, I shall meet them. The thou belongs to the trainer; the I is the script the trainee is given. That is why your assignment asks you to write you. Writing I, one reports. Writing you, one instructs.",
+          "The second clue is the absence of system. The Meditations have no overall argument, no progression from premise to conclusion, no arrangement by topic. Book II passes from difficult people to the body, to providence, to procrastination, to death, to other people's minds, and to death again. Hadot's explanation is again the genre: this is what a practice log looks like, and a practice log is not a treatise. A carpenter does not write a theory of woodworking in his workshop notebook. He notes what the wood did today, what the chisel required, what he still cannot do well, and he returns to the same difficulty next week because it is still a difficulty. Marcus would have accepted the comparison, since he habitually thinks of philosophy as a craft: \"Love the art, poor as it may be, which thou hast learned, and be content with it\". This is the point John Sellars presses in The Art of Living: for the Stoics philosophy is an art, acquired like any art by principles and training together, and the Meditations show the second half of the apprenticeship. Two cautions keep the claim honest. Absence of system is not absence of argument: 2.11 contains a compact proof that death is neither good nor evil, and 4.4 is a chain of conditionals running from shared reason to a shared city. What is missing is architecture, not reasoning. And Hadot himself holds that beneath the disorder a constant pattern recurs, the three disciplines that are the subject of our next session.",
+          "Where does Book I fit? It is ordered, retrospective and written in the first person, and many scholars think it was composed separately from the rest. Yet it too is an exercise, of gratitude and of holding exemplars before the mind. Nowhere in Book I is a virtue defined. Each is seen in a person: Apollonius allowed him \"to see clearly in a living example\" that one man can be both resolute and yielding. And the book ends in confession, not self-congratulation. The gods, he says, gave him every help, so that \"nothing hindered me from forthwith living according to nature, though I still fall short of it through my own fault\". The entry on Rusticus reads almost as a charter for the notebook that follows. It opens with a diagnosis, \"From Rusticus I received the impression that my character required improvement and discipline\", which is where philosophy as training has to begin. It lists what not to write: nothing speculative, no sermons, nothing done for display. And it names what to do instead: \"to read carefully, and not to be satisfied with a superficial understanding of a book\", and to study Epictetus. The Meditations obey this charter. They are not a treatise, they exhort no one but their author, and so far as we can tell they were shown to nobody."
+        ]
+      },
+      {
+        "title": "Why He Says It Again",
+        "content": [
+          "Anyone who reads the Meditations straight through meets the same thoughts again and again, and the repetition is closer than paraphrase. In 2.11 Marcus asks, \"Now that which does not make a man worse, how can it make a man's life worse?\" Two books later, in 4.8, he writes: \"That which does not make a man worse than he was, also does not make his life worse\". In 2.15 he tells himself \"Remember that all is opinion.\" The great entry 4.3 closes on the words \"The universe is transformation: life is opinion.\" Entry 4.7 says it again as an order to take the opinion away, and 5.19 again: \"Things themselves touch not the soul, not in the least degree\". The instruction to stop guessing at what goes on in other people's minds appears in 2.8, in 2.13, at length in 3.4 and once more in 4.18. An editor preparing a book for readers would have cut most of this.",
+          "Marcus tells us himself why he does it, in three images. The first is dyeing. \"Such as are thy habitual thoughts, such also will be the character of thy mind; for the soul is dyed by the thoughts.\" Cloth does not take a fast colour from one immersion, and character on this view is the accumulated colour of what one has thought repeatedly; so he goes on at once to order a continuous series of such thoughts. The second image is musical. When circumstances have put you out of tune, he says in 6.11, come back quickly, \"for thou wilt have more mastery over the harmony by continually recurring to it\". The third is medical: \"As physicians have always their instruments and knives ready for cases which suddenly require their skill, so do thou have principles ready\". A scalpel is not news to the surgeon. What matters is that it is sharp and within reach when the case comes in. The test of a principle, on this picture, is not whether you once understood it but whether it is available at the moment it is needed. Hence the demand in 4.3: \"let thy principles be brief and fundamental\", short enough to be recalled in the time it takes an impression to arrive. Hence too 4.12, where a man is to have two rules in readiness. The same idea gives the Handbook of Epictetus its title: an encheiridion is a thing kept in the hand.",
+          "So the repetition is not carelessness. It is the repetition of an athlete, who knows that a skill not practised is a skill being lost, and Marcus uses the image himself when he describes the good man as \"a fighter in the noblest fight\". Knowledge without practice disappears; it does not sit in the mind like a coin in a drawer. Hadot puts the point by saying that the dogmas of the school must be formulated afresh, again and again, if they are to stay alive in the one who holds them, so that each entry is a new act of making a principle present and not a note of something already possessed. The characteristic verb of the notebook is remember: remember how long you have delayed, remember that all is opinion, \"Remember to retire into this little territory of thy own\", \"Remember too on every occasion which leads thee to vexation to apply this principle\". One reminds oneself only of what one is liable to forget at the moment it counts. The entries record what Marcus still needed to practise, not what he had mastered.",
+          "Underneath this lies an old philosophical problem, and seeing it makes the practice more than a regimen. Socrates held that virtue is knowledge and that no one does wrong willingly: the wrongdoer is mistaken about what is good. Marcus accepts this without reserve. The difficult people of 2.1 behave as they do \"by reason of their ignorance of what is good and evil\", and in 4.3 one of the brief principles is that men do wrong involuntarily. But then the question turns back on Marcus. He knows the doctrine. How can he still be angry, distracted, afraid? Either knowledge is not enough, as Aristotle suspected when he insisted on habituation, or Marcus does not yet know in the full sense. The Stoics take the second road. Knowledge, for them, is a grasp so firm that no pressure dislodges it, and what most of us have instead is weak assent, held in the study and surrendered in the street. In the study you agree that an insult is not a harm. In the senate house the impression that you have been harmed arrives with its own vividness, and you agree with that instead. The exercises exist to close the gap between those two assents. Marcus is candid that in his case the gap is open: \"Thou wilt soon die, and thou art not yet simple, nor free from perturbations\".",
+          "Because this is training, failure is expected and provided for. \"Be not disgusted, nor discouraged, nor dissatisfied, if thou dost not succeed in doing everything according to right principles, but when thou hast failed, return back again\". Return is the basic movement of the whole work. He will be transformed within ten days, he tells himself in 4.16, \"if thou wilt return to thy principles and the worship of reason\". In 6.12 the court is a stepmother to whom he owes duty and philosophy the mother to whom he keeps going home: \"return to philosophy frequently and repose in her\". A log whose entries are so many returns will repeat itself by necessity, and it will not advance toward a conclusion, because the thing it records does not conclude. The unit of meaning in the Meditations is not the doctrine stated but the act of coming back to it."
+        ]
+      },
+      {
+        "title": "The Exercises, and the Morning of 2.1",
+        "content": [
+          "To see what Marcus is doing we need to know what ancient philosophy was for. Hadot's central claim, developed in Philosophy as a Way of Life and in The Inner Citadel, is that ancient philosophy was primarily a set of practices for transforming the self, not a body of doctrines to be believed. One went to a philosophical school to be trained, not merely to be informed, and the school's texts were instruments of that transformation and not objects of study for their own sake. Marcus's own definition bears him out. Book II ends with a catalogue of everything unstable in human life and then asks, \"What then is that which is able to conduct a man? One thing, and only one, philosophy.\" What follows is not a list of theses. Philosophy, he says, consists in keeping the daemon within (his name for a person's guiding reason) unharmed, superior to pain and pleasure, doing nothing without purpose or with hypocrisy, accepting what is allotted, and waiting for death with a cheerful mind. That describes a condition to be maintained, and a condition is maintained by doing things.",
+          "Hadot calls those things spiritual exercises. The adjective does not mean religious; it means that the whole mind is engaged, imagination and feeling as well as intellect. He identifies a definite set: the morning review of the day ahead, the evening examination of the day past, the premeditation of adversity, the view from above, the contemplation of death, and the practice of attention (prosoche, continuous watchfulness over one's own judgments). These are not metaphors. They are concrete procedures, prescribed by teachers and carried out by pupils, and the Meditations are the record of Marcus carrying them out. Most can be found in the first few books. The morning exercise opens Book II and returns in 5.1: \"In the morning when thou risest unwillingly, let this thought be present\". The contemplation of death governs 2.11, \"Since it is possible that thou mayest depart from life this very moment, regulate every act and thought accordingly\", and 2.5, where each act is to be done as though it were the last. Attention is the burden of 2.8, where \"those who do not observe the movements of their own minds must of necessity be unhappy\", and it becomes a standing question in 5.11: \"About what am I now employing my own soul?\" The view from above appears in 4.3, where the whole earth is a point, and in 4.32, which surveys the busy, vanished world of Vespasian's time.",
+          "Two qualifications. The evening examination is best attested not in Marcus but in Seneca, who describes in his treatise on anger how he reviewed each day before sleep. The Meditations contain no nightly ledger of that kind, though 5.31 has its shape: \"How hast thou behaved hitherto to the gods, thy parents, brethren, children, teachers\". And the list is not closed. Marcus has techniques of his own, such as taking a thing apart until it loses its glamour: in 2.2 he resolves himself into flesh, breath and the ruling part. His criterion for all of them is use. Of one device, reviewing the long-lived who are dead anyway, he remarks in 4.50 that it is \"a vulgar, but still a useful help\". An exercise is kept because it works on the man who performs it.",
+          "Now read 2.1 as the performance of one of these exercises. Its first sentence is the premeditation of adversity, the practice of meeting difficulty in thought before it arrives in fact, so that when it comes it comes as something already faced. Seneca recommends rehearsing exile, illness and bereavement for the same reason: what has been expected strikes less hard. Marcus's object is characteristic. He does not rehearse shipwreck. He rehearses people: \"the busybody, the ungrateful, arrogant, deceitful, envious, unsocial\". For an emperor, adversity mostly arrived in the form of the persons admitted to his presence between morning and night. This is not cynicism and it is not complaint. It is the refusal to be surprised by what is certain. He states the principle in 5.17: \"To seek what is impossible is madness: and it is impossible that the bad should not do something of this kind.\" To expect that today, uniquely, everyone will behave well is the real error of judgment, and anger is partly the sound of that expectation breaking.",
+          "But the anticipation takes one sentence, and the entry has five more. It is sometimes said that in an exercise like this the content hardly matters and the act of performing it is everything. The text does not support that. What follows the prediction is a set of reasons, and they are what the exercise installs. First a diagnosis: \"All these things happen to them by reason of their ignorance of what is good and evil.\" This is the Socratic thesis again; the offender is a man making a mistake. Then a claim of kinship: the wrongdoer shares the same intelligence and the same portion of divinity as Marcus. Then a double conclusion: \"I can neither be injured by any of them, for no one can fix on me what is ugly, nor can I be angry with my kinsman, nor hate him.\" The first half protects and the second half obliges. The only injury that counts is to become ugly, that is, vicious, and no one else can do that to me. But the man I am thus safe from is my relative, so safety gives no licence to despise him. Then an image that makes cooperation a fact of anatomy: \"like feet, like hands, like eyelids, like the rows of the upper and lower teeth\". And last a sting: \"it is acting against one another to be vexed and to turn away\". Not only retaliation is ruled out. So is the cold withdrawal that most of us count as restraint.",
+          "So the morning exercise does two things at once. It removes surprise, and it loads the reasons that will govern the response once the surprise is gone. Premeditation alone would produce a braced and armoured man, ready for the worst. Premeditation joined to these principles produces someone prepared to work alongside the people he has just described. Marcus is training his impressions before the day begins, and the exercise is the doctrine brought to bear on this particular morning."
+        ]
+      },
+      {
+        "title": "The Objection: Can Practice Be Separated from Theory?",
+        "content": [
+          "The reading developed so far invites an objection, and it should be put as strongly as possible. If the Meditations are a practice log and not philosophy, if what matters is how Marcus trained and not what he believed, then the exercises begin to look like techniques whose content is beside the point: a man telling himself useful things until they stick. Marcus even seems to say so: \"Let these principles be enough for thee; let them always be fixed opinions.\" A critic can press two points. Repetition does not make a proposition true, and a mind dyed by habitual thoughts may simply be a mind well indoctrinated. And the contrast between doctrine and practice is foreign to the Stoics themselves, for whom virtue is a kind of knowledge.",
+          "The answer is in the exercises themselves, which are made of arguments. Consider the retreat into oneself in 4.3. Marcus does not withdraw in order to empty his mind. He withdraws to consult it: \"Recall to thy mind this conclusion, that rational animals exist for one another\", and, if he is discontented with his lot, to \"remember the arguments by which it has been proved that the world is a kind of political community\". The principles are brief because they are abbreviations. Each stands for a demonstration already worked through, which is why 2.11 can still unpack one of them into a full proof when the fear of death requires it. What Marcus admired in his teacher Sextus was the power of discovering and ordering \"the principles necessary for life\" in a methodical way. So the accurate formula is not practice instead of theory but theory in its last stage, the stage of use. The exercises do not make the principles true; they make true principles operative. And since a Stoic counts as knowledge only what actually governs assent, drilling a principle is the completion of knowing it, not an addition from outside. Nor is the door closed to revision. One of the two rules Marcus keeps in readiness in 4.12 is to change his opinion whenever someone shows him he is wrong. A reader unpersuaded by the principles cannot be drilled into them and should not wish to be. That is why this course will keep returning to what Marcus believed and why: it is necessary, although it is not the goal.",
+          "The same answer dissolves the surface contradictions that a systematic reader finds in the text. Take books. \"Throw away thy books; no longer distract thyself: it is not allowed\", says 2.2, and 2.3 repeats it: \"cast away the thirst after books\". Yet Book I thanks Rusticus for teaching him to read closely and for lending him Epictetus, and in 4.41 he is quoting from memory: \"Thou art a little soul bearing about a corpse, as Epictetus used to say\". The contradiction disappears once we ask what each entry is treating. What 2.3 condemns is a thirst, and the next entry names the disease: \"Remember how long thou hast been putting off these things\". For a bookish man, one more book is the most respectable way of not beginning. Entry 3.14 says so outright: he will never read the extracts he was saving for old age, so let him \"come to thy own aid, if thou carest at all for thyself, while it is in thy power\". And 2.7 prescribes the opposite medicine for the opposite condition. When outward business scatters you, \"Give thyself time to learn something new and good, and cease to be whirled around.\" These are prescriptions written for one patient at particular moments. Providence is a second case. Entry 2.3 asserts it flatly, yet 4.3 offers the alternative \"either there is providence or atoms\", and 6.10 works through both branches. In a treatise this would be vacillation. In an exercise it shows the practical conclusion standing on either hypothesis, so that a moment of doubt cannot become an excuse.",
+          "A last form of the objection concerns style. If these are private drills, why are they so well written? Rusticus had taught him \"to abstain from rhetoric, and poetry, and fine writing\", and yet the notebook is full of made images. Hadot's reply is that the writing is part of the exercise. A principle repeated in the same flat words loses its hold on the mind; to strike again it must be struck freshly, and so Marcus keeps searching for the formulation that will persuade him this time. \"Be like the promontory against which the waves continually break\" is not there to please a reader. It is there because an image can be held in the mind in the middle of a bad afternoon when an argument cannot. The Meditations keep faith with Rusticus all the same: their rhetoric has an audience of one, and its only purpose is his assent."
+        ]
+      },
+      {
+        "title": "The Surgery: Studying Marcus and Following Him",
+        "content": [
+          "Marcus tells us how he came to the teacher who shaped him most. Among his debts to Rusticus he records being made acquainted with \"the discourses of Epictetus, which he communicated to me out of his own collection\". Epictetus used to tell his students that a philosopher's school is a surgery, a doctor's consulting room, and not a lecture hall. People do not come to a doctor in health; they come with something wrong. They should therefore not expect to go away having enjoyed themselves, but having been treated, which is seldom comfortable. The image sets a standard of success. The question to ask on leaving is not what you now know but what has been done to you. Marcus absorbed the picture entire. His principles are the instruments and knives a physician keeps ready, and in 5.9 philosophy is a remedy applied to a sore place. Epictetus speaks as the doctor, and is severe. Marcus is doctor and patient at once, and adds a gentleness the teacher could not afford: \"do not return to philosophy as if she were a master, but act like those who have sore eyes and apply a bit of sponge and egg\". One goes back to the treatment for relief, not to be punished.",
+          "That is the standard of PHIL 702: you should leave each session having felt something change, not merely having acquired new information. The measure is transformation, not the accumulation of knowledge. It follows that this is not a course about Marcus Aurelius. It is a course that takes Marcus as a guide, and the difference is the difference between studying him and following him. To study Marcus is to accumulate knowledge about a Roman emperor: his reign, his teachers, his sources. To follow Marcus is to do what he did, to take the exercises he performed and perform them in your own circumstances, where the busybody and the ungrateful have other names. The first can be done from the spectator's seat. The second cannot. Marcus drew the same line. What he prized in Apollonius was a man who regarded \"his experience and his skill in expounding philosophical principles as the smallest of his merits\".",
+          "For this reason each session will identify one practice that Marcus is performing in the passages under study and ask you to perform the same practice before the next session. This is not supplementary material. It is the course. The lesson supplies the theory. The assignment supplies the work, and only the work produces change. Without it you have read about Marcus. With it you have begun to train alongside him, and you will read him differently, because someone who has tried to keep a principle ready through an ordinary day knows from the inside why the notebook repeats itself.",
+          "The first assignment is the morning exercise. Reread Meditations 2.1, then write your own version: a short paragraph, addressed to yourself, anticipating the specific difficulties of your coming day. The close reading suggests how. Be particular. Marcus lists types because he is writing for a day he knows; you should name the meeting, the person, the temptation. Write you and not I, so that the voice on the page is the trainer's. And do not philosophize: drill. That does not mean leaving the reasons out, since reasons are what 2.1 mostly consists of. It means what Rusticus meant by no speculative writing and no little sermons. Do not argue for your principles, decorate them or explore them. State the difficulty, state in a line the principle you already hold that bears on it, brief and fundamental in the manner of 4.3, and state the response you require of yourself, as Marcus ends by forbidding himself to be vexed or to turn away. Then go through the day and notice whether the words were at hand when they were needed. Marcus's claim for the practice is sober: the mind can turn what blocks it into material, so that \"that which is a hindrance is made a furtherance to an act\". The difficult person you named in the morning is the exercise. And if the day goes badly, the instruction in 5.9 is already written: when you have failed, return. This paragraph is the first entry in your own practice log."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Marcus Aurelius, Meditations 2.1 (tr. George Long)",
+        "author": "Marcus Aurelius",
+        "work": "Meditations",
+        "chunk": "4b544a66-2eae-4c9d-b164-9b7c1cab7faa"
+      },
+      {
+        "label": "Marcus Aurelius, Meditations 1.17 (tr. George Long)",
+        "author": "Marcus Aurelius",
+        "work": "Meditations",
+        "chunk": "7ef2f3ab-aeb0-4079-a18a-1aff3cfa8b15"
+      },
+      {
+        "label": "Marcus Aurelius, Meditations 2.17 (tr. George Long)",
+        "author": "Marcus Aurelius",
+        "work": "Meditations",
+        "chunk": "91d589f4-e634-4a3b-bb13-d76e1cd70273"
+      },
+      {
+        "label": "Marcus Aurelius, Meditations 1.7 (tr. George Long)",
+        "author": "Marcus Aurelius",
+        "work": "Meditations",
+        "chunk": "72b1afa1-fffe-425f-909b-8c36db2d5091"
+      },
+      {
+        "label": "Marcus Aurelius, Meditations 2.2 (tr. George Long)",
+        "author": "Marcus Aurelius",
+        "work": "Meditations",
+        "chunk": "6d5a92c1-ffd5-4a01-a56f-fdf32cc24b74"
+      },
+      {
+        "label": "Marcus Aurelius, Meditations 2.3 (tr. George Long)",
+        "author": "Marcus Aurelius",
+        "work": "Meditations",
+        "chunk": "196a26e2-a586-4e8e-8453-08f0322c6497"
+      },
+      {
+        "label": "Marcus Aurelius, Meditations 2.4 (tr. George Long)",
+        "author": "Marcus Aurelius",
+        "work": "Meditations",
+        "chunk": "8cd4af54-648a-4073-92eb-ea2c1c070ae2"
+      },
+      {
+        "label": "Marcus Aurelius, Meditations 1.16 (tr. George Long)",
+        "author": "Marcus Aurelius",
+        "work": "Meditations",
+        "chunk": "f1866de5-64d7-4bcd-b845-c6e7a6fd80ed"
+      },
+      {
+        "label": "Marcus Aurelius, Meditations 3.14 (tr. George Long)",
+        "author": "Marcus Aurelius",
+        "work": "Meditations",
+        "chunk": "23cbf0da-d497-4cc5-815c-1d54b6de2823"
+      },
+      {
+        "label": "Marcus Aurelius, Meditations 2.6 (tr. George Long)",
+        "author": "Marcus Aurelius",
+        "work": "Meditations",
+        "chunk": "cde9b9fa-9857-4047-944b-1a8e81462cdf"
+      },
+      {
+        "label": "Marcus Aurelius, Meditations 6.8 (tr. George Long)",
+        "author": "Marcus Aurelius",
+        "work": "Meditations",
+        "chunk": "27866ea3-1bfa-4791-ad42-c84f60b988b1"
+      },
+      {
+        "label": "Marcus Aurelius, Meditations 4.13 (tr. George Long)",
+        "author": "Marcus Aurelius",
+        "work": "Meditations",
+        "chunk": "95d52ab7-3a00-47ba-b1c3-38c6ee1d65b0"
+      },
+      {
+        "label": "Marcus Aurelius, Meditations 5.1 (tr. George Long)",
+        "author": "Marcus Aurelius",
+        "work": "Meditations",
+        "chunk": "5ad3e2b0-c5b7-4dc7-96a9-31a5e36a460f"
+      },
+      {
+        "label": "Marcus Aurelius, Meditations 4.31 (tr. George Long)",
+        "author": "Marcus Aurelius",
+        "work": "Meditations",
+        "chunk": "35f907d5-8a70-4297-80dd-8364f3d15c34"
+      },
+      {
+        "label": "Marcus Aurelius, Meditations 2.11 (tr. George Long)",
+        "author": "Marcus Aurelius",
+        "work": "Meditations",
+        "chunk": "9e2b4a99-9647-444d-944b-9ea57c0062bb"
+      },
+      {
+        "label": "Marcus Aurelius, Meditations 4.4 (tr. George Long)",
+        "author": "Marcus Aurelius",
+        "work": "Meditations",
+        "chunk": "a9ba6689-2967-4999-9d27-326758baba3d"
+      },
+      {
+        "label": "Marcus Aurelius, Meditations 1.8 (tr. George Long)",
+        "author": "Marcus Aurelius",
+        "work": "Meditations",
+        "chunk": "b57e158f-fa00-4357-8e14-cea449d80828"
+      },
+      {
+        "label": "Marcus Aurelius, Meditations 4.8 (tr. George Long)",
+        "author": "Marcus Aurelius",
+        "work": "Meditations",
+        "chunk": "c556a018-e952-4330-92d0-657094624a11"
+      },
+      {
+        "label": "Marcus Aurelius, Meditations 2.15 (tr. George Long)",
+        "author": "Marcus Aurelius",
+        "work": "Meditations",
+        "chunk": "d6878630-e283-4d87-81fd-92d1555f6a69"
+      },
+      {
+        "label": "Marcus Aurelius, Meditations 4.3 (tr. George Long)",
+        "author": "Marcus Aurelius",
+        "work": "Meditations",
+        "chunk": "81c52c23-cddc-4f67-8bf4-3cda1ab3760f"
+      },
+      {
+        "label": "Marcus Aurelius, Meditations 4.7 (tr. George Long)",
+        "author": "Marcus Aurelius",
+        "work": "Meditations",
+        "chunk": "05070319-48e7-47a2-a7e8-4dc8b5add57a"
+      },
+      {
+        "label": "Marcus Aurelius, Meditations 5.19 (tr. George Long)",
+        "author": "Marcus Aurelius",
+        "work": "Meditations",
+        "chunk": "c021d1a0-790b-49d3-834e-03991141260e"
+      },
+      {
+        "label": "Marcus Aurelius, Meditations 2.8 (tr. George Long)",
+        "author": "Marcus Aurelius",
+        "work": "Meditations",
+        "chunk": "f0009e7b-0faa-4893-9d80-d2661dcdf4a9"
+      },
+      {
+        "label": "Marcus Aurelius, Meditations 2.13 (tr. George Long)",
+        "author": "Marcus Aurelius",
+        "work": "Meditations",
+        "chunk": "c49dbafb-51ef-4861-a805-2f48c172163c"
+      },
+      {
+        "label": "Marcus Aurelius, Meditations 3.4 (tr. George Long)",
+        "author": "Marcus Aurelius",
+        "work": "Meditations",
+        "chunk": "b0efdd67-18a4-4caa-8145-afa7df2801a2"
+      },
+      {
+        "label": "Marcus Aurelius, Meditations 4.18 (tr. George Long)",
+        "author": "Marcus Aurelius",
+        "work": "Meditations",
+        "chunk": "1df4836e-6a37-4674-8e73-69f2e649c632"
+      },
+      {
+        "label": "Marcus Aurelius, Meditations 5.16 (tr. George Long)",
+        "author": "Marcus Aurelius",
+        "work": "Meditations",
+        "chunk": "38b9dfcf-7cdf-430f-89c4-69ae7e08bdab"
+      },
+      {
+        "label": "Marcus Aurelius, Meditations 6.11 (tr. George Long)",
+        "author": "Marcus Aurelius",
+        "work": "Meditations",
+        "chunk": "7d205edd-35da-4474-bbec-704b2fd31a3a"
+      },
+      {
+        "label": "Marcus Aurelius, Meditations 3.13 (tr. George Long)",
+        "author": "Marcus Aurelius",
+        "work": "Meditations",
+        "chunk": "db916b0c-3c4b-4458-b500-cf32353d427e"
+      },
+      {
+        "label": "Marcus Aurelius, Meditations 4.12 (tr. George Long)",
+        "author": "Marcus Aurelius",
+        "work": "Meditations",
+        "chunk": "531d235b-1c60-49dd-bce4-34ab1e4e81f8"
+      },
+      {
+        "label": "Marcus Aurelius, Meditations 4.49 (tr. George Long)",
+        "author": "Marcus Aurelius",
+        "work": "Meditations",
+        "chunk": "542fc5ec-cf92-4bfd-b1f4-800a9518da5c"
+      },
+      {
+        "label": "Marcus Aurelius, Meditations 4.37 (tr. George Long)",
+        "author": "Marcus Aurelius",
+        "work": "Meditations",
+        "chunk": "ee5225e2-84e3-4869-a70a-941c3d95ec90"
+      },
+      {
+        "label": "Marcus Aurelius, Meditations 5.9 (tr. George Long)",
+        "author": "Marcus Aurelius",
+        "work": "Meditations",
+        "chunk": "d4861da6-c46d-43be-9dba-6b8b67017ff2"
+      },
+      {
+        "label": "Marcus Aurelius, Meditations 4.16 (tr. George Long)",
+        "author": "Marcus Aurelius",
+        "work": "Meditations",
+        "chunk": "3222e030-8199-44d5-94cc-ad4b8706cee5"
+      },
+      {
+        "label": "Marcus Aurelius, Meditations 6.12 (tr. George Long)",
+        "author": "Marcus Aurelius",
+        "work": "Meditations",
+        "chunk": "b7ab5b18-51f6-4f24-acca-b1e25de21947"
+      },
+      {
+        "label": "Marcus Aurelius, Meditations 2.5 (tr. George Long)",
+        "author": "Marcus Aurelius",
+        "work": "Meditations",
+        "chunk": "acf1cf26-0bdf-4813-b772-5f0c5b364d15"
+      },
+      {
+        "label": "Marcus Aurelius, Meditations 5.11 (tr. George Long)",
+        "author": "Marcus Aurelius",
+        "work": "Meditations",
+        "chunk": "57754188-f10e-4cf7-9b4e-6af979088b2d"
+      },
+      {
+        "label": "Marcus Aurelius, Meditations 4.32 (tr. George Long)",
+        "author": "Marcus Aurelius",
+        "work": "Meditations",
+        "chunk": "e2badb21-cafe-4782-b8a2-13854f3930c4"
+      },
+      {
+        "label": "Marcus Aurelius, Meditations 5.31 (tr. George Long)",
+        "author": "Marcus Aurelius",
+        "work": "Meditations",
+        "chunk": "86f2a08b-d504-46e0-b144-52ccffafb8d3"
+      },
+      {
+        "label": "Marcus Aurelius, Meditations 4.50 (tr. George Long)",
+        "author": "Marcus Aurelius",
+        "work": "Meditations",
+        "chunk": "50a92fab-7a43-4efb-9f4a-3a32fad1ae7c"
+      },
+      {
+        "label": "Marcus Aurelius, Meditations 5.17 (tr. George Long)",
+        "author": "Marcus Aurelius",
+        "work": "Meditations",
+        "chunk": "1a1b993f-9b2b-4b6b-aefa-6be850a4179b"
+      },
+      {
+        "label": "Marcus Aurelius, Meditations 1.9 (tr. George Long)",
+        "author": "Marcus Aurelius",
+        "work": "Meditations",
+        "chunk": "881a85bb-57dc-44c9-89f3-df46196d9cb2"
+      },
+      {
+        "label": "Marcus Aurelius, Meditations 4.41 (tr. George Long)",
+        "author": "Marcus Aurelius",
+        "work": "Meditations",
+        "chunk": "d54deb99-1cbe-45f8-a4b9-aaa8a9eeec7e"
+      },
+      {
+        "label": "Marcus Aurelius, Meditations 2.7 (tr. George Long)",
+        "author": "Marcus Aurelius",
+        "work": "Meditations",
+        "chunk": "2c06a4d1-9e20-452a-abbf-7eeb98520d92"
+      },
+      {
+        "label": "Marcus Aurelius, Meditations 6.10 (tr. George Long)",
+        "author": "Marcus Aurelius",
+        "work": "Meditations",
+        "chunk": "1ce2e914-d4b5-4eea-8b91-d3ca6c5c1fb9"
+      },
+      {
+        "label": "Marcus Aurelius, Meditations 5.20 (tr. George Long)",
+        "author": "Marcus Aurelius",
+        "work": "Meditations",
+        "chunk": "011da514-7261-48db-9164-bfd0931318fb"
+      }
+    ],
+    "model": "claude-fable-5-2",
+    "generatedAt": "2026-12-10T21:53:29.416Z"
+  },
 };
