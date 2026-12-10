@@ -20,12 +20,22 @@
 //     rend="merge"; the earlier part is then left open, as a printed speech
 //     that runs over a paragraph break is;
 //   - verse lines (<l>) are joined with " / ";
+//   - with `pages: true`, a page break <pb n="76"/> marks the page it opens,
+//     so each section carries the printed pages it runs over. A <pb> that
+//     opens a section (nothing before it but markup) is the page the section
+//     starts on, and is placed before the citation. Without the option a <pb>
+//     is dropped, as before. Written for Taylor's Hierocles (1822), which is
+//     transcribed with its printed pages;
+//   - with `noteNumbers: true`, a note is identified by its own n attribute
+//     (<note n="36"> is note36, labelled "Note 36"), so a note keeps the
+//     number the printed book gives it. Without the option notes are counted
+//     from 1 in reading order, as before;
 //   - `fixes` ([pattern, replacement, label]) are applied to the raw XML
 //     first. Each must match, or the source is refused: a fix that no longer
 //     matches means the file changed under it.
 
 const { htmlToText, nfc } = require('../lib');
-const { CITE, NOTE, splitMarked } = require('./common');
+const { CITE, PAGE, NOTE, splitMarked } = require('./common');
 
 const CHAPTER = /<div\b[^>]*\bsubtype="chapter"[^>]*\bn="([^"]+)"[^>]*>/g;
 const SECTION = /<div\b[^>]*\bsubtype="section"[^>]*\bn="([^"]+)"[^>]*>/g;
@@ -106,18 +116,32 @@ function parse(xml, options = {}) {
   for (const s of raw) {
     const html = s.html
       .replace(/<note\b[^>]*\/>/g, () => { emptyNotes += 1; return ''; })
-      .replace(/<note\b[^>]*>([\s\S]*?)<\/note>/g, (_m, inner) => {
-        const id = `note${notes.length + 1}`;
+      .replace(/<note\b([^>]*)>([\s\S]*?)<\/note>/g, (_m, attrs, inner) => {
+        const n = options.noteNumbers ? (attrs.match(/\bn="([^"]+)"/) || [])[1] : null;
+        if (options.noteNumbers && !n) reasons.push(`${s.cite}: a <note> has no n attribute`);
+        const id = n ? `note${n}` : `note${notes.length + 1}`;
+        if (notes.some((x) => x.id === id)) reasons.push(`${s.cite}: note ${id} appears twice`);
         notes.push({ id, text: nfc(htmlToText(inline(inner))).replace(/\s+/g, ' ').replace(/\s+([,.;:!?])/g, '$1').trim(), annotates: s.cite });
         return NOTE(id);
       });
-    marked += `${CITE(s.cite)}${htmlToText(inline(html))}\n\n`;
+    let lead = '';
+    let rest = html;
+    if (options.pages) {
+      const m = rest.match(/^(?:\s|<(?!pb\b)[^>]*>)*?<pb\b[^>]*\bn="([^"]+)"[^>]*\/>/);
+      if (m && !/[^\s]/.test(m[0].replace(/<[^>]*>/g, ''))) {
+        lead = PAGE(m[1]);
+        rest = rest.slice(m[0].length);
+      }
+      rest = rest.replace(/<pb\b[^>]*\bn="([^"]+)"[^>]*\/>/g, (_m, p) => PAGE(p));
+    }
+    marked += `${lead}${CITE(s.cite)}${htmlToText(inline(rest))}\n\n`;
   }
   if (emptyNotes) warnings.push(`${emptyNotes} empty <note/> dropped (no note text in the TEI)`);
 
   const { front, sections } = splitMarked(marked, {
     parentOf: (c) => String(c).split('.')[0],
     labelOf: options.labelOf,
+    leadingPages: Boolean(options.pages),
   });
 
   return {

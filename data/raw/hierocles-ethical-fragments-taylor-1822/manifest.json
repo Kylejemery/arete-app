@@ -1,0 +1,11 @@
+{
+  "files": {
+    "hierocles-ethical-fragments-taylor-1822.xml": {
+      "url": "https://gutenberg.org/cache/epub/75184/pg75184-images.html",
+      "retrieved_at": "2026-12-10T21:00:00Z",
+      "sha256": "7cc1a40244b193c19dcb1af1b472cb587c15f5cd4ac9c8735658649e80037270",
+      "bytes": 58850,
+      "note": "A hand transcription into TEI, not a downloaded file. The session's egress proxy refused www.gutenberg.org for downloads, so Project Gutenberg eBook #75184 (Thomas Taylor, tr., Political Fragments ... and also, Ethical Fragments of Hierocles, Chiswick, 1822; released 2025-01-23, proofread by the Online Distributed Proofreading Team from Internet Archive page images) was read in a browser and its Ethical Fragments (pp. 75-115) and Taylor's footnotes 36 to 53 were typed out from it. The TEI header records the structure and Project Gutenberg's three corrections in these pages. The url is the page the text was read from; fetch.js was not used and the file is read through localFiles."
+    }
+  }
+}
