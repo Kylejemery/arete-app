@@ -1,10 +1,19 @@
 'use client';
 
-import { useState } from 'react';
+import { Suspense, useState } from 'react';
+import { useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import { supabase } from '@/lib/supabase';
 
-export default function SignupPage() {
+// Where to go once signed in, kept to a path on this site so the link cannot
+// send someone elsewhere. The quiz uses it to bring people back to their result.
+function safeRedirect(value: string | null): string | null {
+  return value && value.startsWith('/') && !value.startsWith('//') ? value : null;
+}
+
+function SignupForm() {
+  const redirectTo = safeRedirect(useSearchParams().get('redirectTo'));
+  const loginHref = redirectTo ? `/login?redirectTo=${encodeURIComponent(redirectTo)}` : '/login';
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [confirm, setConfirm] = useState('');
@@ -20,8 +29,10 @@ export default function SignupPage() {
     if (password.length < 6) { setError('Password must be at least 6 characters.'); return; }
     setLoading(true);
     try {
-      const { error: authError } = await supabase.auth.signUp({ email: email.trim(), password });
+      const { data, error: authError } = await supabase.auth.signUp({ email: email.trim(), password });
       if (authError) { setError(authError.message); return; }
+      // Signed in straight away when email confirmation is off.
+      if (data.session) { window.location.href = redirectTo || '/dashboard'; return; }
       setDone(true);
     } catch {
       setError('An unexpected error occurred. Please try again.');
@@ -39,7 +50,7 @@ export default function SignupPage() {
           <p className="text-academy-muted text-sm leading-relaxed mb-6">
             Check your email to confirm your account. Once confirmed, you may begin your studies.
           </p>
-          <Link href="/login" className="text-academy-gold font-semibold hover:opacity-80">
+          <Link href={loginHref} className="text-academy-gold font-semibold hover:opacity-80">
             Proceed to Sign In →
           </Link>
         </div>
@@ -110,7 +121,7 @@ export default function SignupPage() {
 
           <p className="text-center text-academy-muted text-sm mt-6">
             Already enrolled?{' '}
-            <Link href="/login" className="text-academy-gold hover:opacity-80 font-semibold">Sign In</Link>
+            <Link href={loginHref} className="text-academy-gold hover:opacity-80 font-semibold">Sign In</Link>
           </p>
         </div>
 
@@ -121,5 +132,13 @@ export default function SignupPage() {
         </p>
       </div>
     </div>
+  );
+}
+
+export default function SignupPage() {
+  return (
+    <Suspense fallback={<div className="min-h-screen bg-academy-bg" />}>
+      <SignupForm />
+    </Suspense>
   );
 }

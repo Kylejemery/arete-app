@@ -23,6 +23,13 @@ function Panel({ children, className = '', rule = false }: { children: React.Rea
   );
 }
 
+// Sessions inside a course open one at a time, so a lesson deep in a course
+// is reached by working through the ones before it, not by starting there.
+function inOrder(session: number): string {
+  if (session <= 1) return '';
+  return session === 2 ? ' · after session 1' : ` · after sessions 1 to ${session - 1}`;
+}
+
 function LessonLink({ lesson, publicPage }: { lesson: Lesson; publicPage: boolean }) {
   const access = lesson.free ? (publicPage ? 'Free with an Arete account' : 'Free') : 'Premium';
   return (
@@ -30,7 +37,7 @@ function LessonLink({ lesson, publicPage }: { lesson: Lesson; publicPage: boolea
       <Link href={lessonHref(lesson)} className="text-academy-gold hover:text-parchment underline underline-offset-2">
         {lesson.code}, Session {lesson.session}: {lesson.title}
       </Link>
-      {' · '}start at session {lesson.session}{' · '}{access}
+      {inOrder(lesson.session)}{' · '}{access}
     </p>
   );
 }
@@ -207,7 +214,7 @@ export function FullResult({ score, previous, previousOverall, retakeOn, onRetak
           <Link href={lessonHref(profile.overview)} className="text-academy-gold hover:text-parchment underline underline-offset-2">
             {profile.overview.code}, Session {profile.overview.session}: {profile.overview.title}
           </Link>
-          {' · '}start at session {profile.overview.session}{' · '}{profile.overview.free ? 'Free' : 'Premium'}
+          {inOrder(profile.overview.session)}{' · '}{profile.overview.free ? 'Free' : 'Premium'}
         </p>
       )}
 

@@ -294,7 +294,7 @@ export default function StoicWeek({ mode }: { mode: Mode }) {
     return (
       <FreeResult
         score={shown.score}
-        onFull={() => { window.location.href = `/login?redirectTo=${encodeURIComponent(MEMBER_PATH)}`; }}
+        onFull={() => { window.location.href = `/signup?redirectTo=${encodeURIComponent(MEMBER_PATH)}`; }}
         onRestart={() => { clearLocal(); start(true); }}
         onShare={share}
         shareLabel={shareLabel}
