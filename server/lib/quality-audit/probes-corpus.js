@@ -328,11 +328,13 @@ const probes = [
         footnote_run: "a run of the editor's numbered citations",
         footnote_candidate: 'possible citation runs',
         source_site_furniture: "the source site's running page furniture",
+        index_pages: 'an index, a contents page or a bookmark list',
       };
 
       const high = rows.filter(r => r.confidence === 'high');
       const candidates = rows.filter(r => r.confidence === 'candidate');
       const furniture = rows.filter(r => r.confidence === 'furniture');
+      const indexPages = rows.filter(r => r.confidence === 'index');
       const out = [];
 
       if (high.length) {
@@ -418,6 +420,39 @@ const probes = [
             'Embeddings were computed over the text WITH the furniture, so re-embed the work afterwards. ' +
             'Then fix the intake: body_start_marker / body_end_marker on the queue row cut front and back ' +
             'matter, but a footer repeating through the body has to be stripped by the chunker.',
+        }));
+      }
+
+      if (indexPages.length) {
+        const byWork = {};
+        for (const r of indexPages) {
+          const k = `${r.author} / ${r.work}`;
+          byWork[k] = (byWork[k] || 0) + 1;
+        }
+        const worst = Object.entries(byWork).sort((a, b) => b[1] - a[1]);
+
+        out.push(finding({
+          probe: 'corpus.apparatus',
+          domain: DOMAIN,
+          severity: 'warning',
+          key: 'index_pages',
+          title: `${indexPages.length} chunk(s) read like an index or a contents page, not a passage`,
+          detail:
+            'Dense runs of "name, page number" entries, or of bare page numbers, or an etext ' +
+            "editor's bookmark list. Text search ranks these high because they name every topic once, " +
+            'so they come back as Cabinet sources in place of the passages they point to — six of the ' +
+            'seven sources for one test question were Plutarch index pages before ' +
+            '20261210233000_deprecate_index_and_contents_pages.sql. Affected: ' +
+            worst.map(([w, n]) => `${w} (${n})`).join(', ') + '.',
+          count: indexPages.length,
+          evidence: indexPages.slice(0, 10).map(r =>
+            `${r.author} / ${r.work} #${r.chunk_index} — ${r.opening.slice(0, 90)}… [${r.id}]`),
+          action:
+            'Read them. Deprecate — never delete — a window that is more than half list; keep one where ' +
+            "the author's prose (or a preface or commentary) is half or more, because the window may be the " +
+            'only copy of those lines. Then fix the intake: body_end_marker on the queue row cuts back ' +
+            'matter at ingest. If a flagged row is genuinely text (a fragment collection numbered densely, ' +
+            'say), mute this fingerprint with that as the reason.',
         }));
       }
 
