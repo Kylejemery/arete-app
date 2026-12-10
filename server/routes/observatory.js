@@ -526,7 +526,8 @@ router.get('/api/observatory/greeting', async (req, res) => {
 // ---------------------------------------------------------------------------
 // POST /api/observatory/passage — touch a star, draw one passage.
 //
-// Runs match_rag_corpus with the concept as the query, then asks Claude to
+// Runs match_rag_corpus with the star's stored concept embedding (no embedding
+// call at request time, see starPassages), then asks Claude to
 // read the top passages and answer in two parts: a short, precise statement
 // of what these thinkers hold about the concept, and ONE quotation, verbatim,
 // beginning and ending on sentence boundaries. The quotation is verified
@@ -746,6 +747,64 @@ async function composeStarAnswer(concept, chunks) {
   }
 }
 
+// Every star on the sky is a canonical_concepts row, and every row already
+// carries the embedding of its name and description. Searching the corpus with
+// that stored vector needs no embedding call at request time, so touching a
+// star does not depend on OpenAI. A concept that is not (yet) canonical falls
+// back to the passages concept_passage_map has already tied to it.
+async function starPassages(concept, { db = supabase, concepts = canonicalConcepts } = {}) {
+  const want = concept.toLowerCase();
+  let canonical = null;
+  try {
+    const aliases = await concepts.getAliasMap();
+    for (const [raw, hit] of aliases) {
+      if (hit.name.toLowerCase() === want) { canonical = hit; break; }
+      if (!canonical && raw.toLowerCase() === want) canonical = hit;
+    }
+  } catch { /* fall through to the mapped passages */ }
+
+  if (canonical) {
+    const { data } = await db
+      .from('canonical_concepts').select('embedding').eq('id', canonical.id).maybeSingle();
+    const vector = concepts.parseVector(data?.embedding);
+    if (vector && vector.length) {
+      const { data: rows, error } = await db.rpc('match_rag_corpus', {
+        query_embedding: vector,
+        match_count: PASSAGE_MATCH_COUNT,
+        filter_author: null,
+        filter_language: 'english',
+      });
+      if (error) throw new Error(error.message);
+      if (rows && rows.length) return rows;
+    }
+  }
+
+  // Fallback: passages already mapped to this concept (or any raw label that
+  // merged into it), never ones a reviewer rejected.
+  let labels = [concept];
+  if (canonical) {
+    try {
+      const aliases = await concepts.getAliasMap();
+      labels = [...new Set([concept, canonical.name,
+        ...[...aliases].filter(([, h]) => h.id === canonical.id).map(([raw]) => raw)])];
+    } catch { /* keep the bare concept */ }
+  }
+  const { data: mapped } = await db
+    .from('concept_passage_map').select('chunk_id, approved, similarity_score')
+    .in('concept', labels.slice(0, 200))
+    .or('approved.is.null,approved.eq.true')
+    .order('similarity_score', { ascending: false, nullsFirst: false })
+    .limit(PASSAGE_MATCH_COUNT * 4);
+  const ids = [...new Set((mapped || []).map(m => m.chunk_id).filter(Boolean))];
+  if (!ids.length) return [];
+  const { data: chunks, error } = await db
+    .from('rag_corpus').select('id, author, work, section_label, chunk_text')
+    .in('id', ids).eq('deprecated', false).eq('language', 'english');
+  if (error) throw new Error(error.message);
+  const order = new Map(ids.map((id, i) => [id, i]));
+  return (chunks || []).sort((a, b) => order.get(a.id) - order.get(b.id)).slice(0, PASSAGE_MATCH_COUNT);
+}
+
 router.post('/api/observatory/passage', async (req, res) => {
   try {
     const rawIp = req.headers['x-forwarded-for'] || req.socket.remoteAddress || 'unknown';
@@ -767,29 +826,9 @@ router.post('/api/observatory/passage', async (req, res) => {
       });
     }
 
-    if (!process.env.OPENAI_API_KEY) {
-      return res.status(503).json({ error: 'The star does not answer just now.' });
-    }
-
-    const embRes = await fetch('https://api.openai.com/v1/embeddings', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'Authorization': `Bearer ${process.env.OPENAI_API_KEY}`,
-      },
-      body: JSON.stringify({ model: 'text-embedding-3-small', input: concept }),
-    });
-    const embData = await embRes.json();
-    const embedding = embData.data?.[0]?.embedding;
-    if (!embedding) throw new Error('embedding failed');
-
-    const { data: rows, error } = await supabase.rpc('match_rag_corpus', {
-      query_embedding: embedding,
-      match_count: PASSAGE_MATCH_COUNT,
-      filter_author: null,
-      filter_language: 'english',
-    });
-    if (error) throw new Error(error.message);
+    // No live embedding call: a star is a canonical concept, and its vector is
+    // already stored. The concept's mapped passages are the fallback.
+    const rows = await starPassages(concept);
     // Only chunks that hold at least one whole sentence can be quoted.
     const chunks = (rows || []).filter(c => sentenceWindow(c.chunk_text, EXCERPT_MAX_CHARS));
     if (!chunks.length) return res.status(404).json({ error: 'The star holds no passage yet.' });
@@ -829,4 +868,4 @@ router.post('/api/observatory/passage', async (req, res) => {
   }
 });
 
-module.exports = { router, recordRetrieval, _test: { sentenceWindow, looksLikeApparatus, firstJsonObject } };
+module.exports = { router, recordRetrieval, _test: { sentenceWindow, looksLikeApparatus, firstJsonObject, starPassages } };
