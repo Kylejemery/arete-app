@@ -610,6 +610,54 @@ const SOURCES = [
       { question_id: 'Q14', role: 'defends', position: 'Philosophy is shown in what one does: do not call yourself a philosopher or talk theorems among the uninstructed, but act on them (46); being able to explain Chrysippus is nothing to be proud of, using his precepts is (49); and people spend their effort on the theory of demonstration while neglecting the first and most necessary part, the use of precepts, so that they lie with the proof that one ought not to lie ready to hand (52).' },
     ],
   },
+
+  // Requested by Kyle, 2026-12-10 ("Re-ingest it"): Higginson's Enchiridion as
+  // one row per chapter, in place of the 400-word windows cut from Gutenberg
+  // 45109 on 2026-06-03 (the 1948 Liberal Arts Press reprint, which renumbers
+  // the chapters, drops 29 and carried its bibliography and a publisher's
+  // catalogue into the corpus). The text is the Perseus TEI of the 1890
+  // Nelson edition, standard numbering 1 to 53, from the same pinned commit
+  // as Long's. Work stays 'Enchiridion', so the Library keeps its entry, and
+  // promotion deprecates every live window row of that work and translator.
+  {
+    slug: 'epictetus-enchiridion-higginson-1890', batch: 'enchiridion-higginson-2026-12', citedBy: ['Requested by Kyle, 2026-12-10'],
+    tier: 1, author: 'Epictetus', work: 'Enchiridion',
+    language: 'english', translator: 'Thomas Wentworth Higginson',
+    edition: 'The Works of Epictetus, His Discourses, in Four Books, the Enchiridion, and Fragments (New York: Thomas Nelson and Sons, 1890; Higginson\'s translation first published 1865)', edition_year: 1890,
+    text_type: 'primary', quotable_on_air: true, license_status: PD_US,
+    urls: [], localFiles: ['tlg0557.tlg002.perseus-eng4.xml'],
+    sourceUrl: 'https://github.com/PerseusDL/canonical-greekLit/blob/8eaad8b8140c96ff6dbbb3aa750af81b88e46807/data/tlg0557/tlg002/tlg0557.tlg002.perseus-eng4.xml',
+    supersedes: { author: 'Epictetus', work: 'Enchiridion', translator: 'Thomas Wentworth Higginson' }, // 22 live window rows (chunk_index 7–28) on 2026-12-10
+    licenseEvidence: 'Thomas Wentworth Higginson, tr., The Works of Epictetus, His Discourses, in Four Books, the Enchiridion, and Fragments. New York: Thomas Nelson and Sons, 1890 (the translation was first published in 1865). Published before 1931: public domain in the United States. The text is the Perseus Digital Library\'s digitisation (urn:cts:greekLit:tlg0557.tlg002.perseus-eng4, Trustees of Tufts University), whose TEI header reads: "Available under a Creative Commons Attribution-ShareAlike (CC BY-SA) license." That license covers Perseus\'s encoding; the 1890 translation it carries is public domain. Attribution: Perseus Digital Library, Tufts University.',
+    parser: 'perseus-tei',
+    parse: {
+      labelOf: (c) => `Chapter ${c}`,
+      // Slips in the Perseus transcription. The dashes are checked against
+      // the Liberal Arts Press reprint in texts/epictetus-enchiridion.txt
+      // (the same translation), which prints a dash at each; the printed
+      // 1890 page was not reachable (archive.org refused by the proxy).
+      fixes: [
+        [/rejoice that he\. has them/g, 'rejoice that he has them', 'stray full stop (25, "he has them")'],
+        [/his reproaches, his- correction/g, 'his reproaches, his correction', 'stray hyphen (30, "his correction")'],
+        [/trembling, -but/g, 'trembling,—but', '"-" for "—" (32, "trembling,—but")'],
+        [/or drink, -the vulgar/g, 'or drink,—the vulgar', '"-" for "—" (33, "drink,—the vulgar topics")'],
+        [/points of time, -that/g, 'points of time,—that', '"-" for "—" (34, "time,—that in which")'],
+        // Higginson's signature on his notes, printed "—H." as Carter's is "—C." (27).
+        [/the Discourses\.-H\./g, 'the Discourses.—H.', 'note signature (29, "—H.")'],
+        [/by the Deity\.- H\./g, 'by the Deity.—H.', 'note signature (32 note, "—H.")'],
+        // Chapter 53: the sources of the four quoted maxims were Higginson's
+        // footnotes in print (the reprint keeps them as notes 8 to 11); in the
+        // TEI they are inline <bibl>s with a stray signature after each. They
+        // become notes on 53, and the two prose quotations get their marks.
+        [/<bibl>Cleanthes, in Diogenes Laertius, quoted also by Seneca, Epistle 107\.- H\.<\/bibl>/g, '<note>Cleanthes, in Diogenes Laertius, quoted also by Seneca, Epistle 107.—H.</note>', 'source of the first maxim as a note (53)'],
+        [/<bibl>Euripides, Fragments\.<\/bibl> <\/cit>—H\./g, '<note>Euripides, Fragments.—H.</note> </cit>', 'source of the second maxim as a note (53)'],
+        [/<quote>O Crito, if it thus pleases the gods, thus let it be\.<\/quote> <bibl n="Plat\. Crito 54e">Plato, Crito,17<\/bibl> <\/cit>-H\./g, '<q>O Crito, if it thus pleases the gods, thus let it be.</q> <note>Plato, Crito, 17.—H.</note> </cit>', 'third maxim quoted, its source as a note (53)'],
+        [/<quote>Anytus and Melitus may kill me indeed; but hurt me they cannot\.<\/quote> <bibl n="Plat\. Apol\. 30c">Apology, 18\.<\/bibl> <\/cit> -H\./g, '<q>Anytus and Melitus may kill me indeed; but hurt me they cannot.</q> <note>Apology, 18.—H.</note> </cit>', 'fourth maxim quoted, its source as a note (53)'],
+      ],
+    },
+    expect: ['Thomas Wentworth Higginson', 'The Enchiridion', 'Thomas Nelson'],
+    cleaningNote: 'From the Perseus TEI of the 1890 Nelson edition: one chunk per chapter, cited by the standard chapter number (1 to 53), replacing the 400-word windows of the 1948 reprint. Chapter 29 is printed in this edition as Higginson\'s one-line note that it repeats Discourses 3.15, and is kept as printed. The notes (Carter\'s on 27, Higginson\'s on 32, and the sources of the four maxims in 53, inline <bibl>s in the TEI) are staged as note chunks linked to their chapter. Quotation marks are restored from <q> markup and the verse of 53 joined with " / ". Seven transcription slips are corrected (parse.fixes), the dashes checked against the 1948 reprint of the same translation, not against the printed 1890 page.',
+  },
 ];
 
 // Cato the Younger: a chunk is cited by chapter when it holds the whole

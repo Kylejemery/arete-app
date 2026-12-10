@@ -25,9 +25,12 @@ function fixEncoding(text) {
 
 const MANIFEST = [
   { slug: 'marcus-aurelius', strategy: 'meditations', file: 'marcus-meditations.txt' },
-  // A file entry may name its own strategy; the Enchiridion is cut by chapter,
-  // not by the Discourses' book and chapter headings.
-  { slug: 'epictetus',       strategy: 'discourses',  files: ['epictetus-discourses.txt', { file: 'epictetus-enchiridion.txt', strategy: 'enchiridion' }] },
+  // A file entry may name its own strategy ({ file, strategy }). The
+  // Enchiridion is not ingested from here any more: Higginson's translation
+  // comes in through pd-ingest (slug epictetus-enchiridion-higginson-1890),
+  // one row per chapter of the 1890 edition. Running this file for it would
+  // upsert over the chunk_index values those rows hold.
+  { slug: 'epictetus',       strategy: 'discourses',  files: ['epictetus-discourses.txt'] },
   { slug: 'seneca',          strategy: 'letters',     files: ['seneca-letters.txt', 'seneca-shortness.txt'] },
 ];
 
