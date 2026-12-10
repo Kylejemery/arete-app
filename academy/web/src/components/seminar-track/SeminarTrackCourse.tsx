@@ -230,7 +230,18 @@ function ReadingPane({ readings, admin }: { readings: Reading[]; admin: boolean 
               <div className="space-y-4">
                 {r.passages.map(p => (
                   <div key={p.chunk_id}>
-                    {p.section_label && <p className="text-[10px] uppercase tracking-widest text-academy-muted mb-1">{p.section_label}</p>}
+                    <div className="flex items-baseline justify-between gap-3 mb-1">
+                      {p.section_label ? <p className="text-[10px] uppercase tracking-widest text-academy-muted">{p.section_label}</p> : <span />}
+                      <a
+                        href={`/library?chunk=${encodeURIComponent(p.chunk_id)}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        title="Read this passage in its place in the Library"
+                        className="text-xs text-academy-gold hover:underline whitespace-nowrap"
+                      >
+                        Read in the Library <span aria-hidden>→</span>
+                      </a>
+                    </div>
                     <p className="whitespace-pre-wrap text-sm leading-relaxed text-academy-text font-serif">{p.text}</p>
                   </div>
                 ))}

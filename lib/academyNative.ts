@@ -36,7 +36,8 @@ export interface AcademyLesson {
   parts: AcademyLessonPart[];
   vocabulary: { term: string; pronunciation: string | null; english: string }[];
   exercises: { label: string; prompt: string; answer: string | null }[];
-  readings: { source: string; passage: string | null; note: string | null }[];
+  /** link: where the reading opens (absent on older Academy deploys). */
+  readings: { source: string; passage: string | null; note: string | null; link?: AcademyReadingLink | null }[];
   prompt: string | null;
   practice: { coreIdea: string; assignment: string; duration: string; terms: string | null } | null;
   quiz: { count: number; kinds: ('open' | 'mc' | 'msq')[] };
@@ -435,6 +436,25 @@ export interface AcademySeminar {
   admin: boolean;
   course: { id: string; code: string; title: string; subtitle: string | null; description: string | null; counterposition: boolean; draft: boolean };
   units: AcademySeminarUnitSummary[];
+}
+
+/**
+ * Where an assigned reading opens: a corpus passage in the Library reader
+ * (the chunk it starts in and the cited words to land on), or a scholarship
+ * page on the open web.
+ */
+export type AcademyReadingLink =
+  | { kind: 'library'; author: string; work: string; chunk: string | null; quote: string | null }
+  | { kind: 'web'; url: string };
+
+/** The Library reader route for a corpus passage. */
+export function libraryReaderRoute(l: { author?: string; work?: string; chunk?: string | null; quote?: string | null }) {
+  const params: Record<string, string> = {};
+  if (l.author) params.author = l.author;
+  if (l.work) params.work = l.work;
+  if (l.chunk) params.chunk = l.chunk;
+  if (l.quote) params.q = l.quote;
+  return { pathname: '/library/reader' as const, params };
 }
 
 export interface AcademySeminarReading {

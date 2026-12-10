@@ -35,6 +35,10 @@ interface ReaderPage {
     totalPages: number;
     totalPassages: number;
     body: string;
+    // Where each corpus row starts on this folio, counted among the work's
+    // shown rows from firstChunk (null for a stitched work).
+    firstChunk?: number;
+    chunkStarts?: (number | null)[] | null;
 }
 
 interface OutlineSection {
@@ -56,7 +60,7 @@ interface SearchHit {
 
 // Where to land once a folio has loaded: a paragraph by index, by the heading
 // it opens with, or by the words a search hit carried.
-type Jump = { page: number; para?: number; marker?: string; query?: string; snippet?: string; open?: boolean };
+type Jump = { page: number; para?: number; chunk?: number; marker?: string; query?: string; snippet?: string; open?: boolean };
 type View_ = 'scroll' | 'book';
 
 const SERIF = Platform.select({ ios: 'Georgia', android: 'serif', default: 'serif' });
@@ -87,15 +91,23 @@ const dropCap = (paras: string[], i: number, page: number) => {
  */
 export default function LibraryReaderScreen() {
     const router = useRouter();
-    const params = useLocalSearchParams<{ author: string; work: string; title?: string; page?: string; p?: string }>();
+    // chunk (a rag_corpus id) and q (the cited words) open an assigned reading
+    // at its passage: the chunk's folio is looked up, as the web Library does,
+    // because a page number moves whenever the work's rows change. author and
+    // work may be left out then; the lookup names them.
+    const params = useLocalSearchParams<{ author?: string; work?: string; title?: string; page?: string; p?: string; chunk?: string; q?: string }>();
     const [pageData, setPageData] = useState<ReaderPage | null>(null);
     const [page, setPage] = useState(() => Math.max(0, parseInt(String(params.page ?? '0'), 10) || 0));
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);
     const scrollRef = useRef<ScrollView>(null);
 
-    const author = String(params.author || '');
-    const work = String(params.work || '');
+    const chunkParam = typeof params.chunk === 'string' && /^[0-9a-f-]{36}$/i.test(params.chunk) ? params.chunk : null;
+    const quoteParam = typeof params.q === 'string' && params.q ? params.q : undefined;
+    const [located, setLocated] = useState<{ author: string; work: string } | null>(null);
+    const [locating, setLocating] = useState(!!chunkParam);
+    const author = located?.author ?? String(params.author || '');
+    const work = located?.work ?? String(params.work || '');
     const paras = useMemo(() => (pageData ? pageData.body.split(/\n\n+/).filter(Boolean) : []), [pageData]);
 
     // ---- view: scroll (dark) or book (paper) ----
@@ -116,8 +128,35 @@ export default function LibraryReaderScreen() {
         params.p !== undefined && /^\d+$/.test(String(params.p)) ? { page, para: parseInt(String(params.p), 10) } : null
     );
     useEffect(() => {
+        if (!chunkParam) return;
         let cancelled = false;
         (async () => {
+            try {
+                const res = await fetch(`${API_BASE_URL}/api/library/locate?id=${encodeURIComponent(chunkParam)}`);
+                const loc = await res.json().catch(() => null);
+                if (cancelled) return;
+                if (res.ok && loc && typeof loc.author === 'string' && typeof loc.work === 'string') {
+                    const p = Math.max(0, Number(loc.page) || 0);
+                    pendingJump.current = { page: p, chunk: typeof loc.chunk === 'number' ? loc.chunk : undefined, query: quoteParam };
+                    setLocated({ author: loc.author, work: loc.work });
+                    setPage(p);
+                } else if (quoteParam) {
+                    // The passage is gone from the shelf; open the work and
+                    // look for the cited words on its first folio.
+                    pendingJump.current = { page: 0, query: quoteParam };
+                }
+            } catch {
+                // offline or the server failed: fall back to the work itself
+            } finally {
+                if (!cancelled) setLocating(false);
+            }
+        })();
+        return () => { cancelled = true; };
+    }, [chunkParam, quoteParam]);
+    useEffect(() => {
+        let cancelled = false;
+        (async () => {
+            if (locating) return;
             if (!author || !work) {
                 setError('This text could not be found.');
                 setLoading(false);
@@ -143,7 +182,7 @@ export default function LibraryReaderScreen() {
             }
         })();
         return () => { cancelled = true; };
-    }, [author, work, page]);
+    }, [author, work, page, locating]);
 
     // ---- landing on a paragraph ----
     const layoutY = useRef<Map<number, number>>(new Map());
@@ -157,6 +196,14 @@ export default function LibraryReaderScreen() {
         flashTimer.current = setTimeout(() => setFlashPara(null), 2400);
     }, []);
 
+    // The paragraph a corpus row starts on, where the folio reports it: exact
+    // for a work chunked one section to a row, approximate for a stitched one.
+    const chunkPara = useCallback((chunk: number, ps: string[]): number | null => {
+        if (!pageData?.chunkStarts || typeof pageData.firstChunk !== 'number') return null;
+        const start = pageData.chunkStarts[chunk - pageData.firstChunk];
+        return typeof start === 'number' && start < ps.length ? start : null;
+    }, [pageData]);
+
     // Which paragraph on the open folio a jump means.
     const resolvePara = useCallback((j: Jump, ps: string[]): number | null => {
         if (typeof j.para === 'number') return j.para < ps.length ? j.para : null;
@@ -168,6 +215,7 @@ export default function LibraryReaderScreen() {
         if (j.query) {
             const q = foldText(j.query);
             const cands = ps.map((p, i) => (foldText(p).includes(q) ? i : -1)).filter(i => i >= 0);
+            if (cands.length === 0 && typeof j.chunk === 'number') return chunkPara(j.chunk, ps);
             if (cands.length === 1 || !j.snippet) return cands[0] ?? null;
             const snip = foldText(j.snippet);
             const windows: string[] = [];
@@ -180,8 +228,9 @@ export default function LibraryReaderScreen() {
             }
             return best;
         }
+        if (typeof j.chunk === 'number') return chunkPara(j.chunk, ps);
         return null;
-    }, []);
+    }, [chunkPara]);
 
     // Once the folio is in, turn the pending jump into a paragraph index; the
     // scroll itself happens when that paragraph reports its layout. Refs, not

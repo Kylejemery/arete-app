@@ -4,7 +4,7 @@ import { Fragment, useCallback, useMemo, useState } from 'react';
 import { ActivityIndicator, SafeAreaView, ScrollView, Text, TouchableOpacity, View } from 'react-native';
 import { paywallRoute } from '@/lib/paywall';
 import {
-    AcademyError, getAcademySeminar, getAcademySeminarUnit, getCourseProgress, seminarUnitLocked, toRoman,
+    AcademyError, getAcademySeminar, getAcademySeminarUnit, getCourseProgress, libraryReaderRoute, seminarUnitLocked, toRoman,
     type AcademySeminar, type AcademySeminarReading, type AcademySeminarUnit, type SessionStanding,
 } from '@/lib/academyNative';
 import { BODY, CARD, GOLD, MUTED, Prose, WARM, academy as s } from '@/components/academy/AcademyUI';
@@ -198,6 +198,7 @@ export default function SeminarUnitScreen() {
 }
 
 function Reading({ reading: r }: { reading: AcademySeminarReading }) {
+    const router = useRouter();
     const [open, setOpen] = useState(r.access === 'full');
     return (
         <View style={[s.card, { marginBottom: 14 }]}>
@@ -222,6 +223,16 @@ function Reading({ reading: r }: { reading: AcademySeminarReading }) {
                         <View key={p.id} style={{ gap: 4, marginTop: 6 }}>
                             {p.label ? <Text style={[s.meta, { color: GOLD }]}>{p.label}</Text> : null}
                             <Prose text={p.text} style={{ fontSize: 16, lineHeight: 25 }} />
+                            {r.access === 'full' ? (
+                                <TouchableOpacity
+                                    onPress={() => router.push(libraryReaderRoute({ chunk: p.id }) as any)}
+                                    hitSlop={8}
+                                    style={{ flexDirection: 'row', alignItems: 'center', gap: 4, alignSelf: 'flex-start' }}
+                                >
+                                    <Text style={s.link}>Read in the Library</Text>
+                                    <Ionicons name="book-outline" size={14} color={GOLD} />
+                                </TouchableOpacity>
+                            ) : null}
                         </View>
                     )) : null}
                 </>
