@@ -19,6 +19,7 @@
 // implementation rather than two. Reach for 'native' only when a piece
 // genuinely needs to be drawn in the app.
 import { createElement, type ComponentType, type ReactElement } from 'react';
+import CirclesOfConcern from './CirclesOfConcern';
 
 /** Every native exhibit component is handed the row's slug and nothing else. */
 export interface NativeExhibitProps {
@@ -26,7 +27,9 @@ export interface NativeExhibitProps {
 }
 
 export const registry: Record<string, ComponentType<NativeExhibitProps>> = {
-  // 'chrysippus-cylinder': ChrysippusCylinder,
+  // Native because it keeps the visitor's circles in their own account,
+  // which an embed cannot reach. See lib/circles.ts.
+  'circles-of-concern': CirclesOfConcern,
 };
 
 /**

@@ -87,6 +87,12 @@ export const FIELD_CITATION = 'Diogenes Laertius, Lives 7.40 · tr. R. D. Hicks'
 // this rule: it never travels on the exhibit row. It is passed to the
 // template as its own `discussion` slot, rendered below the exhibit frame
 // and clearly outside it.
+//
+// A piece that keeps the visitor's own work (the Circles of Concern keeps
+// the people in their circles) is not an exemption either. What it keeps is
+// private to that visitor: read and written by the piece itself, in its own
+// table under owner-only row-level security, never on the exhibit row and
+// never shown to anyone but its owner. See lib/circles.ts.
 
 // One literal, not a concatenation: supabase-js reads this string at the
 // type level, and a built-up string defeats it.
