@@ -234,6 +234,37 @@ existing one, say where one stops and the other starts, in the interface.**
 It is also the first exhibit whose thinker filter does real work: Chrysippus now
 returns two exhibits, in two different branches.
 
+### A fifth, and the first native one
+
+**The Circles of Concern** (`circles-of-concern`, Ethics) is Hierocles' circles:
+the visitor places the people in their life in six rings, from the household out
+to the human race, draws one of them a ring inward for the week, and keeps both
+in their own account. It is the first `native` exhibit, and the reason is that
+last part. An embed cannot reach the visitor's account: the web app loads it in
+a sandboxed iframe with no origin, and the phone loads it in a WebView that is
+not signed in. So it is drawn twice, at `exhibits/CirclesOfConcern.tsx` and
+`web/src/exhibits/CirclesOfConcern.tsx`, and everything that is not drawing
+(the rings, the text, the rules for changing the circles, storage) lives once,
+in the mirrored `lib/circles.ts`.
+
+It is also the first exhibit that keeps the visitor's own work, and the privacy
+rule holds the same way it does for a discussion board: what it keeps never
+travels on the exhibit row. It lives in `concern_circles`, one row per visitor,
+under owner-only row-level security, is never shown to anyone but its owner and
+is never sent to a model. A visitor who is not signed in can still fill the
+circles; nothing is kept.
+
+The source is cited and not quoted. Hierocles survives here in Stobaeus,
+*Anthology* 4.84.23, and the public-domain translation (Thomas Taylor, 1822) is
+not in the corpus, so every line of his in the piece is marked as a paraphrase
+and `source_passage` is empty. The two passages it does quote, Epictetus
+*Discourses* 2.10 and Marcus Aurelius *Meditations* 6.44, are verbatim from
+George Long in `rag_corpus`.
+
+It enters as `workshop` because phone builds already installed do not carry
+the component. Flip it to `gallery` once the update that carries it has reached
+the phone app.
+
 ### Old links still work
 
 The Scale used to be its own mobile screen at `/happiness-scale`, a WebView over
@@ -254,6 +285,7 @@ exhibits.
 |---|---|---|
 | Data layer, privacy guard, labels | `lib/exhibits.ts` | `web/src/lib/exhibits.ts` (mirror) |
 | Native registry | `exhibits/registry.ts` | `web/src/exhibits/registry.ts` |
+| A native piece (Circles of Concern) | `exhibits/CirclesOfConcern.tsx`, `lib/circles.ts` | `web/src/exhibits/CirclesOfConcern.tsx`, `web/src/lib/circles.ts` (mirror) |
 | The exhibit frame | `components/exhibits/ExhibitTemplate.tsx` | `web/src/components/exhibits/ExhibitTemplate.tsx` |
 | Garden index | `app/garden/index.tsx` | `web/src/app/garden/page.tsx` |
 | One exhibit | `app/garden/[slug].tsx` | `web/src/app/garden/[slug]/page.tsx` |

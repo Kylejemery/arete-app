@@ -140,11 +140,16 @@ async function loadUnitContext(supabase, unitId) {
 // chunk; {ref: "R1", page: "109"} or {ref: "R2", section: "2.32"} points
 // inside a reading. An unknown ref becomes a cite the verifier will reject,
 // so a model can never invent a chunk id.
+// Corpus section labels write ranges with an en dash ("3.5–3.6"). A cite's
+// locator is stored in the transcript, which carries no dashes (verify.js,
+// check 1), so a range is written with "to", as reading locators are.
+const undash = s => String(s || '').replace(/\s*[–—]\s*/g, ' to ');
+
 function resolveCite(c, ctx) {
   const ref = typeof c === 'string' ? c : c && c.ref;
   if (ctx.passages.has(ref)) {
     const x = ctx.passages.get(ref);
-    return { author: x.author, work: x.work, locator: x.section_label || '', chunk_id: x.chunk_id };
+    return { author: x.author, work: x.work, locator: undash(x.section_label), chunk_id: x.chunk_id };
   }
   const r = ctx.sections.get(ref);
   if (!r) return { author: '?', work: '?', locator: `unknown reference ${ref}` };
@@ -152,7 +157,7 @@ function resolveCite(c, ctx) {
   let locator = r.locator;
   if (c.page) locator = `${law ? `${law}, ` : ''}p. ${c.page}`;
   else if (c.section) locator = String(c.section);
-  return { author: r.author, work: r.work, locator };
+  return { author: r.author, work: r.work, locator: undash(locator) };
 }
 
 module.exports = { loadUnitContext, resolveCite, SUMMARY_TEXT_TYPES };
