@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createSupabaseServerClient } from '@/lib/supabaseServer'
+import { FROM_APP_COOKIE, FROM_APP_MAX_AGE } from '@/lib/fromApp'
 
 export const dynamic = 'force-dynamic'
 export const runtime = 'nodejs'
@@ -12,6 +13,19 @@ export const runtime = 'nodejs'
 // to the requested page. A bad, reused, or expired hash falls back to the
 // normal login screen with the destination preserved, so the worst case is
 // exactly what happened before this route existed.
+
+// Only the phone app opens this route, so mark the browser as one that came
+// from the app. The upgrade page uses it to offer a way back after checkout
+// in Safari (see lib/fromApp.ts).
+function markFromApp(res: NextResponse): NextResponse {
+  res.cookies.set(FROM_APP_COOKIE, '1', {
+    path: '/',
+    maxAge: FROM_APP_MAX_AGE,
+    sameSite: 'lax',
+    secure: process.env.NODE_ENV === 'production',
+  })
+  return res
+}
 
 function safeNextPath(raw: string | null): string {
   if (!raw) return '/upgrade'
@@ -27,7 +41,7 @@ export async function GET(req: NextRequest) {
   loginUrl.searchParams.set('redirectTo', next)
 
   if (!tokenHash) {
-    return NextResponse.redirect(loginUrl)
+    return markFromApp(NextResponse.redirect(loginUrl))
   }
 
   try {
@@ -38,11 +52,11 @@ export async function GET(req: NextRequest) {
     })
     if (error) {
       console.error('[/auth/handoff] verifyOtp failed:', error.message)
-      return NextResponse.redirect(loginUrl)
+      return markFromApp(NextResponse.redirect(loginUrl))
     }
-    return NextResponse.redirect(new URL(next, req.url))
+    return markFromApp(NextResponse.redirect(new URL(next, req.url)))
   } catch (error) {
     console.error('[/auth/handoff]', error)
-    return NextResponse.redirect(loginUrl)
+    return markFromApp(NextResponse.redirect(loginUrl))
   }
 }

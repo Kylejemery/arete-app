@@ -10,6 +10,7 @@ import { isPaywallSource } from '@/lib/paywall';
 import { headerCopyForSource, PREMIUM_BENEFITS, trialCopy } from '@/lib/paywallCopy';
 import { useFreeWeek } from '@/lib/freeWeek';
 import { takeLimitReturn } from '@/lib/limitDraft';
+import { APP_RETURN_URL, cameFromApp } from '@/lib/fromApp';
 import Link from 'next/link';
 import { useEffect, useRef } from 'react';
 
@@ -83,6 +84,10 @@ function UpgradeContent() {
   useEffect(() => {
     if (status === 'success') setLimitReturn(takeLimitReturn());
   }, [status]);
+  // Checkout from the phone app happens in Safari, which has no way back to
+  // the app on its own. Read after mount: the cookie is browser-only.
+  const [fromApp, setFromApp] = useState(false);
+  useEffect(() => { setFromApp(cameFromApp()); }, []);
 
   // Funnel telemetry: one paywall_viewed per visit, labeled with the gate
   // that sent the user here (upgradeHref) and the tier they held at the time.
@@ -252,7 +257,11 @@ function UpgradeContent() {
               Your subscription is active. It may take a few seconds for your account to
               reflect the change. Refresh if you don&apos;t see it yet.
             </p>
-            {limitReturn && (
+            {fromApp ? (
+              <a href={APP_RETURN_URL} className="inline-block mt-4 bg-arete-gold text-arete-bg font-semibold px-6 py-3 rounded-lg hover:opacity-90">
+                Back to Arete
+              </a>
+            ) : limitReturn && (
               <Link href={limitReturn} className="inline-block mt-4 font-semibold text-arete-gold hover:underline">
                 Continue your conversation →
               </Link>
@@ -265,6 +274,11 @@ function UpgradeContent() {
             <p className="text-arete-muted text-sm">
               No charge was made. Whenever you&apos;re ready, the plans below will be waiting.
             </p>
+            {fromApp && (
+              <a href={APP_RETURN_URL} className="inline-block mt-4 font-semibold text-arete-gold hover:underline">
+                Back to Arete
+              </a>
+            )}
           </div>
         )}
         {error && <p className="text-red-400 text-sm mb-6">{error}</p>}
