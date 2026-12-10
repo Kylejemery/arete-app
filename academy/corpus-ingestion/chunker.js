@@ -17,7 +17,6 @@
 
 const fs = require('fs');
 const path = require('path');
-const mammoth = require('mammoth');
 
 // ---------------------------------------------------------------------------
 // Text metadata — matches what Gutenberg ships
@@ -42,13 +41,21 @@ const TEXT_METADATA = {
     text_type: 'primary',
     strategy: 'discourses',
   },
+  // Gutenberg #45109 is Higginson's translation in the 1948 Liberal Arts Press
+  // reprint (with Albert Salomon's introduction), not Long's. Long's
+  // Enchiridion is its own work, "Enchiridion (tr. Long)", ingested through
+  // pd-ingest. This reprint numbers the chapters 1 to 51: it drops standard
+  // chapter 29 (nearly the same as Discourses 3.15), prints standard 50-51 as
+  // its L and standard 52-53 as its LI. chapter_locators turns its numerals
+  // into standard locators.
   'epictetus-enchiridion.txt': {
     author: 'Epictetus',
     work: 'Enchiridion',
-    translator: 'George Long',
+    translator: 'Thomas Wentworth Higginson',
     source_url: 'https://www.gutenberg.org/ebooks/45109',
     text_type: 'primary',
     strategy: 'enchiridion',
+    chapter_locators: { 50: '50–51', 51: '52–53' },
   },
   'seneca-letters.txt': {
     author: 'Seneca',
@@ -116,6 +123,9 @@ function stripGutenbergBoilerplate(text) {
 // Uses mammoth to strip Word formatting. Returns raw string.
 // ---------------------------------------------------------------------------
 async function extractDocxText(filepath) {
+  // Required here, not at the top, so the text strategies (and their tests)
+  // load without the docx dependency installed.
+  const mammoth = require('mammoth');
   const result = await mammoth.extractRawText({ path: filepath });
   if (result.messages && result.messages.length > 0) {
     result.messages.forEach(m => console.warn(`  [mammoth] ${m.message}`));
@@ -348,9 +358,22 @@ function chunkDiscourses(text, meta) {
 // ---------------------------------------------------------------------------
 // Strategy: Enchiridion — standalone Roman numeral chapter markers
 // Gutenberg/Liberal Arts edition uses bare Roman numerals on their own lines.
+//
+// Only the body is chunked. When the file has the centred "THE ENCHIRIDION"
+// title line, nothing before it counts (introduction, bibliography). The body
+// ends at the "Footnotes" heading or the publisher's "The Library of Liberal
+// Arts" catalogue, whichever comes first, so neither is folded into the last
+// chapter. meta.chapter_locators maps an edition's numerals to standard
+// chapter locators (see the TEXT_METADATA entry).
 // ---------------------------------------------------------------------------
+const ENCHIRIDION_BODY_START = /^THE ENCHIRIDION$/;
+const ENCHIRIDION_BODY_END = /^(Footnotes|The Library of Liberal Arts)$/;
+
 function chunkEnchiridion(text, meta) {
-  const lines = text.split('\n');
+  const { chapter_locators: chapterLocators = {}, ...rowMeta } = meta;
+  const allLines = text.split('\n');
+  const startAt = allLines.findIndex(l => ENCHIRIDION_BODY_START.test(l.trim()));
+  const lines = startAt >= 0 ? allLines.slice(startAt + 1) : allLines;
   const parts = [];
   let currentNum = null;
   let buffer = [];
@@ -368,6 +391,7 @@ function chunkEnchiridion(text, meta) {
 
   for (const line of lines) {
     const trimmed = line.trim();
+    if (ENCHIRIDION_BODY_END.test(trimmed)) break;
     if (romanRe.test(trimmed) && trimmed.length >= 1 && trimmed.length <= 8) {
       flush();
       currentNum = romanToInt(trimmed);
@@ -380,17 +404,21 @@ function chunkEnchiridion(text, meta) {
   flush();
 
   if (parts.length < 5) {
-    return chunkByParagraph(text, meta);
+    return chunkByParagraph(text, rowMeta);
   }
 
   let chunkIndex = 0;
-  return parts.map(p => ({
-    ...meta,
-    section_label: `Chapter ${p.num}`,
-    chunk_index: chunkIndex++,
-    chunk_text: p.text,
-    word_count: countWords(p.text),
-  }));
+  return parts.map(p => {
+    const locator = chapterLocators[p.num] || String(p.num);
+    return {
+      ...rowMeta,
+      section_label: `Chapter ${locator}`,
+      locator,
+      chunk_index: chunkIndex++,
+      chunk_text: p.text,
+      word_count: countWords(p.text),
+    };
+  });
 }
 
 // ---------------------------------------------------------------------------
