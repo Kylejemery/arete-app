@@ -3,7 +3,7 @@ require('dotenv').config();
 const fs   = require('fs');
 const path = require('path');
 
-const { chunkRaw, chunkSummaryDocx } = require('./chunker');
+const { chunkRaw, chunkSummaryDocx, TEXT_METADATA } = require('./chunker');
 const { embedChunks, estimateCost }  = require('./embedder');
 const { uploadChunks }               = require('./uploader');
 
@@ -25,7 +25,9 @@ function fixEncoding(text) {
 
 const MANIFEST = [
   { slug: 'marcus-aurelius', strategy: 'meditations', file: 'marcus-meditations.txt' },
-  { slug: 'epictetus',       strategy: 'discourses',  files: ['epictetus-discourses.txt', 'epictetus-enchiridion.txt'] },
+  // A file entry may name its own strategy; the Enchiridion is cut by chapter,
+  // not by the Discourses' book and chapter headings.
+  { slug: 'epictetus',       strategy: 'discourses',  files: ['epictetus-discourses.txt', { file: 'epictetus-enchiridion.txt', strategy: 'enchiridion' }] },
   { slug: 'seneca',          strategy: 'letters',     files: ['seneca-letters.txt', 'seneca-shortness.txt'] },
 ];
 
@@ -102,7 +104,9 @@ async function ingestOne(entry) {
   let allRawChunks = [];
   let globalIndex  = 0;
 
-  for (const file of files) {
+  for (const item of files) {
+    const file     = typeof item === 'string' ? item : item.file;
+    const strategy = (typeof item === 'string' ? null : item.strategy) || entry.strategy;
     const filepath = path.join(TEXTS_DIR, file);
     if (!fs.existsSync(filepath)) {
       console.warn(`  Skipping file not found: ${filepath}`);
@@ -110,7 +114,16 @@ async function ingestOne(entry) {
     }
     const raw   = fixEncoding(fs.readFileSync(filepath, 'utf8'));
     const title = sourceTitle(file);
-    const fileChunks = chunkRaw(raw, entry.strategy, { author: entry.slug, work: title });
+    // Translator and source come from the file's TEXT_METADATA entry when it
+    // has one, so a file is never labelled with another translator's name.
+    const known      = TEXT_METADATA[file] || {};
+    const fileChunks = chunkRaw(raw, strategy, {
+      author: entry.slug,
+      work: title,
+      ...(known.translator ? { translator: known.translator } : {}),
+      ...(known.source_url ? { source_url: known.source_url } : {}),
+      ...(known.chapter_locators ? { chapter_locators: known.chapter_locators } : {}),
+    });
     const reindexed  = fileChunks.map(c => ({ ...c, chunk_index: globalIndex++, source_title: title }));
     console.log(`  Chunked "${title}" into ${fileChunks.length} chunks`);
     allRawChunks = allRawChunks.concat(reindexed);
