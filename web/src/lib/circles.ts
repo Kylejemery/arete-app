@@ -12,12 +12,15 @@
 // model. A visitor who is not signed in can still fill the circles; they stay
 // on the screen and are gone when it closes.
 //
-// The text. Hierocles' circles survive in one passage of Stobaeus, Anthology
-// 4.84.23 (Hense). Thomas Taylor's 1822 translation is public domain, but it
-// is not in the corpus and could not be checked word for word when this was
-// written, so nothing below quotes Hierocles. Every line attributed to him is
-// a paraphrase and says so. The two passages that are quoted, Epictetus and
-// Marcus Aurelius, are verbatim from George Long's translations in rag_corpus.
+// The text. Hierocles' circles survive in one passage that Stobaeus kept.
+// Every line below that is in curly quotation marks is Thomas Taylor's 1822
+// translation, word for word, from the corpus source
+// hierocles-ethical-fragments-taylor-1822 (Fragment 6, pp. 106 to 111); an
+// ellipsis marks where a quotation starts or stops inside Taylor's sentence.
+// The words outside the marks are ours. pd-ingest/test/hierocles-taylor.test.js
+// checks every quotation here against the transcription. The two passages from
+// Epictetus and Marcus Aurelius are verbatim from George Long's translations in
+// rag_corpus.
 import { supabase } from './supabase';
 
 /** A ring's place, counted from the centre. 1 is the innermost ring a person can stand in. */
@@ -28,7 +31,7 @@ export interface Ring {
   name: string;
   /** Who belongs here, in a line. */
   gloss: string;
-  /** What Hierocles put in this ring, in our words. */
+  /** What Hierocles put in this ring, quoted from Taylor's translation. */
   hierocles: string;
 }
 
@@ -39,7 +42,7 @@ export interface Ring {
 export const CENTRE = {
   name: 'You',
   gloss: 'Your own mind, and close around it your body.',
-  hierocles: 'The first circle is drawn round the mind itself, and it holds the body and what is kept for the body\'s sake.',
+  hierocles: '“For the first, indeed, and most proximate circle is that which every one describes about his own mind as a centre, in which circle the body, and whatever is assumed for the sake of the body, are comprehended.”',
 } as const;
 
 export const RINGS: readonly Ring[] = [
@@ -47,37 +50,37 @@ export const RINGS: readonly Ring[] = [
     index: 1,
     name: 'Household',
     gloss: 'Parents, brothers and sisters, a partner, children.',
-    hierocles: 'The second circle holds parents, brothers and sisters, wife and children.',
+    hierocles: '“The second from this, and which is at a greater distance from the centre, but comprehends the first circle, is that in which parents, brothers, wife, and children are arranged.”',
   },
   {
     index: 2,
     name: 'Kin',
     gloss: 'Grandparents, uncles and aunts, cousins, nieces and nephews, and the rest of your relations.',
-    hierocles: 'Then come uncles and aunts, grandparents, nephews and nieces, cousins, and after them every other relation.',
+    hierocles: '“The third circle from the centre is that which contains uncles and aunts, grandfathers and grandmothers, and the children of brothers and sisters. After this is the circle which comprehends the remaining relatives.”',
   },
   {
     index: 3,
     name: 'Neighbours',
     gloss: 'The people of your own district, the ones you pass on the street.',
-    hierocles: 'Next, the people of your own deme, the local district.',
+    hierocles: '“Next to this is that which contains the common people…”',
   },
   {
     index: 4,
     name: 'Fellow citizens',
     gloss: 'Your town or city.',
-    hierocles: 'Then the members of your tribe, and then your fellow citizens.',
+    hierocles: '“…then that which comprehends those of the same tribe, afterwards that which contains the citizens…”',
   },
   {
     index: 5,
     name: 'Countrymen',
     gloss: 'People of the towns around yours, and of your own country.',
-    hierocles: 'Then the people of the neighbouring towns, and those who share your country.',
+    hierocles: '“…and then two other circles follow, one being the circle of those that dwell in the vicinity of the city, and the other, of those of the same province.”',
   },
   {
     index: 6,
     name: 'The human race',
     gloss: 'Everyone, the people you will never meet included.',
-    hierocles: 'The outermost and largest circle holds the whole human race.',
+    hierocles: '“But the outermost and greatest circle, and which comprehends all the other circles, is that of the whole human race.”',
   },
 ] as const;
 
@@ -85,14 +88,15 @@ export function ringOf(index: number): Ring | undefined {
   return RINGS.find(r => r.index === index);
 }
 
-// What Hierocles told his reader to do with the circles, in our words.
+// What Hierocles told his reader to do with the circles, in Taylor's words
+// with a few of ours around them.
 export const DRAW_INWARD =
-  'Hierocles said the task of a well-tempered person is to draw the circles together toward the centre: to keep moving people from the outer circles into the inner ones, and to treat each as if they stood one ring closer.';
+  'The work, Hierocles says, belongs to anyone “who strives to conduct himself properly in each of these connections”: “to collect, in a certain respect, the circles, as it were, to one centre, and always to endeavour earnestly to transfer himself from the comprehending circles to the several particulars which they comprehend.”';
 
 export const DRAW_INWARD_PRACTICE =
-  'He meant it practically. Call a cousin brother, an uncle father, an aunt mother, and let the name carry the treatment with it.';
+  'He meant it practically, by “calling indeed cousins, uncles and aunts, by the name of brothers, fathers and mothers”. Names used that way, he says, “will incite, and extend us in a greater degree, to the contraction as it were of the above mentioned circles.”';
 
-export const HIEROCLES_CITATION = 'Hierocles, in Stobaeus, Anthology 4.84.23 · paraphrased';
+export const HIEROCLES_CITATION = 'Hierocles, in Stobaeus · tr. Thomas Taylor, 1822';
 
 // Verbatim, from rag_corpus. Epictetus, Discourses 2.10 (Long, 1877) and
 // Marcus Aurelius, Meditations 6.44 (Long, 1862).

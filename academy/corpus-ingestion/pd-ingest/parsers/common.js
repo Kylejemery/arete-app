@@ -13,7 +13,13 @@ const SENTINELS = /\u0002([^\u0002]*)\u0002|\u0003([^\u0003]*)\u0003|\u0004([^\u
 
 // Walk sentinel-marked text into sections. Text before the first citation is
 // front matter and is returned separately (counted, never staged).
-function splitMarked(marked, { parentOf = () => null, labelOf = () => null } = {}) {
+//
+// `leadingPages`: a page marker with nothing but space between it and the
+// next citation is the page that citation starts on, so it is not added to
+// the section before it. Off by default; the TEI parser turns it on with its
+// `pages` option, where a <pb> that opens a section is placed before the
+// citation.
+function splitMarked(marked, { parentOf = () => null, labelOf = () => null, leadingPages = false } = {}) {
   const sections = [];
   let front = '';
   let cur = null;
@@ -31,7 +37,8 @@ function splitMarked(marked, { parentOf = () => null, labelOf = () => null } = {
       sections.push(cur);
     } else if (m[2] != null) {
       page = m[2];
-      if (cur && !cur.pages.includes(page)) cur.pages.push(page);
+      const opensNext = leadingPages && /^\s*\u0002/.test(marked.slice(m.index + m[0].length));
+      if (cur && !opensNext && !cur.pages.includes(page)) cur.pages.push(page);
     } else if (m[3] != null && cur) {
       cur.notes.push(m[3]);
     }
@@ -39,7 +46,7 @@ function splitMarked(marked, { parentOf = () => null, labelOf = () => null } = {
   pushText(marked.slice(last));
   const tidy = (s) => nfc(s)
     .split(/\n{2,}/)
-    .map((p) => p.replace(/[ \t\r\f\v]+/g, ' ').replace(/\s+([,.;:!?])/g, '$1').trim())
+    .map((p) => p.replace(/[ \t\r\f\v]+/g, ' ').replace(/\s+([,.;:!?\])])/g, '$1').trim())
     .filter(Boolean)
     .join('\n\n');
   return {

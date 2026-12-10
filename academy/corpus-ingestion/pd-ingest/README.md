@@ -135,3 +135,17 @@ its own citation: one chunk per chapter, locator "1" to "53". Eleven
 transcription slips are corrected in `parse.fixes`. A second translation
 beside Higginson's, which stays live. Built only, not staged. Admission
 record: `docs/corpus/ADMISSIONS_2026-12-09_ENCHIRIDION_LONG.md`.
+
+## Hierocles, Ethical Fragments, Taylor 1822 (2026-12-10)
+
+`hierocles-ethical-fragments-taylor-1822`: Thomas Taylor's translation of the
+Hierocles excerpts in Stobaeus (pp. 75–115 of the 1822 Chiswick volume),
+typed into TEI from Project Gutenberg's proofread HTML of eBook #75184, since
+the egress proxy refused the download. Each fragment is a chapter and each
+printed paragraph a section. Two opt in options of `perseus-tei.js` serve it:
+`pages: true` turns `<pb>` into printed pages (a break that opens a paragraph
+belongs to that paragraph), and `noteNumbers: true` keeps each note under its
+printed number. Chunks are cited "Fragment 6, pp. 106–107". The Circles of
+Concern exhibit quotes it, and `test/hierocles-taylor.test.js` checks each
+quotation against the transcription. Built only, not staged. Admission record:
+`docs/corpus/ADMISSIONS_2026-12-10_HIEROCLES_TAYLOR.md`.
