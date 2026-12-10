@@ -1,0 +1,11 @@
+{
+  "files": {
+    "tlg0557.tlg002.perseus-eng4.xml": {
+      "url": "https://github.com/PerseusDL/canonical-greekLit/blob/8eaad8b8140c96ff6dbbb3aa750af81b88e46807/data/tlg0557/tlg002/tlg0557.tlg002.perseus-eng4.xml",
+      "retrieved_at": "2026-12-10T20:30:00Z",
+      "sha256": "8e100b32130bbd3053a0ad5264fc01152859621aaa3e62b30a792d108c071aa2",
+      "bytes": 46204,
+      "note": "The Perseus Digital Library's TEI of Thomas Wentworth Higginson's translation of the Enchiridion (urn:cts:greekLit:tlg0557.tlg002.perseus-eng4), read from the same sparse git clone of PerseusDL/canonical-greekLit at commit 8eaad8b8140c96ff6dbbb3aa750af81b88e46807 as Long's (eng3). Its header names the printed source: The Works of Epictetus, His Discourses, in Four Books, the Enchiridion, and Fragments, tr. Thomas Wentworth Higginson, New York: Thomas Nelson and Sons, 1890. archive.org was refused by the session's egress proxy, so the printed page was not checked; fetch.js was not used and the file is read through localFiles."
+    }
+  }
+}

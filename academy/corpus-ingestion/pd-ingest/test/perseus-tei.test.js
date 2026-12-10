@@ -87,3 +87,26 @@ test('Long\'s Encheiridion: 53 chapters, one chunk each, every word of the TEI b
   ));
   assert.deepEqual(words(body.map((c) => c.chunk_text).join(' ')), teiWords);
 });
+
+test('Higginson\'s Enchiridion (1890): 53 chapters by the standard numbering, notes apart, no reprint apparatus', () => {
+  const H = 'epictetus-enchiridion-higginson-1890';
+  const src = SOURCES.find((s) => s.slug === H);
+  const hFiles = src.localFiles.map((n) => getLocal(H, n));
+  const r = build(src, hFiles);
+  assert.ok(r.ok, r.reasons && r.reasons.join('; '));
+  assert.deepEqual(src.supersedes, { author: 'Epictetus', work: 'Enchiridion', translator: 'Thomas Wentworth Higginson' });
+  const body = r.chunks.filter((c) => c.kind === 'body');
+  assert.deepEqual(body.map((c) => c.locator), Array.from({ length: 53 }, (_, i) => String(i + 1)));
+  assert.ok(body.every((c) => c.section_label === `Chapter ${c.locator}`));
+  assert.equal(r.warnings.filter((w) => w.startsWith('fix: ')).length, src.parse.fixes.length);
+  assert.ok(body.every((c) => !/[<>{}\u0002\u0003\u0004]|\w\. [a-z]|[a-z]\.[a-z]|\w- \w|[,;]?-\s|\s-\w|-\s?H\./.test(c.chunk_text)));
+  // The 1948 reprint's front and back matter never appear.
+  assert.ok(body.every((c) => !/Liberal Arts|Library of Liberal|Bobbs-Merrill|Footnotes/.test(c.chunk_text)));
+  assert.match(body[0].chunk_text, /^There are things which are within our power, and there are things which are beyond our power\./);
+  assert.match(body[4].chunk_text, /^Men are disturbed not by things, but by the views which they take of things\./);
+  assert.match(body[28].chunk_text, /^This chapter, except some very trifling differences, is the same with the fifteenth of the third book of the Discourses\.—H\.$/);
+  assert.match(body[52].chunk_text, /“Anytus and Melitus may kill me indeed; but hurt me they cannot\.”$/);
+  const notes = r.chunks.filter((c) => c.kind === 'note');
+  assert.deepEqual(notes.map((n) => n.annotates_locator), ['27', '32', '53', '53', '53', '53']);
+  assert.ok(notes.every((n) => /—[CH]\.$/.test(n.chunk_text)));
+});
