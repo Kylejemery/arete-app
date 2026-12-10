@@ -90,6 +90,10 @@ test('MCP layers: default canon, connection default, per-call override', () => {
 
 test('search_corpus with default parameters asks the RPC to exclude synthesis', async () => {
   const realFetch = global.fetch;
+  const realKey = process.env.OPENAI_API_KEY;
+  // The embedding path (lib/corpus-search.js uses it when OpenAI is set).
+  process.env.OPENAI_API_KEY = 'test-key';
+  require('../lib/corpus-search')._resetForTests();
   global.fetch = async () => ({ ok: true, json: async () => ({ data: [{ embedding: [0.1] }] }) });
   try {
     calls.length = 0;
@@ -97,6 +101,8 @@ test('search_corpus with default parameters asks the RPC to exclude synthesis', 
     await searchCorpus({ query: 'the master argument' }, { layers: ['canon', 'scholarship', 'apparatus', 'synthesis'] });
   } finally {
     global.fetch = realFetch;
+    if (realKey === undefined) delete process.env.OPENAI_API_KEY;
+    else process.env.OPENAI_API_KEY = realKey;
   }
   assert.equal(calls[0].name, 'match_rag_corpus');
   assert.ok(calls[0].args.exclude_text_types.includes('synthesis'));

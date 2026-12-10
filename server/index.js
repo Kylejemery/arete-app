@@ -19,6 +19,7 @@ const { createAcademyGuard, withLeadingUserTurn } = require('./lib/academy-guard
 const { expandCandidates, retrievalMode } = require('./lib/graph-boost');
 const { aboveSimilarityFloor, belowFloorLogRow } = require('./lib/cabinet-retrieval');
 const { counselorRetrievalParams, isCounselorVisible, modernFenceParams, passesModernFence } = require('./lib/corpus-fence');
+const corpusSearch = require('./lib/corpus-search');
 const { detectNamedAuthors, getPrimaryAuthors, reserveNamedPrimary, withinTimeout } = require('./lib/author-mentions');
 const { readScrollJson } = require('./lib/scroll-json');
 const { readingLanguageFilter, withLanguage } = require('./lib/library-language');
@@ -2047,17 +2048,18 @@ async function handleCabinetChat(req, res) {
     // The unfiltered rows, kept only so a turn the floor empties can still be
     // logged (belowFloorLogRow below).
     let generalRows = [];
-    if (process.env.OPENAI_API_KEY) {
+    if (corpusSearch.available()) {
       try {
-        const [embedding, primaryAuthors] = await Promise.all([
-          embedQuery(question),
+        // An embedding when OpenAI works, search words from Haiku when it
+        // does not (server/lib/corpus-search.js). A greeting gets no search.
+        const [prepared, primaryAuthors] = await Promise.all([
+          corpusSearch.prepareQuery(question, { purpose: 'conversation' }),
           getPrimaryAuthors(supabase),
         ]);
         // Counselor path: the fence excludes editorial apparatus
         // (server/lib/corpus-fence.js), and the post-filter keeps graph-boost
         // expansion from reintroducing it.
-        const retrieve = (author, count) => supabase.rpc('match_rag_corpus', {
-          query_embedding: embedding,
+        const retrieve = (author, count) => corpusSearch.matchCorpus(supabase, prepared, {
           match_count: count,
           filter_author: author,
           filter_language: 'english',
@@ -2293,12 +2295,12 @@ async function handleCabinetChat(req, res) {
   // and can answer truthfully when asked whether a given work is available.
   let libraryContext = '';
   let libraryChunks = [];
-  if (process.env.OPENAI_API_KEY) {
+  if (corpusSearch.available()) {
     try {
-      const embedding = await embedQuery(lastUserMessage);
+      // Embedding or search words, whichever works (server/lib/corpus-search.js).
+      const prepared = await corpusSearch.prepareQuery(lastUserMessage, { purpose: 'conversation' });
       // Counselor path: fenced (server/lib/corpus-fence.js).
-      const { data, error } = await supabase.rpc('match_rag_corpus', {
-        query_embedding: embedding,
+      const { data, error } = await corpusSearch.matchCorpus(supabase, prepared, {
         match_count: 5,
         filter_author: null,
         filter_language: 'english',
@@ -4707,17 +4709,17 @@ const COURSE_TO_AUTHORS = {
 };
 
 async function retrieveAcademyChunks(userMessage, courseId, k = 3) {
-  if (!process.env.OPENAI_API_KEY) return [];
   const authors = COURSE_TO_AUTHORS[courseId];
   if (authors) {
+    if (!corpusSearch.available()) return [];
     try {
-      const embedding = await embedQuery(userMessage);
+      // Embedding or search words, whichever works (server/lib/corpus-search.js).
+      const prepared = await corpusSearch.prepareQuery(userMessage, { purpose: 'conversation' });
       // Seminar path: the modern philosophy of mind layer stays off the
       // syllabus by default (server/lib/corpus-fence.js); apparatus is allowed.
       const results = await Promise.all(
         authors.map(author =>
-          supabase.rpc('match_rag_corpus', {
-            query_embedding: embedding,
+          corpusSearch.matchCorpus(supabase, prepared, {
             match_count: 2,
             filter_author: author,
             filter_language: 'english',
@@ -4751,6 +4753,8 @@ async function retrieveAcademyChunks(userMessage, courseId, k = 3) {
       return [];
     }
   }
+  // The counselor source_chunks still need an OpenAI query embedding.
+  if (!process.env.OPENAI_API_KEY) return [];
   const slugs = COURSE_TO_SLUG[courseId] ?? ACADEMY_RAG_SLUGS;
   try {
     const embedding = await embedQuery(userMessage);
@@ -4926,12 +4930,12 @@ const AGENT_PERSONAS = {
 //   DROP FUNCTION IF EXISTS match_academy_chunks(vector, float8, int, text, text);
 //   DROP FUNCTION IF EXISTS match_academy_chunks(vector, float8, int, text, text, text);
 async function retrieveCorpusChunks(userMessage, _courseId, k = 3) {
-  if (!process.env.OPENAI_API_KEY) return [];
+  if (!corpusSearch.available()) return [];
   try {
-    const embedding = await embedQuery(userMessage);
+    // Embedding or search words, whichever works (server/lib/corpus-search.js).
+    const prepared = await corpusSearch.prepareQuery(userMessage, { purpose: 'conversation' });
     // Seminar path: modern layer fenced (server/lib/corpus-fence.js).
-    const { data, error } = await supabase.rpc('match_rag_corpus', {
-      query_embedding: embedding,
+    const { data, error } = await corpusSearch.matchCorpus(supabase, prepared, {
       match_count: k,
       filter_author: null,
       filter_language: 'english',
@@ -5948,25 +5952,15 @@ ${chunks.map(c => c.content).join('\n\n')}`;
 // ─── Stoic RAG API ───────────────────────────────────────────────
 
 async function getStoicContext(query, topK = 5, authorFilter = null) {
-  const embeddingResponse = await fetch('https://api.openai.com/v1/embeddings', {
-    method: 'POST',
-    headers: {
-      'Authorization': `Bearer ${process.env.OPENAI_API_KEY}`,
-      'Content-Type': 'application/json'
-    },
-    body: JSON.stringify({
-      model: 'text-embedding-3-small',
-      input: query
-    })
-  });
-  const embeddingData = await embeddingResponse.json();
-  const queryEmbedding = embeddingData.data[0].embedding;
+  // Embedding or search words, whichever works (server/lib/corpus-search.js).
+  // A question put to the Oracle is a search in its own right, so its words
+  // stand as the query when Haiku has nothing to add.
+  const prepared = await corpusSearch.prepareQuery(query, { purpose: 'search' });
 
   // Every getStoicContext caller speaks as a person or as the tradition
   // (Oracle, /ask, /v1/chat/completions, library debate, margin note), so
   // this is a counselor path: fenced (server/lib/corpus-fence.js).
-  const { data: chunks, error } = await supabase.rpc('match_rag_corpus', {
-    query_embedding: queryEmbedding,
+  const { data: chunks, error } = await corpusSearch.matchCorpus(supabase, prepared, {
     match_count: topK,
     filter_author: authorFilter || null,
     filter_language: 'english',

@@ -27,6 +27,7 @@ const crypto = require('crypto');
 const { createClient } = require('@supabase/supabase-js');
 const { spokenCitation } = require('../lib/spoken-citation');
 const { LAYERS, DEFAULT_MCP_LAYERS, excludeTextTypesForLayers } = require('../lib/corpus-fence');
+const corpusSearch = require('../lib/corpus-search');
 
 const router = express.Router();
 
@@ -82,20 +83,6 @@ function db() {
   });
 }
 
-async function embedQuery(text) {
-  const res = await fetch('https://api.openai.com/v1/embeddings', {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      Authorization: `Bearer ${process.env.OPENAI_API_KEY}`,
-    },
-    body: JSON.stringify({ model: 'text-embedding-3-small', input: text }),
-  });
-  if (!res.ok) throw new Error(`embedding request failed (${res.status})`);
-  const data = await res.json();
-  return data.data[0].embedding;
-}
-
 // The layers for one call: the call's own `layers` argument, else the
 // connection default, else canon only.
 function resolveLayers(argLayers, connectionLayers) {
@@ -117,9 +104,11 @@ async function searchCorpus({ query, author, k, layers }, ctx = {}) {
   if (!query || typeof query !== 'string') throw new Error('query (string) is required');
   const count = Math.min(Math.max(Number.isInteger(k) ? k : 5, 1), 8);
   const exclude = excludeTextTypesForLayers(resolveLayers(layers, ctx.layers));
-  const embedding = await embedQuery(query.slice(0, 2000));
-  const { data, error } = await db().rpc('match_rag_corpus', {
-    query_embedding: embedding,
+  // An embedding when OpenAI works, keyword search when it does not
+  // (lib/corpus-search.js). An explicit search keeps its own words as the
+  // query when Haiku has nothing to add.
+  const prepared = await corpusSearch.prepareQuery(query.slice(0, 2000), { purpose: 'search' });
+  const { data, error } = await corpusSearch.matchCorpus(db(), prepared, {
     match_count: count,
     filter_author: typeof author === 'string' && author.trim() ? author.trim() : null,
     filter_language: 'english',
@@ -257,5 +246,5 @@ router.post('/mcp/corpus', async (req, res) => {
 // SSE stream to refuse GET with 405.
 router.get('/mcp/corpus', (_req, res) => res.status(405).end());
 
-// embedQuery and db are shared with the single-key MCP server in routes/mcp.js.
-module.exports = { router, formatResults, resolveLayers, searchCorpus, embedQuery, db };
+// db is shared with the single-key MCP server in routes/mcp.js.
+module.exports = { router, formatResults, resolveLayers, searchCorpus, db };
