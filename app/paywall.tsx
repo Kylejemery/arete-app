@@ -18,7 +18,7 @@ import { isPaywallSource } from '@/lib/paywall';
 import { headerCopyForSource, LIMIT_SOURCES, PREMIUM_BENEFITS, trialCopy } from '@/lib/paywallCopy';
 import { useFreeWeek } from '@/lib/freeWeek';
 import { refreshTier } from '@/lib/useSubscription';
-import { openWebSignedIn } from '@/lib/webHandoff';
+import { openWebSignedInExternal } from '@/lib/webHandoff';
 
 // External-purchase links are permitted without an entitlement ONLY on the US
 // storefront (App Review Guideline 3.1.1a). Elsewhere (incl. EU/DMA terms)
@@ -149,11 +149,12 @@ export default function PaywallScreen() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // openWebSignedIn hands the app session to the web (no second login) and
-  // resolves when the in-app browser is dismissed. On iOS
-  // SFSafariViewController never backgrounds the app, so the AppState
-  // foreground refresh does not fire — re-read entitlement here so a user who
-  // just paid comes back to an unlocked app instead of the same locks.
+  // openWebSignedInExternal hands the app session to the web (no second
+  // login) in Safari, never the in-app browser: App Review rejected 1.4.6
+  // under Guideline 3.1.1 for checkout inside SFSafariViewController. It
+  // resolves when the member comes back to the app; re-read entitlement then
+  // so a user who just paid comes back to an unlocked app instead of the same
+  // locks.
   // The web page receives the same src, so the paywall_viewed there, the
   // checkout metadata, and the subscription_events row all carry the gate
   // that produced the trial (retention plan R11).
@@ -169,7 +170,7 @@ export default function PaywallScreen() {
     if (webPlan) query.set('plan', webPlan);
     const qs = query.toString();
     const path = qs ? `${UPGRADE_PATH}?${qs}` : UPGRADE_PATH;
-    await openWebSignedIn(path);
+    await openWebSignedInExternal(path);
     refreshTier();
     // Back to the conversation the limit interrupted, which resumes with the
     // unsent message in the composer.

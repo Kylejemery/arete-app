@@ -26,7 +26,7 @@ import { getUserSettings } from '@/lib/db';
 import { hasUnseenInferredFacts } from '@/lib/profileFields';
 import PronounSetting from '../components/PronounSetting';
 import { refreshTier, useSubscription } from '@/lib/useSubscription';
-import { openWebSignedIn } from '@/lib/webHandoff';
+import { openWebSignedInExternal } from '@/lib/webHandoff';
 import { clearPushToken } from '@/lib/pushNotifications';
 import { getDevPremiumOverride, setDevPremiumOverride } from '../lib/devMode';
 import {
@@ -846,7 +846,8 @@ export default function SettingsScreen() {
 
       {/* Subscription — purchase and management both live on the web (no IAP
           in this app), so paid users manage/cancel through the Stripe
-          Customer Portal reached from the web upgrade page. */}
+          Customer Portal reached from the web upgrade page, opened in Safari
+          (Guideline 3.1.1: never the in-app browser). */}
       {/* Run B, Part B5: no upgrade row for teens. */}
       {!isTeen && (
       <TouchableOpacity
@@ -854,7 +855,7 @@ export default function SettingsScreen() {
           if (tier === 'free') {
             router.push(paywallRoute('settings_upgrade'));
           } else {
-            openWebSignedIn('/upgrade').finally(() => { refreshTier(); });
+            openWebSignedInExternal('/upgrade').finally(() => { refreshTier(); });
           }
         }}
         accessibilityRole="button"

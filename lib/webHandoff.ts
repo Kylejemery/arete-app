@@ -1,4 +1,5 @@
 import * as WebBrowser from 'expo-web-browser';
+import { AppState, Linking } from 'react-native';
 import { supabase } from '@/lib/supabase';
 
 const WEB_ORIGIN = 'https://app.pursuearete.com';
@@ -23,6 +24,39 @@ export async function openWebSignedIn(path: string): Promise<void> {
   } catch {
     // browser failed to open; nothing more to do
   }
+}
+
+/**
+ * Open a page on the web app, signed in, in the device's default browser
+ * (Safari) rather than the in-app browser.
+ *
+ * Use this for every subscription purchase or management page. App Review
+ * Guideline 3.1.1 rejected 1.4.6 (Dec 10, 2026) because /upgrade and Stripe
+ * checkout opened in SFSafariViewController, which Apple counts as buying
+ * inside the app. On the US storefront an app may link out to the default
+ * browser to pay, so checkout has to leave the app.
+ *
+ * Resolves when the member comes back to the app (or at once if the browser
+ * could not be opened), so callers can re-read entitlement afterwards. The
+ * AppState listener in useSubscription also refreshes the tier on return.
+ */
+export async function openWebSignedInExternal(path: string): Promise<void> {
+  const target = await signedInUrl('web', path);
+  let left = false;
+  let resolveReturn: () => void = () => {};
+  const returned = new Promise<void>(resolve => { resolveReturn = resolve; });
+  const sub = AppState.addEventListener('change', state => {
+    if (state !== 'active') left = true;
+    else if (left) resolveReturn();
+  });
+  try {
+    await Linking.openURL(target);
+  } catch {
+    // Safari failed to open; nothing more to do
+    resolveReturn();
+  }
+  await returned;
+  sub.remove();
 }
 
 const ACADEMY_ORIGIN = 'https://academy.pursuearete.com';

@@ -7,7 +7,7 @@ import type { ShouldStartLoadRequest } from 'react-native-webview/lib/WebViewTyp
 import { ACADEMY_ORIGIN, getAcademyPlace, placeFromUrl, saveAcademyPlace } from '@/lib/academyResume';
 import { paywallRoute } from '@/lib/paywall';
 import { refreshTier, useSubscription } from '@/lib/useSubscription';
-import { openWebSignedIn, signedInUrl } from '@/lib/webHandoff';
+import { openWebSignedInExternal, signedInUrl } from '@/lib/webHandoff';
 
 // Tells the Academy it is inside the app (academy/web/src/lib/inApp.ts reads
 // it). Keep the two identical.
@@ -72,7 +72,7 @@ export default function AcademyScreen() {
         if (tier === 'free') {
             router.push(paywallRoute('academy_upgrade'));
         } else {
-            openWebSignedIn('/upgrade').finally(() => { refreshTier(); });
+            openWebSignedInExternal('/upgrade').finally(() => { refreshTier(); });
         }
     }, [router, tier]);
 
