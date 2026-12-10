@@ -10,6 +10,7 @@
 //   POST  /api/admin/seminar/courses/:id/publish          every unit published -> course live
 //   PATCH /api/admin/seminar/units/:id                    edit a unit
 //   PATCH /api/admin/seminar/readings/:id                 edit a reading's guide or locator
+//   POST  /api/admin/seminar/courses/:id/generate-all     Generate every unit not yet done (jobs)
 //   POST  /api/admin/seminar/units/:id/generate {notes?}  transcript, then questions (job)
 //   POST  /api/admin/seminar/units/:id/questions/review   {approve: [ids], reject: [ids]}
 //   POST  /api/admin/seminar/units/:id/publish            needs an approved transcript
@@ -24,8 +25,10 @@
 //   GET   /api/seminar/units/:unitId                      the reading pane, transcript, questions
 //
 // Agent runs take minutes, longer than the proxy in front of this server
-// waits, so they return 202 and the builder polls the job. Jobs live in
-// memory, one per unit or course: a run in progress refuses a second.
+// waits, so they return 202 and the builder polls the job. Jobs live in the
+// seminar_jobs table (seminar/jobs.js), one per unit or course: a run in
+// progress refuses a second, and a Generate or Revise run cut off by a
+// restart or redeploy is picked up by the next server from its checkpoint.
 //
 // Every admin write of text runs the dash check (seminar/verify.js); the
 // transcript checks run inside the pipeline.
@@ -35,11 +38,11 @@ const { createClient } = require('@supabase/supabase-js');
 const pipeline = require('../seminar/pipeline');
 const syllabus = require('../seminar/syllabus');
 const questions = require('../seminar/questions');
+const { createJobStore, planGenerateAll } = require('../seminar/jobs');
 const { findDashes } = require('../seminar/verify');
 const { modernFenceParams } = require('../lib/corpus-fence');
 
 const router = express.Router();
-const jobs = new Map();
 
 let deps = null;
 /**
@@ -48,7 +51,11 @@ let deps = null;
  * @param {(userId: string) => Promise<boolean>} d.isAdmin
  * @param {(text: string) => Promise<number[]>} d.embedQuery
  */
-function init(d) { deps = d; }
+function init(d) {
+  deps = d;
+  // Pick up runs that a stopped server left behind.
+  if (process.env.SUPABASE_URL && process.env.SUPABASE_SERVICE_ROLE_KEY && process.env.CLAUDE_API_KEY) jobs().startSweeper();
+}
 
 let client = null;
 const db = () => {
@@ -92,27 +99,58 @@ function dashRefusal(res, value, label) {
 
 // ── Jobs ────────────────────────────────────────────────────────────────────
 
-function startJob(key, run) {
-  const job = { key, status: 'running', stage: 'starting', started_at: new Date().toISOString() };
-  jobs.set(key, job);
-  run(stage => { job.stage = stage; })
-    .then(out => Object.assign(job, out))
-    .catch(err => {
-      console.error(`[seminar] job ${key} failed:`, err.message);
-      Object.assign(job, { status: 'error', error: err.message });
-    })
-    .finally(() => { job.finished_at = new Date().toISOString(); });
-  return job;
-}
-const busy = key => jobs.get(key)?.status === 'running';
-
 const transcriptOutcome = out => (out.saved
   ? { status: 'saved', transcript_id: out.transcript.id, version: out.transcript.version, attempts: out.attempts }
   : { status: 'failed_verification', problems: out.problems, attempts: out.attempts });
 
+// What each kind of run does. ctl comes from the job store: params, the
+// checkpoint, stage, save (checkpoint) and guard (lease check before a save).
+const transcriptOpts = ctl => ({
+  onStage: ctl.stage,
+  resume: ctl.checkpoint.transcript || null,
+  onCheckpoint: state => ctl.save({ transcript: state }),
+  runId: ctl.runId,
+  guard: ctl.guard,
+});
+
+const runners = {
+  // Generate unit: the transcript, then (if it was saved) the questions.
+  generate: async ctl => {
+    const { unitId, notes = '' } = ctl.params;
+    const out = await pipeline.generateTranscript(db(), unitId, { notes, ...transcriptOpts(ctl) });
+    const result = transcriptOutcome(out);
+    if (!out.saved) return result;
+    ctl.stage('questions');
+    const q = await questions.generateQuestions(db(), unitId, out.transcript, { runId: ctl.runId, guard: ctl.guard });
+    return { ...result, questions: q.saved ? q.questions.length : 0, question_problems: q.problems || [] };
+  },
+  revise: async ctl => {
+    const { transcriptId, notes } = ctl.params;
+    return transcriptOutcome(await pipeline.revise(db(), transcriptId, notes, transcriptOpts(ctl)));
+  },
+  // One long call that overwrites the proposal; it does not resume.
+  syllabus: async ctl => {
+    const course = await must(db().from('seminar_courses').select('*').eq('id', ctl.params.courseId).single(), 'course');
+    ctl.stage('reading the sources');
+    const out = await syllabus.proposeSyllabus(db(), course);
+    ctl.stage('saving');
+    await ctl.guard();
+    await must(db().from('seminar_courses').update({
+      syllabus_draft: { ...(course.syllabus_draft || {}), proposal: out.draft, abridged: out.abridged, source_chars: out.source_chars, proposed_at: new Date().toISOString() },
+    }).eq('id', course.id).select().single(), 'save proposal');
+    return { status: 'saved', units: out.draft.units.length, abridged: out.abridged, problems: syllabus.validateSyllabus(out.draft) };
+  },
+};
+
+let store = null;
+const jobs = () => {
+  if (!store) store = createJobStore({ db, runners, resumable: ['generate', 'revise'] });
+  return store;
+};
+
 router.get('/api/admin/seminar/jobs/:key', handle(async (req, res) => {
   if (!(await requireAdmin(req, res))) return;
-  res.json({ job: jobs.get(req.params.key) || null });
+  res.json({ job: jobs().view(await jobs().get(req.params.key)) });
 }));
 
 // ── Sources and courses ─────────────────────────────────────────────────────
@@ -162,20 +200,33 @@ router.patch('/api/admin/seminar/courses/:id', handle(async (req, res) => {
 }));
 
 router.post('/api/admin/seminar/courses/:id/syllabus', handle(async (req, res) => {
-  if (!(await requireAdmin(req, res))) return;
-  const key = `course:${req.params.id}`;
-  if (busy(key)) return res.status(409).json({ error: 'A syllabus run for this course is already in progress' });
-  const course = await must(db().from('seminar_courses').select('*').eq('id', req.params.id).single(), 'course');
-  const job = startJob(key, async onStage => {
-    onStage('reading the sources');
-    const out = await syllabus.proposeSyllabus(db(), course);
-    onStage('saving');
-    await must(db().from('seminar_courses').update({
-      syllabus_draft: { ...(course.syllabus_draft || {}), proposal: out.draft, abridged: out.abridged, source_chars: out.source_chars, proposed_at: new Date().toISOString() },
-    }).eq('id', course.id).select().single(), 'save proposal');
-    return { status: 'saved', units: out.draft.units.length, abridged: out.abridged, problems: syllabus.validateSyllabus(out.draft) };
-  });
-  res.status(202).json({ ok: true, job });
+  const userId = await requireAdmin(req, res);
+  if (!userId) return;
+  await must(db().from('seminar_courses').select('id').eq('id', req.params.id).single(), 'course');
+  const out = await jobs().start(`course:${req.params.id}`, 'syllabus', { courseId: req.params.id }, { startedBy: userId });
+  if (out.busy) return res.status(409).json({ error: 'A syllabus run for this course is already in progress', job: out.job });
+  res.status(202).json({ ok: true, job: out.job });
+}));
+
+// Generate all: one Generate run per unit that has no approved transcript
+// and no draft waiting for review (planGenerateAll in seminar/jobs.js).
+router.post('/api/admin/seminar/courses/:id/generate-all', handle(async (req, res) => {
+  const userId = await requireAdmin(req, res);
+  if (!userId) return;
+  const units = await must(db().from('seminar_units').select('id, unit_number').eq('course_id', req.params.id), 'units');
+  if (!units.length) return res.status(409).json({ error: 'This course has no units yet. Approve the syllabus first.' });
+  const ids = units.map(u => u.id);
+  const transcripts = await must(db().from('seminar_transcripts').select('unit_id, review_status').in('unit_id', ids), 'transcripts');
+  const running = await must(db().from('seminar_jobs').select('key').in('key', ids).eq('status', 'running'), 'running jobs');
+  const plan = planGenerateAll(units, transcripts, running.map(r => r.key));
+  const started = [];
+  for (const u of plan.start) {
+    const out = await jobs().start(u.id, 'generate', { unitId: u.id, notes: '' }, { startedBy: userId });
+    if (out.busy) plan.skipped.push({ unit_id: u.id, unit_number: u.unit_number, reason: 'already running' });
+    else started.push({ unit_id: u.id, unit_number: u.unit_number, job: out.job });
+  }
+  plan.skipped.sort((a, b) => a.unit_number - b.unit_number);
+  res.status(202).json({ ok: true, started, skipped: plan.skipped });
 }));
 
 // Readings in an unlabelled work are found by searching inside that work.
@@ -222,19 +273,12 @@ router.patch('/api/admin/seminar/readings/:id', handle(async (req, res) => {
 
 // Generate unit: the transcript, then (if it was saved) the questions.
 router.post('/api/admin/seminar/units/:id/generate', handle(async (req, res) => {
-  if (!(await requireAdmin(req, res))) return;
+  const userId = await requireAdmin(req, res);
+  if (!userId) return;
   const unitId = req.params.id;
-  if (busy(unitId)) return res.status(409).json({ error: 'A run for this unit is already in progress' });
-  const notes = String(req.body?.notes || '');
-  const job = startJob(unitId, async onStage => {
-    const out = await pipeline.generateTranscript(db(), unitId, { notes, onStage });
-    const result = transcriptOutcome(out);
-    if (!out.saved) return result;
-    onStage('questions');
-    const q = await questions.generateQuestions(db(), unitId, out.transcript);
-    return { ...result, questions: q.saved ? q.questions.length : 0, question_problems: q.problems || [] };
-  });
-  res.status(202).json({ ok: true, job });
+  const out = await jobs().start(unitId, 'generate', { unitId, notes: String(req.body?.notes || '') }, { startedBy: userId });
+  if (out.busy) return res.status(409).json({ error: 'A run for this unit is already in progress', job: out.job });
+  res.status(202).json({ ok: true, job: out.job });
 }));
 
 router.post('/api/admin/seminar/units/:id/questions/review', handle(async (req, res) => {
@@ -264,13 +308,14 @@ router.post('/api/admin/seminar/transcripts/:id/reject', handle(async (req, res)
 }));
 
 router.post('/api/admin/seminar/transcripts/:id/revise', handle(async (req, res) => {
-  if (!(await requireAdmin(req, res))) return;
+  const userId = await requireAdmin(req, res);
+  if (!userId) return;
   const notes = String(req.body?.notes || '').trim();
   if (!notes) return res.status(400).json({ error: 'A revision needs notes' });
   const t = await must(db().from('seminar_transcripts').select('unit_id').eq('id', req.params.id).single(), 'transcript');
-  if (busy(t.unit_id)) return res.status(409).json({ error: 'A run for this unit is already in progress' });
-  const job = startJob(t.unit_id, async onStage => transcriptOutcome(await pipeline.revise(db(), req.params.id, notes, { onStage })));
-  res.status(202).json({ ok: true, job });
+  const out = await jobs().start(t.unit_id, 'revise', { transcriptId: req.params.id, notes }, { startedBy: userId });
+  if (out.busy) return res.status(409).json({ error: 'A run for this unit is already in progress', job: out.job });
+  res.status(202).json({ ok: true, job: out.job });
 }));
 
 router.post('/api/admin/seminar/transcripts/:id/flags/:n/clear', handle(async (req, res) => {

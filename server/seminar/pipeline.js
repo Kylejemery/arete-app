@@ -15,6 +15,11 @@
 //                       version from the notes and the rejected turns.
 //   clearFlag           Kyle clears one fence flag after reading the turn.
 //
+// A run started by the job store (jobs.js) passes resume, onCheckpoint,
+// runId and guard: the outline and every draft are checkpointed as they are
+// paid for, a resumed run continues from the checkpoint, and the saved
+// transcript carries checks.job_run so a resumed run never saves it twice.
+//
 // Every function takes the Supabase client first and its model calls as
 // options, so the tests run on fakes.
 
@@ -65,23 +70,42 @@ function lookupChunksWith(supabase) {
  * @param {function} [opts.call]         model call (tests)
  * @param {function} [opts.classify]     fence classifier (tests)
  * @param {function} [opts.onStage]      progress callback (stage name)
- * @returns {Promise<{saved: boolean, transcript?: object, problems?: object[], attempts: number}>}
+ * @param {object} [opts.resume]         checkpoint of an earlier life of this run
+ * @param {function} [opts.onCheckpoint] async; records paid-for work
+ * @param {string} [opts.runId]          tags the saved transcript (checks.job_run)
+ * @param {function} [opts.guard]        async; throws if this server no longer owns the run
+ * @returns {Promise<{saved: boolean, transcript?: object, problems?: object[], attempts: number, resumed?: boolean}>}
  */
 async function generateTranscript(supabase, unitId, opts = {}) {
-  const { notes = '', prior = null, call, classify, onStage = () => {} } = opts;
+  const {
+    notes = '', prior = null, call, classify, onStage = () => {},
+    resume = null, onCheckpoint = async () => {}, runId = null, guard = async () => {},
+  } = opts;
+
+  // An earlier life of this run may have saved the transcript just before
+  // the server stopped.
+  if (runId) {
+    const done = await savedByRun(supabase, unitId, runId);
+    if (done) return { saved: true, transcript: done, attempts: done.checks?.attempts || 0, resumed: true };
+  }
+
   onStage('loading');
   const ctx = await loadUnitContext(supabase, unitId);
   const callOpt = call ? { call } : {};
   const fence = classify || (turns => classifyEndorsement(turns, opponentOf(ctx), callOpt));
 
-  onStage('outline');
-  const outline = await outlineUnit(ctx, { notes, ...callOpt });
+  let outline = resume?.outline || null;
+  if (!outline) {
+    onStage('outline');
+    outline = await outlineUnit(ctx, { notes, ...callOpt });
+    await onCheckpoint({ outline });
+  }
 
-  let previous = null;
-  let result = null;
-  let turns = null;
-  let attempts = 0;
-  while (attempts < MAX_ATTEMPTS) {
+  let previous = resume?.previous || null;
+  let attempts = resume?.attempts || 0;
+  let turns = resume?.passed?.turns || null;
+  let result = resume?.passed?.result || null;
+  while (!result?.ok && attempts < MAX_ATTEMPTS) {
     attempts++;
     onStage(`draft ${attempts}`);
     const raw = await draftUnit(ctx, outline, { notes, previous, prior, ...callOpt });
@@ -96,12 +120,17 @@ async function generateTranscript(supabase, unitId, opts = {}) {
       lookupChunks: lookupChunksWith(supabase),
       classify: fence,
     });
-    if (result.ok) break;
+    if (result.ok) {
+      await onCheckpoint({ outline, attempts, previous, passed: { turns, result } });
+      break;
+    }
     previous = { turns, problems: result.problems };
+    await onCheckpoint({ outline, attempts, previous });
   }
-  if (!result.ok) return { saved: false, problems: result.problems, attempts };
+  if (!result?.ok) return { saved: false, problems: result?.problems || previous?.problems || [], attempts };
 
   onStage('saving');
+  await guard();
   const latest = await must(
     supabase.from('seminar_transcripts').select('version').eq('unit_id', unitId).order('version', { ascending: false }).limit(1),
     'latest version'
@@ -114,10 +143,18 @@ async function generateTranscript(supabase, unitId, opts = {}) {
     word_count: result.stats.word_count,
     est_minutes: result.stats.est_minutes,
     review_status: 'draft',
-    checks: { ...result, outline, attempts, revision_notes: notes || null },
+    checks: { ...result, outline, attempts, revision_notes: notes || null, ...(runId ? { job_run: runId } : {}) },
     generation_model: DRAFT_MODEL,
   }).select().single(), 'insert transcript');
   return { saved: true, transcript, attempts };
+}
+
+async function savedByRun(supabase, unitId, runId) {
+  const rows = await must(
+    supabase.from('seminar_transcripts').select('*').eq('unit_id', unitId).eq('checks->>job_run', runId).limit(1),
+    'transcript of this run'
+  );
+  return rows[0] || null;
 }
 
 async function getTranscript(supabase, id) {

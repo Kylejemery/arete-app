@@ -129,6 +129,59 @@ test('generate: a transcript that never passes is not saved', async () => {
   assert.equal(tables.seminar_transcripts.length, 0);
 });
 
+test('generate: each paid step is checkpointed and the saved transcript carries the run id', async () => {
+  const tables = fixture(); const db = fakeDb(tables, rpcs(tables));
+  const bad = draftTurns(t => { t[3].text += ' The law—so he says—holds.'; });
+  const m = scriptedModel([bad, draftTurns()]);
+  const saved = [];
+  let guarded = 0;
+  const out = await P.generateTranscript(db, 'u3', {
+    call: m.call, classify: noFlags, runId: 'run-7',
+    onCheckpoint: async s => { saved.push(JSON.parse(JSON.stringify(s))); },
+    guard: async () => { guarded++; },
+  });
+  assert.equal(out.saved, true);
+  assert.deepEqual(saved.map(s => [Boolean(s.outline), s.attempts, Boolean(s.previous), Boolean(s.passed)]), [
+    [true, undefined, false, false],
+    [true, 1, true, false],
+    [true, 2, true, true],
+  ]);
+  assert.equal(guarded, 1);
+  assert.equal(out.transcript.checks.job_run, 'run-7');
+});
+
+test('generate: a resumed run starts from its checkpoint and pays only for what was lost', async () => {
+  const tables = fixture(); const db = fakeDb(tables, rpcs(tables));
+  // An earlier life of the run paid for the outline and a failed first draft.
+  const first = scriptedModel([draftTurns(t => { t[3].text += ' The law—so he says—holds.'; })]);
+  const saved = [];
+  await assert.rejects(P.generateTranscript(db, 'u3', {
+    call: first.call, classify: noFlags, runId: 'run-8',
+    onCheckpoint: async s => { saved.push(JSON.parse(JSON.stringify(s))); if (s.previous) throw new Error('server stopped'); },
+  }), /server stopped/);
+  const checkpoint = saved[saved.length - 1];
+
+  const m = scriptedModel([draftTurns()]);
+  const out = await P.generateTranscript(db, 'u3', { call: m.call, classify: noFlags, runId: 'run-8', resume: checkpoint });
+  assert.equal(out.saved, true);
+  assert.equal(out.attempts, 2);
+  assert.equal(m.prompts.length, 1, 'no second outline, one draft');
+  assert.match(m.prompts[0].userPrompt, /YOUR LAST DRAFT FAILED VERIFICATION/);
+  assert.equal(tables.seminar_transcripts.length, 1);
+});
+
+test('generate: a run that already saved its transcript before a restart does not save or pay again', async () => {
+  const tables = fixture(); const db = fakeDb(tables, rpcs(tables));
+  const first = await P.generateTranscript(db, 'u3', { call: scriptedModel([draftTurns()]).call, classify: noFlags, runId: 'run-9' });
+  const m = scriptedModel([draftTurns()]);
+  const again = await P.generateTranscript(db, 'u3', { call: m.call, classify: noFlags, runId: 'run-9', resume: { outline: {} } });
+  assert.equal(again.saved, true);
+  assert.equal(again.resumed, true);
+  assert.equal(again.transcript.id, first.transcript.id);
+  assert.equal(m.prompts.length, 0);
+  assert.equal(tables.seminar_transcripts.length, 1);
+});
+
 test('generate: copying more than 60 words of the private full text is refused', async () => {
   const tables = fixture(); const db = fakeDb(tables, rpcs(tables));
   const copied = Array.from({ length: 70 }, (_, i) => `greene${i + 10}`).join(' ');
