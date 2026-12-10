@@ -35,6 +35,7 @@ import { ReadingControls, useReadingView } from '@/components/ReadingView';
 import { toRoman } from '@/lib/roman';
 import { MobilePaneTabs, paneClass, type MobilePane } from '@/components/MobilePanes';
 import type { SeminarMessage, SeminarSession } from '@/types';
+import { backendHeaders } from '@/lib/backend-auth';
 
 const API_BASE = process.env.NEXT_PUBLIC_API_BASE_URL || '';
 
@@ -332,7 +333,7 @@ function ProctorPanel({ course, unit, detail }: { course: Course; unit: Unit; de
       const { data: { user } } = await supabase.auth.getUser();
       const res = await fetch(`${API_BASE}/api/academy/seminar`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: await backendHeaders(),
         body: JSON.stringify({
           courseId: course.id, agentId: 'socratic-proctor', sessionId: session.id, systemPrompt,
           userId: user?.id, sessionNumber: unit.unit_number,

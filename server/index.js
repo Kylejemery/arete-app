@@ -15,6 +15,7 @@ const { Resend } = require('resend');
 
 const { getRelevantChunks } = require('./retrieval');
 const { logRetrieval, attributeUsage } = require('./lib/retrieval-log');
+const { createAcademyGuard, withLeadingUserTurn } = require('./lib/academy-guard');
 const { expandCandidates, retrievalMode } = require('./lib/graph-boost');
 const { aboveSimilarityFloor, belowFloorLogRow } = require('./lib/cabinet-retrieval');
 const { counselorRetrievalParams, isCounselorVisible, modernFenceParams, passesModernFence } = require('./lib/corpus-fence');
@@ -890,6 +891,32 @@ async function requireVerifiedUser(req, res) {
     return null;
   }
   return user.id;
+}
+
+// The Academy's model routes ask for a signed-in member; the seminar route
+// also caps each member's turns per day (server/lib/academy-guard.js).
+const academyGuard = createAcademyGuard({
+  verifyToken: async (token) => {
+    const { data: { user }, error } = await supabase.auth.getUser(token);
+    return error || !user ? null : user.id;
+  },
+  lookupStanding: async (userId) => {
+    const { data: profile, error } = await supabase
+      .from('profiles')
+      .select('tier, is_premium, locked_at')
+      .eq('id', userId)
+      .single();
+    if (error || !profile) return { tier: 'free', locked: false };
+    return { tier: normalizeTier(profile.tier, profile.is_premium), locked: !!profile.locked_at };
+  },
+});
+
+async function refuseAcademyCaller(req, res, opts) {
+  const gate = await academyGuard.check(req, opts);
+  if (gate.ok) return gate;
+  if (gate.status === 401) logAuthRefusal(req, gate.body.reason);
+  res.status(gate.status).json(gate.body);
+  return null;
 }
 
 // Per-user daily cap for endpoints that are not Cabinet messages but still
@@ -4749,7 +4776,12 @@ app.post('/api/academy/seminar', async (req, res) => {
     return res.status(500).json({ error: 'Server configuration error: CLAUDE_API_KEY not set' });
   }
 
-  const { courseId, agentId, sessionId, sessionNumber, userId, systemPrompt, messages } = req.body;
+  const gate = await refuseAcademyCaller(req, res);
+  if (!gate) return;
+
+  const { courseId, agentId, sessionId, sessionNumber, systemPrompt, messages } = req.body;
+  // The verified member, never the body's claim, is who the turn belongs to.
+  const userId = gate.userId;
 
   if (!systemPrompt || !messages || !Array.isArray(messages)) {
     return res.status(400).json({ error: 'Missing required fields: systemPrompt and messages' });
@@ -4799,7 +4831,7 @@ app.post('/api/academy/seminar', async (req, res) => {
         max_tokens: 6000,
         output_config: { effort: 'medium' },
         system: enrichedSystem,
-        messages,
+        messages: withLeadingUserTurn(messages),
       }),
     });
     // Rate limits and overloads are usually gone in a few seconds; one retry
@@ -5503,9 +5535,15 @@ app.post('/api/academy/agent', async (req, res) => {
     return res.status(500).json({ error: 'Server configuration error: CLAUDE_API_KEY not set' });
   }
 
+  // Signed-in members only; the daily message limit below then always has
+  // someone to count against (it let anonymous calls through untouched).
+  const gate = await refuseAcademyCaller(req, res, { count: false });
+  if (!gate) return;
   if (await enforceMessageLimit(req, res)) return;
 
-  const { agent_type, messages, course_id, user_id, course_context, session_id } = req.body;
+  const { agent_type, messages, course_id, course_context, session_id } = req.body;
+  // The verified member, never the body's claim, owns the thread written below.
+  const user_id = gate.userId;
 
   if (!messages || !Array.isArray(messages) || messages.length === 0) {
     return res.status(400).json({ error: 'Missing required field: messages (non-empty array)' });

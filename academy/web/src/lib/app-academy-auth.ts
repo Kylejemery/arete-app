@@ -13,6 +13,8 @@ import { normalizeTier, type AreteTier } from '@/lib/tier';
 
 export interface AppCaller {
   userId: string;
+  /** The member's access token, forwarded to the Railway model routes, which check it themselves. */
+  token: string;
   tier: AreteTier;
   isPremium: boolean;
   isAdmin: boolean;
@@ -49,7 +51,7 @@ export async function appCaller(request: Request): Promise<AppCaller> {
     .eq('id', user.id)
     .maybeSingle();
   const tier = normalizeTier(profile?.tier, profile?.is_premium);
-  return { userId: user.id, tier, isPremium: tier !== 'free', isAdmin: profile?.is_admin === true, db };
+  return { userId: user.id, token, tier, isPremium: tier !== 'free', isAdmin: profile?.is_admin === true, db };
 }
 
 export function appError(err: unknown): Response {
