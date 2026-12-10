@@ -193,7 +193,7 @@ These are the texts the corpus most needs and cannot legally have in full. They 
 - **Sextus Empiricus, *Outlines of Pyrrhonism*.** The only complete English is Bury 1933, still in copyright. This is a real loss, because Sextus is simultaneously the best surviving source on Stoic epistemology and its most serious ancient attack, which makes him the ideal Q03 text. Partial stopgap: Mary Mills Patrick's 1899 *Sextus Empiricus and Greek Scepticism* translates Book I, at `.../17556/pg17556.txt`.
 - **Long and Sedley, *The Hellenistic Philosophers* (1987).** The standard fragment collection. Summary only.
 - **Arius Didymus / Stobaeus epitome of Stoic ethics.** No public domain English.
-- **Hierocles, *Elements of Ethics*.** The circles of oikeiosis. No public domain English.
+- **Hierocles, *Elements of Ethics*.** The papyrus treatise on oikeiosis. No public domain English. (The circles passage itself is in the excerpts Stobaeus kept, which are admitted in Taylor's 1822 translation: `docs/corpus/ADMISSIONS_2026-12-10_HIEROCLES_TAYLOR.md`.)
 - **Alexander of Aphrodisias, *De Fato*.** The best ancient attack on Stoic compatibilism, and the natural opponent for Q07.
 
 ---

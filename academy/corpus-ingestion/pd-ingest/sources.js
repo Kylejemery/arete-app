@@ -45,6 +45,17 @@ function dl6Life(cite) {
   return hit ? hit[2] : null;
 }
 
+// Taylor's headings for Hierocles' seven fragments, as printed (1822).
+const HIEROCLES_FRAGMENTS = {
+  1: 'How we ought to conduct ourselves towards the Gods',
+  2: 'How we ought to conduct ourselves towards our country',
+  3: 'After what manner we ought to conduct ourselves towards our parents',
+  4: 'On fraternal love',
+  5: 'On wedlock',
+  6: 'How we ought to conduct ourselves towards our [other] kindred',
+  7: 'On economics',
+};
+
 const SOURCES = [
   // ---- Tier 1: canon, quotable ------------------------------------------
   {
@@ -661,6 +672,44 @@ const SOURCES = [
     },
     expect: ['Thomas Wentworth Higginson', 'The Enchiridion', 'Thomas Nelson'],
     cleaningNote: 'From the Perseus TEI of the 1890 Nelson edition: one chunk per chapter, cited by the standard chapter number (1 to 53), replacing the 400-word windows of the 1948 reprint. Chapter 29 is printed in this edition as Higginson\'s one-line note that it repeats Discourses 3.15, and is kept as printed. The notes (Carter\'s on 27, Higginson\'s on 32, and the sources of the four maxims in 53, inline <bibl>s in the TEI) are staged as note chunks linked to their chapter. Quotation marks are restored from <q> markup and the verse of 53 joined with " / ". Ten transcription slips are corrected (parse.fixes), each checked against the 1948 reprint of the same translation, not against the printed 1890 page.',
+  },
+  // ---- Hierocles, Ethical Fragments, Taylor 1822 (2026-12-10) -------------
+  // Requested by Kyle, 2026-12-10 ("Add Taylor's Hierocles"), so that the
+  // Circles of Concern exhibit can quote Hierocles' circles word for word.
+  // Staged only; promotion is Kyle's call. The session's egress proxy refused
+  // downloads from www.gutenberg.org, so the text was read in a browser from
+  // Gutenberg eBook #75184 and transcribed by hand into TEI
+  // (data/raw/<slug>/). Admission record:
+  // docs/corpus/ADMISSIONS_2026-12-10_HIEROCLES_TAYLOR.md.
+  {
+    slug: 'hierocles-ethical-fragments-taylor-1822', batch: 'hierocles-taylor-2026-12', citedBy: ['Requested by Kyle, 2026-12-10'],
+    tier: 1, author: 'Hierocles', work: 'Ethical Fragments (tr. Taylor)',
+    language: 'english', translator: 'Thomas Taylor',
+    edition: 'Political Fragments of Archytas, Charondas, Zaleucus, and other Ancient Pythagoreans, Preserved by Stobæus; and also, Ethical Fragments of Hierocles (Chiswick: printed by C. Whittingham for the translator, 1822), pp. 75–115',
+    edition_year: 1822,
+    text_type: 'primary', quotable_on_air: true, license_status: PD_US,
+    urls: [], localFiles: ['hierocles-ethical-fragments-taylor-1822.xml'],
+    sourceUrl: 'https://www.gutenberg.org/ebooks/75184',
+    licenseEvidence: 'Thomas Taylor, tr., Political Fragments of Archytas, Charondas, Zaleucus, and other Ancient Pythagoreans, Preserved by Stobæus; and also, Ethical Fragments of Hierocles. Chiswick: printed by C. Whittingham for the translator, 1822. Published in 1822, before 1931: public domain in the United States. Read from Project Gutenberg eBook #75184 (released 2025-01-23), whose header gives the original publication as "Chiswick: Printed for the translator, 1822" and the translator as Thomas Taylor; the eBook was produced by the Online Distributed Proofreading Team from Internet Archive page images.',
+    parser: 'perseus-tei',
+    parse: {
+      labelOf: (c) => HIEROCLES_FRAGMENTS[String(c).split('.')[0]],
+      pages: true,
+      noteNumbers: true,
+    },
+    // "Fragment 6, pp. 106–107": Taylor's seven fragments, numbered in his
+    // order, with the printed pages. The paragraph numbers inside a fragment
+    // belong to this transcription, not to a reference system, so they stay
+    // out of the locator.
+    locatorOf: (c) => `Fragment ${c.parent}, ${String(c.printed_pages).includes('–') ? 'pp.' : 'p.'} ${c.printed_pages}`,
+    expect: ['Thomas Taylor', 'Chiswick', '1822', 'circumscribed by many circles'],
+    cleaningNote: 'Hand transcription of Taylor\'s Ethical Fragments of Hierocles (pp. 75–115 of the 1822 volume), read from Project Gutenberg\'s proofread HTML of eBook #75184; the download itself was refused by the session\'s proxy. Each of the seven fragments is a chapter and each printed paragraph a section; chunks never cross a fragment. Printed pages come from <pb> markers. Taylor\'s footnotes 36 to 53 leave the body and are staged as note chunks under his own numbers. Verse quotations are joined with " / ". The only departures from the printed page are Project Gutenberg\'s three corrections ("separated" for "seperated", p. 81; "affairs" for a line-broken "af-affairs", p. 98; "th\'" for "the\'" in note 51), recorded in the TEI header. Taylor ascribes the fragments to Hierocles of Alexandria, the fifth-century Platonist; they are now generally given to Hierocles the Stoic (second century AD), whose On Appropriate Acts Stobaeus excerpts. The author is held as "Hierocles", which the corpus agents already map to the Stoics.',
+    registrations: [
+      { question_id: 'Q08', role: 'defends', position: 'Each person stands at the centre of concentric circles: the mind with the body, then parents, brothers, wife and children, then the nearer and the remaining kin, the common people, the tribe, the citizens, the neighbouring towns, the province, and outermost the whole human race. Right conduct draws the circles in toward the centre, treating each ring as if it stood one closer and calling cousins brothers and uncles fathers (Fragment 6).' },
+      { question_id: 'Q06', role: 'defends', position: 'Nature gave plants nature alone, animals impulse, and man reason, so that he might look to Nature herself and choose what accords with her; marriage and children are duties because Nature made us social and fitted us for them, and a single life is chosen only when circumstances require it (Fragment 5).' },
+      { question_id: 'Q10', role: 'defends', position: 'The country is a secondary god and a first parent, to be preferred to oneself and one\'s family, since the citizen\'s good is one with the city\'s as a finger\'s is with the hand; its laws and old customs are to be kept, and children are owed to the city as its future citizens (Fragments 2 and 5).' },
+      { question_id: 'Q01', role: 'defends', position: 'The gods are immutable and never the cause of evil, which proceeds from vice alone; the misfortunes they send are punishment and correction, not malice, and poetry errs in saying they can be bent by offerings (Fragment 1).' },
+    ],
   },
 ];
 
