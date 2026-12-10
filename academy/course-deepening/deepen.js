@@ -45,6 +45,8 @@ const { systemPrompt, sessionPrompt, TOOLS } = require('./lib/prompt');
 const { COURSES } = require('./lib/courses');
 
 const MAX_TURNS = 40;
+const RESEARCH_TURNS = 20; // after this many turns, research tools refuse and the model is told to write
+const RESEARCH_DONE = 'Research is finished for this session. Write it now from the passages you have already found and call submit_session with the whole session.';
 const MAX_SUBMISSIONS = 4;
 const MAX_NUDGES = 2;
 const MAX_TOKENS = 64000;
@@ -230,6 +232,10 @@ async function deepenSession({ client, corpus, args, course, session, outline, s
     for (const tu of uses) {
       const bad = validInput(tu.name, tu.input);
       if (bad) { results.push({ type: 'tool_result', tool_use_id: tu.id, is_error: true, content: bad }); continue; }
+      if (turn + 1 >= RESEARCH_TURNS && (tu.name === 'search_corpus' || tu.name === 'read_passage')) {
+        results.push({ type: 'tool_result', tool_use_id: tu.id, is_error: true, content: RESEARCH_DONE });
+        continue;
+      }
       try {
         if (tu.name === 'search_corpus') {
           const hits = await corpus.search(tu.input);
@@ -260,6 +266,7 @@ async function deepenSession({ client, corpus, args, course, session, outline, s
       }
     }
     if (accepted) break;
+    if (!submissions && turn + 1 >= RESEARCH_TURNS - 1) results.push({ type: 'text', text: turn + 1 >= RESEARCH_TURNS ? RESEARCH_DONE : 'One research turn left. Use it to fill any gap, then write and submit the session.' });
     messages.push({ role: 'user', content: results });
   }
 
