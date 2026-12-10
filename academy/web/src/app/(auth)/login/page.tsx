@@ -85,7 +85,10 @@ function LoginForm() {
 
           <p className="text-center text-academy-muted text-sm mt-6">
             No account?{' '}
-            <Link href="/signup" className="text-academy-gold hover:opacity-80 font-semibold">
+            <Link
+              href={searchParams.get('redirectTo') ? `/signup?redirectTo=${encodeURIComponent(searchParams.get('redirectTo')!)}` : '/signup'}
+              className="text-academy-gold hover:opacity-80 font-semibold"
+            >
               Start auditing free
             </Link>
           </p>
