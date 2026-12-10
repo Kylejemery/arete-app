@@ -4881,12 +4881,12 @@ app.post('/api/academy/seminar', async (req, res) => {
 
 const agentRouter = (agentType) => {
   const routes = {
-    'socratic-proctor':   { client: anthropicClient, model: 'claude-opus-4-6' },
-    'writing-supervisor': { client: anthropicClient, model: 'claude-opus-4-6' },
-    'examiner':           { client: anthropicClient, model: 'claude-opus-4-6' },
-    'philologist':        { client: anthropicClient, model: 'claude-opus-4-6' },
+    'socratic-proctor':   { client: anthropicClient, model: 'claude-opus-5-5' },
+    'writing-supervisor': { client: anthropicClient, model: 'claude-opus-5-5' },
+    'examiner':           { client: anthropicClient, model: 'claude-opus-5-5' },
+    'philologist':        { client: anthropicClient, model: 'claude-opus-5-5' },
     'language-drills':    { client: anthropicClient, model: 'claude-haiku-4-5-20251001' },
-    'cabinet-counselor':  { client: anthropicClient, model: 'claude-opus-4-6' },
+    'cabinet-counselor':  { client: anthropicClient, model: 'claude-opus-5-5' },
   };
   return routes[agentType] ?? routes['socratic-proctor'];
 };
@@ -5651,9 +5651,14 @@ This course covers formal Stoic logic — propositional calculus, the five indem
           'x-api-key': CLAUDE_API_KEY,
           'anthropic-version': '2023-06-01',
         },
+        // Opus 5.5 always thinks, and thinking shares max_tokens with the
+        // reply, so it needs headroom (same settings as the seminar route).
+        // Haiku 4.5 (language drills) keeps its old request as it was.
         body: JSON.stringify({
           model,
-          max_tokens: 1200,
+          ...(model === 'claude-opus-5-5'
+            ? { max_tokens: 6000, output_config: { effort: 'medium' } }
+            : { max_tokens: 1200 }),
           system: systemPrompt,
           messages,
         }),
