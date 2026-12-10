@@ -10,12 +10,14 @@
 
 import type { LanguageSession } from '@/data/grek101';
 import type { QuizQuestion } from '@/components/StudentQuiz';
+import { applyDeepened, type DeepenedSource } from '@/data/deepened';
+import { PHIL702_DEEPENED } from '@/data/phil702_deepened';
 
 export interface Phil702Session {
   id: number;                 // 1–11
   title: string;
   isSeminar?: boolean;        // session 11
-  briefing: string;           // single pre-seminar briefing paragraph
+  briefing: string;           // pre-seminar briefing; paragraphs split on blank lines
   parts: Array<{
     title: string;
     content: string[];        // one paragraph per element
@@ -29,9 +31,14 @@ export interface Phil702Session {
     duration: string;
     greekTerms?: string;
   };
+  // Corpus passages the prose cites (sessions rewritten by
+  // academy/course-deepening); the session view links each to the Library.
+  sources?: DeepenedSource[];
 }
 
-export const PHIL_702_SESSIONS: Phil702Session[] = [
+// The sessions as written by hand. PHIL_702_SESSIONS below lays the rewritten
+// prose from phil702_deepened.ts over them, session by session.
+export const PHIL_702_SESSIONS_SOURCE: Phil702Session[] = [
   // ── SESSION 1 ──────────────────────────────────────────────────────────────
   {
     id: 1,
@@ -988,6 +995,8 @@ export const PHIL_702_SESSIONS: Phil702Session[] = [
     },
   },
 ];
+
+export const PHIL_702_SESSIONS: Phil702Session[] = applyDeepened(PHIL_702_SESSIONS_SOURCE, PHIL702_DEEPENED);
 
 // Adapts a Phil702Session into the LanguageSession-compatible object the
 // LanguageLessonContent renderer expects. Sessions carry no subtitle, learning

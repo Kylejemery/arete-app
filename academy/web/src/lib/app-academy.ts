@@ -77,6 +77,12 @@ export interface AppLesson {
    * student's own work). Older app builds ignore it.
    */
   readings: { source: string; passage: string | null; note: string | null; link: ReadingLink | null }[];
+  /**
+   * The corpus passages a session's prose cites, for sessions rewritten from
+   * the corpus (academy/course-deepening). Each opens in the Library reader.
+   * Empty for hand-written sessions; older app builds ignore it.
+   */
+  sources: { label: string; link: ReadingLink }[];
   prompt: string | null;
   practice: { coreIdea: string; assignment: string; duration: string; terms: string | null } | null;
   quiz: { count: number; kinds: ('open' | 'mc' | 'msq')[] };
@@ -181,7 +187,7 @@ function base(courseId: string, sessionId: number, title: string): AppLesson {
   return {
     courseId, courseCode: code, sessionId, title,
     subtitle: null, block: null, milestone: false, quote: null, videoUrl: null, briefing: null,
-    objectives: [], targetText: null, parts: [], vocabulary: [], exercises: [], readings: [],
+    objectives: [], targetText: null, parts: [], vocabulary: [], exercises: [], readings: [], sources: [],
     prompt: null, practice: null, quiz: { count: 0, kinds: [] }, preparing: false,
     webPath: webPathFor(courseId, sessionId),
   };
@@ -265,6 +271,10 @@ export function appLesson(courseId: string, sessionId: number): AppLesson | null
     };
     lesson.parts = fromLessonParts(l.parts);
     lesson.readings = readingsOf(shared.reading[sessionId]);
+    lesson.sources = (s.sources ?? []).map(src => ({
+      label: src.label,
+      link: { kind: 'library' as const, author: src.author, work: src.work, chunk: src.chunk, quote: null },
+    }));
     lesson.practice = practiceOf(s.practiceAssignment);
     lesson.quiz = quizSummary(s.quiz);
     return lesson;
