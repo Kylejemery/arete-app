@@ -8,6 +8,8 @@ import { getEnrollment, getOrCreateSession, appendSeminarMessage } from '@/lib/d
 import { AGENT_MAP, SYSTEM_PROMPTS } from '@/lib/agents';
 import { cleanThread, evaluationDue, pickTarget, practicumLine, proctorContext, SENDS_TO_ASSESSMENT } from '@/lib/proctor-prompt';
 import { AgentSelector } from '@/components/seminar/AgentSelector';
+import { backendHeaders } from '@/lib/backend-auth';
+import { withOpener } from '@/lib/proctor-openers';
 import { ChatMessage, TypingIndicator } from '@/components/seminar/ChatMessage';
 import PreSeminarBriefing from '@/components/PreSeminarBriefing';
 import LessonParagraph from '@/components/LessonParagraph';
@@ -928,7 +930,7 @@ function DrillChatPanel({ courseId, width, paneClassName }: { courseId: string; 
       } catch {}
       const res = await fetch(`${API_BASE}/api/academy/agent`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: await backendHeaders(),
         body: JSON.stringify({
           agent_type: 'language-drills',
           course_id: courseId,
@@ -1297,6 +1299,7 @@ function SeminarPage() {
   // the button glows until it is pressed.
   const [assessNudge, setAssessNudge] = useState(false);
   const messagesEndRef = useRef<HTMLDivElement>(null);
+  const pendingOpenerRef = useRef<SeminarMessage | null>(null);
 
   // Deep link: /dashboard/courses/<id>?session=N (used by the dashboard
   // advisor). Read from window.location to avoid a useSearchParams Suspense
@@ -1456,7 +1459,7 @@ function SeminarPage() {
       }
       setSessionProgress(progress);
       const sess = await getOrCreateSession(courseId, agentId, activeSessionId);
-      if (sess) { setSession(sess); setMessages(cleanThread(sess.messages)); }
+      if (sess) { setSession(sess); showThread(cleanThread(sess.messages), agentId); }
       setInitializing(false);
     }
     init();
@@ -1482,13 +1485,22 @@ function SeminarPage() {
     } catch {}
   }, []);
 
+  // A session with no thread yet opens on the Proctor's question (PHIL 701).
+  // The opener is saved only with the student's first reply, so leaving the
+  // page without answering writes nothing.
+  const showThread = (thread: SeminarMessage[], forAgent: AgentId) => {
+    const { messages: shown, unsaved } = withOpener(thread, courseId, activeSessionId, forAgent);
+    pendingOpenerRef.current = unsaved;
+    setMessages(shown);
+  };
+
   const handleAgentChange = async (newAgentId: AgentId) => {
     setAgentId(newAgentId);
     setMessages([]);
     setSession(null);
     setInitializing(true);
     const sess = await getOrCreateSession(courseId, newAgentId, activeSessionId);
-    if (sess) { setSession(sess); setMessages(cleanThread(sess.messages)); }
+    if (sess) { setSession(sess); showThread(cleanThread(sess.messages), newAgentId); }
     setInitializing(false);
   };
 
@@ -1643,7 +1655,7 @@ function SeminarPage() {
       } catch {}
       const res = await fetch(`${API_BASE}/api/academy/seminar`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: await backendHeaders(),
         body: JSON.stringify({ courseId, agentId, sessionId: session.id, systemPrompt,
           userId, sessionNumber: activeSessionId,
           messages: newMessages.map(m => ({ role: m.role, content: m.content })) }),
@@ -1659,6 +1671,11 @@ function SeminarPage() {
       }
       // The thread is written only once the exchange succeeded (the server no
       // longer writes it), so a failed send leaves no half-turn behind.
+      const opener = pendingOpenerRef.current;
+      if (opener) {
+        await appendSeminarMessage(session.id, opener).catch(console.error);
+        pendingOpenerRef.current = null;
+      }
       await appendSeminarMessage(session.id, userMsg).catch(console.error);
       await appendSeminarMessage(session.id, assistantMsg).catch(console.error);
       if (target) { lastTargetRef.current = target.id; setDirectTarget(null); }
@@ -2175,7 +2192,7 @@ function ProctorChatPanel({ session, width, paneClassName }: { session: Phil705S
       } catch {}
       const res = await fetch(`${API_BASE}/api/academy/agent`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: await backendHeaders(),
         body: JSON.stringify({
           agent_type: 'socratic-proctor',
           course_id: 'phil-705',

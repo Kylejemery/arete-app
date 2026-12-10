@@ -13,6 +13,7 @@ import {
   type StatusMap,
   type StoredMessage,
 } from '@/lib/app-proctor';
+import { withOpener } from '@/lib/proctor-openers';
 import { bearerOf, isSeminarCourse, seminarErrorResponse, seminarUnit, type SeminarUnitView } from '@/lib/app-seminar';
 import { seminarAssignedText, seminarProctorContext } from '@/lib/seminar-track';
 import { evaluateDialogue, EvaluatorUnavailable, type Status } from '@/lib/proctor-evaluator';
@@ -133,7 +134,10 @@ export async function GET(request: Request, ctx: Params) {
     return Response.json({
       proctor: { name: 'The Socratic Proctor', tagline: 'I do not lecture. I question.' },
       session: { title: seminar.title, prompt: seminar.discussionPrompt, capstone: seminar.capstone },
-      messages: visibleThread(thread).map(m => ({ role: m.role, content: m.content })),
+      // An empty session opens on the Proctor's question (PHIL 701), as on
+      // the web; it is saved with the member's first reply.
+      messages: withOpener(visibleThread(thread), seminar.courseId, seminar.sessionId).messages
+        .map(m => ({ role: m.role, content: m.content })),
       objectives: objectivesOut(seminar, status),
     }, { headers: NO_STORE });
   } catch (err) {
@@ -174,13 +178,15 @@ async function askProctor(
   threadId: string,
   systemPrompt: string,
   newMessages: { role: string; content: string }[],
-  userMsg: StoredMessage,
+  toSave: StoredMessage[],
 ): Promise<string | null> {
   let reply: string | undefined;
   try {
     const res = await fetch(`${SEMINAR_BACKEND}/api/academy/seminar`, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      // The seminar route answers signed-in members only, so the member's own
+      // token goes with the turn (server/lib/academy-guard.js).
+      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${caller.token}` },
       body: JSON.stringify({
         courseId,
         agentId: 'socratic-proctor',
@@ -198,7 +204,7 @@ async function askProctor(
   }
   if (!reply) return null;
   const assistantMsg: StoredMessage = { role: 'assistant', content: reply, timestamp: Date.now() };
-  await appendToThread(caller.db, threadId, [userMsg, assistantMsg]);
+  await appendToThread(caller.db, threadId, [...toSave, assistantMsg]);
   return reply;
 }
 
@@ -220,7 +226,7 @@ async function sendTrack(caller: AppCaller, track: SeminarUnitView, raw: unknown
   const newMessages = [...visibleThread(thread), userMsg];
   const systemPrompt = proctorBasePrompt(course.id, seminarAssignedText(course, detail), ACADEMY_TIER[caller.tier]) +
     '\n\n' + seminarProctorContext(course, unit, detail);
-  const reply = await askProctor(caller, course.id, unit.unit_number, thread.id, systemPrompt, newMessages, userMsg);
+  const reply = await askProctor(caller, course.id, unit.unit_number, thread.id, systemPrompt, newMessages, [userMsg]);
   if (!reply) {
     return Response.json({ error: 'The Proctor could not answer just now. Send your message again.' }, { status: 502 });
   }
@@ -236,7 +242,9 @@ async function send(caller: AppCaller, seminar: ProctorSession, state: ClientSta
     objectiveStatus(caller.db, caller.userId, seminar.rubric),
     practicumRecent(caller.db, caller.userId, seminar.courseId),
   ]);
-  const history = visibleThread(thread);
+  // The first reply in an empty session answers the Proctor's opener, so the
+  // opener goes into the thread ahead of it.
+  const { messages: history, unsaved: opener } = withOpener(visibleThread(thread), seminar.courseId, seminar.sessionId);
   const userMsg: StoredMessage = { role: 'user', content: text, timestamp: Date.now() };
   const newMessages = [...history, userMsg];
 
@@ -259,7 +267,7 @@ async function send(caller: AppCaller, seminar: ProctorSession, state: ClientSta
       practicumRecent: practicum,
     }).join('\n\n');
 
-  const reply = await askProctor(caller, seminar.courseId, seminar.sessionId, thread.id, systemPrompt, newMessages, userMsg);
+  const reply = await askProctor(caller, seminar.courseId, seminar.sessionId, thread.id, systemPrompt, newMessages, opener ? [opener, userMsg] : [userMsg]);
   if (!reply) {
     return Response.json({ error: 'The Proctor could not answer just now. Send your message again.' }, { status: 502 });
   }
