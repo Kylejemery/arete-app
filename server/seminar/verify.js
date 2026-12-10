@@ -29,6 +29,7 @@ const SEGMENTS = Object.freeze([
   'worked_example', 'student_objection', 'synthesis', 'exercise',
 ]);
 const QUOTATION_LIMIT_WORDS = 60;
+const MAX_SECTION_RANGE = 500;
 const LENGTH = Object.freeze({ min: 3000, max: 4500 });
 const STUDENT_TURN_SHARE = 0.25;
 const MIN_STUDENT_OBJECTIONS = 2;
@@ -98,7 +99,18 @@ function parseLocator(raw) {
     pages.push([a.toLowerCase(), (b || a).toLowerCase()]);
     return ' ';
   });
-  const sections = (s.match(/\d+(?:\.\d+)*/g) || []).map(x => x.split('.').map(Number));
+  // A section range ("7.121-7.123", "21 to 25") stands for every section in
+  // it, when both ends have the same depth and differ only in the last part.
+  const sections = [];
+  s = s.replace(/(\d+(?:\.\d+)*)\s*(?:to|-)\s*(\d+(?:\.\d+)*)/gi, (m, a, b) => {
+    const lo = a.split('.').map(Number); const hi = b.split('.').map(Number);
+    const last = lo.length - 1;
+    const samePrefix = lo.length === hi.length && lo.slice(0, last).every((x, i) => x === hi[i]);
+    if (!samePrefix || hi[last] < lo[last] || hi[last] - lo[last] > MAX_SECTION_RANGE) return m;
+    for (let n = lo[last]; n <= hi[last]; n++) sections.push([...lo.slice(0, last), n]);
+    return ' ';
+  });
+  sections.push(...(s.match(/\d+(?:\.\d+)*/g) || []).map(x => x.split('.').map(Number)));
   return { laws, pages, sections };
 }
 
