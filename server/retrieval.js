@@ -1,7 +1,8 @@
 // ---------------------------------------------------------------------------
 // RAG retrieval for rag_corpus — used by the Socratic Proctor agent, the
 // Courtyard Stoa, and the exam proctor.
-// Embedding model: text-embedding-3-small (matches corpus-ingestion/embedder.js)
+// Query embeddings (text-embedding-3-small, matching corpus-ingestion/embedder.js)
+// or, without OpenAI, keyword search: see lib/corpus-search.js.
 //
 // Runs on match_rag_corpus (match_academy_chunks is deprecated; see the note
 // above retrieveCorpusChunks in index.js) with the modern fence: these are
@@ -13,8 +14,8 @@
 const { createClient } = require('@supabase/supabase-js');
 const { expandCandidates } = require('./lib/graph-boost');
 const { modernFenceParams, passesModernFence } = require('./lib/corpus-fence');
+const corpusSearch = require('./lib/corpus-search');
 
-const EMBEDDING_MODEL = 'text-embedding-3-small';
 const MATCH_THRESHOLD = 0.4;
 
 function getSupabase() {
@@ -22,22 +23,6 @@ function getSupabase() {
     process.env.SUPABASE_URL,
     process.env.SUPABASE_SERVICE_ROLE_KEY
   );
-}
-
-async function generateEmbedding(text) {
-  const response = await fetch('https://api.openai.com/v1/embeddings', {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      'Authorization': `Bearer ${process.env.OPENAI_API_KEY}`,
-    },
-    body: JSON.stringify({ model: EMBEDDING_MODEL, input: text }),
-  });
-  const data = await response.json();
-  if (!data.data?.[0]?.embedding) {
-    throw new Error('Embedding generation failed: ' + JSON.stringify(data.error ?? data));
-  }
-  return data.data[0].embedding;
 }
 
 /**
@@ -52,19 +37,20 @@ async function generateEmbedding(text) {
  * @returns {Promise<Array<{content, source_author, source_title, text_type, similarity}>>}
  */
 async function getRelevantChunks(query, k = 5, filters = {}) {
-  if (!process.env.OPENAI_API_KEY) return [];
+  if (!corpusSearch.available()) return [];
   if (!process.env.SUPABASE_URL || !process.env.SUPABASE_SERVICE_ROLE_KEY) return [];
 
   try {
-    const embedding = await generateEmbedding(query);
+    // An embedding when OpenAI works, search words from Haiku when it does
+    // not (lib/corpus-search.js).
+    const prepared = await corpusSearch.prepareQuery(query, { purpose: 'conversation' });
     const supabase = getSupabase();
 
     // Over-fetch: the similarity floor and any source_title / text_type
     // filters are applied here, not in the RPC.
     const fetchCount = Math.max(k * 4, 8);
 
-    const { data, error } = await supabase.rpc('match_rag_corpus', {
-      query_embedding: embedding,
+    const { data, error } = await corpusSearch.matchCorpus(supabase, prepared, {
       match_count: fetchCount,
       filter_author: filters.source_author ?? null,
       filter_language: 'english',

@@ -26,7 +26,8 @@ const crypto = require('crypto');
 const { z } = require('zod');
 const { McpServer } = require('@modelcontextprotocol/sdk/server/mcp.js');
 const { StreamableHTTPServerTransport } = require('@modelcontextprotocol/sdk/server/streamableHttp.js');
-const { embedQuery, db } = require('./corpus-mcp');
+const { db } = require('./corpus-mcp');
+const corpusSearch = require('../lib/corpus-search');
 
 const router = express.Router();
 
@@ -111,9 +112,10 @@ async function searchCorpus({ query, author, work, language, text_type, top_k })
     ? TEXT_TYPES.filter((t) => t !== text_type)
     : OPT_IN_TEXT_TYPES;
 
-  const embedding = await embedQuery(query.slice(0, 1000));
+  // An embedding when OpenAI works, keyword search when it does not
+  // (lib/corpus-search.js). Prepared once, so a retry makes no second call.
+  const prepared = await corpusSearch.prepareQuery(query.slice(0, 1000), { purpose: 'search' });
   const params = {
-    query_embedding: embedding,
     // text_type is excluded inside the query, so only the work filter can
     // thin the results; ask for more when it is present.
     match_count: workFilter ? k * 3 : k,
@@ -123,7 +125,7 @@ async function searchCorpus({ query, author, work, language, text_type, top_k })
     filter_language: clean(language) || 'english',
     exclude_text_types: exclude,
   };
-  let { data, error } = await db().rpc('match_rag_corpus', params);
+  let { data, error } = await corpusSearch.matchCorpus(db(), prepared, params);
   // A search restricted to a small layer (paper_summary, synthesis,
   // counterposition_summary) with no author makes the HNSW scan walk far for
   // matching rows, and on a cold cache that can pass the 8s statement
@@ -131,7 +133,7 @@ async function searchCorpus({ query, author, work, language, text_type, top_k })
   // under a second in testing. Same embedding, so no second OpenAI call.
   if (error && error.code === '57014') {
     console.warn('[mcp] match_rag_corpus timed out; retrying once');
-    ({ data, error } = await db().rpc('match_rag_corpus', params));
+    ({ data, error } = await corpusSearch.matchCorpus(db(), prepared, params));
     if (error && error.code === '57014') {
       throw new UserFacingError('The corpus search timed out. Try again, or add an author filter to narrow it.');
     }
