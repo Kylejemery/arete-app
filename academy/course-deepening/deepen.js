@@ -49,7 +49,7 @@ const RESEARCH_TURNS = 20; // after this many turns, research tools refuse and t
 const RESEARCH_DONE = 'Research is finished for this session. Write it now from the passages you have already found and call submit_session with the whole session.';
 const MAX_SUBMISSIONS = 4;
 const MAX_NUDGES = 2;
-const MAX_TOKENS = 64000;
+const MAX_TOKENS = 128000; // the writing turn plans at length; 64K ran out on session 2
 const ASSIGNED_AFTER = 12; // passages read on from an assigned reading's first chunk
 
 // Per million tokens. Cache writes are 1.25x input (5-minute cache).
@@ -193,6 +193,7 @@ async function deepenSession({ client, corpus, args, course, session, outline, s
   let cost = 0;
   let submissions = 0;
   let nudges = 0;
+  let overflows = 0;
   let accepted = null;
   let last = null;
   const problems = [];
@@ -218,7 +219,13 @@ async function deepenSession({ client, corpus, args, course, session, outline, s
     process.stdout.write(`  turn ${turn + 1}: ${msg.stop_reason}, ${msg.usage?.output_tokens ?? 0} out, run $${ledger.usd.toFixed(2)}\n`);
 
     if (msg.stop_reason === 'refusal') { problems.push(`The model declined (${msg.stop_details?.category ?? 'no category'}).`); break; }
-    if (msg.stop_reason === 'max_tokens') { problems.push('The model ran out of output room before finishing.'); break; }
+    if (msg.stop_reason === 'max_tokens') {
+      if (overflows++ >= 1) { problems.push('The model ran out of output room before finishing.'); break; }
+      const lastUser = messages[messages.length - 1];
+      const note = { type: 'text', text: 'Your last reply ran out of output room before it called submit_session. Keep your planning short and submit the whole session now.' };
+      lastUser.content = Array.isArray(lastUser.content) ? [...lastUser.content, note] : [{ type: 'text', text: lastUser.content }, note];
+      continue;
+    }
     messages.push({ role: 'assistant', content: msg.content });
 
     const uses = msg.content.filter(b => b.type === 'tool_use');
