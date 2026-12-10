@@ -259,3 +259,26 @@ test('questions: saved as drafts with reference answers; a dash or a bad type re
   await Q.reviewQuestions(db, 'u1', { approve: [t.seminar_questions[0].id], reject: [t.seminar_questions[1].id] });
   assert.deepEqual(t.seminar_questions.map(q => q.review_status), ['approved', 'rejected']);
 });
+
+test('questions: a run resumed after a restart finds its saved set and pays for no second one', async () => {
+  const t = tables(); const db = fakeDb(t, rpcs);
+  t.seminar_units.push({ id: 'u1', course_id: 'sem-801', unit_number: 1, title: 'The court as the world', objectives: ['x'], proctor_brief: 'y' });
+  const transcript = { version: 1, turns: [{ speaker: 'tutor', text: 'Begin.' }], checks: {} };
+  const good = { questions: [
+    { type: 'recall', prompt: 'What is up to us (Ench. 1)?', rubric: { reference_answer: 'Opinion, impulse, desire, aversion.' } },
+    { type: 'analysis', prompt: 'How does Discourses 1.1 argue?', rubric: { reference_answer: 'From what Zeus gave us.' } },
+  ] };
+  let guarded = 0;
+  const first = await Q.generateQuestions(db, 'u1', transcript, { call: reply(good), runId: 'run-1', guard: async () => { guarded++; } });
+  assert.equal(first.saved, true);
+  assert.equal(guarded, 1, 'the lease is checked before saving');
+  assert.deepEqual(t.seminar_questions.map(q => q.rubric.job_run), ['run-1', 'run-1']);
+
+  let calls = 0;
+  const again = await Q.generateQuestions(db, 'u1', transcript, { call: async () => { calls++; return reply(good)(); }, runId: 'run-1' });
+  assert.equal(again.saved, true);
+  assert.equal(again.resumed, true);
+  assert.equal(again.questions.length, 2);
+  assert.equal(calls, 0);
+  assert.equal(t.seminar_questions.length, 2);
+});

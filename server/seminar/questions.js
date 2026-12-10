@@ -31,7 +31,14 @@ Each question has a reference answer of 80 to 200 words that a specialist would 
 Return only JSON:
 {"questions": [{"type": "<recall | analysis | cross_examination | application>", "prompt": "...", "rubric": {"reference_answer": "...", "must_include": ["..."]}}]}`;
 
-async function generateQuestions(supabase, unitId, transcript, { call = callClaudeStream, model = QUESTIONS_MODEL } = {}) {
+// runId (from the job store) tags each question (rubric.job_run), so a run
+// resumed after a restart finds the set it already saved instead of paying
+// for and saving a second one. guard throws if another server owns the run.
+async function generateQuestions(supabase, unitId, transcript, { call = callClaudeStream, model = QUESTIONS_MODEL, runId = null, guard = async () => {} } = {}) {
+  if (runId) {
+    const already = await must(supabase.from('seminar_questions').select('*').eq('unit_id', unitId).eq('rubric->>job_run', runId).order('position', { ascending: true }), 'questions of this run');
+    if (already.length) return { saved: true, questions: already, resumed: true };
+  }
   const unit = await must(supabase.from('seminar_units').select('*').eq('id', unitId).single(), 'unit');
   const course = await must(supabase.from('seminar_courses').select('id, title, stance').eq('id', unit.course_id).single(), 'course');
   const readings = await must(supabase.from('seminar_readings').select('author, work, locator, role').eq('unit_id', unitId).order('position', { ascending: true }), 'readings');
@@ -61,17 +68,22 @@ ${transcript.turns.map(t => `${t.speaker.toUpperCase()}: ${t.text}`).join('\n')}
   // New questions follow any earlier set; earlier drafts stay as they are.
   const prior = await must(supabase.from('seminar_questions').select('position').eq('unit_id', unitId).order('position', { ascending: false }).limit(1), 'question positions');
   const start = prior[0]?.position || 0;
-  const rows = [];
-  for (const [i, q] of qs.entries()) {
-    rows.push(await must(supabase.from('seminar_questions').insert({
-      unit_id: unitId,
-      position: start + i + 1,
-      type: q.type,
-      prompt: q.prompt,
-      rubric: { reference_answer: q.rubric.reference_answer, must_include: q.rubric.must_include || [], transcript_version: transcript.version },
-      review_status: 'draft',
-    }).select().single(), `question ${i + 1}`));
-  }
+  // One insert, so the set is saved whole or not at all.
+  await guard();
+  const rows = await must(supabase.from('seminar_questions').insert(qs.map((q, i) => ({
+    unit_id: unitId,
+    position: start + i + 1,
+    type: q.type,
+    prompt: q.prompt,
+    rubric: {
+      reference_answer: q.rubric.reference_answer,
+      must_include: q.rubric.must_include || [],
+      transcript_version: transcript.version,
+      ...(runId ? { job_run: runId } : {}),
+    },
+    review_status: 'draft',
+  }))).select(), 'questions');
+  rows.sort((a, b) => a.position - b.position);
   return { saved: true, questions: rows };
 }
 

@@ -43,7 +43,7 @@ interface Transcript {
   checks: { ok?: boolean; problems?: { detail: string }[]; fence?: { ran: boolean; flags: Flag[] }; stats?: { student_share: number } }
 }
 interface Question { id: string; unit_id: string; position: number; type: string; prompt: string; rubric: { reference_answer?: string }; review_status: string }
-interface Job { status: string; stage?: string; problems?: { detail: string }[] | string[]; error?: string; version?: number; questions?: number }
+interface Job { status: string; stage?: string; problems?: { detail: string }[] | string[]; error?: string; version?: number; questions?: number; resumes?: number }
 interface Sources { corpus: { author: string; work: string; text_type: string; chunks: number; labelled: boolean }[]; research: { id: string; author: string; work: string; indexed: boolean; licence_status: string }[] }
 
 async function api(path: string, method: 'GET' | 'POST' | 'PATCH' = 'GET', body?: unknown) {
@@ -146,9 +146,22 @@ function NewCourse({ onCreated, onError }: { onCreated: (id: string) => void; on
 
 // ── Polling an agent run ────────────────────────────────────────────────────
 
-function useJob(jobKey: string, onDone: () => void) {
+// Runs are kept on the server, so a panel that opens (or a page that
+// reloads, or a server that restarts) picks up a run already going. refresh
+// changes when Generate all starts runs, so each panel looks again.
+function useJob(jobKey: string, onDone: () => void, refresh = 0) {
   const [job, setJob] = useState<Job | null>(null)
   const [polling, setPolling] = useState(false)
+  useEffect(() => {
+    let cancelled = false
+    api(`jobs/${encodeURIComponent(jobKey)}`).then(r => {
+      if (cancelled || !r.ok) return
+      const j = r.data.job as Job | null
+      if (j) setJob(j)
+      if (j?.status === 'running') setPolling(true)
+    })
+    return () => { cancelled = true }
+  }, [jobKey, refresh])
   useEffect(() => {
     if (!polling) return
     const t = setInterval(async () => {
@@ -164,8 +177,11 @@ function useJob(jobKey: string, onDone: () => void) {
 
 function JobLine({ job }: { job: Job | null }) {
   if (!job) return null
-  if (job.status === 'running') return <p className={styles.muted}>Running: {job.stage}…</p>
+  if (job.status === 'running') {
+    return <p className={styles.muted}>Running: {job.stage}…{job.resumes ? ' (picked up again after a server restart)' : ''}</p>
+  }
   if (job.status === 'error') return <p className={styles.errText}>Run failed: {job.error}</p>
+  if (job.status === 'interrupted') return <p className={styles.errText}>Stopped: {job.error}</p>
   if (job.status === 'failed_verification') {
     return (
       <div className={styles.errorBanner}>
@@ -194,6 +210,8 @@ function CourseEditor({ course, sources, reload, flash, onError }: {
   const [works, setWorks] = useState<SourceWork[]>(course.source_works ?? [])
   const [units, setUnits] = useState<Unit[]>([])
   const [problems, setProblems] = useState<string[]>([])
+  const [jobRefresh, setJobRefresh] = useState(0)
+  const [startingAll, setStartingAll] = useState(false)
 
   const loadUnits = useCallback(async () => {
     const { data } = await supabase.from('seminar_units').select('*').eq('course_id', course.id).order('unit_number')
@@ -221,6 +239,21 @@ function CourseEditor({ course, sources, reload, flash, onError }: {
     const r = await api(`courses/${course.id}/syllabus/approve`, 'POST')
     if (r.ok) { flash(`${r.data.units} units created`); await reload(); await loadUnits(); setProblems(r.data.searched || []) }
     else setProblems(r.data.problems || [r.data.error])
+  }
+
+  const generateAll = async () => {
+    if (!window.confirm('Generate a transcript and questions for every unit that has no approved transcript and no draft waiting for review? Each run makes paid model calls.')) return
+    setStartingAll(true)
+    const r = await api(`courses/${course.id}/generate-all`, 'POST')
+    setStartingAll(false)
+    if (!r.ok) { onError(r.data.error || 'Could not start the runs'); return }
+    const started = (r.data.started || []) as { unit_number: number }[]
+    const skipped = (r.data.skipped || []) as { unit_number: number; reason: string }[]
+    flash(started.length
+      ? `Started units ${started.map(u => u.unit_number).join(', ')}`
+      : 'Nothing to start')
+    setProblems(skipped.map(u => `Unit ${u.unit_number} skipped: ${u.reason}`))
+    setJobRefresh(n => n + 1)
   }
 
   const publishCourse = async () => {
@@ -298,14 +331,19 @@ function CourseEditor({ course, sources, reload, flash, onError }: {
         <div className={styles.card}>
           <div className={styles.cardTitleRow}>
             <span className={styles.cardTitle}>Units ({units.length})</span>
-            <button className={styles.primaryBtn} disabled={course.status === 'published'} onClick={publishCourse}>Publish course</button>
+            <div className={styles.actions}>
+              <button className={styles.ghostBtn} disabled={course.status === 'published' || startingAll} onClick={generateAll}>
+                {startingAll ? 'Starting…' : 'Generate all units'}
+              </button>
+              <button className={styles.primaryBtn} disabled={course.status === 'published'} onClick={publishCourse}>Publish course</button>
+            </div>
           </div>
           {problems.length > 0 && <div className={styles.errorBanner}><ul>{problems.map((p, i) => <li key={i}>{p}</li>)}</ul></div>}
           <p className={styles.muted}>
             A unit opens in the classroom for you as soon as it exists (<Link href={`/dashboard/courses/${course.id}`}>open the course</Link>).
             Members see it once the unit and the course are published.
           </p>
-          {units.map(u => <UnitPanel key={u.id} unit={u} reload={loadUnits} flash={flash} onError={onError} />)}
+          {units.map(u => <UnitPanel key={u.id} unit={u} reload={loadUnits} flash={flash} onError={onError} refresh={jobRefresh} />)}
         </div>
       )}
     </>
@@ -410,7 +448,9 @@ function SyllabusEditor({ course, onSave, onApprove, problems }: {
 
 // ── One unit: generate, review, publish ─────────────────────────────────────
 
-function UnitPanel({ unit, reload, flash, onError }: { unit: Unit; reload: () => Promise<void>; flash: (m: string) => void; onError: (e: string) => void }) {
+function UnitPanel({ unit, reload, flash, onError, refresh }: {
+  unit: Unit; reload: () => Promise<void>; flash: (m: string) => void; onError: (e: string) => void; refresh: number
+}) {
   const [open, setOpen] = useState(false)
   const [readings, setReadings] = useState<Reading[]>([])
   const [transcripts, setTranscripts] = useState<Transcript[]>([])
@@ -430,7 +470,7 @@ function UnitPanel({ unit, reload, flash, onError }: { unit: Unit; reload: () =>
   }, [unit.id])
   useEffect(() => { if (open) load() }, [open, load])
 
-  const job = useJob(unit.id, useCallback(() => { load() }, [load]))
+  const job = useJob(unit.id, useCallback(() => { load() }, [load]), refresh)
   const generate = async () => {
     const r = await api(`units/${unit.id}/generate`, 'POST', { notes })
     if (r.ok) { job.setJob(r.data.job); job.start() } else onError(r.data.error)
@@ -453,6 +493,7 @@ function UnitPanel({ unit, reload, flash, onError }: { unit: Unit; reload: () =>
       <div className={styles.gapRowMain} style={{ cursor: 'pointer' }} onClick={() => setOpen(!open)}>
         <span className={`${styles.pill} ${unit.status === 'published' ? styles.pillOk : styles.pillRunning}`}>{unit.status}</span>
         <span className={styles.gapTitle}>{unit.unit_number}. {unit.title}</span>
+        {job.running && <span className={`${styles.pill} ${styles.pillRunning}`}>generating: {job.job?.stage ?? 'starting'}</span>}
         <span className={styles.muted}>{open ? 'Hide' : 'Open'}</span>
       </div>
       {open && (
