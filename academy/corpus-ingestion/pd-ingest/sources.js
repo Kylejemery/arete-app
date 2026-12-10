@@ -613,9 +613,9 @@ const SOURCES = [
 
   // Requested by Kyle, 2026-12-10 ("Re-ingest it"): Higginson's Enchiridion as
   // one row per chapter, in place of the 400-word windows cut from Gutenberg
-  // 45109 on 2026-06-03 (the 1948 Liberal Arts Press reprint, which renumbers
-  // the chapters, drops 29 and carried its bibliography and a publisher's
-  // catalogue into the corpus). The text is the Perseus TEI of the 1890
+  // 45109 on 2026-06-03 (the 1948 Liberal Arts Press reprint, which merges
+  // chapters 50 to 53 into two and carried its bibliography and a
+  // publisher's catalogue into the corpus). The text is the Perseus TEI of the 1890
   // Nelson edition, standard numbering 1 to 53, from the same pinned commit
   // as Long's. Work stays 'Enchiridion', so the Library keeps its entry, and
   // promotion deprecates every live window row of that work and translator.
@@ -632,13 +632,17 @@ const SOURCES = [
     parser: 'perseus-tei',
     parse: {
       labelOf: (c) => `Chapter ${c}`,
-      // Slips in the Perseus transcription. The dashes are checked against
-      // the Liberal Arts Press reprint in texts/epictetus-enchiridion.txt
-      // (the same translation), which prints a dash at each; the printed
-      // 1890 page was not reachable (archive.org refused by the proxy).
+      // Slips in the Perseus transcription, found by comparing the built text
+      // word by word with the Liberal Arts Press reprint in
+      // texts/epictetus-enchiridion.txt (the same translation), which has the
+      // intended reading at each; the printed 1890 page was not reachable
+      // (archive.org refused by the proxy).
       fixes: [
+        [/this occurrence itself,- for another/g, 'this occurrence itself,—for another', '"-" for "—" (16, "itself,—for another")'],
+        [/you will be \.nobody anywhere/g, 'you will be nobody anywhere', 'stray full stop (24, "be nobody")'],
         [/rejoice that he\. has them/g, 'rejoice that he has them', 'stray full stop (25, "he has them")'],
         [/his reproaches, his- correction/g, 'his reproaches, his correction', 'stray hyphen (30, "his correction")'],
+        [/For ever\} creature/g, 'For every creature', '"ever}" for "every" (31)'],
         [/trembling, -but/g, 'trembling,—but', '"-" for "—" (32, "trembling,—but")'],
         [/or drink, -the vulgar/g, 'or drink,—the vulgar', '"-" for "—" (33, "drink,—the vulgar topics")'],
         [/points of time, -that/g, 'points of time,—that', '"-" for "—" (34, "time,—that in which")'],
@@ -656,7 +660,7 @@ const SOURCES = [
       ],
     },
     expect: ['Thomas Wentworth Higginson', 'The Enchiridion', 'Thomas Nelson'],
-    cleaningNote: 'From the Perseus TEI of the 1890 Nelson edition: one chunk per chapter, cited by the standard chapter number (1 to 53), replacing the 400-word windows of the 1948 reprint. Chapter 29 is printed in this edition as Higginson\'s one-line note that it repeats Discourses 3.15, and is kept as printed. The notes (Carter\'s on 27, Higginson\'s on 32, and the sources of the four maxims in 53, inline <bibl>s in the TEI) are staged as note chunks linked to their chapter. Quotation marks are restored from <q> markup and the verse of 53 joined with " / ". Seven transcription slips are corrected (parse.fixes), the dashes checked against the 1948 reprint of the same translation, not against the printed 1890 page.',
+    cleaningNote: 'From the Perseus TEI of the 1890 Nelson edition: one chunk per chapter, cited by the standard chapter number (1 to 53), replacing the 400-word windows of the 1948 reprint. Chapter 29 is printed in this edition as Higginson\'s one-line note that it repeats Discourses 3.15, and is kept as printed. The notes (Carter\'s on 27, Higginson\'s on 32, and the sources of the four maxims in 53, inline <bibl>s in the TEI) are staged as note chunks linked to their chapter. Quotation marks are restored from <q> markup and the verse of 53 joined with " / ". Ten transcription slips are corrected (parse.fixes), each checked against the 1948 reprint of the same translation, not against the printed 1890 page.',
   },
 ];
 

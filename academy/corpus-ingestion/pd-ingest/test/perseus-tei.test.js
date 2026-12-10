@@ -99,7 +99,7 @@ test('Higginson\'s Enchiridion (1890): 53 chapters by the standard numbering, no
   assert.deepEqual(body.map((c) => c.locator), Array.from({ length: 53 }, (_, i) => String(i + 1)));
   assert.ok(body.every((c) => c.section_label === `Chapter ${c.locator}`));
   assert.equal(r.warnings.filter((w) => w.startsWith('fix: ')).length, src.parse.fixes.length);
-  assert.ok(body.every((c) => !/[<>\u0002\u0003\u0004]|\w\. [a-z]|\w- \w|\s-\w|-\s?H\./.test(c.chunk_text)));
+  assert.ok(body.every((c) => !/[<>{}\u0002\u0003\u0004]|\w\. [a-z]|[a-z]\.[a-z]|\w- \w|[,;]?-\s|\s-\w|-\s?H\./.test(c.chunk_text)));
   // The 1948 reprint's front and back matter never appear.
   assert.ok(body.every((c) => !/Liberal Arts|Library of Liberal|Bobbs-Merrill|Footnotes/.test(c.chunk_text)));
   assert.match(body[0].chunk_text, /^There are things which are within our power, and there are things which are beyond our power\./);

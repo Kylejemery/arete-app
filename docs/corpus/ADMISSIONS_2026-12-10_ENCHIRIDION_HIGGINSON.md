@@ -34,8 +34,11 @@ transcribed.
 
 Why this file and not the Gutenberg text already in the repo: the 1890
 edition has the standard chapter numbering (1 to 53, chapter for chapter with
-Long's), and none of the 1948 reprint's apparatus. The reprint renumbers
-(its L and LI each hold two standard chapters) and drops 29.
+Long's), and none of the 1948 reprint's apparatus. The reprint's L and LI each
+hold two standard chapters, and its XXIX prints the text of *Discourses* 3.15
+where the 1890 edition prints only Higginson's note (the reprint's heading
+reads "XXIX[2]", which the old chunker did not recognise, so its rows ran 28
+and 29 together).
 
 ## License
 
@@ -59,12 +62,16 @@ Perseus's encoding is CC BY-SA; the evidence credits Perseus.
   notes on 53. Six note chunks in all; on promotion they are author
   `Thomas Wentworth Higginson`, work `Notes to Enchiridion`, `scholarship`.
 - **Transcription slips corrected** (`parse.fixes`, each must still match):
-  "he. has them" (25), "his- correction" (30), and "-" for a dash after a
-  comma in 32, 33 and 34 ("trembling,—but", "drink,—the vulgar topics",
-  "time,—that in which"). Each was checked against the 1948 reprint of the
-  same translation (`texts/epictetus-enchiridion.txt`), which prints the same
-  words and a dash at each. The printed 1890 page was not checked: archive.org
-  was refused by the session's egress proxy. Higginson's note signatures are
+  "be .nobody" (24), "he. has them" (25), "his- correction" (30), "ever}"
+  for "every" (31), and "-" for a dash after a comma in 16, 32, 33 and 34
+  ("itself,—for another", "trembling,—but", "drink,—the vulgar topics",
+  "time,—that in which"). They were found by comparing the built text word
+  by word with the 1948 reprint of the same translation
+  (`texts/epictetus-enchiridion.txt`). Every other difference is the
+  reprint's modernised spelling ("toward", "anyone", "travelers"), its
+  chapter 29, or a reading where the 1890 text is the better one
+  ("effected", not "affected", in 31). The printed 1890 page was not
+  checked: archive.org was refused by the session's egress proxy. Higginson's note signatures are
   normalised to "—H." as Carter's reads "—C.", and the two prose quotations
   in 53 get their quotation marks.
 
@@ -79,6 +86,11 @@ deprecates every live row of that work and translator: the 22 window rows
 
 `ingest.js` no longer lists `epictetus-enchiridion.txt`: running it would
 upsert window or chapter rows over `chunk_index` values the new rows hold.
+For the same reason the failed nightly-queue job for Gutenberg 45109
+(`corpus_ingestion_queue` 9ecfa997, "fetch failed" on 2026-06-29) is set to
+`skipped` on Kyle's word (migration
+`*_skip_failed_higginson_enchiridion_queue_job.sql`): a retry would have
+upserted paragraph windows over the new rows.
 
 Two `concept_passage_map` rows point at old Higginson rows (one off topic,
 one on a row already deprecated); neither is approved, and nothing else
