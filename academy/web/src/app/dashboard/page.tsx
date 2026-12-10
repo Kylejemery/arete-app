@@ -90,7 +90,10 @@ export default function DashboardPage() {
         // Auto-enroll new users as auditors
         const { upsertEnrollment } = await import('@/lib/db');
         await upsertEnrollment({ tier: 'auditor', current_course: 'phil-701' });
-        setEnrollment({ id: '', user_id: user.id, program_id: 'stoicism-phd', current_course: 'phil-701', tier: 'auditor', enrolled_at: new Date().toISOString() });
+        // Read it back so the standing carries the member's subscription
+        // (getEnrollment overlays it); a Premium member's first visit would
+        // otherwise show the Premium courses as locked.
+        setEnrollment(await getEnrollment() ?? { id: '', user_id: user.id, program_id: 'stoicism-phd', current_course: 'phil-701', tier: 'auditor', enrolled_at: new Date().toISOString() });
       } else {
         setEnrollment(enroll);
       }
@@ -106,6 +109,12 @@ export default function DashboardPage() {
     }
     load();
   }, [router]);
+
+  // Courses do not wait on one another: any member with Premium standing
+  // (Scholar or Fellow) can enter any course, and PHIL 701 is open to all.
+  // This matches the catalog (dashboard/courses). Sessions inside a course
+  // still open in order.
+  const canEnterPremium = isAdmin || enrollment?.tier === 'scholar' || enrollment?.tier === 'fellow';
 
   if (!loaded) {
     return (
@@ -225,7 +234,7 @@ export default function DashboardPage() {
           </Link>
 
           {/* PHIL 702 */}
-          {isAdmin ? (
+          {canEnterPremium ? (
             <Link href="/dashboard/courses/phil-702">
               <Card className="hover:border-academy-gold transition-colors cursor-pointer">
                 <p className="text-academy-gold text-xs font-semibold uppercase tracking-widest mb-1">
@@ -248,7 +257,7 @@ export default function DashboardPage() {
                   <p className="font-serif text-academy-text text-base mb-1">
                     Living the Practice — Marcus Aurelius
                   </p>
-                  <p className="text-academy-muted text-xs">Unlocks upon completing PHIL 701</p>
+                  <p className="text-academy-muted text-xs">Part of Arete Premium</p>
                 </div>
                 <svg className="w-4 h-4 text-academy-muted flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
@@ -258,7 +267,7 @@ export default function DashboardPage() {
           )}
 
           {/* PHIL 703 */}
-          {isAdmin ? (
+          {canEnterPremium ? (
             <Link href="/dashboard/courses/phil-703">
               <Card className="hover:border-academy-gold transition-colors cursor-pointer">
                 <p className="text-academy-gold text-xs font-semibold uppercase tracking-widest mb-1">
@@ -281,7 +290,7 @@ export default function DashboardPage() {
                   <p className="font-serif text-academy-text text-base mb-1">
                     The School of Epictetus
                   </p>
-                  <p className="text-academy-muted text-xs">Unlocks upon completing PHIL 702</p>
+                  <p className="text-academy-muted text-xs">Part of Arete Premium</p>
                 </div>
                 <svg className="w-4 h-4 text-academy-muted flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
@@ -291,7 +300,7 @@ export default function DashboardPage() {
           )}
 
           {/* PHIL 704 */}
-          {isAdmin ? (
+          {canEnterPremium ? (
             <Link href="/dashboard/courses/phil-704">
               <Card className="hover:border-academy-gold transition-colors cursor-pointer">
                 <p className="text-academy-gold text-xs font-semibold uppercase tracking-widest mb-1">
@@ -314,7 +323,7 @@ export default function DashboardPage() {
                   <p className="font-serif text-academy-text text-base mb-1">
                     The Examined Correspondence — Seneca
                   </p>
-                  <p className="text-academy-muted text-xs">Unlocks upon completing PHIL 703</p>
+                  <p className="text-academy-muted text-xs">Part of Arete Premium</p>
                 </div>
                 <svg className="w-4 h-4 text-academy-muted flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
@@ -324,7 +333,7 @@ export default function DashboardPage() {
           )}
 
           {/* PHIL 706 — Year 2 */}
-          {isAdmin ? (
+          {canEnterPremium ? (
             <Link href="/dashboard/courses/phil-706">
               <Card className="hover:border-academy-gold transition-colors cursor-pointer">
                 <p className="text-academy-gold text-xs font-semibold uppercase tracking-widest mb-1">
@@ -347,7 +356,7 @@ export default function DashboardPage() {
                   <p className="font-serif text-academy-text text-base mb-1">
                     The Impossibility of Willing Evil
                   </p>
-                  <p className="text-academy-muted text-xs">Year 2 — unlocks upon completing PHIL 704 and PHIL 705</p>
+                  <p className="text-academy-muted text-xs">Part of Arete Premium</p>
                 </div>
                 <svg className="w-4 h-4 text-academy-muted flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
@@ -357,7 +366,7 @@ export default function DashboardPage() {
           )}
 
           {/* PHIL 707 — Year 2, applied capstone */}
-          {isAdmin ? (
+          {canEnterPremium ? (
             <Link href="/dashboard/courses/phil-707">
               <Card className="hover:border-academy-gold transition-colors cursor-pointer">
                 <p className="text-academy-gold text-xs font-semibold uppercase tracking-widest mb-1">
@@ -380,7 +389,7 @@ export default function DashboardPage() {
                   <p className="font-serif text-academy-text text-base mb-1">
                     The Prokopton in the Digital Age
                   </p>
-                  <p className="text-academy-muted text-xs">Year 2 — unlocks upon completing PHIL 706</p>
+                  <p className="text-academy-muted text-xs">Part of Arete Premium</p>
                 </div>
                 <svg className="w-4 h-4 text-academy-muted flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
@@ -441,7 +450,7 @@ export default function DashboardPage() {
           </Link>
 
           {/* PHIL 705 — Stoic Logic */}
-          {isAdmin ? (
+          {canEnterPremium ? (
             <Link href="/dashboard/courses/phil-705" className="md:col-span-2">
               <Card className="hover:border-academy-gold transition-colors cursor-pointer border-t-2 border-t-academy-gold">
                 <div className="flex items-center gap-2 mb-1">
@@ -485,7 +494,7 @@ export default function DashboardPage() {
                   <p className="text-academy-muted text-xs">
                     Chrysippus&apos;s propositional logic, the theory of impressions, and the Stoic epistemology of assent. Year 2.
                   </p>
-                  <p className="text-academy-muted text-xs mt-1.5 italic">Unlocks after PHIL 704</p>
+                  <p className="text-academy-muted text-xs mt-1.5 italic">Part of Arete Premium</p>
                 </div>
                 <svg className="w-4 h-4 text-academy-muted flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
