@@ -26,6 +26,12 @@ const { db, must } = require('./db');
 
 const WRITE_TABLE = 'rag_corpus'; // the table match_rag_corpus reads
 const PROGRAM_ID = 'stoicism-phd';
+// Rows per insert or update on rag_corpus. Each written row adds an entry to
+// the HNSW embedding index (plus the full-text GIN index and the trigger), and
+// the API role cancels any statement after 8 seconds. 100 rows with
+// embeddings ran past that on 2026-12-10 (Long's Enchiridion), so keep the
+// batches small.
+const WRITE_BATCH = 10;
 
 const args = process.argv.slice(2);
 const slug = args[args.indexOf('--slug') + 1];
@@ -39,8 +45,8 @@ async function nextChunkIndex(author, work) {
 
 async function insertRows(rows) {
   const ids = [];
-  for (let i = 0; i < rows.length; i += 100) {
-    const data = await must(db().from(WRITE_TABLE).insert(rows.slice(i, i + 100)).select('id'), 'insert rag_corpus rows');
+  for (let i = 0; i < rows.length; i += WRITE_BATCH) {
+    const data = await must(db().from(WRITE_TABLE).insert(rows.slice(i, i + WRITE_BATCH)).select('id'), 'insert rag_corpus rows');
     ids.push(...data.map((r) => r.id));
   }
   return ids;
@@ -53,8 +59,9 @@ async function deprecateSuperseded(sup, keepIds) {
   const live = await must(q.limit(5000), 'find superseded rows');
   const keep = new Set(keepIds);
   const ids = live.map((r) => r.id).filter((id) => !keep.has(id));
-  for (let i = 0; i < ids.length; i += 100) {
-    await must(db().from(WRITE_TABLE).update({ deprecated: true }).in('id', ids.slice(i, i + 100)), 'deprecate superseded rows');
+  // An update writes a new row version, which goes into the HNSW index too.
+  for (let i = 0; i < ids.length; i += WRITE_BATCH) {
+    await must(db().from(WRITE_TABLE).update({ deprecated: true }).in('id', ids.slice(i, i + WRITE_BATCH)), 'deprecate superseded rows');
   }
   return ids.length;
 }
