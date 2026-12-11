@@ -1,0 +1,530 @@
+{
+  "course": "phil-704",
+  "session_id": 5,
+  "title": "What Wisdom Makes: Philosophy and Civilization",
+  "generated_at": "2026-12-11T16:17:31.594Z",
+  "model": "claude",
+  "models_used": [
+    "claude"
+  ],
+  "effort": null,
+  "method": "Written in a Claude thread from rag_corpus searches, no API run. Every quotation was checked against the stored passage by SQL.",
+  "sql_checked_at": "2026-12-11: 77 quotations and 32 cited passages checked against rag_corpus, 0 failed",
+  "status": "accepted",
+  "problems": [],
+  "stats": {
+    "briefingWords": 355,
+    "sessionWords": 2665,
+    "parts": 5,
+    "distinctCites": 32
+  },
+  "usage": {},
+  "cost_usd": 0,
+  "briefing": [
+    {
+      "text": "The ninetieth and ninety-second letters are the most theoretical pair in the correspondence, and between them they answer a question this whole course has been circling: what does philosophy actually produce? The ninetieth letter opens with a claim that sounds like a compliment and works like a definition. \"Who can doubt, my dear Lucilius, that life is the gift of the immortal gods, but that living well is the gift of philosophy?\" Everything that follows sorts human achievements into two piles: those that help us live, and those that help us live well.",
+      "cites": [
+        "20f6917e-edc0-4e7b-9b98-d74924c266c0"
+      ]
+    },
+    {
+      "text": "Seneca's opponent is someone he admires. Posidonius, the great Stoic of the generation before Cicero, had told a story about the first human societies: in a golden age the wise ruled, and the wise also invented the arts of building, metalwork, weaving and milling. Seneca accepts the first half of the story and rejects the second. \"Up to this point I agree with Posidonius; but that philosophy discovered the arts of which life makes use in its daily round I refuse to admit.\" Watch how he draws the line between cleverness and wisdom, and ask whether he draws it in the right place.",
+      "cites": [
+        "e3850cbe-9965-464f-a313-a5aa2d61138c"
+      ]
+    },
+    {
+      "text": "The ninety-second letter gives the positive answer. The product of philosophy is the happy life, and the happy life \"depends upon this and this alone: our attainment of perfect reason.\" Seneca defends this against Stoics who wanted to allow a little weight to health and fortune, comparing their view to \"not being content with the daylight unless it is increased by a tiny fire.\" It is the strongest statement in the letters of the doctrine that virtue is sufficient for happiness.",
+      "cites": [
+        "f5f52b35-e7f3-49bf-b398-dae2eeec2883",
+        "623ab167-0c5b-47f0-aaab-6847372c23fa"
+      ]
+    },
+    {
+      "text": "Two questions to bring. First, the ninetieth letter praises the simplicity of early humans and then denies that they were wise. What exactly were they missing, and why does Seneca think it could only be acquired by effort? Second, the ninety-second letter says the good lies not in the things we choose but \"in the quality of the selection.\" Does that make health and comfort matter less, or does it change what it means for them to matter?",
+      "cites": [
+        "d68dd846-92ee-4020-970d-0d9788416a5f",
+        "c7e7aa59-9176-4ad7-919a-cfcc404ea42b"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "title": "Wisdom and Fellowship: The Golden Age",
+      "paragraphs": [
+        {
+          "text": "The ninetieth letter opens by making philosophy almost a rival of the gods. Life is their gift, but \"living well is the gift of philosophy,\" and since a good life is worth more than mere life, our debt to philosophy might seem the greater. Seneca stops short of saying so, because philosophy too comes from the gods, though in an unusual way. \"They have given the knowledge thereof to none, but the faculty of acquiring it they have given to all.\" Wisdom has to be earned. Seneca thinks this is its glory: \"the precious and noble characteristic of wisdom is that she does not advance to meet us, that each man is indebted to himself for her.\"",
+          "cites": [
+            "20f6917e-edc0-4e7b-9b98-d74924c266c0"
+          ]
+        },
+        {
+          "text": "He then states philosophy's job in a single sentence: \"Her sole function is to discover the truth about things divine and things human.\" From that truth follow its two practical lessons: \"Philosophy has taught us to worship that which is divine, to love that which is human; she has told us that with the gods lies dominion, and among men, fellowship.\" Hold on to the word fellowship. It is the thread of the whole letter. The question Seneca will keep asking about every human achievement is whether it strengthened that fellowship or broke it.",
+          "cites": [
+            "20f6917e-edc0-4e7b-9b98-d74924c266c0"
+          ]
+        },
+        {
+          "text": "The fellowship broke, he says, because of avarice, in one of his most quoted sentences: \"For men cease to possess all things the moment they desire all things for their own.\" Before that break, Seneca follows Posidonius in describing a golden age ruled by the wise. \"For them ruling was a service, not an exercise of royalty.\" And \"the greatest happiness rested with those peoples among whom a man could not be the more powerful unless he were the better.\" Arnold summarizes Posidonius's view: he \"held that the ideal Republic had already been achieved in the golden age, when the wise had ruled for the protection and happiness of their subjects.\" He even believed he could still see the manners of that age among a people of his own day \"who lived on milk and honey, and abstained from flesh-meat.\"",
+          "cites": [
+            "9b68dafb-4c7b-4d6c-b039-65d23a4f6af8",
+            "a0405a78-1062-4d05-9b26-6815fbfb2f13",
+            "b8a21e79-6fed-408a-9d79-7646f22ba07b"
+          ]
+        },
+        {
+          "text": "When vice entered, the story goes on, kingship turned into tyranny and laws became necessary: \"But when once vice stole in and kingdoms were transformed into tyrannies, a need arose for laws; and these very laws were in turn framed by the wise.\" Solon and Lycurgus, and the lawgivers trained in the school of Pythagoras, are the examples. So far, philosophy is credited with two great works: ruling well and making laws. Both are work on human beings. Seneca is happy to grant philosophy everything that improves people. What he will not grant is the next step.",
+          "cites": [
+            "9b68dafb-4c7b-4d6c-b039-65d23a4f6af8",
+            "e3850cbe-9965-464f-a313-a5aa2d61138c"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Against Posidonius: Ingenuity Is Not Wisdom",
+      "paragraphs": [
+        {
+          "text": "\"Up to this point I agree with Posidonius; but that philosophy discovered the arts of which life makes use in its daily round I refuse to admit, nor will I ascribe to it an artisan’s glory.\" Posidonius had claimed that philosophers taught the first people to build houses, to work metal, to weave and to grind grain. Seneca's reply begins with sarcasm and ends with an argument. The sarcasm is aimed at Rome: philosophy did not devise the towering apartment blocks where \"city crowds against city,\" nor the fish ponds that let luxury fatten rare fish in any weather. \"A thatched roof once covered free men; under marble and gold dwells slavery.\"",
+          "cites": [
+            "e3850cbe-9965-464f-a313-a5aa2d61138c",
+            "0c8767eb-9e60-4e85-ae4a-c26b278565f9"
+          ]
+        },
+        {
+          "text": "The argument is a distinction. \"It was man’s ingenuity, not his wisdom, that discovered all these devices.\" The hammer and the tongs \"were both invented by some man whose mind was nimble and keen, but not great or exalted.\" Later in the letter Seneca puts it more sharply still: \"Reason did indeed devise all these things, but it was not right reason. It was man, but not the wise man, that discovered them.\" The Stoic term right reason names reason that has reached the truth about what is good. A clever person may have plenty of reason in the ordinary sense and very little of it in this one.",
+          "cites": [
+            "0c8767eb-9e60-4e85-ae4a-c26b278565f9",
+            "3cc732cb-ae32-4e1e-a370-1f2b67cf27c2"
+          ]
+        },
+        {
+          "text": "Seneca's test case is a pair of famous names. \"How, I ask, can you consistently admire both Diogenes and Daedalus?\" Daedalus invented the saw. Diogenes, seeing a boy drink from his cupped hands, threw away his own cup and said, \"Fool that I am, to have been carrying superfluous baggage all this time!\" Seneca's point is that the two kinds of excellence pull in opposite directions. One adds tools to life; the other subtracts needs from it. \"If mankind were willing to listen to this sage, they would know that the cook is as superfluous to them as the soldier.\" The things we truly need \"require no elaborate pains for their acquisition; it is only the luxuries that call for labour.\"",
+          "cites": [
+            "39c4acb4-5c68-4441-b14e-a64cb26cb7aa"
+          ]
+        },
+        {
+          "text": "Behind the distinction is a view of nature that you met in the first course. \"All things were ready for us at our birth; it is we that have made everything difficult for ourselves, through our disdain for what is easy.\" In the beginning \"the limit everywhere corresponded to the need.\" Luxury broke that correspondence, until things are prepared for the body not as a servant but as a master, and in Seneca's Rome \"to want only what is enough is a sign both of boorishness and of utter destitution.\" Even Posidonius fell for the glamour of technique, Seneca says, describing looms and mills with loving detail: \"It is hard to believe, my dear Lucilius, how easily the charm of eloquence wins even great men away from the truth.\"",
+          "cites": [
+            "138cf9e8-08d1-44a8-b5a3-607b22469c7e",
+            "056a3c8e-2958-4074-8832-0d061b75e3d1"
+          ]
+        },
+        {
+          "text": "Notice who Seneca says did invent these things. The shorthand that lets a clerk take down a speech, the heating pipes in the walls of baths, the glass in windows: \"All this sort of thing has been devised by the lowest grade of slaves.\" After the forty-seventh letter, that sentence should make you uneasy. It is meant as a demotion of the arts, and it is also a frank admission of who did the inventing in Rome. Seneca is right that the slave who devised shorthand was not thereby wise. He does not ask whether the senator who used it was.",
+          "cites": [
+            "c6c0c8c5-8ce6-4187-805f-975e45200d1b"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "What Wisdom Does Make",
+      "paragraphs": [
+        {
+          "text": "Having taken the workshop away from philosophy, Seneca says what is left, and it is a great deal. \"Wisdom’s seat is higher; she trains not the hands, but is mistress of our minds.\" She does not make weapons or walls: \"her voice is for peace, and she summons all mankind to concord.\" Seneca's best phrase for her is \"You see in her the skilled artisan of life.\" She is a maker after all, but what she makes is a way of living. \"But wisdom’s course is toward the state of happiness; thither she guides us, thither she opens the way for us.\"",
+          "cites": [
+            "c6c0c8c5-8ce6-4187-805f-975e45200d1b"
+          ]
+        },
+        {
+          "text": "He lists her works. She \"strips our minds of vain illusion,\" tells true greatness from the merely swollen, and opens to the mind \"the vast temple of all the gods,\" which is the universe itself. She inquires into the soul, into truth and the marks by which truth is known. And she teaches a way of acting. The wise man has taught us \"to welcome the gifts of chance precisely as if they were divine commands,\" and has \"published the truth abroad that he is most happy who has no need of happiness, and that he is most powerful who has power over himself.\" The philosophy Seneca means is one \"whose value is that it cannot be bought for any value.\"",
+          "cites": [
+            "c6c0c8c5-8ce6-4187-805f-975e45200d1b",
+            "3a5829ad-85cf-4723-b303-ba7956422c52",
+            "53aea07c-f65b-4f71-bd55-c318582a3503"
+          ]
+        },
+        {
+          "text": "One more argument closes the case against Posidonius. A wise person would not have bothered to invent the gadgets in the first place, \"For he would have judged that nothing was worth discovering that he would not afterwards judge to be worth using always.\" And when a wise person does invent something, he does it as a human being with a skill, not as a sage: \"there are a great many things which wise men do as men, not as wise men.\" A philosopher who runs fast wins races because he is fast, not because he is wise. That distinction protects philosophy's dignity, and it also keeps philosophy honest about what it can and cannot claim. Seneca adds a barb: \"Nay, these discoveries have been made since we men have ceased to discover wisdom.\"",
+          "cites": [
+            "3a5829ad-85cf-4723-b303-ba7956422c52",
+            "53aea07c-f65b-4f71-bd55-c318582a3503"
+          ]
+        },
+        {
+          "text": "It is worth pressing Seneca here. A modern reader can grant that technology is not wisdom and still think he undervalues it. Medicine, sanitation and the printing press have done more to relieve human misery than most moral teaching. Seneca would answer that relief from misery is not the same as happiness, and that the person who has every comfort and no wisdom is still afraid, still grasping, still unfree. Both points can be true. The useful question the letter leaves is the one you can ask of any effort in your own life: is this making comfort, or making character? Both are legitimate, and only the second is philosophy's work.",
+          "cites": [
+            "c6c0c8c5-8ce6-4187-805f-975e45200d1b",
+            "1d06df11-c5ed-4730-b301-75b5a10be04d"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Innocence Is Not Virtue",
+      "paragraphs": [
+        {
+          "text": "The last third of the ninetieth letter returns to the golden age, and its picture is lovely. People shared everything, so \"Why should I not even call that race the richest among mortals, since you could not find a poor person among them?\" Then avarice, by trying to own things privately, \"made all things the property of others.\" The verdict is one sentence: \"It was avarice that introduced poverty and, by craving much, lost all.\" Seneca contrasts their sleep under the stars with ours: \"Care vexes us in our purple, and routs us from our beds with the sharpest of goads.\" In his Rome, he says, \"our houses constitute a large portion of our dread.\"",
+          "cites": [
+            "902602ba-4fd9-4068-880b-4c81dc2e8721",
+            "1d06df11-c5ed-4730-b301-75b5a10be04d",
+            "d68dd846-92ee-4020-970d-0d9788416a5f"
+          ]
+        },
+        {
+          "text": "And then he turns the picture around. \"But no matter how excellent and guileless was the life of the men of that age, they were not wise men; for that title is reserved for the highest achievement.\" The reason is the most important sentence in the letter for this course: \"For nature does not bestow virtue; it is an art to become good.\" The early humans were innocent because they did not know how to do wrong, and \"it makes a great deal of difference whether one wills not to sin or has not the knowledge to sin.\" They had qualities that resembled justice, prudence, self-control and courage, but not the virtues themselves.",
+          "cites": [
+            "d68dd846-92ee-4020-970d-0d9788416a5f"
+          ]
+        },
+        {
+          "text": "Seneca's conclusion ties the letter to everything you have practiced. \"Virtue is not vouchsafed to a soul unless that soul has been trained and taught, and by unremitting practice brought to perfection.\" We are born, he says, \"For the attainment of this boon, but not in the possession of it,\" and even the best people, before instruction, have \"the stuff of virtue, not virtue itself.\" This is why the correspondence exists. If goodness were a matter of returning to a simpler life, Seneca would tell Lucilius to move to the country. Instead he sends him reading, exercises and self-examination, because goodness has to be built.",
+          "cites": [
+            "a772c7bd-337c-45ed-8f32-9758928cda5e"
+          ]
+        },
+        {
+          "text": "Zeller shows why this was the orthodox Stoic answer to Posidonius. The early Stoics could not find the wise man in history, and pointing to a golden age did not help. \"Posidonius might be easily disposed of on Stoic principles, by the rejoinder that virtue and wisdom are things of free exercise, and, since free exercise was wanting in the case of the first men, their condition can only have been a state of unconscious ignorance, and not one of perfection.\" That is precisely the move Seneca makes. Wisdom, on the Stoic view, cannot be inherited or stumbled into; it is a condition of a mind that has chosen it with understanding.",
+          "cites": [
+            "ac1f0732-a239-470d-8518-62b0ed6e5464",
+            "d68dd846-92ee-4020-970d-0d9788416a5f"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "The Ninety-Second Letter: Perfect Reason and Its Critics",
+      "paragraphs": [
+        {
+          "text": "The ninety-second letter builds a ladder. \"You and I will agree, I think, that outward things are sought for the satisfaction of the body, that the body is cherished out of regard for the soul,\" and within the soul, the rational part rules the rest. If that is right, Seneca says, then \"the happy life depends upon this and this alone: our attainment of perfect reason.\" Only perfected reason stands up to fortune, \"And that alone is a good which is never subject to impairment.\" His short definition: \"What is the happy life? It is peace of mind, and lasting tranquillity.\" Arnold traces this to Zeno, for whom virtue \"has no need of any external support.\"",
+          "cites": [
+            "98ce6ab2-b7c9-4269-8212-131fba2eb875",
+            "f5f52b35-e7f3-49bf-b398-dae2eeec2883",
+            "c2b553c3-929a-4924-9cab-9c5517424833"
+          ]
+        },
+        {
+          "text": "The opponents are partly within the school. \"Even Antipater, one of the great leaders of this school, admits that he ascribes some influence to externals, though only a very slight influence.\" Seneca's reply is the image of the sun: \"You see, however, what absurdity lies in not being content with the daylight unless it is increased by a tiny fire. What importance can a spark have in the midst of this clear sunlight?\" The other opponents are the Peripatetics, who, as Arnold puts it, denied that virtue is sufficient and \"lay stress upon the supply of external goods\" as necessary for virtue to be exercised fully. Pleasure Seneca dismisses outright: \"The second, pleasure, is simply the good of cattle.\"",
+          "cites": [
+            "623ab167-0c5b-47f0-aaab-6847372c23fa",
+            "84ccd92d-6576-4b7e-9ae5-ed84aaad91af"
+          ]
+        },
+        {
+          "text": "What, then, of health, rest and freedom from pain? Seneca does not pretend he would refuse them. \"Of course I shall seek them, but not because they are goods,\" and he will seek them \"because they are according to nature and because they will be acquired through the exercise of good judgment on my part.\" The good lies in the choosing: \"the good is not in the thing selected, but in the quality of the selection. Our actions are honourable, but not the actual things which we do.\" The body is the soul's clothing, and \"The scabbard does not make the sword good or bad.\" If he has the choice, he will choose health and strength, \"but that the good involved will be my judgment regarding these things, and not the things themselves.\"",
+          "cites": [
+            "5599ef80-4232-47c5-9c44-2cdef37d5c69",
+            "c7e7aa59-9176-4ad7-919a-cfcc404ea42b"
+          ]
+        },
+        {
+          "text": "Then the hardest argument. Opponents say a good person in pain is happy but not completely happy. Seneca turns this on them: if virtue is strong enough to lift a sufferer out of wretchedness, surely it can carry him the rest of the way, \"For the difference between happiness and complete happiness is less than that between wretchedness and happiness.\" Then he asks, \"Does its strength fail at the very top of the climb?\" Misfortune, he says, is like a cloud before the sun: \"Disasters, therefore, and losses, and wrongs, have only the same power over virtue that a cloud has over the sun.\" And of the person who cannot fall: \"That which prevents him from rolling to the bottom, keeps him at the summit.\"",
+          "cites": [
+            "1ad2ffe6-da2e-409b-875f-64ef91fa7107",
+            "4b64c271-ac95-4050-b5bd-d9695a04e668",
+            "97616f47-562b-4d68-ad21-2cb91b982955"
+          ]
+        },
+        {
+          "text": "The letter rises to its most famous claim about time, which connects back to the first session. The chief thing in virtue \"is the quality of not needing a single day beyond the present, and of not reckoning up the days that are ours; in the slightest possible moment of time virtue completes an eternity of good.\" Seneca admits this sounds incredible, but he points out that even Epicurus, dying in pain, wrote: \"To-day and one other day have been the happiest of all.\" And he insists that the goal is human, not divine: \"Reason, however, is a common attribute of both gods and men; in the gods it is already perfected, in us it is capable of being perfected.\"",
+          "cites": [
+            "15c24731-2216-4372-850d-7abfa71d30be",
+            "a0ea8374-68d6-4ed3-89a6-d59500aeba11"
+          ]
+        },
+        {
+          "text": "Close with the honest limits. Arnold notes that Seneca thought the true sage as rare \"as that of the phoenix,\" and \"altogether disclaims any such character for himself individually.\" Zeller records Seneca's own boundary on self-sufficiency: \"a wise man suffices himself for happiness, but not for life.\" The wise still need food, friends and work, and the letters never pretend otherwise. For practice this week, take the ninety-second letter's distinction into ordinary choices. When you choose a meal, a purchase or a way of spending an evening, ask what would make the choosing good, apart from what you get. That is Seneca's claim tested at the smallest scale: that the good was always in \"the quality of the selection.\"",
+          "cites": [
+            "12594222-ab1c-445d-82cd-c23649c1216a",
+            "7384eeeb-260e-4045-acc1-a0df91b36949",
+            "c7e7aa59-9176-4ad7-919a-cfcc404ea42b"
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "20f6917e-edc0-4e7b-9b98-d74924c266c0",
+      "author": "Seneca",
+      "work": "Letters",
+      "locator": "89–90",
+      "translator": "Richard Mott Gummere",
+      "text_type": "primary"
+    },
+    {
+      "id": "e3850cbe-9965-464f-a313-a5aa2d61138c",
+      "author": "Seneca",
+      "work": "Letters",
+      "locator": "90",
+      "translator": "Richard Mott Gummere",
+      "text_type": "primary"
+    },
+    {
+      "id": "f5f52b35-e7f3-49bf-b398-dae2eeec2883",
+      "author": "Seneca",
+      "work": "Letters",
+      "locator": "92",
+      "translator": "Richard Mott Gummere",
+      "text_type": "primary"
+    },
+    {
+      "id": "623ab167-0c5b-47f0-aaab-6847372c23fa",
+      "author": "Seneca",
+      "work": "Letters",
+      "locator": "92",
+      "translator": "Richard Mott Gummere",
+      "text_type": "primary"
+    },
+    {
+      "id": "d68dd846-92ee-4020-970d-0d9788416a5f",
+      "author": "Seneca",
+      "work": "Letters",
+      "locator": "90",
+      "translator": "Richard Mott Gummere",
+      "text_type": "primary"
+    },
+    {
+      "id": "c7e7aa59-9176-4ad7-919a-cfcc404ea42b",
+      "author": "Seneca",
+      "work": "Letters",
+      "locator": "92",
+      "translator": "Richard Mott Gummere",
+      "text_type": "primary"
+    },
+    {
+      "id": "9b68dafb-4c7b-4d6c-b039-65d23a4f6af8",
+      "author": "Seneca",
+      "work": "Letters",
+      "locator": "90",
+      "translator": "Richard Mott Gummere",
+      "text_type": "primary"
+    },
+    {
+      "id": "a0405a78-1062-4d05-9b26-6815fbfb2f13",
+      "author": "E. Vernon Arnold",
+      "work": "Roman Stoicism",
+      "locator": null,
+      "translator": null,
+      "text_type": "scholarship"
+    },
+    {
+      "id": "b8a21e79-6fed-408a-9d79-7646f22ba07b",
+      "author": "E. Vernon Arnold",
+      "work": "Roman Stoicism",
+      "locator": null,
+      "translator": null,
+      "text_type": "scholarship"
+    },
+    {
+      "id": "0c8767eb-9e60-4e85-ae4a-c26b278565f9",
+      "author": "Seneca",
+      "work": "Letters",
+      "locator": "90",
+      "translator": "Richard Mott Gummere",
+      "text_type": "primary"
+    },
+    {
+      "id": "3cc732cb-ae32-4e1e-a370-1f2b67cf27c2",
+      "author": "Seneca",
+      "work": "Letters",
+      "locator": "90",
+      "translator": "Richard Mott Gummere",
+      "text_type": "primary"
+    },
+    {
+      "id": "39c4acb4-5c68-4441-b14e-a64cb26cb7aa",
+      "author": "Seneca",
+      "work": "Letters",
+      "locator": "90",
+      "translator": "Richard Mott Gummere",
+      "text_type": "primary"
+    },
+    {
+      "id": "138cf9e8-08d1-44a8-b5a3-607b22469c7e",
+      "author": "Seneca",
+      "work": "Letters",
+      "locator": "90",
+      "translator": "Richard Mott Gummere",
+      "text_type": "primary"
+    },
+    {
+      "id": "056a3c8e-2958-4074-8832-0d061b75e3d1",
+      "author": "Seneca",
+      "work": "Letters",
+      "locator": "90",
+      "translator": "Richard Mott Gummere",
+      "text_type": "primary"
+    },
+    {
+      "id": "c6c0c8c5-8ce6-4187-805f-975e45200d1b",
+      "author": "Seneca",
+      "work": "Letters",
+      "locator": "90",
+      "translator": "Richard Mott Gummere",
+      "text_type": "primary"
+    },
+    {
+      "id": "3a5829ad-85cf-4723-b303-ba7956422c52",
+      "author": "Seneca",
+      "work": "Letters",
+      "locator": "90",
+      "translator": "Richard Mott Gummere",
+      "text_type": "primary"
+    },
+    {
+      "id": "53aea07c-f65b-4f71-bd55-c318582a3503",
+      "author": "Seneca",
+      "work": "Letters",
+      "locator": "90",
+      "translator": "Richard Mott Gummere",
+      "text_type": "primary"
+    },
+    {
+      "id": "1d06df11-c5ed-4730-b301-75b5a10be04d",
+      "author": "Seneca",
+      "work": "Letters",
+      "locator": "90",
+      "translator": "Richard Mott Gummere",
+      "text_type": "primary"
+    },
+    {
+      "id": "902602ba-4fd9-4068-880b-4c81dc2e8721",
+      "author": "Seneca",
+      "work": "Letters",
+      "locator": "90",
+      "translator": "Richard Mott Gummere",
+      "text_type": "primary"
+    },
+    {
+      "id": "a772c7bd-337c-45ed-8f32-9758928cda5e",
+      "author": "Seneca",
+      "work": "Letters",
+      "locator": "90–91",
+      "translator": "Richard Mott Gummere",
+      "text_type": "primary"
+    },
+    {
+      "id": "ac1f0732-a239-470d-8518-62b0ed6e5464",
+      "author": "Eduard Zeller",
+      "work": "The Stoics, Epicureans and Sceptics",
+      "locator": null,
+      "translator": null,
+      "text_type": "scholarship"
+    },
+    {
+      "id": "98ce6ab2-b7c9-4269-8212-131fba2eb875",
+      "author": "Seneca",
+      "work": "Letters",
+      "locator": "91–92",
+      "translator": "Richard Mott Gummere",
+      "text_type": "primary"
+    },
+    {
+      "id": "c2b553c3-929a-4924-9cab-9c5517424833",
+      "author": "E. Vernon Arnold",
+      "work": "Roman Stoicism",
+      "locator": null,
+      "translator": null,
+      "text_type": "scholarship"
+    },
+    {
+      "id": "84ccd92d-6576-4b7e-9ae5-ed84aaad91af",
+      "author": "E. Vernon Arnold",
+      "work": "Roman Stoicism",
+      "locator": null,
+      "translator": null,
+      "text_type": "scholarship"
+    },
+    {
+      "id": "5599ef80-4232-47c5-9c44-2cdef37d5c69",
+      "author": "Seneca",
+      "work": "Letters",
+      "locator": "92",
+      "translator": "Richard Mott Gummere",
+      "text_type": "primary"
+    },
+    {
+      "id": "1ad2ffe6-da2e-409b-875f-64ef91fa7107",
+      "author": "Seneca",
+      "work": "Letters",
+      "locator": "92",
+      "translator": "Richard Mott Gummere",
+      "text_type": "primary"
+    },
+    {
+      "id": "4b64c271-ac95-4050-b5bd-d9695a04e668",
+      "author": "Seneca",
+      "work": "Letters",
+      "locator": "92",
+      "translator": "Richard Mott Gummere",
+      "text_type": "primary"
+    },
+    {
+      "id": "97616f47-562b-4d68-ad21-2cb91b982955",
+      "author": "Seneca",
+      "work": "Letters",
+      "locator": "92",
+      "translator": "Richard Mott Gummere",
+      "text_type": "primary"
+    },
+    {
+      "id": "15c24731-2216-4372-850d-7abfa71d30be",
+      "author": "Seneca",
+      "work": "Letters",
+      "locator": "92",
+      "translator": "Richard Mott Gummere",
+      "text_type": "primary"
+    },
+    {
+      "id": "a0ea8374-68d6-4ed3-89a6-d59500aeba11",
+      "author": "Seneca",
+      "work": "Letters",
+      "locator": "92",
+      "translator": "Richard Mott Gummere",
+      "text_type": "primary"
+    },
+    {
+      "id": "12594222-ab1c-445d-82cd-c23649c1216a",
+      "author": "E. Vernon Arnold",
+      "work": "Roman Stoicism",
+      "locator": null,
+      "translator": null,
+      "text_type": "scholarship"
+    },
+    {
+      "id": "7384eeeb-260e-4045-acc1-a0df91b36949",
+      "author": "Eduard Zeller",
+      "work": "The Stoics, Epicureans and Sceptics",
+      "locator": null,
+      "translator": null,
+      "text_type": "scholarship"
+    }
+  ],
+  "passages": {
+    "20f6917e-edc0-4e7b-9b98-d74924c266c0": "Who can doubt, my dear Lucilius, that life is the gift of the immortal gods, but that living well is the gift of philosophy? They have given the knowledge thereof to none, but the faculty of acquiring it they have given to all. Her sole function is to discover the truth about things divine and things human. Philosophy has taught us to worship that which is divine, to love that which is human; she has told us that with the gods lies dominion, and among men, fellowship. For as it is, the precious and noble characteristic of wisdom is that she does not advance to meet us, that each man is indebted to himself for her, and that we do not seek her at the hands of others.",
+    "e3850cbe-9965-464f-a313-a5aa2d61138c": "Up to this point I agree with Posidonius; but that philosophy discovered the arts of which life makes use in its daily round I refuse to admit, nor will I ascribe to it an artisan’s glory.",
+    "f5f52b35-e7f3-49bf-b398-dae2eeec2883": "Now if we are agreed on this point, it is natural that we shall be agreed on the following also; namely, that the happy life depends upon this and this alone: our attainment of perfect reason. And that alone is a good which is never subject to impairment. What is the happy life? It is peace of mind, and lasting tranquillity.",
+    "623ab167-0c5b-47f0-aaab-6847372c23fa": "Even Antipater, one of the great leaders of this school, admits that he ascribes some influence to externals, though only a very slight influence. You see, however, what absurdity lies in not being content with the daylight unless it is increased by a tiny fire. What importance can a spark have in the midst of this clear sunlight? The second, pleasure, is simply the good of cattle.",
+    "d68dd846-92ee-4020-970d-0d9788416a5f": "In these days, however, our houses constitute a large portion of our dread. For nature does not bestow virtue; it is an art to become good. What, then, is the conclusion of the matter? It was by reason of their ignorance of things that the men of those days were innocent; and it makes a great deal of difference whether one wills not to sin or has not the knowledge to sin. But no matter how excellent and guileless was the life of the men of that age, they were not wise men; for that title is reserved for the highest achievement.",
+    "c7e7aa59-9176-4ad7-919a-cfcc404ea42b": "Hence the choice of neat attire, and not neat attire in itself, is a good; since the good is not in the thing selected, but in the quality of the selection. Our actions are honourable, but not the actual things which we do. The scabbard does not make the sword good or bad. I shall seek them because they are according to nature and because they will be acquired through the exercise of good judgment on my part. Therefore, with regard to the body I shall return the same answer to you, that, if I have the choice, I shall choose health and strength, but that the good involved will be my judgment regarding these things, and not the things themselves.",
+    "9b68dafb-4c7b-4d6c-b039-65d23a4f6af8": "For men cease to possess all things the moment they desire all things for their own. Accordingly, in that age which is maintained to be the golden age, Posidonius holds that the government was under the jurisdiction of the wise. For them ruling was a service, not an exercise of royalty. That is why it was to the mind that a ruler was assigned; and for that reason the greatest happiness rested with those peoples among whom a man could not be the more powerful unless he were the better. But when once vice stole in and kingdoms were transformed into tyrannies, a need arose for laws; and these very laws were in turn framed by the wise.",
+    "a0405a78-1062-4d05-9b26-6815fbfb2f13": "Finally. he held that the ideal Republic had already been achieved in the golden age, when the wise had ruled for the protection and happiness of their subjects",
+    "b8a21e79-6fed-408a-9d79-7646f22ba07b": "These views were especially developed by Posidonius, who believed that in the Mysians of his day, who lived on milk and honey, and abstained from flesh-meat, he could still trace the manners of this happy epoch",
+    "0c8767eb-9e60-4e85-ae4a-c26b278565f9": "Beneath such dwellings, they lived, but they lived in peace. A thatched roof once covered free men; under marble and gold dwells slavery. It was man’s ingenuity, not his wisdom, that discovered all these devices. They were both invented by some man whose mind was nimble and keen, but not great or exalted;",
+    "3cc732cb-ae32-4e1e-a370-1f2b67cf27c2": "Reason did indeed devise all these things, but it was not right reason. It was man, but not the wise man, that discovered them;",
+    "39c4acb4-5c68-4441-b14e-a64cb26cb7aa": "The wise man was easy-going in his way of living. And why not? Even in our own times he would prefer to be as little cumbered as possible. If mankind were willing to listen to this sage, they would know that the cook is as superfluous to them as the soldier. The things that are indispensable require no elaborate pains for their acquisition; it is only the luxuries that call for labour. Follow nature, and you will need no skilled craftsmen. How, I ask, can you consistently admire both Diogenes and Daedalus? “Fool that I am, to have been carrying superfluous baggage all this time!”",
+    "138cf9e8-08d1-44a8-b5a3-607b22469c7e": "All things were ready for us at our birth; it is we that have made everything difficult for ourselves, through our disdain for what is easy. For the limit everywhere corresponded to the need;",
+    "056a3c8e-2958-4074-8832-0d061b75e3d1": "Nature suffices for what she demands. It is hard to believe, my dear Lucilius, how easily the charm of eloquence wins even great men away from the truth. that to want only what is enough is a sign both of boorishness and of utter destitution.",
+    "c6c0c8c5-8ce6-4187-805f-975e45200d1b": "Wisdom’s seat is higher; she trains not the hands, but is mistress of our minds. You see in her the skilled artisan of life. But wisdom’s course is toward the state of happiness; thither she guides us, thither she opens the way for us. All this sort of thing has been devised by the lowest grade of slaves. It is not wisdom that contrives arms, or walls, or instruments useful in war; nay, her voice is for peace, and she summons all mankind to concord. She shows us what things are evil and what things are seemingly evil; she strips our minds of vain illusion.",
+    "3a5829ad-85cf-4723-b303-ba7956422c52": "For he would have judged that nothing was worth discovering that he would not afterwards judge to be worth using always. He would not take up things which would have to be laid aside. Such are wisdom’s rites of initiation, by means of which is unlocked, not a village shrine, but the vast temple of all the gods; just as there are a great many things which wise men do as men, not as wise men.",
+    "53aea07c-f65b-4f71-bd55-c318582a3503": "Nay, these discoveries have been made since we men have ceased to discover wisdom. He has condemned those pleasures with which remorse is intermingled, and has praised those goods which will always satisfy; In the second place, there is the law of life, and life he has made to conform to universal principles; and he has taught us, not merely to know the gods, but to follow them, and to welcome the gifts of chance precisely as if they were divine commands. and he has published the truth abroad that he is most happy who has no need of happiness, and that he is most powerful who has power over himself. one whose value is that it cannot be bought for any value.",
+    "1d06df11-c5ed-4730-b301-75b5a10be04d": "Care vexes us in our purple, and routs us from our beds with the sharpest of goads; but how soft was the sleep the hard earth bestowed upon the men of that day!",
+    "902602ba-4fd9-4068-880b-4c81dc2e8721": "Why should I not even call that race the richest among mortals, since you could not find a poor person among them? It was avarice that introduced poverty and, by craving much, lost all. But avarice broke in upon a condition so happily ordained, and, by its eagerness to lay something away and to turn it to its own private use, made all things the property of others, and reduced itself from boundless wealth to straitened need.",
+    "a772c7bd-337c-45ed-8f32-9758928cda5e": "Virtue is not vouchsafed to a soul unless that soul has been trained and taught, and by unremitting practice brought to perfection. For the attainment of this boon, but not in the possession of it, were we born; and even in the best of men, before you refine them by instruction, there is but the stuff of virtue, not virtue itself. Farewell.",
+    "ac1f0732-a239-470d-8518-62b0ed6e5464": "Posidonius might be easily disposed of on Stoic principles, by the rejoinder that virtue and wisdom are things of free exercise, and, since free exercise was wanting in the case of the first men, their condition can only have been a state of unconscious ignorance, and not one of perfection.",
+    "98ce6ab2-b7c9-4269-8212-131fba2eb875": "You and I will agree, I think, that outward things are sought for the satisfaction of the body, that the body is cherished out of regard for the soul,",
+    "c2b553c3-929a-4924-9cab-9c5517424833": "In this consistency there is found virtue, and (here again he follows the Cynics) virtue is sufficient for happiness”, and has no need of any external support.",
+    "84ccd92d-6576-4b7e-9ae5-ed84aaad91af": "All these writers however agree in denying the doctrine which Zeno accepted from the Cynics that ‘ virtue is sufficient for happiness,’ and lay stress upon the supply of external goods (yopnyia) as needed to admit of the active exercise of virtue.",
+    "5599ef80-4232-47c5-9c44-2cdef37d5c69": "Philosophers have neglected the former, which, though unbridled, is yet better, and is certainly more courageous and more worthy of a man, and have regarded the latter, which is nerveless and ignoble, as indispensable to the happy life. “What, then,” comes the retort, “if good health, rest, and freedom from pain are not likely to hinder virtue, shall you not seek all these?” Of course I shall seek them, but not because they are goods,",
+    "1ad2ffe6-da2e-409b-875f-64ef91fa7107": "For the difference between happiness and complete happiness is less than that between wretchedness and happiness. Does its strength fail at the very top of the climb?",
+    "4b64c271-ac95-4050-b5bd-d9695a04e668": "Disasters, therefore, and losses, and wrongs, have only the same power over virtue that a cloud has over the sun.",
+    "97616f47-562b-4d68-ad21-2cb91b982955": "That which prevents him from rolling to the bottom, keeps him at the summit.",
+    "15c24731-2216-4372-850d-7abfa71d30be": "Now what is the chief thing in virtue? It is the quality of not needing a single day beyond the present, and of not reckoning up the days that are ours; in the slightest possible moment of time virtue completes an eternity of good. And yet this utterance was heard in the very factory of pleasure, when Epicurus said: “To-day and one other day have been the happiest of all!”",
+    "a0ea8374-68d6-4ed3-89a6-d59500aeba11": "Reason, however, is a common attribute of both gods and men; in the gods it is already perfected, in us it is capable of being perfected.",
+    "12594222-ab1c-445d-82cd-c23649c1216a": "Seneca however admits that his appearance is as rare as that of the phoenix™, and altogether disclaims any such character for himself individually",
+    "7384eeeb-260e-4045-acc1-a0df91b36949": "He meets the second by saying, that a wise man suffices himself for happiness, but not for life."
+  }
+}
