@@ -1900,8 +1900,8 @@ export const PHIL_705_SESSIONS_SOURCE: Phil705Session[] = [
   "id": 11,
   "title": "The Five Indemonstrables",
   "block": "Block E",
-  "primarySources": "L&S 36A–B; DL VII.80–81; Sextus AM 8.223–227",
-  "keyConcepts": "Anapodeiktoi (indemonstrables); the five basic argument forms; validity; soundness",
+  "primarySources": "Diogenes Laërtius VII.72–83 and the catalogue of Chrysippus's logical works (VII.195); Epictetus, Discourses 1.7, 1.17, 1.26, 1.29 and Enchiridion 52 (L&S 36; Sextus, Against the Logicians 2.223–227, reached here through Zeller and Mates)",
+  "keyConcepts": "Argument, mood and symbolical argument; the five indemonstrables; conclusive, syllogistic and inconclusive arguments; exclusive disjunction; what indemonstrable means; reduction to the five; logic as a measure",
   "preSeminarBriefing": {
     "problem": "We have built the full propositional vocabulary — lekta, axiomata, connectives, conditionals. Now we use it. The five indemonstrables are Chrysippus's five basic valid argument forms. They are 'indemonstrable' not because their validity cannot be shown, but because their validity is immediately obvious — they need no proof, and all other valid arguments can be reduced to combinations of them. This is the Stoic analogue of what we now call natural deduction rules.",
     "whyItMatters": "The five indemonstrables are the engine of Stoic argumentation — in logic, in ethics, in physics. Every Stoic proof ultimately rests on one or more of these five forms. When Epictetus argues from 'if something is not up to us, it is nothing to us' to a conclusion about how to face death, he is using an indemonstrable. Knowing the forms lets you see the logical skeleton of every Stoic argument.",
@@ -1987,124 +1987,124 @@ export const PHIL_705_SESSIONS_SOURCE: Phil705Session[] = [
   ],
   "exercises": [
     {
-      "title": "Exercise 11.1 — Identification",
-      "body": "Identify which indemonstrable (1st–5th) each of the following arguments uses, and verify it is valid by checking the form:\na) If virtue is sufficient for happiness, the Sage is always happy. Virtue is sufficient for happiness. Therefore the Sage is always happy.\nb) If assent is up to us, we are responsible for our passions. We are not responsible for our passions. Therefore assent is not up to us.\nc) Either this pain is an evil or it is an indifferent. It is not an evil. Therefore it is an indifferent.\nd) Not both: Socrates knew he was ignorant and Socrates was not the wisest man in Athens. Socrates knew he was ignorant. Therefore Socrates was the wisest man in Athens.",
-      "answer": "a) 1st indemonstrable (modus ponens): If P then Q; P; therefore Q. Valid. b) 2nd indemonstrable (modus tollens): If P then Q; not-Q; therefore not-P. Valid — and note this is a reductio: if assent were not up to us, we would not be responsible, which the Stoics deny. c) 5th indemonstrable: Either P or Q; not-P; therefore Q. Valid under exclusive disjunction. d) 3rd indemonstrable: Not both P and Q; P; therefore not-Q. Valid. Here Q is itself a negation ('Socrates was not the wisest'), so the conclusion is a double negation, which the Stoics treat as equivalent to the affirmative (DL VII.69). Note: the Oracle's declaration that no one is wiser than Socrates is the major premise suppressed here — this is a valid inference from it."
+      "title": "Exercise 11.1: Name the form",
+      "body": "Name the indemonstrable (first to fifth) that each argument uses, and write its schema with the first and the second.\na) If virtue is sufficient for happiness, the wise man is happy on the rack. Virtue is sufficient for happiness. Therefore the wise man is happy on the rack.\nb) If my reputation were good for me, it would be up to me. It is not up to me. Therefore it is not good for me.\nc) It is not the case that a man both fears exile and is free. Thrasea fears exile. Therefore Thrasea is not free.\nd) Either it is day or it is night. It is not night. Therefore it is day.\ne) Either Socrates is in Athens or he is in Megara. He is in Athens. Therefore he is not in Megara.",
+      "answer": "a) First: if the first, then the second; the first; therefore the second (modus ponens). b) Second: if the first, then the second; not the second; therefore not the first (modus tollens). c) Third: not both the first and the second; the first; therefore not the second. d) Fifth: either the first or the second; not the second; therefore the first (Diogenes's own example). e) Fourth: either the first or the second; the first; therefore not the second. It is valid only because Stoic disjunction is exclusive, so that exactly one disjunct is true."
     },
     {
-      "title": "Exercise 11.2 — Chain Argument",
-      "body": "Construct a valid chain argument using two indemonstrables in sequence. Use the following premises:\nP1: If something is not up to us, it is an indifferent.\nP2: Death is not up to us.\nP3: If something is an indifferent, it is nothing to fear.\nChain the indemonstrables to reach the conclusion: 'Death is nothing to fear.'\nLabel each step with the indemonstrable used.",
-      "answer": "Step 1 — 1st indemonstrable (modus ponens):\n\nIf something is not up to us, it is an indifferent. [P1]\n\nDeath is not up to us. [P2]\n\nTherefore: Death is an indifferent. [Intermediate conclusion]\n\nStep 2 — 1st indemonstrable again:\n\nIf something is an indifferent, it is nothing to fear. [P3]\n\nDeath is an indifferent. [From step 1]\n\nTherefore: Death is nothing to fear. [Final conclusion]\n\nThis is a valid hypothetical syllogism — two chained modus ponens inferences. The Stoics called this kind of chaining 'analysis' (see Session 12)."
+      "title": "Exercise 11.2: Analyse a chain",
+      "body": "Reduce this argument to indemonstrables, naming each step and its intermediate conclusion:\nP1: If something is not up to us, it is neither good nor bad.\nP2: If something is neither good nor bad, it is nothing to fear.\nP3: Death is not up to us.\nC: Death is nothing to fear.",
+      "answer": "Step 1, first indemonstrable: from P1 and P3, death is neither good nor bad. Step 2, first indemonstrable again: from P2 and the result of step 1, death is nothing to fear. Two applications of the first form carry the argument, joined by the intermediate conclusion. The argument is valid; whether it is sound depends on whether P1 and P2 are true, which is an ethical question, not a logical one."
     },
     {
-      "title": "Exercise 11.3 — Invalid Forms",
-      "body": "Identify the fallacy in each of the following arguments — are they affirming the consequent, denying the antecedent, or another error?\na) If it is raining, the ground is wet. The ground is wet. Therefore it is raining.\nb) If Cato is a Sage, Cato is virtuous. Cato is not a Sage. Therefore Cato is not virtuous.\nc) Either wisdom is a virtue or courage is a virtue. Wisdom is a virtue. Therefore courage is not a virtue. (Consider: is this valid under exclusive disjunction?)",
-      "answer": "a) Affirming the consequent — not a valid form. The ground can be wet for other reasons (sprinkler, flooding). Not the 2nd indemonstrable. b) Denying the antecedent — not valid. Cato could be virtuous without being a full Sage (as a prokopton, one making progress). c) This IS the 4th indemonstrable — valid under exclusive disjunction: Either P or Q; P; therefore not-Q. BUT — the exclusive disjunction is false here: both wisdom AND courage can be virtues simultaneously. The argument form is valid; the major premise is false. The argument is valid but not sound."
+      "title": "Exercise 11.3: Valid, invalid, or valid but not syllogistic",
+      "body": "Classify each argument using Diogenes's categories (inconclusive; not syllogistic though it looks it; conclusive but not syllogistic; syllogistic).\na) If it is day, it is light. It is day. Therefore Dion walks.\nb) If Dion is a horse, he is an animal. Dion is not a horse. Therefore he is not an animal.\nc) The statement that it is both day and night is false. It is day. Therefore it is not night.\nd) If it is raining, the ground is wet. The ground is wet. Therefore it is raining.",
+      "answer": "a) Inconclusive: Diogenes's own example. The denial of the conclusion (Dion does not walk) is compatible with the premisses. b) Looks syllogistic but is not cogent proof: Diogenes's example. It denies the antecedent; Dion could be a dog. c) Conclusive but not syllogistic: also Diogenes's example. It follows, but its first premiss asserts that a statement is false instead of denying a conjunction, so it is not in the form of the third indemonstrable. Mates takes this as evidence the Stoics distinguished negation from the assertion of falsehood. d) Invalid: it affirms the consequent. The ground may be wet for another reason, so the premisses do not conflict with the denial of the conclusion."
     },
     {
-      "title": "Exercise 11.4 — Formal Logic",
-      "body": "The 4th indemonstrable is unique to exclusive disjunction. Show why it fails under inclusive disjunction:\nInclusive 'or' form: P or Q (or both). P. Therefore not-Q.\nConstruct a counterexample — a case where P or Q (inclusive) and P are both true, but Q is also true.",
-      "answer": "Counterexample: 'Either it is warm or it is sunny (or both). It is warm. Therefore it is not sunny.' — False: it can be both warm AND sunny simultaneously. Under inclusive disjunction, affirming one disjunct does not eliminate the other. This is exactly why the Stoics used exclusive disjunction for the 4th and 5th indemonstrables: their logical system requires that exactly one disjunct holds. If both can be true, the 4th indemonstrable does not go through. This shows that the choice between inclusive and exclusive disjunction is not merely terminological — it determines which argument forms are valid."
+      "title": "Exercise 11.4: Exclusive or inclusive",
+      "body": "Diogenes says the Stoic disjunctive connective guarantees that one or other of the alternatives is false.\n(a) Show with an example that the fourth indemonstrable fails if or is read inclusively (at least one).\n(b) Is the fifth indemonstrable valid on the inclusive reading? Explain.\n(c) Rewrite your example from (a) so that it becomes valid using the third indemonstrable instead.",
+      "answer": "(a) Either it is warm or it is sunny; it is warm; therefore it is not sunny. On the inclusive reading both can be true, so the premisses are compatible with the denial of the conclusion: invalid. (b) Yes. If at least one disjunct is true and one is false, the other must be true; the fifth needs only that at least one holds. (c) It is not the case that it is both warm and sunny; it is warm; therefore it is not sunny. This is the third form, and it is valid, though its major premiss is now a different (and here probably false) claim about the weather."
     }
   ],
   "quiz": [
     {
-      "question": "The word 'anapodeiktos' means:",
+      "question": "According to Diogenes Laërtius, the indemonstrables are so called because:",
       "options": [
-        "A) Provable by demonstration",
-        "B) Unprovable and therefore uncertain",
-        "C) Not requiring demonstration — immediately valid",
-        "D) Demonstrable only by the Sage"
-      ],
-      "correct": "C"
-    },
-    {
-      "question": "The 1st indemonstrable corresponds to the modern inference rule:",
-      "options": [
-        "A) Modus tollens",
-        "B) Disjunctive syllogism",
-        "C) Modus ponens",
-        "D) Conjunction elimination"
-      ],
-      "correct": "C"
-    },
-    {
-      "question": "The 2nd indemonstrable has the form:",
-      "options": [
-        "A) If P then Q; not-Q; therefore not-P",
-        "B) If P then Q; P; therefore Q",
-        "C) Either P or Q; not-P; therefore Q",
-        "D) Not both P and Q; P; therefore not-Q"
-      ],
-      "correct": "A"
-    },
-    {
-      "question": "Why does the 4th indemonstrable only work under exclusive disjunction?",
-      "options": [
-        "A) Because affirming one disjunct eliminates the other only if they cannot both be true",
-        "B) Because inclusive disjunction is not a Stoic concept",
-        "C) Because the 4th requires both disjuncts to be false",
-        "D) Because the Stoics defined 'or' to always mean 'and'"
-      ],
-      "correct": "A"
-    },
-    {
-      "question": "The 5th indemonstrable begins with:",
-      "options": [
-        "A) A conditional",
-        "B) A negated conjunction",
-        "C) A disjunction",
-        "D) A negated conditional"
-      ],
-      "correct": "C"
-    },
-    {
-      "question": "The distinction between a 'valid' and a 'sound' argument is:",
-      "options": [
-        "A) Valid arguments are true; sound arguments are formally correct",
-        "B) Valid means the form preserves truth; sound means valid AND premises are actually true",
-        "C) Sound arguments use only indemonstrables; valid arguments may use other forms",
-        "D) There is no Stoic distinction between validity and soundness"
+        "A) No one has yet found a proof of them",
+        "B) They do not need demonstration and are employed in the construction of every argument",
+        "C) Only the Sage can demonstrate them",
+        "D) They are probable rather than certain"
       ],
       "correct": "B"
     },
     {
-      "question": "Affirming the consequent — 'If P then Q; Q; therefore P' — is:",
+      "question": "In the Stoic mood 'If the first, then the second; but the first; therefore the second', the first and the second stand for:",
       "options": [
-        "A) The 1st indemonstrable",
-        "B) The 5th indemonstrable under inclusive disjunction",
-        "C) Valid only if P and Q are both true",
-        "D) A formal fallacy — not a valid argument form"
+        "A) Terms, such as man and mortal",
+        "B) The major and minor premisses",
+        "C) Whole propositions, such as it is day",
+        "D) The first and second speakers in a debate"
       ],
-      "correct": "D"
+      "correct": "C"
     },
     {
-      "question": "In Stoic terminology, the major premise of an argument is called the:",
+      "question": "The second indemonstrable has the form:",
       "options": [
-        "A) Epilogos",
-        "B) Proslēpsis",
-        "C) Anapodeiktos",
-        "D) Hēgoumenon"
+        "A) If the first, then the second; not the second; therefore not the first",
+        "B) If the first, then the second; the first; therefore the second",
+        "C) Either the first or the second; not the first; therefore the second",
+        "D) Not both the first and the second; the first; therefore not the second"
       ],
-      "correct": "D"
+      "correct": "A"
     },
     {
-      "question": "The claim that all valid Stoic arguments reduce to combinations of the five indemonstrables anticipates:",
+      "question": "Diogenes's example 'It is not the case that Plato is both dead and alive; but he is dead, therefore Plato is not alive' illustrates the:",
       "options": [
-        "A) Aristotle's syllogistic",
-        "B) Kant's transcendental deduction",
-        "C) Frege's predicate calculus",
-        "D) Modern natural deduction and proof-reduction in proof theory"
+        "A) First indemonstrable",
+        "B) Second indemonstrable",
+        "C) Third indemonstrable",
+        "D) Fifth indemonstrable"
       ],
-      "correct": "D"
+      "correct": "C"
     },
     {
-      "question": "If I argue: 'Either Epictetus is free or Epictetus is enslaved. Epictetus is enslaved. Therefore Epictetus is not free' — which indemonstrable am I using?",
+      "question": "Why does the fourth indemonstrable require exclusive disjunction?",
       "options": [
-        "A) 1st (modus ponens)",
-        "B) 4th (disjunction: affirm one, deny the other)",
-        "C) 3rd (from a negated conjunction)",
-        "D) 5th (disjunction: deny one, affirm the other)"
+        "A) Affirming one disjunct rules out the other only if they cannot both be true",
+        "B) Inclusive disjunction was unknown in antiquity",
+        "C) The fourth form requires both disjuncts to be false",
+        "D) Because the Stoics defined or to mean and"
+      ],
+      "correct": "A"
+    },
+    {
+      "question": "Which indemonstrable remains valid even if or is read inclusively?",
+      "options": [
+        "A) The fourth",
+        "B) The fifth",
+        "C) Neither",
+        "D) Both"
+      ],
+      "correct": "B"
+    },
+    {
+      "question": "In Diogenes's account, an argument is inconclusive when:",
+      "options": [
+        "A) Its premisses are false",
+        "B) It has more than two premisses",
+        "C) The contradictory of the conclusion is not incompatible with the premisses taken together",
+        "D) It uses a disjunction"
+      ],
+      "correct": "C"
+    },
+    {
+      "question": "Diogenes's example 'If Dion is a horse, he is an animal; but Dion is not a horse, therefore he is not an animal' is classed as:",
+      "options": [
+        "A) The second indemonstrable",
+        "B) An argument that resembles a syllogism but is not cogent proof",
+        "C) Conclusive but not syllogistic",
+        "D) A true argument"
+      ],
+      "correct": "B"
+    },
+    {
+      "question": "On Diogenes's definition, a syllogistic argument is one that:",
+      "options": [
+        "A) Relates three terms, as in Aristotle",
+        "B) Has only true premisses",
+        "C) Is one of the indemonstrables or reducible to them",
+        "D) Was approved by Chrysippus"
+      ],
+      "correct": "C"
+    },
+    {
+      "question": "Which statement about the number of indemonstrables is supported by our sources?",
+      "options": [
+        "A) All ancient authorities agreed on five",
+        "B) Authorities differed; Chrysippus made them five, and Cicero lists a sixth and seventh",
+        "C) Zeno made them seven and Chrysippus reduced them to three",
+        "D) The Stoics never counted them"
       ],
       "correct": "B"
     }
