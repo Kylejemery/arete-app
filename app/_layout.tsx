@@ -16,6 +16,7 @@ import { ActivityIndicator, AppState, Platform, View } from 'react-native';
 import { seedFromNotification, seedMissedCounselorLines } from '@/lib/counselorLines';
 import { logEvent } from '@/lib/events';
 import { fetchUpdateInBackground } from '@/lib/otaUpdates';
+import { startAppleIap } from '@/lib/appleIap';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
 // Normally started by index.ts before anything else loads; this is a
@@ -242,6 +243,16 @@ export default function RootLayout() {
     dispatchSetupForUser.current = session.user.id;
     setupDispatchNotifications(session).catch(() => {});
   }, [session]);
+
+  // App Store purchases: listen for transactions from launch, once signed in,
+  // so a purchase interrupted by a crash or lost signal, a renewal, or an Ask
+  // to Buy approval is verified and unlocks Premium the next time the app
+  // opens (lib/appleIap.ios.ts). A no-op on builds without the module.
+  const signedInUserId = session?.user?.id ?? null;
+  useEffect(() => {
+    if (Platform.OS !== 'ios' || !signedInUserId) return;
+    startAppleIap().catch(() => {});
+  }, [signedInUserId]);
 
   // Render errors below are caught and logged by ErrorBoundary; a try/catch
   // here never saw them, because JSX is rendered after this function returns.

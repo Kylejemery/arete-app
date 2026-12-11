@@ -6,8 +6,9 @@ import { WebView, type WebViewMessageEvent, type WebViewNavigation } from 'react
 import type { ShouldStartLoadRequest } from 'react-native-webview/lib/WebViewTypes';
 import { ACADEMY_ORIGIN, getAcademyPlace, placeFromUrl, saveAcademyPlace } from '@/lib/academyResume';
 import { paywallRoute } from '@/lib/paywall';
-import { refreshTier, useSubscription } from '@/lib/useSubscription';
-import { openWebSignedInExternal, signedInUrl } from '@/lib/webHandoff';
+import { useSubscription } from '@/lib/useSubscription';
+import { signedInUrl } from '@/lib/webHandoff';
+import { openManageSubscription } from '@/lib/manageSubscription';
 
 // Tells the Academy it is inside the app (academy/web/src/lib/inApp.ts reads
 // it). Keep the two identical.
@@ -67,12 +68,12 @@ export default function AcademyScreen() {
     }, [askedPath]);
 
     // Free members see the app's paywall; paid members manage their plan the
-    // way Settings does, on the web.
+    // way Settings does: the App Store for an App Store plan, else the web.
     const openSubscription = useCallback(() => {
         if (tier === 'free') {
             router.push(paywallRoute('academy_upgrade'));
         } else {
-            openWebSignedInExternal('/upgrade').finally(() => { refreshTier(); });
+            openManageSubscription();
         }
     }, [router, tier]);
 

@@ -1,5 +1,8 @@
 import { useAgeStatus } from '../hooks/useAgeStatus';
 import {
+  ActivityIndicator,
+  Alert,
+  Linking,
   ScrollView,
   StyleSheet,
   Text,
@@ -15,10 +18,18 @@ import { supabase } from '@/lib/supabase';
 import { getSubscriptionTier } from '@/lib/db';
 import { logEvent } from '@/lib/events';
 import { isPaywallSource } from '@/lib/paywall';
-import { headerCopyForSource, LIMIT_SOURCES, PREMIUM_BENEFITS, trialCopy } from '@/lib/paywallCopy';
+import { appleTrialCopy, headerCopyForSource, LIMIT_SOURCES, PREMIUM_BENEFITS, trialCopy } from '@/lib/paywallCopy';
 import { useFreeWeek } from '@/lib/freeWeek';
 import { refreshTier } from '@/lib/useSubscription';
 import { openWebSignedInExternal } from '@/lib/webHandoff';
+import {
+  buyAppleSubscription,
+  getApplePrices,
+  isAppleIapAvailable,
+  restoreAppleSubscriptions,
+  type ApplePlanKey,
+  type AppleProductPrice,
+} from '@/lib/appleIap';
 
 // External-purchase links are permitted without an entitlement ONLY on the US
 // storefront (App Review Guideline 3.1.1a). Elsewhere (incl. EU/DMA terms)
@@ -27,15 +38,19 @@ import { openWebSignedInExternal } from '@/lib/webHandoff';
 // purchase path (the Netflix model). Web-purchased plans still unlock the app.
 const IS_US_STOREFRONT = (getLocales()[0]?.regionCode ?? 'US') === 'US';
 
-// ─── Web checkout, not IAP ────────────────────────────────────────────────────
-// Subscriptions are purchased on the web (Stripe) and unlock the app through
-// Supabase: the Stripe webhook writes profiles.tier, and useSubscription
-// re-reads it when the app foregrounds — so returning from Safari after
-// paying updates entitlement automatically. There is deliberately no IAP in
-// this app; do not reintroduce react-native-purchases-ui (it broke the New
-// Architecture build in May 2026). External-purchase links are permitted on
-// the US storefront post Epic v. Apple — re-check the current App Review
-// Guidelines at each submission.
+// ─── App Store purchase first, web checkout beside it ────────────────────────
+// App Review rejected 1.4.6 twice under Guideline 3.1.1 (Dec 10 and 11, 2026):
+// paid content the app unlocks must also be for sale in the app through
+// In-App Purchase. On iOS the plans are App Store auto-renewable
+// subscriptions (lib/appleIap.ios.ts, StoreKit 2 through expo-iap; not
+// react-native-purchases-ui, which broke the New Architecture build in May
+// 2026). The server verifies each purchase and writes the same profiles.tier
+// the Stripe webhook writes, so both unlock the same Premium.
+//
+// On the US storefront the web checkout stays as a second way to pay, opened
+// in Safari (external purchase links are permitted there post Epic v. Apple;
+// re-check the App Review Guidelines at each submission). Web-purchased plans
+// unlock the app everywhere.
 
 const UPGRADE_PATH = '/upgrade';
 
@@ -88,6 +103,11 @@ const PLAN_DISPLAY: PlanDisplay[] = [
   },
 ];
 
+// The subscription disclosure Apple requires beside an auto-renewable
+// subscription (Guideline 3.1.2): Arete has no EULA of its own, so the
+// Terms of Use link is Apple's standard licence.
+const APPLE_STANDARD_EULA = 'https://www.apple.com/legal/internet-services/itunes/dev/stdeula/';
+
 const FEATURES = [
   { label: 'Messages/day',     free: '10',       arete: '50',     pro: 'Unlimited' },
   { label: 'Counselors',       free: '3',        arete: '23',     pro: '23' },
@@ -126,6 +146,34 @@ export default function PaywallScreen() {
   // The plan the checkout button buys. Annual starts selected, as the best
   // value; tapping a card selects it.
   const [selectedPlan, setSelectedPlan] = useState<string>('premium_yearly');
+
+  // App Store plans, priced in the member's own currency. Null while they
+  // load; empty when the App Store has none (a build without the module, or
+  // products not yet live), and then the paywall falls back to the web.
+  const iapAvailable = isAppleIapAvailable();
+  const [applePrices, setApplePrices] = useState<AppleProductPrice[] | null>(iapAvailable ? null : []);
+  const [busy, setBusy] = useState<'buy' | 'restore' | null>(null);
+  useEffect(() => {
+    if (!iapAvailable) return;
+    let cancelled = false;
+    getApplePrices().then(prices => {
+      if (cancelled) return;
+      setApplePrices(prices);
+      // If the preselected plan is not on sale in the App Store, select the
+      // first one that is.
+      setSelectedPlan(current =>
+        prices.length > 0 && !prices.some(p => p.plan === current) ? prices[0].plan : current);
+    });
+    return () => { cancelled = true; };
+  }, [iapAvailable]);
+  const appleMode = iapAvailable && (applePrices === null || applePrices.length > 0);
+  const priceFor = (plan: string) => applePrices?.find(p => p.plan === plan) ?? null;
+  // Only plans the App Store actually sells are offered for App Store purchase.
+  const visiblePlans = appleMode && applePrices
+    ? PLAN_DISPLAY.filter(p => priceFor(p.identifier))
+    : PLAN_DISPLAY;
+  const introOffer = applePrices?.find(p => p.plan === selectedPlan)?.introOffer ?? null;
+  const appleCopy = appleTrialCopy(freeWeek.state, freeWeek.endsAt, introOffer);
 
   // Funnel telemetry: one row per view, labeled with what triggered it, so we
   // can see which gate actually converts. Fire-and-forget; never blocks UI.
@@ -180,6 +228,113 @@ export default function PaywallScreen() {
     }
   };
 
+  const renderPlanCard = (plan: PlanDisplay, price: string) => (
+    <TouchableOpacity
+      key={plan.identifier}
+      style={[styles.planCard, selectedPlan === plan.identifier && styles.planCardHighlighted]}
+      onPress={() => setSelectedPlan(plan.identifier)}
+      activeOpacity={0.8}
+      accessibilityRole="radio"
+      accessibilityState={{ selected: selectedPlan === plan.identifier }}
+    >
+      {plan.badge && (
+        <View style={styles.badge}>
+          <Text style={styles.badgeText}>{plan.badge}</Text>
+        </View>
+      )}
+
+      <View style={styles.planRow}>
+        <View style={styles.planInfo}>
+          <Text style={styles.planLabel}>{plan.label}</Text>
+          <Text style={styles.planDescription}>{plan.description}</Text>
+        </View>
+
+        <View style={styles.planPriceBlock}>
+          <Text style={styles.planPrice}>{price}</Text>
+          <Text style={styles.planPeriod}>{plan.period}</Text>
+        </View>
+      </View>
+    </TouchableOpacity>
+  );
+
+  // Title, length and price of the plan being bought, for the disclosure.
+  const selectedPlanLegal = () => {
+    const plan = PLAN_DISPLAY.find(p => p.identifier === selectedPlan);
+    const price = priceFor(selectedPlan)?.displayPrice;
+    if (!plan || !price) return '';
+    const length = plan.period === '/yr' ? 'year' : 'month';
+    return `${plan.label} is an auto-renewing subscription of one ${length} for ${price} per ${length}.`;
+  };
+
+  // After Premium unlocks: back to wherever the paywall was opened from (a
+  // limit resumes its conversation with the unsent message in the composer).
+  const leaveUnlocked = (tier: string) => {
+    Alert.alert(
+      tier === 'pro' ? 'Welcome to Arete Pro' : 'Welcome to Arete Premium',
+      'Your whole Cabinet is open to you.',
+      [{ text: 'Continue', onPress: () => { if (router.canGoBack()) router.back(); } }],
+    );
+  };
+
+  const buyInApp = async (plan: string) => {
+    if (busy) return;
+    logEvent('paywall_plan_tapped', { plan, source, surface: 'mobile_paywall_iap' });
+    logEvent('apple_purchase_started', { plan, source });
+    setBusy('buy');
+    try {
+      const outcome = await buyAppleSubscription(plan as ApplePlanKey);
+      switch (outcome.kind) {
+        case 'unlocked':
+          leaveUnlocked(outcome.tier);
+          break;
+        case 'cancelled':
+          logEvent('apple_purchase_cancelled', { plan, source });
+          break;
+        case 'pending':
+          Alert.alert('Waiting for approval', 'The App Store is waiting for this purchase to be approved. Premium unlocks as soon as it is.');
+          break;
+        case 'linked_to_other_account':
+          Alert.alert('Already in use', 'This Apple ID’s Arete subscription belongs to a different Arete account. Sign in to that account to use it.');
+          break;
+        case 'unavailable':
+          Alert.alert('Not available', 'App Store purchases are not available on this device right now.');
+          break;
+        case 'error':
+          Alert.alert('Purchase not finished', outcome.message);
+          break;
+      }
+    } finally {
+      setBusy(null);
+    }
+  };
+
+  const restoreInApp = async () => {
+    if (busy) return;
+    setBusy('restore');
+    try {
+      const outcome = await restoreAppleSubscriptions();
+      switch (outcome.kind) {
+        case 'restored':
+          leaveUnlocked(outcome.tier);
+          break;
+        case 'nothing_to_restore':
+          Alert.alert('Nothing to restore', 'There is no active Arete subscription on this Apple ID. If you subscribed on the web, sign in with that account and Premium unlocks by itself.');
+          break;
+        case 'linked_to_other_account':
+          Alert.alert('Already in use', 'This Apple ID’s Arete subscription belongs to a different Arete account. Sign in to that account to use it.');
+          break;
+        case 'unavailable':
+          Alert.alert('Not available', 'App Store purchases are not available on this device right now.');
+          break;
+        case 'error':
+          Alert.alert('Restore not finished', outcome.message);
+          break;
+      }
+    } finally {
+      setBusy(null);
+    }
+  };
+
   // Run B, Part B5: teens never see a paywall or upgrade prompt. Any gate
   // that routes here gets a neutral screen with no plans and no Premium.
   if (isTeen) {
@@ -209,6 +364,9 @@ export default function PaywallScreen() {
         contentContainerStyle={[styles.scrollContent, { paddingBottom: insets.bottom + 24 }]}
         showsVerticalScrollIndicator={false}
       >
+        {/* One readable column: full width on a phone, centred on an iPad
+            (App Review tests on iPad Air). */}
+        <View style={styles.column}>
         {/* Header — tailored to the tease that brought the user here */}
         <View style={styles.header}>
           <Text style={styles.eyebrow}>Arete</Text>
@@ -219,8 +377,10 @@ export default function PaywallScreen() {
             {headerCopy?.subtitle ??
               'More counselors. More conversations.\nThe discipline to actually use them.'}
           </Text>
-          {IS_US_STOREFRONT && trial.line && (
-            <Text style={styles.trialLine}>{trial.line}</Text>
+          {appleMode ? (
+            appleCopy.line && <Text style={styles.trialLine}>{appleCopy.line}</Text>
+          ) : (
+            IS_US_STOREFRONT && trial.line && <Text style={styles.trialLine}>{trial.line}</Text>
           )}
         </View>
 
@@ -252,43 +412,70 @@ export default function PaywallScreen() {
           ))}
         </View>
 
-        {/* Plan cards — informational; purchase happens on the web */}
-        {!IS_US_STOREFRONT ? (
+        {/* Plans. On iOS they are App Store subscriptions; elsewhere, and on
+            the US storefront as a second way to pay, the web checkout. */}
+        {appleMode ? (
+          applePrices === null ? (
+            <ActivityIndicator color={GOLD} style={{ marginVertical: 28 }} />
+          ) : (
+          <>
+          <View style={styles.plansContainer}>
+            {visiblePlans.map(plan => renderPlanCard(plan, priceFor(plan.identifier)?.displayPrice ?? plan.price))}
+          </View>
+
+          <TouchableOpacity
+            style={[styles.subscribeButton, busy && styles.subscribeButtonBusy]}
+            onPress={() => buyInApp(selectedPlan)}
+            activeOpacity={0.85}
+            disabled={!!busy}
+            accessibilityRole="button"
+          >
+            {busy === 'buy'
+              ? <ActivityIndicator color={NAVY} />
+              : <Text style={styles.subscribeButtonText}>{appleCopy.cta}</Text>}
+          </TouchableOpacity>
+
+          <Text style={styles.syncNote}>{appleCopy.note}</Text>
+
+          <TouchableOpacity onPress={restoreInApp} disabled={!!busy} style={styles.restoreButton} accessibilityRole="button">
+            {busy === 'restore'
+              ? <ActivityIndicator color={MUTED} />
+              : <Text style={styles.restoreText}>Restore Purchases</Text>}
+          </TouchableOpacity>
+
+          {IS_US_STOREFRONT && (
+            <TouchableOpacity onPress={() => openWebCheckout(selectedPlan)} disabled={!!busy} style={styles.webLink} accessibilityRole="link">
+              <Text style={styles.webLinkText}>Or subscribe on the web at pursuearete.com</Text>
+            </TouchableOpacity>
+          )}
+
+          <Text style={styles.legal}>
+            {selectedPlanLegal()}
+            {' '}Payment is charged to your Apple Account when you confirm the purchase. The
+            subscription renews automatically unless it is cancelled at least 24 hours before the
+            end of the current period, and the renewal is charged in the 24 hours before then.
+            Manage or cancel it in your App Store account settings.
+          </Text>
+          <View style={styles.legalLinks}>
+            <Text style={styles.legalLink} onPress={() => Linking.openURL(APPLE_STANDARD_EULA)} accessibilityRole="link">
+              Terms of Use
+            </Text>
+            <Text style={styles.legal}>  ·  </Text>
+            <Text style={styles.legalLink} onPress={() => router.push('/privacy' as any)} accessibilityRole="link">
+              Privacy Policy
+            </Text>
+          </View>
+          </>
+          )
+        ) : !IS_US_STOREFRONT ? (
           <Text style={styles.syncNote}>
-            In-app upgrades aren&apos;t available in your region. If your Arete account
+            In-app upgrades aren&apos;t available on this device right now. If your Arete account
             has an active plan, Premium unlocks here automatically.
           </Text>
         ) : (
         <>
         <View style={styles.plansContainer}>
-          {PLAN_DISPLAY.map(plan => (
-            <TouchableOpacity
-              key={plan.identifier}
-              style={[styles.planCard, selectedPlan === plan.identifier && styles.planCardHighlighted]}
-              onPress={() => setSelectedPlan(plan.identifier)}
-              activeOpacity={0.8}
-              accessibilityRole="radio"
-              accessibilityState={{ selected: selectedPlan === plan.identifier }}
-            >
-              {plan.badge && (
-                <View style={styles.badge}>
-                  <Text style={styles.badgeText}>{plan.badge}</Text>
-                </View>
-              )}
-
-              <View style={styles.planRow}>
-                <View style={styles.planInfo}>
-                  <Text style={styles.planLabel}>{plan.label}</Text>
-                  <Text style={styles.planDescription}>{plan.description}</Text>
-                </View>
-
-                <View style={styles.planPriceBlock}>
-                  <Text style={styles.planPrice}>{plan.price}</Text>
-                  <Text style={styles.planPeriod}>{plan.period}</Text>
-                </View>
-              </View>
-            </TouchableOpacity>
-          ))}
+          {PLAN_DISPLAY.map(plan => renderPlanCard(plan, plan.price))}
         </View>
 
         {/* CTA: opens the web checkout for the selected plan */}
@@ -306,6 +493,7 @@ export default function PaywallScreen() {
         </Text>
         </>
         )}
+        </View>
       </ScrollView>
     </View>
   );
@@ -340,6 +528,11 @@ const styles = StyleSheet.create({
   scrollContent: {
     paddingHorizontal: 20,
     paddingTop: 20,
+  },
+  column: {
+    width: '100%',
+    maxWidth: 560,
+    alignSelf: 'center',
   },
 
   // Header
@@ -517,6 +710,39 @@ const styles = StyleSheet.create({
     paddingVertical: 16,
     alignItems: 'center',
     marginBottom: 14,
+  },
+  subscribeButtonBusy: {
+    opacity: 0.7,
+  },
+  restoreButton: {
+    alignItems: 'center',
+    paddingVertical: 10,
+    marginBottom: 6,
+  },
+  restoreText: {
+    color: TEXT,
+    fontSize: 14,
+    fontWeight: '600',
+  },
+  webLink: {
+    alignItems: 'center',
+    paddingVertical: 8,
+    marginBottom: 14,
+  },
+  webLinkText: {
+    color: MUTED,
+    fontSize: 13,
+    textDecorationLine: 'underline',
+  },
+  legalLinks: {
+    flexDirection: 'row',
+    justifyContent: 'center',
+    marginTop: 8,
+  },
+  legalLink: {
+    color: MUTED,
+    fontSize: 11,
+    textDecorationLine: 'underline',
   },
   subscribeButtonText: {
     color: NAVY,

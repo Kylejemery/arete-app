@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import Stripe from 'stripe'
 import { getStripe } from '@/lib/stripe'
 import { createSupabaseAdminClient, requireEnv } from '@/lib/supabaseServer'
+import { recomputeProfileEntitlement } from '@/lib/appleIap'
 
 // Signature verification needs the raw body; in the App Router the body is
 // only parsed when you ask for it, so req.text() below is the raw payload.
@@ -286,22 +287,11 @@ async function syncStripeSubscription(
     if (error) throw error
   } else if (REVOKE_STATUSES.includes(status)) {
     // billing_source guard: a lapsed Stripe subscription must never clobber
-    // an Apple or manually-granted tier — only downgrade when no such row exists
-    const { data: otherSource, error: guardError } = await admin
-      .from('subscriptions')
-      .select('id')
-      .eq('user_id', userId)
-      .in('billing_source', ['apple', 'manual'])
-      .limit(1)
-      .maybeSingle()
-    if (guardError) throw guardError
-
-    if (!otherSource) {
-      const { error } = await admin
-        .from('profiles')
-        .update({ tier: 'free', is_premium: false, updated_at: new Date().toISOString() })
-        .eq('id', userId)
-      if (error) throw error
-    }
+    // an App Store subscription or a manual grant that still entitles. Since
+    // App Store purchases landed (lib/appleIap.ts) an Apple row can be
+    // expired, so the guard asks whether anything else still entitles rather
+    // than whether any other row exists; recomputeProfileEntitlement applies
+    // the same rule as subscription_is_entitling() and keeps the best tier.
+    await recomputeProfileEntitlement(admin, userId)
   }
 }
