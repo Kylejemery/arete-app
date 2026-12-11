@@ -1,0 +1,469 @@
+{
+  "course": "phil-705",
+  "session_id": 5,
+  "title": "Impressions II: The Cognitive Impression",
+  "generated_at": "2026-12-11T21:26:11.918Z",
+  "model": "claude",
+  "models_used": [
+    "claude"
+  ],
+  "effort": null,
+  "method": "Written in a Claude thread from rag_corpus searches, no API run. Every quotation was checked against the stored passage by SQL.",
+  "sql_checked_at": "2026-12-11: 67 quotations and 20 cited passages checked against rag_corpus, 0 failed",
+  "status": "accepted",
+  "problems": [],
+  "stats": {
+    "briefingWords": 533,
+    "sessionWords": 3381,
+    "parts": 4,
+    "distinctCites": 20
+  },
+  "usage": {},
+  "cost_usd": 0,
+  "briefing": [
+    {
+      "text": "Session 4 described what an impression is: a change in the ruling part of the soul, caused by an object and revealing it. This session asks the harder question. Some impressions are true and some are false, and the Stoics conceded as much. If that is so, how does anyone ever know anything? The Stoic answer is a special class of impression, the one Hicks translates as the apprehending presentation and most scholars call the cognitive impression. Diogenes reports that the school made it the test: \"The standard of truth they declare to be the apprehending presentation, i.e. that which comes from a real object.\"",
+      "cites": [
+        "da846961-db46-44ee-bbcb-9dbcbf74d196"
+      ]
+    },
+    {
+      "text": "The definition looks simple and is not. It has three clauses, and the third was added under pressure. Cicero's dialogue tells the story as a sequence of questions between Zeno and Arcesilas, the head of Plato's Academy, ending with a sentence that sums up two centuries of philosophy: \"And this is the one subject of controversy which has lasted to this day.\" The Academics did not deny that we have impressions or that many of them are true. They denied that any true impression carries a mark that no false impression could carry. Without such a mark, they argued, the wise man must suspend assent to everything.",
+      "cites": [
+        "8b29936f-f4b7-4529-a72d-d1e409d73004",
+        "8bfc73f8-03a5-4cb1-8d52-09a5d1220e4a"
+      ]
+    },
+    {
+      "text": "The cognitive impression is the hinge of the whole system. Stoic ethics asks the wise man never to hold an opinion, and opinion in Cicero's report is assent that is \"weak, and compatible with what was false or unknown.\" If there are no cognitive impressions, then every assent is opinion, and the Stoic sage becomes impossible by definition. The Stoic who wants to live by knowledge needs this doctrine to be true. That is why the debate with the Academy lasted so long, and why Zeller says that, at the end of it, \"practical needs are appealed to.\"",
+      "cites": [
+        "862c6685-81ae-411d-bb06-e646d001db5d",
+        "c3c3686a-5908-4bea-8826-f3b77618010e"
+      ]
+    },
+    {
+      "text": "Watch three things. First, Zeno's hand: the open palm, the half closed fingers, the fist and the fist gripped by the other hand. Cicero preserves the gesture, and Zeller reads it as a scale of degrees of conviction, which matters for how the criterion was supposed to work. Second, the third clause of the definition, which says the impression is of a kind that could not come from what is not. Notice that this clause is about the impression and not about the person, and ask whether anyone could ever check it from the inside. Third, the twins. The Academics used look-alikes to argue that no impression is self-certifying, and the Stoic reply in Cicero has two parts: a claim about nature and a claim about practice. Keep them separate.",
+      "cites": [
+        "4efe45f7-9f29-4a94-94c1-6c2cbc23bc22",
+        "c3c3686a-5908-4bea-8826-f3b77618010e",
+        "a8d4fb15-aace-473a-b02c-ed1f8385a33e",
+        "c7db47ee-0d2b-4062-a165-847c20838961"
+      ]
+    },
+    {
+      "text": "Think of a time when you were sure you recognized someone across a street or a room and were wrong. Write down what made you sure. Then write down what would have had to be different about the impression for the mistake to be impossible. Bring both to the seminar. We will test them against the Stoic rule that Cicero puts in the mouth of Lucullus: \"For I have laid it down as a rule, to consider all perceptions true which are of such a character as those which are false cannot be.\"",
+      "cites": [
+        "9717195a-77c1-4f34-be7f-b847a458476c"
+      ]
+    }
+  ],
+  "briefing_fields": [
+    "problem",
+    "problem",
+    "whyItMatters",
+    "whatToWatchFor",
+    "yourTask"
+  ],
+  "parts": [
+    {
+      "title": "Zeno's Hand",
+      "paragraphs": [
+        {
+          "text": "Cicero preserves one of the most vivid scenes in ancient philosophy. Zeno is teaching, and instead of defining his terms he acts them out with his hand. \"And Zeno professed to illustrate this by a piece of action; for when he stretched out his fingers, and showed the palm of his hand,\" he said that this was what a perception, or impression, is like. Then he closed his fingers a little and said that assent is like that. \"Afterwards, when he had completely closed his hand, and held forth his fist, that, he said, was comprehension.\" The Greek name, Cicero adds, came from the gesture itself: Zeno \"called it κατάληψις,\" a grasping.",
+          "cites": [
+            "4efe45f7-9f29-4a94-94c1-6c2cbc23bc22"
+          ]
+        },
+        {
+          "text": "The gesture does not stop at the fist. \"But when he brought his left hand against his right, and with it took a firm and tight hold of his fist, knowledge, he said, was of that character; and that was what none but a wise man possessed.\" So there are four stages: the open hand of the impression, the half closed hand of assent, the fist of comprehension and the gripped fist of knowledge. Only the last belongs to the sage alone. Cicero, who is arguing against the Stoics in this passage, at once turns the point into a jibe: if only the wise man knows, and nobody claims to be wise, then nobody knows anything.",
+          "cites": [
+            "4efe45f7-9f29-4a94-94c1-6c2cbc23bc22"
+          ]
+        },
+        {
+          "text": "Zeller takes the scene seriously as doctrine. He describes Zeno \"comparing simple sensation with an extended finger, assent, as being the first activity of the power of judgment, with a closed hand, conception with the fist, and knowledge with one fist firmly grasped by the other.\" Zeller's word conception is his rendering of what Cicero calls comprehension. From the gesture he draws a strong conclusion: \"the whole difference between the four processes is one of degree, and depends on the greater or less strength of conviction, on the mental exertion and tension.\" Hold on to that phrase. If the stages differ by degree, then the mark of a cognitive impression may be a matter of strength, and strength is something the mind feels.",
+          "cites": [
+            "c3c3686a-5908-4bea-8826-f3b77618010e"
+          ]
+        },
+        {
+          "text": "In Book I of the Academica, Varro gives the same doctrine in prose, and his account adds the vocabulary Cicero had to invent for it. Zeno called the impression φαντασία, \"which we may term _perception_,\" and to what is perceived he added \"the assent of the mind, which he considers to be placed in ourselves and voluntary.\" Not every impression earned credit, only \"those which contain some especial character of those things which are seen.\" When such an impression had been received and approved, Zeno called it comprehension, \"resembling those things which are taken up (_prehenduntur_) in the hand.\" The hand image runs through the Latin as well as the Greek.",
+          "cites": [
+            "862c6685-81ae-411d-bb06-e646d001db5d"
+          ]
+        },
+        {
+          "text": "Varro also places comprehension on a map. If it was so firm \"that it could not be eradicated by reason, he called it knowledge; otherwise he called it ignorance: from which also was engendered opinion, which was weak, and compatible with what was false or unknown.\" Comprehension sits between knowledge and ignorance, and Zeno \"reckoned it neither among what was right or what was wrong, but said that it alone deserved to be trusted.\" This is a careful position. Comprehension is not yet virtue, since the ordinary person can have it. But it is the only thing in the mind that is reliable, and everything the sage knows is built out of it.",
+          "cites": [
+            "862c6685-81ae-411d-bb06-e646d001db5d"
+          ]
+        },
+        {
+          "text": "Arnold makes the same distinction between comprehension and science. Ordinary people grasp things, but \"only the wise man can attain to science,\" that is, to knowledge in the strict sense, comprehension that no argument can shake. Diogenes gives the handbook version: knowledge is \"a habit or state which in reception of presentations cannot be shaken by argument.\" Varro explains why the senses deserve credit at all: comprehension by the senses was trustworthy \"Not because it comprehended all that existed in a thing, but because it left out nothing which could affect it.\" A cognitive impression need not be complete. It must be faithful in what it shows.",
+          "cites": [
+            "84f21b88-fc0a-4329-b39f-f3ed1b3e121e",
+            "a8d4fb15-aace-473a-b02c-ed1f8385a33e",
+            "420be6e5-efa9-4e68-96dc-0abc186643c4"
+          ]
+        },
+        {
+          "text": "Then comes the moral edge. Varro says that Zeno banished from virtue and wisdom \"error, and rashness, and ignorance, and opinion, and suspicion, and in a word everything which was inconsistent with a firm and consistent assent.\" The epistemology is already ethics. A rash assent is a fault of character, not only a mistake in reasoning. The next session will take up assent directly, but the point to carry forward is that the Stoic sage never holds an opinion, and that this ideal depends entirely on there being impressions he can safely grasp.",
+          "cites": [
+            "420be6e5-efa9-4e68-96dc-0abc186643c4"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "The Definition and Its Addition",
+      "paragraphs": [
+        {
+          "text": "Diogenes gives the school definition in two places. The first divides impressions into two kinds: \"There are two species of presentation, the one apprehending a real object, the other not.\" The apprehending kind is \"defined as that which proceeds from a real object, agrees with that object itself, and has been imprinted seal-fashion and stamped upon the mind.\" The other kind \"does not proceed from any real object, or, if it does, fails to agree with the reality itself, not being clear or distinct.\" Notice the phrase at the end. The failed impression is marked by a lack of clearness and distinctness, and that will matter when we ask how anyone tells the two apart.",
+          "cites": [
+            "a8d4fb15-aace-473a-b02c-ed1f8385a33e"
+          ]
+        },
+        {
+          "text": "The second version is fuller and adds the clause that started the quarrel. \"The presentation meant is that which comes from a real object, agrees with that object, and has been stamped, imprinted and pressed seal-fashion on the soul, as would not be the case if it came from an unreal object.\" Three conditions, then. It comes from what is. It agrees with what it comes from. And it is stamped in a way that an impression from what is not could never be stamped. The first two are about causes and accuracy. The third is about the impression itself, about a feature it carries that no false impression could copy.",
+          "cites": [
+            "fde949db-460a-4fb1-8e58-1fa63deb7f8d"
+          ]
+        },
+        {
+          "text": "Why the third clause? Cicero tells the story as a dialogue that Arcesilas might have had with Zeno. Arcesilas asked what a wise man could perceive. Zeno \"gave a definition, That it was such as is impressed and stamped upon and figured in us, according to and conformably to something which exists.\" That is the first two clauses. \"Afterwards the question was asked, whether, if such a perception was true, it was of the same character as one that was false?\" Zeno saw the danger at once: if a true impression could look exactly like a false one, nothing could be grasped at all.",
+          "cites": [
+            "8b29936f-f4b7-4529-a72d-d1e409d73004"
+          ]
+        },
+        {
+          "text": "So the definition grew. \"An addition was made to the definition; namely, That nothing false could be perceived; nor anything true either, if it was of such a character as that which was false.\" In other words, a true impression counts as cognitive only if no false impression could be just like it. Cicero then names the issue that survived every later round: Arcesilas worked to show that no true impression was free of a possible false twin, \"And this is the one subject of controversy which has lasted to this day.\" Cicero, writing in the first century BC, means that the quarrel he is reporting was still the live question of his own time.",
+          "cites": [
+            "8b29936f-f4b7-4529-a72d-d1e409d73004"
+          ]
+        },
+        {
+          "text": "Lucullus, the speaker who defends the Stoic side in Book II, says plainly why the addition is needed. Zeno's definition was excellent, he says, \"for how can anything be comprehended, so that you may feel absolutely sure that it has been perceived and known, which is of such a character that it is even possible that it may be false?\" The words feel absolutely sure matter. The Stoics wanted a criterion that could be used. It was not enough that cognitive impressions happen to be true. The person who has one must be able to rely on it, and that means the impression must somehow wear its truth on its face.",
+          "cites": [
+            "f3564e54-e873-4013-ae96-a21639599456"
+          ]
+        },
+        {
+          "text": "Diogenes confirms that this impression was the school's standard of truth, \"according to Chrysippus in the twelfth book of his Physics and to Antipater and Apollodorus.\" He also records the dissent. \"Boethus, on the other hand, admits a plurality of standards, namely intelligence, sense-perception, appetency, and knowledge,\" and Chrysippus himself in another book \"declares that sensation and preconception are the only standards.\" Zeller concludes from such reports that \"before the time of Chrysippus the Stoics had no distinctly developed theory of knowledge,\" though Zeno and Cleanthes held its essentials. The doctrine was refined over generations, largely in answer to the Academy.",
+          "cites": [
+            "da846961-db46-44ee-bbcb-9dbcbf74d196",
+            "3b4485e6-02d3-4413-bc75-7b3bac9319f5"
+          ]
+        },
+        {
+          "text": "What does the mark look like? Arnold reports the Stoic image: the true impression reveals both itself and its object, as light does, while \"the false mind-picture is an empty twitching of a soul which is not in a healthy condition.\" Some Stoics, Cicero tells us, thought definitions were idle, since nothing is clearer than what the Greeks call enargeia, \"which we may call perspicuity, or evidentness if you like.\" On this view a cognitive impression is simply evident, and evidentness needs no defence. Others thought the attacks deserved an answer. The answer they gave is the subject of the last part of this session.",
+          "cites": [
+            "e2476e40-bf4c-410e-9e8d-fbc7c2f1235b",
+            "0eee8291-49ac-46a6-9642-4e21126db282"
+          ]
+        },
+        {
+          "text": "Zeller states the difficulty that every version of the doctrine faces. The first Stoic reply to the question of how true impressions differ from false ones was \"that a true perception is one which represents a real object as it really is.\" That tells us what truth is but not how to recognize it. So the Stoics pointed, in Zeller's words, to \"the degree of strength with which certain perceptions force themselves on our notice.\" Some impressions \"at once oblige us to bestow on them assent, compelling us not only to regard them as probable, but also as true.\" The criterion, on this reading, is a kind of irresistibility.",
+          "cites": [
+            "c3c3686a-5908-4bea-8826-f3b77618010e",
+            "ebf69c58-f453-4bf6-9175-d0b43b16d665"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "The Academic Attack",
+      "paragraphs": [
+        {
+          "text": "The opponent was the Academy, the school Plato founded, in its skeptical phase. Cicero says that \"Arcesilas, as we understand, directed all his attacks against Zeno, not out of obstinacy or any desire of gaining the victory,\" but because of the same obscurity that had brought Socrates to confess his ignorance. Arcesilas's line was continued and sharpened. It \"was perfected by Carneades, who was the fourth in succession from Arcesilas,\" and Carneades had time to work it out, \"for he lived ninety years.\" Most of what we know of the Academic arguments comes through Cicero, who speaks for the Academy in the second book of the Academica.",
+          "cites": [
+            "420be6e5-efa9-4e68-96dc-0abc186643c4",
+            "5f66940a-3468-408e-95be-21e6f933359a"
+          ]
+        },
+        {
+          "text": "Cicero sets out the whole Academic case as four premises. \"There are four principles which conduct you to the conclusion that there is nothing which can be known, or perceived, or comprehended.\" They are: \"The first principle is, that some perceptions are false; the second, that such cannot be perceived; the third, that of perceptions between which there is no difference, it is not possible that some of them can be perceived and that others cannot.\" The fourth is the one that does the work: for every true impression from the senses there is another, not differing from it in any respect, which cannot be grasped.",
+          "cites": [
+            "8bfc73f8-03a5-4cb1-8d52-09a5d1220e4a"
+          ]
+        },
+        {
+          "text": "Look at the logic. The first premise says there are false impressions, which the Stoics grant. The second says false impressions cannot be grasped, which is part of the Stoic definition. The third says that if two impressions are indistinguishable, you cannot grasp one and not the other, which follows from the idea of a usable criterion. Cicero says as much: \"the second and third are admitted by every one,\" and the Stoics admit the first too, so \"the whole contest is about the fourth.\" If the fourth is true, the conclusion follows: no impression is cognitive, nothing is grasped, and the wise man must withhold assent from everything.",
+          "cites": [
+            "6dffc67c-1bbb-417a-a788-222e635e3b09"
+          ]
+        },
+        {
+          "text": "The fourth premise is defended with cases of mistaken identity. Cicero's example is Roman. \"The man, then, who saw Publius Servilius Geminus, if he thought that he saw Quintus, fell into a perception of that kind that could not be perceived; because what was true was distinguished by no characteristic mark from what was false.\" Geminus is Latin for twin, and the point is that the brothers looked alike. Someone who looked at Publius and thought he saw Quintus had an impression that came from a real man and seemed perfectly clear, yet it was false, and nothing in it warned him.",
+          "cites": [
+            "6dffc67c-1bbb-417a-a788-222e635e3b09"
+          ]
+        },
+        {
+          "text": "The Academic does not need real twins to be perfectly alike. Cicero is careful here. The Stoic says that such likeness is not found in nature, and Cicero answers: \"Grant, then, that it is not; at all events, it is possible that it should seem to be so; therefore it will deceive the senses. And if one likeness deceives them, it will have made everything doubtful.\" The argument works on appearances. What matters is not whether two things are the same but whether two impressions can be the same, and the Stoic definition is a claim about impressions.",
+          "cites": [
+            "6dffc67c-1bbb-417a-a788-222e635e3b09"
+          ]
+        },
+        {
+          "text": "Dreams, madness and drink supply further cases. Lucullus reports that the Academics bring up the impressions of people dreaming, mad or drunk, and he states their point in order to resist it: \"For if the fact be that there is no difference between the appearance that a thing presents to a madman and to a person in his senses, then who can feel quite sure of his own sanity?\" Optical illusions belong to the same family. Lucullus mentions \"the illustration drawn from a bent oar, or the neck of a dove,\" and declines to fight over them, since he does not claim that everything is as it seems.",
+          "cites": [
+            "c7db47ee-0d2b-4062-a165-847c20838961",
+            "f3564e54-e873-4013-ae96-a21639599456"
+          ]
+        },
+        {
+          "text": "The conclusion the Academics draw is suspension of assent. Lucullus gives it in their own Greek term: \"From these facts there springs unavoidably ἐποχὴ, that is to say, a suspension of assent.\" If true and false cannot be told apart, then \"all assent is taken away.\" Here the Academic turns the Stoic ethic against itself. The Stoic says the wise man never holds an opinion, which means he \"never assents to anything which is either false or unknown.\" Grant the fourth premise, and nothing is known. Then the sage, by his own rule, must assent to nothing at all.",
+          "cites": [
+            "8dbf3d06-24f8-4638-9584-89c2677ba074"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Twins, Eggs and the Stoic Reply",
+      "paragraphs": [
+        {
+          "text": "The Stoic reply, as Lucullus gives it, has two parts. The first is a claim about nature. Lucullus is impatient with the twins: \"But they follow up in a childish manner the likenesses of twins, or of impressions of rings.\" Nobody denies that there are likenesses. What the Stoic denies is perfect sameness. \"For it is granted that they are alike; and you might be content with that. But you try to make them out to be actually the same, and not merely alike; and that is quite impossible.\" No two things in nature are wholly indiscernible, so no two impressions from different things need be indiscernible either.",
+          "cites": [
+            "c7db47ee-0d2b-4062-a165-847c20838961"
+          ]
+        },
+        {
+          "text": "Cicero reports the same doctrine from the Academic side, and he does not think much of it. \"You say that everything has its own peculiar genus; that there is nothing the same as something else. That is a stoic doctrine, and one not very credible, for they say that there is not a single hair or a single grain in every respect like another hair or grain.\" Notice that this is a piece of physics, a claim about how the world is made, brought in to save a claim about knowledge. If the world contained two truly identical things, the Stoic criterion would fail.",
+          "cites": [
+            "6dffc67c-1bbb-417a-a788-222e635e3b09"
+          ]
+        },
+        {
+          "text": "The second part of the reply is about practice. Lucullus grants a great deal here. The wise man, faced with things so alike that he cannot see a distinguishing mark, \"will withhold his assent, and will never agree to any perception which is not of such a character as a false perception can never assume.\" He does not claim to see everything. He claims to know when he does not see, and to stop there. In all other cases, Lucullus says, the wise man \"has a certain art by which he can distinguish what is true from what is false,\" and with near likenesses \"he must apply the test of experience.\"",
+          "cites": [
+            "9717195a-77c1-4f34-be7f-b847a458476c"
+          ]
+        },
+        {
+          "text": "Then come the two most memorable images in the debate. \"As a mother distinguishes between twins by the constant practice of her eyes, so you too will distinguish when you have become accustomed to it.\" And the eggs: everyone says one egg is like another, \"and yet we are told that at Delos (when it was a flourishing island) there were many people who used to keep large numbers of hens for the sake of profit; and that they, when they had looked upon an egg, could tell which hen had laid it.\" Practice reveals differences that the untrained eye cannot see. The poultry keepers of Delos are the Stoic sage in miniature.",
+          "cites": [
+            "9717195a-77c1-4f34-be7f-b847a458476c"
+          ]
+        },
+        {
+          "text": "Lucullus draws the rule from this, and it is the whole Stoic position in a sentence. \"For I have laid it down as a rule, to consider all perceptions true which are of such a character as those which are false cannot be. And from this I may not depart one finger’s breadth, as they say, lest I should throw everything into confusion.\" He also insists that sound senses are part of the case: there is \"the very greatest truth in the senses, if they are in sound and healthy order, and if everything is removed which could impede or hinder them.\" We move closer, change the light and look again \"until our sight causes us to feel confidence in our judgment.\"",
+          "cites": [
+            "9717195a-77c1-4f34-be7f-b847a458476c",
+            "f3564e54-e873-4013-ae96-a21639599456"
+          ]
+        },
+        {
+          "text": "Is the reply good enough? Arnold is candid. The ancient reports \"differ greatly as to what the Stoic criterion is; and this vacillation must have placed the Stoics at a great disadvantage in their controversy with the Academics, who maintain that there is no criterion.\" The cognitive impression \"appears at first sight to provide a criterion which can be applied by the percipient at the moment when it is needed, and it was doubtless intended to be a practical tool in this sense; but under the pressure of criticism the Stoics were frequently compelled to modify it.\" The added conditions about health, light and practice are such modifications.",
+          "cites": [
+            "84f21b88-fc0a-4329-b39f-f3ed1b3e121e"
+          ]
+        },
+        {
+          "text": "Zeller's reading points to the deepest move. By themselves, impressions do not force assent: \"there can be no assent until the faculty of judgment is directed towards the perception, either for the purpose of allowing or of rejecting it, truth and error residing in judgment.\" But some impressions do force themselves on us: \"Whenever a perception forces itself upon us in this irresistible form, we are no longer dealing with a fiction of the imagination, but with something real.\" And when the strength is missing, \"we cannot be sure of the truth of our perception.\" The criterion lives at the meeting point of impression and assent.",
+          "cites": [
+            "ebf69c58-f453-4bf6-9175-d0b43b16d665"
+          ]
+        },
+        {
+          "text": "In the end, Zeller says, the Stoics rested their case on life itself. They argued that \"unless the knowledge of truth were possible, it would be impossible to act on fixed principles and convictions.\" So \"as a last bulwark against doubt, practical needs are appealed to.\" This is not a weak ending. It is the point where Stoic logic hands over to Stoic ethics. The person who lives by philosophy needs some impressions he can rely on, and the Stoic answer is that a trained, healthy, patient mind has them, and knows when it does not.",
+          "cites": [
+            "c3c3686a-5908-4bea-8826-f3b77618010e"
+          ]
+        },
+        {
+          "text": "Three questions remain for the seminar. Does the third clause of the definition describe something a person can detect from the inside, or only something true of the impression whether or not anyone can tell? If the mother and the poultry keepers succeed by practice, is their success a matter of the impression or of the skill of the one who has it? And if the wise man is the one who withholds assent when he cannot see the mark, how far apart are the Stoic sage and the Academic who suspends assent? Lucullus himself admits that he is less sure that anything can be grasped than he is that the wise man \"never assents to anything which is either false or unknown.\" On that rule the two schools agree. They disagree about whether anything is ever known.",
+          "cites": [
+            "fde949db-460a-4fb1-8e58-1fa63deb7f8d",
+            "9717195a-77c1-4f34-be7f-b847a458476c",
+            "8dbf3d06-24f8-4638-9584-89c2677ba074"
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "da846961-db46-44ee-bbcb-9dbcbf74d196",
+      "author": "Diogenes Laërtius",
+      "work": "Lives of Eminent Philosophers, Book VII",
+      "locator": "7.53–7.56",
+      "translator": "R.D. Hicks",
+      "text_type": "primary"
+    },
+    {
+      "id": "8b29936f-f4b7-4529-a72d-d1e409d73004",
+      "author": "Cicero",
+      "work": "Academica",
+      "locator": null,
+      "translator": "C.D. Yonge",
+      "text_type": "primary"
+    },
+    {
+      "id": "8bfc73f8-03a5-4cb1-8d52-09a5d1220e4a",
+      "author": "Cicero",
+      "work": "Academica",
+      "locator": null,
+      "translator": "C.D. Yonge",
+      "text_type": "primary"
+    },
+    {
+      "id": "862c6685-81ae-411d-bb06-e646d001db5d",
+      "author": "Cicero",
+      "work": "Academica",
+      "locator": null,
+      "translator": "C.D. Yonge",
+      "text_type": "primary"
+    },
+    {
+      "id": "c3c3686a-5908-4bea-8826-f3b77618010e",
+      "author": "Eduard Zeller",
+      "work": "The Stoics, Epicureans and Sceptics",
+      "locator": null,
+      "translator": "Oswald J. Reichel",
+      "text_type": "scholarship"
+    },
+    {
+      "id": "4efe45f7-9f29-4a94-94c1-6c2cbc23bc22",
+      "author": "Cicero",
+      "work": "Academica",
+      "locator": null,
+      "translator": "C.D. Yonge",
+      "text_type": "primary"
+    },
+    {
+      "id": "a8d4fb15-aace-473a-b02c-ed1f8385a33e",
+      "author": "Diogenes Laërtius",
+      "work": "Lives of Eminent Philosophers, Book VII",
+      "locator": "7.46–7.49",
+      "translator": "R.D. Hicks",
+      "text_type": "primary"
+    },
+    {
+      "id": "c7db47ee-0d2b-4062-a165-847c20838961",
+      "author": "Cicero",
+      "work": "Academica",
+      "locator": null,
+      "translator": "C.D. Yonge",
+      "text_type": "primary"
+    },
+    {
+      "id": "9717195a-77c1-4f34-be7f-b847a458476c",
+      "author": "Cicero",
+      "work": "Academica",
+      "locator": null,
+      "translator": "C.D. Yonge",
+      "text_type": "primary"
+    },
+    {
+      "id": "84f21b88-fc0a-4329-b39f-f3ed1b3e121e",
+      "author": "E. Vernon Arnold",
+      "work": "Roman Stoicism",
+      "locator": null,
+      "translator": null,
+      "text_type": "scholarship"
+    },
+    {
+      "id": "420be6e5-efa9-4e68-96dc-0abc186643c4",
+      "author": "Cicero",
+      "work": "Academica",
+      "locator": null,
+      "translator": "C.D. Yonge",
+      "text_type": "primary"
+    },
+    {
+      "id": "fde949db-460a-4fb1-8e58-1fa63deb7f8d",
+      "author": "Diogenes Laërtius",
+      "work": "Lives of Eminent Philosophers, Book VII",
+      "locator": "7.48–7.51",
+      "translator": "R.D. Hicks",
+      "text_type": "primary"
+    },
+    {
+      "id": "f3564e54-e873-4013-ae96-a21639599456",
+      "author": "Cicero",
+      "work": "Academica",
+      "locator": null,
+      "translator": "C.D. Yonge",
+      "text_type": "primary"
+    },
+    {
+      "id": "3b4485e6-02d3-4413-bc75-7b3bac9319f5",
+      "author": "Eduard Zeller",
+      "work": "The Stoics, Epicureans and Sceptics",
+      "locator": null,
+      "translator": "Oswald J. Reichel",
+      "text_type": "scholarship"
+    },
+    {
+      "id": "e2476e40-bf4c-410e-9e8d-fbc7c2f1235b",
+      "author": "E. Vernon Arnold",
+      "work": "Roman Stoicism",
+      "locator": null,
+      "translator": null,
+      "text_type": "scholarship"
+    },
+    {
+      "id": "0eee8291-49ac-46a6-9642-4e21126db282",
+      "author": "Cicero",
+      "work": "Academica",
+      "locator": null,
+      "translator": "C.D. Yonge",
+      "text_type": "primary"
+    },
+    {
+      "id": "ebf69c58-f453-4bf6-9175-d0b43b16d665",
+      "author": "Eduard Zeller",
+      "work": "The Stoics, Epicureans and Sceptics",
+      "locator": null,
+      "translator": "Oswald J. Reichel",
+      "text_type": "scholarship"
+    },
+    {
+      "id": "5f66940a-3468-408e-95be-21e6f933359a",
+      "author": "Cicero",
+      "work": "Academica",
+      "locator": null,
+      "translator": "C.D. Yonge",
+      "text_type": "primary"
+    },
+    {
+      "id": "6dffc67c-1bbb-417a-a788-222e635e3b09",
+      "author": "Cicero",
+      "work": "Academica",
+      "locator": null,
+      "translator": "C.D. Yonge",
+      "text_type": "primary"
+    },
+    {
+      "id": "8dbf3d06-24f8-4638-9584-89c2677ba074",
+      "author": "Cicero",
+      "work": "Academica",
+      "locator": null,
+      "translator": "C.D. Yonge",
+      "text_type": "primary"
+    }
+  ],
+  "passages": {
+    "da846961-db46-44ee-bbcb-9dbcbf74d196": "The standard of truth they declare to be the apprehending presentation, i.e. that which comes from a real object — according to Chrysippus in the twelfth book of his Physics and to Antipater and Apollodorus. Boethus, on the other hand, admits a plurality of standards, namely intelligence, sense-perception, appetency, and knowledge; while Chrysippus in the first book of his Exposition of Doctrine contradicts himself and declares that sensation and preconception are the only standards,",
+    "8b29936f-f4b7-4529-a72d-d1e409d73004": "Perhaps he asked of Zeno what would happen if a wise man could not possibly perceive anything, and if to form mere opinion was unworthy of a wise man? He answered, I suppose, that the wise man never would form mere opinion, since there were things which admitted of being perceived. What then were they? Perceptions, I suppose. What sort of perceptions then? In reply to this he gave a definition, That it was such as is impressed and stamped upon and figured in us, according to and conformably to something which exists. Afterwards the question was asked, whether, if such a perception was true, it was of the same character as one that was false? Here Zeno saw clearly enough that there was no perception that could be perceived at all, if the perception derived from that which is, could possibly resemble that which is derived from that which is not. Arcesilas was quite right in admitting this. An addition was made to the definition; namely, That nothing false could be perceived; nor anything true either, if it was of such a character as that which was false. ... And this is the one subject of controversy which has lasted to this day.",
+    "8bfc73f8-03a5-4cb1-8d52-09a5d1220e4a": "There are four principles which conduct you to the conclusion that there is nothing which can be known, or perceived, or comprehended;—and it is about this that the whole dispute is. The first principle is, that some perceptions are false; the second, that such cannot be perceived; the third, that of perceptions between which there is no difference, it is not possible that some of them can be perceived and that others cannot; the fourth, that there is no true perception proceeding from the senses, to which there is not some other perception opposed which in no respect differs from it, and which cannot be perceived.",
+    "862c6685-81ae-411d-bb06-e646d001db5d": "which he called φαντασία, and which we may term _perception_. ... he adds the assent of the mind, which he considers to be placed in ourselves and voluntary. He did not give credit to everything which is perceived, but only to those which contain some especial character of those things which are seen; ... But after it had been received and approved, then he called it _comprehension_, resembling those things which are taken up (_prehenduntur_) in the hand; ... and if it was so comprehended that it could not be eradicated by reason, he called it knowledge; otherwise he called it ignorance: from which also was engendered opinion, which was weak, and compatible with what was false or unknown. But between knowledge and ignorance he placed that comprehension which I have spoken of, and reckoned it neither among what was right or what was wrong, but said that it alone deserved to be trusted.",
+    "c3c3686a-5908-4bea-8826-f3b77618010e": "comparing simple sensation with an extended finger, assent, as being the first activity of the power of judgment, with a closed hand, conception with the fist, and knowledge with one fist firmly grasped by the other. According to this view, the whole difference between the four processes is one of degree, and depends on the greater or less strength of conviction, on the mental exertion and tension. ... unless the knowledge of truth were possible, it would be impossible to act on fixed principles and convictions. [157] Thus, as a last bulwark against doubt, practical needs are appealed to. ... the immediate reply given by the Stoics is, that a true perception is one which represents a real object as it really is.",
+    "4efe45f7-9f29-4a94-94c1-6c2cbc23bc22": "And Zeno professed to illustrate this by a piece of action; for when he stretched out his fingers, and showed the palm of his hand, ... Afterwards, when he had completely closed his hand, and held forth his fist, that, he said, was comprehension. From which simile he also gave that state a name which it had not before, and called it κατάληψις. But when he brought his left hand against his right, and with it took a firm and tight hold of his fist, knowledge, he said, was of that character; and that was what none but a wise man possessed. But even those who are themselves wise men do not venture to say so, nor any one who has ever lived and been a wise man.",
+    "a8d4fb15-aace-473a-b02c-ed1f8385a33e": "There are two species of presentation, the one apprehending a real object, the other not. The former, which they take to be the test of reality, is defined as that which proceeds from a real object, agrees with that object itself, and has been imprinted seal-fashion and stamped upon the mind: the latter, or non-apprehending, that which does not proceed from any real object, or, if it does, fails to agree with the reality itself, not being clear or distinct. ... Knowledge itself they define either as unerring apprehension or as a habit or state which in reception of presentations cannot be shaken by argument.",
+    "c7db47ee-0d2b-4062-a165-847c20838961": "For if the fact be that there is no difference between the appearance that a thing presents to a madman and to a person in his senses, then who can feel quite sure of his own sanity? ... But they follow up in a childish manner the likenesses of twins, or of impressions of rings. For who of us denies that there are such things as likenesses, when they are visible in numbers of things? ... so that eggs are entirely like eggs, and bees like bees? ... For it is granted that they are alike; and you might be content with that. But you try to make them out to be actually the same, and not merely alike; and that is quite impossible.",
+    "9717195a-77c1-4f34-be7f-b847a458476c": "Moreover, I will grant that that very wise man who is the subject of all this discussion, when things like one another come under his notice, in which he has not remarked any special character, will withhold his assent, and will never agree to any perception which is not of such a character as a false perception can never assume. But with respect to all other things he has a certain art by which he can distinguish what is true from what is false; and with respect to those similitudes he must apply the test of experience. As a mother distinguishes between twins by the constant practice of her eyes, so you too will distinguish when you have become accustomed to it. Do you not see that it has become a perfect proverb that one egg is like another? and yet we are told that at Delos (when it was a flourishing island) there were many people who used to keep large numbers of hens for the sake of profit; and that they, when they had looked upon an egg, could tell which hen had laid it. Nor does that fact make against our argument; for it is sufficient for us to be able to distinguish between the eggs. ... For I have laid it down as a rule, to consider all perceptions true which are of such a character as those which are false cannot be. And from this I may not depart one finger’s breadth, as they say, lest I should throw everything into confusion.",
+    "84f21b88-fc0a-4329-b39f-f3ed1b3e121e": "differ greatly as to what the Stoic criterion is; and this vacillation must have placed the Stoics at a great disadvantage in their controversy with the Academics, who maintain that there is no criterion, ... Finally ordinary men can reach compre- hension, but only the wise man can attain to science ... It appears at first sight to provide a criterion which can be applied by the percipient at the moment when it is needed, and it was doubtless intended to be a practical tool in this sense; but under the pressure of criticism the Stoics were frequently compelled to modify it.",
+    "420be6e5-efa9-4e68-96dc-0abc186643c4": "Not because it comprehended all that existed in a thing, but because it left out nothing which could affect it, and because nature had given it to us to be as it were a rule of knowledge, ... But error, and rashness, and ignorance, and opinion, and suspicion, and in a word everything which was inconsistent with a firm and consistent assent, he discarded from virtue and wisdom. ... Arcesilas, as we understand, directed all his attacks against Zeno, not out of obstinacy or any desire of gaining the victory, as it appears to me, but by reason of the obscurity of those things which had brought Socrates to the confession of ignorance,",
+    "fde949db-460a-4fb1-8e58-1fa63deb7f8d": "The presentation meant is that which comes from a real object, agrees with that object, and has been stamped, imprinted and pressed seal-fashion on the soul, as would not be the case if it came from an unreal object.",
+    "f3564e54-e873-4013-ae96-a21639599456": "for how can anything be comprehended, so that you may feel absolutely sure that it has been perceived and known, which is of such a character that it is even possible that it may be false? ... Nor while speaking on this topic need you wait while I reply to the illustration drawn from a bent oar, or the neck of a dove; for I am not a man to say that everything which seems is exactly of that character of which it seems to be. ... but in my opinion there is the very greatest truth in the senses, if they are in sound and healthy order, and if everything is removed which could impede or hinder them. Therefore we often wish the light to be changed, or the situation of those things which we are looking at; and we either narrow or enlarge distances; and we do many things until our sight causes us to feel confidence in our judgment.",
+    "3b4485e6-02d3-4413-bc75-7b3bac9319f5": "The Stoic theory of knowledge turns about the enquiry for a criterion or standard by which what is true in notions may be distinguished from what is false. ... Hence it may be inferred that before the time of Chrysippus the Stoics had no distinctly developed theory of knowledge. Nevertheless there are expressions of Zeno and Cleanthes still extant which prove that the essential parts of the later theory were already held by these philosophers,",
+    "e2476e40-bf4c-410e-9e8d-fbc7c2f1235b": "In order then that we may distinguish the true mind- Thecriterion Picture from the false, ... On the other hand the false mind-picture is an empty twitching of a soul which is not in a healthy condition",
+    "0eee8291-49ac-46a6-9642-4e21126db282": "because there is nothing clearer than ἐνάργεια, as the Greeks call it, and which we may call perspicuity, or evidentness if you like,— ... Still they thought that no discourse could be found which should be more intelligible than evidentness itself; and they thought that there was no need of defining things which were so clear.",
+    "ebf69c58-f453-4bf6-9175-d0b43b16d665": "the degree of strength with which certain perceptions force themselves on our notice. By itself a perception does not necessarily carry conviction or assent (συγκατάθεσις); for there can be no assent until the faculty of judgment is directed towards the perception, either for the purpose of allowing or of rejecting it, truth and error residing in judgment. ... Some of our perceptions are, however, of such a kind that they at once oblige us to bestow on them assent, compelling us not only to regard them as probable, but also as true ... Whenever a perception forces itself upon us in this irresistible form, we are no longer dealing with a fiction of the imagination, but with something real; but whenever the strength of conviction is wanting, we cannot be sure of the truth of our perception.",
+    "5f66940a-3468-408e-95be-21e6f933359a": "but subsequently it was perfected by Carneades, who was the fourth in succession from Arcesilas; ... but Carneades maintained it for a long time, for he lived ninety years;",
+    "6dffc67c-1bbb-417a-a788-222e635e3b09": "Now of these four principles, the second and third are admitted by every one. Epicurus does not admit the first, but you, with whom we are now arguing, admit that one too,—the whole contest is about the fourth. The man, then, who saw Publius Servilius Geminus, if he thought that he saw Quintus, fell into a perception of that kind that could not be perceived; because what was true was distinguished by no characteristic mark from what was false: ... You say that such a likeness as that is not in the nature of things. You fight the question vigorously, but you are fighting a peaceably disposed adversary. Grant, then, that it is not; at all events, it is possible that it should seem to be so; therefore it will deceive the senses. And if one likeness deceives them, it will have made everything doubtful; ... You say that everything has its own peculiar genus; that there is nothing the same as something else. That is a stoic doctrine, and one not very credible, for they say that there is not a single hair or a single grain in every respect like another hair or grain.",
+    "8dbf3d06-24f8-4638-9584-89c2677ba074": "In the first place, how can you avoid being hindered, when what is false does not differ from what is true? Secondly, what judgment can be formed of what is true, when what is true is undistinguishable from what is false? From these facts there springs unavoidably ἐποχὴ, that is to say, a suspension of assent: ... For if nothing can be perceived, as they both agree in thinking, then all assent is taken away. For what is so childish as to talk of approving of what is not known? ... To me, indeed, it is not so certain that there is anything which can be comprehended, a question which I have now spent too much time in discussing, as that a wise man is never guided by opinion, that is to say, never assents to anything which is either false or unknown."
+  }
+}

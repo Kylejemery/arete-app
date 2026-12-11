@@ -1,0 +1,495 @@
+{
+  "course": "phil-705",
+  "session_id": 1,
+  "title": "What is Logic? The Stoic Answer",
+  "generated_at": "2026-12-11T21:06:14.739Z",
+  "model": "claude",
+  "models_used": [
+    "claude"
+  ],
+  "effort": null,
+  "method": "Written in a Claude thread from rag_corpus searches, no API run. Every quotation was checked against the stored passage by SQL.",
+  "sql_checked_at": "2026-12-11: 70 quotations and 24 cited passages checked against rag_corpus, 0 failed",
+  "status": "accepted",
+  "problems": [],
+  "stats": {
+    "briefingWords": 498,
+    "sessionWords": 3627,
+    "parts": 4,
+    "distinctCites": 24
+  },
+  "usage": {},
+  "cost_usd": 0,
+  "briefing": [
+    {
+      "text": "Most readers meet Stoicism through its exercises: the morning rehearsal, the evening review, the line between what is up to us and what is not. The Stoics themselves began somewhere else. When Diogenes Laërtius opens his summary of their doctrine, the first thing he reports is a division: \"Philosophic doctrine, say the Stoics, falls into three parts: one physical, another ethical, and the third logical.\" The exercises belong to the ethical part, and in the order most of the founders taught, the ethical part came last. Logic came first.",
+      "cites": [
+        "f36d27ae-a540-4b78-b94e-5ad9e02ea3a0"
+      ]
+    },
+    {
+      "text": "This course asks why, and the answer is not obvious. Seneca, the Stoic most of us know best, mocked the logic puzzles of his own school. Eduard Zeller, writing in the nineteenth century, complained that in Chrysippus the school's \"fondness degenerated to a dry formalism devoid of taste.\" Yet Epictetus, the most practical teacher the school produced, told a student who demanded proof that logic was necessary that he could not even judge the proof without it. Session 1 sets these voices side by side and asks what the Stoics thought logic was for.",
+      "cites": [
+        "9190a2a4-7098-4892-bae6-2c3aae4f3341",
+        "767598ce-8dab-4374-9dfe-b14b861a3027"
+      ]
+    },
+    {
+      "text": "Everything later in PHIL 705 rests on this starting point. The Stoics did not treat logic as a box of tricks for winning arguments. Diogenes reports that they called dialectic indispensable and a virtue in its own right, and he gives the reason: without it the wise man \"cannot guard himself in argument so as never to fall.\" The theory of assent, the cognitive impression, the five indemonstrables and the Liar all belong to one project, which is learning to say yes only to what deserves a yes. If that project fails, the practical exercises lose their footing, because a rule about what is up to us is only as good as our judgment about what is true.",
+      "cites": [
+        "a8d4fb15-aace-473a-b02c-ed1f8385a33e"
+      ]
+    },
+    {
+      "text": "Watch the four pictures the Stoics used for philosophy: an animal, an egg, a field and a walled city. In Diogenes the egg runs like this: \"the shell is Logic, next comes the white, Ethics, and the yolk in the centre is Physics.\" Notice which part sits at the center of each picture, and notice that the pictures do not agree.",
+      "cites": [
+        "df8e8464-c877-4468-819f-fbfd58495053"
+      ]
+    },
+    {
+      "text": "Watch how wide the word logic is. It covers rhetoric, dialectic, definitions, the standard of truth, grammar, and even style and music. Ask what holds such a list together.",
+      "cites": [
+        "7b5b8c1e-e6ca-4515-a93d-5626c62d540c"
+      ]
+    },
+    {
+      "text": "Watch the two attitudes inside the school. Seneca says dialectic deserves \"a mere glance, a sort of greeting from the threshold.\" Epictetus compares logic to the measure a grain dealer checks before weighing anything. Decide whether they disagree about logic or about something else.",
+      "cites": [
+        "37d4a320-2b3c-4220-9c7f-ea2a3bbf0ac2",
+        "2830a322-365b-4af1-83a5-cfe432213179"
+      ]
+    },
+    {
+      "text": "Come ready to defend or attack the claim that a person who has never studied logic cannot reliably live well. Build your case from one of the four pictures and from one ancient voice, Seneca or Epictetus. Then pick one belief you hold firmly and ask yourself how you would know if the argument that gave it to you was a bad one.",
+      "cites": [
+        "df8e8464-c877-4468-819f-fbfd58495053",
+        "37d4a320-2b3c-4220-9c7f-ea2a3bbf0ac2",
+        "2830a322-365b-4af1-83a5-cfe432213179"
+      ]
+    }
+  ],
+  "briefing_fields": [
+    "problem",
+    "problem",
+    "whyItMatters",
+    "whatToWatchFor",
+    "whatToWatchFor",
+    "whatToWatchFor",
+    "yourTask"
+  ],
+  "parts": [
+    {
+      "title": "Three Parts and Four Pictures",
+      "paragraphs": [
+        {
+          "text": "Diogenes Laërtius decided to set out the whole of Stoic doctrine inside his life of Zeno, because Zeno founded the school, and the first doctrine he records is not about virtue or the gods but about the shape of philosophy itself. \"Philosophic doctrine, say the Stoics, falls into three parts: one physical, another ethical, and the third logical.\" He then lists who made the division: Zeno first, in his Exposition of Doctrine, then Chrysippus, Apollodorus, Syllus, Eudromus, Diogenes of Babylon and Posidonius. The list runs across roughly two centuries of the school. Whatever else the Stoics argued about, they agreed that philosophy had these three members. They even argued about what to call them: Apollodorus called them \"Heads of Commonplace,\" Chrysippus called them specific divisions, others generic divisions. The quarrel over a name tells you how seriously they took the division.",
+          "cites": [
+            "f36d27ae-a540-4b78-b94e-5ad9e02ea3a0"
+          ]
+        },
+        {
+          "text": "To explain how the three parts fit together, the Stoics reached for pictures, and Diogenes preserves four of them. \"Philosophy, they say, is like an animal, Logic corresponding to the bones and sinews, Ethics to the fleshy parts, Physics to the soul.\" Then the egg: \"the shell is Logic, next comes the white, Ethics, and the yolk in the centre is Physics.\" Then the field: \"Logic being the encircling fence, Ethics the crop, Physics the soil or the trees.\" And last, philosophy is like \"a city strongly walled and governed by reason.\" Each picture is a small theory. It claims that the parts are related as the parts of one living or working thing are related, so that none of them makes sense alone.",
+          "cites": [
+            "f36d27ae-a540-4b78-b94e-5ad9e02ea3a0",
+            "df8e8464-c877-4468-819f-fbfd58495053"
+          ]
+        },
+        {
+          "text": "Look first at what stays fixed. In every picture logic is the outer structure: bones and sinews, shell, fence, wall. It holds the shape and keeps things out. Now look at what moves. In the animal, physics is the soul, the innermost and highest thing. In the egg, physics is the yolk at the center, with ethics as the white around it. In the field, ethics is the crop, the thing the whole farm exists to produce. Many modern summaries, including the first version of this lesson, tell the egg the other way round, with ethics as the yolk, because that is the order a reader drawn to Stoic practice expects. Diogenes does not say that. In his report the heart of the egg is the study of nature. Zeller noticed the same wobble across the sources: in these comparisons \"ethics appears at one time, at another time natural science, to be the aim and soul of the whole system.\"",
+          "cites": [
+            "df8e8464-c877-4468-819f-fbfd58495053",
+            "9190a2a4-7098-4892-bae6-2c3aae4f3341"
+          ]
+        },
+        {
+          "text": "The same disagreement shows up in how the Stoics taught. Diogenes reports two views. \"No single part, some Stoics declare, is independent of any other part, but all blend together. Nor was it usual to teach them separately.\" Others, he says, start with logic, go on to physics and finish with ethics, and he names Zeno, Chrysippus, Archedemus and Eudromus among them. Diogenes of Ptolemais began with ethics, Apollodorus put ethics second, and Panaetius and Posidonius began with physics. Cleanthes counted not three parts but six: dialectic, rhetoric, ethics, politics, physics and theology. The order of teaching was open to debate. What was not open was the claim that the parts belong together, and that logic, wherever it stands in the syllabus, is the part that keeps the others standing.",
+          "cites": [
+            "df8e8464-c877-4468-819f-fbfd58495053"
+          ]
+        },
+        {
+          "text": "Zeller tried to sort this out. He thought it beyond doubt that logic \"was subservient to the other two branches of science, being only an outpost of the system,\" and he chose to present the system in the order logic, physics, ethics because in that order \"logic, although introduced later than the other two branches of study, is the instrument by means of which they are put into scientific shape.\" He also guessed that historically the system grew from the inside out, the physical and logical parts gathering \"around the original kernel of ethics.\" That guess is reasonable, but notice that it is a claim about how the system was built, not about how it should be learned. The founders who taught logic first were making a claim about learning. You can only check what physics and ethics tell you if you already have a way of checking anything at all.",
+          "cites": [
+            "9190a2a4-7098-4892-bae6-2c3aae4f3341",
+            "b06c0257-cd6a-4c5a-a9b3-8fcf77918aa0"
+          ]
+        },
+        {
+          "text": "Seneca gives the Roman version in a letter devoted to the divisions of philosophy. \"The greatest authors, and the greatest number of authors, have maintained that there are three divisions of philosophy.\" His description of what each does is worth memorizing: \"The first keeps the soul in order; the second investigates the universe; the third works out the essential meanings of words, their combinations, and the proofs which keep falsehood from creeping in and displacing truth.\" He then notes what happened to schools that tried to drop logic. The Epicureans \"did away with the rational branch,\" but when they had to expose fallacies they brought it back under a new title, \"forensic and regulative,\" which Seneca calls merely the rational branch \"under another name.\" Aristo of Chios called physics and logic superfluous and contradictory. The lesson Seneca draws is that the work of logic does not disappear when you abolish its name. Anyone who argues about how to live has to sort good reasons from bad ones somehow.",
+          "cites": [
+            "1774219e-9e2c-4ca1-9ed9-b5d3c17d72f4",
+            "b32f993d-a63c-4204-8222-ff4db3c0f31d"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "What Counted as Logic",
+      "paragraphs": [
+        {
+          "text": "The Greek word logikē, from which we get logic, is built on logos, and the Stoic part called logic was far wider than the subject taught under that name today. Diogenes says some Stoics divided it into rhetoric and dialectic, while others added a part on definitions and a part \"concerning canons or criteria.\" The part on criteria was accepted \"as a means for the discovery of truth, since in the course of it they explain the different kinds of perceptions that we have.\" The part on definitions was accepted as a means of recognizing truth, \"inasmuch as things are apprehended by means of general notions.\" So the theory of knowledge, what we would call epistemology, sat inside logic from the start. This is why a course on Stoic logic spends a whole block on impressions and assent. For the Stoics they were not a separate subject.",
+          "cites": [
+            "df8e8464-c877-4468-819f-fbfd58495053"
+          ]
+        },
+        {
+          "text": "The two main branches were defined by how speech is used. By rhetoric the Stoics meant \"the science of speaking well on matters set forth by plain narrative,\" and by dialectic \"that of correctly discussing subjects by question and answer; hence their alternative definition of it as the science of statements true, false, and neither true nor false.\" The first definition looks back to Socrates: dialectic is conversation, two people testing a claim by asking and answering. The second definition shifts from the activity to its object. Dialectic studies statements and whether they are true. The odd phrase at the end, neither true nor false, is a clue you will follow in the next two sessions. Some things we say, such as questions and commands, have content without being true or false, and the Stoics wanted a science broad enough to cover them.",
+          "cites": [
+            "df8e8464-c877-4468-819f-fbfd58495053",
+            "7b5b8c1e-e6ca-4515-a93d-5626c62d540c"
+          ]
+        },
+        {
+          "text": "Diogenes then gives the table of contents. \"Dialectic (they hold) falls under two heads: subjects of discourse and language.\" Under the subjects come \"presentations and the various products to which they give rise, propositions enunciated and their constituent subjects and predicates,\" together with genera and species, arguments, moods, syllogisms and fallacies. The fallacies have names that sound like riddles, because they were riddles: the Veiled, the Horned, the No man, the Mowers. Under language come \"written language and the parts of speech, with a discussion of errors in syntax and in single words,\" along with ambiguity, poetic diction and even euphony and music. Seneca compresses the same scheme into one sentence: \"Dialectic is divided into two parts: words and their meanings, that is, into things which are said, and the words in which they are said.\" Hold on to that phrase, things which are said. It is the Latin shadow of the Stoic lekton, the subject of Session 2.",
+          "cites": [
+            "7b5b8c1e-e6ca-4515-a93d-5626c62d540c",
+            "0972bf43-62a4-43fa-b507-942c36e2f69a"
+          ]
+        },
+        {
+          "text": "What holds this long list together is the double meaning of logos. Zeller puts it strongly: \"Words and thoughts are, according to this view, the very same things regarded under different aspects.\" The thought inside you and the sentence you speak are one logos, held in or let out. Arnold notes that the Romans could not find a single word for logos and so \"they therefore adopted the phrase ratio et oratio (reason and speech).\" A logic of logos therefore studies reasoning and speaking together, because for the Stoics a mind that reasons is a mind that, in some sense, says things to itself. Be careful with Zeller's phrasing, though. Seneca's division already separates the words from the things said, and the next session will show the Stoics distinguishing the sound we make, the content we express and the object we talk about. Words and thoughts belong together for the Stoics, but they are not simply identical.",
+          "cites": [
+            "30524303-45ab-44c7-8e84-6552e9d43546",
+            "95de98d9-bfd1-445a-9bb4-69f8f30f33f3",
+            "0972bf43-62a4-43fa-b507-942c36e2f69a"
+          ]
+        },
+        {
+          "text": "Zeller had little patience for much of this. He judged that \"Two parts only of the Stoic logic possess any real interest,\" namely the theory of knowledge and the part of dialectic that resembles formal logic, and he set the rest aside as definitions and divisions of no philosophical value. That verdict shaped how Stoic logic was taught for a century, and you will see its trace in the shape of this course, which spends most of its time on exactly those two parts. But notice what the verdict leaves out. The Stoics put grammar, ambiguity and style inside logic because errors of language produce errors of judgment. A fallacy that trades on a word with two meanings is a failure of dialectic whether you call it grammar or logic. The breadth of the Stoic subject is a claim that clear speech and clear thought are one discipline.",
+          "cites": [
+            "30524303-45ab-44c7-8e84-6552e9d43546",
+            "7b5b8c1e-e6ca-4515-a93d-5626c62d540c"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Dialectic as a Virtue",
+      "paragraphs": [
+        {
+          "text": "Why would anyone think the study of syllogisms matters for how to live? Diogenes gives the Stoic answer directly. \"The study of syllogisms they declare to be of the greatest service, as showing us what is capable of yielding demonstration; and this contributes much to the formation of correct judgements.\" Demonstration, he adds, is \"an argument inferring by means of what is better apprehended something less clearly apprehended.\" That is the whole use of argument in a sentence. We know some things more securely than others, and argument is how the secure things carry us to the less secure ones. Then, without a break, Diogenes moves from syllogisms to impressions: \"A presentation (or mental impression) is an imprint on the soul: the name having been appropriately borrowed from the imprint made by the seal upon the wax.\" In the Stoic table of contents, the theory of inference and the theory of perception sit side by side, because both decide what we may accept.",
+          "cites": [
+            "7b5b8c1e-e6ca-4515-a93d-5626c62d540c"
+          ]
+        },
+        {
+          "text": "Diogenes then makes the claim that sets Stoic logic apart from almost every other ancient logic. \"Dialectic, they said, is indispensable and is itself a virtue, embracing other particular virtues under it.\" For Aristotle, logic was an organon, a tool that philosophy uses. For the Stoics it was part of being good. A person who reasons carelessly is not merely clumsy; they lack a virtue in the same way a coward lacks courage. This is a startling claim, and much of PHIL 705 is an attempt to make sense of it.",
+          "cites": [
+            "a8d4fb15-aace-473a-b02c-ed1f8385a33e"
+          ]
+        },
+        {
+          "text": "The virtues that dialectic embraces are listed with care, and each one is a disposition of a person rather than a technique. \"Freedom from precipitancy is a knowledge when to give or withhold the mind's assent to impressions.\" Wariness is \"a strong presumption against what at the moment seems probable, so as not to be taken in by it.\" Irrefutability is \"strength in argument so as not to be brought over by it to the opposite side.\" Earnestness is \"a habit of referring presentations to right reason.\" Read these again and notice that none of them is about winning. Each is about not being carried away: not assenting too fast, not trusting what merely looks likely, not being talked out of what you rightly hold, not letting impressions pass unexamined. These are the habits of a careful judge, and the first of them names the act the whole course turns on, assent.",
+          "cites": [
+            "a8d4fb15-aace-473a-b02c-ed1f8385a33e"
+          ]
+        },
+        {
+          "text": "The same passage defines knowledge itself \"either as unerring apprehension or as a habit or state which in reception of presentations cannot be shaken by argument.\" Knowledge on this definition is not a pile of true beliefs. It is a condition of the mind that argument cannot dislodge. That is why the wise man needs dialectic. \"Without the study of dialectic, they say, the wise man cannot guard himself in argument so as never to fall; for it enables him to distinguish between truth and falsehood, and to discriminate what is merely plausible and what is ambiguously expressed.\" And the consequence is practical. \"Overhastiness in assertion affects the actual course of events, so that, unless we have our perceptions well trained, we are liable to fall into unseemly conduct and heedlessness.\" A hasty yes in the mind becomes a hasty act in the world. This is the hinge between Stoic logic and Stoic ethics.",
+          "cites": [
+            "a8d4fb15-aace-473a-b02c-ed1f8385a33e"
+          ]
+        },
+        {
+          "text": "Epictetus, who taught mostly young men preparing for public careers, makes the same point in a chapter on sophistical and hypothetical arguments. The handling of such arguments, he says, \"relates to the duties of life, though the many do not know this truth.\" He then states the aim of reasoning in three verbs: \"To establish true propositions, to remove the false, to withhold assent from those which are not plain.\" And he explains why the aim alone is not enough with a picture from the marketplace. A money changer who has learned the rule to accept good coins and reject bad ones has learned nothing useful until he has the skill to tell them apart. What he needs is \"the faculty which proves and distinguishes the genuine and the spurious drachmae.\" Logic is that faculty for propositions.",
+          "cites": [
+            "4d171351-f505-4e5d-b1ff-785ba53c4629"
+          ]
+        },
+        {
+          "text": "The chapter then takes up a problem every student of argument meets. You grant some premises, a conclusion follows, and the conclusion seems false. Must you swallow it? Epictetus answers with an analogy from lending. \"As to have borrowed is not enough to make a man still a debtor, but to this must be added the fact that he continues to owe the money,\" so granting a premise once does not bind you forever. You are bound to the conclusion only if the premises still mean what they meant when you granted them. Many bad arguments work because, in the course of questioning, the premises \"undergo variations, and give occasion to the foolish to be confounded, if they do not see what conclusions (consequences) are.\" Logic teaches you to notice when a word has quietly changed its meaning between the first premise and the last.",
+          "cites": [
+            "9284eb0a-c323-4b0d-8c3c-fbd5d1c04159",
+            "9cd234b8-a6ac-43ad-9f6b-620d1ab02c06"
+          ]
+        },
+        {
+          "text": "The chapter ends with a story against himself. When his teacher Musonius Rufus scolded him for missing a step in a syllogism, Epictetus answered, \"I suppose, I said, that I have burnt the Capitol.\" Rufus was not amused: \"Slave, he replied, was the thing omitted here the Capitol?\" The point is that there are not two kinds of error, the grand moral crimes and the trivial logical slips. There is one kind of error, careless assent, and it shows up at every scale. Epictetus spells it out: the fault lies in using \"the appearances presented to him rashly and foolishly and carelessly, and not to understand argument, nor demonstration, nor sophism.\" The student who shrugs at a missed premise is practicing the same carelessness that will one day let a frightening or flattering impression carry him away.",
+          "cites": [
+            "8ef20876-6556-4d7d-bb00-37967a5545c2"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "The Measure Before the Grain",
+      "paragraphs": [
+        {
+          "text": "A later chapter of the Discourses carries the title That the Logical Art Is Necessary, and it opens with an argument about reason itself. Reason is the faculty that examines everything else. What examines reason? If something other than reason does it, that thing is either reason again or something higher than reason, and there is nothing higher. If it is reason, then we have a regress unless reason examines itself. \"Reason therefore is analysed by itself.\" Logic is that self-examination made explicit. It is reason checking its own instruments.",
+          "cites": [
+            "2830a322-365b-4af1-83a5-cfe432213179"
+          ]
+        },
+        {
+          "text": "Then comes the image that gives this part its title. \"This is the reason, I suppose, why they (the Stoic teachers) place the logical art first, as in the measuring of corn we place first the examination of the measure.\" Before you weigh grain you check the scale, and before you trust what you conclude about gods, fate or the good, you check how you conclude anything. An objector says the measure is barren: \"the modius is only wood, and a thing which produces no fruit.\" Epictetus does not deny it. He says the objection misses the point, because \"it is enough that logic has the power of distinguishing and examining other things, and, as we may say, of measuring and weighing them.\" Logic produces no crop. It makes every other harvest trustworthy.",
+          "cites": [
+            "2830a322-365b-4af1-83a5-cfe432213179"
+          ]
+        },
+        {
+          "text": "Epictetus is just as firm that logic is not the goal. A student who boasts of understanding Chrysippus has mistaken the tool for the work. The wondrous thing, he says, is not to interpret Chrysippus but \"To understand the will of nature.\" And again: \"we have no need of Chrysippus for his own sake, but in order that we may understand nature.\" This is the balance that the egg and the field were trying to draw. The shell is not the point of the egg, and the fence is not the point of the field. But an egg without a shell spoils, and a field without a fence is trampled.",
+          "cites": [
+            "2830a322-365b-4af1-83a5-cfe432213179",
+            "26fd6cad-02bc-4286-87b2-56f750ca2e87"
+          ]
+        },
+        {
+          "text": "The shortest chapter in the Discourses settles the question with a trap. A student says, \"Persuade me that logic is necessary.\" Epictetus agrees to prove it, and since a proof is a demonstrative argument, he asks how the student will tell a sound proof from a fraud. \"How then will you know if I am cheating you by my argument?\" The student has no answer. \"Do you see, said Epictetus, that you yourself are admitting that logic is necessary, if without it you cannot know so much as this, whether logic is necessary or not necessary?\" The demand for a proof already assumes the very skill it doubts. Anyone who asks to be persuaded has asked to judge arguments.",
+          "cites": [
+            "767598ce-8dab-4374-9dfe-b14b861a3027"
+          ]
+        },
+        {
+          "text": "Now hear the other side. Seneca, writing to his friend Lucilius, mocks the puzzles that filled Stoic classrooms. \"'Mouse' is a syllable. Now a mouse eats cheese; therefore, a syllable eats cheese.\" He imagines himself catching syllables in a mousetrap and scolds the philosopher who knits his brows over such games: \"Philosophy offers counsel.\" He reminds the teacher of philosophy, \"you are retained as counsel for unhappy mankind,\" and the people waiting on that counsel are frightened, poor, sick and condemned. In another letter the target is the Horned argument: \"What you have not lost, you have. But you have not lost any horns. Therefore, you have horns.\" He grants that \"one must cast a glance at dialectic; but it ought to be a mere glance, a sort of greeting from the threshold, merely that one may not be deceived.\"",
+          "cites": [
+            "0b6776b9-c742-4ecc-a45e-1bba4a506890",
+            "37d4a320-2b3c-4220-9c7f-ea2a3bbf0ac2"
+          ]
+        },
+        {
+          "text": "Read Seneca closely and you find he is not against logic. He is against logic cut loose from life. In the letter that dismisses the horn puzzles as harmless as a juggler's trick, saying \"Not to know them does no harm, and mastering them does no good,\" he goes on to ask for a different kind of discrimination. \"It is things that lead us astray: it is between things that you must discriminate.\" Flattery imitates friendship, and \"Vices creep into our hearts under the name of virtues, rashness lurks beneath the appellation of bravery.\" Telling these apart is exactly what Diogenes called wariness and freedom from precipitancy. Seneca wants dialectic aimed at the impressions that actually deceive us. His condition for studying the subject at all is that you \"promptly relate to conduct all that you have read.\" Under siege from death and time, as he puts it, \"I have no time for such nonsense; a mighty undertaking is on my hands.\"",
+          "cites": [
+            "cf956cc3-8cd0-49f1-bbc9-bb97617c55e7",
+            "07dd0d41-6c1c-40d6-bcbd-5d280450b8d1",
+            "37d4a320-2b3c-4220-9c7f-ea2a3bbf0ac2"
+          ]
+        },
+        {
+          "text": "So Seneca and Epictetus agree more than they seem to. Both measure logic by what it does for assent. Seneca fears that the measure will become a toy; Epictetus fears that people will throw the measure away. The school's greatest logician sits behind both of them. Diogenes reports: \"So renowned was he for dialectic that most people thought, if the gods took to dialectic, they would adopt no other system than that of Chrysippus.\" He wrote more than 705 books, and his enemies made fun of their bulk: an Epicurean sniped that if one stripped them of quotations, \"his pages would be left bare.\" Zeller sided with the critics of style and spoke of dry formalism. Logicians of the twentieth century, reading the same fragments, came to a far higher view of what Chrysippus had built, and the last block of this course takes up that comparison.",
+          "cites": [
+            "dd48163f-3cc3-45b9-b853-542f0e7d1983",
+            "124d817d-a20d-4cf6-aedd-e567988ab811",
+            "9190a2a4-7098-4892-bae6-2c3aae4f3341"
+          ]
+        },
+        {
+          "text": "Here, then, is the Stoic answer to the question in this session's title. Logic is the part of philosophy that studies logos, reason as it thinks and speech as it says. Its core is dialectic, \"the science of statements true, false, and neither true nor false,\" and its purpose is a set of virtues, above all the knowledge \"when to give or withhold the mind's assent to impressions.\" It comes first in the order of learning not because it matters most but because every other inquiry uses it. The next question is the one Seneca's phrase raised: when we say something true, what exactly is the thing that is true? Session 2 takes up the Stoic answer, the lekton.",
+          "cites": [
+            "7b5b8c1e-e6ca-4515-a93d-5626c62d540c",
+            "a8d4fb15-aace-473a-b02c-ed1f8385a33e"
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "f36d27ae-a540-4b78-b94e-5ad9e02ea3a0",
+      "author": "Diogenes Laërtius",
+      "work": "Lives of Eminent Philosophers, Book VII",
+      "locator": "7.36–7.40",
+      "translator": "R.D. Hicks",
+      "text_type": "primary"
+    },
+    {
+      "id": "9190a2a4-7098-4892-bae6-2c3aae4f3341",
+      "author": "Eduard Zeller",
+      "work": "The Stoics, Epicureans and Sceptics",
+      "locator": null,
+      "translator": "Oswald J. Reichel",
+      "text_type": "scholarship"
+    },
+    {
+      "id": "767598ce-8dab-4374-9dfe-b14b861a3027",
+      "author": "Epictetus",
+      "work": "Discourses",
+      "locator": "2.24–2.26",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "a8d4fb15-aace-473a-b02c-ed1f8385a33e",
+      "author": "Diogenes Laërtius",
+      "work": "Lives of Eminent Philosophers, Book VII",
+      "locator": "7.46–7.49",
+      "translator": "R.D. Hicks",
+      "text_type": "primary"
+    },
+    {
+      "id": "df8e8464-c877-4468-819f-fbfd58495053",
+      "author": "Diogenes Laërtius",
+      "work": "Lives of Eminent Philosophers, Book VII",
+      "locator": "7.39–7.43",
+      "translator": "R.D. Hicks",
+      "text_type": "primary"
+    },
+    {
+      "id": "7b5b8c1e-e6ca-4515-a93d-5626c62d540c",
+      "author": "Diogenes Laërtius",
+      "work": "Lives of Eminent Philosophers, Book VII",
+      "locator": "7.42–7.46",
+      "translator": "R.D. Hicks",
+      "text_type": "primary"
+    },
+    {
+      "id": "37d4a320-2b3c-4220-9c7f-ea2a3bbf0ac2",
+      "author": "Seneca",
+      "work": "Letters",
+      "locator": "49",
+      "translator": "Richard Mott Gummere",
+      "text_type": "primary"
+    },
+    {
+      "id": "2830a322-365b-4af1-83a5-cfe432213179",
+      "author": "Epictetus",
+      "work": "Discourses",
+      "locator": "1.17",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "b06c0257-cd6a-4c5a-a9b3-8fcf77918aa0",
+      "author": "Eduard Zeller",
+      "work": "The Stoics, Epicureans and Sceptics",
+      "locator": null,
+      "translator": "Oswald J. Reichel",
+      "text_type": "scholarship"
+    },
+    {
+      "id": "1774219e-9e2c-4ca1-9ed9-b5d3c17d72f4",
+      "author": "Seneca",
+      "work": "Letters",
+      "locator": "89",
+      "translator": "Richard Mott Gummere",
+      "text_type": "primary"
+    },
+    {
+      "id": "b32f993d-a63c-4204-8222-ff4db3c0f31d",
+      "author": "Seneca",
+      "work": "Letters",
+      "locator": "89",
+      "translator": "Richard Mott Gummere",
+      "text_type": "primary"
+    },
+    {
+      "id": "0972bf43-62a4-43fa-b507-942c36e2f69a",
+      "author": "Seneca",
+      "work": "Letters",
+      "locator": "89",
+      "translator": "Richard Mott Gummere",
+      "text_type": "primary"
+    },
+    {
+      "id": "30524303-45ab-44c7-8e84-6552e9d43546",
+      "author": "Eduard Zeller",
+      "work": "The Stoics, Epicureans and Sceptics",
+      "locator": null,
+      "translator": "Oswald J. Reichel",
+      "text_type": "scholarship"
+    },
+    {
+      "id": "95de98d9-bfd1-445a-9bb4-69f8f30f33f3",
+      "author": "E. Vernon Arnold",
+      "work": "Roman Stoicism",
+      "locator": null,
+      "translator": null,
+      "text_type": "scholarship"
+    },
+    {
+      "id": "4d171351-f505-4e5d-b1ff-785ba53c4629",
+      "author": "Epictetus",
+      "work": "Discourses",
+      "locator": "1.6–1.7",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "9284eb0a-c323-4b0d-8c3c-fbd5d1c04159",
+      "author": "Epictetus",
+      "work": "Discourses",
+      "locator": "1.7",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "9cd234b8-a6ac-43ad-9f6b-620d1ab02c06",
+      "author": "Epictetus",
+      "work": "Discourses",
+      "locator": "1.7",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "8ef20876-6556-4d7d-bb00-37967a5545c2",
+      "author": "Epictetus",
+      "work": "Discourses",
+      "locator": "1.7–1.8",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "26fd6cad-02bc-4286-87b2-56f750ca2e87",
+      "author": "Epictetus",
+      "work": "Discourses",
+      "locator": "1.17",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "0b6776b9-c742-4ecc-a45e-1bba4a506890",
+      "author": "Seneca",
+      "work": "Letters",
+      "locator": "48",
+      "translator": "Richard Mott Gummere",
+      "text_type": "primary"
+    },
+    {
+      "id": "cf956cc3-8cd0-49f1-bbc9-bb97617c55e7",
+      "author": "Seneca",
+      "work": "Letters",
+      "locator": "45",
+      "translator": "Richard Mott Gummere",
+      "text_type": "primary"
+    },
+    {
+      "id": "07dd0d41-6c1c-40d6-bcbd-5d280450b8d1",
+      "author": "Seneca",
+      "work": "Letters",
+      "locator": "89",
+      "translator": "Richard Mott Gummere",
+      "text_type": "primary"
+    },
+    {
+      "id": "dd48163f-3cc3-45b9-b853-542f0e7d1983",
+      "author": "Diogenes Laërtius",
+      "work": "Lives of Eminent Philosophers, Book VII",
+      "locator": "7.177–7.180",
+      "translator": "R.D. Hicks",
+      "text_type": "primary"
+    },
+    {
+      "id": "124d817d-a20d-4cf6-aedd-e567988ab811",
+      "author": "Diogenes Laërtius",
+      "work": "Lives of Eminent Philosophers, Book VII",
+      "locator": "7.180–7.183",
+      "translator": "R.D. Hicks",
+      "text_type": "primary"
+    }
+  ],
+  "passages": {
+    "f36d27ae-a540-4b78-b94e-5ad9e02ea3a0": "Philosophic doctrine, say the Stoics, falls into three parts: one physical, another ethical, and the third logical. Zeno of Citium was the first to make this division in his Exposition of Doctrine , and Chrysippus too did so in the first book of his Exposition of Doctrine and the first book of his Physics ; and so too Apollodorus and Syllus in the first part of their Introductions to Stoic Doctrine , as also Eudromus in his Elementary Treatise on Ethics , Diogenes the Babylonian, and Posidonius. These parts are called by Apollodorus “Heads of Commonplace”; by Chrysippus and Eudromus specific divisions; by others generic divisions. SECTION 40. . Philosophy, they say, is like an animal, Logic corresponding to the bones and sinews, Ethics to the fleshy parts, Physics to the soul.",
+    "9190a2a4-7098-4892-bae6-2c3aae4f3341": "in Chrysippus this fondness degenerated to a dry formalism devoid of taste. logic was subservient to the other two branches of science, being only an outpost of the system. ethics appears at one time, at another time natural science, to be the aim and soul of the whole system.",
+    "767598ce-8dab-4374-9dfe-b14b861a3027": "“Persuade me that logic is necessary,” How then will you know if I am cheating you by my argument? The man was silent. Do you see, said Epictetus, that you yourself are admitting that logic is necessary, if without it you cannot know so much as this, whether logic is necessary or not necessary?",
+    "a8d4fb15-aace-473a-b02c-ed1f8385a33e": "Dialectic, they said, is indispensable and is itself a virtue, embracing other particular virtues under it. Freedom from precipitancy is a knowledge when to give or withhold the mind’s assent to impressions. By wariness they mean a strong presumption against what at the moment seems probable, so as not to be taken in by it. Irrefutability is strength in argument so as not to be brought over by it to the opposite side. Earnestness (or absence of frivolity) is a habit of referring presentations to right reason. Knowledge itself they define either as unerring apprehension or as a habit or state which in reception of presentations cannot be shaken by argument. Without the study of dialectic, they say, the wise man cannot guard himself in argument so as never to fall; for it enables him to distinguish between truth and falsehood, and to discriminate what is merely plausible and what is ambiguously expressed, Overhastiness in assertion affects the actual course of events, so that, unless we have our perceptions well trained, we are liable to fall into unseemly conduct and heedlessness; for it belongs to the same person to converse well and to argue well,",
+    "df8e8464-c877-4468-819f-fbfd58495053": "Philosophy, they say, is like an animal, Logic corresponding to the bones and sinews, Ethics to the fleshy parts, Physics to the soul. Another simile they use is that of an egg: the shell is Logic, next comes the white, Ethics, and the yolk in the centre is Physics. Or, again, they liken Philosophy to a fertile field: Logic being the encircling fence, Ethics the crop, Physics the soil or the trees. Or, again, to a city strongly walled and governed by reason. No single part, some Stoics declare, is independent of any other part, but all blend together. Nor was it usual to teach them separately. Others, however, start their course with Logic, go on to Physics, and finish with Ethics; Cleanthes makes not three, but six parts, Dialectic, Rhetoric, Ethics, Politics, Physics, Theology. Now the part which deals with canons or criteria they admit as a means for the discovery of truth, since in the course of it they explain the different kinds of perceptions that we have. And similarly the part about definitions is accepted as a means of recognizing truth, inasmuch as things are apprehended by means of general notions. Further, by rhetoric they understand the science of speaking well on matters set forth by plain narrative, and by dialectic that of correctly discussing subjects by question and answer; hence their alternative definition of it as the science of statements true, false, and neither true nor false.",
+    "7b5b8c1e-e6ca-4515-a93d-5626c62d540c": "hence their alternative definition of it as the science of statements true, false, and neither true nor false. Dialectic (they hold) falls under two heads: subjects of discourse and language. And the subjects fall under the following headings: presentations and the various products to which they give rise, propositions enunciated and their constituent subjects and predicates, and the fallacies known as the Veiled, or Horned, No man, and The Mowers. wherein are included written language and the parts of speech, with a discussion of errors in syntax and in single words, The study of syllogisms they declare to be of the greatest service, as showing us what is capable of yielding demonstration; and this contributes much to the formation of correct judgements, and their arrangement and retention in memory give a scientific character to our conception of things. Demonstration is an argument inferring by means of what is better apprehended something less clearly apprehended. A presentation (or mental impression) is an imprint on the soul: the name having been appropriately borrowed from the imprint made by the seal upon the wax.",
+    "37d4a320-2b3c-4220-9c7f-ea2a3bbf0ac2": "I do not deny that one must cast a glance at dialectic; but it ought to be a mere glance, a sort of greeting from the threshold, merely that one may not be deceived, “What you have not lost, you have. But you have not lost any horns. Therefore, you have horns,” I have no time for such nonsense; a mighty undertaking is on my hands.",
+    "2830a322-365b-4af1-83a5-cfe432213179": "Reason therefore is analysed by itself. This is the reason, I suppose, why they (the Stoic teachers) place the logical art first, as in the measuring of corn we place first the examination of the measure. Yes; but the modius is only wood, and a thing which produces no fruit. it is enough that logic has the power of distinguishing and examining other things, and, as we may say, of measuring and weighing them. To understand the will of nature.",
+    "b06c0257-cd6a-4c5a-a9b3-8fcf77918aa0": "logic, although introduced later than the other two branches of study, is the instrument by means of which they are put into scientific shape. how the physical and logical parts of the system gradually gathered around the original kernel of ethics.",
+    "1774219e-9e2c-4ca1-9ed9-b5d3c17d72f4": "The greatest authors, and the greatest number of authors, have maintained that there are three divisions of philosophy—moral, natural, and rational. The first keeps the soul in order; the second investigates the universe; the third works out the essential meanings of words, their combinations, and the proofs which keep falsehood from creeping in and displacing truth.",
+    "b32f993d-a63c-4204-8222-ff4db3c0f31d": "The Epicureans held that philosophy was twofold, natural and moral; they did away with the rational branch. they themselves also introduced a heading to which they give the name “forensic and regulative,” which is merely “rational” under another name, Aristo of Chios remarked that the natural and the rational were not only superfluous, but were also contradictory.",
+    "0972bf43-62a4-43fa-b507-942c36e2f69a": "Dialectic is divided into two parts: words and their meanings, that is, into things which are said, and the words in which they are said.",
+    "30524303-45ab-44c7-8e84-6552e9d43546": "Words and thoughts are, according to this view, the very same things regarded under different aspects. Two parts only of the Stoic logic possess any real interest",
+    "95de98d9-bfd1-445a-9bb4-69f8f30f33f3": "Even the Romans found it impossible to translate Xéyos by any single word, and they therefore adopted the phrase ratio et oratio (reason and speech) ;",
+    "4d171351-f505-4e5d-b1ff-785ba53c4629": "The handling of sophistical and hypothetical arguments, and of those which derive their conclusions from questioning, and in a word the handling of all such arguments, relates to the duties of life, though the many do not know this truth. For what is the end proposed in reasoning? To establish true propositions, to remove the false, to withhold assent from those which are not plain. What else than the faculty which proves and distinguishes the genuine and the spurious drachmae?",
+    "9284eb0a-c323-4b0d-8c3c-fbd5d1c04159": "as to have borrowed is not enough to make a man still a debtor, but to this must be added the fact that he continues to owe the money and that the debt is not paid,",
+    "9cd234b8-a6ac-43ad-9f6b-620d1ab02c06": "the premises undergo variations, and give occasion to the foolish to be confounded, if they do not see what conclusions (consequences) are.",
+    "8ef20876-6556-4d7d-bb00-37967a5545c2": "I suppose, I said, that I have burnt the Capitol. Slave, he replied, was the thing omitted here the Capitol? But for a man to use the appearances presented to him rashly and foolishly and carelessly, and not to understand argument, nor demonstration, nor sophism,",
+    "26fd6cad-02bc-4286-87b2-56f750ca2e87": "For we have no need of Chrysippus for his own sake, but in order that we may understand nature.",
+    "0b6776b9-c742-4ecc-a45e-1bba4a506890": "“ ‘Mouse’ is a syllable. Now a mouse eats cheese; therefore, a syllable eats cheese.” Philosophy offers counsel. It is no occasion for jest; you are retained as counsel for unhappy mankind.",
+    "cf956cc3-8cd0-49f1-bbc9-bb97617c55e7": "It is things that lead us astray: it is between things that you must discriminate. How closely flattery resembles friendship! Vices creep into our hearts under the name of virtues, rashness lurks beneath the appellation of bravery, Not to know them does no harm, and mastering them does no good.",
+    "07dd0d41-6c1c-40d6-bcbd-5d280450b8d1": "I am not trying to discourage you, excellent Lucilius, from reading on this subject, provided only that you promptly relate to conduct all that you have read.",
+    "dd48163f-3cc3-45b9-b853-542f0e7d1983": "So renowned was he for dialectic that most people thought, if the gods took to dialectic, they would adopt no other system than that of Chrysippus. He had abundance of matter, but in style he was not successful. In industry he surpassed every one, as the list of his writings shows; for there are more than 705 of them.",
+    "124d817d-a20d-4cf6-aedd-e567988ab811": "“If one were to strip the books of Chrysippus of all extraneous quotations, his pages would be left bare.” he wrote 500 lines a day."
+  }
+}

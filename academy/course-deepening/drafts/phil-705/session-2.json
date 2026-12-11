@@ -1,0 +1,420 @@
+{
+  "course": "phil-705",
+  "session_id": 2,
+  "title": "The Lekton: What Language Is About",
+  "generated_at": "2026-12-11T21:11:06.729Z",
+  "model": "claude",
+  "models_used": [
+    "claude"
+  ],
+  "effort": null,
+  "method": "Written in a Claude thread from rag_corpus searches, no API run. Every quotation was checked against the stored passage by SQL.",
+  "sql_checked_at": "2026-12-11: 43 quotations and 19 cited passages checked against rag_corpus, 0 failed",
+  "status": "accepted",
+  "problems": [],
+  "stats": {
+    "briefingWords": 474,
+    "sessionWords": 2642,
+    "parts": 4,
+    "distinctCites": 19
+  },
+  "usage": {},
+  "cost_usd": 0,
+  "briefing": [
+    {
+      "text": "Say the sentence Cato is walking. Three things are now in play. There is the sound, a puff of air shaped by your throat and lips. There is Cato, a man with a body, moving his legs somewhere in Rome. And there is what you said about him, the thing a listener grasps and can agree or disagree with. The first two are easy to locate. The third is not. Seneca reports the Stoic answer in one of his late letters: the man you see is a body, but what you say about him \"is not body; it is a certain declarative fact concerning body.\"",
+      "cites": [
+        "d6addcd4-182f-4fa0-b1ea-4bbc6301da02"
+      ]
+    },
+    {
+      "text": "That answer is stranger than it looks, because the Stoics were the most thoroughgoing materialists of the ancient world. Zeller sums up their position: \"nothing real exists except what is material.\" Soul, virtue, even the voice that speaks are bodies for them. So when they made room for something that is not a body, the thing that is said, which they called the lekton, they were straining their own system. This session asks why they did it and what it bought them.",
+      "cites": [
+        "6fc8fcf1-81e4-47b4-9ee1-e026eee78f33"
+      ]
+    },
+    {
+      "text": "Every later session leans on this one. When the Stoics define a proposition, a valid argument, a true statement or the object of assent, they are talking about lekta. Diogenes reports that for them \"A judgement is that which is either true or false,\" and a judgement in this sense is a kind of lekton, not a sound and not a thing in the world. If you treat meaning as just a noise, or just a picture in the head, the Stoic logic of the next eighteen sessions will not make sense, and neither will their claim that we can be held responsible for what we assent to.",
+      "cites": [
+        "c572fc1b-0fbb-4c1e-8f46-37b5ac420b62"
+      ]
+    },
+    {
+      "text": "Watch the argument that the voice is a body. Diogenes gives it in a single line: \"For whatever produces an effect is body; and voice, as it proceeds from those who utter it to those who hear it, does produce an effect.\" Then ask what this principle implies for anything that does not produce an effect.",
+      "cites": [
+        "da846961-db46-44ee-bbcb-9dbcbf74d196"
+      ]
+    },
+    {
+      "text": "Watch the translators. Hicks renders lekton as verbal expression and matters of discourse, Gummere as utterance, declaration and statement, Zeller as that which is uttered or expression. They are all reaching for one Greek word.",
+      "cites": [
+        "ccd12ad3-a59d-4677-b77f-629cc660b865",
+        "d6addcd4-182f-4fa0-b1ea-4bbc6301da02",
+        "ffa5a40e-c47f-409a-9c81-643f9e30b964"
+      ]
+    },
+    {
+      "text": "Watch Seneca in Letter 117. He reports the Stoic distinction between wisdom and being wise, then refuses to accept it. Decide whether his objection is about language or about ethics.",
+      "cites": [
+        "c39191c4-8868-4f0f-883b-951512de1e4e",
+        "db5b7b0e-f7b3-4db2-8c37-b452e9d6239b"
+      ]
+    },
+    {
+      "text": "Come ready to answer one question: if the thing said is not a body, is it real? Use Seneca's report of the school's view that \"in the order of nature some things exist, and other things do not exist,\" and explain in your own words how something can belong to nature without existing in the full Stoic sense.",
+      "cites": [
+        "067992c8-3e1a-48ea-99cb-f7fe210dc648"
+      ]
+    }
+  ],
+  "briefing_fields": [
+    "problem",
+    "problem",
+    "whyItMatters",
+    "whatToWatchFor",
+    "whatToWatchFor",
+    "whatToWatchFor",
+    "yourTask"
+  ],
+  "parts": [
+    {
+      "title": "Voice Is a Body",
+      "paragraphs": [
+        {
+          "text": "To see why the lekton was needed, start with what the Stoics took to be real. Zeller describes the shock a reader feels coming to them from Plato and Aristotle. They agreed with Plato that a real thing is whatever can act or be acted upon, but they gave that power only to bodies, and so concluded that \"nothing real exists except what is material.\" Zeller adds the qualification that matters for this session: where they could not deny some kind of existence to the incorporeal, they held that \"whereas of what is incorporeal only a certain modified kind of Being can be predicated.\" Arnold puts the same monism in five words: \"Body is; that which is not body is not.\" Everything in this session is an attempt to see how much weight that last clause can bear.",
+          "cites": [
+            "6fc8fcf1-81e4-47b4-9ee1-e026eee78f33",
+            "aadd5fb6-a5ad-4940-addb-8a6b3e06bbbe"
+          ]
+        },
+        {
+          "text": "The principle behind the materialism is causal. Arnold quotes Cleanthes arguing about the soul: the incorporeal \"cannot be affected by the corporeal, nor the corporeal by the incorporeal, but only the corporeal by the corporeal.\" Since the soul blushes with shame and the body sickens the soul, the soul must be a body. The same reasoning runs through Stoic physics, and it is why Zeller can list the soul, God, virtue and even the properties of things among bodies. Nothing gets to push or be pushed unless it is a body. This is a powerful and simple picture of the world, and it is the picture into which the Stoic theory of language had to fit.",
+          "cites": [
+            "7d3e0290-0fd1-491c-8bb5-bcc2a0b05525",
+            "6fc8fcf1-81e4-47b4-9ee1-e026eee78f33"
+          ]
+        },
+        {
+          "text": "Their theory of language therefore begins, as Diogenes reports, with the voice, and the voice comes out as a body. \"Now voice is a percussion of the air or the proper object of the sense of hearing,\" he says, citing Diogenes of Babylon. An animal's cry is just air struck by impulse, but a human voice is articulate and, in the Babylonian's phrase, \"an utterance of reason, having the quality of coming to maturity at the age of fourteen.\" Then comes the argument: \"For whatever produces an effect is body; and voice, as it proceeds from those who utter it to those who hear it, does produce an effect.\" Sound reaches the ear and changes the hearer. That is enough to make it a body.",
+          "cites": [
+            "da846961-db46-44ee-bbcb-9dbcbf74d196"
+          ]
+        },
+        {
+          "text": "Zeller follows the same thought into the mind. For the Stoics \"even the process of thought consists in a material change within the soul, and an uttered word, in a certain movement of the atmosphere.\" So far we have two bodies: the speaker's soul in a certain condition, and the air in a certain motion. If language were only that, there would be nothing in it that could be true or false. A movement of air is not true. A state of the soul is not true either, any more than a bruise is true. Something else has to carry the truth.",
+          "cites": [
+            "ffa5a40e-c47f-409a-9c81-643f9e30b964"
+          ]
+        },
+        {
+          "text": "Diogenes marks the place where that something enters by a series of distinctions. \"There is a difference between voice and speech; because, while voice may include mere noise, speech is always articulate.\" Articulate speech is still not enough: speech \"differs from a sentence or statement, because the latter always signifies something,\" and the Stoic example of a nonsense word, blituri, shows that a perfectly articulate sound may mean nothing at all. Finally: \"And to frame a sentence is more than mere utterance, for while vocal sounds are uttered, things are meant, that is, are matters of discourse.\" Hicks's phrase matters of discourse is his rendering of lekta. The sounds are uttered. What is meant is something else, and it is that something else this session is about.",
+          "cites": [
+            "eca76d01-abd9-4e94-bb11-aa8ae75e6fe9"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Three Things in Every Saying",
+      "paragraphs": [
+        {
+          "text": "The Stoics organised their whole logic around the gap between sound and sense. Diogenes reports two definitions of dialectic side by side. \"Posidonius defines Dialectic as the science dealing with truth, falsehood, and that which is neither true nor false; whereas Chrysippus takes its subject to be signs and things signified.\" The two definitions point at the same place. Truth and falsity belong to what is signified, and Chrysippus's pairing of signs and things signified is the oldest form of the distinction between a word and its meaning that philosophy of language still uses.",
+          "cites": [
+            "ccd12ad3-a59d-4677-b77f-629cc660b865"
+          ]
+        },
+        {
+          "text": "Seneca gives the Roman version in his letter on the divisions of philosophy. \"Dialectic is divided into two parts: words and their meanings, that is, into things which are said, and the words in which they are said.\" Note the order of his gloss. The meanings come first and are called things which are said, which is a close Latin calque on lekta. The words come second, as the vehicle. Seneca is writing for a reader with no Greek, and he still keeps the Stoic priority: what is said is one thing, and the words used to say it are another.",
+          "cites": [
+            "0972bf43-62a4-43fa-b507-942c36e2f69a"
+          ]
+        },
+        {
+          "text": "The fullest ancient statement of the three-way distinction survives in Sextus Empiricus, a later sceptic who reports it in order to attack it. He sets out a signifier, which is the sound, a signified, which is the thing revealed by the sound and grasped by the mind, and the external object, which in his example is Dion himself. The sound and Dion are bodies; the signified is not. Sextus's text is not in our corpus, so this course cannot quote it here, but the same structure appears in the sources we do have, and Zeller states it cleanly. The lekton is the thought regarded by itself, \"differing alike from the external object to which it refers, from the sound by which it is expressed, and from the power of mind which produces it.\"",
+          "cites": [
+            "ffa5a40e-c47f-409a-9c81-643f9e30b964"
+          ]
+        },
+        {
+          "text": "Zeller's sentence adds a fourth item to Sextus's three, and it is worth slowing down on it. The lekton is not the sound, and not the object, and also not the mental activity that produces it. Diogenes reports a definition that fixes its relation to that activity: \"By verbal expression they mean that of which the content corresponds to some rational presentation.\" A rational presentation is an impression in a rational soul, a body in a certain state. The lekton is what that impression presents, the content it offers for assent. Two people can have different impressions, in different souls, with the same content. One person can have the same content in mind today and next week. The lekton is what stays the same.",
+          "cites": [
+            "ffa5a40e-c47f-409a-9c81-643f9e30b964",
+            "ccd12ad3-a59d-4677-b77f-629cc660b865"
+          ]
+        },
+        {
+          "text": "This is also why the lekton is not a mental image. Diogenes keeps a separate entry for that: \"A notion or object of thought is a presentation to the intellect, which though not really substance nor attribute is quasi-substance or quasi-attribute.\" His example makes the difference plain. \"Thus an image of a horse may rise before the mind, although there is no horse present.\" An image of a horse is not true or false; it is just there. But the statement that a horse is present is either true or false. The image belongs to the inner life of one soul. The statement can be asserted by one person and denied by another, which is exactly what logic needs.",
+          "cites": [
+            "94ea3250-9fa6-4b33-8370-dd3c8fa1b932"
+          ]
+        },
+        {
+          "text": "The point of all this is to give truth a home. Diogenes reports Chrysippus's definition: \"A judgement is that which is either true or false,\" and illustrates with the Stoic example sentence It is day. \"Now, if it really is day, the judgement before us is true, but if not, it is false.\" The judgement, the axioma that later sessions study in detail, is a complete lekton. The sounds of the sentence do not change between morning and midnight, and neither does any inner image, but the judgement goes from true to false as the day turns to night. Only something with a content tied to the world can do that.",
+          "cites": [
+            "c572fc1b-0fbb-4c1e-8f46-37b5ac420b62"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Cato Walks: Seneca and Letter 117",
+      "paragraphs": [
+        {
+          "text": "The best Latin evidence for the lekton comes from a letter in which Seneca is annoyed. In Gummere's edition it carries the title On Real Ethics as Superior to Syllogistic Subtleties, and it opens with Lucilius's question: \"Your query is, whether the Stoic belief is true: that wisdom is a Good, but that being wise is not a Good.\" Seneca says he cannot disagree with his fellow Stoics without losing standing among them, nor agree without troubling his conscience, and then he sets out the school view with real care before rejecting it. The result is a clear report of a technical doctrine by someone who did not like it.",
+          "cites": [
+            "c39191c4-8868-4f0f-883b-951512de1e4e"
+          ]
+        },
+        {
+          "text": "The school view rests on the materialist principle from the first part of this session. \"We of the Stoic school believe that the Good is corporeal, because the Good is active, and whatever is active is corporeal.\" Wisdom is a good, so wisdom is a body: a soul in a certain excellent condition. But being wise is not rated the same way. \"For it is incorporeal and accessory to something else, in other words, wisdom; hence it is in no respect active or helpful.\" Being wise is what is said of the wise man. It is a predicate, an incomplete lekton, and lekta do not act. Since only what acts can be good, being wise cannot be a good, however much we want it.",
+          "cites": [
+            "c39191c4-8868-4f0f-883b-951512de1e4e",
+            "510ad995-3345-4bff-a687-57ede3fa7177"
+          ]
+        },
+        {
+          "text": "Seneca then gives the source of the distinction. \"The old masters of dialectic, however, distinguish between these two conceptions; and from them the classification has come right down to the Stoics.\" He offers the dialecticians' illustration: \"A field is one thing, and the possession of the field another thing,\" because possessing refers to the possessor, not to the soil. In the same way wisdom is a condition of a soul, and being wise is something true of the person who has that soul. The second is not another body sitting next to the first. It is a way of speaking about the first.",
+          "cites": [
+            "53d369d7-9f11-432c-852d-88b7eac77298",
+            "d6addcd4-182f-4fa0-b1ea-4bbc6301da02"
+          ]
+        },
+        {
+          "text": "Then comes the passage that every study of the lekton cites. The Stoics, Seneca reports, say there are natural classes of bodies, a man, a horse. \"Then there attend on the bodily natures certain movements of the mind which declare something about the body.\" I see Cato walking: \"The senses indicate this, and the mind believes it.\" What I see is a body. But when I say Cato walks, what I say \"is not body; it is a certain declarative fact concerning body,\" which, the passage adds, the school called variously an utterance, a declaration or a statement. \"And it makes considerable difference whether you mention the person directly, or speak concerning the person.\" Seeing grasps a body. Saying produces something about a body, and that something is the lekton.",
+          "cites": [
+            "d6addcd4-182f-4fa0-b1ea-4bbc6301da02"
+          ]
+        },
+        {
+          "text": "Notice how much the short passage contains. There is the body seen, Cato. There is the perception, a movement in the soul. There is assent, in the phrase the mind believes it, which a later session will treat at length. And there is what is said, which is neither Cato nor the movement in the soul. Every piece of the Stoic theory of knowledge appears here in a few lines, and the lekton sits exactly where Diogenes put it: between the body that is perceived and the sound that expresses what is perceived.",
+          "cites": [
+            "d6addcd4-182f-4fa0-b1ea-4bbc6301da02",
+            "ccd12ad3-a59d-4677-b77f-629cc660b865"
+          ]
+        },
+        {
+          "text": "Seneca's own reply is ethical, not logical. He argues that if being wise can belong only to the good man, it is neither evil nor indifferent and must be a good, and that \"The only quality which could prevent it from being a Good, would be incorporeality.\" His deepest objection is a plain confession: \"For I only wish to be a wise man in order to be wise.\" To him a doctrine that ranks the activity of wisdom lower than its possession has lost touch with what wisdom is for. The objection is fair, but it also shows the price of the lekton. Once you allow incorporeal things into a world where only bodies act, you must decide what they are good for, and the Stoics' answer was that they are good for nothing, though they are what every thought and every argument is about.",
+          "cites": [
+            "53d369d7-9f11-432c-852d-88b7eac77298",
+            "db5b7b0e-f7b3-4db2-8c37-b452e9d6239b"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Something, Not Nothing",
+      "paragraphs": [
+        {
+          "text": "The lekton was not the only thing the Stoics could not make into a body. Zeller lists the others: \"Among such include empty space, place, time, and expression,\" the last being his word for the lekton. Arnold gives the same four in his account of the Stoic foundations of physics, describing the lekta, with mental conceptions in general, as things \"which stand as a class in contrast with the real objects to which they may or may not respectively correspond.\" The void, place and time are needed for bodies to be anywhere or to last any while. The lekton is needed for bodies to be talked about. All four are features of a world of bodies without themselves being bodies.",
+          "cites": [
+            "5b46a93d-0787-4c26-ab39-7fa9697a1f2a",
+            "aadd5fb6-a5ad-4940-addb-8a6b3e06bbbe"
+          ]
+        },
+        {
+          "text": "That leaves a classification problem, and the Stoics solved it by changing the top of their tree. If being belongs only to bodies, being cannot be the highest kind, because it would leave out the void and the lekton. So, Zeller explains, a later generation put Something at the top, and \"This indefinite Something comprehends alike what is material and what is not material.\" Seneca reports the same move in his letter on Plato's ways of dividing what exists, giving the Stoics' reasoning: \"in the order of nature some things exist, and other things do not exist. And even the things that do not exist are really part of the order of nature.\" His examples are centaurs and giants, \"which have begun to have a definite shape, although they have no bodily consistency.\"",
+          "cites": [
+            "e82d0a91-1b08-4efe-8ce3-1aa46c4e2ad8",
+            "067992c8-3e1a-48ea-99cb-f7fe210dc648"
+          ]
+        },
+        {
+          "text": "Modern scholars usually describe the incorporeals with a different verb. Bodies exist; incorporeals subsist. The verb is a way of saying that the lekton is part of the furniture of the world, something we can think about, refer to and argue over, without being a cause. It is not a Platonic Form floating free of everything, because a lekton subsists only in relation to rational impressions; Diogenes's definition ties it to what corresponds to some rational presentation. Nor is it nothing at all, because two people can disagree about the same lekton, and one of them can be right. Diogenes even lists our grasp of meaning among the notions that reach beyond the senses: \"Furthermore, there are notions which imply a sort of transition to the realm of the imperceptible: such are those of space and of the meaning of terms.\"",
+          "cites": [
+            "ccd12ad3-a59d-4677-b77f-629cc660b865",
+            "2cd281a0-6e6b-454d-a3eb-c87ad8d3108e"
+          ]
+        },
+        {
+          "text": "Zeller doubted that the Stoics could have it both ways. He raises the question directly, \"How far was it correct for the Stoics to speak of thoughts as existing, seeing they are not material,\" and later concludes that \"How they could harmonise belief in incorporeal things with their tenet that existence alone belongs to what is material is not on record.\" That is a fair complaint about our evidence. It is also possible to read the Stoics more kindly. They held that only bodies act, not that only bodies can be truly spoken of. The lekton marks the line between what does things and what is said about what does things, and a materialist who wants to talk about bodies at all needs both sides of that line.",
+          "cites": [
+            "ffa5a40e-c47f-409a-9c81-643f9e30b964",
+            "5b46a93d-0787-4c26-ab39-7fa9697a1f2a"
+          ]
+        },
+        {
+          "text": "Here, then, is what the lekton bought them. It gave truth and falsity a bearer that is neither a puff of air nor a private picture. It gave logic a subject matter, the things signified, that stays fixed across speakers, languages and occasions. It explained how the same statement can be asserted by one person and denied by another. And it set up the theory of assent: when the mind believes that Cato walks, what it accepts is a lekton. The next session divides lekta into complete and incomplete, and the sessions after it build propositions, connectives and arguments out of them. Every one of those steps assumes the distinction drawn here, between the body that speaks, the body spoken of, and what is said.",
+          "cites": [
+            "d6addcd4-182f-4fa0-b1ea-4bbc6301da02",
+            "c572fc1b-0fbb-4c1e-8f46-37b5ac420b62"
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "d6addcd4-182f-4fa0-b1ea-4bbc6301da02",
+      "author": "Seneca",
+      "work": "Letters",
+      "locator": "117",
+      "translator": "Richard Mott Gummere",
+      "text_type": "primary"
+    },
+    {
+      "id": "6fc8fcf1-81e4-47b4-9ee1-e026eee78f33",
+      "author": "Eduard Zeller",
+      "work": "The Stoics, Epicureans and Sceptics",
+      "locator": null,
+      "translator": "Oswald J. Reichel",
+      "text_type": "scholarship"
+    },
+    {
+      "id": "c572fc1b-0fbb-4c1e-8f46-37b5ac420b62",
+      "author": "Diogenes Laërtius",
+      "work": "Lives of Eminent Philosophers, Book VII",
+      "locator": "7.63–7.66",
+      "translator": "R.D. Hicks",
+      "text_type": "primary"
+    },
+    {
+      "id": "da846961-db46-44ee-bbcb-9dbcbf74d196",
+      "author": "Diogenes Laërtius",
+      "work": "Lives of Eminent Philosophers, Book VII",
+      "locator": "7.53–7.56",
+      "translator": "R.D. Hicks",
+      "text_type": "primary"
+    },
+    {
+      "id": "ccd12ad3-a59d-4677-b77f-629cc660b865",
+      "author": "Diogenes Laërtius",
+      "work": "Lives of Eminent Philosophers, Book VII",
+      "locator": "7.61–7.63",
+      "translator": "R.D. Hicks",
+      "text_type": "primary"
+    },
+    {
+      "id": "ffa5a40e-c47f-409a-9c81-643f9e30b964",
+      "author": "Eduard Zeller",
+      "work": "The Stoics, Epicureans and Sceptics",
+      "locator": null,
+      "translator": "Oswald J. Reichel",
+      "text_type": "scholarship"
+    },
+    {
+      "id": "c39191c4-8868-4f0f-883b-951512de1e4e",
+      "author": "Seneca",
+      "work": "Letters",
+      "locator": "116–117",
+      "translator": "Richard Mott Gummere",
+      "text_type": "primary"
+    },
+    {
+      "id": "db5b7b0e-f7b3-4db2-8c37-b452e9d6239b",
+      "author": "Seneca",
+      "work": "Letters",
+      "locator": "117",
+      "translator": "Richard Mott Gummere",
+      "text_type": "primary"
+    },
+    {
+      "id": "067992c8-3e1a-48ea-99cb-f7fe210dc648",
+      "author": "Seneca",
+      "work": "Letters",
+      "locator": "58",
+      "translator": "Richard Mott Gummere",
+      "text_type": "primary"
+    },
+    {
+      "id": "aadd5fb6-a5ad-4940-addb-8a6b3e06bbbe",
+      "author": "E. Vernon Arnold",
+      "work": "Roman Stoicism",
+      "locator": null,
+      "translator": null,
+      "text_type": "scholarship"
+    },
+    {
+      "id": "7d3e0290-0fd1-491c-8bb5-bcc2a0b05525",
+      "author": "E. Vernon Arnold",
+      "work": "Roman Stoicism",
+      "locator": null,
+      "translator": null,
+      "text_type": "scholarship"
+    },
+    {
+      "id": "eca76d01-abd9-4e94-bb11-aa8ae75e6fe9",
+      "author": "Diogenes Laërtius",
+      "work": "Lives of Eminent Philosophers, Book VII",
+      "locator": "7.56–7.59",
+      "translator": "R.D. Hicks",
+      "text_type": "primary"
+    },
+    {
+      "id": "0972bf43-62a4-43fa-b507-942c36e2f69a",
+      "author": "Seneca",
+      "work": "Letters",
+      "locator": "89",
+      "translator": "Richard Mott Gummere",
+      "text_type": "primary"
+    },
+    {
+      "id": "94ea3250-9fa6-4b33-8370-dd3c8fa1b932",
+      "author": "Diogenes Laërtius",
+      "work": "Lives of Eminent Philosophers, Book VII",
+      "locator": "7.58–7.61",
+      "translator": "R.D. Hicks",
+      "text_type": "primary"
+    },
+    {
+      "id": "510ad995-3345-4bff-a687-57ede3fa7177",
+      "author": "Seneca",
+      "work": "Letters",
+      "locator": "117",
+      "translator": "Richard Mott Gummere",
+      "text_type": "primary"
+    },
+    {
+      "id": "53d369d7-9f11-432c-852d-88b7eac77298",
+      "author": "Seneca",
+      "work": "Letters",
+      "locator": "117",
+      "translator": "Richard Mott Gummere",
+      "text_type": "primary"
+    },
+    {
+      "id": "5b46a93d-0787-4c26-ab39-7fa9697a1f2a",
+      "author": "Eduard Zeller",
+      "work": "The Stoics, Epicureans and Sceptics",
+      "locator": null,
+      "translator": "Oswald J. Reichel",
+      "text_type": "scholarship"
+    },
+    {
+      "id": "e82d0a91-1b08-4efe-8ce3-1aa46c4e2ad8",
+      "author": "Eduard Zeller",
+      "work": "The Stoics, Epicureans and Sceptics",
+      "locator": null,
+      "translator": "Oswald J. Reichel",
+      "text_type": "scholarship"
+    },
+    {
+      "id": "2cd281a0-6e6b-454d-a3eb-c87ad8d3108e",
+      "author": "Diogenes Laërtius",
+      "work": "Lives of Eminent Philosophers, Book VII",
+      "locator": "7.51–7.54",
+      "translator": "R.D. Hicks",
+      "text_type": "primary"
+    }
+  ],
+  "passages": {
+    "d6addcd4-182f-4fa0-b1ea-4bbc6301da02": "A field is one thing, and the possession of the field another thing; Then there attend on the bodily natures certain movements of the mind which declare something about the body. The senses indicate this, and the mind believes it. is not body; it is a certain declarative fact concerning body And it makes considerable difference whether you mention the person directly, or speak concerning the person.",
+    "6fc8fcf1-81e4-47b4-9ee1-e026eee78f33": "nothing real exists except what is material; whereas of what is incorporeal only a certain modified kind of Being can be predicated.",
+    "c572fc1b-0fbb-4c1e-8f46-37b5ac420b62": "A judgement is that which is either true or false, Now, if it really is day, the judgement before us is true, but if not, it is false.",
+    "da846961-db46-44ee-bbcb-9dbcbf74d196": "Now voice is a percussion of the air or the proper object of the sense of hearing, as Diogenes the Babylonian says in his handbook On Voice . While the voice or cry of an animal is just a percussion of air brought about by natural impulse, an utterance of reason, having the quality of coming to maturity at the age of fourteen. Furthermore, voice according to the Stoics is something corporeal: For whatever produces an effect is body; and voice, as it proceeds from those who utter it to those who hear it, does produce an effect. A statement or proposition is speech that issues from the mind and signifies something,",
+    "ccd12ad3-a59d-4677-b77f-629cc660b865": "Posidonius defines Dialectic as the science dealing with truth, falsehood, and that which is neither true nor false; whereas Chrysippus takes its subject to be signs and things signified. Such then is the gist of what the Stoics say in their theory of language. By verbal expression they mean that of which the content corresponds to some rational presentation. Of such expressions the Stoics say that some are complete in themselves and others defective.",
+    "ffa5a40e-c47f-409a-9c81-643f9e30b964": "differing alike from the external object to which it refers, from the sound by which it is expressed, and from the power of mind which produces it. even the process of thought consists in a material change within the soul, and an uttered word, in a certain movement of the atmosphere. How far was it correct for the Stoics to speak of thoughts as existing, seeing they are not material,",
+    "c39191c4-8868-4f0f-883b-951512de1e4e": "Your query is, whether the Stoic belief is true: that wisdom is a Good, but that being wise is not a Good. We of the Stoic school believe that the Good is corporeal, because the Good is active, and whatever is active is corporeal.",
+    "db5b7b0e-f7b3-4db2-8c37-b452e9d6239b": "For I only wish to be a wise man in order to be wise",
+    "067992c8-3e1a-48ea-99cb-f7fe210dc648": "in the order of nature some things exist, and other things do not exist. And even the things that do not exist are really part of the order of nature. which have begun to have a definite shape, although they have no bodily consistency.",
+    "aadd5fb6-a5ad-4940-addb-8a6b3e06bbbe": "Body is; that which is not body is not. which stand as a class in contrast with the real objects to which they may or may not respectively correspond",
+    "7d3e0290-0fd1-491c-8bb5-bcc2a0b05525": "cannot be affected by the corporeal, nor the corporeal by the incorporeal, but only the corporeal by the corporeal.",
+    "eca76d01-abd9-4e94-bb11-aa8ae75e6fe9": "There is a difference between voice and speech; because, while voice may include mere noise, speech is always articulate. Speech again differs from a sentence or statement, because the latter always signifies something, And to frame a sentence is more than mere utterance, for while vocal sounds are uttered, things are meant, that is, are matters of discourse. A common noun or appellative is defined by Diogenes as part of a sentence signifying a common quality, e.g. man, horse; whereas a name is a part of speech expressing a quality peculiar to an individual,",
+    "0972bf43-62a4-43fa-b507-942c36e2f69a": "Dialectic is divided into two parts: words and their meanings, that is, into things which are said, and the words in which they are said.",
+    "94ea3250-9fa6-4b33-8370-dd3c8fa1b932": "A notion or object of thought is a presentation to the intellect, which though not really substance nor attribute is quasi-substance or quasi-attribute. Thus an image of a horse may rise before the mind, although there is no horse present.",
+    "510ad995-3345-4bff-a687-57ede3fa7177": "But they do not think that being wise can be rated on the same basis. For it is incorporeal and accessory to something else, in other words, wisdom; hence it is in no respect active or helpful.",
+    "53d369d7-9f11-432c-852d-88b7eac77298": "The only quality which could prevent it from being a Good, would be incorporeality. The old masters of dialectic, however, distinguish between these two conceptions; and from them the classification has come right down to the Stoics.",
+    "5b46a93d-0787-4c26-ab39-7fa9697a1f2a": "Among such include empty space, place, time, and expression How they could harmonise belief in incorporeal things with their tenet that existence alone belongs to what is material is not on record.",
+    "e82d0a91-1b08-4efe-8ce3-1aa46c4e2ad8": "This indefinite Something comprehends alike what is material and what is not material",
+    "2cd281a0-6e6b-454d-a3eb-c87ad8d3108e": "Furthermore, there are notions which imply a sort of transition to the realm of the imperceptible: such are those of space and of the meaning of terms."
+  }
+}

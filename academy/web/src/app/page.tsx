@@ -207,7 +207,7 @@ export default function LandingPage() {
             <div className="text-gold font-serif text-3xl mb-4 leading-none">⊢</div>
             <h3 className="font-serif text-xl text-cream mb-3">Stoic Logic</h3>
             <p className="text-cream/50 text-sm leading-relaxed mb-6">
-              The Stoics built the first complete propositional logic system — 300 years before
+              The Stoics built a logic of propositions more than two thousand years before
               Frege. PHIL 705 covers Chrysippus&rsquo;s five indemonstrable argument forms, the
               Stoic theory of the lekton, and the logic of impressions and assent. Most Stoicism
               courses skip this entirely. We don&rsquo;t.

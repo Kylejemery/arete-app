@@ -9,6 +9,8 @@
 // the shape that renderer consumes.
 
 import type { LanguageSession } from '@/data/grek101';
+import type { DeepenedSession, DeepenedSource } from '@/data/deepened';
+import { PHIL705_DEEPENED } from '@/data/phil705_deepened';
 
 export interface Phil705Session {
   id: number;                        // 1–20
@@ -41,6 +43,7 @@ export interface Phil705Session {
   isFinalExam?: boolean;             // session 20
   examFormat?: { title: string; body: string[] }[];
   stub?: boolean;                    // true = awaiting source document
+  sources?: DeepenedSource[];        // corpus passages a rewritten session cites
 }
 
 // Block headings for the sidebar, from the source documents.
@@ -92,13 +95,15 @@ export function phil705ToLesson(s: Phil705Session): Omit<LanguageSession, 'vocab
   };
 }
 
-export const PHIL_705_SESSIONS: Phil705Session[] = [
+// The sessions as first written; PHIL_705_SESSIONS (end of file) lays the
+// prose rewritten from the corpus (phil705_deepened.ts) over them.
+export const PHIL_705_SESSIONS_SOURCE: Phil705Session[] = [
   // ── SESSION 1 ───────────────────────────────────────────────────────────────
   {
     id: 1,
     title: 'What is Logic? The Stoic Answer',
     block: 'Introduction',
-    primarySources: 'DL VII.42–44; L&S 31A',
+    primarySources: 'Diogenes Laërtius VII.39–48, 180 (L&S 31A); Seneca, Letters 45, 48, 49, 89; Epictetus, Discourses 1.7, 1.17, 2.25',
     keyConcepts: 'Logic as a part of philosophy, not just a tool; logos as rational speech and reason',
     preSeminarBriefing: {
       problem:
@@ -222,7 +227,7 @@ export const PHIL_705_SESSIONS: Phil705Session[] = [
         options: [
           'A) All dogs bark. Rex barks. Therefore Rex is a dog.',
           'B) If it rains, the ground is wet. The ground is wet. Therefore it rained.',
-          'C) If I am virtuous, I act from reason. I am not virtuous. Therefore I do not act from reason.',
+          'C) If I am virtuous, I act from reason. I do not act from reason. Therefore I am not virtuous.',
           'D) All Sages are wise. Socrates is not a Sage. Therefore Socrates is not wise.',
         ],
         correct: 'C',
@@ -285,7 +290,7 @@ export const PHIL_705_SESSIONS: Phil705Session[] = [
     id: 2,
     title: 'The Lekton: What Language Is About',
     block: 'Block A',
-    primarySources: 'L&S 33A–C; Sextus Empiricus AM 8.11–12',
+    primarySources: 'Diogenes Laërtius VII.53–66; Seneca, Letters 58, 89, 117 (L&S 33A–C; Sextus Empiricus AM 8.11–12)',
     keyConcepts: 'Lekton (sayable); incorporeal; signifier / signified / thing',
     preSeminarBriefing: {
       problem:
@@ -456,7 +461,7 @@ export const PHIL_705_SESSIONS: Phil705Session[] = [
     id: 3,
     title: 'Simple and Complete Lekta',
     block: 'Block A',
-    primarySources: 'L&S 33F–H; Diogenes Laertius VII.63–68',
+    primarySources: 'Diogenes Laërtius VII.63–74; Cicero, De Fato (L&S 33F–H)',
     keyConcepts: 'Axioma (proposition); truth-bearers; negation; simple vs. complex lekta',
     preSeminarBriefing: {
       problem:
@@ -580,7 +585,7 @@ export const PHIL_705_SESSIONS: Phil705Session[] = [
       },
       {
         question: "Which of the following is an example of a 'definite' proposition as the Stoics used the term?",
-        options: ["A) 'Someone walks'", "B) 'A man walks'", "C) 'Socrates walks' (pointing to Socrates)", "D) 'All wise men walk'"],
+        options: ["A) 'Someone walks'", "B) 'A man walks'", "C) 'This man walks' (said while pointing to him)", "D) 'All wise men walk'"],
         correct: 'C',
       },
       {
@@ -595,7 +600,7 @@ export const PHIL_705_SESSIONS: Phil705Session[] = [
       },
       {
         question: "A conjunction ('Both P and Q') is true if and only if:",
-        options: ['A) Either P or Q is true', 'B) Both P and Q are true', 'C) P is true', 'D) Neither P nor Q is false'],
+        options: ['A) Either P or Q is true', 'B) Both P and Q are true', 'C) P is true', 'D) P is true and Q is false'],
         correct: 'B',
       },
       {
@@ -626,7 +631,7 @@ export const PHIL_705_SESSIONS: Phil705Session[] = [
     id: 4,
     title: 'Impressions I: Phantasia',
     block: 'Block B',
-    primarySources: 'L&S 39A–C; Diogenes Laertius VII.45–46',
+    primarySources: 'Diogenes Laërtius VII.45–53, 157–159; Epictetus, Discourses 1.1, 1.6, 1.20; Seneca, Letter 113 (L&S 39A–C)',
     keyConcepts: 'Phantasia (impression); hēgemonikon (ruling faculty); alteration; rational vs. non-rational impressions',
     preSeminarBriefing: {
       problem:
@@ -677,14 +682,14 @@ export const PHIL_705_SESSIONS: Phil705Session[] = [
         body:
           "The Stoics held two different metaphors for impressions: Zeno's seal-in-wax model and Chrysippus's alteration model. a) What is the philosophical problem with the seal-in-wax model that led Chrysippus to revise it? b) Does the alteration model avoid that problem? What new questions does it raise? c) Can you think of a modern analogy (from neuroscience, computing, or everyday life) that better captures what the Stoics were trying to describe?",
         answer:
-          'a) The seal model implies spatial impressions — a different location for each impression, which would be physically impossible. b) The alteration model avoids this by treating impressions as state-changes rather than spatial marks — but raises the question of how a state-change can carry specific representational content. c) Open-ended; strong modern analogies include neural firing patterns (state changes that carry representational content), software states, or holographic encoding.',
+          'a) Chrysippus, as Diogenes Laërtius reports, objected that if impressions were literal stamps, many of them could not be in one and the same spot at one and the same time, so each new impression would spoil the last. b) The alteration model avoids this by treating impressions as state-changes rather than spatial marks — but raises the question of how a state-change can carry specific representational content. c) Open-ended; strong modern analogies include neural firing patterns (state changes that carry representational content), software states, or holographic encoding.',
       },
       {
         title: 'Exercise 4.2 — Analysis',
         body:
-          'The Stoics located the hēgemonikon in the heart rather than the brain. Aristotle also placed the seat of reason in the heart. Plato placed it in the head. a) What philosophical considerations might lead a Stoic to favor the heart? b) Does the physical location actually matter for the philosophical claims the Stoics are making? c) If the location doesn\'t matter, what does the identification of the hēgemonikon actually mean?',
+          'The Stoics located the hēgemonikon in the heart rather than the brain. Plato placed reason in the head. a) What philosophical considerations might lead a Stoic to favor the heart? b) Does the physical location actually matter for the philosophical claims the Stoics are making? c) If the location doesn\'t matter, what does the identification of the hēgemonikon actually mean?',
         answer:
-          "a) The heart was considered the center of life and warmth — connected to the pneuma that is the Stoic soul. It also reflects the phenomenology of strong emotion and decision (we feel decisions 'in the chest'). b) Not obviously — the philosophical claims are about the function of the ruling faculty, not its anatomy. c) It means: whatever part of the organism serves as the unified center of rational agency — the part that receives impressions and acts on them — that is the hēgemonikon. The claim is functional, not neurological.",
+          "a) The heart was considered the center of life and warmth, connected to the warm breath that is the Stoic soul; and, as Zeller explains, the voice, the immediate expression of thought, comes from the breast. It also reflects the phenomenology of strong emotion and decision (we feel decisions 'in the chest'). b) Not obviously — the philosophical claims are about the function of the ruling faculty, not its anatomy. c) It means: whatever part of the organism serves as the unified center of rational agency — the part that receives impressions and acts on them — that is the hēgemonikon. The claim is functional, not neurological.",
       },
       {
         title: 'Exercise 4.3 — Socratic Proctor Warm-Up',
@@ -708,14 +713,14 @@ export const PHIL_705_SESSIONS: Phil705Session[] = [
         correct: 'A',
       },
       {
-        question: "Zeno's original definition compared an impression to:",
+        question: "The handbook definition in Diogenes Laërtius says the word 'impression' was borrowed from:",
         options: ['A) An echo in a chamber', 'B) A light through a lens', 'C) A seal stamped in wax', 'D) A river wearing down rock'],
         correct: 'C',
       },
       {
         question: "Why did Chrysippus revise Zeno's seal-in-wax model?",
         options: [
-          'A) Because the metaphor implied spatial displacement that is physically impossible',
+          'A) Because many impressions could not sit in one and the same spot at one and the same time',
           'B) Because impressions are not physical at all',
           'C) Because wax is too unstable to represent long-lasting beliefs',
           "D) Because Zeno's model was borrowed from Plato and therefore suspect",
@@ -753,7 +758,7 @@ export const PHIL_705_SESSIONS: Phil705Session[] = [
           'A) A Stoic Sage',
           'B) A dog responding to a stimulus',
           'C) A human being in a state of passion',
-          'D) A human child learning to walk',
+          'D) A student of Epictetus',
         ],
         correct: 'B',
       },
@@ -795,7 +800,7 @@ export const PHIL_705_SESSIONS: Phil705Session[] = [
     id: 5,
     title: 'Impressions II: The Cognitive Impression',
     block: 'Block B',
-    primarySources: 'L&S 40C–E; Cicero, Academica II.77–78; Sextus AM 7.248–252',
+    primarySources: 'Diogenes Laërtius VII.46–54; Cicero, Academica, Books I and II (L&S 40)',
     keyConcepts: 'Katalēptikē phantasia (cognitive impression); criterion of truth; Academic skepticism',
     preSeminarBriefing: {
       problem:
@@ -849,14 +854,14 @@ export const PHIL_705_SESSIONS: Phil705Session[] = [
         body:
           'The Stoics defined the cognitive impression with three conditions. Test each condition against the following case: you are dreaming vividly that you are talking to your friend Cato. The dream impression feels completely real.\na) Does the dream impression satisfy condition (1)? Explain.\nb) Does it satisfy condition (2)? What would the Stoics say?\nc) What is the crucial point at condition (3)? How do Stoics argue that dream impressions fail it?',
         answer:
-          "a) No — the impression does not arise from the real Cato but from the dreaming mind. Condition (1) fails. b) It may feel like it corresponds, but it does not — the 'Cato' in the dream is not Cato. c) Condition (3): the dream impression lacks the distinctive character that only a real object can produce. The Stoics would say that on reflection, dream impressions betray themselves — their clarity and distinctiveness are subtly inferior to waking cognitive impressions. This is the contested claim.",
+          "a) No — the impression does not arise from the real Cato but from the dreaming mind. Condition (1) fails. b) It may feel like it corresponds, but it does not — the 'Cato' in the dream is not Cato. c) Condition (3): a cognitive impression must be of a kind that could not come from what is not, and the dream impression came from nothing real. In Cicero's Academica, Lucullus argues that the Academics are inconsistent, granting a difference between the impressions of the waking and the dreaming at one time and denying it at another. Whether a waking impression carries a mark that no dream could copy is the contested claim.",
       },
       {
         title: 'Exercise 5.2 — Analysis',
         body:
-          "Arcesilaus's twin argument: if Castor and Pollux are physically identical, my impression of Castor and my impression of Pollux are indistinguishable. Therefore no impression can satisfy condition (3).\na) State the Stoic reply about individual differentiation in nature.\nb) Is the Stoic reply convincing? What assumption does it require?\nc) Does Arcesilaus's argument work even if no actual twins are perfectly identical?",
+          "The Academic twin argument (Cicero's example is the brothers Publius and Quintus Servilius Geminus): if two brothers look exactly alike, my impression of one and my impression of the other are indistinguishable. Therefore no impression can satisfy condition (3).\na) State the Stoic reply about individual differentiation in nature.\nb) Is the Stoic reply convincing? What assumption does it require?\nc) Does Arcesilaus's argument work even if no actual twins are perfectly identical?",
         answer:
-          'a) Chrysippus argued that no two natural objects are in fact qualitatively identical — nature individuates. Therefore a real impression of Castor would differ from a real impression of Pollux, even if the difference is subtle. b) This requires the assumption that nature always produces discernible differences — a strong metaphysical claim not obviously true. c) The argument works as a thought experiment — if we can conceive of indistinguishable impressions, the criterion\'s self-certifying character seems undermined even if the case never actually occurs.',
+          'a) Lucullus, defending the Stoic side in Cicero\'s Academica, replies that things can be alike but are never actually the same: nature individuates, and Cicero reports the Stoic claim that no hair or grain is in every respect like another. So an impression of one brother would differ from an impression of the other, even if only practice can see it, as a mother tells her twins apart. b) This requires the assumption that nature always produces discernible differences — a strong metaphysical claim not obviously true. c) The argument works as a thought experiment — if we can conceive of indistinguishable impressions, the criterion\'s self-certifying character seems undermined even if the case never actually occurs.',
       },
       {
         title: 'Exercise 5.3 — Socratic Proctor Warm-Up',
@@ -972,7 +977,7 @@ export const PHIL_705_SESSIONS: Phil705Session[] = [
     id: 6,
     title: 'Assent: Synkatathesis',
     block: 'Block B',
-    primarySources: 'L&S 53A–B; Epictetus, Discourses 1.1.1–12; L&S 40N',
+    primarySources: 'Epictetus, Discourses 1.1, 1.28, 3.3; Enchiridion 5; Gellius, Attic Nights 19.1; Seneca, On Anger 2.1–2.5; Cicero, Academica (L&S 53A–B, 40N)',
     keyConcepts: 'Synkatathesis (assent); withholding assent (epochē); the bridge to ethics; responsibility',
     preSeminarBriefing: {
       problem:
@@ -1024,7 +1029,7 @@ export const PHIL_705_SESSIONS: Phil705Session[] = [
         body:
           'Trace the full chain from Sessions 4–6 for the following scenario: you are told that a close friend has died. Map the Stoic psychological sequence:\na) What impression arrives, and what is its propositional content?\nb) What is the Stoic account of the pain you feel?\nc) What assent would the non-Sage give that the Sage would not?\nd) What would the Sage assent to instead?',
         answer:
-          "a) The impression: 'My friend has died' — propositional content available for assent. b) The pain (the sensation of loss) arrives as a natural response — the Stoics do not deny this. They called these propatheiai — pre-emotional responses that are not in themselves passions. c) Non-Sage assents to: 'This is terrible, this is a great evil, my happiness is destroyed.' d) Sage might assent to: 'My friend has died' (the fact) but withholds assent from 'this is terrible' — recognizing death as an indifferent, not an evil.",
+          "a) The impression: 'My friend has died' — propositional content available for assent. b) The pain (the sensation of loss) arrives as a natural response — the Stoics do not deny this. Seneca, in Book II of On Anger, calls such first movements rudiments that may grow into passions; later writers call them propatheiai. They are not in themselves passions. c) Non-Sage assents to: 'This is terrible, this is a great evil, my happiness is destroyed.' d) Sage might assent to: 'My friend has died' (the fact) but withholds assent from 'this is terrible' — recognizing death as an indifferent, not an evil.",
       },
       {
         title: 'Exercise 6.2 — Analysis',
@@ -1036,9 +1041,9 @@ export const PHIL_705_SESSIONS: Phil705Session[] = [
       {
         title: 'Exercise 6.3 — Socratic Proctor Warm-Up',
         body:
-          "The Stoics claimed assent is always up to us — we can always withhold it. But consider compelled beliefs: if you are shown overwhelming evidence that 2+2=4, can you withhold assent? If someone points a gun at your head, can you withhold assent from the impression 'this is dangerous'? Write 150–200 words on whether there are compelled assents, and whether this undermines the Stoic theory.",
+          "The Stoics claimed assent is up to us. Yet in the Academica Lucullus says the mind must yield to what is evident, as a scale sinks under a weight, and Epictetus says you cannot persuade yourself that it is night while you look at the day. If someone points a gun at your head, can you withhold assent from the impression 'there is a gun'? From 'this is terrible'? Write 150–200 words on whether there are compelled assents, and whether this undermines the Stoic theory.",
         answer:
-          "[Open response. Strong Stoic answer: the Stoics acknowledged that cognitive impressions compel assent in the Sage — but this is because the impression is objectively reliable, not because the Sage has lost control. The Sage assents to 2+2=4 because it is a cognitive impression, not because they are forced. The question is about the evaluative assents — the 'this is terrible' — which are never compelled. Even facing a gun, the Sage can assent to 'there is a gun' (factual) without assenting to 'this is terrible for me' (evaluative).]",
+          "[Open response. Strong Stoic answer: yes, assent to what is plainly evident is compelled, for everyone and not only the Sage. Lucullus says the mind must yield to the evident, and Epictetus compares the soul to a money-changer who cannot refuse Caesar's coin. But the compulsion comes from the nature of reason itself, which inclines to the true; nothing outside forces the assent in, so it is still the mind's own act. The gun shows the line. 'There is a gun' is evident and draws assent at once. 'This is terrible for me' is not evident at all: it is a further judgment about value, and there the mind can and should hold back. The bodily shock that comes first, the pallor Gellius saw in the Stoic on the ship, is not an assent and is not up to us.]",
       },
       {
         title: 'Exercise 6.4 — Formal Logic',
@@ -1124,7 +1129,7 @@ export const PHIL_705_SESSIONS: Phil705Session[] = [
         options: [
           'A) The Sage feels no impressions of loss or pain',
           'B) The Sage has a different physical soul-substance',
-          'C) The Sage assents only to cognitive impressions and withholds assent from evaluative additions',
+          'C) The Sage receives the same frightening impressions but refuses assent to false evaluative additions, such as that the event is terrible',
           'D) The Sage never receives impressions of bad events',
         ],
         correct: 'C',
@@ -1134,7 +1139,7 @@ export const PHIL_705_SESSIONS: Phil705Session[] = [
         options: [
           'A) It shows that ethics can be reduced to formal argument',
           'B) It establishes that our judgments — which are acts of assent — are the source of our emotional states and actions, making us responsible for them',
-          'C) It demonstrates that all ethical claims are propositions subject to truth-value assessment',
+          'C) It shows that ethical claims, unlike logical ones, have no truth value',
           'D) It proves that the Sage has no emotions',
         ],
         correct: 'B',
@@ -1157,7 +1162,7 @@ export const PHIL_705_SESSIONS: Phil705Session[] = [
     id: 7,
     title: 'Impulse and Action: Hormē',
     block: 'Block C',
-    primarySources: 'L&S 53Q–R; DL VII.49–51; L&S 33C (on lekta and impulse)',
+    primarySources: 'Diogenes Laërtius VII.85–86, 108–116; Seneca, Letters 113 and 121; Cicero, De Finibus Book III; Epictetus, Discourses 3.2 (L&S 53Q–R, 57A)',
     keyConcepts: 'Hormē (impulse); aphormē (aversion); the causal chain to action; rational vs. non-rational impulse; oikeiōsis',
     preSeminarBriefing: {
       problem:
@@ -1214,9 +1219,9 @@ export const PHIL_705_SESSIONS: Phil705Session[] = [
       {
         title: 'Exercise 7.2 — Analysis',
         body:
-          "Chrysippus said that in rational beings, assent and impulse are 'the same thing.' This sounds strange — deciding something and being motivated to act seem different.\na) What does Chrysippus mean? What is the insight here?\nb) Is there evidence from your own experience that deciding and being-moved-to are sometimes the same event?\nc) Can you think of cases where they come apart — where you decide to do something but feel no impulse, or feel an impulse but have not decided?",
+          "Plutarch reports that Chrysippus defined impulse in a human being as 'the reason of man commanding him to act.' This sounds strange, because deciding something and being moved to act seem different.\na) What does Chrysippus mean? What is the insight here?\nb) Is there evidence from your own experience that deciding and being moved to act are sometimes the same event?\nc) Plutarch objects that people often love someone they judge they ought to hate. Can you think of cases where judgment and impulse come apart, and how would a Stoic explain them?",
         answer:
-          "a) Chrysippus's point: for rational action, the endorsement of a practical proposition IS the motivational state. There is no gap between 'I judge that I should do X' and 'I am moved to do X' — they are the same act seen from logical and motivational perspectives. b) Open-ended — consider cases of immediate, full-conviction decisions (diving into water to save someone) where the decision and the movement are simultaneous. c) The cases where they come apart (akrasia — weakness of will) are philosophically important. The Stoics largely denied genuine akrasia: apparent weakness of will is a case of fluctuating assent, not a gap between judgment and motivation.",
+          "a) Chrysippus's point: in a rational being impulse is not a separate force that reason must recruit. It is reason itself issuing a command, so the endorsement of a practical proposition is already the motivational state. Seneca's walk in Letter 113 shows the same thing: he walks only after giving himself the command and approving it. b) Open-ended. Consider immediate, full-conviction decisions (diving into water to save someone) where the decision and the movement are one. c) Plutarch's cases are the hard ones. The Stoic reply is that two judgments are in play: a weak general one (I ought to hate this person) and a strong, vivid one renewed at every sight (this person is a great good). The impulse follows the second. So apparent weakness of will is a conflict or fluctuation of assents, not reason failing to move the body.",
       },
       {
         title: 'Exercise 7.3 — Socratic Proctor Warm-Up',
@@ -1228,9 +1233,9 @@ export const PHIL_705_SESSIONS: Phil705Session[] = [
       {
         title: 'Exercise 7.4 — Formal Logic',
         body:
-          "The Stoics held that passions (pathē) are excessive or misdirected impulses — specifically, they are assents to false practical propositions. Map each passion below to the false practical proposition being assented to:\na) Fear (phobos) — defined by the Stoics as 'aversion from an expected apparent evil'\nb) Desire (epithumia) — defined as 'appetite for an expected apparent good'\nc) Pleasure (hēdonē) — defined as 'a fresh opinion that something good is present'\nd) Distress (lupē) — defined as 'a fresh opinion that something bad is present'\nThen identify: in each case, what has gone wrong logically?",
+          "Zeno defined passion as 'impulse in excess,' and Chrysippus held the passions to be judgments. Diogenes Laërtius (Book VII, sections 111 to 114, Hicks) gives these definitions. Map each passion to the false practical proposition being assented to:\na) Fear: 'an expectation of evil'\nb) Desire or craving: 'irrational appetency'\nc) Pleasure: 'an irrational elation at the accruing of what seems to be choiceworthy'\nd) Grief: 'an irrational mental contraction'\nThen identify: in each case, what has gone wrong logically?",
         answer:
-          "a) Fear: assent to 'this upcoming event is a genuine evil to be avoided' — false because externals are not genuine evils. The correct assessment: 'this is a dispreferred indifferent, not an evil.' b) Desire: assent to 'this external thing is a genuine good I must have' — false because externals are not genuine goods. c) Pleasure (in the Stoic pathological sense): assent to 'this external thing is a genuine good that is now present' — same error, present tense. d) Distress: assent to 'this bad thing is now present and is genuinely harmful to me' — false for the same reason. The logical error in all four cases: treating external things (health, pleasure, death, pain) as genuine goods or evils when they are merely preferred or dispreferred indifferents.",
+          "a) Fear: assent to 'this upcoming event is a genuine evil to be avoided' — false because externals are not genuine evils. The correct assessment: 'this is a dispreferred indifferent, not an evil.' b) Desire: assent to 'this external thing is a genuine good I must have' — false because externals are not genuine goods. c) Pleasure (in the Stoic pathological sense): assent to 'this external thing is a genuine good that is now present' — same error, present tense. d) Grief: assent to 'this bad thing is now present and is genuinely harmful to me' — false for the same reason. The logical error in all four cases: treating external things (health, pleasure, death, pain) as genuine goods or evils when they are merely preferred or dispreferred indifferents.",
       },
     ],
     quiz: [
@@ -1255,7 +1260,7 @@ export const PHIL_705_SESSIONS: Phil705Session[] = [
         correct: 'B',
       },
       {
-        question: 'In the four-step Stoic causal chain, the correct order is:',
+        question: 'Which ordering fits Seneca\'s principle in On Anger that no impulse can take place without the consent of the mind?',
         options: [
           'A) Impression → Assent → Impulse → Action',
           'B) Assent → Impression → Impulse → Action',
@@ -1275,12 +1280,12 @@ export const PHIL_705_SESSIONS: Phil705Session[] = [
         correct: 'C',
       },
       {
-        question: "Chrysippus claimed that assent and impulse are 'the same thing' in rational beings. This means:",
+        question: "Plutarch reports Chrysippus defining impulse in a human being as 'the reason of man commanding him to act.' This means:",
         options: [
           'A) There is no psychological difference between thinking and acting',
-          'B) Impulse precedes assent in the causal chain',
-          'C) Rational beings never experience involuntary impulses',
-          'D) The endorsement of a practical proposition is simultaneously the motivational state to act on it',
+          'B) Reason must borrow a separate, non-rational force before it can move the body',
+          'C) Rational beings never experience involuntary first movements',
+          'D) In a rational being, impulse is reason itself issuing a command, so endorsing a practical proposition is already the motivation to act',
         ],
         correct: 'D',
       },
@@ -1319,7 +1324,7 @@ export const PHIL_705_SESSIONS: Phil705Session[] = [
         options: [
           'A) Anger, fear, grief, envy',
           'B) Pride, envy, lust, greed',
-          'C) Fear, desire, pleasure (pathological), distress',
+          'C) Grief, fear, desire or craving, pleasure',
           'D) Anxiety, depression, rage, desire',
         ],
         correct: 'C',
@@ -1342,11 +1347,11 @@ export const PHIL_705_SESSIONS: Phil705Session[] = [
     id: 8,
     title: 'Propositions: Axiōmata',
     block: 'Block C',
-    primarySources: 'L&S 34A–E; DL VII.65–76; L&S 35A–C',
+    primarySources: 'Diogenes Laërtius VII.65–76; Cicero, Academica (Lucullus) and On Fate 6–8; Epictetus, Discourses 1.7, 1.26; Enchiridion 52 (L&S 34, 35, 38)',
     keyConcepts: 'Simple vs. complex axiōmata; negation; conjunction; disjunction; the conditional (sunēmmenon)',
     preSeminarBriefing: {
       problem:
-        'We have established that the axioma — the proposition — is the basic unit of Stoic logic. Now we need to know the full taxonomy: what kinds of propositions are there, and how do they combine? This session is the propositional logic session — the point where the Stoic system most clearly anticipates modern formal logic. Chrysippus built a complete propositional calculus 300 years before Frege, and what you learn in this session is that calculus.',
+        'We have established that the axioma — the proposition — is the basic unit of Stoic logic. Now we need to know the full taxonomy: what kinds of propositions are there, and how do they combine? This session is the propositional logic session — the point where the Stoic system most clearly anticipates modern formal logic. Chrysippus built a calculus of propositions more than two thousand years before Frege, and what you learn in this session is that calculus.',
       whyItMatters:
         'The argument forms of Sessions 10–11 (the five indemonstrables) are built entirely from the proposition types introduced here. You cannot understand Stoic valid argument without understanding conjunctions, disjunctions, and conditionals. This session gives you the vocabulary.',
       whatToWatchFor:
@@ -1399,9 +1404,9 @@ export const PHIL_705_SESSIONS: Phil705Session[] = [
       {
         title: 'Exercise 8.1 — Reconstruction',
         body:
-          "Classify each of the following as: simple definite, simple indefinite, conjunction, exclusive disjunction, or conditional. Then state the truth conditions — under what circumstances is it true?\na) 'If virtue is sufficient for happiness, the Sage is always happy.'\nb) 'It is day and Socrates is walking.'\nc) 'Either Cato is a Sage or Cato is a fool.' (Stoic context: there is no middle ground)\nd) 'Someone is making progress toward virtue.'\ne) 'Epictetus is enslaved.'",
+          "Classify each of the following as: simple affirmative (a name with a predicate), simple definite (a demonstrative with a predicate), simple indefinite, conjunction, exclusive disjunction, or conditional. Then state the truth conditions — under what circumstances is it true?\na) 'If virtue is sufficient for happiness, the Sage is always happy.'\nb) 'It is day and Socrates is walking.'\nc) 'Either Cato is a Sage or Cato is a fool.' (Stoic context: there is no middle ground)\nd) 'Someone is making progress toward virtue.'\ne) 'Epictetus is enslaved.'",
         answer:
-          "a) Conditional (sunēmmenon) — true if 'virtue sufficient for happiness and Sage not always happy' is impossible; i.e., true if virtue-happiness entails Sage-happiness. b) Conjunction — true if both 'it is day' AND 'Socrates is walking' are true. c) Exclusive disjunction — true if exactly one of the two disjuncts is true (and the Stoics would say this exclusive structure is correct: there is no intermediate state). d) Simple indefinite — true if at least one person is making progress. e) Simple definite — true if the historical fact holds.",
+          "a) Conditional (sunēmmenon) — true if 'virtue sufficient for happiness and Sage not always happy' is impossible; i.e., true if virtue-happiness entails Sage-happiness. b) Conjunction — true if both 'it is day' AND 'Socrates is walking' are true. c) Exclusive disjunction — true if exactly one of the two disjuncts is true (and the Stoics would say this exclusive structure is correct: there is no intermediate state). d) Simple indefinite: true if at least one person is making progress. e) Simple affirmative in Diogenes\'s terms, a name in the nominative with a predicate, like Dion is walking; it is true if the man named is in that state. A definite proposition, in his terms, needs a demonstrative, as in This man is enslaved, said while pointing.",
       },
       {
         title: 'Exercise 8.2 — Analysis',
@@ -1413,9 +1418,9 @@ export const PHIL_705_SESSIONS: Phil705Session[] = [
       {
         title: 'Exercise 8.3 — Socratic Proctor Warm-Up',
         body:
-          "The Stoics used exclusive disjunction ('either P or Q, but not both'). Modern logic typically uses inclusive disjunction by default ('P or Q, or both'). Write 150–200 words arguing for the Stoic preference for exclusive disjunction. What does exclusive 'or' capture that inclusive 'or' misses? Are there contexts where inclusive 'or' is better?",
+          "Cicero reports that Diodorus admits as possible only what is or will be true, while Chrysippus holds that a precious stone which will never be broken can still be broken. Diogenes defines the possible as what 'admits of being true, there being nothing in external circumstances to prevent it being true.' Write 150–200 words: which of the two views does Diogenes\'s definition express, and why did Chrysippus, who believed that everything happens by fate, need the possible to reach beyond what actually happens?",
         answer:
-          "[Open response. Strong answer for exclusive: exclusive 'or' captures genuine alternatives — situations where the two options genuinely exclude each other. 'Either you are a Sage or you are a fool' (Stoic doctrine: no intermediate) is a genuine exclusive disjunction. Exclusive 'or' is more informative: it tells you not just that at least one option holds but that exactly one does. For inclusive: 'Either it will rain or I will bring an umbrella' — you might do both, and that's fine. Legal and everyday language often uses inclusive 'or.' The Stoics may have preferred exclusive because their logical system emphasized strict, necessary connections rather than weak sufficient conditions.]",
+          "[Open response. A strong answer: Diogenes\'s definition is the Chrysippean, intrinsic one. A proposition is possible if it is fit to be true and nothing outside stops it, whether or not it ever comes true, so the unbroken stone may be broken. Diodorus ties possibility to actual history: only what is or will be true is possible, so whatever never happens was impossible. Chrysippus needed the gap because on Diodorus\'s definitions every true prediction becomes a necessity and every false one an impossibility, as Cicero argues with the example of Fabius and the dog star. Fate would then leave no room for anything to be possible except what happens. A good answer may add Zeller\'s suspicion that the Stoics valued the theory chiefly as an escape from that difficulty, and note that Chrysippus treated true propositions about the past as necessary, since the past cannot change from true to false.]",
       },
       {
         title: 'Exercise 8.4 — Formal Logic',
@@ -1474,7 +1479,7 @@ export const PHIL_705_SESSIONS: Phil705Session[] = [
       {
         question: "Chrysippus's 'conflict criterion' for the conditional requires that:",
         options: [
-          'A) The negation of the consequent be incompatible with the antecedent — a necessary connection holds',
+          'A) The negation of the consequent be incompatible with the antecedent, so that a genuine connection holds',
           'B) The antecedent and consequent both be true',
           'C) The conditional be assented to by a rational being',
           'D) The antecedent be a simple proposition',
@@ -1482,8 +1487,13 @@ export const PHIL_705_SESSIONS: Phil705Session[] = [
         correct: 'A',
       },
       {
-        question: 'The philosopher who rediscovered the Chrysippan strict conditional in the early twentieth century was:',
-        options: ['A) Bertrand Russell', 'B) C.I. Lewis', 'C) Gottlob Frege', 'D) Ludwig Wittgenstein'],
+        question: "According to the Stoic doctrine Zeller reports, the conditional 'If Dion is alive now, he will continue to live' is:",
+        options: [
+          'A) Always true, because a true proposition cannot change its truth value',
+          "B) True at present, but it ceases to be true at the last moment of Dion\'s life",
+          'C) Never true, because it concerns the future',
+          'D) Neither true nor false, because it is a question in disguise',
+        ],
         correct: 'B',
       },
       {
@@ -1502,14 +1512,14 @@ export const PHIL_705_SESSIONS: Phil705Session[] = [
         correct: 'A',
       },
       {
-        question: 'The distinction between material implication and strict implication matters for Stoic logic because:',
+        question: "Cicero\'s example of a precious stone that will never be broken illustrates which disagreement?",
         options: [
-          'A) Material implication is always false; strict implication is always true',
-          'B) The Stoics used material implication; Chrysippus used strict implication for the conditional',
-          'C) Only strict implication can appear in a conjunction',
-          'D) The Stoic argument forms (the indemonstrables) require genuine necessary connections, not just factual co-occurrence',
+          'A) Chrysippus holds the stone can be broken though it never will be; Diodorus admits as possible only what is or will be true',
+          'B) Philo holds the stone is necessarily unbroken; Chrysippus holds that its being broken is impossible',
+          'C) Diodorus holds the stone can be broken; Chrysippus holds that only what happens is possible',
+          'D) Zeno and Cleanthes disagree over whether stones are bodies',
         ],
-        correct: 'D',
+        correct: 'A',
       },
     ],
   },
@@ -1519,8 +1529,8 @@ export const PHIL_705_SESSIONS: Phil705Session[] = [
   "id": 9,
   "title": "Connectives and the Logic of Conditionals",
   "block": "Block D",
-  "primarySources": "L&S 35A–D; DL VII.71–74; Sextus AM 8.109–117",
-  "keyConcepts": "The four connective types; paradoxes of material implication; the conflict criterion in depth; causal conditionals; the biconditional",
+  "primarySources": "Diogenes Laërtius VII.71–81; Cicero, Academica (Lucullus) and On Fate 6–8; Epictetus, Discourses 1.7, 1.26 (L&S 35; Sextus, Against the Logicians 2.112–117 and Outlines 2.110–112, reached here through Zeller and Mates)",
+  "keyConcepts": "Philo, Diodorus, the conflict criterion and the containment view; what each criterion lets through; the conditional as the test of a valid argument; inferential and causal propositions; Chrysippus and the Chaldeans",
   "preSeminarBriefing": {
     "problem": "Session 8 introduced the three main propositional connectives — conjunction, disjunction, and the conditional — and flagged the central dispute: Philo's material conditional versus Chrysippus's strict conflict criterion. This session goes deeper. We examine the full range of connective positions held by Hellenistic logicians, explore the paradoxes that motivated Chrysippus's stricter view, and introduce two additional complex proposition types: the causal proposition and the biconditional.",
     "whyItMatters": "The five indemonstrables — the Stoic argument forms — are built from these connectives. You cannot evaluate whether a Stoic argument is valid without understanding precisely what kind of conditional or disjunction it employs. The choice between material and strict conditionals changes which arguments count as valid.",
@@ -1570,24 +1580,24 @@ export const PHIL_705_SESSIONS: Phil705Session[] = [
   ],
   "exercises": [
     {
-      "title": "Exercise 9.1 — Reconstruction",
-      "body": "Apply all four conditional criteria (Philo, Diodorus, Chrysippus, connectionist) to the following conditional: 'If this argument is valid, its conclusion cannot be false when its premises are true.'\na) Is it true on Philo's account? Explain.\nb) Is it true on Diodorus's temporal account?\nc) Is it true on Chrysippus's conflict account?\nd) Is it true on the connectionist relevance account?",
-      "answer": "a) Philo: true if we cannot find a case where 'the argument is valid' is true and 'the conclusion cannot be false when premises are true' is false. Since this is definitionally true of validity, P-true-Q-false never occurs — true on Philo's account. b) Diodorus: true — there is no time at which a valid argument has premises true and conclusion false, by definition. c) Chrysippus: true — 'valid argument AND conclusion possibly false with true premises' is a contradiction. The conflict criterion is satisfied. d) Connectionist: true — the antecedent (valid argument) is directly constitutive of the consequent (preservation of truth). Validity is defined as truth-preservation; the connection is maximally direct. Conclusion: all four accounts agree here — this is a paradigm case of a genuine conditional."
+      "title": "Exercise 9.1: Four criteria, two sentences",
+      "body": "Apply each of the four ancient criteria (Philo, Diodorus, the conflict criterion Diogenes gives as the Stoic test, and the containment view) to two conditionals, said at a moment when it is day and you are talking.\na) If it is day, I am conversing.\nb) If it is day, it is day.\nFor each criterion, give the truth value and one sentence of reason.",
+      "answer": "a) Philo: true now, since both clauses are true and only a true antecedent with a false consequent makes a conditional false. Diodorus: false, since there are and were times when it is day and you are not talking. Conflict criterion: false, since It is day and I am not conversing can be true together. Containment: false, for the same reason and more. b) Philo: true. Diodorus: true, since at no time is it day and not day. Conflict criterion: true, since It is day conflicts with It is not day; Mates treats this as the standard case the criterion accepts. Containment: false, because on that view nothing is contained in itself, as Mates reports."
     },
     {
-      "title": "Exercise 9.2 — Analysis",
-      "body": "Work through paradox 1 from Part 2 with each criterion:\nProposition: 'If it is currently night, then fire is cold.'\nAssume: it is currently day (so the antecedent is false); fire is hot (consequent is false).\na) Philo: what is the truth value? Why is this paradoxical?\nb) Diodorus: what is the truth value? Does his criterion block the paradox?\nc) Chrysippus: what is the truth value? Does his criterion block the paradox?\nd) Which criterion best matches the intuition that this 'conditional' is simply not a real conditional?",
-      "answer": "a) Philo: P is false (it is day), Q is false (fire is hot, not cold). P-false-Q-false = true on Philo's account. Paradoxical because: a 'true conditional' connecting time-of-day to fire temperature has no explanatory or logical content. b) Diodorus: is there ever a time when it is night AND fire is not cold? Yes — every night when fire burns. So the temporal prohibition fails; the conditional is false on Diodorus's account. His criterion blocks this paradox. c) Chrysippus: is 'it is night AND fire is not cold' possible? Obviously yes — fire burns at night all the time. Conflict criterion fails; the conditional is false. His criterion blocks it more decisively than Diodorus's. d) Chrysippus's criterion best matches the intuition — it captures the absence of any necessary connection, not just temporal coincidence."
+      "title": "Exercise 9.2: What Philo lets through",
+      "body": "Diogenes reports that, for the Stoics, a truth follows from a truth and a falsehood from a falsehood, that a truth may follow from a falsehood (The earth exists from The earth flies), and that from a truth no falsehood follows.\na) Which combination of truth values does this rule out, and whose criterion for the conditional does the list match?\nb) Zeller reads this as saying that in the allowed cases a conditional may be right, not that it must be. Why does that reading matter if the Stoics officially used the conflict criterion?\nc) Give one conditional with a false antecedent that is true on Philo's criterion but false on the conflict criterion.",
+      "answer": "a) It rules out only a true antecedent with a false consequent, which matches Philo's table. b) Without Zeller's reading, the passage would make every conditional with a false antecedent true, which is Philo's view and contradicts Diogenes's own statement of the conflict test. With it, the list states which combinations are compatible with a sound conditional, and the conflict test decides which conditionals are in fact sound. c) Any unconnected pair will do, for example said by day: If it is night, Dion is walking. Philo: true, because the antecedent is false. Conflict criterion: false, because It is night and Dion is not walking can be true together."
     },
     {
-      "title": "Exercise 9.3 — Socratic Proctor Warm-Up",
-      "body": "The four conditional positions represent a spectrum from weak (Philo) to strong (relevance). A modern logician might argue: the material conditional is useful precisely because it is weak — it makes fewer assumptions and is easier to work with formally. Write 150–200 words defending Chrysippus's stricter criterion against this pragmatic defense of material implication.",
-      "answer": "[Open response. Strong Stoic/Chrysippan response: formal tractability is not the goal of logic — capturing genuine reasoning is. The indemonstrables (Stoic argument forms) are meant to represent valid inference patterns in the world, not just formal manipulations of symbols. If we use a conditional that calls 'If it is night, fire is cold' true, our logic will validate arguments that no rational person would accept. Chrysippus might also argue: the Stoic goal is to guide assent — to help rational beings evaluate propositions correctly. A logic that licenses absurd inferences fails this goal even if it is formally simple. The price of rigor is worth it.]"
+      "title": "Exercise 9.3: The Chaldeans",
+      "body": "In On Fate Cicero says Chrysippus wanted astrologers to stop saying If someone is born at the dog star's rising, he will not die at sea.\na) Using the conflict criterion and Chrysippus's view that true propositions about the past are necessary, explain the problem the astrologer's conditional creates for him.\nb) Yonge's translation gives Chrysippus's preferred form as It is not the case that if anyone is born under the dog star he will be drowned in the sea. Zeller's Latin gives it as Non et natus est quis oriente canicula et is in mari morietur. Which is the correct form, and what is the difference?\nc) Cicero mocks the move by asking whether physicians and mathematicians must restate their rules the same way. Write 150 to 200 words either defending Chrysippus or pressing Cicero's objection.",
+      "answer": "a) If the conditional is true by the conflict test, being born at the dog star's rising conflicts with dying at sea. Fabius's birth is past and therefore necessary on Chrysippus's view, and if a necessary antecedent passed its necessity to the consequent, Fabius would necessarily not die at sea. Future events would become necessary, which is Diodorus's position, not Chrysippus's. Cicero notes that Chrysippus denies that the principle applies universally. b) Zeller's Latin is correct: a denied conjunction, it is not the case both that someone was born at the dog star's rising and that he will die at sea. Yonge's version is a denied conditional, which would say the opposite of what Chrysippus wants. The denied conjunction claims only that the two do not in fact go together, not that they cannot, so it passes no necessity from past to future. c) Open response. A strong defence says a sentence should claim no more than its evidence supports, and an observed regularity supports at most a denied conjunction. A strong objection says the rewording hides rather than solves the problem, since the rules of medicine and geometry are meant as real connections."
     },
     {
-      "title": "Exercise 9.4 — Formal Logic",
-      "body": "For each pair below, determine whether the relationship is best captured by a conditional, a causal proposition, or a biconditional. Explain in one sentence:\na) 'If it is a bachelor, it is unmarried' / 'It is a bachelor if and only if it is an unmarried adult male.'\nb) 'Because the fire is burning, the room is warm.'\nc) 'If the Sage acts, the Sage acts virtuously' / 'The Sage acts virtuously if and only if the Sage acts.'\nd) 'If it is raining, the ground is wet.'",
-      "answer": "a) The first is a conditional (definitional entailment); the second is a biconditional (if and only if — captures full equivalence of bachelor and unmarried adult male). b) Causal proposition — the burning fire is the explanatory ground for the warmth; not just a conditional but a cause-effect claim. c) The first is a conditional (action entails virtue for the Sage); but is it a biconditional? Only if all virtuous Sage-action is action — which is trivially true. So this is really a conditional where the converse is vacuous. d) Conditional (or causal) — rain causes wet ground; 'if raining then wet ground' expresses a natural causal connection, not mere correlation."
+      "title": "Exercise 9.4: Conditional, inferential, causal",
+      "body": "Diogenes distinguishes the plain conditional (if), the inferential proposition (since) and the causal proposition (because). For each sentence below, say what it claims and when it is true on Diogenes's account.\na) If it is day, it is light.\nb) Since it is day, it is light.\nc) Because it is day, it is light.\nd) Because it is light, it is day.",
+      "answer": "a) Plain conditional: claims only that light follows from day. True on the Stoic test if It is day and It is not light cannot be true together. b) Inferential: claims that light follows from day and that it is in fact day. True only if the conditional holds and the first clause is true. c) Causal: claims that light follows from day, that it is day, and that day is, as it were, the cause of light. Diogenes says it is true if the conclusion follows from a true premiss and the premiss does not follow conversely from the conclusion. d) False on Diogenes's account, on both counts. It is day does not follow from It is light, since there can be light by a lamp at night. And the premiss It is light does follow conversely from the conclusion It is day, which is exactly what Diogenes says a true causal proposition must not allow."
     }
   ],
   "quiz": [
@@ -1596,7 +1606,7 @@ export const PHIL_705_SESSIONS: Phil705Session[] = [
       "options": [
         "A) Diodorus requires a causal connection between antecedent and consequent",
         "B) Diodorus uses inclusive disjunction instead of the conditional",
-        "C) Diodorus requires that P-true-Q-false never occurs at any time — a temporal prohibition",
+        "C) Diodorus requires that there be no time at which the antecedent is true and the consequent false",
         "D) Diodorus requires the antecedent to be a simple proposition"
       ],
       "correct": "C"
@@ -1605,89 +1615,89 @@ export const PHIL_705_SESSIONS: Phil705Session[] = [
       "question": "The 'paradox of material implication' refers to:",
       "options": [
         "A) The impossibility of negating a conditional",
-        "B) The result that on Philo's account, a conditional with a false antecedent is always true — even with no connection to the consequent",
+        "B) The result that on Philo's account a conditional with a false antecedent is true, even with no connection to the consequent",
         "C) The contradiction between Philo's and Chrysippus's logic systems",
         "D) The fact that conditionals cannot appear as premises in Stoic arguments"
       ],
       "correct": "B"
     },
     {
-      "question": "On Philo's material conditional account, 'If it is currently night, 2+2=4' is:",
+      "question": "In On Fate, what did Chrysippus want the Chaldean astrologers to say instead of 'If someone is born at the dog star's rising, he will not die at sea'?",
       "options": [
-        "A) False, because the antecedent and consequent are unrelated",
-        "B) Indeterminate until we know whether it is night",
-        "C) True, because the consequent (2+2=4) is always true",
-        "D) False, because Philo required causal connection"
+        "A) 'If someone is born at the dog star's rising, he will die at sea'",
+        "B) 'It is not the case both that someone was born at the dog star's rising and that he will die at sea'",
+        "C) 'Either someone was born at the dog star's rising or he will die at sea'",
+        "D) 'Because someone was born at the dog star's rising, he will not die at sea'"
       ],
-      "correct": "C"
+      "correct": "B"
     },
     {
-      "question": "The 'conflict criterion' (Chrysippus) holds that 'If P then Q' is true if:",
+      "question": "The conflict criterion, which Diogenes gives as the Stoic test, holds that 'If P then Q' is true if:",
       "options": [
         "A) P and Q are both currently true",
         "B) P is false",
         "C) Q follows temporally after P",
-        "D) The negation of Q is incompatible with P — P and not-Q cannot both obtain"
+        "D) The denial of Q is incompatible with P, so that P and not-Q cannot both be true"
       ],
       "correct": "D"
     },
     {
-      "question": "Which of the following conditionals PASSES Chrysippus's conflict criterion?",
+      "question": "Which of the following conditionals passes the conflict criterion?",
       "options": [
         "A) 'If it is night, fire is cold'",
-        "B) 'If Socrates was Athenian, then 2+2=4'",
-        "C) 'If it is Tuesday, Dion is walking'",
-        "D) 'If a figure has three sides, the sum of its angles is 180 degrees'"
+        "B) 'If Socrates was Athenian, Dion is walking'",
+        "C) 'If it is day, I am conversing'",
+        "D) 'If it is day, it is light'"
       ],
       "correct": "D"
     },
     {
-      "question": "The 'causal proposition' (parasuēmmenon) differs from a conditional in that:",
+      "question": "According to Diogenes Laërtius, a causal proposition ('Because it is day, it is light') is true when:",
       "options": [
-        "A) The causal proposition is always true; the conditional may be false",
-        "B) The causal proposition asserts that the antecedent is the explanatory ground or cause of the consequent, not merely that they are necessarily connected",
-        "C) Causal propositions use 'therefore' rather than 'if...then'",
-        "D) Causal propositions cannot be negated"
+        "A) Its first clause is false",
+        "B) Its conclusion follows from a true premiss, and the premiss does not follow conversely from the conclusion",
+        "C) Its two clauses are both true at the moment of speaking",
+        "D) Its conclusion is necessary in itself"
       ],
       "correct": "B"
     },
     {
-      "question": "The biconditional asserts:",
+      "question": "Which statement does Diogenes Laërtius attribute to the Stoics?",
       "options": [
-        "A) That P and Q are true together and false together — P if and only if Q",
-        "B) That P is the cause of Q",
-        "C) That either P or Q is true, but not both",
-        "D) That the conditional from P to Q has been established by proof"
+        "A) From a falsehood nothing follows",
+        "B) A truth may follow from a falsehood, but no falsehood follows from a truth",
+        "C) From a truth either a truth or a falsehood may follow",
+        "D) Only necessary truths can follow from anything"
+      ],
+      "correct": "B"
+    },
+    {
+      "question": "On the fourth and strictest ancient view, which requires the consequent to be contained in the antecedent, which conditional fails even though the conflict criterion accepts it?",
+      "options": [
+        "A) 'If it is day, it is day'",
+        "B) 'If it is night, fire is cold'",
+        "C) 'If it is day, I am conversing'",
+        "D) 'If Dion is a horse, Dion is an animal' when Dion is not a horse"
       ],
       "correct": "A"
     },
     {
-      "question": "The 'connectionist' (relevance) criterion for the conditional requires:",
+      "question": "On Benson Mates's reading, which ancient criterion corresponds to what modern logicians call strict implication?",
       "options": [
-        "A) That the antecedent be true",
-        "B) That the conditional have been derived from an axiom",
-        "C) That the antecedent be relevant to or part of the truth of the consequent",
-        "D) That antecedent and consequent share at least one term"
-      ],
-      "correct": "C"
-    },
-    {
-      "question": "Which philosopher's view of the conditional most closely anticipates C.I. Lewis's strict implication?",
-      "options": [
-        "A) Philo of Megara",
-        "B) Chrysippus",
-        "C) Diodorus Cronus",
-        "D) Arcesilaus"
+        "A) Philo's",
+        "B) The conflict criterion, which Mates tentatively credits to Chrysippus",
+        "C) Diodorus's",
+        "D) The view of Arcesilaus"
       ],
       "correct": "B"
     },
     {
-      "question": "The four conditional positions (Philo, Diodorus, Chrysippus, connectionists) can be arranged from weakest to strongest requirement as:",
+      "question": "The four conditional positions, as Mates reports Sextus's list, run from weakest to strongest requirement as:",
       "options": [
-        "A) Philo < Diodorus < Chrysippus < connectionists",
-        "B) Connectionists < Philo < Diodorus < Chrysippus",
-        "C) Chrysippus < Diodorus < Philo < connectionists",
-        "D) All four are equivalent — they differ only in terminology"
+        "A) Philo, Diodorus, the conflict criterion, the containment view",
+        "B) The containment view, Philo, Diodorus, the conflict criterion",
+        "C) The conflict criterion, Diodorus, Philo, the containment view",
+        "D) All four are equivalent and differ only in terminology"
       ],
       "correct": "A"
     }
@@ -1697,8 +1707,8 @@ export const PHIL_705_SESSIONS: Phil705Session[] = [
   "id": 10,
   "title": "Seminar I: The Conditional and Ethical Inference",
   "block": "Block D",
-  "primarySources": "Epictetus Discourses 1.1, 1.7; L&S 34 (conditional); L&S 62 (fate and conditionals)",
-  "keyConcepts": "Seminar synthesis; logical conditionals in ethical argument; fate and the conditional; the Master Argument (Diodorus)",
+  "primarySources": "Epictetus, Discourses 1.1, 1.7, 2.18–2.19; Cicero, On Fate (the lazy argument, co-fated events, Chrysippus's chain from bivalence, Carneades); Arnold, Roman Stoicism; Zeller and Mates on the Master Argument (L&S 38 and 55, not checked here)",
+  "keyConcepts": "Ethical argument as dilemma and conditional; abiding by granted premises; the lazy argument and co-fated (confatal) events; Chrysippus's chain from bivalence to fate and Carneades's reply; the ruling argument and who gave up which proposition",
   "preSeminarBriefing": {
     "problem": "SEMINAR FORMAT: This session is a full Socratic seminar — no lecture parts. The Proctor will open with a question and follow your reasoning wherever it leads. There is no fixed endpoint; the seminar ends when you are satisfied that you have worked through the central problem. Come with your own position defended and your objections ready.\n\nTHE CENTRAL PROBLEM: We have spent two sessions on the conditional — what it takes for 'If P then Q' to be a genuine conditional. Now we bring that logical question into contact with two live philosophical problems.\n\nPROBLEM 1 — CONDITIONALS AND ETHICS: Stoic ethics is full of conditionals. 'If something is not up to us, it is nothing to us.' 'If virtue is sufficient for happiness, the Sage is always happy.' 'If an action flows from assent, and assent is up to us, then the action is up to us.' Do these ethical conditionals pass Chrysippus's conflict criterion? Are they genuine strict conditionals — or are they closer to practical heuristics?\n\nPROBLEM 2 — FATE AND THE CONDITIONAL: The Stoics believed in fate (heimarmenē) — the causal chain of the universe. But they also believed assent is up to us. These beliefs are held together by a specific use of the conditional: 'If fate determines all events, and assent is an event, then fate determines assent.' The Stoics denied the conclusion. How? What does their response tell us about the logic of the conditional?\n\nTHE MASTER ARGUMENT: Diodorus Cronus constructed a famous argument (the Master Argument, or Kurieuōn logos) to prove that only what is or will be true is possible. It turns on the conditional and the nature of time. Come prepared to engage with it.",
     "whyItMatters": "",
@@ -1756,133 +1766,133 @@ export const PHIL_705_SESSIONS: Phil705Session[] = [
     }
   ],
   "seminarPrompts": [
-    "PROMPT 1 — Ethical Conditionals The Stoic ethical argument chain (assent is up to us → we are responsible for judgments → we are responsible for passions) satisfies Chrysippus's conflict criterion. But a critic might say: 'satisfying the conflict criterion' just means 'is definitionally true.' The conditionals are analytic — true by definition — not synthetic truths about the world. Does this undermine their force? Or is definitional truth exactly what ethics needs?",
-    "PROMPT 2 — Fate and Agency Chrysippus's co-fated events move preserves rational agency within a fated universe. But does it fully succeed? If everything — including my deliberation, my effort, my choice to call the doctor — is itself fated, in what sense is any of it up to me? Is Chrysippus's solution a genuine resolution or a sophisticated restatement of the problem?",
-    "PROMPT 3 — The Master Argument Diodorus's Master Argument concludes that only the actual is possible. If this is correct, what follows for Stoic ethics? The Stoic dichotomy of control assumes that we could have assented otherwise — that withholding assent was genuinely possible. Does the Master Argument threaten this assumption? How would Chrysippus respond?",
-    "PROMPT 4 — Synthesis Across Sessions 8–10, we have seen the Stoics develop an account of the conditional that (a) captures genuine necessity rather than mere correlation, (b) grounds ethical argument in logical necessity, and (c) preserves rational agency within a deterministic cosmos. Are these three projects compatible? Or does the strictness of the conflict criterion — necessity everywhere — make genuine agency harder to defend, not easier?"
+    "Prompt 1: Rufus's dilemma. Musonius Rufus answers Thrasea with two conditionals: if death is the heavier misfortune, choosing it is folly; if it is the lighter, no one gave you the choice. Is this a valid argument by Chrysippus's standard, in which the antecedent must conflict with the denial of the consequent? Or does its force come from rhetoric? Defend an answer from Discourses 1.1.",
+    "Prompt 2: The lazy argument. Chrysippus answers the lazy argument by calling some fated events co-fated: recovery is fated together with the consultation. Is that a genuine refutation of the argument's conditionals, or a restatement of the problem one level up? Say exactly which premise of the argument the reply attacks.",
+    "Prompt 3: Bivalence and fate. Chrysippus argues from every proposition is either true or false to everything happens by fate. Cicero would sooner give up bivalence than accept fate, and Carneades runs the chain backwards from some things are in our power. Which conditional in Chrysippus's chain is weakest, and is Cicero's own remark that a true future is no more fearful than a true past the better way out?",
+    "Prompt 4: The ruling argument. Epictetus states three propositions that cannot all be held together. Diodorus gave up the third, Cleanthes and Antipater the first, Chrysippus the second. Which would you give up, and what does the choice cost Stoic ethics? Then answer Epictetus's challenge: what difference should holding that view make to how you act?"
   ],
   "exercises": [
     {
-      "title": "Exercise 10.1 — Pre-Seminar Position Statement",
-      "body": "Choose one of the four Seminar Prompts above. Write a 200-word opening statement defending a clear position. Your statement should: (1) state your thesis in one sentence; (2) give the strongest argument for it; (3) anticipate and address the most powerful objection. Submit this to the Proctor to begin the seminar.",
-      "answer": "[Open response — graded on clarity of thesis, strength of argument, and genuine engagement with the objection. There is no single correct position. The Proctor will probe whichever position the student takes.]"
+      "title": "Exercise 10.1: Pre-seminar position statement",
+      "body": "Choose one of the four seminar prompts. Write a 200-word opening statement that (1) states your thesis in one sentence, (2) gives the strongest text for it from the background, and (3) names the objection you most expect and answers it. Submit it to the Proctor to open the seminar.",
+      "answer": "[Open response. Graded on a clear thesis, an accurate use of a cited passage, and a real engagement with the objection. There is no single correct position; the Proctor will press whichever one you take.]"
     },
     {
-      "title": "Exercise 10.2 — Logical Analysis of the Lazy Argument",
-      "body": "The lazy argument has this structure:\nP1: If it is fated that you recover, you recover whether or not you act.\nP2: If it is fated that you do not recover, you do not recover whether or not you act.\nP3: Either it is fated that you recover or it is not.\nC: Therefore, acting makes no difference.\nIdentify the logical error using Chrysippus's concept of co-fated events. Write out the corrected logical structure.",
-      "answer": "The error: P1 treats 'it is fated that you recover' as an unconditional fact independent of your action. But Chrysippus argues fate is conditional — it is fated that 'you recover given that you call the doctor.' The correct formulation: P1': If it is fated that [you call the doctor AND you recover], then calling the doctor is part of what you are fated to do. P2': If it is fated that [you do not call the doctor AND you do not recover], the same. Under this formulation, the conclusion 'acting makes no difference' cannot be derived — the action is inside the fate-conditional, not external to it. The lazy argument commits the fallacy of treating a conditional fate as if it were an unconditional one."
+      "title": "Exercise 10.2: Where the lazy argument fails",
+      "body": "Cicero reports the lazy argument this way.\nP1: If it is fated that you recover, you will recover whether or not you call a physician.\nP2: If it is fated that you do not recover, you will not recover whether or not you call a physician.\nP3: Either it is fated that you recover or it is fated that you do not.\nC: Calling a physician is useless.\n(a) Which premise does Chrysippus's distinction between simple and compound (copulative) fates attack? (b) Restate what is fated on his view. (c) Apply the conflict test to P1 as Chrysippus would understand it.",
+      "answer": "(a) P1 (and likewise P2). The disjunction P3 can stand; what fails is the claim that the outcome holds whether or not you act. (b) What is fated is a compound: that you will consult a physician and recover, as Milo's contest is fated together with an opponent and Laius's son together with Laius's union with his wife. In Cicero's words, it is as much fated that you shall consult a physician as that you shall recover. (c) P1 is true only if its antecedent, fate wills your recovery, conflicts with the denial of its consequent, that you fail to recover after refusing the physician. On Chrysippus's view there is no such conflict, because the fated recovery comes through the consultation; a world in which you refuse and do not recover is not ruled out by the antecedent as it was stated. So P1 is false, and the argument is unsound, not merely unpersuasive."
     },
     {
-      "title": "Exercise 10.3 — Master Argument Reconstruction",
-      "body": "Reconstruct the Master Argument in standard form:\n(i) Every past true proposition is now necessary.\n(ii) The impossible does not follow from the possible.\n(iii) [Assume for reductio] There is something possible that neither is nor will be true.\nShow how (i) and (ii) together entail the negation of (iii). What assumption about the relationship between possibility and the future does the argument rely on?",
-      "answer": "The reductio: Take any possible proposition P that is never true. For P to be possible, it must be possible for it to become true at some future time. But at that future time, when P would have to become true, the present moment (now) will have become past. At that point, the present moment's propositions will be necessary (by premise i). If P is possible at the future moment but all truths leading up to it are necessary, then the actualization of P would require an impossible deviation from necessary truths — violating premise (ii). So P cannot be genuinely possible. Therefore (iii) is false: everything possible either is or will be true. The argument relies on the assumption that the passage of time converts present truths into necessary past truths, progressively constraining what possibilities remain open."
+      "title": "Exercise 10.3: Three propositions, three choices",
+      "body": "Epictetus (Discourses 2.19) gives the three propositions of the ruling argument: (i) everything past and true is necessary; (ii) an impossibility does not follow a possibility; (iii) something is possible which neither is nor will be true.\n(a) Which proposition did Diodorus deny, and what did he conclude about possibility? (b) Which did Chrysippus deny, according to Epictetus and Arnold, and what example does Arnold use for what he kept? (c) Why would a Stoic who cares about deliberation want to keep (iii)? (d) What do our sources say about how the three actually conflict?",
+      "answer": "(a) Diodorus kept (i) and (ii) and denied (iii), concluding that nothing is possible which neither is nor will be true. (b) Chrysippus kept (i) and (iii) and denied (ii). Arnold's example is the pearl that is breakable and may be broken, though fate has ordained that it never will be; for Chrysippus a possibility can become impossible because fate decided otherwise. (c) If (iii) goes, the only possible courses are the ones that happen, and deliberation is never a choice between real options; keeping (iii) preserves possibilities that are never realized. (d) No complete ancient proof survives. Zeller says Chrysippus rejected (ii) without exposing its confusion between sequence in time and causal relation; Mates, in the summary the corpus holds, finds Zeller's reconstruction unconvincing and leaves the matter open. A good answer says this rather than inventing a proof."
     },
     {
-      "title": "Exercise 10.4 — Integration",
-      "body": "Write a 250-word reflection answering: What is the single most important thing you have learned in Sessions 8–10 about the Stoic conditional, and how does it change or deepen your understanding of either Stoic logic or Stoic ethics?",
-      "answer": "[Open response. Strong answers will connect the logical material (conflict criterion, strict implication) to the ethical or metaphysical material (fate, co-fated events, the Master Argument). Example: understanding that Chrysippus's conditional is strict — necessity-based — explains why Stoic ethics can claim its conditionals are more than heuristics. If 'if assent is up to us, we are responsible for our passions' satisfies the conflict criterion, it is a genuine logical necessity, not a practical suggestion. This gives Stoic ethics an unusual logical foundation: the ethical claims are as tight as mathematical theorems.]"
+      "title": "Exercise 10.4: The storm test",
+      "body": "In Discourses 2.19 Epictetus mocks students who can recite who held which position on the ruling argument but have formed no opinion of their own, and then pictures a student at sea asking whether shipwreck is a vice. In 250 words, explain what Epictetus thinks the logic is for, and say whether his storm test is fair to the study of logic.",
+      "answer": "[Open response. Strong answers note that Epictetus does not reject logic: in 1.7 he insists a person must learn how one thing follows from another, and when to withdraw from premises that have changed. His target in 2.19 is reciting positions without judging them. A strong answer connects that to the storm: a doctrine that only exists as a story about who held what does not reach assent when the sail rattles. A good critical answer asks whether the test is fair, since a sound argument does not become unsound because someone is frightened.]"
     }
   ],
   "quiz": [
     {
-      "question": "The 'lazy argument' (argos logos) concluded that:",
+      "question": "The lazy argument, as Cicero reports it, concludes that:",
       "options": [
-        "A) Logical reasoning is impossible under fate",
-        "B) The Stoic conditional is logically invalid",
-        "C) Fate and assent are incompatible concepts",
-        "D) Rational action makes no difference because outcomes are fated independently of action"
+        "A) Logical reasoning is impossible if fate is true",
+        "B) Every proposition about the future is false",
+        "C) Fate and assent are incompatible",
+        "D) Calling a physician is useless, since the outcome is fated either way"
       ],
       "correct": "D"
     },
     {
-      "question": "Chrysippus's response to the lazy argument introduced the concept of:",
+      "question": "Chrysippus's reply to the lazy argument rests on a distinction between:",
       "options": [
-        "A) Apodictic necessity — all fated events are logically necessary",
-        "B) Temporal conditionals — fate operates through time, not logic",
-        "C) Co-fated events — outcomes fated along with the actions that produce them",
-        "D) Voluntary fate — the Sage chooses to accept fate"
+        "A) Necessary and contingent truths",
+        "B) Simple fated events and compound (copulative or co-fated) ones",
+        "C) Philonian and Diodorean conditionals",
+        "D) Things in our power and things not in our power"
+      ],
+      "correct": "B"
+    },
+    {
+      "question": "Cicero's example of Milo is meant to show that:",
+      "options": [
+        "A) A prediction that Milo will contend includes an opponent, because there is no contest without an adversary",
+        "B) Athletes cannot be fated to win",
+        "C) Future propositions are neither true nor false",
+        "D) Milo's victory follows from the conflict criterion"
+      ],
+      "correct": "A"
+    },
+    {
+      "question": "In Rufus's reply to Thrasea, the argument has the form of:",
+      "options": [
+        "A) A single conditional and its converse",
+        "B) A dilemma: two conditionals that reach the same conclusion on either branch of a disjunction",
+        "C) A reductio of the claim that death is a misfortune",
+        "D) An induction from examples of exile"
+      ],
+      "correct": "B"
+    },
+    {
+      "question": "According to Epictetus (Discourses 1.7), you must abide by premises you have granted:",
+      "options": [
+        "A) Always, since a granted premise can never be withdrawn",
+        "B) Only if the conclusion is true",
+        "C) For as long as the premises remain such as they were when you granted them",
+        "D) Only in formal debate, not in ethics"
       ],
       "correct": "C"
     },
     {
-      "question": "The logical error in the lazy argument, on Chrysippus's account, is:",
+      "question": "Which of these is one of the three propositions of the ruling (Master) argument, as Epictetus gives them?",
       "options": [
-        "A) Treating a conditional fate (if you act, you recover) as an unconditional fact",
-        "B) Using an exclusive disjunction instead of an inclusive one",
-        "C) Confusing the material conditional with the conflict conditional",
-        "D) Assuming the future is already past"
+        "A) An impossibility does not follow a possibility",
+        "B) Every conditional is true when its consequent is true",
+        "C) Fate governs all things",
+        "D) Only the wise man is free"
       ],
       "correct": "A"
     },
     {
-      "question": "The Master Argument (Kurieuōn logos) was constructed by:",
+      "question": "According to Arnold, Chrysippus responded to the Master Argument by:",
       "options": [
-        "A) Chrysippus",
-        "B) Zeno of Citium",
-        "C) Arcesilaus",
-        "D) Diodorus Cronus"
+        "A) Accepting all three propositions",
+        "B) Denying that everything past and true is necessary",
+        "C) Accepting the first and third propositions and denying the second",
+        "D) Denying that anything is possible which neither is nor will be true"
       ],
-      "correct": "D"
+      "correct": "C"
     },
     {
-      "question": "The conclusion of the Master Argument is:",
+      "question": "Arnold's pearl example illustrates which Chrysippean claim?",
       "options": [
-        "A) No proposition can be both possible and false",
-        "B) Only what is or will be true is possible — the possible is exhausted by the actual",
-        "C) The past is necessary and the future is contingent",
-        "D) Conditionals cannot be used to reason about possibility"
-      ],
-      "correct": "B"
-    },
-    {
-      "question": "Premise (i) of the Master Argument states:",
-      "options": [
-        "A) Every past true proposition is now necessary",
-        "B) The future is open and undetermined",
-        "C) Impossible events follow from impossible premises",
-        "D) The possible includes everything that can be conceived"
+        "A) A thing may be possible, such as the pearl's breaking, even though fate has ordained it will never happen",
+        "B) Nothing is possible except what is or will be true",
+        "C) The past can be changed by fate",
+        "D) Physical objects are not bodies"
       ],
       "correct": "A"
     },
     {
-      "question": "The Stoic response to the Master Argument required:",
+      "question": "Cicero says that, rather than grant that fate governs all things, he would:",
       "options": [
-        "A) Accepting that the possible is exhausted by the actual",
-        "B) Rejecting the concept of fate entirely",
-        "C) Revising the conflict criterion to allow weaker conditionals",
-        "D) Defending a concept of genuine modality — real possibilities that may never be actualized"
-      ],
-      "correct": "D"
-    },
-    {
-      "question": "The Stoic ethical conditionals ('if assent is up to us, we are responsible for our judgments') satisfy Chrysippus's conflict criterion because:",
-      "options": [
-        "A) They are empirically well-supported by evidence",
-        "B) They are definitionally or analytically true — the antecedent-true-consequent-false combination is impossible by definition",
-        "C) They were endorsed by the Sage",
-        "D) They appear in Epictetus's Enchiridion"
+        "A) Accept Diodorus's account of the possible",
+        "B) Deny, with Epicurus, that every proposition is either true or false",
+        "C) Give up the conflict criterion",
+        "D) Deny that some things are in our power"
       ],
       "correct": "B"
     },
     {
-      "question": "The concept of co-fated events (sunkatēramena) is important for Stoic ethics because:",
+      "question": "In Discourses 2.19, the student who can say who held which position on the ruling argument but has no opinion of his own is compared to:",
       "options": [
-        "A) It proves that all events are logically necessary",
-        "B) It allows the Sage to override fate through virtue",
-        "C) It demonstrates that the Master Argument is unsound",
-        "D) It shows that rational deliberation and action are part of the causal order, not external to it — preserving the relevance of agency within fate"
+        "A) A sailor in a storm",
+        "B) A sculptor following Phidias",
+        "C) The grammarian",
+        "D) The Sage"
       ],
-      "correct": "D"
-    },
-    {
-      "question": "The debate between Stoics and Diodorus Cronus over the Master Argument anticipates which modern philosophical debate?",
-      "options": [
-        "A) The debate over the existence of abstract objects",
-        "B) The debate over the analytic/synthetic distinction",
-        "C) The debate about the reference of proper names",
-        "D) The debate in modal logic about the relationship between possibility and actuality"
-      ],
-      "correct": "D"
+      "correct": "C"
     }
   ]
 },
@@ -1890,8 +1900,8 @@ export const PHIL_705_SESSIONS: Phil705Session[] = [
   "id": 11,
   "title": "The Five Indemonstrables",
   "block": "Block E",
-  "primarySources": "L&S 36A–B; DL VII.80–81; Sextus AM 8.223–227",
-  "keyConcepts": "Anapodeiktoi (indemonstrables); the five basic argument forms; validity; soundness",
+  "primarySources": "Diogenes Laërtius VII.72–83 and the catalogue of Chrysippus's logical works (VII.195); Epictetus, Discourses 1.7, 1.17, 1.26, 1.29 and Enchiridion 52 (L&S 36; Sextus, Against the Logicians 2.223–227, reached here through Zeller and Mates)",
+  "keyConcepts": "Argument, mood and symbolical argument; the five indemonstrables; conclusive, syllogistic and inconclusive arguments; exclusive disjunction; what indemonstrable means; reduction to the five; logic as a measure",
   "preSeminarBriefing": {
     "problem": "We have built the full propositional vocabulary — lekta, axiomata, connectives, conditionals. Now we use it. The five indemonstrables are Chrysippus's five basic valid argument forms. They are 'indemonstrable' not because their validity cannot be shown, but because their validity is immediately obvious — they need no proof, and all other valid arguments can be reduced to combinations of them. This is the Stoic analogue of what we now call natural deduction rules.",
     "whyItMatters": "The five indemonstrables are the engine of Stoic argumentation — in logic, in ethics, in physics. Every Stoic proof ultimately rests on one or more of these five forms. When Epictetus argues from 'if something is not up to us, it is nothing to us' to a conclusion about how to face death, he is using an indemonstrable. Knowing the forms lets you see the logical skeleton of every Stoic argument.",
@@ -1977,124 +1987,124 @@ export const PHIL_705_SESSIONS: Phil705Session[] = [
   ],
   "exercises": [
     {
-      "title": "Exercise 11.1 — Identification",
-      "body": "Identify which indemonstrable (1st–5th) each of the following arguments uses, and verify it is valid by checking the form:\na) If virtue is sufficient for happiness, the Sage is always happy. Virtue is sufficient for happiness. Therefore the Sage is always happy.\nb) If assent is up to us, we are responsible for our passions. We are not responsible for our passions. Therefore assent is not up to us.\nc) Either this pain is an evil or it is an indifferent. It is not an evil. Therefore it is an indifferent.\nd) Not both: Socrates knew he was ignorant and Socrates was not the wisest man in Athens. Socrates knew he was ignorant. Therefore Socrates was the wisest man in Athens.",
-      "answer": "a) 1st indemonstrable (modus ponens): If P then Q; P; therefore Q. Valid. b) 2nd indemonstrable (modus tollens): If P then Q; not-Q; therefore not-P. Valid — and note this is a reductio: if assent were not up to us, we would not be responsible, which the Stoics deny. c) 5th indemonstrable: Either P or Q; not-P; therefore Q. Valid under exclusive disjunction. d) 3rd indemonstrable: Not both P and Q; P; therefore not-Q. Valid. Here Q is itself a negation ('Socrates was not the wisest'), so the conclusion is a double negation, which the Stoics treat as equivalent to the affirmative (DL VII.69). Note: the Oracle's declaration that no one is wiser than Socrates is the major premise suppressed here — this is a valid inference from it."
+      "title": "Exercise 11.1: Name the form",
+      "body": "Name the indemonstrable (first to fifth) that each argument uses, and write its schema with the first and the second.\na) If virtue is sufficient for happiness, the wise man is happy on the rack. Virtue is sufficient for happiness. Therefore the wise man is happy on the rack.\nb) If my reputation were good for me, it would be up to me. It is not up to me. Therefore it is not good for me.\nc) It is not the case that a man both fears exile and is free. Thrasea fears exile. Therefore Thrasea is not free.\nd) Either it is day or it is night. It is not night. Therefore it is day.\ne) Either Socrates is in Athens or he is in Megara. He is in Athens. Therefore he is not in Megara.",
+      "answer": "a) First: if the first, then the second; the first; therefore the second (modus ponens). b) Second: if the first, then the second; not the second; therefore not the first (modus tollens). c) Third: not both the first and the second; the first; therefore not the second. d) Fifth: either the first or the second; not the second; therefore the first (Diogenes's own example). e) Fourth: either the first or the second; the first; therefore not the second. It is valid only because Stoic disjunction is exclusive, so that exactly one disjunct is true."
     },
     {
-      "title": "Exercise 11.2 — Chain Argument",
-      "body": "Construct a valid chain argument using two indemonstrables in sequence. Use the following premises:\nP1: If something is not up to us, it is an indifferent.\nP2: Death is not up to us.\nP3: If something is an indifferent, it is nothing to fear.\nChain the indemonstrables to reach the conclusion: 'Death is nothing to fear.'\nLabel each step with the indemonstrable used.",
-      "answer": "Step 1 — 1st indemonstrable (modus ponens):\n\nIf something is not up to us, it is an indifferent. [P1]\n\nDeath is not up to us. [P2]\n\nTherefore: Death is an indifferent. [Intermediate conclusion]\n\nStep 2 — 1st indemonstrable again:\n\nIf something is an indifferent, it is nothing to fear. [P3]\n\nDeath is an indifferent. [From step 1]\n\nTherefore: Death is nothing to fear. [Final conclusion]\n\nThis is a valid hypothetical syllogism — two chained modus ponens inferences. The Stoics called this kind of chaining 'analysis' (see Session 12)."
+      "title": "Exercise 11.2: Analyse a chain",
+      "body": "Reduce this argument to indemonstrables, naming each step and its intermediate conclusion:\nP1: If something is not up to us, it is neither good nor bad.\nP2: If something is neither good nor bad, it is nothing to fear.\nP3: Death is not up to us.\nC: Death is nothing to fear.",
+      "answer": "Step 1, first indemonstrable: from P1 and P3, death is neither good nor bad. Step 2, first indemonstrable again: from P2 and the result of step 1, death is nothing to fear. Two applications of the first form carry the argument, joined by the intermediate conclusion. The argument is valid; whether it is sound depends on whether P1 and P2 are true, which is an ethical question, not a logical one."
     },
     {
-      "title": "Exercise 11.3 — Invalid Forms",
-      "body": "Identify the fallacy in each of the following arguments — are they affirming the consequent, denying the antecedent, or another error?\na) If it is raining, the ground is wet. The ground is wet. Therefore it is raining.\nb) If Cato is a Sage, Cato is virtuous. Cato is not a Sage. Therefore Cato is not virtuous.\nc) Either wisdom is a virtue or courage is a virtue. Wisdom is a virtue. Therefore courage is not a virtue. (Consider: is this valid under exclusive disjunction?)",
-      "answer": "a) Affirming the consequent — not a valid form. The ground can be wet for other reasons (sprinkler, flooding). Not the 2nd indemonstrable. b) Denying the antecedent — not valid. Cato could be virtuous without being a full Sage (as a prokopton, one making progress). c) This IS the 4th indemonstrable — valid under exclusive disjunction: Either P or Q; P; therefore not-Q. BUT — the exclusive disjunction is false here: both wisdom AND courage can be virtues simultaneously. The argument form is valid; the major premise is false. The argument is valid but not sound."
+      "title": "Exercise 11.3: Valid, invalid, or valid but not syllogistic",
+      "body": "Classify each argument using Diogenes's categories (inconclusive; not syllogistic though it looks it; conclusive but not syllogistic; syllogistic).\na) If it is day, it is light. It is day. Therefore Dion walks.\nb) If Dion is a horse, he is an animal. Dion is not a horse. Therefore he is not an animal.\nc) The statement that it is both day and night is false. It is day. Therefore it is not night.\nd) If it is raining, the ground is wet. The ground is wet. Therefore it is raining.",
+      "answer": "a) Inconclusive: Diogenes's own example. The denial of the conclusion (Dion does not walk) is compatible with the premisses. b) Looks syllogistic but is not cogent proof: Diogenes's example. It denies the antecedent; Dion could be a dog. c) Conclusive but not syllogistic: also Diogenes's example. It follows, but its first premiss asserts that a statement is false instead of denying a conjunction, so it is not in the form of the third indemonstrable. Mates takes this as evidence the Stoics distinguished negation from the assertion of falsehood. d) Invalid: it affirms the consequent. The ground may be wet for another reason, so the premisses do not conflict with the denial of the conclusion."
     },
     {
-      "title": "Exercise 11.4 — Formal Logic",
-      "body": "The 4th indemonstrable is unique to exclusive disjunction. Show why it fails under inclusive disjunction:\nInclusive 'or' form: P or Q (or both). P. Therefore not-Q.\nConstruct a counterexample — a case where P or Q (inclusive) and P are both true, but Q is also true.",
-      "answer": "Counterexample: 'Either it is warm or it is sunny (or both). It is warm. Therefore it is not sunny.' — False: it can be both warm AND sunny simultaneously. Under inclusive disjunction, affirming one disjunct does not eliminate the other. This is exactly why the Stoics used exclusive disjunction for the 4th and 5th indemonstrables: their logical system requires that exactly one disjunct holds. If both can be true, the 4th indemonstrable does not go through. This shows that the choice between inclusive and exclusive disjunction is not merely terminological — it determines which argument forms are valid."
+      "title": "Exercise 11.4: Exclusive or inclusive",
+      "body": "Diogenes says the Stoic disjunctive connective guarantees that one or other of the alternatives is false.\n(a) Show with an example that the fourth indemonstrable fails if or is read inclusively (at least one).\n(b) Is the fifth indemonstrable valid on the inclusive reading? Explain.\n(c) Rewrite your example from (a) so that it becomes valid using the third indemonstrable instead.",
+      "answer": "(a) Either it is warm or it is sunny; it is warm; therefore it is not sunny. On the inclusive reading both can be true, so the premisses are compatible with the denial of the conclusion: invalid. (b) Yes. If at least one disjunct is true and one is false, the other must be true; the fifth needs only that at least one holds. (c) It is not the case that it is both warm and sunny; it is warm; therefore it is not sunny. This is the third form, and it is valid, though its major premiss is now a different (and here probably false) claim about the weather."
     }
   ],
   "quiz": [
     {
-      "question": "The word 'anapodeiktos' means:",
+      "question": "According to Diogenes Laërtius, the indemonstrables are so called because:",
       "options": [
-        "A) Provable by demonstration",
-        "B) Unprovable and therefore uncertain",
-        "C) Not requiring demonstration — immediately valid",
-        "D) Demonstrable only by the Sage"
-      ],
-      "correct": "C"
-    },
-    {
-      "question": "The 1st indemonstrable corresponds to the modern inference rule:",
-      "options": [
-        "A) Modus tollens",
-        "B) Disjunctive syllogism",
-        "C) Modus ponens",
-        "D) Conjunction elimination"
-      ],
-      "correct": "C"
-    },
-    {
-      "question": "The 2nd indemonstrable has the form:",
-      "options": [
-        "A) If P then Q; not-Q; therefore not-P",
-        "B) If P then Q; P; therefore Q",
-        "C) Either P or Q; not-P; therefore Q",
-        "D) Not both P and Q; P; therefore not-Q"
-      ],
-      "correct": "A"
-    },
-    {
-      "question": "Why does the 4th indemonstrable only work under exclusive disjunction?",
-      "options": [
-        "A) Because affirming one disjunct eliminates the other only if they cannot both be true",
-        "B) Because inclusive disjunction is not a Stoic concept",
-        "C) Because the 4th requires both disjuncts to be false",
-        "D) Because the Stoics defined 'or' to always mean 'and'"
-      ],
-      "correct": "A"
-    },
-    {
-      "question": "The 5th indemonstrable begins with:",
-      "options": [
-        "A) A conditional",
-        "B) A negated conjunction",
-        "C) A disjunction",
-        "D) A negated conditional"
-      ],
-      "correct": "C"
-    },
-    {
-      "question": "The distinction between a 'valid' and a 'sound' argument is:",
-      "options": [
-        "A) Valid arguments are true; sound arguments are formally correct",
-        "B) Valid means the form preserves truth; sound means valid AND premises are actually true",
-        "C) Sound arguments use only indemonstrables; valid arguments may use other forms",
-        "D) There is no Stoic distinction between validity and soundness"
+        "A) No one has yet found a proof of them",
+        "B) They do not need demonstration and are employed in the construction of every argument",
+        "C) Only the Sage can demonstrate them",
+        "D) They are probable rather than certain"
       ],
       "correct": "B"
     },
     {
-      "question": "Affirming the consequent — 'If P then Q; Q; therefore P' — is:",
+      "question": "In the Stoic mood 'If the first, then the second; but the first; therefore the second', the first and the second stand for:",
       "options": [
-        "A) The 1st indemonstrable",
-        "B) The 5th indemonstrable under inclusive disjunction",
-        "C) Valid only if P and Q are both true",
-        "D) A formal fallacy — not a valid argument form"
+        "A) Terms, such as man and mortal",
+        "B) The major and minor premisses",
+        "C) Whole propositions, such as it is day",
+        "D) The first and second speakers in a debate"
       ],
-      "correct": "D"
+      "correct": "C"
     },
     {
-      "question": "In Stoic terminology, the major premise of an argument is called the:",
+      "question": "The second indemonstrable has the form:",
       "options": [
-        "A) Epilogos",
-        "B) Proslēpsis",
-        "C) Anapodeiktos",
-        "D) Hēgoumenon"
+        "A) If the first, then the second; not the second; therefore not the first",
+        "B) If the first, then the second; the first; therefore the second",
+        "C) Either the first or the second; not the first; therefore the second",
+        "D) Not both the first and the second; the first; therefore not the second"
       ],
-      "correct": "D"
+      "correct": "A"
     },
     {
-      "question": "The claim that all valid Stoic arguments reduce to combinations of the five indemonstrables anticipates:",
+      "question": "Diogenes's example 'It is not the case that Plato is both dead and alive; but he is dead, therefore Plato is not alive' illustrates the:",
       "options": [
-        "A) Aristotle's syllogistic",
-        "B) Kant's transcendental deduction",
-        "C) Frege's predicate calculus",
-        "D) Modern natural deduction and proof-reduction in proof theory"
+        "A) First indemonstrable",
+        "B) Second indemonstrable",
+        "C) Third indemonstrable",
+        "D) Fifth indemonstrable"
       ],
-      "correct": "D"
+      "correct": "C"
     },
     {
-      "question": "If I argue: 'Either Epictetus is free or Epictetus is enslaved. Epictetus is enslaved. Therefore Epictetus is not free' — which indemonstrable am I using?",
+      "question": "Why does the fourth indemonstrable require exclusive disjunction?",
       "options": [
-        "A) 1st (modus ponens)",
-        "B) 4th (disjunction: affirm one, deny the other)",
-        "C) 3rd (from a negated conjunction)",
-        "D) 5th (disjunction: deny one, affirm the other)"
+        "A) Affirming one disjunct rules out the other only if they cannot both be true",
+        "B) Inclusive disjunction was unknown in antiquity",
+        "C) The fourth form requires both disjuncts to be false",
+        "D) Because the Stoics defined or to mean and"
+      ],
+      "correct": "A"
+    },
+    {
+      "question": "Which indemonstrable remains valid even if or is read inclusively?",
+      "options": [
+        "A) The fourth",
+        "B) The fifth",
+        "C) Neither",
+        "D) Both"
+      ],
+      "correct": "B"
+    },
+    {
+      "question": "In Diogenes's account, an argument is inconclusive when:",
+      "options": [
+        "A) Its premisses are false",
+        "B) It has more than two premisses",
+        "C) The contradictory of the conclusion is not incompatible with the premisses taken together",
+        "D) It uses a disjunction"
+      ],
+      "correct": "C"
+    },
+    {
+      "question": "Diogenes's example 'If Dion is a horse, he is an animal; but Dion is not a horse, therefore he is not an animal' is classed as:",
+      "options": [
+        "A) The second indemonstrable",
+        "B) An argument that resembles a syllogism but is not cogent proof",
+        "C) Conclusive but not syllogistic",
+        "D) A true argument"
+      ],
+      "correct": "B"
+    },
+    {
+      "question": "On Diogenes's definition, a syllogistic argument is one that:",
+      "options": [
+        "A) Relates three terms, as in Aristotle",
+        "B) Has only true premisses",
+        "C) Is one of the indemonstrables or reducible to them",
+        "D) Was approved by Chrysippus"
+      ],
+      "correct": "C"
+    },
+    {
+      "question": "Which statement about the number of indemonstrables is supported by our sources?",
+      "options": [
+        "A) All ancient authorities agreed on five",
+        "B) Authorities differed; Chrysippus made them five, and Cicero lists a sixth and seventh",
+        "C) Zeno made them seven and Chrysippus reduced them to three",
+        "D) The Stoics never counted them"
       ],
       "correct": "B"
     }
@@ -2104,8 +2114,8 @@ export const PHIL_705_SESSIONS: Phil705Session[] = [
   "id": 12,
   "title": "Analysis and the Themata",
   "block": "Block E",
-  "primarySources": "L&S 36B–D; Sextus AM 8.229–238 (analysis; the synthetic theorem at 8.231); Sextus PH 2.146–150 (redundancy); Apuleius, De Interpretatione 209 (first thema); Alexander, in An. Pr. 278, and Simplicius, in De Caelo 237 (third thema)",
-  "keyConcepts": "Analysis (analusis); the four themata; hypothetical syllogism; argument reduction; the synthetic theorem; redundancy (parolkē)",
+  "primarySources": "Diogenes Laërtius VII.76–79 and the catalogue of Chrysippus's logical works (VII.195–198); Epictetus, Discourses 1.29, 2.3, 4.4; Seneca, Letters 82, 83, 87, 113; Plutarch, On Stoic Self-Contradictions (Zeno's dilemma); Cicero, On Fate (the astrologers' conditionals); the themata themselves survive only in later writers (Sextus, Apuleius, Alexander, Galen), reached here through Mates",
+  "keyConcepts": "Analysis (resolution); syllogistic versus merely conclusive; the first and third themata; the dialectical theorem; derived arguments; the claim of completeness; redundancy and the four kinds of invalid argument; equivocation",
   "preSeminarBriefing": {
     "problem": "We have the five indemonstrables — the atomic valid inference forms. But philosophical arguments are rarely single-step. How do multi-step arguments work in Stoic logic? And how do we know when a complex argument is valid? The answer is analysis (analusis): the reduction of any complex valid argument to a sequence of indemonstrables. The tools for this reduction are the four themata — meta-rules that govern how indemonstrable steps can be chained.",
     "whyItMatters": "Analysis is what makes Stoic logic a genuine system rather than a list of five useful patterns. The Stoics held that every syllogism reduces to indemonstrables, so that to test an argument you ask whether it reduces. Whether the system is complete in the modern sense (every argument valid under some semantics is derivable) is a question the ancient sources do not settle. It can only be asked of a modern reconstruction, and reconstructions differ on the themata and on what counts as valid. There is no ancient proof of completeness.",
@@ -2172,124 +2182,124 @@ export const PHIL_705_SESSIONS: Phil705Session[] = [
   ],
   "exercises": [
     {
-      "title": "Exercise 12.1 — Analysis",
-      "body": "Reduce the following argument to a sequence of indemonstrables, labeling each step:\n'If it is day, it is light. If it is light, Dion can see. It is day. Therefore Dion can see.'\nHow many indemonstrable steps are required? Which thema connects them?",
-      "answer": "Step 1 — 1st indemonstrable:\n\nPremise: If it is day, it is light.\n\nPremise: It is day.\n\nConclusion: It is light. [Intermediate]\n\nStep 2 — 1st indemonstrable:\n\nPremise: If it is light, Dion can see.\n\nPremise: It is light. [From Step 1]\n\nConclusion: Dion can see. [Final conclusion]\n\nTwo indemonstrable steps, connected by the Third Thema: the conclusion of Step 1 (it is light) substitutes into Step 2 as a premise. The argument is a hypothetical syllogism — the paradigm case of chained modus ponens. The Third Thema licenses the substitution."
+      "title": "Exercise 12.1: A simple chain",
+      "body": "Analyse this argument into indemonstrables, labelling each step:\nIf it is day, it is light. If it is light, Dion can see. It is day. Therefore Dion can see.\nHow many indemonstrable steps are there, and which rule joins them?",
+      "answer": "Step 1, first indemonstrable: if it is day, it is light; it is day; therefore it is light. Step 2, first indemonstrable: if it is light, Dion can see; it is light (the conclusion of step 1); therefore Dion can see. Two steps. The third thema joins them: the propositions that yield the premiss 'it is light' can stand in for it, so the intermediate conclusion does its work and drops out of the final list of premisses. Sextus's dialectical theorem, as Mates reports it, makes the same move explicit by letting a derived conclusion serve as a premiss."
     },
     {
-      "title": "Exercise 12.2 — Mixed Chain",
-      "body": "Reduce the following argument to indemonstrables:\n'Either Cato is a fool or Cato is wise. If Cato is wise, Cato is happy. Cato is not a fool. Therefore Cato is happy.'\nIdentify each indemonstrable step, label the connective type at each step, and name the thema that joins them. Then say what goes wrong if the conditional is replaced by 'If Cato is a fool, Cato is unhappy' and the conclusion by 'Cato is not unhappy.'",
-      "answer": "Step 1, 5th indemonstrable (exclusive disjunction):\n\nEither Cato is a fool or Cato is wise.\n\nCato is not a fool.\n\nTherefore: Cato is wise. [Intermediate]\n\nStep 2, 1st indemonstrable (conditional):\n\nIf Cato is wise, Cato is happy.\n\nCato is wise. [From Step 1]\n\nTherefore: Cato is happy. [Final conclusion]\n\nThe Third Thema joins them: the conclusion of Step 1 is fed into Step 2 as a premise, together with the external premise 'If Cato is wise, Cato is happy.' Every premise does work, so there is no redundancy.\n\nThe variant fails. 'If Cato is a fool, Cato is unhappy; Cato is not a fool; therefore Cato is not unhappy' denies the antecedent. That is not the 2nd indemonstrable and it is not valid: as far as the conditional says, Cato could be unhappy for some other reason. The 2nd indemonstrable needs the consequent denied ('Cato is not unhappy') to conclude that the antecedent is false ('Cato is not a fool'). The disjunction would also be redundant, since no step uses it."
+      "title": "Exercise 12.2: Sextus's second example",
+      "body": "Analyse this argument, which has the shape of Sextus's second example as Mates reports it:\nIf Cato is both just and brave, he does not fear death. Cato fears death. Cato is just. Therefore Cato is not brave.\n(a) Name each indemonstrable and the intermediate conclusion.\n(b) Is the argument sound? What would you need to know?",
+      "answer": "(a) Step 1, second indemonstrable: if Cato is both just and brave, he does not fear death; he fears death; therefore not both: Cato is not both just and brave. Step 2, third indemonstrable: not both just and brave; Cato is just; therefore Cato is not brave. The intermediate conclusion is the denied conjunction, and it is exactly the major premiss the third indemonstrable needs. (b) Valid, but soundness depends on the premisses. Whether a just and brave man never fears death is an ethical claim; whether Cato fears death is a fact about Cato. Analysis certifies only the shape."
     },
     {
-      "title": "Exercise 12.3 — Redundant Premises",
-      "body": "Consider this argument: 'If it is day, it is light. It is day. It is also raining. Therefore it is light.'\na) Is this argument valid by Stoic standards? Is it valid in modern classical logic?\nb) Which premise is redundant?\nc) What do the Stoic sources say about arguments with redundant premises?\nd) Is there an ethical or practical lesson in the idea of proof economy — using exactly the premises you need?",
-      "answer": "a) By Stoic standards, no: it is invalid by redundancy (parolkē), and Sextus (PH 2.146–150) gives almost this example. In modern classical logic it is valid, because classical logic allows Thinning: adding a premise never destroys validity. b) 'It is also raining' is redundant; it plays no role in the inference to 'it is light.' c) The Stoics counted redundancy as one of four ways an argument fails to be conclusive, alongside disconnection, bad form, and deficiency. Remove the extra premise and what is left is a 1st indemonstrable. d) Open-ended: the practical lesson is that good reasoning — and good living — requires knowing exactly what your conclusions depend on. Carrying unnecessary assumptions is an intellectual version of the Stoic vice of over-attachment: you think your conclusion requires more than it does, making it seem more precarious than it is."
+      "title": "Exercise 12.3: Using the first thema",
+      "body": "Start from the first indemonstrable: If it is day, it is light; it is day; therefore it is light.\n(a) State the first thema in your own words.\n(b) Apply it twice, once to each premiss, to produce two new valid arguments.\n(c) Which of your new arguments is itself one of the five indemonstrables? Which is not?",
+      "answer": "(a) If two premisses together yield a conclusion, then either premiss together with the contradictory of the conclusion yields the contradictory of the other premiss. (b) Keep the conditional and add 'it is not light': therefore it is not day. Keep 'it is day' and add 'it is not light': therefore it is not the case that if it is day, it is light. (c) The first is the second indemonstrable. The second is not one of the five, but the first thema shows it valid: with day and no light, the conditional cannot be true."
     },
     {
-      "title": "Exercise 12.4 — Proctor Warm-Up",
-      "body": "The Stoic claim that every syllogism reduces to the five indemonstrables looks like a completeness claim. Compare it to Euclid's claim that all geometric theorems follow from his five postulates.\na) What would it mean for the Stoic system to be 'complete' in the modern logical sense?\nb) Is there evidence that Chrysippus was aware of this as a theoretical achievement?\nc) Can you think of a valid argument that might resist reduction to the five indemonstrables — and what would that show?",
-      "answer": "a) Completeness in the modern sense: every proposition that is logically valid (true in all interpretations) is derivable from the axioms/rules. For Chrysippus, completeness would mean: every propositionally valid argument is reducible to the five indemonstrables via the themata. b) The sources report the reduction claim, and the themata were plainly designed to make reduction possible. But there is no ancient proof of completeness, and the Stoics themselves recognised valid arguments that are not syllogisms and do not reduce (the 'unmethodically concluding' arguments reported by Alexander and Galen). So the evidence supports only that the Stoics claimed every syllogism reduces. Whether a reconstruction of the system is complete is a modern result about that reconstruction, and reconstructions differ. c) Arguments involving quantification ('All men are mortal; Socrates is a man; therefore Socrates is mortal') cannot be reduced to the five indemonstrables as stated — they require predicate logic. This shows that Stoic propositional logic is not complete for all of classical logic, only for propositional logic. The limitation was recognized but not fully addressed in antiquity."
+      "title": "Exercise 12.4: Form passed, argument failed",
+      "body": "Seneca (Letter 82) reports Zeno's syllogism: No evil is glorious; but death is glorious; therefore death is no evil.\n(a) Restate it as a Stoic indemonstrable about this one case, and name the form.\n(b) Using Seneca's own reply, say where the argument fails.\n(c) Why can analysis not detect this failure? What can?",
+      "answer": "(a) If death is an evil, it is not glorious; death is glorious; therefore death is not an evil. That is the second indemonstrable. (b) Seneca says mere death is not glorious, but a brave death is; whatever virtue has visited and touched is made glorious by virtue. So 'glorious' in the second premiss describes a brave death, while the conclusion is about death as such: the word shifts meaning, which is Arnold's general verdict on Zeno's syllogisms. (c) Analysis checks only whether the steps have valid forms, and the form here is flawless. Equivocation lives in the meaning of a word, so only attention to what the premisses mean, and whether they are true, can catch it."
     }
   ],
   "quiz": [
     {
-      "question": "In Stoic logic, 'analysis' (analusis) refers to:",
+      "question": "According to Diogenes Laërtius, an argument is syllogistic when it:",
       "options": [
-        "A) The reduction of a complex valid argument to a sequence of indemonstrable steps",
-        "B) Philosophical self-examination in the Socratic tradition",
-        "C) The process of identifying false impressions",
-        "D) Breaking a conjunction into its individual conjuncts"
-      ],
-      "correct": "A"
-    },
-    {
-      "question": "The 'themata' in Stoic logic are:",
-      "options": [
-        "A) The five indemonstrable argument forms",
-        "B) The four types of lekta recognized by Chrysippus",
-        "C) Meta-rules governing how indemonstrables can be combined and proofs constructed",
-        "D) Logical axioms from which the indemonstrables are derived"
-      ],
-      "correct": "C"
-    },
-    {
-      "question": "Modern scholars compare the Third Thema to Gentzen's Cut rule because:",
-      "options": [
-        "A) It lets a derived conclusion serve as a premise for a further step and then drops it from the final argument",
-        "B) It cuts invalid premises from an argument",
-        "C) It cuts the conclusion from the premises",
-        "D) It was used by Chrysippus to refute opponents"
-      ],
-      "correct": "A"
-    },
-    {
-      "question": "A hypothetical syllogism ('If P then Q; if Q then R; P; therefore R') reduces to:",
-      "options": [
-        "A) Two applications of the 1st indemonstrable, connected by the Third Thema",
-        "B) One application of the 1st indemonstrable",
-        "C) One application of the 2nd indemonstrable",
-        "D) The 4th indemonstrable under exclusive disjunction"
-      ],
-      "correct": "A"
-    },
-    {
-      "question": "The Stoic view (Sextus, PH 2.146–150) of arguments with redundant premises was:",
-      "options": [
-        "A) They are valid but inelegant: a good proof uses exactly the premises needed",
-        "B) They are the most reliable form of argument because they have extra support",
-        "C) They are invalid: a premise that does no work makes the argument inconclusive",
-        "D) They are valid, since adding a premise can never destroy validity"
-      ],
-      "correct": "C"
-    },
-    {
-      "question": "The First Thema establishes:",
-      "options": [
-        "A) If two premises yield a conclusion, either premise with the contradictory of the conclusion yields the contradictory of the other",
-        "B) That contradictories cannot both be true",
-        "C) A transitivity rule: premises that yield a conclusion yield whatever that conclusion yields",
-        "D) That the order of premises does not matter"
-      ],
-      "correct": "A"
-    },
-    {
-      "question": "The motivation for analysis in Stoic logic is primarily:",
-      "options": [
-        "A) To make arguments shorter and easier to memorize",
-        "B) To impress opponents in debate",
-        "C) Epistemological — only arguments traceable to indemonstrables can be known to be valid with certainty",
-        "D) To convert ethical claims into mathematical statements"
-      ],
-      "correct": "C"
-    },
-    {
-      "question": "What kind of arguments resist full reduction to the Stoic five indemonstrables?",
-      "options": [
-        "A) Arguments about the gods",
-        "B) Arguments with more than three premises",
-        "C) Arguments involving 'all' or 'some' — quantified arguments requiring predicate logic",
-        "D) Arguments about fate and possibility"
-      ],
-      "correct": "C"
-    },
-    {
-      "question": "The analogy between Chrysippus's reduction to indemonstrables and modern proof theory is that:",
-      "options": [
-        "A) Both use exactly five rules",
-        "B) Both establish validity by tracing every step back to basic immediately valid inference rules",
-        "C) Both are incomplete — valid arguments exist that cannot be derived",
-        "D) Both were developed in the twentieth century"
+        "A) Relates three terms, as in Aristotle",
+        "B) Either needs no proof or is reducible to arguments that need none",
+        "C) Has only true premisses",
+        "D) Was approved by Zeno"
       ],
       "correct": "B"
     },
     {
-      "question": "In Stoic terminology, the minor premise of an argument is called the:",
+      "question": "In Stoic logic, analysis is:",
       "options": [
-        "A) Proslēpsis",
-        "B) Hēgoumenon",
-        "C) Epilogos",
-        "D) Anapodeikton"
+        "A) The reduction of a complex argument to a sequence of indemonstrables",
+        "B) The Socratic examination of a person's life",
+        "C) The sorting of impressions into true and false",
+        "D) The splitting of a conjunction into its parts"
+      ],
+      "correct": "A"
+    },
+    {
+      "question": "According to Mates, which of the four themata have content that is directly attested?",
+      "options": [
+        "A) All four",
+        "B) The first and the third",
+        "C) Only the second",
+        "D) None of them"
+      ],
+      "correct": "B"
+    },
+    {
+      "question": "The first thema says that if two premisses together yield a conclusion, then:",
+      "options": [
+        "A) The premisses can be stated in either order",
+        "B) Any further premiss may be added without loss",
+        "C) The conclusion can serve as a premiss in a later step",
+        "D) Either premiss together with the contradictory of the conclusion yields the contradictory of the other premiss"
+      ],
+      "correct": "D"
+    },
+    {
+      "question": "What does the third thema make possible?",
+      "options": [
+        "A) Arguments with one premiss",
+        "B) Exclusive disjunction",
+        "C) A chain of indemonstrables counting as one argument, with the intermediate conclusion dropping out",
+        "D) The conversion of conditionals into conjunctions"
+      ],
+      "correct": "C"
+    },
+    {
+      "question": "Sextus's example 'If p and q, then r; not r; p; therefore not q' analyses into:",
+      "options": [
+        "A) A second indemonstrable followed by a third",
+        "B) Two first indemonstrables",
+        "C) A fourth indemonstrable followed by a fifth",
+        "D) A single third indemonstrable"
+      ],
+      "correct": "A"
+    },
+    {
+      "question": "Chrysippus's dog at the fork of three roads was taken to perform:",
+      "options": [
+        "A) One first indemonstrable",
+        "B) Two successive applications of the fifth indemonstrable",
+        "C) An argument from two conditionals",
+        "D) No reasoning of any kind"
+      ],
+      "correct": "B"
+    },
+    {
+      "question": "What does Mates say about the Stoic claim that redundant arguments are invalid?",
+      "options": [
+        "A) It is obviously correct",
+        "B) It was invented by Seneca",
+        "C) It shows the Stoics rejected exclusive disjunction",
+        "D) By standard criteria such arguments are valid, so Sextus may have erred or used a poor handbook"
+      ],
+      "correct": "D"
+    },
+    {
+      "question": "Seneca's objection to Zeno's syllogism 'No evil is glorious; but death is glorious; therefore death is no evil' is that:",
+      "options": [
+        "A) It is not one of the five indemonstrables",
+        "B) It has too many premisses",
+        "C) Mere death is not glorious, only a brave death, so the argument trades on a shifting word and cannot cure fear",
+        "D) Zeno never wrote it"
+      ],
+      "correct": "C"
+    },
+    {
+      "question": "When Epictetus says he can resolve syllogisms but asks 'in life how do I act?', his point is that:",
+      "options": [
+        "A) Skill in checking arguments does not by itself carry over to the judgments that govern one's life",
+        "B) Logic is useless and should be dropped",
+        "C) Syllogisms are too easy for a serious student",
+        "D) Only the Sage can resolve syllogisms"
       ],
       "correct": "A"
     }
@@ -2299,8 +2309,8 @@ export const PHIL_705_SESSIONS: Phil705Session[] = [
   "id": 13,
   "title": "The Liar Paradox and the Limits of Logic",
   "block": "Block E",
-  "primarySources": "L&S 37H; Cicero, Academica II.95–96; DL VII.82; Sextus AM 7.44–45",
-  "keyConcepts": "The Liar (pseudomenos); self-reference; semantic paradoxes; Chrysippus's response; the Sorites",
+  "primarySources": "Diogenes Laërtius VII.42–44, VII.82, VII.186–187 and the catalogue of Chrysippus's logical works (VII.195–198); Cicero, Academica II.49 and II.91–98; Epictetus, Discourses 2.17 and 3.9; Seneca, Letters 48, 49 and 111 (Sextus Empiricus on the Sorites and L&S 37 are reached here only through Arnold, Mates and Bobzien)",
+  "keyConcepts": "The Liar (pseudomenos, mentiens); insoluble arguments; the Sorites, or argument from small increments; equivocation in the Nobody and the Horned; bivalence for propositions rather than for every sentence; Chrysippus's resting (hēsuchazein) as a response to the Sorites, not the Liar; epistemic and non-epistemic readings of that response",
   "preSeminarBriefing": {
     "problem": "We have built a rigorous propositional logic — lekta, propositions, connectives, five indemonstrables, analysis. Now we hit the wall. The Liar Paradox is a proposition that, if true, is false, and if false, is true: 'This statement is false.' The Stoics were aware of it, Chrysippus wrote at least six books on it (according to Diogenes Laertius), and no one — ancient or modern — has fully resolved it. This session studies why the paradox matters, what Chrysippus tried, and what it tells us about the limits of formal logic.",
     "whyItMatters": "The Liar is not a curiosity — it is a structural problem at the heart of any formal system that can refer to its own statements. In the twentieth century, Kurt Godel used a version of the Liar construction to prove that any sufficiently powerful formal system contains true statements it cannot prove (Godel's incompleteness theorems). The Stoics were grappling with the same family of problems 2,200 years earlier.",
@@ -2351,124 +2361,124 @@ export const PHIL_705_SESSIONS: Phil705Session[] = [
   ],
   "exercises": [
     {
-      "title": "Exercise 13.1 — Reconstruction",
-      "body": "State the Liar Paradox as a valid Stoic propositional argument. Identify:\na) The major premise\nb) The minor premise\nc) The conclusion\nd) Which indemonstrable the argument uses\nThen explain why the conclusion is paradoxical — why it undermines the premises.",
-      "answer": "a) Major premise: If you say truly that you are lying, you are lying. [Conditional]\n\nb) Minor premise: You do say truly that you are lying. [Assertion]\n\nc) Conclusion: Therefore you are lying. [By 1st indemonstrable, modus ponens]\n\nd) 1st indemonstrable (modus ponens): If P then Q; P; therefore Q.\n\nWhy paradoxical: if the conclusion ('you are lying') is true, then what you said ('I am lying') was true — which means you were NOT lying when you said it. So the conclusion's truth implies its own falsity. If the conclusion is false ('you are not lying'), then 'I am lying' was a false statement — which means you were lying after all. The conclusion's falsity implies its truth. The argument is formally valid — the paradox is not in the inference form but in the content of the premises, which are self-undermining."
+      "title": "Exercise 13.1: The Academic's Trap",
+      "body": "Cicero's Academic offers this argument: \"If you say that you are a liar, and speak the truth, then you are a liar. But you do say that you are a liar, and you do speak the truth, therefore you are a liar.\"\na) Which indemonstrable does it instantiate? Name the antecedent and the consequent.\nb) Why does the Academic say the Stoics must accept it?\nc) Which premise would a Stoic who follows the reading in Part 3 refuse, and on what ground?",
+      "answer": "a) The first indemonstrable: if the first, the second; the first; therefore the second. The antecedent is the conjunction 'you say that you are a liar and you speak the truth'; the consequent is 'you are a liar'.\n\nb) Because the Stoics teach the first indemonstrable as valid, and the Academic insists that whoever approves one instance of a form must approve every instance, or 'that art of yours is good for nothing'. He adds the self-connected conditional 'If you lie, you lie', which the Stoic theory of the conditional counts as true.\n\nc) On the reconstruction in Part 3 (Bobzien's reading, not a surviving Chrysippean text), the Stoic would deny that the Liar sentence expresses a proposition at all. The minor premise, which asserts that the Liar speaks truly, then fails: there is no proposition there to be true. The form stays valid and bivalence stays in force for propositions; what fails is the assumption that every assertoric sentence says something true or false. A good answer should flag that this is a reconstruction."
     },
     {
-      "title": "Exercise 13.2 — Chrysippus's Response",
-      "body": "Chrysippus reportedly said the wise person remains silent when confronted with the Liar. Evaluate this response:\na) What is the philosophical basis for the silence strategy? (What is Chrysippus claiming about the Liar?)\nb) Is silence a satisfying response? What does it fail to explain?\nc) How does Tarski's hierarchy of languages formalize Chrysippus's intuition?\nd) Does the formalization fully solve the paradox?",
-      "answer": "a) Chrysippus is implicitly claiming the Liar is not a genuine axioma — it is defective because it is not about the world but about its own truth value. A proposition that refers to itself does not meet the condition for being a well-formed axioma. b) Silence is unsatisfying because it does not explain WHY the Liar fails to be a genuine proposition. It identifies the problem but does not analyze it. What specifically goes wrong? c) Tarski: truth predicates belong to a metalanguage one level above the object language. 'Snow is white' is in the object language; 'snow is white is true' is in the metalanguage. Self-referential truth claims — 'this statement is false' — try to be in both levels simultaneously, violating the hierarchy. This formalizes Chrysippus's intuition. d) Not fully: Tarski's hierarchy works for formal languages but does not apply cleanly to natural language, where we routinely make self-referential claims. The strengthened Liar ('This sentence is not true') defeats many proposed solutions, including Tarski's, in natural language settings."
+      "title": "Exercise 13.2: Silence and the Heap",
+      "body": "Read Cicero, Academica II.92–94, as given in Part 4.\na) To which puzzle does Chrysippus's practice of resting (hēsuchazein) belong?\nb) State Carneades's two objections to it.\nc) Give the epistemic reading of the silence and Bobzien's alternative. Which better fits the driver image, and why?",
+      "answer": "a) The Sorites: when asked step by step whether a number is few or many, Chrysippus stops 'a little before he comes to the' point where many would be forced on him. The surviving evidence ties silence to the Heap, not to the Liar.\n\nb) First, stopping does not end the game: 'you may even snore, for all I care', since the next questioner starts again from where you stopped. Second, if you stop while the answers are still clear, you refuse assent to what is evident; and 'If then all you do is to hold your tongue, you gain nothing by that.'\n\nc) The epistemic reading (associated with Williamson) says each step has a truth value and there is a sharp but unknowable cut-off, so the wise person stops out of ignorance. Bobzien reads the driver who reins in before precipitous ground as avoiding being forced to assent to an evident absurdity, and treats silence as a standard dialectical response to fallacious arguments. Either can be defended; a strong answer notes that the driver stops before he reaches the edge, which suits a policy of not assenting where things are unclear, and notes Bobzien's point that the Academics record no attack on a hidden cut-off."
     },
     {
-      "title": "Exercise 13.3 — The Sorites",
-      "body": "The Sorites uses the 1st indemonstrable (modus ponens) to derive a false conclusion from apparently true premises. Reconstruct the first four steps of the heap argument:\nStep 1: 1 grain is not a heap. Adding 1 grain to a non-heap gives a non-heap. Therefore 2 grains is not a heap.\nContinue through step 4.\nThen identify: which premise of the Sorites is false — or is neither premise clearly false? What does this tell us about the relationship between logic and vagueness?",
-      "answer": "Step 1: 1 grain is not a heap. [P1] Adding 1 grain to a non-heap = non-heap. [P2] Therefore 2 grains is not a heap. [1st indemonstrable]\n\nStep 2: 2 grains is not a heap. Adding 1 grain to a non-heap = non-heap. Therefore 3 grains is not a heap.\n\nStep 3: 3 grains is not a heap. Adding 1 grain... Therefore 4 grains is not a heap.\n\nStep 4: 4 grains is not a heap. Therefore 5 grains is not a heap.\n\nWhich premise is false? P2 — 'adding 1 grain to a non-heap is always a non-heap' — must be false at some point, since we know a large pile is a heap. But there is no single step where it is clearly false. The premise is vague — not straightforwardly true or false throughout its range of application. This is what makes the Sorites different from the Liar: the Liar is paradoxical at every step; the Sorites is paradoxical because a premise changes truth value gradually and we cannot say when. Formal logic with bivalent truth values cannot handle this gracefully — it requires either a fuzzy truth value, a supervaluation, or an epistemic limit."
+      "title": "Exercise 13.3: Sorting the Insolubles",
+      "body": "Take three arguments reported in Diogenes Laërtius:\n1) If anyone is here, he is not in Rhodes; but there is some one here, therefore there is not anyone in Rhodes.\n2) If you never lost something, you have it still; but you never lost horns, ergo you have horns.\n3) The Liar.\nFor each, say where the trouble lies. Then say why Mates singles out the third.",
+      "answer": "1) The Nobody turns on 'anyone', which is indefinite in the first premise but is read in the conclusion as if it named a person. Once the shift is seen, the conclusion does not follow.\n\n2) The Horned trades on what 'never lost' presupposes: it is true only of things you once had. 'You never lost horns' is true only in a sense that does not support 'you have it still'.\n\n3) The Liar has no shifting word and ordinary grammar; the trouble comes from a sentence that speaks about its own truth.\n\nMates calls the Horned, the Wagon and the Nobody trivial and the Liar the only Stoic paradox of lasting logical interest, because the first two are equivocations that dissolve once noticed, while the Liar survives careful statement. Sorting the first two as equivocation is this course's reading, not an ancient classification."
     },
     {
-      "title": "Exercise 13.4 — Godel Connection",
-      "body": "Kurt Godel's first incompleteness theorem (1931) proved that any consistent formal system powerful enough to express arithmetic contains true statements that cannot be proved within the system. The proof uses a 'Godel sentence' that says of itself 'I am not provable.'\na) What structural feature does the Godel sentence share with the Liar?\nb) The Stoics were not thinking about formal arithmetic — but does their concern with the Liar show they were aware of the same underlying problem?\nc) What does the Godel theorem imply about the Stoic claim that all valid arguments reduce to the five indemonstrables?",
-      "answer": "a) Both use self-reference: the Liar refers to its own truth value; the Godel sentence refers to its own provability. The key structure is a proposition that makes a claim about a property (truth, provability) of itself. b) Yes — Chrysippus's six books on the Liar suggest he understood that self-reference generated structural problems for formal systems, even if he lacked the vocabulary of metalanguages and formal arithmetic. The awareness that the paradox was not solvable by ordinary means — hence the silence strategy — reflects an implicit recognition of the problem's depth. c) The Godel theorem does not directly apply to Stoic propositional logic (which does not express arithmetic), but the spirit applies: even the Stoic system, if fully formalized, would face Godel-like limits at the boundaries of self-reference. The completeness claim ('all valid arguments reduce to the five indemonstrables') holds for propositional logic, but propositional logic is not powerful enough to generate Godel sentences. The limits appear when the system is extended to express more."
+      "title": "Exercise 13.4: Three Rejected Solutions",
+      "body": "The catalogue lists Chrysippus's replies to three treatments of the Liar.\na) Name the three positions he wrote against.\nb) For each, say in a sentence what it would cost the Stoic system.\nc) What position seems to remain, and how sure can we be that Chrysippus held it?",
+      "answer": "a) That propositions may be at once false and true; that the Liar should be solved by dissecting it; that the premises of the Liar are false.\n\nb) Allowing propositions to be both true and false gives up the definition of a proposition as either true or false. Dissecting the argument looks like a cut made only where the paradox appears, which the Academic could turn into a new puzzle (this is the course's guess, not a reported argument). Calling the premises simply false sits badly with the Academic's point that the premises are instances of forms the Stoics accept.\n\nc) That the Liar sentence fails to express a proposition, so bivalence holds for propositions but not for every sentence with assertoric grammar. Bobzien argues Chrysippus was prepared to bypass bivalence for insoluble sophisms, most likely including the Liar. Mates stresses that no reconstruction of Chrysippus's own solution survives, so this is a reasoned reconstruction, not a report."
     }
   ],
   "quiz": [
     {
-      "question": "The ancient term 'pseudomenos' refers to:",
+      "question": "In Diogenes Laërtius's list, which arguments did the Stoics call insoluble?",
       "options": [
-        "A) A false premise in an argument",
-        "B) A fallacious argument form",
-        "C) A philosopher who argues in bad faith",
-        "D) The Liar Paradox — the proposition 'I am lying'"
-      ],
-      "correct": "D"
-    },
-    {
-      "question": "The Liar Paradox threatens Stoic logic specifically because:",
-      "options": [
-        "A) It is a valid argument that cannot be reduced to the indemonstrables",
-        "B) It shows that conditionals can be false even when antecedent and consequent are true",
-        "C) It proves that the five indemonstrables are inconsistent",
-        "D) It produces a well-formed proposition that appears to be neither determinately true nor determinately false — threatening LEM and LNC"
-      ],
-      "correct": "D"
-    },
-    {
-      "question": "Chrysippus reportedly wrote how many books on the Liar Paradox?",
-      "options": [
-        "A) Six",
-        "B) One",
-        "C) Three",
-        "D) Twelve"
-      ],
-      "correct": "A"
-    },
-    {
-      "question": "Chrysippus's recommended response to the Liar was:",
-      "options": [
-        "A) Remain silent — neither assert it true nor false, recognizing it as defective",
-        "B) Assert that it is true and accept the consequence",
-        "C) Assert that it is false and accept the consequence",
-        "D) Dismiss it as a verbal trick with no logical content"
-      ],
-      "correct": "A"
-    },
-    {
-      "question": "The Sorites paradox ('heap paradox') challenges Stoic logic through:",
-      "options": [
-        "A) Self-reference",
-        "B) Invalid use of the exclusive disjunction",
-        "C) Denial of the principle of non-contradiction",
-        "D) Vagueness — predicates without sharp boundaries that produce indeterminate truth values"
-      ],
-      "correct": "D"
-    },
-    {
-      "question": "Chrysippus's response to the Sorites was to:",
-      "options": [
-        "A) Define 'heap' precisely with a specific grain count",
-        "B) Stop answering as the questioner approaches the borderline — refusing to commit to a vague boundary",
-        "C) Deny that 'heap' is a meaningful predicate",
-        "D) Apply the 4th indemonstrable to derive a precise boundary"
+        "A) The five indemonstrables",
+        "B) The Veiled, the Concealed, the Sorites, the Horned and the Nobodies",
+        "C) Every argument with a false premise",
+        "D) Every argument in the second or third figure"
       ],
       "correct": "B"
     },
     {
-      "question": "Tarski's solution to the Liar Paradox works by:",
+      "question": "According to the catalogue of Chrysippus's works, how many books made up Of the mentiens Argument, addressed to Aristocreon?",
       "options": [
-        "A) Separating truth predicate from object language — truth claims belong to a metalanguage above the level where the proposition is stated",
-        "B) Assigning a probability rather than a truth value to the Liar",
-        "C) Denying that self-referential sentences have any content",
-        "D) Extending the five indemonstrables to cover self-referential arguments"
+        "A) One",
+        "B) Two",
+        "C) Three",
+        "D) Six"
+      ],
+      "correct": "D"
+    },
+    {
+      "question": "How does Cicero's Academic use the Liar against the Stoics?",
+      "options": [
+        "A) He builds an instance of the first indemonstrable whose conclusion the Stoics can call neither simply true nor simply false",
+        "B) He shows that the Stoics never studied the Liar",
+        "C) He argues that the Liar is a disjunction with a missing member",
+        "D) He claims that Epictetus refuted Chrysippus on it"
       ],
       "correct": "A"
     },
     {
-      "question": "The 'strengthened Liar' ('This sentence is not true') is philosophically important because:",
+      "question": "Which of these positions is NOT the target of any title in the catalogue quoted in this session?",
       "options": [
-        "A) It defeats many proposed solutions including Tarski's hierarchy, since 'not true' can apply even when 'false' is avoided",
-        "B) It uses a different indemonstrable than the original Liar",
-        "C) It was solved by Chrysippus in his sixth book on the topic",
-        "D) It involves vagueness as well as self-reference"
+        "A) That propositions may be at once false and true",
+        "B) That the Liar should be solved by dissecting it",
+        "C) That the Liar sentence fails to express a proposition",
+        "D) That the premises of the Liar are false"
+      ],
+      "correct": "C"
+    },
+    {
+      "question": "In Cicero's report, Chrysippus's practice of resting (hēsuchazein) is his response to:",
+      "options": [
+        "A) The Liar",
+        "B) The Sorites",
+        "C) The Horned",
+        "D) The Nobody"
+      ],
+      "correct": "B"
+    },
+    {
+      "question": "What is Carneades's reply to Chrysippus's resting, as Cicero reports it?",
+      "options": [
+        "A) You may even snore; the questioner will simply start again from where you stopped",
+        "B) Resting is fine, since the wise person never answers questions",
+        "C) Resting proves that a heap has a sharp boundary",
+        "D) Resting is the correct solution to the Liar"
       ],
       "correct": "A"
     },
     {
-      "question": "What structural feature do the Liar Paradox and Godel's incompleteness sentence share?",
+      "question": "How does Bobzien read the image of the skilful driver who reins in before precipitous ground?",
       "options": [
-        "A) Both employ self-reference — a sentence that makes a claim about a property of itself",
-        "B) Both use the 1st indemonstrable in their derivation",
-        "C) Both involve exclusive disjunction",
-        "D) Both were discovered by ancient Greek logicians"
+        "A) As proof of a sharp, unknowable line between true and false",
+        "B) As a joke Cicero invented against the Stoics",
+        "C) As evidence that Chrysippus accepted propositions both true and false",
+        "D) As a warning against being forced to assent to an evident absurdity"
+      ],
+      "correct": "D"
+    },
+    {
+      "question": "What is Mates's verdict on the Horned, the Wagon and the Nobody?",
+      "options": [
+        "A) They are the deepest Stoic paradoxes",
+        "B) They were invented by Seneca",
+        "C) They are trivial, and the Liar is the one Stoic paradox of lasting interest",
+        "D) They show that the Stoics rejected bivalence"
+      ],
+      "correct": "C"
+    },
+    {
+      "question": "Why does Seneca dismiss arguments like the mouse that eats cheese?",
+      "options": [
+        "A) A philosopher is counsel for unhappy mankind and has no time for such games",
+        "B) He thinks they are unanswerable and therefore dangerous",
+        "C) He holds that dialectic should be avoided entirely, not even glanced at",
+        "D) He believes Chrysippus wrote them"
       ],
       "correct": "A"
     },
     {
-      "question": "Modern responses to vagueness (fuzzy logic, supervaluationism, epistemicism) were foreshadowed by the ancient debate because:",
+      "question": "What is Epictetus's complaint about the student who wants to read Chrysippus on the Liar (Discourses 2.17)?",
       "options": [
-        "A) Chrysippus invented all three in his lost works",
-        "B) The Stoic discussion of the Sorites identified the core issue — that vague predicates resist bivalent truth values — and explored responses that anticipate each modern approach",
-        "C) Vagueness was not recognized as distinct from the Liar until the twentieth century",
-        "D) The Stoics rejected vagueness as a logical problem entirely"
+        "A) The treatise is lost, so the student cannot read it",
+        "B) The student reaches for the hardest logic before his own life is in order, and will read it with sorrow",
+        "C) The Liar is a trivial puzzle",
+        "D) Only Seneca understood the Liar"
       ],
       "correct": "B"
     }
@@ -2478,8 +2488,8 @@ export const PHIL_705_SESSIONS: Phil705Session[] = [
   "id": 14,
   "title": "Epistemology: Knowledge, Opinion, and the Sage",
   "block": "Block F",
-  "primarySources": "L&S 41A–C; DL VII.46–48; Sextus AM 7.151–157; L&S 40P–Q",
-  "keyConcepts": "Epistēmē (knowledge); doxa (opinion); katalepsis (cognitive grasp); the Sage as epistemic ideal; the prokopton",
+  "primarySources": "Cicero, Academica I.40–44 and II.18, II.76–78, II.143–145; Diogenes Laërtius VII.46–48; Epictetus, Discourses 1.28, 2.26 and 3.3; Seneca, Letters 42 and 75; Plutarch's essay on progress in virtue (Sextus Empiricus and Stobaeus are not in the course corpus and are not used here)",
+  "keyConcepts": "Impression (phantasia) and the apprehending impression; assent (sunkatathesis) as voluntary; comprehension (katalēpsis) placed between knowledge and ignorance and open to wise and foolish alike; knowledge (epistēmē) as a grasp that cannot be shaken by argument; opinion (doxa) as weak assent; freedom from precipitancy, wariness and irrefutability; the sage and the person making progress (prokoptōn), who is still counted among the fools",
   "preSeminarBriefing": {
     "problem": "We have established the Stoic theory of impressions and the criterion of truth — the cognitive impression (katalēptikē phantasia). Now we ask: what is the relationship between a cognitive impression and knowledge? The Stoics drew a sharp distinction between epistēmē (knowledge — secure, stable, irrefutable) and doxa (mere opinion — unstable, fallible, open to revision). Only the Sage has epistēmē. The rest of us have, at best, katalepsis — a cognitive grasp that falls short of the Sage's secure knowledge.",
     "whyItMatters": "The Stoic epistemology is not just theory — it is a diagnosis and a program. The diagnosis: most human beings mistake opinion for knowledge and therefore live unstably, blown about by arguments, impressions, and circumstances. The program: through philosophical training, one progresses from opining to grasping to knowing — from the non-Sage to the Sage.",
@@ -2534,126 +2544,126 @@ export const PHIL_705_SESSIONS: Phil705Session[] = [
   ],
   "exercises": [
     {
-      "title": "Exercise 14.1 — Reconstruction",
-      "body": "Apply the three-way distinction (epistēmē, katalepsis, doxa) to each of the following cases. Explain your classification:\na) A student correctly answers a geometry problem by copying a method from memory without understanding why it works.\nb) A philosopher correctly identifies a cognitive impression in the moment — 'this apple is red' — with firm assent and no error.\nc) The Sage assesses the entire natural order and understands the interconnected necessity of all things.\nd) A person believes the earth is round because everyone says so, has no arguments for it, but happens to be correct.",
-      "answer": "a) True doxa — correct answer by mechanical reproduction without understanding. Could be shaken by a different problem type. No genuine grasp. b) Katalepsis — firm assent to a cognitive impression. A genuine cognitive achievement, but isolated — does not yet constitute systematic knowledge. c) Epistēmē — the Sage's systematic, immune, interconnected grasp. d) True doxa — correct belief without the right epistemic grounds. If challenged, the person has no resources. The Stoics would say: this is epistemically indistinguishable from false doxa in terms of its grounds, even though it happens to be true."
+      "title": "Exercise 14.1: The Ladder of the Hand",
+      "body": "Cicero reports that Zeno illustrated his theory with four gestures: the open palm, the fingers a little closed, the closed fist, and the fist gripped by the other hand.\na) Name the stage each gesture stands for.\nb) Match each of the first three stages to a clause in the Stoic definitions quoted in Part 1.\nc) Why does only the last stage belong to the wise alone?",
+      "answer": "a) Open palm: perception or impression. Fingers partly closed: assent. Fist: comprehension (katalēpsis). Fist gripped by the other hand: knowledge.\n\nb) The impression: Diogenes' apprehending presentation, 'that which proceeds from a real object, agrees with that object itself, and has been imprinted seal-fashion and stamped upon the mind'. Assent: Cicero's 'placed in ourselves and voluntary'. Comprehension: an impression that 'had been received and approved', that is, assent given to an apprehending impression.\n\nc) Because knowledge is a grasp that 'could not be eradicated by reason', or in Diogenes' words a state that 'cannot be shaken by argument'. A fool can grasp a true impression, but in a mind full of opinions any single grasp can still be argued away. Only the sage holds every belief firmly, so only the sage's grasps are knowledge. The image of the second hand as the rest of one's beliefs is the course's gloss, not Zeno's."
     },
     {
-      "title": "Exercise 14.2 — Analysis",
-      "body": "The Stoics claimed there is no stable intermediate between knowledge and ignorance. Evaluate this claim:\na) What is the strongest argument for it? (Use the swamp analogy or construct your own.)\nb) What is the strongest objection? (Consider: isn't most of science 'stable intermediate' knowledge — highly reliable but not immune to revision?)\nc) How might a Stoic respond to the scientific-knowledge objection?\nd) Is the Stoic position a useful ideal even if it is never fully realized?",
-      "answer": "a) Strongest argument: if a belief can be revised by argument, it was not truly knowledge — it was a strongly held opinion. Genuine knowledge must be immune to rational challenge because it is based on a complete and correct grasp of the grounds. The person whose 'knowledge' can be overturned by a clever sophist was never truly knowing — just firmly opining. b) Strongest objection: science produces highly reliable, well-evidenced beliefs that are in principle revisable but in practice extraordinarily stable. Newtonian mechanics is 'not immune to revision' (Einstein) but it is certainly not mere doxa. c) Stoic response: scientific reliability is a matter of degree of katalepsis, not epistēmē. Scientific beliefs are maximally refined doxa — much better than ordinary opinion — but until they are grounded in a complete systematic understanding of why everything must be as it is, they remain revisable and therefore not epistēmē. d) Yes — the ideal orients the direction of progress even if it is never fully reached. The value of a perfect circle as a concept does not require that any actual circle be perfect."
+      "title": "Exercise 14.2: Between Knowledge and Ignorance",
+      "body": "Cicero's Varro says Zeno placed comprehension 'between knowledge and ignorance'. Seneca says that one who makes progress 'is still numbered with the fools'.\na) Does Seneca contradict Varro? Explain.\nb) What did Arcesilas deny, according to Zeller, and why does his denial show what the Stoics held?\nc) An earlier version of this course said the Stoics allowed no intermediate between knowledge and ignorance. Rewrite that claim so that it is true.",
+      "answer": "a) No. Varro is talking about acts of grasping: comprehension is a true and trustworthy grasp that falls short of knowledge. Seneca is talking about persons: there is no third kind of person between the wise and the fool. A fool can have many comprehensions and still be a fool.\n\nb) Arcesilas denied that there could be 'a kind of conviction common to the wise and the unwise', holding instead that the wise man's conviction is always knowledge and the fool's always opinion. He would only need to deny this if the Stoics asserted it, so his attack confirms that comprehension was meant to be available to the non-wise.\n\nc) Something like: there is no intermediate between the wise and the foolish person, or between virtue and vice; but between knowledge and ignorance stands comprehension, which wise and foolish share."
     },
     {
-      "title": "Exercise 14.3 — Socratic Proctor Warm-Up",
-      "body": "The Stoic Sage is described as having knowledge that is 'immune to argument' — no counterargument can dislodge it. A critic might say: this is not an epistemic ideal but an epistemic vice. Immunity to argument sounds like dogmatism. Write 150–200 words distinguishing Stoic epistēmē from dogmatism.",
-      "answer": "[Open response. Strong answer: dogmatism is the refusal to consider counterarguments on the basis of authority, habit, or emotion — not on the basis of actual understanding. Stoic epistēmē is immune to argument not because the Sage ignores counterarguments but because the Sage's grasp of the truth is so complete and well-grounded that no argument can provide a genuine challenge. The Sage can evaluate every counterargument and see where it goes wrong. This is not closed-mindedness — it is the confidence of complete understanding. Compare: a master mathematician is 'immune' to an invalid proof of 2+2=5 not because they refuse to look at it but because they understand exactly why it fails. That immunity is the sign of knowledge, not dogmatism.]"
+      "title": "Exercise 14.3: Arcesilas against Zeno",
+      "body": "Using Cicero, Academica II.76–78, set out Arcesilas's challenge as an argument with numbered premises.\na) What did Zeno add to his definition when pressed, and why?\nb) Show how, if the added clause can never be met, the wise person must withhold all assent.\nc) Which premise would a Stoic deny?",
+      "answer": "a) Asked whether a true impression could be of the same character as a false one, Zeno accepted the addition 'That nothing false could be perceived; nor anything true either, if it was of such a character as that which was false.' Without it, a person could grasp something that might as well have been false, which is no grasp at all.\n\nb) 1. The wise person never opines (both sides agree). 2. To assent to what is not graspable is to opine. 3. An impression is graspable only if no false impression could be just like it. 4. For every true impression a false one could be just like it (Arcesilas's claim). 5. So no impression is graspable. 6. So the wise person must never assent.\n\nc) Premise 4. The Stoics hold that apprehending impressions have a distinctive character, which Cicero's Varro calls 'some especial character' of the things seen, that no false impression shares. Zeller notes that they could defend this only by a relative test, the strength with which such impressions press themselves on us, which is where the Academics kept attacking."
     },
     {
-      "title": "Exercise 14.4 — Formal Logic",
-      "body": "The Stoics held: 'If S has epistēmē, then S cannot be argued out of it. S can be argued out of their belief B. Therefore S does not have epistēmē regarding B.'\na) Which indemonstrable is this?\nb) Is the argument valid? Is it sound for ordinary humans?\nc) Now run the contrapositive: 'If S cannot be argued out of B, then S has epistēmē regarding B.' Is this the same argument? Is it valid? Is it too strong?",
-      "answer": "a) 2nd indemonstrable (modus tollens): If P then Q; not-Q; therefore not-P. Valid. b) Valid — the logical form is correct. Sound for ordinary humans: the minor premise ('S can be argued out of their belief') is almost always true for non-Sages. Most people can be argued out of almost any belief. So the argument is sound as a general diagnosis of the human epistemic condition. c) The contrapositive is logically equivalent to the original — 'If not-Q then not-P' is the same as 'If P then Q' by contraposition. But the direction of use is different: using it to conclude that stubbornness = knowledge would be wrong. 'Cannot be argued out of' can describe dogmatism as well as epistēmē. The Stoics would say: the immunity must arise from complete understanding, not mere resistance. The contrapositive is valid but requires careful interpretation of 'cannot be argued out of.'"
+      "title": "Exercise 14.4: Medea and Assent",
+      "body": "Read Epictetus, Discourses 1.28, as quoted in Part 3.\na) What does Epictetus say we cannot do with an impression that plainly seems false?\nb) What was Medea's error, on his account, and what would cure it?\nc) If we cannot assent to what plainly seems false, in what sense is assent 'voluntary'?",
+      "answer": "a) We cannot assent to it: 'Imagine (persuade yourself), if you can, that it is now night. It is not possible.' No one assents to a falsehood as false; 'the falsity seemed to him to be true'.\n\nb) She judged that vengeance on Jason was more profitable than sparing her children. 'It was so; but she was deceived.' The cure is to show her plainly that she is deceived; then 'she will not do it'. Her error is a false judgment about what is good, not a choice against what she saw as best.\n\nc) The course's suggestion: freedom lies where impressions are not plain. Epictetus names three natural responses, to assent to the true, dissent from the false and 'remain in suspense as to that which is uncertain'. Most impressions are unclear, and there we choose whether to rush or wait; Zeller puts it that assent 'generally speaking, rests with us'. Training in this choice is what Diogenes calls freedom from precipitancy."
     }
   ],
   "quiz": [
     {
-      "question": "The Stoic term 'epistēmē' is best defined as:",
+      "question": "In Zeno's demonstration as Cicero reports it, what did the closed fist stand for?",
       "options": [
-        "A) Secure, stable, systematic cognitive grasp immune to argument — possessed only by the Sage",
-        "B) Any true belief held with confidence",
-        "C) The act of apprehending a cognitive impression",
-        "D) A well-evidenced scientific hypothesis"
-      ],
-      "correct": "A"
-    },
-    {
-      "question": "The difference between katalepsis and epistēmē is:",
-      "options": [
-        "A) Katalepsis is false; epistēmē is true",
-        "B) Katalepsis is individual cognitive grasp of particular truths; epistēmē is systematic, immune, interconnected knowledge",
-        "C) Katalepsis requires a cognitive impression; epistēmē does not",
-        "D) There is no meaningful distinction — they are synonyms"
-      ],
-      "correct": "B"
-    },
-    {
-      "question": "Doxa (opinion) can be:",
-      "options": [
-        "A) Only false — doxa is always a mistake",
-        "B) Elevated to epistēmē by repeated confirmation",
-        "C) True or false — but even true doxa is epistemically worthless because it is not properly grounded",
-        "D) Only held by non-philosophers"
+        "A) Assent",
+        "B) Knowledge",
+        "C) Comprehension",
+        "D) Perception"
       ],
       "correct": "C"
     },
     {
-      "question": "The Stoic claim that 'there is no stable intermediate between knowledge and ignorance' means:",
+      "question": "According to Cicero's Varro, where did Zeno place comprehension?",
       "options": [
-        "A) Humans either know everything or know nothing",
-        "B) Any belief that can be revised by argument is merely doxa, however firmly held — there is no dignified stable middle ground",
-        "C) Progress in philosophy is impossible",
-        "D) The Sage knows nothing and the fool knows everything"
-      ],
-      "correct": "B"
-    },
-    {
-      "question": "The 'prokopton' is:",
-      "options": [
-        "A) One who is making philosophical progress — developing katalepsis, working toward the Sage ideal",
-        "B) The ideal Stoic Sage who has achieved epistēmē",
-        "C) A Stoic term for doxa",
-        "D) A student who has memorized the five indemonstrables"
+        "A) Between knowledge and ignorance, trustworthy but neither right nor wrong",
+        "B) Above knowledge, as its foundation and completion",
+        "C) Among the opinions, since it can be argued away",
+        "D) Only in the mind of the sage"
       ],
       "correct": "A"
     },
     {
-      "question": "The Stoics compared the epistemic difference between doxa and epistēmē to:",
+      "question": "How does Diogenes Laërtius report the Stoic definition of knowledge?",
       "options": [
-        "A) The difference between running and walking",
-        "B) The difference between youth and old age",
-        "C) Looking through clear glass versus frosted glass",
-        "D) Standing on firm ground versus standing in a swamp — the swamp may not be sinking you now, but it is unstable"
+        "A) Any true assent",
+        "B) Assent given to an apprehending impression",
+        "C) An opinion confirmed by the wise",
+        "D) Unerring apprehension, or a state that in receiving impressions cannot be shaken by argument"
       ],
       "correct": "D"
     },
     {
-      "question": "Why does the Stoic Sage's immunity to argument NOT constitute dogmatism, according to the Stoic view?",
+      "question": "Which claim does this session attribute to the Stoics?",
       "options": [
-        "A) Because the Sage never engages with opposing arguments",
-        "B) Because the Sage has been certified by a philosophical institution",
-        "C) Because the Sage's immunity arises from complete understanding of the grounds — the Sage can evaluate every counterargument and see where it fails",
-        "D) Because the Sage uses only the five indemonstrables"
+        "A) No act of grasping lies between knowledge and ignorance",
+        "B) One who makes progress is still counted among the fools, though separated from them by a long interval",
+        "C) The person making progress is half wise and half foolish",
+        "D) A true opinion is as good as knowledge"
+      ],
+      "correct": "B"
+    },
+    {
+      "question": "What is freedom from precipitancy, in Diogenes' list?",
+      "options": [
+        "A) Knowledge of when to give or withhold assent to impressions",
+        "B) Refusing all assent, as the Academics advised",
+        "C) Speed and skill in answering questions",
+        "D) Trust in the senses whatever they report"
+      ],
+      "correct": "A"
+    },
+    {
+      "question": "How does Zeno describe opinion in Cicero's report?",
+      "options": [
+        "A) Firm assent held by the wise",
+        "B) The name for a fool's comprehensions",
+        "C) Weak, and compatible with what was false or unknown",
+        "D) The same as knowledge in the unwise"
       ],
       "correct": "C"
     },
     {
-      "question": "The three parts of Stoic philosophical education (logic, physics, ethics) relate to the prokopton's epistemic development because:",
+      "question": "What does Epictetus claim in Discourses 1.28?",
       "options": [
-        "A) Each part must be memorized before the next can be studied",
-        "B) Together they build the systematic interconnected understanding required for epistēmē — logic for evaluating impressions, physics for understanding the world, ethics for aligning action with truth",
-        "C) Only logic contributes to epistēmē; physics and ethics produce doxa",
-        "D) The three parts are independent — progress in one does not affect the others"
+        "A) We can assent to anything we choose",
+        "B) No one assents to a falsehood as false; the falsity seemed true",
+        "C) Medea saw that vengeance was wrong and chose it anyway",
+        "D) Only the sage assents voluntarily"
       ],
       "correct": "B"
     },
     {
-      "question": "True doxa differs from false doxa in:",
+      "question": "What is Seneca's point about the phoenix in Letter 42?",
       "options": [
-        "A) Its stability — true doxa cannot be revised",
-        "B) Its relation to cognitive impressions — true doxa is always based on a cognitive impression",
-        "C) The degree of confidence with which it is held",
-        "D) Its truth value only — both are epistemically equivalent in terms of their grounds and reliability"
+        "A) The wise are reborn every five hundred years",
+        "B) The Stoic sage is a myth and should be dropped",
+        "C) His friend is a good man of the first class",
+        "D) A good man of the first class may arise perhaps once in five hundred years, and the friend is at best of the second grade"
       ],
       "correct": "D"
     },
     {
-      "question": "The Stoic claim that the Sage is 'rarer than the phoenix' indicates:",
+      "question": "How does Seneca describe the first class of those making progress in Letter 75?",
       "options": [
-        "A) That the Sage ideal is impossible and should be abandoned",
-        "B) That Sagehood is a practical ideal rarely achieved — but this does not diminish the value of the prokopton's progress",
-        "C) That the Stoics did not believe their own epistemology",
-        "D) That the Sage exists only in the past, not the present"
+        "A) They have laid aside passions and vices and cannot slip back, but are not yet aware of it",
+        "B) They have escaped avarice but still feel anger",
+        "C) They can still slip back into their former state",
+        "D) They are already wise"
       ],
-      "correct": "B"
+      "correct": "A"
+    },
+    {
+      "question": "In Cicero's account, what did Arcesilas press Zeno on?",
+      "options": [
+        "A) Whether the gods exist",
+        "B) Whether every proposition is true or false",
+        "C) Whether a true impression could be just like a false one",
+        "D) The meaning of the four hand gestures"
+      ],
+      "correct": "C"
     }
   ]
 },
@@ -2661,8 +2671,8 @@ export const PHIL_705_SESSIONS: Phil705Session[] = [
   "id": 15,
   "title": "Seminar II: The Dichotomy of Control Revisited",
   "block": "Block F",
-  "primarySources": "Epictetus, Enchiridion 1–5; Discourses 1.1; L&S 41; L&S 53; Marcus Aurelius, Meditations 5.8, 6.32, 8.7",
-  "keyConcepts": "Seminar synthesis — epistemology meets ethics; the logical foundations of the dichotomy; knowledge, progress, and the examined life",
+  "primarySources": "Epictetus, Enchiridion 1, 2, 5 and 19, and Discourses 1.1, 1.17, 1.28, 2.26 and 4.1; Marcus Aurelius, Meditations 4.7, 5.1, 5.9, 8.7 and 8.47; Cicero, Academica I.40–42 and II.76–78, and Paradoxa Stoicorum 5; Diogenes Laërtius VII.46–48; Seneca, Letter 75; Zeller on Arcesilaus (the Long and Sedley passages are not in the course corpus and are not used here)",
+  "keyConcepts": "The division of things in our power and not in our power (Enchiridion 1); the right use of appearances (Discourses 1.1); assent free from outside compulsion (Discourses 1.17) yet bound by what plainly appears (1.28); opinions, not things, as the source of disturbance (Enchiridion 5); freedom as living as one wishes (Discourses 4.1) and the paradox that only the wise man is free; the three stages of instruction; the person making progress (prokoptōn)",
   "preSeminarBriefing": {
     "problem": "SEMINAR FORMAT: This is Seminar II — a full Socratic discussion with no lecture. The Proctor will open with a question. Come with a position defended and objections ready. The seminar ends when you have worked through the central problem to your satisfaction.\n\nTHE SYNTHESIS PROBLEM: We began this course in Sessions 2–3 with lekta — the logical structure of language. We moved through impressions, cognitive grasp, assent, impulse, propositions, connectives, indemonstrables, analysis, the Liar, and finally, last session, the epistemology of knowledge and opinion. All of it now converges.\n\nThe dichotomy of control — Epictetus's opening claim in the Enchiridion — is not a self-help principle. It is a logical consequence of everything we have studied:\n\n(1) Assent is up to us. [From Session 6 — the mechanism of rational agency]\n\n(2) Knowledge requires assent to cognitive impressions only. [From Session 14 — epistēmē]\n\n(3) Passions arise from assent to evaluative propositions. [From Session 7 — hormē and pathos]\n\n(4) Therefore: what is up to us (assent) is also what determines whether we have knowledge or opinion, virtue or passion.\n\nThe dichotomy of control is the intersection of epistemology, logic, and ethics — all three parts of Stoic philosophy converging on a single point.\n\nTHE DEEPER QUESTION: But is it fully coherent? The Stoics say only the Sage has epistēmē. The Sage's assent is infallible. But assent is up to us — we could always assent otherwise. Can infallible assent be something we choose? Or does the Sage's epistēmē make their assent in some sense necessary, not free?",
     "whyItMatters": "",
@@ -2714,133 +2724,133 @@ export const PHIL_705_SESSIONS: Phil705Session[] = [
     }
   ],
   "seminarPrompts": [
-    "PROMPT 1 — The Logical Foundation We showed that the first paragraph of the Enchiridion is a chain of first indemonstrables. Does reducing the dichotomy to formal logic strengthen or weaken it? If the dichotomy is logically necessary — a consequence of definitions — is it a discovery about the world or a logical tautology? What follows if it is 'merely' analytic?",
-    "PROMPT 2 — Epistemology and the Examined Life The Stoic response to Academic skepticism is not just theoretical — it is a defense of the possibility of the examined life. If no criterion of truth exists, is the examined life possible? Or can one live well on the basis of katalepsis — individual cognitive grasps — without ever achieving systematic epistēmē? Is progress without perfection enough?",
-    "PROMPT 3 — The Freedom of the Sage The Sage's assent is immune to revision. The prokopton's assent is revisable. Is the Sage more free or less free than the prokopton? Does freedom require the capacity to choose badly — and if so, does the Sage lose freedom when they achieve wisdom? Or is there a better account of freedom that avoids this conclusion?",
-    "PROMPT 4 — Marcus Aurelius as Prokopton Marcus Aurelius is perhaps the most documented prokopton in history — a man who understood Stoic theory deeply but struggled to live it consistently. The Meditations record his daily effort to close the gap between theory and practice. Does the gap between knowing and living ever close? Is the prokopton's condition permanent — or is Sagehood genuinely achievable, and if so, what would it feel like from the inside?"
+    "Prompt 1: The logical foundation. Epictetus states the division in Enchiridion 1; he does not argue for it. Try to reconstruct the argument behind it in the forms studied in Sessions 11 and 12. Which steps fit the first indemonstrable, which need recasting, and which premise carries the weight? Does putting the dichotomy in logical form strengthen it, or only show where it is weakest?",
+    "Prompt 2: Assent and the examined life. Discourses 1.17 says no one can compel you to receive what is false; Discourses 1.28 says you cannot persuade yourself that it is night. Is assent free in a sense that can support the dichotomy? If Arcesilas is right that a wise person forms no opinions and acts on probability, can the dichotomy survive without the Stoic theory of knowledge?",
+    "Prompt 3: The freedom of the Sage. Epictetus defines the free man as one who lives as he wishes, subject to no compulsion, hindrance or force, and concludes that none of the bad is free. Cicero makes it a paradox: only the wise man is free. The Sage cannot be argued out of what he knows. Is the Sage more free or less free than the person making progress, and is this freedom or only correctness under another name?",
+    "Prompt 4: Marcus in the gap. The Meditations show a man who knows the theory and keeps returning to it: rising unwillingly, failing, going back. What is the gap between knowing and living made of? Is it a lack of knowledge, in the sense of Session 14, or something closer to weakness of will, which the Stoics mostly denied? Use the passages in Seminar Background IV."
   ],
   "exercises": [
     {
-      "title": "Exercise 15.1 — Pre-Seminar Position Statement",
-      "body": "Choose one of the four Seminar Prompts above. Write a 200-word opening statement defending a clear position. Your statement should: (1) state your thesis in one sentence; (2) give the strongest argument for it; (3) anticipate and address the most powerful objection. Submit this to the Proctor to begin the seminar.",
-      "answer": "[Open response. Graded on clarity of thesis, quality of argument, and genuine engagement with the objection. No single correct position. The Proctor will probe whichever position the student defends.]"
+      "title": "Exercise 15.1: Pre-Seminar Position Statement",
+      "body": "Choose one of the four seminar prompts. Write a 200-word opening statement defending a clear position. Your statement should (1) state your thesis in one sentence; (2) name the passage from the seminar background that best supports it; (3) state and answer the strongest objection.",
+      "answer": "[Open response. Graded on clarity of thesis, use of a passage from the background, and real engagement with the objection. There is no single correct position. The Proctor will press whichever position you defend.]"
     },
     {
-      "title": "Exercise 15.2 — Formal Reconstruction",
-      "body": "Reconstruct Epictetus's full argument in the opening of the Enchiridion as a chain of indemonstrables. Use the premises from Seminar Background I and add any needed bridge premises. Label each step with the indemonstrable used. How many steps does the full chain require?",
-      "answer": "Full chain (one correct reconstruction):\n\nStep 1 — 1st indemonstrable: If assent is up to us AND judgments are acts of assent, then judgments are up to us. Assent is up to us (S6); judgments are acts of assent (S4–6). Therefore: our judgments are up to us.\n\nStep 2 — 1st indemonstrable: If judgments are up to us AND impulses arise from judgments, then impulses are (indirectly) up to us. Impulses arise from assents (S7). Therefore: our impulses are up to us.\n\nStep 3 — 1st indemonstrable: If impulses are up to us AND desires/aversions are species of impulse, then desires/aversions are up to us. Desires = positive impulse; aversions = negative impulse (aphormē) (S7). Therefore: our desires and aversions are up to us.\n\nStep 4 — 2nd indemonstrable (contrapositive): If something is not our own action, it is not up to us. Body, property, reputation are not our own actions. Therefore: body, property, reputation are not up to us.\n\nFour steps, using the 1st and 2nd indemonstrables. The entire dichotomy is a four-step formal argument."
+      "title": "Exercise 15.2: Reconstructing the Division",
+      "body": "Enchiridion 1 begins: \"Of things some are in our power, and others are not.\"\na) Does Epictetus argue for this division in the chapter, or state it?\nb) Using the reconstruction in Seminar Background I, say which steps have the form of the first indemonstrable and which do not as written.\nc) Which premise carries the weight of the whole argument, and where in the course corpus is it attested?",
+      "answer": "a) He states it. The chapter lists what is in our power and what is not, contrasts the two in kind, makes a promise and sets an exercise; it gives no argument for the division itself. An earlier version of this course called it a chain of first indemonstrables, which it is not.\n\nb) In the course's reconstruction, steps (4) to (6) have the first indemonstrable's form: if impulse, desire and aversion follow from assent, they are in our power; they do follow from assent; so they are in our power. Steps (1) to (3) join a general premise to a particular case, which is a categorical inference; they fit the first indemonstrable only once (1) is recast as a conditional about opinion in particular.\n\nc) The premise that assent is in our power. Cicero reports that Zeno held assent to be 'placed in ourselves and voluntary' (Academica I.40), and Epictetus argues for it in Discourses 1.17. A strong answer notes that the reconstruction is the course's own, not Epictetus's."
     },
     {
-      "title": "Exercise 15.3 — Integration Essay",
-      "body": "Write a 300-word essay answering: 'What is the relationship between Stoic logic and Stoic ethics?' Use specific content from at least three different sessions in the course (Sessions 2–14) to support your answer. The essay should demonstrate that logic is not merely a preliminary to ethics but is constitutively connected to it.",
-      "answer": "[Open response. Strong essays will draw on: (1) lekta and the propositional structure of rational impressions — ethics depends on logic because the impressions we act on have propositional content that can be correct or incorrect (S2–4); (2) the cognitive impression as criterion of truth — practical wisdom requires identifying which impressions to act on (S5, S14); (3) assent as the hinge — the same act that makes us epistemically responsible (assenting to true propositions) makes us morally responsible (S6); (4) the chain of indemonstrables underlying the dichotomy — Epictetus's ethics IS formal logic applied to the soul (S11, S15); (5) the Sage as the convergence point — the person with epistēmē is also the person with perfect virtue, because both require flawless assent.]"
+      "title": "Exercise 15.3: Two Kinds of Freedom",
+      "body": "Read Discourses 1.17 and 1.28 as given in Seminar Background II, and Discourses 4.1 with Cicero's fifth paradox as given in Seminar Background III.\na) In what sense is assent free in 1.17, and in what sense is it bound in 1.28?\nb) State Epictetus's definition of the free man and the argument that none of the bad is free.\nc) Give one objection to the claim that the Sage is the freest person, and one reply.",
+      "answer": "a) In 1.17 assent is free from outside compulsion: no one can hinder you from assenting to the truth or compel you to receive what is false. In 1.28 it is bound by what plainly appears: you cannot persuade yourself that it is now night. Both hold if freedom means freedom from compulsion by others, not the power to believe anything at all.\n\nb) 'He is free who lives as he wishes to live', one who is subject to no compulsion, hindrance or force. No one chooses to live in error; the bad live in error; so they do not live as they wish, and 'Not one then of the bad lives as he wishes; nor is he then free.'\n\nc) Objection: if the Sage's assent always inclines one way, like Epictetus's pair of scales, freedom collapses into correctness and the word does no work. Reply (one reading, offered in the session as the course's own): freedom in Epictetus was never the power to choose either way but freedom from compulsion, and the Sage is the one person whom no argument, threat or pleasure can make assent to what is false. Other replies are acceptable if they use the texts."
     },
     {
-      "title": "Exercise 15.4 — Self-Assessment",
-      "body": "Write a 150-word honest self-assessment: Where are you on the prokopton's path as you understand it after Sessions 2–15? Identify: (a) one area of genuine katalepsis — something you genuinely grasp with some stability; (b) one area of doxa — a belief you hold but could be argued out of; (c) one practical implication of this course for how you evaluate impressions in daily life.",
-      "answer": "[Entirely open response. No 'correct' answer. The Proctor will engage with whatever the student writes. The purpose is to connect the logical-epistemological material to lived practice — to make the examined life concrete. Strong responses will be specific and honest rather than generic.]"
+      "title": "Exercise 15.4: Marcus in the Gap",
+      "body": "Read Meditations 5.1, 5.9 and 8.7 as given in Seminar Background II and IV.\na) What does 8.7 say a rational nature must do to go on its way well? Which clause is the dichotomy?\nb) What standard does 5.9 set for the time after a failure?\nc) Describe one recent occasion when you assented to an impression about something not in your power. Which stage of Enchiridion 5 did your response show?",
+      "answer": "a) It must assent to nothing false or uncertain, direct its movements to social acts only, confine its desires and aversions to the things in its power, and be satisfied with what the common nature assigns. The clause about confining desires and aversions to the things in its power is the dichotomy; the first clause is the sage's freedom from precipitancy studied in Session 14.\n\nb) Not to be disgusted, discouraged or dissatisfied, but to return, and to be content if the greater part of what one does is consistent with human nature.\n\nc) [Open response. A good answer names the impression, the assent and the reaction, and places it honestly: blaming others (ill-instructed), blaming oneself (begun to be instructed), or blaming no one (instruction completed).]"
     }
   ],
   "quiz": [
     {
-      "question": "The first paragraph of Epictetus's Enchiridion ('Of things, some are up to us...') is logically structured as:",
+      "question": "Which of these does Enchiridion 1 (Long's translation) list among the things in our power?",
       "options": [
-        "A) A rhetorical appeal to the reader's emotions",
-        "B) A disjunction between freedom and necessity",
-        "C) A chain of first indemonstrables (modus ponens) deriving what is up to us from the nature of assent",
-        "D) A statement of Stoic physics, not logic"
-      ],
-      "correct": "C"
-    },
-    {
-      "question": "The Stoic response to Academic skepticism is 'existential' because:",
-      "options": [
-        "A) It requires the Sage to exist",
-        "B) If no criterion of truth exists, the examined life — the possibility of progressively aligning assent with truth — is impossible",
-        "C) It is based on personal experience rather than argument",
-        "D) Only the Sage can evaluate impressions accurately"
+        "A) The body",
+        "B) Opinion, movement towards a thing, desire and aversion",
+        "C) Property",
+        "D) Reputation and offices"
       ],
       "correct": "B"
     },
     {
-      "question": "The 'dichotomy of control' converges logic, epistemology, and ethics because:",
+      "question": "What does this session say about the logical form of the opening of the Enchiridion?",
       "options": [
-        "A) All three parts of Stoic philosophy are studied in the same course",
-        "B) The five indemonstrables apply to ethical arguments as well as logical ones",
-        "C) The Sage studies all three parts simultaneously",
-        "D) Assent — the act studied in logic and epistemology — is also what is up to us in ethics, making the quality of cognitive and ethical life the same thing"
+        "A) It is a chain of first indemonstrables",
+        "B) It is a reductio ad absurdum",
+        "C) It is a syllogism in the first figure",
+        "D) Epictetus states the division there; any argument behind it is a reconstruction"
       ],
       "correct": "D"
     },
     {
-      "question": "The puzzle about the Sage's freedom arises because:",
+      "question": "In Discourses 1.1, what is the one thing the gods have placed in our power?",
       "options": [
-        "A) The Sage never makes decisions",
-        "B) The Sage is subject to fate like everyone else",
-        "C) The Sage has no impulses to govern",
-        "D) The Sage's epistēmē makes their assent immune to revision — which seems to threaten the condition that assent is free (could always be otherwise)"
-      ],
-      "correct": "D"
-    },
-    {
-      "question": "The Stoic resolution of the freedom puzzle holds that the Sage's immunity to false assent is:",
-      "options": [
-        "A) A form of compulsion — the Sage is determined by nature",
-        "B) Only possible through divine intervention",
-        "C) A theoretical ideal that cannot be coherently described",
-        "D) Not unfreedom but perfection — full self-determination by reason, with no ignorance or external compulsion"
-      ],
-      "correct": "D"
-    },
-    {
-      "question": "Marcus Aurelius's Meditations are philosophically significant in this context because:",
-      "options": [
-        "A) They contain the clearest statement of the five indemonstrables",
-        "B) They prove that the Sage ideal is achievable",
-        "C) They document a prokopton's daily struggle to close the gap between knowing Stoic theory and living it — making the gap between katalepsis and epistēmē concrete",
-        "D) They were written to refute Academic skepticism"
-      ],
-      "correct": "C"
-    },
-    {
-      "question": "The claim that the examined life is possible depends on:",
-      "options": [
-        "A) The cognitive impression existing and being identifiable — so that assent can progressively align with truth",
-        "B) The Liar Paradox being fully resolved",
-        "C) The prokopton already having some epistēmē",
-        "D) The five indemonstrables being complete for all valid arguments"
+        "A) The right use of appearances",
+        "B) Health",
+        "C) The body",
+        "D) A good reputation"
       ],
       "correct": "A"
     },
     {
-      "question": "The relationship between the three parts of Stoic philosophy (logic, physics, ethics) is best described as:",
+      "question": "In Discourses 1.17, Epictetus first shows that the will is free in the matter of:",
       "options": [
-        "A) Structurally unified — each part contributes to the single system of rational life, and the dichotomy of control is their convergence point",
-        "B) Parallel and independent — each can be studied without the others",
-        "C) Hierarchical — ethics depends on physics, which depends on logic",
-        "D) Contradictory — the logical parts conflict with the ethical parts"
-      ],
-      "correct": "A"
-    },
-    {
-      "question": "A prokopton who understands the theory of assent but still feels pulled by passionate impressions illustrates:",
-      "options": [
-        "A) That the Stoic theory is false",
-        "B) That passions cannot be controlled",
-        "C) The gap between katalepsis (grasping the theory) and epistēmē (systematic immunity) — knowing it intellectually and having it fully integrated are different",
-        "D) That logic and ethics are unrelated in practice"
+        "A) Desire",
+        "B) Action",
+        "C) Assent",
+        "D) Aversion"
       ],
       "correct": "C"
     },
     {
-      "question": "If the dichotomy of control is 'merely analytic' — true by definition — which of the following best states its philosophical value?",
+      "question": "How does the session reconcile Discourses 1.17 (no one can compel your assent) with Discourses 1.28 (you cannot persuade yourself that it is night)?",
       "options": [
-        "A) None — analytic truths add no information and have no value",
-        "B) Significant — it clarifies what our concepts of 'up to us,' 'assent,' and 'judgment' actually commit us to, and makes the practical implications of those concepts explicit",
-        "C) Reduced — analytic truths are less important than synthetic discoveries about the world",
-        "D) Eliminated — the dichotomy should be replaced by an empirical account of agency"
+        "A) Freedom of assent means freedom from outside compulsion, not the power to believe anything at all",
+        "B) Epictetus simply contradicts himself",
+        "C) Discourses 1.28 is about desire, not assent",
+        "D) Assent is not voluntary at all"
+      ],
+      "correct": "A"
+    },
+    {
+      "question": "Why does Enchiridion 2 tell the beginner to destroy desire completely for the present?",
+      "options": [
+        "A) Desire is always bad",
+        "B) Socrates had no desires",
+        "C) The body corrupts every desire",
+        "D) Of the things it would be good to desire, nothing is yet before the beginner"
+      ],
+      "correct": "D"
+    },
+    {
+      "question": "How does Epictetus define the free man in the discourse on freedom?",
+      "options": [
+        "A) One who owns his own property",
+        "B) One who lives as he wishes, subject to no compulsion, hindrance or force",
+        "C) A Roman citizen",
+        "D) One who commands others"
       ],
       "correct": "B"
+    },
+    {
+      "question": "According to Enchiridion 5, what marks one whose instruction is completed?",
+      "options": [
+        "A) He blames others for his bad condition",
+        "B) He lays the blame on himself",
+        "C) He blames neither another nor himself",
+        "D) He blames the gods"
+      ],
+      "correct": "C"
+    },
+    {
+      "question": "What does Seneca say of the person making progress?",
+      "options": [
+        "A) He is already wise",
+        "B) He is no different from the fools",
+        "C) He can never slip back",
+        "D) He is still numbered with the fools but separated from them by a long interval"
+      ],
+      "correct": "D"
+    },
+    {
+      "question": "According to Zeller, what did Arcesilaus hold was enough for sensible action?",
+      "options": [
+        "A) Probability, with no knowledge needed",
+        "B) A firm comprehension",
+        "C) The assent of the sage",
+        "D) Nothing, since action is impossible without knowledge"
+      ],
+      "correct": "A"
     }
   ]
 },
@@ -2848,8 +2858,8 @@ export const PHIL_705_SESSIONS: Phil705Session[] = [
   "id": 16,
   "title": "Fate, Providence, and the Rational Cosmos",
   "block": "Block G",
-  "primarySources": "L&S 46A–C, 54U; DL VII.135–139; Cicero, De Fato 17–20; Marcus Aurelius, Meditations 4.3, 9.28",
-  "keyConcepts": "Heimarmenē (fate); pronoia (providence); the Logos; determinism and compatibilism; cylinder argument",
+  "primarySources": "Diogenes Laërtius VII.22–24, 135–137 and 148–150; Cicero, De Fato (Yonge's chapters 10–11, 13–14 and 17–20; the cylinder is sections 41–43); Seneca, Letter 107; Epictetus, Enchiridion 53; Marcus Aurelius, Meditations 4.3 and 12.14; Augustine, City of God 5.8; Arnold and Zeller on fate and causes; Šuster on the cylinder (the Long and Sedley passages are not in the course corpus and are not used here)",
+  "keyConcepts": "Fate (heimarmenē) as the endless chain of causes and the reason by which the world goes on; providence (pronoia) and the dispute between Cleanthes and Chrysippus over whether everything fated is providential; the lazy argument and confatal events; principal and auxiliary causes; the cylinder; bivalence as a premise of the doctrine of fate; the willing follower of Cleanthes's hymn; Marcus's alternative, providence or atoms",
   "preSeminarBriefing": {
     "problem": "The Stoics believed the cosmos is a rational, ordered whole — governed by a divine rational principle called the Logos. Every event, including every human action, is part of the causal chain that flows from the Logos. This is heimarmenē: fate. But we have also established (Sessions 6–7) that assent is up to us, that we are responsible for our passions, that the dichotomy of control is logically grounded. How can both be true?",
     "whyItMatters": "The Stoic answer to this tension is one of the most sophisticated attempts in ancient philosophy to reconcile determinism with moral responsibility. It prefigures the modern compatibilist tradition (Hume, Kant, Frankfurt) by two millennia. Understanding it is essential for grasping why Stoic ethics is not fatalism — the view that effort is pointless — but a rigorous account of what genuine agency within a determined cosmos looks like.",
@@ -2932,124 +2942,124 @@ export const PHIL_705_SESSIONS: Phil705Session[] = [
   ],
   "exercises": [
     {
-      "title": "Exercise 16.1 — Reconstruction",
-      "body": "Apply the cylinder argument to the following case: a person who has spent years training in Stoic philosophy encounters an unexpected insult in public. Their response is measured and calm — they do not react with anger.\na) What is the antecedent cause?\nb) What is the principal cause of their measured response?\nc) Is their measured response 'fated'? In what sense?\nd) Are they responsible for it? Why?",
-      "answer": "a) Antecedent cause: the insult — the external event that produces the impression in the soul. b) Principal cause: the soul's own rational character, developed through years of Stoic training — the disposition to withhold assent from 'this is an injury' and to respond from logos rather than passion. c) Yes — in the sense that given the full causal history (their character, the situation, prior events), this response is the necessary outcome. But it is fated through their own character, not despite it. d) Yes — they are responsible because the response flows from their own rational nature and character. They cultivated that character; its expressions are their own. The fact that character-development was itself part of the causal order does not reduce responsibility — it extends it."
+      "title": "Exercise 16.1: The Cylinder Applied",
+      "body": "A driver is cut off in traffic and feels the first jolt of the impression that she has been wronged. One minute later she is shouting.\na) In Chrysippus's terms as Cicero reports them, what is the auxiliary and proximate cause here, and what is the principal cause?\nb) Is the shouting fated? Is it up to her? Answer both, using the cylinder.\nc) Why does Chrysippus think this answer keeps praise and blame just?",
+      "answer": "a) The auxiliary and proximate cause is the impression: being cut off, and the appearance of having been wronged. The principal cause is her own mind, which assents to that appearance; Zeller's summary: 'it is our will which assents to the impressions received.'\n\nb) Both. On the Stoic view everything happens by fate, so the shouting has antecedent causes. But, like the cylinder, which rolls 'according to its own proper force and nature' once pushed, she responds according to her own character. The push came from outside; the assent came from her. That is the sense in which it is up to her.\n\nc) Because responsibility tracks the principal cause. Cicero reports that Chrysippus held that 'though all happens by fate, he still denies that all happens by necessary and compulsory causes.' Her assent is not compelled by the impression, so blame for the outburst falls on her mind, not on the driver who cut her off. A strong answer adds that a different mind, given the same push, could have declined to assent."
     },
     {
-      "title": "Exercise 16.2 — Analysis",
-      "body": "The Stoic compatibilist position requires the distinction between antecedent and principal causes to do significant philosophical work. Test its limits:\na) Suppose a person was raised in an environment that systematically instilled false values — they cannot easily distinguish cognitive from non-cognitive impressions. Is their failure to assent correctly their responsibility?\nb) How does the Stoic answer differ from a hard determinist who says 'no one is ever really responsible'?\nc) How does it differ from a libertarian who says 'free will requires a break in the causal chain'?",
-      "answer": "a) The Stoic answer is nuanced: to the extent that the person's character (even if shaped by bad environment) is still their own rational nature, their actions are their own. But the Stoics also recognized that some people are so damaged by environment that philosophical progress requires external help — the role of the teacher (Epictetus, Musonius Rufus) is to provide the antecedent conditions that enable the principal cause (the student's own reason) to operate better. b) Hard determinism: responsibility is an illusion — all causes are antecedent, and no response is truly the agent's own. Stoics deny this: principal causes are real causes, and the soul's own rational nature is a genuine explanatory factor. c) Libertarians require agent-causation outside the natural causal order. Stoics say this is unnecessary: freedom is internal self-determination, not a break in causation."
+      "title": "Exercise 16.2: The Anti-Fate Argument in Logical Form",
+      "body": "Cicero reports an argument that runs from 'If all happens by fate, then every effect is determined by an anterior cause' to the conclusion that 'all praise and blame must be equally unjust.'\na) Write the argument as a chain of conditionals ending in a single conditional: if all happens by fate, then praise and blame are unjust.\nb) The opponent of fate then adds a premise and draws a conclusion. Which indemonstrable does this final step have the form of?\nc) Which link in your chain does Chrysippus reject, and how?",
+      "answer": "a) If all happens by fate, every effect is determined by an anterior cause. If every effect is so determined, the cause of appetite does not depend on us. If the cause of appetite does not depend on us, appetite is not in our power. If appetite is not in our power, neither is what follows from it. If what follows from appetite is not in our power, praise and blame are unjust. So: if all happens by fate, praise and blame are unjust.\n\nb) The second indemonstrable: if the first, the second; not the second; therefore not the first. If all happens by fate, praise and blame are unjust; praise and blame are not unjust; therefore not all happens by fate.\n\nc) He accepts the first link and rejects the move from 'determined by an anterior cause' to 'not in our power'. He distinguishes principal causes from auxiliary and proximate ones: the impression is an antecedent cause, but the assent belongs to the mind, as the cylinder's rolling belongs to its shape. So the effect can be fated without being necessary in the compulsory sense, and praise and blame survive."
     },
     {
-      "title": "Exercise 16.3 — Socratic Proctor Warm-Up",
-      "body": "The Stoics held the cosmos is providential — arranged for the best. A student recently lost a close friend to illness. They say: 'How can this be part of a providential order? It is simply evil.' Write 150–200 words articulating the Stoic response with philosophical precision — and without dismissing the student's grief.",
-      "answer": "[Open response. Strong Stoic answer: the Stoics do not say individual losses are not painful or that the cosmos optimizes for individual comfort. They say: (1) the loss is a dispreferred indifferent — genuinely painful, but not a genuine evil in the ethical sense, because it does not damage the soul's rational capacity; (2) providence operates at the level of the whole, not individual events — the cosmos is arranged for the flourishing of rational nature in general, not for any one person's ease; (3) the Sage grieves — the Stoics did not deny natural emotional responses (propatheiai) — but does not add the judgment 'this is a great evil that destroys my good.' The response should acknowledge the grief while distinguishing it from the further evaluative judgment that grief tempts us to add.]"
+      "title": "Exercise 16.3: Confatal Events",
+      "body": "a) State the lazy argument as Cicero gives it, and Chrysippus's reply.\nb) Cicero's Milo example says that 'he will contend' is a copulative proposition. Using Session 8, explain what that means and why it defeats the lazy argument.\nc) The session says the confatal reply shows that action is not pointless, but does not yet show that action is up to us. Explain the difference.",
+      "answer": "a) 'Whether you consult a physician, or whether you do not, you will recover.' Chrysippus replies that 'it is as much fated that you shall consult a physician as that you shall recover.' Recovery and consultation are confatal: fated together.\n\nb) A copulative proposition is a conjunction, true only if every conjunct is true. 'Milo will wrestle' includes 'someone will wrestle with Milo'; there is no contest without an adversary. So you cannot keep the fated outcome while dropping a part of it. Likewise the fated proposition is 'you will consult a physician and recover', and the lazy man cannot detach the recovery.\n\nc) The confatal reply shows that what we do is among the causes of what happens, so doing nothing is not an option that leaves the outcome the same. But a determinist can grant all that and still say the consulting was itself fixed by outside causes. Whether the consulting is up to us needs the theory of principal and auxiliary causes in Part 3."
     },
     {
-      "title": "Exercise 16.4 — Formal Logic",
-      "body": "The lazy argument (Session 10) used the conditional to argue that fate makes action pointless. Now apply the cylinder argument to refute it formally:\nLazy argument: 'If it is fated that you recover, you recover whether you act or not. Therefore acting makes no difference.'\nCylinder rebuttal: identify which part of the lazy argument's conditional conflates antecedent and principal causes, and state the corrected conditional.",
-      "answer": "The error: 'you recover whether you act or not' treats the outcome as independent of the agent's own causal contribution — as if fate operates only through antecedent causes external to the agent. The cylinder argument corrects this: the agent's own action (principal cause) is part of the causal chain that produces the recovery. The corrected conditional: 'If it is fated that you recover via your own action (antecedent cause: your rational character disposes you to seek treatment; principal cause: you actually seek it), then you are fated to recover — through acting.' The agent's action is inside the fate-conditional, not outside it. Fate does not bypass the agent's own causal contribution; it includes it."
+      "title": "Exercise 16.4: Providence, Evil, and Marcus's Alternative",
+      "body": "a) Arnold reports a disagreement between Cleanthes and Chrysippus about fate and providence. State it and the reason Cleanthes gave.\nb) Marcus writes 'either there is providence or atoms.' What does he conclude follows for his conduct under either branch?\nc) Is Marcus's alternative a retreat from the doctrine of the founders? Give a reason for your view.",
+      "answer": "a) The school agreed that all that happens by providence also happens by fate. But Cleanthes would not allow, as Chrysippus did, that everything that happens by fate happens providentially, because, 'being deeply conscious of the evil existing in the universe', he 'refused to hold providence responsible for it.'\n\nb) Under either branch, his own ruling part remains his to use well. In 12.14 he tells himself that even in a purposeless confusion he should be content that he has in himself a ruling intelligence. If there is providence, he should recall that the world is a kind of political community and accept his share.\n\nc) [Open response. A good answer notes that the founders argued that everything happens by fate and by providence, while Marcus treats the question as unsettled for practical purposes. One view: it is a retreat, since Chrysippus worked to prove 'everything is done in consequence of fate.' Another view, offered in the session as the course's own reading: it is a practical rule that does not deny the doctrine, only refuses to let right conduct wait on it.]"
     }
   ],
   "quiz": [
     {
-      "question": "The Stoic term 'heimarmenē' refers to:",
+      "question": "According to Diogenes Laërtius, God is one and the same with:",
       "options": [
-        "A) The divine rational principle immanent in all matter",
-        "B) Fate — the causal chain through which the Logos is expressed in time",
-        "C) The Sage's immunity to false impressions",
-        "D) The natural affiliation of creatures with their own constitution"
-      ],
-      "correct": "B"
-    },
-    {
-      "question": "The 'Logos' in Stoic physics is:",
-      "options": [
-        "A) The faculty of language in rational beings",
-        "B) The set of valid logical inference rules",
-        "C) The Sage's inner voice of conscience",
-        "D) The divine rational principle that is immanent in the cosmos — the active force that orders passive matter"
-      ],
-      "correct": "D"
-    },
-    {
-      "question": "In the cylinder argument, the 'antecedent cause' is:",
-      "options": [
-        "A) The cylinder's own shape and weight",
-        "B) The rational soul's character",
-        "C) The external push that initiates the motion",
-        "D) The outcome of the motion"
+        "A) The four elements",
+        "B) Fortune and chance",
+        "C) Reason, Fate, and Zeus",
+        "D) The void"
       ],
       "correct": "C"
     },
     {
-      "question": "In the cylinder argument, the 'principal cause' is:",
+      "question": "On Arnold's report, what would Cleanthes not allow that Chrysippus was prepared to accept?",
       "options": [
-        "A) The external push",
-        "B) The outcome of the action",
-        "C) The cylinder's own nature — what determines the character of its response",
-        "D) The fate that determined the cylinder would be pushed"
-      ],
-      "correct": "C"
-    },
-    {
-      "question": "Stoic compatibilism holds that an action is 'up to us' when:",
-      "options": [
-        "A) It has no prior causes at all",
-        "B) It is caused by a supernatural free will outside the causal order",
-        "C) The agent was unaware of any prior causes",
-        "D) It flows from the agent's own rational nature and character, as opposed to external compulsion"
-      ],
-      "correct": "D"
-    },
-    {
-      "question": "Harry Frankfurt's distinction between first-order desires and second-order volitions maps onto the Stoic framework as:",
-      "options": [
-        "A) The distinction between impulse (hormē) and assent — freedom consists in second-order endorsement of first-order impulses",
-        "B) The distinction between lekta and external objects",
-        "C) The distinction between fate and providence",
-        "D) The distinction between the Sage and the prokopton"
+        "A) That all things that happen by fate happen providentially",
+        "B) That all that happens by providence also happens by fate",
+        "C) That fate is a chain of causes",
+        "D) That divination is real"
       ],
       "correct": "A"
     },
     {
-      "question": "Stoic 'providence' (pronoia) means:",
+      "question": "When Zeno's slave pleaded that it was his fate to steal, Zeno replied:",
       "options": [
-        "A) Every individual event is pleasant and just",
-        "B) The cosmos as a whole is rationally ordered for the flourishing of rational beings, even if individual events are painful",
-        "C) The Logos personally intervenes in human affairs",
-        "D) Death and loss are illusions within the rational order"
+        "A) That nothing is fated",
+        "B) That theft is indifferent",
+        "C) That the slave should consult a diviner",
+        "D) Yes, and to be beaten too"
+      ],
+      "correct": "D"
+    },
+    {
+      "question": "What was Chrysippus's reply to the lazy argument about recovering from illness?",
+      "options": [
+        "A) Recovery is never fated",
+        "B) Consulting the physician is as much fated as recovering; the two are confatal",
+        "C) Physicians cannot change what is fated, so there is no need to consult one",
+        "D) The argument is valid but its premise is unknowable"
       ],
       "correct": "B"
     },
     {
-      "question": "The Stoic response to the worry about 'moral luck' (that character is shaped by prior causes) is:",
+      "question": "In Cicero's Milo example, why can't Milo be fated to wrestle whether or not he meets an opponent?",
       "options": [
-        "A) Luck is real — responsibility is therefore a fiction",
-        "B) Only the Sage has a character that is genuinely their own",
-        "C) External causes fully explain character, so the Stoic abandons the concept of responsibility",
-        "D) Philosophical training is itself part of the causal order, and choosing to engage in it is an exercise of one's rational nature"
+        "A) Wrestling is not in our power",
+        "B) Fate does not govern athletic contests",
+        "C) 'He will contend' is a copulative proposition, since there is no contest without an adversary",
+        "D) The proposition is neither true nor false"
       ],
-      "correct": "D"
+      "correct": "C"
     },
     {
-      "question": "The key difference between Stoic compatibilism and hard determinism is:",
+      "question": "In the cylinder analogy, what corresponds to the push?",
       "options": [
-        "A) Hard determinism denies that principal causes are real causal contributions; Stoicism affirms that the soul's own rational nature is a genuine cause",
-        "B) Hard determinism accepts fate; Stoicism rejects it",
-        "C) Hard determinism requires the Logos; Stoicism does not",
-        "D) There is no meaningful difference — both positions entail that no one is responsible"
+        "A) The impression that strikes the senses, an auxiliary and proximate cause",
+        "B) The mind's assent, the principal cause",
+        "C) Providence",
+        "D) The cylinder's shape"
       ],
       "correct": "A"
     },
     {
-      "question": "Chrysippus's cylinder argument was specifically designed to:",
+      "question": "Once pushed, why does the cylinder roll rather than slide?",
       "options": [
-        "A) Prove that fate does not exist",
-        "B) Show that freedom requires a break in the causal chain",
-        "C) Distinguish antecedent from principal causes, preserving responsibility within a deterministic framework",
-        "D) Refute the lazy argument by denying fate"
+        "A) Because the push was strong enough",
+        "B) Because fate requires it to roll",
+        "C) By chance",
+        "D) Because it moves according to its own proper force and nature"
+      ],
+      "correct": "D"
+    },
+    {
+      "question": "Why, according to Cicero, did Chrysippus need every proposition to be either true or false?",
+      "options": [
+        "A) Otherwise the Liar could not be solved",
+        "B) Otherwise he could not prove that everything happens by fate",
+        "C) Otherwise the indemonstrables would be invalid",
+        "D) Otherwise divination would be impossible"
+      ],
+      "correct": "B"
+    },
+    {
+      "question": "How does Cicero describe Chrysippus's position in the debate between necessity and free assent?",
+      "options": [
+        "A) He holds a middle course, like an honorary arbiter, but comes nearest those who free the soul from necessity",
+        "B) He sides entirely with those who say the soul acts by compulsion",
+        "C) He denies that there are antecedent causes",
+        "D) He agrees with Epicurus's swerve"
+      ],
+      "correct": "A"
+    },
+    {
+      "question": "In the lines of Cleanthes that Seneca translates, what happens to the unwilling soul?",
+      "options": [
+        "A) It escapes fate",
+        "B) It is led",
+        "C) It is dragged along",
+        "D) It is destroyed"
       ],
       "correct": "C"
     }
@@ -3059,8 +3069,8 @@ export const PHIL_705_SESSIONS: Phil705Session[] = [
   "id": 17,
   "title": "Passions as False Judgments",
   "block": "Block G",
-  "primarySources": "L&S 65A–E; DL VII.110–115; Cicero, Tusculan Disputations III.24–25; Epictetus, Discourses 1.18",
-  "keyConcepts": "Pathos as false judgment; the four passions; eupatheiai (good emotions); propatheiai; apatheia",
+  "primarySources": "Diogenes Laërtius VII.110–116; Cicero, Tusculan Disputations III (Yonge's chapters 13–14, 24–25 and 30–34) and IV (chapters 5–7 and 17–19); Seneca, On Anger 2.3–4 and Letters 63 and 99; Epictetus, Enchiridion 3 and 16 and Discourses 1.28; Gellius, Attic Nights 19.1; Plutarch's essay against the Stoic view that passion is judgement; Arnold, Roman Stoicism, on the good emotions (the Long and Sedley passages are not in the course corpus and are not used here)",
+  "keyConcepts": "Passion (pathos) as irrational movement and impulse in excess; the four primary passions from two apparent goods and two apparent evils, present and future; passions as judgements (avarice as the supposition that money is a good); the two opinions in grief, about the event and about the fitting response; Cleanthes's and Chrysippus's strategies of consolation; the recentness of the opinion; the three good emotions (eupatheiai) and the absence of any good emotion answering to grief; first movements (propatheiai); freedom from passion (apatheia); the Peripatetic moderation view and the Stoic reply",
   "preSeminarBriefing": {
     "problem": "We have established that passions are excessive or misdirected impulses arising from assent to false practical propositions (Session 7). Now we go deeper. The Stoics offered one of antiquity's most radical accounts of the emotions: passions (pathē) are not feelings that happen to us but judgments we make — specifically, false judgments about value. They are cognitive errors, not mere disturbances. This means they are in principle fully within rational control.",
     "whyItMatters": "If passions are false judgments, the therapeutic program is clear: correct the judgment, and the passion dissolves. This is the philosophical basis of Stoic therapy — what Pierre Hadot calls 'spiritual exercises.' It also raises the sharpest objection to Stoicism: can you really argue yourself out of grief? Does removing passions produce a cold, inhuman life? The Stoics had precise answers.",
@@ -3124,126 +3134,126 @@ export const PHIL_705_SESSIONS: Phil705Session[] = [
   ],
   "exercises": [
     {
-      "title": "Exercise 17.1 — Reconstruction",
-      "body": "For each passion below, (a) identify the false proposition being assented to; (b) state the Stoic correction; (c) identify which indemonstrable you would use to derive the corrected conclusion from Stoic premises:\n1. Rage at being passed over for a promotion.\n2. Anxiety about an upcoming medical diagnosis.\n3. Elation at receiving unexpected praise.",
-      "answer": "1. Rage: False proposition: 'This is a genuine injustice that harms me — a real evil.' Correction: being passed over for promotion is a dispreferred indifferent. It may frustrate preferred goals but cannot harm virtue. Indemonstrable: 2nd (modus tollens): If this were a genuine evil, it would damage my rational capacity. It does not damage my rational capacity. Therefore it is not a genuine evil. 2. Anxiety (fear): False proposition: 'The diagnosis may reveal a genuine evil threatening me.' Correction: illness and death are dispreferred indifferents. The Sage may prefer health but does not require it for eudaimonia. Same 2nd indemonstrable. 3. Elation (pathological pleasure): False proposition: 'This praise confirms I possess a genuine good.' Correction: reputation and others' approval are preferred indifferents. True joy comes from virtue, not external validation. 2nd indemonstrable again: if praise were a genuine good, my well-being would depend on others' opinions — which it does not (Session 6)."
+      "title": "Exercise 17.1: The Two Opinions in Grief",
+      "body": "A colleague is passed over for a promotion she was promised. Two days later she says she is crushed, and adds that anyone in her place ought to be crushed.\na) Using Cicero's definition of grief, name the two opinions she holds.\nb) How would a comforter following Cleanthes proceed, and how would one following Chrysippus proceed?\nc) Which strategy is more likely to help her this week, and why might a Stoic who accepts the full value theory still choose it?",
+      "answer": "a) First, an opinion about the event: something evil is present to her, namely the lost promotion. Second, an opinion about the response: it seems right that her mind should shrink and be dejected; this is her remark that anyone in her place ought to be crushed. Cicero's definition of grief contains both: 'a recent opinion of some present evil, in which it seems to be right that the mind should shrink and be dejected.'\n\nb) The Cleanthean comforter argues that the lost promotion is not an evil at all, since on the Stoic view only vice is evil. The Chrysippean comforter leaves that question aside and works on the second opinion, persuading her that being crushed is not her duty and does nothing for her or for anyone.\n\nc) Usually the Chrysippean strategy. It does not require her to accept, in the middle of her distress, the whole Stoic theory of value. Cicero notes that a cure can be applied even when 'it be difficult to persuade any one' that the things which disturb the mind are neither good nor evil. A Stoic may hold that the promotion is indifferent and still judge that this is not the moment to argue it. The course offers that reading of Chrysippus's motive as its own."
     },
     {
-      "title": "Exercise 17.2 — Analysis",
-      "body": "The sharpest objection to the Stoic theory of passions: 'If grief at a genuine loss — the death of a child, for instance — is a cognitive error to be corrected, the Stoic therapy is not liberation but mutilation. It destroys what is most human.'\na) State the Stoic response with precision, distinguishing propatheia from passion.\nb) Does the Stoic response satisfy the objection?\nc) What would the Stoic say about the value of deep human attachments — are they themselves cognitive errors?",
-      "answer": "a) Stoic response: the first pain at a child's death is a propatheia — a natural, involuntary response. The Stoics do not ask you to eliminate it. What they ask you to eliminate is the added judgment: 'this is a genuine evil that destroys my good.' The distinction: feeling the pang (propatheia) vs. developing it into 'I am destroyed, my life is ruined, this is the worst thing that could happen' (pathos based on false judgment). b) Whether it satisfies depends on whether the added judgment is really separable from the grief. Critics (like Martha Nussbaum) argue grief and the evaluative judgment are inseparable — to love deeply is to judge the beloved's loss as a genuine evil. Stoics deny this: you can love deeply and still not require the beloved for your eudaimonia. c) Human attachments themselves are not errors — the Stoics valued friendship, family, civic engagement. The error is treating attachments as sources of unconditional happiness or viewing their loss as genuine evil. Preferred indifferents can be genuinely preferred without being required."
+      "title": "Exercise 17.2: Grief and Time",
+      "body": "a) State Cicero's argument that the fading of grief over time is evidence that grief is an opinion.\nb) Put the argument in the form of the second indemonstrable.\nc) Cicero says that some slight pricking remains when the voluntary part is subtracted. How does this remainder fit the Stoic theory, and which idea from Seneca's On Anger does it anticipate?",
+      "answer": "a) If the cause of grief and the person both stay the same, there should be no change in the grief; yet grief fades. So it is not the loss alone that causes grief, but the opinion about it, which loses its freshness. Cicero concludes that the remedy comes 'from daily reflecting that there is no real evil in the circumstance' and not from the length of time.\n\nb) If grief were a natural response caused by the loss alone, then while the loss and the person remained the same, the grief would remain the same. The grief does not remain the same while the loss and the person do. Therefore grief is not a natural response caused by the loss alone. (Session 11: if the first, the second; not the second; therefore not the first. This reconstruction is the course's own, not Cicero's wording.)\n\nc) The remainder is not grief, because it involves no assent to the opinion that something evil is present and that shrinking is right. Cicero allows it to be called natural, provided it is not called grief. It anticipates Seneca's first movements: 'the first emotion is involuntary', a stirring that comes before any judgement and is not yet a passion."
     },
     {
-      "title": "Exercise 17.3 — Socratic Proctor Warm-Up",
-      "body": "A student says: 'The Stoics say joy (chara) is a eupatheia — a rational good emotion. But joy seems to be a feeling, not a judgment. How can a feeling be rational or irrational?' Write 150–200 words on the Stoic account of how an emotional state can have a rational or irrational character.",
-      "answer": "[Open response. Strong answer: for the Stoics, all emotional states in rational beings involve propositional content — they are not bare feelings but felt assessments. Joy involves the felt endorsement of 'this present thing is genuinely good.' Fear involves 'this upcoming thing is a genuine evil.' The feeling and the judgment are one event seen from two angles — like assent and impulse (Session 7). Therefore, a feeling can be rational (based on a true judgment about genuine goods) or irrational (based on a false judgment about apparent goods). Chara is rational because it is felt endorsement of the presence of genuine goods — virtue, wisdom, philosophical progress — which really are goods. Pathological hēdonē is irrational because it is felt endorsement of 'externals are genuine goods,' which is false.]"
+      "title": "Exercise 17.3: No Good Emotion Answers to Grief",
+      "body": "Diogenes lists three good emotions; Cicero says that grief has no exact opposite.\na) Name the three good emotions and the passion each answers to.\nb) Write a valid argument, with numbered premises, for the conclusion that the sage has no rational counterpart of grief.\nc) Does it follow that the sage feels nothing when a friend dies? Use Arnold, Seneca's Letter 63 and the first movements, and say where Arnold goes beyond the ancient lists.",
+      "answer": "a) Joy answers to pleasure, caution to fear, wishing to craving. Nothing answers to grief.\n\nb) 1. Grief is the judgement that something evil is present. 2. A good emotion is the rational counterpart of a passion, resting on a true judgement of the same kind. 3. So a rational counterpart of grief would rest on the true judgement that something evil is present to the sage. 4. The only true evil is vice. 5. No vice is present in the sage. 6. So there is no true judgement that something evil is present to the sage. 7. So the sage has no rational counterpart of grief. Cicero's phrase states the result: 'a wise man is not affected by any present evil.'\n\nc) No. The first movements still occur: a stab of distress, a change of colour, tears that come before judgement. Seneca allows that even the wise man 'will be stung by an event like this, but it will be only a sting', and tells Lucilius 'we may weep, but we must not wail.' Arnold goes further and says the sage may feel a quiet sympathy and regret. That gloss is his, not a fourth entry in the ancient lists, and a careful answer says so."
     },
     {
-      "title": "Exercise 17.4 — Formal Logic",
-      "body": "Construct the Stoic argument for why there is no eupatheia corresponding to distress. The argument should use premises from the value theory and an indemonstrable:\nPremise 1: A eupatheia is a rational emotional response to something genuinely harmful.\nPremise 2: Only vice (moral error) is genuinely harmful to the rational soul.\nPremise 3: The Sage does not commit vice.\nConclusion: The Sage has nothing that is genuinely harmful to respond to with distress.\nIdentify the indemonstrable(s) used and state whether the argument is valid.",
-      "answer": "Step 1 — 1st indemonstrable: If only vice is genuinely harmful AND the Sage does not commit vice, then the Sage has no genuine harm to experience. [Premises 2 and 3 → intermediate conclusion: the Sage has no genuine harm.]\n\nStep 2 — 2nd indemonstrable (modus tollens): A eupatheia of distress would require a genuine harm present to the Sage. The Sage has no genuine harm. Therefore the Sage has no eupatheia of distress. [Contrapositive: if there were a eupatheia of distress, there would be genuine harm. There is no genuine harm. Therefore no eupatheia of distress.]\n\nThe argument is valid. The chain uses the 1st and 2nd indemonstrables. Whether it is sound depends on whether the Stoic value theory (only virtue is a genuine good; only vice is a genuine evil) is true — which is the central contested claim of Stoic ethics."
+      "title": "Exercise 17.4: Plutarch's Objection and the Stoic Reply",
+      "body": "a) State Plutarch's objection to the view that passions are judgements.\nb) Give two replies a Stoic can make from material in this course.\nc) Which reply is stronger, and what would Plutarch say back?",
+      "answer": "a) If passion and judgement were the same thing, the passion would follow the judgement at once. But it does not: we judge that we should stop fearing, or stop being angry, and the feeling goes on. As Plutarch puts it, passion follows some judgements 'but declining to follow others.'\n\nb) First, some of what goes on after the judgement is a first movement, which is not a passion and needs no assent: the trembling after danger, the flush after an insult. Second, the judgement may never have been fully made. The person says that the injury does not matter while still assenting, more deeply, to the opinion that it is a real evil. Epictetus's Medea shows this: she judged that vengeance was more profitable than sparing her children, and was deceived. On his view, show her plainly that she is deceived and she will not do it.\n\nc) [Open response. A good answer notes that the second reply risks being unfalsifiable: any lingering feeling can be explained by a hidden judgement. Plutarch might reply that this saves the theory by making it empty. A Stoic might answer that the hidden judgement shows itself in what the person does and says next, and that the therapy of Part 4 works by bringing it to light.]"
     }
   ],
   "quiz": [
     {
-      "question": "The Stoic definition of a 'passion' (pathos) is:",
+      "question": "According to Diogenes Laërtius, how did Zeno define passion?",
       "options": [
-        "A) Any strong feeling or emotional response",
-        "B) A physical sensation that bypasses the rational soul",
-        "C) Any emotion that the prokopton experiences but the Sage does not",
-        "D) An excessive impulse arising from assent to a false proposition about value"
-      ],
-      "correct": "D"
-    },
-    {
-      "question": "The four primary pathological passions in Stoic theory are:",
-      "options": [
-        "A) Fear, desire, distress, pathological pleasure",
-        "B) Anger, envy, pride, lust",
-        "C) Grief, anxiety, rage, depression",
-        "D) Cowardice, recklessness, intemperance, injustice"
-      ],
-      "correct": "A"
-    },
-    {
-      "question": "What false proposition does 'fear' (phobos) involve, on the Stoic account?",
-      "options": [
-        "A) 'This present thing is destroying me'",
-        "B) 'I am inferior to others who have more'",
-        "C) 'This upcoming external event is a genuine evil'",
-        "D) 'My virtue is insufficient to face this challenge'"
-      ],
-      "correct": "C"
-    },
-    {
-      "question": "The Greek term 'apatheia' in Stoic usage means:",
-      "options": [
-        "A) Freedom from passion — an emotional life that is transformed, not extinguished",
-        "B) Indifference and emotional numbness",
-        "C) The absence of all feeling including propatheiai",
-        "D) The state of one who has given up philosophical progress"
-      ],
-      "correct": "A"
-    },
-    {
-      "question": "The three eupatheiai (good emotions) of the Sage are:",
-      "options": [
-        "A) Courage, temperance, justice",
-        "B) Grief, love, hope",
-        "C) Fear, desire, pleasure — refined by philosophy",
-        "D) Caution (eulabeia), wishing (boulēsis), joy (chara)"
-      ],
-      "correct": "D"
-    },
-    {
-      "question": "There is no eupatheia corresponding to distress because:",
-      "options": [
-        "A) Nothing can be genuinely harmful to the Sage's rational soul — only vice is a genuine evil, and the Sage does not commit vice",
-        "B) Distress is always physiological and cannot be rational",
-        "C) The Sage never encounters anything painful",
-        "D) Distress was redefined by Chrysippus as a preferred indifferent"
-      ],
-      "correct": "A"
-    },
-    {
-      "question": "Propatheiai (pre-passions) are:",
-      "options": [
-        "A) The four pathological passions before philosophical training",
-        "B) The eupatheiai in their undeveloped form",
-        "C) Passions that have been successfully overcome",
-        "D) Involuntary first movements — automatic responses that precede rational assent and do not involve false judgments"
-      ],
-      "correct": "D"
-    },
-    {
-      "question": "What distinguishes the Sage from the non-Sage in their response to propatheiai?",
-      "options": [
-        "A) The Sage has no propatheiai; the non-Sage has many",
-        "B) The Sage allows the first movement to pass without adding assent to a false evaluative proposition; the non-Sage adds the assent and develops a full passion",
-        "C) The Sage's propatheiai are physically weaker",
-        "D) The Sage immediately argues themselves out of propatheiai using indemonstrables"
+        "A) A judgement that something is good",
+        "B) An irrational and unnatural movement in the soul, or impulse in excess",
+        "C) Any movement of the soul toward an object",
+        "D) A weakness of the body that affects the mind"
       ],
       "correct": "B"
     },
     {
-      "question": "Joy (chara) as a Stoic eupatheia is rational because:",
+      "question": "According to Cicero, why are there exactly four primary passions?",
       "options": [
-        "A) It is a mild and socially acceptable form of pleasure",
-        "B) The Sage controls its intensity through philosophical training",
-        "C) It does not involve any propositional content",
-        "D) It is felt endorsement of the presence of genuine goods — virtue and wisdom — which really are good"
+        "A) Because there are four elements",
+        "B) Because Zeno counted four parts of the soul",
+        "C) Because there are four cardinal virtues",
+        "D) Because they arise from two imagined goods and two imagined evils"
       ],
       "correct": "D"
     },
     {
-      "question": "The Stoic therapeutic claim that 'correcting the judgment corrects the passion' implies:",
+      "question": "Diogenes gives avarice as an example of a passion that is a judgement. What judgement?",
       "options": [
-        "A) Passions can only be managed, never eliminated",
-        "B) Therapy requires physical exercise as well as philosophical argument",
-        "C) Only the Sage can undergo Stoic therapy successfully",
-        "D) Passions are cognitive errors at their root — since they involve false evaluative propositions, philosophical reasoning can in principle dissolve them"
+        "A) The supposition that money is a good",
+        "B) The fear that one will become poor",
+        "C) The belief that others have more money",
+        "D) The wish to give money away"
+      ],
+      "correct": "A"
+    },
+    {
+      "question": "Besides the opinion that something evil is present, what second opinion does Cicero's definition of grief contain?",
+      "options": [
+        "A) That the evil will soon pass",
+        "B) That someone else is to blame",
+        "C) That it seems right that the mind should shrink and be dejected",
+        "D) That the evil could have been avoided"
+      ],
+      "correct": "C"
+    },
+    {
+      "question": "What did Chrysippus think was the main thing in comforting someone who grieves?",
+      "options": [
+        "A) Proving that what is lamented is no evil",
+        "B) Removing the opinion that to grieve is his bounden duty",
+        "C) Waiting for time to heal",
+        "D) Distracting him with pleasure"
+      ],
+      "correct": "B"
+    },
+    {
+      "question": "In what sense must the opinion of present evil be recent for it to count as grief?",
+      "options": [
+        "A) As long as the imagined evil keeps its force, vigour or freshness",
+        "B) Only within a few days of the loss",
+        "C) Only before the funeral",
+        "D) Only if the person learned of the loss suddenly"
+      ],
+      "correct": "A"
+    },
+    {
+      "question": "Which are the three good emotions that Diogenes lists?",
+      "options": [
+        "A) Courage, justice and wisdom",
+        "B) Pity, envy and rivalry",
+        "C) Love, hope and friendship",
+        "D) Joy, caution and wishing"
       ],
       "correct": "D"
+    },
+    {
+      "question": "Why does no good emotion answer to grief?",
+      "options": [
+        "A) Because grief is always irrational and so has no counterpart",
+        "B) Because the Stoics forgot to name one",
+        "C) Because a wise man is not affected by any present evil",
+        "D) Because grief is a species of fear"
+      ],
+      "correct": "C"
+    },
+    {
+      "question": "In Cicero's image, the man who tries to set bounds to the passions is like one who:",
+      "options": [
+        "A) Throws himself from Leucate believing he can stop whenever he pleases",
+        "B) Tries to hold back the sea with his hands",
+        "C) Pushes a cylinder down a slope",
+        "D) Builds a house without foundations"
+      ],
+      "correct": "A"
+    },
+    {
+      "question": "What is Plutarch's objection to the view that passions are judgements?",
+      "options": [
+        "A) That animals have no judgements but have passions",
+        "B) That passion follows some judgements but declines to follow others",
+        "C) That judgements are always true",
+        "D) That the passions are located in the heart"
+      ],
+      "correct": "B"
     }
   ]
 },
@@ -3251,8 +3261,8 @@ export const PHIL_705_SESSIONS: Phil705Session[] = [
   "id": 18,
   "title": "Value Theory: Goods, Evils, and Indifferents",
   "block": "Block G",
-  "primarySources": "L&S 58A–C, 60A–B; DL VII.94–107; Cicero, De Finibus III.16–21; Seneca, Letters 71, 76",
-  "keyConcepts": "Agatha (goods); kaka (evils); adiaphora (indifferents); preferred and dispreferred indifferents; the unity of virtue; eudaimonia",
+  "primarySources": "Diogenes Laërtius VII.92–108 and 123–130; Cicero, De Finibus III (Yonge's chapters 6, 9–10 and 15–17) and IV (chapters 9–10, 17–18 and 25–27); Seneca, Letters 66, 71 and 76; Epictetus, Discourses 2.5 (the Long and Sedley passages are not in the course corpus and are not used here)",
+  "keyConcepts": "The three classes of things: good, evil and indifferent; the good as benefit and as the natural perfection of a rational being qua rational; the arguments that health and wealth are not goods (benefit, and good and bad use); two senses of indifferent; preferred and rejected indifferents; three senses of value (axia); things preferred for their own sake and for something else; Zeno against Aristo; the good valued by kind and not by magnitude; the equality of all goods; nothing intermediate between virtue and vice; the unity of the virtues; the sufficiency of virtue for happiness; Panaetius and Posidonius as dissenters; Cicero's charge that the Stoics changed words and not things",
   "preSeminarBriefing": {
     "problem": "The Stoic theory of passions rests on a value theory: passions are false because they assign genuine good or evil status to things that are merely preferred or dispreferred indifferents. But what exactly IS genuinely good or evil? And why? This session completes the Stoic value theory — the account of what has intrinsic value, what has instrumental value, and what has no value at all in the ethical sense.",
     "whyItMatters": "The value theory is the foundation of Stoic ethics. Every claim about what to pursue, what to avoid, how to respond to loss and gain — all of it rests on the tripartite division: genuine goods (virtue), genuine evils (vice), and indifferents (everything else). If you do not understand this division precisely, you cannot understand Stoic ethics precisely.",
@@ -3307,126 +3317,126 @@ export const PHIL_705_SESSIONS: Phil705Session[] = [
   ],
   "exercises": [
     {
-      "title": "Exercise 18.1 — Reconstruction",
-      "body": "Classify each of the following using the Stoic tripartite value system. For indifferents, specify whether preferred or dispreferred:\na) The wisdom to distinguish genuine goods from indifferents\nb) A comfortable income\nc) Courage in the face of criticism\nd) Chronic illness\ne) An excellent reputation among colleagues\nf) Injustice committed under pressure",
-      "answer": "a) Genuine good (agathon) — wisdom (phronēsis) is one of the four cardinal virtues. b) Preferred indifferent — has axia (worth pursuing) but not agathotēs (does not constitute eudaimonia). c) Genuine good — courage (andreia) is one of the four cardinal virtues. d) Dispreferred indifferent — worth avoiding when possible, but not a genuine evil. Does not harm eudaimonia. e) Preferred indifferent — reputation has axia but not agathotēs. The Sage pursues honest reputation but is not dependent on it. f) Genuine evil (kakon) — injustice is a vice. Whether committed under pressure or freely, it damages the soul's rational character."
+      "title": "Exercise 18.1: Describing a Loss Two Ways",
+      "body": "Use the two paragraphs you wrote for the pre-session task.\na) Classify the thing you chose: is it good, evil or indifferent on the Stoic view? If indifferent, is it preferred, and is it preferred for its own sake, for the sake of something else, or both?\nb) Which of Diogenes's three senses of value does it have?\nc) Name one thing you would do differently in practice if you held the Stoic description, and one thing you would still do in exactly the same way.",
+      "answer": "[Open response. A model answer for health: a) Health is indifferent in the first sense, since it does not by itself make anyone happy or miserable, but it is preferred. Diogenes lists it among preferred bodily qualities, and it is preferred both for its own sake, because it accords with nature, and for what it secures. b) The second sense, 'some faculty or use which indirectly contributes to the life according to nature', and the third, since one can set a price on medical care. c) Same: I would still see a doctor, exercise and take medicine, because selecting preferred things is what wisdom works with; Cato says that without such differences no 'office or work be found for wisdom.' Different: if my health failed I would not judge that something evil was present to me, so on the Session 17 theory I would not grieve over it, and I would not do something shameful to keep it. A strong answer notices that the difference shows most clearly at the point where health and honour conflict, which is Seneca's test in Letter 76.]"
     },
     {
-      "title": "Exercise 18.2 — Analysis",
-      "body": "The Stoic claim 'virtue is sufficient for eudaimonia' is one of the most contested claims in ancient ethics. Aristotle disagreed, holding that external goods (health, moderate wealth, good birth) are necessary conditions for eudaimonia.\na) What is Aristotle's best argument?\nb) What is the Stoic's best reply?\nc) Is this a purely theoretical disagreement, or does it have practical consequences for how one lives?",
-      "answer": "a) Aristotle: eudaimonia is the full flourishing of a human being — which includes the body and social existence, not just the rational soul. A person who is severely ill, friendless, or in extreme poverty cannot fully flourish — their capacities for activity and virtue cannot be fully expressed. Virtue is necessary but not sufficient. b) Stoic reply: Aristotle conflates two senses of flourishing. In the Stoic sense, eudaimonia is the excellence of the rational soul — which is fully expressed in virtue regardless of external conditions. The Sage on the rack exercises virtues (courage, justice toward their captors, rational acceptance of fate) fully and excellently. Their capacity is not diminished. c) Immense practical consequences: if Aristotle is right, pursuit of external goods (wealth, health) is genuinely required for the good life, and their loss is a genuine setback to flourishing. If the Stoics are right, such pursuit is reasonable (axia) but not required, and their loss is genuinely tolerable."
+      "title": "Exercise 18.2: Testing the Arguments Against Health",
+      "body": "Diogenes preserves two arguments that health and wealth are not goods.\na) Put the good-and-bad-use argument in the form of the second indemonstrable, with each premise numbered.\nb) Put the hot-and-benefit argument in standard form. Which premise is supported by an analogy, and how strong is the analogy?\nc) Posidonius held that health and wealth are goods. Which premise of each argument would he most likely reject, and why?",
+      "answer": "a) 1. If wealth is good, then no bad use can be made of wealth. 2. A bad use can be made of wealth. 3. Therefore wealth is not good. If the first, the second; not the second; therefore not the first. The form is valid. (This version is the course's own; Diogenes gives it as 'that is not good of which both good and bad use can be made.')\n\nb) 1. The property of the good is to benefit and not to injure. 2. Wealth and health do no more benefit than injury. 3. Therefore neither wealth nor health is good. Premise 1 is supported by the analogy with heat, whose property is to warm and not to cool. The analogy shows only that some things have a property they never fail to display; it does not show that goodness is one of them. That is exactly what is in dispute.\n\nc) Most likely the first premise in each: that a good cannot be misused, and that a good always benefits. Posidonius could say that health is a lesser good which a fool can misuse, just as a sharp knife is a good tool though it can wound. The second premises, that wealth can be misused and can harm, are hard for anyone to deny."
     },
     {
-      "title": "Exercise 18.3 — Socratic Proctor Warm-Up",
-      "body": "The Stoics said the unity of virtue means you cannot have one virtue without all the others. A critic objects: 'People are clearly courageous but unjust — soldiers who fight bravely for a corrupt cause; or wise but cowardly — philosophers who see what is right but refuse to act on it.' Write 150–200 words defending the Stoic unity thesis against these counterexamples.",
-      "answer": "[Open response. Strong Stoic answer: what we call 'courage' in the brave but unjust soldier is not genuine courage in the Stoic sense — it is a natural disposition (what the Stoics called a 'common notion' of courage) that resembles virtue without being it. Genuine courage requires acting on a correct assessment of what is genuinely worth risking for — and that requires wisdom. Fighting bravely for a corrupt cause is not courage but recklessness in service of error. Similarly, 'wisdom' that does not issue in just action is not genuine wisdom — it is cleverness (deinotēs) unconnected to correct values. The unity thesis is partly definitional: the virtues are defined as aspects of a unified correct rational disposition, and partial expressions of them are only virtue-like, not virtue proper.]"
+      "title": "Exercise 18.3: Words or Things?",
+      "body": "In De Finibus IV Cicero asks 'what difference does it make whether you call riches, and power, and health goods, or only things preferred'.\na) State Cicero's charge in your own words, and give the jest he reports about avarice.\nb) Cato's syllogism runs: everything good is praiseworthy; everything praiseworthy is honourable; therefore everything good is honourable. Is it valid? What is Cicero's complaint about it?\nc) Give the strongest Stoic reply you can to the charge in (a), using the theory of the passions from Session 17.",
+      "answer": "a) Cicero says the Stoics renamed things without changing them: the sensible person who calls health a good and the Stoic who calls it preferred value it the same and act the same, so 'none of the things themselves are changed.' The jest: 'You deny that riches are a good, but call them something to be preferred. What good do you do by that? do you diminish avarice?' The jester added that Zeno, by placing riches among things preferred, gave them more weight than Aristotle did by calling them a small good.\n\nb) Valid: if every good is praiseworthy and every praiseworthy thing is honourable, every good is honourable. Cicero's complaint is not about the form but about the first premise: 'for who will grant you your first premises?' Aristotle's school calls health, strength and riches good 'but not praiseworthy', so the premise assumes the Stoic position it is meant to prove.\n\nc) The labels decide which feelings are fitting. If health were a good, its loss would be a present evil, and the grieving person's first opinion would be true. Cato draws the consequence: it is 'a sin to be afraid, to grieve, to be under the dominion of lust', which makes sense only if the things feared and lost are not evils. So the Stoic and the Peripatetic who agree about choosing health still differ about how a person should feel, and so about how they will act, when health is lost or when keeping it requires something shameful. (The course offers this reply as its own reading.)"
     },
     {
-      "title": "Exercise 18.4 — Formal Logic",
-      "body": "Construct the formal argument for 'virtue is sufficient for eudaimonia' using premises from the value theory and the indemonstrables:\nP1: Eudaimonia consists in the possession of all genuine goods.\nP2: Only virtues are genuine goods.\nP3: The Sage possesses all virtues.\nC: The Sage possesses eudaimonia.\nLabel the indemonstrable used. Then construct the contrapositive: if someone lacks eudaimonia, what can we infer about their virtues?",
-      "answer": "From P2 and P1 — 1st indemonstrable: If eudaimonia consists in possessing all genuine goods AND only virtues are genuine goods, then eudaimonia consists in possessing all virtues. [Intermediate conclusion C1]\n\nFrom C1 and P3 — 1st indemonstrable: If eudaimonia consists in possessing all virtues AND the Sage possesses all virtues, then the Sage possesses eudaimonia. [Final conclusion C]\n\nTwo applications of the 1st indemonstrable. Valid.\n\nContrapositive (2nd indemonstrable): If the Sage has eudaimonia only if they possess all virtues, then if someone lacks eudaimonia, they lack at least one virtue. Since the virtues are unified, lacking one means lacking all in their full form — someone lacking eudaimonia lacks the fully rational soul that constitutes virtue. This is the Stoic diagnosis of all human suffering: not bad luck, but incomplete virtue."
+      "title": "Exercise 18.4: Unity and Sufficiency of Virtue",
+      "body": "a) State the Stoic claim about the unity of the virtues and the reason Diogenes gives for it.\nb) Hecato argued that virtue suffices for happiness from the power of magnanimity. Reconstruct the argument and supply its unstated premise.\nc) Is the argument valid once the premise is supplied? Which premise would Panaetius and Posidonius reject?",
+      "answer": "a) The virtues 'involve one another, and that the possessor of one is the possessor of all, inasmuch as they have common principles.' A person with virtue 'is at once able to discover and to put into practice what he ought to do', and so acting by choice, with endurance, by just distribution and steadily, 'he is at once wise, courageous, just, and temperate.'\n\nb) 1. Magnanimity by itself can raise us far above everything. 2. Magnanimity is a part of virtue. 3. (Unstated) Whatever a part of virtue can do, virtue as a whole can do. 4. Therefore virtue as a whole can raise us far above everything. 5. What raises us above everything is sufficient for well-being. 6. Therefore virtue is sufficient for well-being.\n\nc) Yes, with premises 3 and 5 supplied the argument is valid. Panaetius and Posidonius would reject premise 1, and with it the conclusion: they held that 'health is necessary, and some means of living and strength', so no state of soul by itself lifts a person above illness and poverty. Premise 1 is a claim about human beings, not about logic, which is why Seneca argues for it with examples rather than proofs."
     }
   ],
   "quiz": [
     {
-      "question": "In the Stoic tripartite value theory, 'genuine goods' (agatha) are:",
+      "question": "In which of the three Stoic classes did health, wealth and good reputation belong?",
       "options": [
-        "A) The virtues only — wisdom, justice, courage, temperance, and virtuous actions",
-        "B) Things worth pursuing, including health and wealth",
-        "C) Things preferred by nature, including life and good reputation",
-        "D) Whatever the Sage chooses to pursue"
+        "A) Goods of the body and of fortune",
+        "B) Lesser goods, below the virtues",
+        "C) Neither good nor evil, that is, indifferent",
+        "D) Evils, whenever they are misused"
+      ],
+      "correct": "C"
+    },
+    {
+      "question": "Which particular definition of the good does Diogenes Laërtius report?",
+      "options": [
+        "A) The natural perfection of a rational being qua rational",
+        "B) Whatever produces pleasure without pain",
+        "C) Whatever the majority of wise people choose",
+        "D) Whatever is according to nature in the body"
       ],
       "correct": "A"
     },
     {
-      "question": "The Stoic term 'adiaphora' refers to:",
+      "question": "In the argument that wealth is not good because both good and bad use can be made of it, which premise carries the weight?",
       "options": [
-        "A) The four cardinal virtues",
-        "B) Things that are morally indifferent — neither genuine goods nor genuine evils",
-        "C) Passions that have been overcome by reason",
-        "D) Arguments that cannot be resolved by the indemonstrables"
+        "A) That wealth exists",
+        "B) That wise people own wealth",
+        "C) That pleasure is not a good",
+        "D) That nothing of which bad use can be made is good"
+      ],
+      "correct": "D"
+    },
+    {
+      "question": "What is the second sense of indifferent in Diogenes?",
+      "options": [
+        "A) Things that make no contribution to happiness or misery",
+        "B) Things without the power of stirring inclination or aversion, such as whether the number of hairs on one's head is odd or even",
+        "C) Things that are evil only for fools",
+        "D) Things that only the sage can judge"
       ],
       "correct": "B"
     },
     {
-      "question": "A 'preferred indifferent' (proēgmenon) is:",
+      "question": "Where does Diogenes place moral improvement?",
       "options": [
-        "A) Something worth rationally selecting — it has axia — but does not contribute to eudaimonia in the way virtue does",
-        "B) A virtue that is more important than the others",
-        "C) A Stoic term for pleasure",
-        "D) Any external good that the Sage pursues"
+        "A) Among the goods",
+        "B) Among the preferred mental qualities",
+        "C) Among the evils",
+        "D) Among the things indifferent in the second sense"
+      ],
+      "correct": "B"
+    },
+    {
+      "question": "According to Cato in De Finibus III, why could no office or work be found for wisdom on Aristo's view?",
+      "options": [
+        "A) Because Aristo denied that wisdom exists",
+        "B) Because Aristo held that pleasure is the end",
+        "C) Because Aristo held that virtue can be lost",
+        "D) Because there would be no difference between one thing and another to select among"
+      ],
+      "correct": "D"
+    },
+    {
+      "question": "What does Cato's honey image show about the good?",
+      "options": [
+        "A) Its valuation depends on kind and not on magnitude",
+        "B) It is sweet and therefore pleasant",
+        "C) It grows larger as more preferred things are added",
+        "D) It is perceived by comparison with other things"
       ],
       "correct": "A"
     },
     {
-      "question": "The distinction between axia (value) and agathotēs (goodness) is that:",
+      "question": "What is Seneca's point with the carpenter's rule in Letter 71?",
       "options": [
-        "A) Only goods have value; evils have no value",
-        "B) Axia applies to bodies; agathotēs to incorporeals",
-        "C) Both terms mean the same thing in Chrysippus's usage",
-        "D) Axia is rational selectibility; agathotēs is unconditional benefit to the soul — preferred indifferents have axia but not agathotēs"
+        "A) Virtue must be learned like a trade",
+        "B) The wise man should work with his hands",
+        "C) Virtue can neither be shortened nor extended, so goods do not come in degrees",
+        "D) Straight lines are the best image of nature"
+      ],
+      "correct": "C"
+    },
+    {
+      "question": "On what point did the Stoics differ from the Peripatetics about virtue and vice, according to Diogenes?",
+      "options": [
+        "A) The Stoics held that virtue can be taught",
+        "B) The Stoics held that vice is involuntary",
+        "C) The Stoics held that virtue needs external goods",
+        "D) The Stoics held that there is nothing intermediate between virtue and vice"
       ],
       "correct": "D"
     },
     {
-      "question": "The claim 'virtue is sufficient for eudaimonia' means:",
+      "question": "What is Cicero's complaint about Cato's syllogism that everything good is honourable?",
       "options": [
-        "A) A person who is fully virtuous is fully flourishing regardless of external circumstances — virtue alone constitutes eudaimonia",
-        "B) Virtue is a necessary but not sufficient condition for flourishing",
-        "C) The Sage needs only moderate external goods in addition to virtue",
-        "D) Eudaimonia is only achievable after death"
-      ],
-      "correct": "A"
-    },
-    {
-      "question": "The Stoic doctrine of the 'unity of virtue' holds that:",
-      "options": [
-        "A) All four virtues are identical — wisdom, justice, courage, and temperance are one virtue with four names",
-        "B) The four virtues are aspects of a single correct rational disposition — you cannot possess one without all the others",
-        "C) Virtue is unified with vice in the cosmic order",
-        "D) The Sage possesses one virtue perfectly, which implies the others"
+        "A) It commits a formal fallacy",
+        "B) Its first premise would not be granted, since Aristotle's school calls health good but not praiseworthy",
+        "C) Its conclusion contradicts Zeno",
+        "D) It is too long to be remembered"
       ],
       "correct": "B"
-    },
-    {
-      "question": "Aristotle's disagreement with the Stoics on eudaimonia was that:",
-      "options": [
-        "A) Aristotle thought virtue was harmful",
-        "B) Aristotle held that external goods (health, wealth, good fortune) are necessary conditions for full flourishing — virtue alone is insufficient",
-        "C) Aristotle did not believe in virtue",
-        "D) Aristotle thought eudaimonia was identical to pleasure"
-      ],
-      "correct": "B"
-    },
-    {
-      "question": "Why is death classified as a 'dispreferred indifferent' rather than a 'genuine evil'?",
-      "options": [
-        "A) Because the Stoics did not believe in death",
-        "B) Because death is natural and therefore good",
-        "C) Because the Sage never dies prematurely",
-        "D) Because death does not damage virtue or the rational soul's capacity for excellence — only vice is a genuine evil"
-      ],
-      "correct": "D"
-    },
-    {
-      "question": "The Stoic claim that a Sage on the rack is still happy is:",
-      "options": [
-        "A) Clearly false — the Stoics did not actually believe this",
-        "B) A consequence of the value theory: the rack is a dispreferred indifferent; the Sage's virtue and eudaimonia are unaffected by it",
-        "C) A metaphor for equanimity, not a literal claim",
-        "D) An argument against the existence of the Sage ideal"
-      ],
-      "correct": "B"
-    },
-    {
-      "question": "The practical consequence of distinguishing axia from agathotēs is:",
-      "options": [
-        "A) One should pursue external goods with the same urgency as virtue",
-        "B) External goods should be actively avoided",
-        "C) The prokopton should focus on external goods first, virtue second",
-        "D) External goods may be rationally pursued but their loss should not be experienced as damage to eudaimonia — they are worth choosing but not required for flourishing"
-      ],
-      "correct": "D"
     }
   ]
 },
@@ -3434,8 +3444,8 @@ export const PHIL_705_SESSIONS: Phil705Session[] = [
   "id": 19,
   "title": "Seminar III: Frege, Chrysippus, and Modern Logic",
   "block": "Block H",
-  "primarySources": "L&S 36–37; Frege, 'On Sense and Reference' (1892); Russell, Principia Mathematica (Introduction); Kneale & Kneale, The Development of Logic Ch. 3",
-  "keyConcepts": "Stoic logic and modern propositional calculus; sense vs. reference (Frege) and lekton vs. external object; what ancient logic got right and wrong",
+  "primarySources": "Diogenes Laërtius VII.61–84 (Hicks); Benson Mates, Stoic Logic (1953), and Susanne Bobzien on Stoic syllogistic, both read through the course corpus summaries. Frege, 'On Sense and Reference' (1892) and 'The Thought' (1918), and Bobzien, 'Frege Plagiarized the Stoics' (2021), are background reading and are not in the course corpus.",
+  "keyConcepts": "The sayable (lekton) and Frege's sense; complete and defective sayables; the proposition (axiōma) as bearer of truth, separate from the act of asserting it; non-propositional sayables such as questions and the quasi-proposition; Philo's conditional and the material conditional; Diodorus, Chrysippus and strict implication; validity and the deduction theorem; the Stoic completeness claim and Post's completeness theorem; Stoic syllogistic as non-monotonic and close to connexive and relevance logics; structural parallel, anticipation and transmission; Bobzien's hypothesis about Frege and Prantl",
   "preSeminarBriefing": {
     "problem": "SEMINAR FORMAT: Full Socratic discussion — no lecture. Come with a position and objections ready. This seminar is the most intellectually demanding of the three: it requires holding ancient and modern logic simultaneously and evaluating where they converge and diverge.\n\nTHE CENTRAL QUESTION: We have now studied the Stoic logical system in full — lekta, propositions, connectives, the five indemonstrables, analysis, the Liar, the epistemology, the ethics. How does this system compare to modern mathematical logic — the tradition that runs from Frege (1879) through Russell and Whitehead to contemporary formal logic?\n\nTHREE SPECIFIC COMPARISONS:\n\n1. LEKTON vs. FREGE'S SENSE: Frege distinguished Sinn (sense — the mode of presentation of a reference) from Bedeutung (reference — the object denoted). The lekton is the Stoic analogue. Both are incorporeal (or abstract) entities that mediate between linguistic expressions and the world. How close is the parallel? Where does it break down?\n\n2. STOIC CONDITIONALS vs. MODERN MATERIAL IMPLICATION: Frege and Russell adopted the material conditional. Chrysippus rejected it as too weak. Two thousand years later, C.I. Lewis agreed with Chrysippus. Who was right? Does modern logic's adoption of material implication reveal a weakness in the foundation of formal logic?\n\n3. PROPOSITIONAL COMPLETENESS: The Stoics claimed their five indemonstrables were sufficient for all valid propositional inference. Post and Bernays proved in 1921 that propositional logic (with modus ponens and certain axioms) is complete. The Stoics were doing propositional logic — were they anticipating this completeness result? What would Chrysippus have made of Post's proof?",
     "whyItMatters": "",
@@ -3500,132 +3510,132 @@ export const PHIL_705_SESSIONS: Phil705Session[] = [
     }
   ],
   "seminarPrompts": [
-    "PROMPT 1 — Lekton and Frege The lekton and Frege's Sinn are both abstract, incorporeal (or non-physical) entities that mediate between language and world. But the motivations differ: Frege was solving the puzzle of informative identity statements; the Stoics were building a theory of logical content for assent. Does the difference in motivation matter for evaluating the philosophical adequacy of the two accounts? Or are they genuinely doing the same thing with different vocabulary?",
-    "PROMPT 2 — The Conditional Debate Modern classical logic adopted the material conditional and lives with the paradoxes. Chrysippus's conflict criterion avoids the paradoxes but introduces modal notions (impossibility, necessity) that complicate the system. Was modern logic wrong to adopt the Philonian conditional? Is there a clean solution that captures genuine entailment without modal complications?",
-    "PROMPT 3 — Completeness and the Ancient Mind The Stoics claimed that every syllogism reduces to the five indemonstrables. Post and Bernays proved classical propositional logic complete some two thousand years later, but the Stoic system is not classical: its disjunction is exclusive, its conditional is not material, and it rejects Thinning. Is the Stoic reduction thesis a completeness claim at all? What would it take to state, let alone prove, completeness without truth tables or model theory?",
-    "PROMPT 4 — What Did the Stoics Miss? The Stoic system is powerful — propositional logic with connectives, indemonstrables, and reduction rules. But it lacks predicate quantification ('for all x,' 'there exists an x'), modal operators (possibility, necessity) as explicit operators, and a formal metalanguage. How much of modern logic could have been developed from the Stoic foundation? What was the conceptual obstacle that prevented it?",
-    "PROMPT 5 — The Plagiarism Question Bobzien argues that Frege did not independently discover propositional logic — he absorbed it from the Stoics via Prantl, without acknowledgement. Her strongest evidence: Frege's errors track Prantl's errors, not the original Stoic texts. If Bobzien is right: (a) What follows for the history of modern logic? Is the standard narrative — Frege as the founder of modern logic — false, or merely incomplete? (b) Does it matter philosophically whether Frege invented or recovered these ideas? If the framework is correct, does its provenance change its value? (c) The Stoics built their logic as part of a unified philosophical project — logic, physics, and ethics inseparably connected. Frege built his logic as a foundation for mathematics, detached from ethics or metaphysics. If Frege borrowed the Stoic propositional framework, did he use it for purposes the Stoics would have recognized — or did he strip it of everything that made it Stoic? (d) Bobzien deliberately uses the word 'plagiarism' but says she is 'not concerned with finger pointing or casting moral judgement.' Is this position coherent? If the transmission was real, what should the philosophical community do with this information?"
+    "Prompt 1: Sense and the sayable. Mates finds the Stoic triad of signifier, sayable and object close to Frege's sign, sense and reference, but with differences for proper names and for sentences. Is the overlap deep enough to say the Stoics had Frege's distinction, or does the Stoic denial that a sentence refers to a truth-value make it a different theory?",
+    "Prompt 2: Which conditional is right? Philo's conditional became the material conditional of modern logic; Chrysippus's criterion of conflict is close to strict implication. Defend one of them as the correct account of what if means in ordinary reasoning, and say what your choice costs you.",
+    "Prompt 3: Truth from falsehood. Diogenes reports that a truth may follow from a falsehood but no falsehood from a truth. Is this the same principle as the modern claim that a false proposition implies every proposition, or only a similar form of words? Use the example of the earth flying.",
+    "Prompt 4: A different logic, or an incomplete one? Stoic syllogistic is not monotonic, needs two premises and has no counterpart for many classical forms. Is it a rival logic, closer to connexive or relevance logic, or a partial version of the propositional calculus that the Stoics did not finish?",
+    "Prompt 5: Rediscovery or inheritance? Bobzien proposes that Frege's later philosophy of logic and language drew on Stoic sources through Prantl. Weigh the hypothesis against Mates's account of Prantl's misreadings and the objections raised by her readers. What evidence would settle it, and what difference would it make to how we read either Frege or Chrysippus?"
   ],
   "exercises": [
     {
-      "title": "Exercise 19.1 — Pre-Seminar Position Statement",
-      "body": "Choose one of the four Seminar Prompts above. Write a 200-word opening statement defending a clear position. Your statement should: (1) state your thesis in one sentence; (2) give the strongest argument for it; (3) anticipate and address the most powerful objection.",
-      "answer": "[Open response. Proctor will probe whichever position the student defends. Strong answers demonstrate genuine engagement with both the ancient and modern logical vocabulary developed across this course.]"
+      "title": "Exercise 19.1: Complete and Defective",
+      "body": "Sort each item as a defective sayable, a proposition, or a complete sayable that is not a proposition, and give a one-line reason: (a) writes; (b) Socrates writes; (c) Is Socrates writing?; (d) Write, Socrates!; (e) How like Priam the cowherd is!",
+      "answer": "(a) Defective: a predicate that has to be joined to a subject's case before it says anything complete. (b) A proposition: complete, and either true or false. (c) Complete but not a proposition: an interrogation demands an answer and is neither true nor false. (d) Complete but not a proposition: an imperative, neither true nor false. (e) Complete but not a proposition on the Stoic account: it has the form of a judgement, but the emotion in it puts it in the class Hicks calls the quasi-proposition."
     },
     {
-      "title": "Exercise 19.2 — Comparison Table",
-      "body": "Complete the following comparison. For each item, state the Stoic position and the modern position (Frege/Russell/classical logic), and evaluate: convergence, partial overlap, or genuine divergence?\na) The logical object (what logic studies)\nb) The conditional\nc) The disjunction\nd) The basic inference rules\ne) Completeness",
-      "answer": "a) Logical object: Stoics = lekta (incorporeal sayables, propositional content); Frege/Russell = propositions or propositional functions. Convergence: both posit abstract logical content as the object. Frege adds the sense/reference distinction more explicitly. b) Conditional: Stoics (Chrysippus) = strict/conflict criterion; Classical logic = material conditional (Philo). Genuine divergence — Chrysippus anticipates C.I. Lewis's strict implication, not Russell. c) Disjunction: Stoics = exclusive; Classical logic = inclusive by default. Divergence — though classical logic can express exclusive disjunction as (P or Q) and not (P and Q). d) Basic inference rules: Stoics = five indemonstrables; Modern = introduction/elimination rules in natural deduction. Convergence — functionally equivalent for propositional logic. e) Completeness: Stoics = claimed implicitly (all valid arguments reduce to the five); Modern = proved formally (Post 1921, Bernays 1921). Convergence on the propositional result; Stoics lacked the formal proof machinery."
+      "title": "Exercise 19.2: Three Conditionals",
+      "body": "Take the conditional If it is day, Dion is walking, said at noon while Dion is walking. Say whether it is true on Philo's criterion, on Diodorus's criterion as Mates reads it, and on the criterion the course attributes to Chrysippus. Then do the same for If it is day, it is light.",
+      "answer": "Dion: true for Philo, since the antecedent and consequent are both true now; false for Diodorus, since at some time it is day and Dion is not walking; false for Chrysippus, since denying that Dion walks does not conflict with its being day. Light: true on all three, since it is never day without light and denying that it is light conflicts with its being day."
     },
     {
-      "title": "Exercise 19.3 — The Deeper Question",
-      "body": "Write a 250-word reflection on the following: If Chrysippus had had access to Frege's formal notation, truth tables, and model theory — what would he have done with it? Would the Stoic logical system, formalized with modern tools, be superior to classical logic? Or would Chrysippus have adopted the Fregean framework wholesale and abandoned the conflict criterion?",
-      "answer": "[Open response. Strong answers will engage with the specific technical differences: Chrysippus's preference for strict implication suggests he would not have adopted material implication even with formal tools — the conflict criterion is a deliberate philosophical choice, not a limitation of mathematical sophistication. He might have developed something closer to modal logic or relevant logic with Fregean notation. The question of whether the Stoic system would be 'superior' depends on what we want logic for: if formal tractability is primary, classical logic wins; if capturing genuine inference is primary, strict implication has advantages. Chrysippus was clearly in the second camp.]"
+      "title": "Exercise 19.3: Valid but Not a Syllogism",
+      "body": "For each argument, say whether a modern logician would count it valid and whether the Stoics would count it a syllogism, with a reason. (a) If it is day, it is light; it is day; therefore it is light. (b) It is day; therefore it is day. (c) If it is day, it is light; it is day; Dion is walking; therefore it is light. (d) If p, then q; if q, then r; therefore if p, then r.",
+      "answer": "(a) Valid, and a syllogism: the first indemonstrable. (b) Valid in modern logic, but not a Stoic argument at all, since it has one premise. (c) Valid in modern logic, but not a syllogism for the Stoics, because the extra premise is redundant and monotonicity fails in their system. (d) Valid in modern logic, but wholly hypothetical, which the Stoics did not count as a syllogism."
     },
     {
-      "title": "Exercise 19.4 — Integration",
-      "body": "Write a 200-word assessment: What is the single most important contribution of Stoic logic to the history of formal reasoning? Defend your answer against the objection that Stoic logic was simply rediscovered and superseded by Frege.",
-      "answer": "[Open response. Strong answers might identify: (1) the propositional calculus — the shift from term-logic (Aristotle) to proposition-logic (Chrysippus) is the foundational move of modern logic; (2) the argument form approach — identifying the five indemonstrables as the atomic valid forms anticipates natural deduction; (3) the strict conditional — Chrysippus's conflict criterion is philosophically superior to material implication and prefigures modal and relevant logic; (4) the connection between logic and ethics — the Stoic insight that logical rigor and ethical clarity are the same discipline, pursued in the same spirit, is unique and has no modern counterpart at the same depth. Against 'rediscovered and superseded': Frege did not know the Stoics well and independently rediscovered some of their insights. The Stoic contribution is real — it was the first propositional calculus, 2,200 years before Frege.]"
+      "title": "Exercise 19.4: What Kind of Claim?",
+      "body": "Classify each claim as a structural parallel, an anticipation or a claim of transmission, and say what evidence it would need. (a) Philo's conditional has the same truth conditions as the material conditional. (b) The Stoics stated a principle like the deduction theorem two thousand years before it was proved. (c) Frege took his account of the kinds of complete sentence from Prantl's report of the Stoics.",
+      "answer": "(a) A structural parallel: it needs only a comparison of the two definitions. (b) An anticipation: it needs the ancient principle and the modern one shown to say the same thing, with care that we are not reading the modern result into the fragments. (c) A claim of transmission: it needs evidence that Frege read the source, ideally details such as shared errors that would be unlikely by chance, which is the kind of evidence Bobzien offers."
     }
   ],
   "quiz": [
     {
-      "question": "Frege's distinction between Sinn (sense) and Bedeutung (reference) most closely parallels the Stoic distinction between:",
+      "question": "According to Diogenes Laërtius, what did Chrysippus take the subject of dialectic to be?",
       "options": [
-        "A) Lekton (sayable) and external object — both posit an abstract mediating entity between expression and world",
-        "B) Signifier and external object",
-        "C) Impression and assent",
-        "D) Simple and complex propositions"
-      ],
-      "correct": "A"
-    },
-    {
-      "question": "The 'morning star' and 'evening star' example illustrates Frege's sense/reference distinction because:",
-      "options": [
-        "A) Both expressions have different referents (different planets)",
-        "B) One is a true proposition and the other is false",
-        "C) Both expressions have the same referent (Venus) but different senses — different modes of presentation",
-        "D) The Stoics used both expressions in their logic texts"
-      ],
-      "correct": "C"
-    },
-    {
-      "question": "Modern classical logic (Frege, Russell) adopted which Hellenistic position on the conditional?",
-      "options": [
-        "A) Philo's material conditional",
-        "B) Chrysippus's conflict criterion",
-        "C) Diodorus's temporal strict conditional",
-        "D) The connectionist relevance criterion"
-      ],
-      "correct": "A"
-    },
-    {
-      "question": "C.I. Lewis's strict implication is closest to which ancient position?",
-      "options": [
-        "A) Philo's material conditional",
-        "B) Chrysippus's conflict criterion (modal necessity)",
-        "C) Diodorus's temporal conditional",
-        "D) The connectionist relevance account"
+        "A) Truth, falsehood and what is neither",
+        "B) Signs and things signified",
+        "C) Arguments and their fallacies",
+        "D) Presentations and assent"
       ],
       "correct": "B"
     },
     {
-      "question": "The 'paradoxes of material implication' are theorems of classical logic because:",
+      "question": "Why is a bare predicate such as writes a defective sayable?",
       "options": [
-        "A) Classical logicians made errors in their proofs",
-        "B) Frege rejected the paradoxes as informal",
-        "C) They only apply to propositional logic, not predicate logic",
-        "D) The material conditional is true whenever its antecedent is false or its consequent is true — generating counterintuitive 'true' conditionals with no genuine connection"
+        "A) Because it is false",
+        "B) Because it has no meaning",
+        "C) Because it contains a contradiction",
+        "D) Because it must be joined to a subject's case to yield a proposition"
       ],
       "correct": "D"
     },
     {
-      "question": "Post's 1921 completeness proof (and Bernays's equivalent result) showed:",
+      "question": "Where, on Mates's account, does the parallel between the Stoic sayable and Frege's sense break down for sentences?",
       "options": [
-        "A) That classical propositional logic is complete: every tautology is provable",
-        "B) That predicate logic is complete",
-        "C) That the five indemonstrables are inconsistent",
-        "D) That the Stoic system, with its exclusive disjunction and its rejection of Thinning, is complete"
+        "A) The Stoics have no thesis that a sentence refers to its truth-value",
+        "B) The Stoics deny that sentences have any content",
+        "C) The Stoics locate truth in the spoken sound",
+        "D) Frege denies that sentences have a sense"
       ],
       "correct": "A"
     },
     {
-      "question": "Why does Post's completeness theorem not settle whether the Stoic system is complete?",
+      "question": "On the criterion the course attributes to Chrysippus, If it is day, Dion is walking is:",
       "options": [
-        "A) Because Post worked with axioms rather than inference rules, and the two can never be compared",
-        "B) Because the Liar Paradox makes every propositional system incomplete",
-        "C) Because the five indemonstrables are inconsistent",
-        "D) Because the Stoic system is not classical: exclusive disjunction, a non-material conditional, and no Thinning make some classically valid arguments Stoically invalid"
+        "A) True whenever Dion is walking",
+        "B) True at all times",
+        "C) False, because denying that Dion walks does not conflict with its being day",
+        "D) Neither true nor false"
+      ],
+      "correct": "C"
+    },
+    {
+      "question": "Philo's conditional is false:",
+      "options": [
+        "A) Only when the antecedent is true and the consequent false",
+        "B) Whenever the antecedent is false",
+        "C) Whenever the consequent does not follow from the antecedent",
+        "D) Only at times when the antecedent is true"
+      ],
+      "correct": "A"
+    },
+    {
+      "question": "The view of the conditional that Mates tentatively gives to Chrysippus corresponds to:",
+      "options": [
+        "A) Material implication",
+        "B) Implication that holds at every time",
+        "C) Containment of the consequent in the antecedent",
+        "D) Strict implication"
       ],
       "correct": "D"
     },
     {
-      "question": "The primary difference in motivation between the Stoic lekton and Frege's Sinn is:",
+      "question": "Which argument does Diogenes report as conclusive but not syllogistic?",
       "options": [
-        "A) Frege's Sinn is physical; the lekton is abstract",
-        "B) The lekton applies to all expressions; Frege's Sinn applies only to proper names",
-        "C) The lekton is the logical content of propositions — the object of assent; Frege's Sinn primarily solves the puzzle of informative identity and co-reference",
-        "D) There is no meaningful difference in motivation"
+        "A) An instance of the first indemonstrable",
+        "B) An argument with a disjunctive first premise",
+        "C) An argument whose first premise says a conjunction is false rather than negating it",
+        "D) An argument with true premises and a false conclusion"
       ],
       "correct": "C"
     },
     {
-      "question": "The Stoic thesis that every syllogism reduces to the five indemonstrables is best described in modern terms as:",
+      "question": "In Bobzien's reconstruction, what happens when a redundant premise is added to a valid Stoic syllogism?",
       "options": [
-        "A) Stating the axioms of set theory",
-        "B) Defining the material conditional",
-        "C) A reduction thesis close to a completeness claim, but restricted to syllogisms and never proved in antiquity",
-        "D) A proof of completeness for classical propositional logic"
+        "A) The argument stays a syllogism",
+        "B) The argument is no longer valid, so monotonicity fails",
+        "C) The argument becomes an indemonstrable",
+        "D) The argument becomes wholly hypothetical"
       ],
-      "correct": "C"
+      "correct": "B"
     },
     {
-      "question": "The single most historically significant Stoic contribution to formal logic is often identified as:",
+      "question": "Bobzien's 2021 hypothesis about Frege chiefly concerns:",
       "options": [
-        "A) The first systematic propositional logic — the shift from terms to propositions as the basic unit of logical analysis",
-        "B) The invention of syllogistic reasoning (term logic)",
-        "C) The resolution of the Liar Paradox",
-        "D) The development of modal logic"
+        "A) The propositional calculus of the Begriffsschrift of 1879",
+        "B) Frege's definition of the conditional",
+        "C) Frege's logicist account of arithmetic",
+        "D) His philosophy of logic and language from 1890 onward"
+      ],
+      "correct": "D"
+    },
+    {
+      "question": "What does Mates call Prantl's most basic mistake about Stoic logic?",
+      "options": [
+        "A) Reading the variables the first and the second as standing for terms rather than whole propositions",
+        "B) Attributing the indemonstrables to Aristotle",
+        "C) Confusing Diodorus with Philo",
+        "D) Denying that the Stoics had a theory of the conditional"
       ],
       "correct": "A"
     }
@@ -3681,11 +3691,11 @@ export const PHIL_705_SESSIONS: Phil705Session[] = [
         "9. Oikeiōsis — natural affiliation; the original orientation toward one's own constitution",
         "From Block D (Sessions 9–10):",
         "10. Conflict criterion — Chrysippus's test for a genuine conditional",
-        "11. Sunkatēramena — co-fated events; Chrysippus's response to the lazy argument",
-        "12. Master Argument — Diodorus's proof that only the actual is possible",
+        "11. Confatalia (co-fated events), Cicero's word for Chrysippus's reply to the lazy argument",
+        "12. Master Argument: Diodorus's argument that nothing is possible which neither is true nor will be true",
         "From Block E (Sessions 11–13):",
         "13. Anapodeiktoi — the five indemonstrables; basic valid argument forms",
-        "14. Third Thema — the substitution rule enabling argument analysis",
+        "14. Third thema: the rule that joins arguments together, so that what yields a premise can stand in for it",
         "15. Pseudomenos — the Liar Paradox",
         "From Block F (Sessions 14–15):",
         "16. Epistēmē — secure, systematic, immune knowledge",
@@ -3783,7 +3793,7 @@ export const PHIL_705_SESSIONS: Phil705Session[] = [
         "Block F — Epistemology and the examined life: knowledge, opinion, Seminar II",
         "Block G — The ethics completed: fate, passions as false judgments, value theory",
         "Block H — Ancient and modern: Frege, Chrysippus, the Final Examination",
-        "'Philosophy promises above all: common sense, humanity, and fellowship.' — Seneca, Letters 5.4"
+        "'The first thing which philosophy undertakes to give is fellow-feeling with all men; in other words, sympathy and sociability.' Seneca, Letter 5 (Gummere)"
       ]
     },
     {
@@ -3798,6 +3808,23 @@ export const PHIL_705_SESSIONS: Phil705Session[] = [
 },
 ];
 
+// A rewritten session replaces the briefing fields it gives and the lesson
+// parts, and adds its sources; title, exercises and quiz stay as above.
+function applyDeepened705(sessions: Phil705Session[], deepened: Record<number, DeepenedSession>): Phil705Session[] {
+  return sessions.map(s => {
+    const d = deepened[s.id];
+    if (!d) return s;
+    return {
+      ...s,
+      preSeminarBriefing: { ...s.preSeminarBriefing, ...(d.briefingFields ?? { problem: d.briefing }) },
+      parts: d.parts,
+      sources: d.sources,
+    };
+  });
+}
+
+export const PHIL_705_SESSIONS: Phil705Session[] = applyDeepened705(PHIL_705_SESSIONS_SOURCE, PHIL705_DEEPENED);
+
 export const PHIL_705_COURSE = {
   id: 'phil-705',
   title: 'The Logic of Clear Seeing',
@@ -3805,7 +3832,7 @@ export const PHIL_705_COURSE = {
   track: 'Logic',
   year: 2,
   description:
-    'The propositional logic system Chrysippus built 300 years before Frege. Twenty sessions from the lekton through the five indemonstrables to the Liar Paradox — and back to the examined life.',
+    'The propositional logic Chrysippus built more than two thousand years before Frege. Twenty sessions from the lekton through the five indemonstrables to the Liar Paradox, and back to the examined life.',
   sessions: PHIL_705_SESSIONS,
   agent: 'socratic-proctor',
   prerequisite: 'phil-701',

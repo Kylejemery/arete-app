@@ -1,0 +1,462 @@
+{
+  "course": "phil-705",
+  "session_id": 15,
+  "title": "Seminar II: The Dichotomy of Control Revisited",
+  "generated_at": "2026-12-11T22:24:44.770Z",
+  "model": "claude",
+  "models_used": [
+    "claude"
+  ],
+  "effort": null,
+  "method": "Written in a Claude thread from rag_corpus searches, no API run. Every quotation was checked against the stored passage by SQL.",
+  "sql_checked_at": "2026-12-11: 57 quotations and 23 cited passages checked against rag_corpus, 0 failed",
+  "status": "accepted",
+  "problems": [],
+  "stats": {
+    "briefingWords": 496,
+    "sessionWords": 2516,
+    "parts": 4,
+    "distinctCites": 23
+  },
+  "usage": {},
+  "cost_usd": 0,
+  "briefing": [
+    {
+      "text": "This session is a seminar, not a lecture. The background parts below collect the passages the Proctor may put in front of you; the Proctor will open with a question and follow your reasoning wherever it goes. Bring a position and the text that holds it up. The subject is the sentence with which the Enchiridion begins: \"Of things some are in our power, and others are not.\" In George Long's translation, what is in our power is opinion, movement towards a thing, desire and aversion, \"and in a word, whatever are our own acts.\"",
+      "cites": [
+        "e4d670f7-3eb1-4233-a37e-e48369c23cd2"
+      ]
+    },
+    {
+      "text": "Every session of this course so far has been about the first item on that list. Opinion is assent given to an impression, and assent is what the logic and the epistemology of the last thirteen sessions have tried to train. The seminar asks how much the dichotomy owes to that training. Does it rest on the logic, or on a single premise about assent that the logic merely dresses up?",
+      "cites": [
+        "e4d670f7-3eb1-4233-a37e-e48369c23cd2",
+        "862c6685-81ae-411d-bb06-e646d001db5d"
+      ]
+    },
+    {
+      "text": "Epictetus makes the dichotomy the first lesson of his teaching. In the opening discourse he says the gods have placed in our power only \"the right use of appearances; but all other things they have not placed in our power.\" If that is right, then the whole of Stoic ethics turns on what happens at the moment of assent, and the theory of assent studied in the last session becomes an ethical theory.",
+      "cites": [
+        "aee6a314-b33b-4adb-97eb-97a31706210d"
+      ]
+    },
+    {
+      "text": "It also matters what kind of freedom the dichotomy promises. Epictetus defines it: \"He is free who lives as he wishes to live,\" and concludes that \"Not one then of the bad lives as he wishes; nor is he then free.\" Cicero turned the same claim into one of his Stoic paradoxes: \"That the wise man alone is free, and that every fool is a slave.\" The seminar has to decide whether that is a deep truth about agency or a redefinition of a word.",
+      "cites": [
+        "89af926d-92e7-41b9-9eac-0d7ff9ff1419",
+        "16e9d4c5-8f8c-4e8d-9f77-82d6435567a0"
+      ]
+    },
+    {
+      "text": "An earlier version of this course said that the opening of the Enchiridion is a chain of first indemonstrables. It is not. Epictetus states the division there; he does not argue for it. Seminar Background I offers a reconstruction of the reasoning behind it, which is the course's own and is labelled as such. Watch also for translations. Long's Enchiridion speaks of \"opinions about the things,\" while Higginson, whose version the corpus also holds, writes \"Men are disturbed not by things, but by the views which they take of things.\" Neither uses the modern phrase dichotomy of control, which is a later label.",
+      "cites": [
+        "d55a3201-ab5b-4bd8-9c04-aa71b3dac66b",
+        "f5d69a23-2d5e-4bd7-9206-b3b480564f32"
+      ]
+    },
+    {
+      "text": "Prepare a 200-word opening statement on one of the seminar prompts. State your thesis in a sentence, name the passage from the background that supports it best, and say which objection you most expect. If you choose the prompt on the Sage's freedom, say which definition of freedom you are using: Epictetus's, \"who is neither subject to compulsion nor to hindrance, nor to force,\" or one of your own.",
+      "cites": [
+        "89af926d-92e7-41b9-9eac-0d7ff9ff1419"
+      ]
+    }
+  ],
+  "briefing_fields": [
+    "problem",
+    "problem",
+    "whyItMatters",
+    "whyItMatters",
+    "whatToWatchFor",
+    "yourTask"
+  ],
+  "parts": [
+    {
+      "title": "Seminar Background I: The Division in Epictetus's Own Words",
+      "paragraphs": [
+        {
+          "text": "The Enchiridion begins without preamble: \"Of things some are in our power, and others are not.\" The list that follows is short. In our power are opinion, impulse, desire and aversion, \"and in a word, whatever are our own acts: not in our power are the body, property, reputation, offices.\" Then comes a contrast in kind as well as in ownership: \"the things in our power are by nature free, not subject to restraint nor hindrance: but the things not in our power are weak, slavish, subject to restraint, in the power of others.\"",
+          "cites": [
+            "e4d670f7-3eb1-4233-a37e-e48369c23cd2"
+          ]
+        },
+        {
+          "text": "The chapter makes a promise and sets an exercise. The promise is that if you take as your own only what is yours, \"no man will ever compel you, no man will hinder you.\" The exercise is a habit of speech: \"Straightway then practise saying to every harsh appearance, You are an appearance, and in no manner what you appear to be.\" Only then are you to examine it, \"whether it relates to the things which are in our power or to things which are not in our power.\" Notice the order. The dichotomy is applied to appearances, after a pause in which assent is held back. The first move is epistemic.",
+          "cites": [
+            "e4d670f7-3eb1-4233-a37e-e48369c23cd2"
+          ]
+        },
+        {
+          "text": "The opening discourse explains why the line falls where it does. Reason, Epictetus says, \"is the only faculty that we have received which examines itself, what it is, and what power it has.\" The gods have placed in our power only \"the right use of appearances.\" Zeus, in the speech Epictetus gives him, admits that the body is not ours: \"this body is not yours, but it is clay finely tempered.\" In its place he has given \"this faculty of pursuing an object and avoiding it, and the faculty of desire and aversion, and, in a word, the faculty of using the appearances of things.\" The conclusion is practical: \"We must make the best use that we can of the things which are in our power, and use the rest according to their nature.\"",
+          "cites": [
+            "aee6a314-b33b-4adb-97eb-97a31706210d",
+            "9f076474-c4cc-4e88-a664-4eca6c9fccd3"
+          ]
+        },
+        {
+          "text": "Can the division be set out as an argument in the style of this course? Here is one reconstruction, which is mine and not Epictetus's. (1) If something is an act of assent, it is in our power. (2) Opinion is an act of assent. (3) So opinion is in our power. (4) If impulse, desire and aversion follow from assent, they are in our power. (5) They do follow from assent. (6) So they are in our power. Steps (4) to (6) have the form of the first indemonstrable. Steps (1) to (3) do not, as written; a general premise and a particular case make a categorical inference, and you have to recast (1) as a conditional about opinion in particular before the first indemonstrable applies. Either way, all the weight sits on the premises, and above all on the claim that assent is, in Cicero's report of Zeno, \"placed in ourselves and voluntary.\"",
+          "cites": [
+            "862c6685-81ae-411d-bb06-e646d001db5d",
+            "e4d670f7-3eb1-4233-a37e-e48369c23cd2"
+          ]
+        },
+        {
+          "text": "The list of things not in our power is worth reading slowly, because it is where students push back first. The body, property, reputation and offices are all things we can affect. Epictetus does not deny that. His claim, as I read the chapter, is narrower: they are \"not our own acts,\" and so their outcome depends on others and on circumstance. The practical test he gives is ownership: if you think \"that what is another’s, as it really is, belongs to another, no man will ever compel you.\" On this reading, effort toward health or a good name is in our power, since the effort is our act, while the health and the name themselves are not. A good seminar answer will say whether that split holds up for a case like friendship, where my acts and another's are tangled together.",
+          "cites": [
+            "e4d670f7-3eb1-4233-a37e-e48369c23cd2"
+          ]
+        },
+        {
+          "text": "The Enchiridion is a handbook for beginners, and its second chapter shows it. The student is told to \"Take away then aversion from all things which are not in our power, and transfer it to the things contrary to nature which are in our power.\" Then: \"But destroy desire completely for the present.\" The reason given is that \"of the things in our power, and which it would be good to desire, nothing yet is before you.\" The dichotomy here is a training regime for someone who does not yet know what is good, not a finished doctrine. Chapter 19 states the payoff in one line: \"You can be invincible, if you enter into no contest in which it is not in your power to conquer.\"",
+          "cites": [
+            "4d0b3b76-2a4b-4517-85bf-c78141a6e551",
+            "7b0c7d74-e6ba-4595-adcb-1c2b93dc5b01"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Seminar Background II: Assent as the Hinge",
+      "paragraphs": [
+        {
+          "text": "When Epictetus sets out to prove that the will is free, he starts with assent. In Discourses 1.17 an imagined diviner reads the omen: \"you have a will free by nature from hindrance and compulsion.\" Then the proof begins: \"I will show you this first in the matter of assent. Can any man hinder you from assenting to the truth? No man can. Can any man compel you to receive what is false? No man can.\" The conclusion: \"You see that in this matter you have the faculty of the will free from hindrance, free from compulsion, unimpeded.\"",
+          "cites": [
+            "26fd6cad-02bc-4286-87b2-56f750ca2e87"
+          ]
+        },
+        {
+          "text": "Set this beside the last session. Cicero's Zeno made assent \"placed in ourselves and voluntary.\" Yet Epictetus also says we cannot believe at will: \"Imagine (persuade yourself), if you can, that it is now night. It is not possible.\" Both claims can hold, but only if freedom means freedom from outside compulsion rather than the power to believe anything at all. In 1.17 the freedom is that no other person can make us assent; in 1.28 the limit is that what plainly appears true or false moves us. Whether that is enough freedom to bear the weight of the dichotomy is the seminar's first question.",
+          "cites": [
+            "862c6685-81ae-411d-bb06-e646d001db5d",
+            "dfecb012-a5f9-4b35-a128-1b8216ae761a",
+            "26fd6cad-02bc-4286-87b2-56f750ca2e87"
+          ]
+        },
+        {
+          "text": "The most quoted line of the Enchiridion is a claim about assent: \"Men are disturbed not by the things which happen, but by the opinions about the things.\" Its example is death, which is not terrible, \"for if it were, it would have seemed so to Socrates; for the opinion about death, that it is terrible, is the terrible thing.\" Marcus Aurelius says the same in the second person: \"If thou art pained by any external thing, it is not this thing that disturbs thee, but thy own judgment about it. And it is in thy power to wipe out this judgment now.\" And more briefly: \"Take away thy opinion, and then there is taken away the complaint.\"",
+          "cites": [
+            "d55a3201-ab5b-4bd8-9c04-aa71b3dac66b",
+            "d77df768-dd60-4e1c-b174-0619db425fbd",
+            "05070319-48e7-47a2-a7e8-4dc8b5add57a"
+          ]
+        },
+        {
+          "text": "It helps to compare translations here, because the whole claim rests on one word. Long writes that men are disturbed \"by the opinions about the things.\" Higginson, whose version the corpus also holds, gives the line as \"Men are disturbed not by things, but by the views which they take of things.\" Both English words point to the same Stoic idea: a judgment we have assented to, not a mere passing impression. The difference matters for the seminar. An impression arrives unbidden; an opinion is something we have signed. Only the second falls on the in-our-power side of Ench. 1, which is why the exercise of saying \"You are an appearance\" comes before any verdict.",
+          "cites": [
+            "d55a3201-ab5b-4bd8-9c04-aa71b3dac66b",
+            "f5d69a23-2d5e-4bd7-9206-b3b480564f32",
+            "e4d670f7-3eb1-4233-a37e-e48369c23cd2"
+          ]
+        },
+        {
+          "text": "Marcus's short entry in Book 4 lays the chain out in steps. First the opinion goes, then the complaint that one has been harmed, and with it the harm. Read with the last session in mind, this is a claim about which link in a causal series is assent. The external event is not in our power; the judgment that it is bad is; and the felt injury follows from the judgment, not from the event. Epictetus's death example makes the same move: \"the opinion about death, that it is terrible, is the terrible thing.\" An objector will say that pain is not an opinion. The Stoic answer, which the seminar can test, is that pain is real but its being bad for me is a further judgment.",
+          "cites": [
+            "05070319-48e7-47a2-a7e8-4dc8b5add57a",
+            "d55a3201-ab5b-4bd8-9c04-aa71b3dac66b"
+          ]
+        },
+        {
+          "text": "Marcus also gives the most compact statement of how epistemology and ethics meet. A rational nature does well, he writes, \"when in its thoughts it assents to nothing false or uncertain, and when it directs its movements to social acts only, and when it confines its desires and aversions to the things which are in its power.\" The first clause is the sage's freedom from precipitancy. The last is the dichotomy. Marcus puts them in one sentence as parts of one good condition, which is the course's thesis in his words.",
+          "cites": [
+            "4c461fd7-2ad6-4af4-bcb7-7ff5df603cb6",
+            "a8d4fb15-aace-473a-b02c-ed1f8385a33e"
+          ]
+        },
+        {
+          "text": "The Academic challenge from the last session returns here with a twist. Arcesilas held that \"it was possible for man never to form opinions: and that for a wise man it was not only possible, but indispensable.\" If nothing can be grasped, can anyone use appearances rightly? Zeller reports that Arcesilaus had an answer: \"No firm conviction is, as he maintained, necessary for a decision of the will,\" and \"In order to act sensibly we need no knowledge; for this purpose probability is quite enough.\" A sceptic, then, might keep the dichotomy and drop the theory of knowledge. Whether Epictetus's version survives that trade is open for the seminar.",
+          "cites": [
+            "8b29936f-f4b7-4529-a72d-d1e409d73004",
+            "eac44f2d-db6c-40d6-bdfc-f810d28bcf37"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Seminar Background III: The Freedom of the Sage",
+      "paragraphs": [
+        {
+          "text": "Epictetus opens his discourse on freedom with a definition: \"He is free who lives as he wishes to live,\" one \"who is neither subject to compulsion nor to hindrance, nor to force.\" He then argues that no one wishes to live in error: \"Who then chooses to live in error? No man.\" Since the bad live in error, they do not live as they wish, and so \"Not one then of the bad lives as he wishes; nor is he then free.\" The argument depends on a particular account of what we wish for, namely what is truly good for us, not what we happen to want at the moment.",
+          "cites": [
+            "89af926d-92e7-41b9-9eac-0d7ff9ff1419"
+          ]
+        },
+        {
+          "text": "Cicero's Paradoxes press the same thesis in public language. The heading of the fifth reads \"That the wise man alone is free, and that every fool is a slave,\" and the argument begins with a question aimed at the Roman general: \"But how or over what free man will he exercise control who can not command his own passions?\" Freedom, on this view, is self-command, and self-command is a matter of having one's judgments in order.",
+          "cites": [
+            "16e9d4c5-8f8c-4e8d-9f77-82d6435567a0"
+          ]
+        },
+        {
+          "text": "Cicero's programme for the would-be free man is a list of masteries: \"Let him in the first place bridle his lusts, let him despise pleasures, let him subdue anger, let him get the better of avarice.\" Every item on that list is a desire or an aversion, the very things Ench. 1 puts in our power. Set beside Ench. 19, \"You can be invincible, if you enter into no contest in which it is not in your power to conquer,\" the two texts make one argument from different sides. Cicero says the slave is whoever is ruled by passion; Epictetus says the free man is whoever stakes nothing on what he cannot control. Whether the second follows from the first is a fair question for the seminar.",
+          "cites": [
+            "16e9d4c5-8f8c-4e8d-9f77-82d6435567a0",
+            "7b0c7d74-e6ba-4595-adcb-1c2b93dc5b01"
+          ]
+        },
+        {
+          "text": "Here is the puzzle. Diogenes reports that knowledge is a state \"which in reception of presentations cannot be shaken by argument.\" The sage cannot be argued out of what he knows. Epictetus describes the rational soul as moved \"just like a pair of scales, and then it must incline, whether it chooses or not.\" If the sage's assent always inclines one way, in what sense is it free? The person making progress, by contrast, can still be talked into error, which looks like more room for choice.",
+          "cites": [
+            "a8d4fb15-aace-473a-b02c-ed1f8385a33e",
+            "6c74e73c-4d59-4c2c-b56c-e9c425481315"
+          ]
+        },
+        {
+          "text": "One Stoic answer, which I offer as a reading rather than a report, is that freedom for Epictetus was never the power to choose either way. It is freedom from compulsion, and in 1.17 the test is whether anyone can \"compel you to receive what is false.\" The sage is the one person whom no argument, threat or pleasure can make assent to what is false, so he is the freest. A mathematician who cannot be brought to believe that two and two make five is not less free for that. The objection worth bringing is that this makes freedom and correctness the same thing, so that the word freedom does no work of its own.",
+          "cites": [
+            "26fd6cad-02bc-4286-87b2-56f750ca2e87"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Seminar Background IV: Living in the Gap",
+      "paragraphs": [
+        {
+          "text": "The Enchiridion marks three stages of progress by how a person handles misfortune. \"It is the act of an ill-instructed man to blame others for his own bad condition; it is the act of one who has begun to be instructed, to lay the blame on himself; and of one whose instruction is completed, neither to blame another, nor himself.\" The middle stage is where most students of Stoicism live. It is honest but still troubled, since self-blame is still a reaction to something treated as bad.",
+          "cites": [
+            "d55a3201-ab5b-4bd8-9c04-aa71b3dac66b"
+          ]
+        },
+        {
+          "text": "Seneca's version is starker. However far one has come, \"though he who makes progress is still numbered with the fools, yet he is separated from them by a long interval.\" His first class of those making progress \"have already arrived at a point from which there is no slipping back, but they are not yet aware of the fact.\" The gap between knowing and living may close without the person noticing, which is a strange kind of comfort.",
+          "cites": [
+            "5adc4c0e-17c2-482e-a3dc-d356892c4ecb",
+            "b9591360-b24d-4a82-bc36-1a0e1d326365"
+          ]
+        },
+        {
+          "text": "Marcus Aurelius's notes to himself are the best surviving record of life in that gap. Book 5 opens with a man arguing himself out of bed: \"In the morning when thou risest unwillingly, let this thought be present,\" and the thought is \"I am rising to the work of a human being.\" A few entries later he tells himself what to do after failure: \"Be not disgusted, nor discouraged, nor dissatisfied, if thou dost not succeed in doing everything according to right principles, but when thou hast failed, return back again.\" In these passages he writes as someone still practising, not as a sage.",
+          "cites": [
+            "5ad3e2b0-c5b7-4dc7-96a9-31a5e36a460f",
+            "d4861da6-c46d-43be-9dba-6b8b67017ff2"
+          ]
+        },
+        {
+          "text": "The same entry in Marcus sets a modest standard for the meantime: \"be content if the greater part of what thou doest is consistent with man's nature, and love this to which thou returnest.\" That fits the regime of Ench. 2, where the beginner is told to \"destroy desire completely for the present\" because the true goods are not yet in view. Read together, the two passages describe a discipline for the person making progress rather than a portrait of the sage. They also answer a common complaint, that the dichotomy demands perfection. On these texts, what it demands is return: noticing the mistaken assent and going back to the rule.",
+          "cites": [
+            "d4861da6-c46d-43be-9dba-6b8b67017ff2",
+            "4d0b3b76-2a4b-4517-85bf-c78141a6e551"
+          ]
+        },
+        {
+          "text": "The question for the last prompt is what the gap is made of. One answer, using last session's terms, is that the person making progress has many true comprehensions but no knowledge, so each true belief can still be shaken. Another is that Marcus knows the theory perfectly well and fails to apply it, which would be closer to weakness of will, a condition the Stoics mostly denied, as Epictetus's treatment of Medea suggests. Which reading fits the Meditations better is for you to argue. Both readings are mine, offered as starting points.",
+          "cites": [
+            "d4861da6-c46d-43be-9dba-6b8b67017ff2",
+            "dfecb012-a5f9-4b35-a128-1b8216ae761a",
+            "5adc4c0e-17c2-482e-a3dc-d356892c4ecb"
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "e4d670f7-3eb1-4233-a37e-e48369c23cd2",
+      "author": "Epictetus",
+      "work": "Enchiridion",
+      "locator": "1",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "862c6685-81ae-411d-bb06-e646d001db5d",
+      "author": "Cicero",
+      "work": "Academica",
+      "locator": "1.40–1.42",
+      "translator": "C.D. Yonge",
+      "text_type": "primary"
+    },
+    {
+      "id": "aee6a314-b33b-4adb-97eb-97a31706210d",
+      "author": "Epictetus",
+      "work": "Discourses",
+      "locator": "1.1",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "89af926d-92e7-41b9-9eac-0d7ff9ff1419",
+      "author": "Epictetus",
+      "work": "Discourses",
+      "locator": "3.26 and 4.1",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "16e9d4c5-8f8c-4e8d-9f77-82d6435567a0",
+      "author": "Cicero",
+      "work": "Paradoxa Stoicorum",
+      "locator": "Paradox 5",
+      "translator": "Cyrus R. Edmonds",
+      "text_type": "primary"
+    },
+    {
+      "id": "d55a3201-ab5b-4bd8-9c04-aa71b3dac66b",
+      "author": "Epictetus",
+      "work": "Enchiridion",
+      "locator": "5",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "f5d69a23-2d5e-4bd7-9206-b3b480564f32",
+      "author": "Epictetus",
+      "work": "Enchiridion",
+      "locator": "5",
+      "translator": "Thomas Wentworth Higginson",
+      "text_type": "primary"
+    },
+    {
+      "id": "9f076474-c4cc-4e88-a664-4eca6c9fccd3",
+      "author": "Epictetus",
+      "work": "Discourses",
+      "locator": "1.1",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "4d0b3b76-2a4b-4517-85bf-c78141a6e551",
+      "author": "Epictetus",
+      "work": "Enchiridion",
+      "locator": "2",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "7b0c7d74-e6ba-4595-adcb-1c2b93dc5b01",
+      "author": "Epictetus",
+      "work": "Enchiridion",
+      "locator": "19",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "26fd6cad-02bc-4286-87b2-56f750ca2e87",
+      "author": "Epictetus",
+      "work": "Discourses",
+      "locator": "1.17",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "dfecb012-a5f9-4b35-a128-1b8216ae761a",
+      "author": "Epictetus",
+      "work": "Discourses",
+      "locator": "1.28",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "d77df768-dd60-4e1c-b174-0619db425fbd",
+      "author": "Marcus Aurelius",
+      "work": "Meditations",
+      "locator": "8.47",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "05070319-48e7-47a2-a7e8-4dc8b5add57a",
+      "author": "Marcus Aurelius",
+      "work": "Meditations",
+      "locator": "4.7",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "4c461fd7-2ad6-4af4-bcb7-7ff5df603cb6",
+      "author": "Marcus Aurelius",
+      "work": "Meditations",
+      "locator": "8.7",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "a8d4fb15-aace-473a-b02c-ed1f8385a33e",
+      "author": "Diogenes Laërtius",
+      "work": "Lives of Eminent Philosophers, Book VII",
+      "locator": "7.46–7.48",
+      "translator": "R.D. Hicks",
+      "text_type": "primary"
+    },
+    {
+      "id": "8b29936f-f4b7-4529-a72d-d1e409d73004",
+      "author": "Cicero",
+      "work": "Academica",
+      "locator": "2.76–2.78",
+      "translator": "C.D. Yonge",
+      "text_type": "primary"
+    },
+    {
+      "id": "eac44f2d-db6c-40d6-bdfc-f810d28bcf37",
+      "author": "Eduard Zeller",
+      "work": "The Stoics, Epicureans and Sceptics",
+      "locator": null,
+      "translator": "Oswald J. Reichel",
+      "text_type": "scholarship"
+    },
+    {
+      "id": "6c74e73c-4d59-4c2c-b56c-e9c425481315",
+      "author": "Epictetus",
+      "work": "Discourses",
+      "locator": "2.26",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "5adc4c0e-17c2-482e-a3dc-d356892c4ecb",
+      "author": "Seneca",
+      "work": "Letters",
+      "locator": "75.6–75.9",
+      "translator": "Richard Mott Gummere",
+      "text_type": "primary"
+    },
+    {
+      "id": "b9591360-b24d-4a82-bc36-1a0e1d326365",
+      "author": "Seneca",
+      "work": "Letters",
+      "locator": "75.9–75.13",
+      "translator": "Richard Mott Gummere",
+      "text_type": "primary"
+    },
+    {
+      "id": "5ad3e2b0-c5b7-4dc7-96a9-31a5e36a460f",
+      "author": "Marcus Aurelius",
+      "work": "Meditations",
+      "locator": "5.1",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "d4861da6-c46d-43be-9dba-6b8b67017ff2",
+      "author": "Marcus Aurelius",
+      "work": "Meditations",
+      "locator": "5.9",
+      "translator": "George Long",
+      "text_type": "primary"
+    }
+  ],
+  "passages": {
+    "e4d670f7-3eb1-4233-a37e-e48369c23cd2": "OF things some are in our power, and others are not. In our power are opinion ... movement towards a thing ... desire, aversion ... and in a word, whatever are our own acts: not in our power are the body, property, reputation, offices (magisterial power), and in a word, whatever are not our own acts. And the things in our power are by nature free, not subject to restraint nor hindrance: but the things not in our power are weak, slavish, subject to restraint, in the power of others. ... but if you think that only which is your own to be your own, and if you think that what is another’s, as it really is, belongs to another, no man will ever compel you, no man will hinder you ... Straightway then practise saying to every harsh appearance, You are an appearance, and in no manner what you appear to be. Then examine it by the rules which you possess, and by this first and chiefly, whether it relates to the things which are in our power or to things which are not in our power",
+    "862c6685-81ae-411d-bb06-e646d001db5d": "he adds the assent of the mind, which he considers to be placed in ourselves and voluntary.",
+    "aee6a314-b33b-4adb-97eb-97a31706210d": "this is the only faculty that we have received which examines itself, what it is, and what power it has, and what is the value of this gift, and examines all other faculties ... As then it was fit to be so, that which is best of all and supreme over all is the only thing which the gods have placed in our power, the right use of appearances; but all other things they have not placed in our power.",
+    "89af926d-92e7-41b9-9eac-0d7ff9ff1419": "and you will know that thus only are men made free. ... He is free who lives as he wishes to live ... who is neither subject to compulsion nor to hindrance, nor to force ... Who then chooses to live in error? No man. ... Not one then of the bad lives as he wishes; nor is he then free.",
+    "16e9d4c5-8f8c-4e8d-9f77-82d6435567a0": "SECTION 5. THAT THE WISE MAN ALONE IS FREE, AND THAT EVERY FOOL IS A SLAVE. ... But how or over what free man will he exercise control who can not command his own passions? Let him in the first place bridle his lusts, let him despise pleasures, let him subdue anger, let him get the better of avarice",
+    "d55a3201-ab5b-4bd8-9c04-aa71b3dac66b": "Men are disturbed not by the things which happen, but by the opinions about the things: for example, death is nothing terrible, for if it were, it would have seemed so to Socrates; for the opinion about death, that it is terrible, is the terrible thing. ... It is the act of an ill-instructed man to blame others for his own bad condition; it is the act of one who has begun to be instructed, to lay the blame on himself; and of one whose instruction is completed, neither to blame another, nor himself.",
+    "f5d69a23-2d5e-4bd7-9206-b3b480564f32": "Men are disturbed not by things, but by the views which they take of things.",
+    "9f076474-c4cc-4e88-a664-4eca6c9fccd3": "this body is not yours, but it is clay finely tempered. And since I was not able to do for you what I have mentioned, I have given you a small portion of us, this faculty of pursuing an object and avoiding it, and the faculty of desire and aversion, and, in a word, the faculty of using the appearances of things ... We must make the best use that we can of the things which are in our power, and use the rest according to their nature.",
+    "4d0b3b76-2a4b-4517-85bf-c78141a6e551": "Take away then aversion from all things which are not in our power, and transfer it to the things contrary to nature which are in our power. But destroy desire completely for the present. For if you desire anything which is not in our power, you must be unfortunate: but of the things in our power, and which it would be good to desire, nothing yet is before you.",
+    "7b0c7d74-e6ba-4595-adcb-1c2b93dc5b01": "You can be invincible, if you enter into no contest in which it is not in your power to conquer.",
+    "26fd6cad-02bc-4286-87b2-56f750ca2e87": "Man, he says, you have a will free by nature from hindrance and compulsion; this is written here in the viscera. I will show you this first in the matter of assent. Can any man hinder you from assenting to the truth? No man can. Can any man compel you to receive what is false? No man can. You see that in this matter you have the faculty of the will free from hindrance, free from compulsion, unimpeded.",
+    "dfecb012-a5f9-4b35-a128-1b8216ae761a": "Imagine (persuade yourself), if you can, that it is now night. It is not possible. ... When then any man assents to that which is false, be assured that he did not intend to assent to it as false",
+    "d77df768-dd60-4e1c-b174-0619db425fbd": "If thou art pained by any external thing, it is not this thing that disturbs thee, but thy own judgment about it. And it is in thy power to wipe out this judgment now.",
+    "05070319-48e7-47a2-a7e8-4dc8b5add57a": "Take away thy opinion, and then there is taken away the complaint, \"I have been harmed.\" Take away the complaint, \"I have been harmed,\" and the harm is taken away.",
+    "4c461fd7-2ad6-4af4-bcb7-7ff5df603cb6": "Every nature is contented with itself when it goes on its way well; and a rational nature goes on its way well when in its thoughts it assents to nothing false or uncertain, and when it directs its movements to social acts only, and when it confines its desires and aversions to the things which are in its power, and when it is satisfied with everything that is assigned to it by the common nature.",
+    "a8d4fb15-aace-473a-b02c-ed1f8385a33e": "Knowledge itself they define either as unerring apprehension or as a habit or state which in reception of presentations cannot be shaken by argument.",
+    "8b29936f-f4b7-4529-a72d-d1e409d73004": "No one, I say, of preceding philosophers had said positively, no one had even hinted that it was possible for man never to form opinions: and that for a wise man it was not only possible, but indispensable.",
+    "eac44f2d-db6c-40d6-bdfc-f810d28bcf37": "No firm conviction is, as he maintained, necessary for a decision of the will; for an action to come about a perception influences the will immediately, leaving the question as to its truth entirely out of sight. In order to act sensibly we need no knowledge; for this purpose probability is quite enough",
+    "6c74e73c-4d59-4c2c-b56c-e9c425481315": "For Socrates knew by what the rational soul is moved, just like a pair of scales, and then it must incline, whether it chooses or not. Show the rational governing faculty a contradiction, and it will withdraw from it",
+    "5adc4c0e-17c2-482e-a3dc-d356892c4ecb": "For though he who makes progress is still numbered with the fools, yet he is separated from them by a long interval.",
+    "b9591360-b24d-4a82-bc36-1a0e1d326365": "They have already arrived at a point from which there is no slipping back, but they are not yet aware of the fact",
+    "5ad3e2b0-c5b7-4dc7-96a9-31a5e36a460f": "In the morning when thou risest unwillingly, let this thought be present ... I am rising to the work of a human being. Why then am I dissatisfied if I am going to do the things for which I exist and for which I was brought into the world?",
+    "d4861da6-c46d-43be-9dba-6b8b67017ff2": "Be not disgusted, nor discouraged, nor dissatisfied, if thou dost not succeed in doing everything according to right principles, but when thou hast failed, return back again, and be content if the greater part of what thou doest is consistent with man's nature, and love this to which thou returnest"
+  }
+}
