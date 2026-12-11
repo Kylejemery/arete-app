@@ -1,0 +1,355 @@
+{
+  "course": "phil-704",
+  "session_id": 1,
+  "title": "Claim Yourself: The Correspondence Begins",
+  "generated_at": "2026-12-11T16:01:46.261Z",
+  "model": "claude",
+  "models_used": [
+    "claude"
+  ],
+  "effort": null,
+  "method": "Written in a Claude thread from rag_corpus searches, no API run. Every quotation was checked against the stored passage by SQL.",
+  "sql_checked_at": "2026-12-11: 67 quotations and 15 cited passages checked against rag_corpus, 0 failed",
+  "status": "accepted",
+  "problems": [],
+  "stats": {
+    "briefingWords": 354,
+    "sessionWords": 2541,
+    "parts": 4,
+    "distinctCites": 15
+  },
+  "usage": {},
+  "cost_usd": 0,
+  "briefing": [
+    {
+      "text": "The Letters to Lucilius open with an order: set yourself free for your own sake. The Latin is two words and a pronoun, vindica te tibi, and Gummere renders it as a call to \"gather and save your time, which till lately has been forced from you, or filched away, or has merely slipped from your hands.\" The writer is Seneca in his last years: rich past counting, retired from Nero's court, and aware that the retirement could be ended by a message. The reader is Lucilius, a working official with a busy calendar. The course you are starting is a reading of one man's direction of another, conducted by post, with you reading over Lucilius's shoulder.",
+      "cites": [
+        "9622a69e-ea3f-438a-8d79-b24c0974a9ec",
+        "d121b070-c349-4829-98a6-dec39d547f55"
+      ]
+    },
+    {
+      "text": "The first letter's subject is time, and its central claim is a reversal of Roman common sense. \"Nothing, Lucilius, is ours, except time.\" Property can be recovered, loans can be repaid, and yet \"time is the one loan which even a grateful recipient cannot repay.\" People guard the replaceable things and give away the irreplaceable one. Before the course asks you to want rightly, it asks you to see how much of your life is already being spent without any decision on your part.",
+      "cites": [
+        "9622a69e-ea3f-438a-8d79-b24c0974a9ec"
+      ]
+    },
+    {
+      "text": "The next four letters build the method. The second prescribes a diet of reading: a few authors, one thought a day to digest. The third separates the word \"friend\" from the casual courtesy that cheapens it. The fourth starts the theme that will run through the whole course, the fear of death. The fifth warns against wearing philosophy as a costume. Each early letter also ends with a gift, a sentence borrowed from some writer, often Epicurus, for Lucilius to carry through the day.",
+      "cites": [
+        "18f61129-b494-4352-950a-c0047d5d102b",
+        "8b35602f-817e-4f53-976a-1f699d21b8dd",
+        "54075574-7494-4dfc-8872-70d8f3f6466f",
+        "dd3bd442-6e0c-48c6-9799-4a19263e3673"
+      ]
+    },
+    {
+      "text": "Read the letters as letters. Davidson calls them \"practically lectures of the moral philosopher,\" and Arnold explains why the Stoics thought such teaching needed a person on each end: precepts \"presuppose some relationship between teacher and hearer.\" Come to the seminar with one hour from last week that you cannot account for, and one sentence from these five letters you would choose as your own gift for the day.",
+      "cites": [
+        "8adfa6b0-0ed9-40fb-a6ec-2f266a1a2253",
+        "d1549103-1c24-4904-abe0-8bdd32cce6dd"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "title": "Set Yourself Free: Time as the Only Possession",
+      "paragraphs": [
+        {
+          "text": "The first letter is short, and it begins as if a conversation were already under way. \"Continue to act thus, my dear Lucilius,\" Seneca writes, as though Lucilius had already started to reclaim his days and needed only encouragement. Then comes the audit. Time is lost in three ways: it is \"forced from you, or filched away, or has merely slipped from your hands.\" The first is the demand of others, the second is theft you never notice, and the third has no culprit at all. That third loss is the one Seneca singles out: \"The most disgraceful kind of loss, however, is that due to carelessness.\"",
+          "cites": [
+            "9622a69e-ea3f-438a-8d79-b24c0974a9ec"
+          ]
+        },
+        {
+          "text": "He then adds a sentence that sounds like arithmetic and works like an accusation. \"The largest portion of our life passes while we are doing ill, a goodly share while we are doing nothing, and the whole while we are doing that which is not to the purpose.\" The three categories nest. Doing ill is the obvious failure. Doing nothing is the comfortable one. But doing what is not to the purpose takes in everything, because a busy, decent, productive day can still be a day spent on nothing that matters. Seneca is writing to an official who works hard, and the letter's first target is not idleness. It is busyness without direction.",
+          "cites": [
+            "9622a69e-ea3f-438a-8d79-b24c0974a9ec"
+          ]
+        },
+        {
+          "text": "The second step moves death from the future into the past. \"For we are mistaken when we look forward to death; the major portion of death has already passed. Whatever years lie behind us are in death's hands.\" Death is usually imagined as an event at the end of the road. Seneca treats it as a process that has been collecting your years since you were born. The person who \"understands that he is dying daily\" stops imagining that time is something held in reserve. The practical conclusion follows at once: \"hold every hour in your grasp. Lay hold of to-day's task, and you will not need to depend so much upon to-morrow's. While we are postponing, life speeds by.\"",
+          "cites": [
+            "9622a69e-ea3f-438a-8d79-b24c0974a9ec"
+          ]
+        },
+        {
+          "text": "Then the claim that gives the letter its fame. \"Nothing, Lucilius, is ours, except time. We were entrusted by nature with the ownership of this single thing, so fleeting and slippery that anyone who will can oust us from possession.\" The language is legal and financial: ownership, possession, a loan, a reckoning. Seneca was one of the great financiers of his age, and he writes about hours as a lender writes about capital. The irony is that people keep strict books on cheap and replaceable things and charge them in the reckoning, yet they never count themselves in debt when someone has given them an hour. And the debt cannot be settled even by those who wish to: \"time is the one loan which even a grateful recipient cannot repay.\"",
+          "cites": [
+            "9622a69e-ea3f-438a-8d79-b24c0974a9ec"
+          ]
+        },
+        {
+          "text": "The letter closes with a confession that keeps it honest. Seneca does not claim to have solved the problem he describes. \"I cannot boast that I waste nothing, but I can at least tell you what I am wasting, and the cause and manner of the loss.\" This is the posture of the whole correspondence. The teacher is a fellow patient who keeps careful accounts. And he ends with a proverb about thrift: \"it is too late to spare when you reach the dregs of the cask.\" The time to save is now, while there is still something in the barrel.",
+          "cites": [
+            "9622a69e-ea3f-438a-8d79-b24c0974a9ec",
+            "5e909dad-610b-4b6a-83da-eabdd0baa59a"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "The Form: Philosophy by Letter",
+      "paragraphs": [
+        {
+          "text": "Why should philosophy come in letters at all? The answer lies in what Seneca thinks philosophy is for. It is not a body of doctrine to be broadcast. It is the direction of a particular mind through a particular week. Arnold states the Stoic view: \"theory and precept must go hand in hand,\" and \"moral principles have no strength apart from their daily application.\" Because precepts fit particular people and circumstances, \"they presuppose some relationship between teacher and hearer.\" A letter supplies that relationship. It is addressed, it arrives in the middle of a life, and it can speak to the weakness Lucilius confessed last time.",
+          "cites": [
+            "d1549103-1c24-4904-abe0-8bdd32cce6dd"
+          ]
+        },
+        {
+          "text": "Scholars have not always liked the result. Davidson admits the letters are \"full of sage counsel clothed in graceful language,\" but also finds in them \"a tendency to prolixity, and a proneness on the part of the moralist to become the moralizer.\" He adds that \"Seneca was distinctly averse to system-building\" and that \"even in Ethics, he is more of the preacher than of the philosopher.\" The charge deserves to be taken seriously in this course. But notice the reason Davidson himself gives: Seneca \"had to address himself to specific points as opportunity required.\" The lack of system is a consequence of the form. A doctor writing to one patient does not send a textbook.",
+          "cites": [
+            "8adfa6b0-0ed9-40fb-a6ec-2f266a1a2253",
+            "0d3fc497-2de9-4086-b008-38b5c67920f9"
+          ]
+        },
+        {
+          "text": "The second letter turns the form into a method of reading. Lucilius is praised for staying in one place, since \"such restlessness is the sign of a disordered spirit,\" and \"the primary indication, to my thinking, of a well-ordered mind is a man's ability to remain in one place and linger in his own company.\" The same rule applies to books. \"You must linger among a limited number of master-thinkers, and digest their works.\" The reason is given in a sentence of three words: \"Everywhere means nowhere.\" The traveller who is always moving \"ends by having many acquaintances, but no friends,\" and the reader who samples every author ends the same way.",
+          "cites": [
+            "5e909dad-610b-4b6a-83da-eabdd0baa59a"
+          ]
+        },
+        {
+          "text": "Seneca piles up images from medicine and gardening to make the point stick. \"No wound will heal when one salve is tried after another; a plant which is often moved can never grow strong.\" The prescription is a daily dose: \"Each day acquire something that will fortify you against poverty, against death, indeed against other misfortunes as well; and after you have run over many thoughts, select one to be thoroughly digested that day.\" The letters themselves follow this rule. Each takes up one theme, runs a few pages, and leaves one sentence in the reader's hand.",
+          "cites": [
+            "18f61129-b494-4352-950a-c0047d5d102b"
+          ]
+        },
+        {
+          "text": "That sentence is the letters' signature gift, and the source is often scandalous. \"The thought for to-day is one which I discovered in Epicurus; for I am wont to cross over even into the enemy's camp,\" he writes, and he goes there \"not as a deserter, but as a scout.\" The gift in the second letter is Epicurus's \"Contented poverty is an honourable estate,\" and Seneca immediately sharpens it: \"It is not the man who has too little, but the man who craves more, that is poor.\" Hicks remarks that the surviving letters and treatises let us see how Stoicism was \"preached under the Roman empire.\" Preaching that borrows its texts from a rival school is a sign that Seneca cares more about what works than about whose name is on it.",
+          "cites": [
+            "18f61129-b494-4352-950a-c0047d5d102b",
+            "c5fd4375-9268-458f-aeff-c47a2b17f5ce"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Judge First, Then Trust: Friendship in the Third Letter",
+      "paragraphs": [
+        {
+          "text": "The third letter begins with a small slip in Lucilius's own writing. He sent a letter through a man he called a friend, and in the next sentence he warned Seneca not to speak freely with him. Seneca catches the contradiction: Lucilius has \"in the same letter affirmed and denied that he is your friend.\" If the word is being used loosely, the way one greets acquaintances, so be it. \"But if you consider any man a friend whom you do not trust as you trust yourself, you are mightily mistaken and you do not sufficiently understand what true friendship means.\"",
+          "cites": [
+            "8b35602f-817e-4f53-976a-1f699d21b8dd"
+          ]
+        },
+        {
+          "text": "The rule Seneca gives is about order. \"When friendship is settled, you must trust; before friendship is formed, you must pass judgment.\" Most people reverse the sequence: they grant intimacy quickly and then keep a permanent reserve, judging the friend after the fact. Seneca asks for the opposite. \"Ponder for a long time whether you shall admit a given person to your friendship; but when you have decided to admit him, welcome him with all your heart and soul. Speak as boldly with him as with yourself.\" Friendship here is a decision made by judgment, and then honoured, not a mood that comes and goes.",
+          "cites": [
+            "8b35602f-817e-4f53-976a-1f699d21b8dd"
+          ]
+        },
+        {
+          "text": "The letter also makes a psychological claim that runs against caution. \"Regard him as loyal, and you will make him loyal.\" Suspicion is not neutral. \"Some, for example, fearing to be deceived, have taught men to deceive; by their suspicions they have given their friend the right to do wrong.\" Trust shapes the person trusted. This is why the long judgment beforehand matters: once you have chosen well, your confidence helps the friend become what you took him to be. The letter ends with a question that defines the ideal: \"Why should I not regard myself as alone when in his company?\"",
+          "cites": [
+            "8b35602f-817e-4f53-976a-1f699d21b8dd",
+            "e2715d70-7886-4795-82f3-12070089f1eb"
+          ]
+        },
+        {
+          "text": "The friendship letter belongs at the start of the correspondence for a reason. Seneca and Lucilius are building exactly this kind of relationship on the page. The teacher speaks boldly, admits his own waste, and expects to be read in good faith. When the course reaches the sixth letter next week, Seneca will describe \"the true friendship which hope and fear and self-interest cannot sever.\" Read the third letter as the rule that friendship will keep.",
+          "cites": [
+            "8b35602f-817e-4f53-976a-1f699d21b8dd",
+            "0319357a-0db8-4e7e-a2d2-b9abf077089f"
+          ]
+        },
+        {
+          "text": "There is a demand in this letter that is easy to miss. Seneca does not say that a good person trusts everyone, or that a careful person trusts no one. He asks for two different capacities at two different times: a slow and severe judgment before the bond, and an open and complete confidence after it. Most of us have one capacity and not the other. The anxious person keeps judging long after the friendship is formed, and so never gives the trust that would make the friend loyal. The easy person never judges at all, and so is surprised by every betrayal. The letter asks Lucilius to become someone who can do both, and the rest of the correspondence is Seneca's attempt to be that kind of friend to him. Ask yourself, before the seminar, which of the two capacities you lack.",
+          "cites": [
+            "8b35602f-817e-4f53-976a-1f699d21b8dd"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Fear, Costume, and the Present: The Fourth and Fifth Letters",
+      "paragraphs": [
+        {
+          "text": "The fourth letter opens the theme that will occupy the whole course: the fear of death. Seneca starts by insulting adult fear. What stays with us after the toga of manhood is not boyhood but something worse, boyishness, because we keep the follies of childhood and add the authority of age. And then: \"Boys fear trifles, children fear shadows, we fear both.\" The argument against the fear is compressed into two sentences that will return in later letters. \"No evil is great which is the last evil of all. Death arrives; it would be a thing to dread, if it could remain with you. But death must either not come at all, or else must come and pass away.\"",
+          "cites": [
+            "e2715d70-7886-4795-82f3-12070089f1eb"
+          ]
+        },
+        {
+          "text": "The letter then names the condition of most lives. \"Most men ebb and flow in wretchedness between the fear of death and the hardships of life; they are unwilling to live, and yet they do not know how to die.\" The image Seneca uses is of people swept down a river, who \"clutch and cling to briars and sharp rocks.\" The remedy is a daily rehearsal: \"Rehearse this thought every day, that you may be able to depart from life contentedly.\" He also states a rule that links fear to possession: \"No good thing renders its possessor happy, unless his mind is reconciled to the possibility of loss.\" And he ends with a sentence that turns the threat around: \"he is lord of your life that scorns his own.\"",
+          "cites": [
+            "54075574-7494-4dfc-8872-70d8f3f6466f"
+          ]
+        },
+        {
+          "text": "The fourth letter also answers the most common objection to all this: that it is easy to scorn death in a study and impossible in a crisis. Seneca's reply is to point at how little it takes for ordinary people to throw life away. One man hangs himself at his mistress's door; another leaps from a roof to escape a bad-tempered master. \"Do you not suppose that virtue will be as efficacious as excessive fear?\" If panic can overcome the love of life, reason can too. And to the man who dreads capture and being led away by a conqueror, Seneca gives an answer that removes the threat by showing it was always there: \"Take my word for it: since the day you were born you are being led thither.\" The fear assumes that death is a new danger. The letter treats it as the old condition, finally noticed.",
+          "cites": [
+            "54075574-7494-4dfc-8872-70d8f3f6466f",
+            "487fa871-dbd1-42bc-8199-ba65234fe1e7"
+          ]
+        },
+        {
+          "text": "The gift at the end of the fourth letter is again from Epicurus: \"Poverty brought into conformity with the law of nature, is great wealth.\" Nature's demands are modest, merely \"to avert hunger, thirst, and cold.\" What drives people across seas and into camps is something else. \"It is the superfluous things for which men sweat.\" The connection to the fear of death is direct. The less you need, the less there is for fortune or a tyrant to take, and the less hold the threat of loss has over you. \"He who has made a fair compact with poverty is rich.\"",
+          "cites": [
+            "487fa871-dbd1-42bc-8199-ba65234fe1e7"
+          ]
+        },
+        {
+          "text": "The fifth letter gives the instruction that many students of philosophy need first: do not perform it. Seneca warns against those who \"desire to be conspicuous rather than to improve,\" and lists the costume: \"Repellent attire, unkempt hair, slovenly beard, open scorn of silver dishes, a couch on the bare earth.\" The rule is \"Inwardly, we ought to be different in all respects, but our exterior should conform to society.\" The reason is practical and kind. A philosophy that makes a show of itself will \"frighten away and repel the very persons whom we are trying to improve,\" because \"the first thing which philosophy undertakes to give is fellow-feeling with all men.\" The balance is put in a sentence worth memorizing: \"Philosophy calls for plain living, but not for penance.\"",
+          "cites": [
+            "dd3bd442-6e0c-48c6-9799-4a19263e3673",
+            "e5332536-ebfc-4d85-9da0-c2f5391e485b"
+          ]
+        },
+        {
+          "text": "The fifth letter's gift comes from Hecato, a Stoic, and it gathers the week together. \"Cease to hope,\" he says, \"and you will cease to fear.\" Hope and fear are bound like a prisoner and his guard: \"Just as the same chain fastens the prisoner and the soldier who guards him, so hope and fear, dissimilar as they are, keep step together; fear follows hope.\" Both come from a mind that lives ahead of itself. \"But the chief cause of both these ills is that we do not adapt ourselves to the present, but send our thoughts a long way ahead.\" Animals fear the danger in front of them; \"we men torment ourselves over that which is to come as well as over that which is past.\" The letter, and the week, end on the first principle of the whole correspondence: \"The present alone can make no man wretched.\"",
+          "cites": [
+            "e5332536-ebfc-4d85-9da0-c2f5391e485b",
+            "0319357a-0db8-4e7e-a2d2-b9abf077089f"
+          ]
+        },
+        {
+          "text": "L'Estrange, Seneca's seventeenth-century biographer, records the habit that shows Seneca practising what the first letter preaches. Each night, once the lamp was taken away, he would \"recollect all that I have said or done that day, and take myself to shrift.\" The same biographer notes the \"incredible sums of money\" that drew envy on him. Keep both facts in view. The man who writes that only time is ours was one of the richest men in Rome. Whether that makes the letters hypocrisy or hard-won knowledge is a question the course will put to you directly when it reaches On the Happy Life.",
+          "cites": [
+            "d121b070-c349-4829-98a6-dec39d547f55"
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "9622a69e-ea3f-438a-8d79-b24c0974a9ec",
+      "author": "Seneca",
+      "work": "Letters",
+      "locator": "1",
+      "translator": "Richard Mott Gummere",
+      "text_type": "primary"
+    },
+    {
+      "id": "d121b070-c349-4829-98a6-dec39d547f55",
+      "author": "Roger L'Estrange",
+      "work": "Seneca's Life and Death",
+      "locator": null,
+      "translator": null,
+      "text_type": "scholarship"
+    },
+    {
+      "id": "18f61129-b494-4352-950a-c0047d5d102b",
+      "author": "Seneca",
+      "work": "Letters",
+      "locator": "2–3",
+      "translator": "Richard Mott Gummere",
+      "text_type": "primary"
+    },
+    {
+      "id": "8b35602f-817e-4f53-976a-1f699d21b8dd",
+      "author": "Seneca",
+      "work": "Letters",
+      "locator": "2–3",
+      "translator": "Richard Mott Gummere",
+      "text_type": "primary"
+    },
+    {
+      "id": "54075574-7494-4dfc-8872-70d8f3f6466f",
+      "author": "Seneca",
+      "work": "Letters",
+      "locator": "4",
+      "translator": "Richard Mott Gummere",
+      "text_type": "primary"
+    },
+    {
+      "id": "dd3bd442-6e0c-48c6-9799-4a19263e3673",
+      "author": "Seneca",
+      "work": "Letters",
+      "locator": "5",
+      "translator": "Richard Mott Gummere",
+      "text_type": "primary"
+    },
+    {
+      "id": "8adfa6b0-0ed9-40fb-a6ec-2f266a1a2253",
+      "author": "W.L. Davidson",
+      "work": "The Stoic Creed",
+      "locator": null,
+      "translator": null,
+      "text_type": "scholarship"
+    },
+    {
+      "id": "d1549103-1c24-4904-abe0-8bdd32cce6dd",
+      "author": "E. Vernon Arnold",
+      "work": "Roman Stoicism",
+      "locator": null,
+      "translator": null,
+      "text_type": "scholarship"
+    },
+    {
+      "id": "5e909dad-610b-4b6a-83da-eabdd0baa59a",
+      "author": "Seneca",
+      "work": "Letters",
+      "locator": "1–2",
+      "translator": "Richard Mott Gummere",
+      "text_type": "primary"
+    },
+    {
+      "id": "0d3fc497-2de9-4086-b008-38b5c67920f9",
+      "author": "W.L. Davidson",
+      "work": "The Stoic Creed",
+      "locator": null,
+      "translator": null,
+      "text_type": "scholarship"
+    },
+    {
+      "id": "c5fd4375-9268-458f-aeff-c47a2b17f5ce",
+      "author": "R.D. Hicks",
+      "work": "Stoic and Epicurean",
+      "locator": null,
+      "translator": null,
+      "text_type": "scholarship"
+    },
+    {
+      "id": "e2715d70-7886-4795-82f3-12070089f1eb",
+      "author": "Seneca",
+      "work": "Letters",
+      "locator": "3–4",
+      "translator": "Richard Mott Gummere",
+      "text_type": "primary"
+    },
+    {
+      "id": "0319357a-0db8-4e7e-a2d2-b9abf077089f",
+      "author": "Seneca",
+      "work": "Letters",
+      "locator": "5–6",
+      "translator": "Richard Mott Gummere",
+      "text_type": "primary"
+    },
+    {
+      "id": "487fa871-dbd1-42bc-8199-ba65234fe1e7",
+      "author": "Seneca",
+      "work": "Letters",
+      "locator": "4–5",
+      "translator": "Richard Mott Gummere",
+      "text_type": "primary"
+    },
+    {
+      "id": "e5332536-ebfc-4d85-9da0-c2f5391e485b",
+      "author": "Seneca",
+      "work": "Letters",
+      "locator": "5",
+      "translator": "Richard Mott Gummere",
+      "text_type": "primary"
+    }
+  ],
+  "passages": {
+    "9622a69e-ea3f-438a-8d79-b24c0974a9ec": "Continue to act thus, my dear Lucilius—set yourself free for your own sake; gather and save your time, which till lately has been forced from you, or filched away, or has merely slipped from your hands. The most disgraceful kind of loss, however, is that due to carelessness. Furthermore, if you will pay close heed to the problem, you will find that the largest portion of our life passes while we are doing ill, a goodly share while we are doing nothing, and the whole while we are doing that which is not to the purpose. What man can you show me who places any value on his time, who reckons the worth of each day, who understands that he is dying daily? For we are mistaken when we look forward to death; the major portion of death has already passed. Whatever years lie behind us are in death’s hands. Therefore, Lucilius, do as you write me that you are doing: hold every hour in your grasp. Lay hold of to-day’s task, and you will not need to depend so much upon to-morrow’s. While we are postponing, life speeds by. Nothing, Lucilius, is ours, except time. We were entrusted by nature with the ownership of this single thing, so fleeting and slippery that anyone who will can oust us from possession. And yet time is the one loan which even a grateful recipient cannot repay. I cannot boast that I waste nothing, but I can at least tell you what I am wasting, and the cause",
+    "d121b070-c349-4829-98a6-dec39d547f55": "His gardens, villas, lands, possessions, and incredible sums of money, are agreed upon at all hands; which drew an envy upon him. “So soon,” says he, “as the candle is taken away, my wife, that knows my custom, lies still, without a word speaking, and then do I recollect all that I have said or done that day, and take myself to shrift.",
+    "18f61129-b494-4352-950a-c0047d5d102b": "no wound will heal when one salve is tried after another; a plant which is often moved can never grow strong. Accordingly, since you cannot read all the books which you may possess, it is enough to possess only as many books as you can read. Each day acquire something that will fortify you against poverty, against death, indeed against other misfortunes as well; and after you have run over many thoughts, select one to be thoroughly digested that day. The thought for to-day is one which I discovered in Epicurus; for I am wont to cross over even into the enemy’s camp,—not as a deserter, but as a scout. He says: “Contented poverty is an honourable estate.” Indeed, if it be contented, it is not poverty at all. It is not the man who has too little, but the man who craves more, that is poor. It is, first, to have what is necessary, and, second, to have what is enough.",
+    "8b35602f-817e-4f53-976a-1f699d21b8dd": "in the same letter affirmed and denied that he is your friend. But if you consider any man a friend whom you do not trust as you trust yourself, you are mightily mistaken and you do not sufficiently understand what true friendship means. When friendship is settled, you must trust; before friendship is formed, you must pass judgment. Ponder for a long time whether you shall admit a given person to your friendship; but when you have decided to admit him, welcome him with all your heart and soul. Speak as boldly with him as with yourself. Regard him as loyal, and you will make him loyal. Some, for example, fearing to be deceived, have taught men to deceive; by their suspicions they have given their friend the right to do wrong.",
+    "54075574-7494-4dfc-8872-70d8f3f6466f": "Do you not suppose that virtue will be as efficacious as excessive fear? No man can have a peaceful life who thinks too much about lengthening it, Rehearse this thought every day, that you may be able to depart from life contentedly; for many men clutch and cling to life, even as those who are carried down a rushing stream clutch and cling to briars and sharp rocks. Most men ebb and flow in wretchedness between the fear of death and the hardships of life; they are unwilling to live, and yet they do not know how to die. No good thing renders its possessor happy, unless his mind is reconciled to the possibility of loss; No man has ever been so far advanced by Fortune that she did not threaten him as greatly as she had previously indulged him. Therefore I declare to you: he is lord of your life that scorns his own.",
+    "dd3bd442-6e0c-48c6-9799-4a19263e3673": "I warn you, however, not to act after the fashion of those who desire to be conspicuous rather than to improve, by doing things which will rouse comment as regards your dress or general way of living. Repellent attire, unkempt hair, slovenly beard, open scorn of silver dishes, a couch on the bare earth, and any other perverted forms of self-display, are to be avoided. Inwardly, we ought to be different in all respects, but our exterior should conform to society. Let us try to maintain a higher standard of life than that of the multitude, but not a contrary standard; otherwise, we shall frighten away and repel the very persons whom we are trying to improve. The first thing which philosophy undertakes to give is fellow-feeling with all men; in other words, sympathy and sociability. Our motto, as you know, is “Live according to Nature”; but it is quite contrary to nature to torture the body, to hate unlaboured elegance, to be dirty on purpose,",
+    "8adfa6b0-0ed9-40fb-a6ec-2f266a1a2253": "or casual expositions contained in Letters (one hundred and twenty-four in number, addressed to Lucilius) — letters, no doubt, that are practically lectures of the moral philosopher, hortatory, edifying, full of sage counsel clothed in graceful language, with a tendency to prolixity, and a proneness on the part of the moralist to become the moralizer",
+    "d1549103-1c24-4904-abe0-8bdd32cce6dd": "But the steady conviction of the main body of Stoic teachers was that theory and precept must go hand in hand‘; that moral principles have no strength apart from their daily application’, Since precepts apply directly to individual persons and particular circumstances, they presuppose some relationship between teacher and hearer®;",
+    "5e909dad-610b-4b6a-83da-eabdd0baa59a": "I cannot boast that I waste nothing, but I can at least tell you what I am wasting, and the cause and manner of the loss; I do not regard a man as poor, if the little which remains is enough for him. For, as our ancestors believed, it is too late to spare when you reach the dregs of the cask. You do not run hither and thither and distract yourself by changing your abode; for such restlessness is the sign of a disordered spirit. The primary indication, to my thinking, of a well-ordered mind is a man’s ability to remain in one place and linger in his own company. You must linger among a limited number of master-thinkers, and digest their works, if you would derive ideas which shall win firm hold in your mind. Everywhere means nowhere. When a person spends all his time in foreign travel, he ends by having many acquaintances, but no friends.",
+    "0d3fc497-2de9-4086-b008-38b5c67920f9": "Indeed, Seneca was distinctly averse to system-building. He had neither the inclination nor the ability for methodical speculation ; and, even in Ethics, he is more of the preacher than of the philosopher. He had to address himself to specific points as opportunity required, and he meant his counsel for edification — he was always ready to \"improve the occasion.\"",
+    "c5fd4375-9268-458f-aeff-c47a2b17f5ce": "Fortunately we are in a position to see how Stoicism was inculcated we might almost say, preached under the Roman empire in the first two centuries of the Christian era. Numerous treatises and epistles ofSeneca have survived;",
+    "e2715d70-7886-4795-82f3-12070089f1eb": "Why should I not regard myself as alone when in his company? Doubtless you will derive enjoyment during the time when you are improving your mind and setting it at peace with itself; For it is not boyhood that still stays with us, but something worse,—boyishness. Boys fear trifles, children fear shadows, we fear both. No evil is great which is the last evil of all. Death arrives; it would be a thing to dread, if it could remain with you. But death must either not come at all, or else must come and pass away.",
+    "0319357a-0db8-4e7e-a2d2-b9abf077089f": "And so foresight, the noblest blessing of the human race, becomes perverted. Beasts avoid the dangers which they see, and when they have escaped them are free from care; but we men torment ourselves over that which is to come as well as over that which is past. for memory recalls the tortures of fear, while foresight anticipates them. The present alone can make no man wretched. I therefore wish to impart to you this sudden change in myself; I should then begin to place a surer trust in our friendship,—the true friendship which hope and fear and self-interest cannot sever, the friendship in which and for the sake of which men meet death.",
+    "487fa871-dbd1-42bc-8199-ba65234fe1e7": "Take my word for it: since the day you were born you are being led thither. “Poverty brought into conformity with the law of nature, is great wealth.” Merely to avert hunger, thirst, and cold. It is the superfluous things for which men sweat,—the superfluous things that wear our togas threadbare, that force us to grow old in camp, that dash us upon foreign shores. That which is enough is ready to our hands. He who has made a fair compact with poverty is rich.",
+    "e5332536-ebfc-4d85-9da0-c2f5391e485b": "Philosophy calls for plain living, but not for penance; and we may perfectly well be plain and neat at the same time. He is a great man who uses earthenware dishes as if they were silver; but he is equally great who uses silver as if it were earthenware. It is the sign of an unstable mind not to be able to endure riches. “Cease to hope,” he says, “and you will cease to fear.” Just as the same chain fastens the prisoner and the soldier who guards him, so hope and fear, dissimilar as they are, keep step together; fear follows hope. But the chief cause of both these ills is that we do not adapt ourselves to the present, but send our thoughts a long way ahead. And so foresight, the noblest blessing of the human race, becomes perverted."
+  }
+}
