@@ -341,7 +341,7 @@ export const PHIL_703_SESSIONS_SOURCE: Phil703Session[] = [
         answer: "People are recklessly confident about their judgments — assenting instantly to impressions — while anxious and cautious about circumstances. They guard the warehouse (externals) and leave the vault (the ruling faculty) open.",
       },
       {
-        question: "3. What does 'death is nothing terrible — else it would have appeared so to Socrates' argue?",
+        question: "3. What does 'death is nothing terrible, for if it were, it would have seemed so to Socrates' (Enchiridion 5) argue?",
         answer: "That the terror of death lies in the opinion about it, not the thing itself: the same external appeared non-terrible to a rightly-ordered judge, so the terror is a judgment — and judgments are within our jurisdiction.",
       },
       {
@@ -350,7 +350,7 @@ export const PHIL_703_SESSIONS_SOURCE: Phil703Session[] = [
       },
       {
         question: "5. How did Socrates 'prepare' for his trial?",
-        answer: "By living fifty years of examined life rather than drafting a defense — 'he who prepares his whole life is always prepared.' A crisis only publishes what daily practice has already built.",
+        answer: "By a lifetime of examined living rather than a drafted defense. Asked to prepare, he answered, 'Do you not think then that I have been preparing for it all my life?' A crisis only publishes what daily practice has already built.",
       },
       {
         question: "6. Explain the distinction 'they can kill me, but they cannot harm me.'",
@@ -370,7 +370,7 @@ export const PHIL_703_SESSIONS_SOURCE: Phil703Session[] = [
       },
       {
         question: "10. When the game is lost, what is the only remaining question, and who is the model?",
-        answer: "'Did I play well?' Socrates in prison, refusing escape and still playing beautifully with the worst possible ball, is the model — the game was never about keeping the ball, which every player eventually hands back.",
+        answer: "'Did I play well?' Socrates is the model: Epictetus says he 'knew how to play at ball' in the court where he was tried, joking with Anytus while his life was the ball. The game was never about keeping the ball, which every player eventually hands back.",
       },
     ],
     practiceAssignment: {
@@ -418,8 +418,8 @@ export const PHIL_703_SESSIONS_SOURCE: Phil703Session[] = [
         answer: "In Stoic physics the universe is a single rational order (logos), and the human ruling faculty is a detached portion of that very order embedded in a body. When you reason, the universe reasons locally — physics, not metaphor.",
       },
       {
-        question: "2. Reconstruct the argument of 'you are carrying God around with you.'",
-        answer: "You would not act shamefully before a statue of the god; but the divine is not watching from the corner — it is the very faculty performing your actions. Every degraded judgment therefore defiles a divine instrument you carry.",
+        question: "2. Reconstruct the argument of 'you are carrying about a god with you, and you know it not.'",
+        answer: "If an image of God were present, you would not dare to act as you do; but the divine is not watching from the corner — it is the very faculty performing your actions. Every degraded judgment therefore defiles a divine instrument you carry.",
       },
       {
         question: "3. How does II.8 turn self-respect into piety?",
@@ -500,11 +500,11 @@ export const PHIL_703_SESSIONS_SOURCE: Phil703Session[] = [
         answer: "To bring one's will into harmony with events, so that nothing happens against our will and nothing we wish fails to happen — desire without frustration, achieved by adjusting the only variable under our control.",
       },
       {
-        question: "2. Explain the festival image of II.14.",
-        answer: "As some attend a festival to buy, sell, or compete while others come to watch and understand, the philosopher comes to the world to understand its administration and align himself with it — the discipline of desire stated cosmically.",
+        question: "2. Explain the image of the fair in II.14.",
+        answer: "As most come to a fair to buy and sell, and only a few come to look on and understand, the philosopher comes to the world to understand its administration and align himself with it — the discipline of desire stated cosmically.",
       },
       {
-        question: "3. Why does Epictetus call the starving man's resolve 'madness, not health' despite its firmness?",
+        question: "3. Why does Epictetus call the starving man's resolve 'the tone (energy) of madness, not of health' despite its firmness?",
         answer: "Because firmness is only a virtue when the judgment held is sound. Judgments are the foundation of a wall — building immovably on a rotten one armors the disease. Examination must precede immovability.",
       },
       {
@@ -529,7 +529,7 @@ export const PHIL_703_SESSIONS_SOURCE: Phil703Session[] = [
       },
       {
         question: "9. What is Epictetus's prescribed exercise against an angry temper?",
-        answer: "Starve the habit: throw nothing on the fire, be quiet at first, and count the days without anger — streak-keeping that first weakens and then destroys the habit (hexis), with sacrifice to the gods at thirty days.",
+        answer: "Starve the habit: throw nothing on the fire, be quiet at first, and count the days without anger — streak-keeping that first weakens and then destroys the habit (hexis), with 'a sacrifice to God' after thirty days.",
       },
       {
         question: "10. Why is the half-cured soul a special danger?",
@@ -582,7 +582,7 @@ export const PHIL_703_SESSIONS_SOURCE: Phil703Session[] = [
         answer: "He accepts the desire to be beautiful and asks what human beauty is: each thing is beautiful when it excels as what it is, and the human is the rational animal — so adorn the rational faculty. The instinct to perfect the self is correct; only its address is wrong.",
       },
       {
-        question: "2. What theology is compressed into 'leave your hair to him who formed it'?",
+        question: "2. What theology is compressed into 'leave your hair to him who made it as he chose'?",
         answer: "The externals of your constitution were decided by the craftsman of the whole and are not your business; your business is the one faculty handed entirely over to you. Polishing the wrapping while refusing the gift inverts the divine allocation.",
       },
       {
@@ -599,7 +599,7 @@ export const PHIL_703_SESSIONS_SOURCE: Phil703Session[] = [
       },
       {
         question: "6. What inversion does Epictetus accuse his contemporaries of, and what is its symptom?",
-        answer: "Neglecting the first two fields to specialize in the third's technical corner — equivocal premises, changing arguments. The symptom: 'they lie — but tremble when they lie'; cleverness layered over an untrained soul.",
+        answer: "Neglecting the first two fields to specialize in the third's technical corner — equivocal premises, changing arguments. The symptom, in his words: 'Therefore we lie; but the demonstration that we ought not to lie we have ready to hand.' Cleverness layered over an untrained soul.",
       },
       {
         question: "7. What is the material of the good person according to III.3, and what follows from it?",
@@ -661,7 +661,7 @@ export const PHIL_703_SESSIONS_SOURCE: Phil703Session[] = [
     quiz: [
       {
         question: "1. What is the Cynic's commission, and what serves as his credentials?",
-        answer: "He is God's messenger and scout (kataskopos), sent to show mankind they have wandered about good and evil. His credentials are his life: homeless, propertyless, and visibly happy — a walking demonstration that externals were never the good.",
+        answer: "He is a messenger from Zeus and a spy (kataskopos), one sent ahead to report, sent to show mankind they have wandered about good and evil. His credentials are his life: homeless, propertyless, and visibly happy — a walking demonstration that externals were never the good.",
       },
       {
         question: "2. Why can the Cynic speak frankly to kings?",
@@ -669,7 +669,7 @@ export const PHIL_703_SESSIONS_SOURCE: Phil703Session[] = [
       },
       {
         question: "3. Why must the Cynic's ruling faculty be 'purer than the sun'?",
-        answer: "Because he rebukes the world publicly; a corrector hiding his own disease is a fraud, not a scout. The office of universal correction requires credentials no hidden vice can survive.",
+        answer: "Because he rebukes the world publicly; a corrector hiding his own disease is a fraud, not a spy. The office of universal correction requires credentials no hidden vice can survive.",
       },
       {
         question: "4. If Epictetus doesn't ask students to live as Cynics, what is the Cynic for?",
@@ -688,8 +688,8 @@ export const PHIL_703_SESSIONS_SOURCE: Phil703Session[] = [
         answer: "Judge any teaching by how you leave: 'how beautifully he spoke' means you attended a show; leaving stung, with your own case in hand, means surgery. Epictetus applies it to his own teaching and the course asks you to apply it here too.",
       },
       {
-        question: "8. Explain 'never say I have lost it; say I have given it back.'",
-        answer: "Friends, children, homelands are given as figs are given in season — held on loan, not owned. Their departure is a recall of the loan, not a theft; the phrase corrects the property records, not merely the mood.",
+        question: "8. Explain Enchiridion 11: 'Never say about any thing, I have lost it, but say I have restored it.'",
+        answer: "Discourses III.24 supplies the argument: friends, children, homelands are given 'as a fig is given to you or a bunch of grapes at the appointed season of the year,' held on loan, not owned. Their departure is a giving back to the one who gave them, not a theft; the phrase corrects the property records, not merely the mood.",
       },
       {
         question: "9. Why is whispering 'tomorrow you will die' while kissing your child not morbidity?",
@@ -743,7 +743,7 @@ export const PHIL_703_SESSIONS_SOURCE: Phil703Session[] = [
     quiz: [
       {
         question: "1. What definition of freedom opens IV.1, and how does the census that follows use it?",
-        answer: "Free is the one who lives as he wishes, whom no one can hinder or compel. The census tests each supposedly free Roman — senator, consular, Caesar's friend, Caesar — against it, and every one fails because each desires or fears what others control.",
+        answer: "Free is the one who lives as he wishes, whom no one can hinder or compel. The census tests each supposedly free person against it, starting with the man of senatorial rank, twice consul and a friend of Caesar, and every one fails because each desires or fears what others control.",
       },
       {
         question: "2. State the law of mastery at the center of the discourse.",
@@ -751,7 +751,7 @@ export const PHIL_703_SESSIONS_SOURCE: Phil703Session[] = [
       },
       {
         question: "3. What is the 'great inversion' of Epictetus's biography performed in IV.1?",
-        answer: "The legally enslaved man shows that chains were never the slavery — the wanting was. Legal freedom and manumission buy nothing, because freedom is acquired not by satisfying desire but by destroying desire for externals.",
+        answer: "The legally enslaved man shows that chains were never the slavery — the wanting was. Legal freedom and manumission buy nothing, because 'freedom is acquired not by the full possession of the things which are desired, but by removing the desire.'",
       },
       {
         question: "4. Why must IV.1 not be read as social criticism, and what is the exercise instead?",
@@ -763,7 +763,7 @@ export const PHIL_703_SESSIONS_SOURCE: Phil703Session[] = [
       },
       {
         question: "6. How does Epictetus answer the objection that alignment is merely surrender?",
-        answer: "The man who wills against events gets the events anyway plus the grief — he pays double and changes nothing. The unaligned will never had power, only suffering; alignment forfeits nothing real and is the only freedom actually available.",
+        answer: "With the image of the loaded ass: if a soldier seizes it and you resist, you take a beating and lose the ass anyway. The man who fights what happens gets it anyway, plus grief and injustice. The unaligned will never had power, only suffering; alignment forfeits nothing real and is the only freedom actually available.",
       },
       {
         question: "7. What is the function of the open door, given that it is rarely used?",
@@ -779,7 +779,7 @@ export const PHIL_703_SESSIONS_SOURCE: Phil703Session[] = [
       },
       {
         question: "10. In what sense is Epictetus himself the second demonstration?",
-        answer: "He rebuilt Socratic freedom from the slave's position — the position assumed to make philosophy impossible — proving the freedom has no prerequisites: not birth, health, citizenship, or even legal ownership of one's own body.",
+        answer: "He taught Socratic freedom from the slave's position, the one assumed to make philosophy impossible, which shows the freedom has no prerequisites: not birth, health, citizenship, or even legal ownership of one's own body. Yet he will not offer himself as the finished example: he prays to be free but is 'not yet able to face my masters.'",
       },
     ],
     practiceAssignment: {
@@ -825,7 +825,7 @@ export const PHIL_703_SESSIONS_SOURCE: Phil703Session[] = [
     quiz: [
       {
         question: "1. What does 'encheiridion' mean, and what does the genre presuppose?",
-        answer: "'The thing held in the hand' — a soldier's word for a dagger; a field manual. The genre presupposes the training it does not contain: it serves soldiers already drilled, not readers seeking a substitute for the drilling.",
+        answer: "Something held in the hand: a handbook, a tool kept ready for the moment of need (the same word could name a small blade worn at the hand). The genre presupposes the training it does not contain: it serves students already drilled, not readers seeking a substitute for the drilling.",
       },
       {
         question: "2. Describe the handbook's overall architecture.",
@@ -837,7 +837,7 @@ export const PHIL_703_SESSIONS_SOURCE: Phil703Session[] = [
       },
       {
         question: "4. Unfold §5 and §11 back into their discourses.",
-        answer: "§5 (disturbed by judgments, not things) unfolds into I.11's cross-examination of the weeping father; §11 (never 'I lost it' but 'I gave it back') is III.24 compressed, minus the fig-season argument and the whispered memento mori.",
+        answer: "§5 (disturbed by judgments, not things) unfolds into I.11's cross-examination of the father who fled his sick daughter's bedside; §11 ('Never say about any thing, I have lost it, but say I have restored it'), with §3, is III.24 compressed, minus the fig-in-winter argument and the whispered 'Tomorrow you will die.'",
       },
       {
         question: "5. What does the unfolding exercise diagnose in the reader?",
