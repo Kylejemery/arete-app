@@ -9,6 +9,8 @@
 // the shape that renderer consumes.
 
 import type { LanguageSession } from '@/data/grek101';
+import type { DeepenedSession, DeepenedSource } from '@/data/deepened';
+import { PHIL705_DEEPENED } from '@/data/phil705_deepened';
 
 export interface Phil705Session {
   id: number;                        // 1–20
@@ -41,6 +43,7 @@ export interface Phil705Session {
   isFinalExam?: boolean;             // session 20
   examFormat?: { title: string; body: string[] }[];
   stub?: boolean;                    // true = awaiting source document
+  sources?: DeepenedSource[];        // corpus passages a rewritten session cites
 }
 
 // Block headings for the sidebar, from the source documents.
@@ -92,7 +95,9 @@ export function phil705ToLesson(s: Phil705Session): Omit<LanguageSession, 'vocab
   };
 }
 
-export const PHIL_705_SESSIONS: Phil705Session[] = [
+// The sessions as first written; PHIL_705_SESSIONS (end of file) lays the
+// prose rewritten from the corpus (phil705_deepened.ts) over them.
+export const PHIL_705_SESSIONS_SOURCE: Phil705Session[] = [
   // ── SESSION 1 ───────────────────────────────────────────────────────────────
   {
     id: 1,
@@ -3797,6 +3802,23 @@ export const PHIL_705_SESSIONS: Phil705Session[] = [
   ]
 },
 ];
+
+// A rewritten session replaces the briefing fields it gives and the lesson
+// parts, and adds its sources; title, exercises and quiz stay as above.
+function applyDeepened705(sessions: Phil705Session[], deepened: Record<number, DeepenedSession>): Phil705Session[] {
+  return sessions.map(s => {
+    const d = deepened[s.id];
+    if (!d) return s;
+    return {
+      ...s,
+      preSeminarBriefing: { ...s.preSeminarBriefing, ...(d.briefingFields ?? { problem: d.briefing }) },
+      parts: d.parts,
+      sources: d.sources,
+    };
+  });
+}
+
+export const PHIL_705_SESSIONS: Phil705Session[] = applyDeepened705(PHIL_705_SESSIONS_SOURCE, PHIL705_DEEPENED);
 
 export const PHIL_705_COURSE = {
   id: 'phil-705',
