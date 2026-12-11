@@ -2377,4 +2377,283 @@ export const PHIL702_DEEPENED: Record<number, DeepenedSession> = {
     "model": "claude",
     "generatedAt": "2026-12-11T02:00:11.264Z"
   },
+  10: {
+    "briefing": "This session gathers the whole course into one image. In Meditations 8.48 Marcus writes that \"the mind which is free from passions is a citadel, for man has nothing more secure to which he can fly for refuge and for the future be inexpugnable.\" Pierre Hadot took the image for the title of his study of the Meditations, and it suits the book, because nearly every entry is an attempt to locate the one thing in a human life that the world cannot reach. Not health, not reputation, not freedom of movement, not even life itself. What remains is the ruling faculty and its own operations: how you judge, what you assent to, what you desire, and how you choose to act.\n\nTwo misreadings are worth naming before you start. The first is that the citadel is a place to hide. It is not. Marcus marked part of his notebook as written at Carnuntum, a military camp on the Danube, and the citadel was the thing that let him keep going out, not a reason to stay in. The second misreading is that the citadel is a wall around the self that keeps the world from happening. The world happens anyway. The walls, which are the three disciplines of desire, action and assent you have studied all term, keep the world from getting into the one place where it could do real damage. Meditations 4.39 states the principle in a single question and answer: where is evil to be found? \"It is in that part of thee in which subsists the power of forming opinions about evils.\"\n\nRead Book 8 again for this session, slowly, and then Epictetus's long discourse on freedom, Discourses 4.1, where he talks about the acropolis inside us that has to be taken down. As you read, keep three questions open. If only your own judgments can harm you, are you relieved or accused? What, concretely, gets past your walls most often? And what does it mean to make progress in a practice that is never finished?",
+    "parts": [
+      {
+        "title": "What the Citadel Is",
+        "content": [
+          "Start with the passage itself, because it is stranger than the famous phrase suggests. Meditations 8.48 opens with a claim about stubbornness. \"Remember that the ruling faculty is invincible, when self-collected it is satisfied with itself, if it does nothing which it does not choose to do, even if it resist from mere obstinacy.\" Even a bare refusal, a no that has no argument behind it, shows that the mind cannot be forced to assent. Marcus then raises the stakes: \"What then will it be when it forms a judgment about anything aided by reason and deliberately?\" If mere obstinacy is unconquerable, a judgment grounded in reason is more so. Only then does he give the image. \"Therefore the mind which is free from passions is a citadel.\" The entry ends with a verdict on two kinds of people: \"He then who has not seen this is an ignorant man; but he who has seen it and does not fly to this refuge is unhappy.\" Knowing that the refuge exists is the first lesson. Using it is the second, and most of the Meditations is about the second.",
+          "Notice what the citadel is made of. It is not built from a doctrine or a mood. It is \"the mind which is free from passions,\" and in Stoic terms a passion is a judgment that went wrong: an assent to the impression that something external is truly good or truly bad. So the citadel is not a separate room in the soul. It is the ruling faculty itself, working well. When it judges soundly, desires only what is in its power and acts from a just purpose, there is no gate left open. That is the sense in which the three disciplines are the walls. The discipline of assent guards the gate where impressions ask to be believed. The discipline of desire keeps the mind from staking its happiness on things it cannot hold. The discipline of action keeps it doing its proper work in the world, so that it has no reason to complain. Massimo Pigliucci, working from Hadot, sorts the Stoic exercises into meditative, active and intellectual clusters, and he maps them, by his own admission going a step beyond Hadot, onto desire, action and assent. Whatever you make of the mapping, it shows how the course's three disciplines are meant to work together as a single structure.",
+          "Epictetus uses the same military image, but in reverse. In Discourses 4.1, his long discourse on freedom, the acropolis is not the sage's stronghold. It is the tyrant's. A Greek tyrant held the city from its fortified height, and Epictetus asks how such a place is ever taken: \"Not by the sword, not by fire, but by opinion.\" The real fortress to be demolished is inside us. \"Can we in a word abolish the acropolis which is in us and cast out the tyrants within us,\" he asks, the tyrants we keep over ourselves, \"sometimes the same tyrants, at other times different tyrants?\" They are fear of fever, desire for beautiful people and things, the craving for office and honor. Put the two images side by side and the lesson is clear. Every mind has a stronghold. The only question is who holds it. Either your own false judgments sit in it as tyrants, or your reason does. Epictetus's conclusion is the same as Marcus's: \"But I have never been hindered in my will, nor compelled when I did not will.\"",
+          "Seneca gives the image its grandest form. In On Constancy, his essay arguing that the wise man can receive neither injury nor insult, he says that the goods of the perfect man \"are surrounded by strong and impassable walls,\" and he sets them against the most famous fortifications of the ancient world: Babylon, Carthage, Numantia and the citadel of Rome itself, all taken in their time. The ramparts of the wise \"afford no passage; they are lofty, impregnable, divine.\" His example is the philosopher Stilbo, whose city of Megara was sacked by Demetrius. Asked whether he had lost anything, Stilbo answered, \"No, I carry all my property about me.\" Seneca does not soften what had happened to him. His estate had been plundered, his daughters taken, his country conquered, and yet \"amid the crash of temples falling upon their gods, one man was at peace.\"",
+          "It would be easy to hear all this as a doctrine of retreat, and Marcus anticipated the mistake. Meditations 4.3 begins with the escapes people dream of: \"Men seek retreats for themselves, houses in the country, sea-shores, and mountains.\" Marcus confesses he wants them too. Then he redirects the wish: \"it is in thy power whenever thou shalt choose to retire into thyself.\" The point of that retreat is not to stay there. A short return to \"brief and fundamental\" principles sends you back \"free from all discontent with the things to which thou returnest.\" He ends the entry by telling himself to \"look at things as a man, as a human being, as a citizen, as a mortal.\" Meditations 6.12 makes the same point about the court. Philosophy is the mother and the court the step-mother; you remain dutiful to the step-mother, but you \"return to philosophy frequently and repose in her, through whom what thou meetest with in the court appears to thee tolerable, and thou appearest tolerable in the court.\" The retreat exists for the sake of the return.",
+          "Seneca, in his ninth letter, faces the same worry from the other side. Does a self-sufficient sage need anyone? He imagines the wise man, like Jupiter at the end of a world cycle, able to \"retreat into himself, and live with himself.\" But he immediately adds that the same man marries, raises children, makes friends, and \"yet could not live if he had to live without the society of man.\" The citadel is not a hermitage. It is what lets a person live among others, even badly behaved others, without being conquered by them. Meditations 7.28 puts it in two sentences: \"Retire into thyself. The rational principle which rules has this nature, that it is content with itself when it does what is just, and so secures tranquillity.\" The content mind is content because it is doing what is just, which is an activity in the world."
+        ]
+      },
+      {
+        "title": "What Cannot Be Taken: The Precise Claim",
+        "content": [
+          "The central claim of this session needs to be stated carefully, because loose versions of it are both false and cruel. The Stoics do not say that nothing bad happens to you. They say that the things which happen to you, however painful, cannot touch your capacity to act well. Meditations 4.39 asks where evil is located and rules out two answers. It is not in someone else's ruling faculty, and it is not in \"any turning and mutation of thy corporeal covering,\" that is, in what happens to your body. \"Where is it then? It is in that part of thee in which subsists the power of forming opinions about evils. Let this power then not form [such] opinions, and all is well.\" Marcus does not pretend the body is spared. He imagines it \"cut, burnt, filled with matter and rottenness,\" and still asks that the part which forms opinions about these things be quiet.",
+          "So the claim has a precise shape. Pain harms the body. Humiliation harms reputation. Loss harms circumstances. None of these, by itself, reaches the faculty that judges. Meditations 5.19 says so in its most absolute form: \"Things themselves touch not the soul, not in the least degree; nor have they admission to the soul, nor can they turn or move the soul: but the soul turns and moves itself alone.\" Meditations 7.14 draws the line between the two kinds of damage in the first person: \"Let there fall externally what will on the parts which can feel the effects of this fall. For those parts which have felt will complain, if they choose. But I, unless I think that what has happened is an evil, am not injured. And it is in my power not to think so.\" The first sentence grants that the body feels. The second denies that feeling is the same as injury to the self.",
+          "Meditations 4.8 gives the test for what counts as harm: \"That which does not make a man worse than he was, also does not make his life worse, nor does it harm him either from without or from within.\" Harm, in this strict sense, means being made worse as a person. A false accusation cannot make you less just. Illness cannot make you less honest. Only one thing can make you worse, and that is a corruption of your own judgment. Meditations 4.7 follows the chain from the other end: \"Take away thy opinion, and then there is taken away the complaint,\" and with the complaint gone, the harm is gone too. This is the logic behind Seneca's blunt syllogism in On Constancy: \"that which hurts must be stronger than that which is hurt. Now wickedness is not stronger than virtue; therefore the wise man cannot be hurt.\"",
+          "What, then, can harm the ruling faculty? Only its own operations. Meditations 7.16 says that \"the ruling faculty does not disturb itself; I mean, does not frighten itself or cause itself pain,\" and then adds the condition that makes the claim honest: \"The leading principle in itself wants nothing, unless it makes a want for itself; and therefore it is both free from perturbation and unimpeded, if it does not disturb and impede itself.\" The whole sentence turns on that \"unless\" and that \"if.\" The citadel is impregnable from outside and entirely open from inside. Meditations 8.47 names all three ways the faculty can betray itself, and they line up exactly with the three disciplines. False assent: \"If thou art pained by any external thing, it is not this thing that disturbs thee, but thy own judgment about it.\" Misdirected desire: \"if anything in thy own disposition gives thee pain, who hinders thee from correcting thy opinion?\" Failure to act: \"even if thou art pained because thou art not doing some particular thing which seems to thee to be right, why dost thou not rather act than complain?\"",
+          "Epictetus dramatizes the claim in the first discourse of his collection. Discourses 1.1 stages an interview with a tyrant. \"I will throw you into prison. My poor body, you mean. I will cut your head off.\" Every threat lands on something the speaker has already classed as not his own, and before that he has run through the list of necessities: \"I must die. Must I then die lamenting? I must be put in chains. Must I then also lament?\" The pattern is always the same. The event is granted. The added judgment, that it is a disaster to be wept over, is refused. Epictetus says what to do with this: \"These are the things which philosophers should meditate on, which they should write daily, in which they should exercise themselves.\" He ends with the senator Agrippinus, whose answer to his own danger Epictetus reports in one line: \"I am not a hindrance to myself.\"",
+          "Why is this claim uncomfortable? Because it takes away every excuse. If nothing outside you can make you worse, then when you act badly, the fault lies in your own assent. You cannot blame the commute, the colleague or the diagnosis for your cruelty, cowardice or despair. They supplied the occasion. You supplied the judgment. Meditations 11.16 puts the responsibility in a vivid image: the things themselves \"remain immovable, and it is we ourselves who produce the judgments about them, and, as we may say, write them in ourselves, it being in our power not to write them.\" No one else holds the pen.",
+          "Why is the same claim liberating? Because the pen is in your hand. If genuine harm comes only from your own judgments, then genuine protection is also within reach. Meditations 8.47 does not stop at diagnosis: \"it is in thy power to wipe out this judgment now.\" Epictetus makes the freedom explicit in Discourses 4.1. The things that are truly your own, \"in which consists the nature of good and evil,\" are beyond anyone's reach: \"who can take them away? who can impede them? No man can, no more than he can impede God.\" Tim O'Keefe draws the distinction that keeps this from being merely a matter of blame. Wise and foolish people are equally responsible for their actions, but only the wise are free in a deeper sense, free from the passions that divide the fool against himself. The accusation and the release are the same fact seen from two sides.",
+          "Meditations 8.51 gives the claim an image to carry around. \"Suppose that men kill thee, cut thee in pieces, curse thee. What then can these things do to prevent thy mind from remaining pure, wise, sober, just?\" Picture a clear spring and a man standing over it shouting curses. \"The spring never ceases sending up potable water; and if he should cast clay into it or filth, it will speedily disperse them and wash them out, and will not be at all polluted.\" The spring does not stop the man from cursing. It keeps doing what a spring does. Marcus closes the entry by saying how to become such a spring: by shaping yourself, hour by hour, toward freedom, contentment, simplicity and modesty. The image is not of a wall that repels everything. It is of a source that keeps running clear."
+        ]
+      },
+      {
+        "title": "The Citadel Under Siege",
+        "content": [
+          "A doctrine like this is cheap in comfortable times. What gives the Meditations their authority is that Marcus wrote them under siege, literally and otherwise. Meditations 2.17, which contains one of his fullest statements of what philosophy is for, ends with a note on where it was written: \"This in Carnuntum,\" a legionary base on the Danube frontier. The entry asks what can guide a man through a life in which everything bodily flows away like a stream and fame turns to oblivion, and answers: \"One thing, and only one, philosophy. But this consists in keeping the daemon within a man free from violence and unharmed, superior to pains and pleasures, doing nothing without a purpose.\" That is the citadel, described from a war camp.",
+          "The conditions were severe. John Joy's study of Marcus describes the great plague brought back from the East by the troops of Lucius Verus, \"ravaging the Empire,\" and records the claim that \"in Rome itself, so Dio, a Roman senator, tells us, two thousand men were buried every day.\" Joy notes Niebuhr's judgment that it was \"a disaster from which the old world never recovered.\" The wars in the North drained the treasury so badly that, rather than raise taxes, \"Marcus put all the treasures of his Roman palaces and country villas into the public market,\" including his late wife's robes, and \"the auction lasted two months.\" In the East, Avidius Cassius, one of his best generals, who had served him loyally against the Parthians, rose in revolt, an episode you met in the last session.",
+          "Then there was his family. Joy pictures Marcus at his household shrine, where \"he would utter a prayer for the wayward Commodus and Faustina, and for the courage to persevere to the end on his own steep path.\" When war broke out again on the Danube in 177, Marcus took Commodus north with him, Joy suggests \"in the hope perhaps that, like so many of the Roman nobles, worthless at home, he might develop in the provinces those powers for government and war\" that his position needed. Be careful with hindsight here. Commodus became a notorious emperor, and the dark verdict on him, and on Marcus's choice to make him co-ruler, comes from later historians such as Cassius Dio. Nothing in the Meditations records Marcus foreseeing it. What the record does show is a father who prayed for a son he worried about and kept doing his duties anyway. Joy himself notes that later historians revised the old picture of the age as a golden one, showing that the reign was \"one of singular disasters to the State.\"",
+          "The Meditations do not hide what this cost. Joy writes that Marcus's loneliness \"grows darker and darker over the last books of the Meditations,\" and repeats Renan's observation that \"in the earlier books he gathers strength for the struggle of life; now all is preparation for death.\" Readers who come to the book expecting serene maxims are often surprised by its exhaustion, its disgust with the court, its weariness of repeated effort. Joy's account of Marcus's last campaign has him leaving Rome \"ill and heartsick though he was.\" This matters for the doctrine of the citadel. If the Meditations showed a man untroubled by anything, the doctrine would look like a temperament rather than a practice. Instead they show a man who is troubled and who keeps working his way back.",
+          "That working back is the substance of the practice. Meditations 7.2 shows Marcus talking himself out of discouragement: \"But it is in thy power continuously to fan these thoughts into a flame. I can have that opinion about anything which I ought to have. If I can, why am I disturbed?\" And then a sentence that sounds like a man recovering from a bad stretch: \"To recover thy life is in thy power. Look at things again as thou didst use to look at them; for in this consists the recovery of thy life.\" The citadel holds not because the walls are never breached but because the defender keeps returning to them. In each return the same three moves appear. This external thing is not a real good or evil, which is the discipline of desire. This situation asks for this action, done for the common good, which is the discipline of action. This impression must be tested before it is believed, which is the discipline of assent.",
+          "Marcus's sense of what the citadel could achieve was modest. Joy quotes his warning not to expect Plato's Republic but to \"be content if the smallest thing goes on well, and consider such an event to be no small matter.\" The inner citadel did not save the empire from plague or war, and it did not make Commodus a good man. It was never meant to. What it secured was something smaller and, on the Stoic view, more important: that the man doing the emperor's work did it justly. Meditations 12.14 gives the final form of this claim, written for a world that might be governed by providence or by nothing at all. If it is chaos, \"be content that in such a tempest thou hast in thyself a certain ruling intelligence. And even if the tempest carry thee away, let it carry away the poor flesh, the poor breath, everything else; for the intelligence at least it will not carry away.\""
+        ]
+      },
+      {
+        "title": "Return, Not Arrival: Building Your Own Citadel",
+        "content": [
+          "If Marcus never finished the work, what counts as progress? The Stoics held that only the sage is fully virtuous, and they were candid that the sage is vanishingly rare. Everyone else is a prokoptōn, someone making progress. Brad Inwood's study of Stoicism for non-sages argues that later Stoics built a principled tolerance for imperfection into their practice: a way of acting on provisional commitments while knowing one has not reached the sage's certainty. For the inner citadel, this means progress is not measured by whether you ever stray. It is measured by how you come back.",
+          "Meditations 5.9 is Marcus's clearest instruction for failure. \"Be not disgusted, nor discouraged, nor dissatisfied, if thou dost not succeed in doing everything according to right principles, but when thou hast failed, return back again, and be content if the greater part of what thou doest is consistent with man's nature, and love this to which thou returnest.\" He adds a striking piece of advice about the spirit of the return: \"do not return to philosophy as if she were a master, but act like those who have sore eyes and apply a bit of sponge and egg.\" Philosophy is a remedy you go back to because it soothes, not a schoolmaster who punishes you for being late. Meditations 6.11 states the same principle in musical terms: when circumstances have thrown you off, \"quickly return to thyself, and do not continue out of tune longer than the compulsion lasts; for thou wilt have more mastery over the harmony by continually recurring to it.\" The skill being trained is the return itself.",
+          "This is what the course means by saying that progress is the shortening of the distance between failure and return. A beginner may spend days in resentment before remembering that the insult did no harm. A more practiced person may catch the same judgment in an hour, then in a minute, then before the words are out. The disciplines are still needed at every stage. What changes is how reliably they are applied and how quickly the mind recovers. Meditations 10.8 gives Marcus a set of names to hold onto, \"good, modest, true, rational, a man of equanimity, and magnanimous,\" and the instruction is not that he must never lose them but that \"if thou shouldst lose them, quickly return to them.\" Holding the names without needing others to call you by them, he says, would make him \"another person\" who would \"enter on another life.\"",
+          "The practice also has a daily shape. Epictetus said these were the things philosophers should \"write daily,\" and the Meditations are the result of a man who did exactly that. Pigliucci presents Marcus's second-person journaling as a concrete daily form of the Stoic exercises, and the morning and evening examinations you have practiced in this course belong to the same family. Meditations 5.11 supplies a question for any hour of the day: \"About what am I now employing my own soul? On every occasion I must ask myself this question, and inquire, What have I now in this part of me which they call the ruling principle?\" That question is the citadel's watchman. It does not wait for a crisis.",
+          "Here the course turns from Marcus to you. Your citadel is not his. He faced plague, frontier war, betrayal and the weight of an empire. You face your own conditions, and the gaps in your walls are your own. Epictetus's phrase from Discourses 4.1 is exact: the tyrants within us are \"sometimes the same tyrants, at other times different tyrants.\" Some people are reliably undone by criticism, some by money worries, some by a particular person's moods, some by their own bodies. The disciplines are general, but the work is specific. You have to know which impressions most often slip through your gate unexamined and which desires most often fasten onto things you cannot hold. A general resolution to be more Stoic changes nothing. A clear knowledge of the gate you usually leave open changes a great deal.",
+          "Marcus gives two images that are worth carrying out of the course. The first is Meditations 7.59: \"Look within. Within is the fountain of good, and it will ever bubble up, if thou wilt ever dig.\" The fountain is not a reward for having finished. It is there to be reached by digging, and the digging never stops. The second is the sphere. Meditations 11.12 describes the soul keeping its round shape when it is \"neither extended towards any object, nor contracted inwards, nor dispersed, nor sinks down, but is illuminated by light, by which it sees the truth.\" Meditations 12.3 calls this becoming like Empedocles' sphere. Of the three things a person is made of, body, breath and intelligence, \"the first two are thine, so far as it is thy duty to take care of them; but the third alone is properly thine.\" Separated from fears about the future and regrets about the past, that intelligence can \"live pure and free by itself, doing what is just and accepting what happens and saying the truth.\"",
+          "That last phrase is a fair summary of the three disciplines and of the course. Doing what is just is the discipline of action. Accepting what happens is the discipline of desire. Saying the truth is the discipline of assent. The inner citadel is not a destination you reach at the end of PHIL 702. It is a structure you build, maintain and repair, daily, for the rest of your life. Marcus never stopped writing to himself. He never reached a point where the practice was no longer needed. He kept drilling, kept returning and kept examining, and that, not mastery, is the model.",
+          "Your practice assignment asks you to take stock. Write an account of your own inner citadel as it stands now. Where are the walls strong, where do the three disciplines hold reliably? Where are they weak, where does the world most reliably reach your ruling faculty and disturb it? Name the impressions you most often accept without testing, the desires that most often attach to things outside your power, the situations in which you most often complain instead of act. Be specific, because vague self-assessment is not philosophy. Then end with one concrete thing you will do differently as a result of this course. In the qualifying conversation that follows, you will be asked to defend both the account and the commitment."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Marcus Aurelius, Meditations 8.48 (tr. George Long)",
+        "author": "Marcus Aurelius",
+        "work": "Meditations",
+        "chunk": "1bef0fd1-3d26-4e9f-8322-682e81ea50f3"
+      },
+      {
+        "label": "Marcus Aurelius, Meditations 4.39 (tr. George Long)",
+        "author": "Marcus Aurelius",
+        "work": "Meditations",
+        "chunk": "45fcdf2e-eccf-4908-b91f-578db3611d49"
+      },
+      {
+        "label": "Epictetus, Discourses 4.1 (tr. George Long)",
+        "author": "Epictetus",
+        "work": "Discourses",
+        "chunk": "1f01387c-c3e7-402f-88f7-2d3fa4eb1fec"
+      },
+      {
+        "label": "Massimo Pigliucci, Philosophy As A Way Of Life",
+        "author": "Massimo Pigliucci",
+        "work": "Philosophy As A Way Of Life",
+        "chunk": "e575ef52-c814-4aaa-b4d5-ca8ad88b420a"
+      },
+      {
+        "label": "Seneca, On Constancy (tr. Aubrey Stewart)",
+        "author": "Seneca",
+        "work": "On Constancy",
+        "chunk": "48e2e74e-fc91-427d-8ce2-4f191266327b"
+      },
+      {
+        "label": "Seneca, On Constancy (tr. Aubrey Stewart)",
+        "author": "Seneca",
+        "work": "On Constancy",
+        "chunk": "705774eb-8e25-4348-9b6d-25969a89d010"
+      },
+      {
+        "label": "Marcus Aurelius, Meditations 4.3 (tr. George Long)",
+        "author": "Marcus Aurelius",
+        "work": "Meditations",
+        "chunk": "81c52c23-cddc-4f67-8bf4-3cda1ab3760f"
+      },
+      {
+        "label": "Marcus Aurelius, Meditations 6.12 (tr. George Long)",
+        "author": "Marcus Aurelius",
+        "work": "Meditations",
+        "chunk": "b7ab5b18-51f6-4f24-acca-b1e25de21947"
+      },
+      {
+        "label": "Seneca, Letters 9 (tr. Richard Mott Gummere)",
+        "author": "Seneca",
+        "work": "Letters",
+        "chunk": "ae2131db-c432-4afa-9897-fc31228ab542"
+      },
+      {
+        "label": "Marcus Aurelius, Meditations 7.28 (tr. George Long)",
+        "author": "Marcus Aurelius",
+        "work": "Meditations",
+        "chunk": "e75a8fee-f035-4ba3-a05f-7420c5407c5d"
+      },
+      {
+        "label": "Marcus Aurelius, Meditations 5.19 (tr. George Long)",
+        "author": "Marcus Aurelius",
+        "work": "Meditations",
+        "chunk": "c021d1a0-790b-49d3-834e-03991141260e"
+      },
+      {
+        "label": "Marcus Aurelius, Meditations 7.14 (tr. George Long)",
+        "author": "Marcus Aurelius",
+        "work": "Meditations",
+        "chunk": "4dfe79ad-4b78-4ba2-87ec-a4ee68b6f388"
+      },
+      {
+        "label": "Marcus Aurelius, Meditations 4.8 (tr. George Long)",
+        "author": "Marcus Aurelius",
+        "work": "Meditations",
+        "chunk": "c556a018-e952-4330-92d0-657094624a11"
+      },
+      {
+        "label": "Marcus Aurelius, Meditations 4.7 (tr. George Long)",
+        "author": "Marcus Aurelius",
+        "work": "Meditations",
+        "chunk": "05070319-48e7-47a2-a7e8-4dc8b5add57a"
+      },
+      {
+        "label": "Marcus Aurelius, Meditations 7.16 (tr. George Long)",
+        "author": "Marcus Aurelius",
+        "work": "Meditations",
+        "chunk": "46a1c657-22bf-4370-b413-cc5715a367eb"
+      },
+      {
+        "label": "Marcus Aurelius, Meditations 8.47 (tr. George Long)",
+        "author": "Marcus Aurelius",
+        "work": "Meditations",
+        "chunk": "d77df768-dd60-4e1c-b174-0619db425fbd"
+      },
+      {
+        "label": "Epictetus, Discourses 1.1 (tr. George Long)",
+        "author": "Epictetus",
+        "work": "Discourses",
+        "chunk": "05cdf1ab-816e-4733-99ff-eb2808c147fe"
+      },
+      {
+        "label": "Marcus Aurelius, Meditations 11.16 (tr. George Long)",
+        "author": "Marcus Aurelius",
+        "work": "Meditations",
+        "chunk": "caa22df4-5b00-4fa9-887d-8d7ae888d699"
+      },
+      {
+        "label": "Epictetus, Discourses 4.1 (tr. George Long)",
+        "author": "Epictetus",
+        "work": "Discourses",
+        "chunk": "604c8d4e-5ce7-4980-875f-bd8832673685"
+      },
+      {
+        "label": "Tim O’Keefe, The Stoics on Fate and Freedom",
+        "author": "Tim O’Keefe",
+        "work": "The Stoics on Fate and Freedom",
+        "chunk": "bc5f7fca-ed24-4405-9ca1-a046854848f7"
+      },
+      {
+        "label": "Marcus Aurelius, Meditations 8.51 (tr. George Long)",
+        "author": "Marcus Aurelius",
+        "work": "Meditations",
+        "chunk": "69b76cb9-6e33-4550-b51a-03b464a1a187"
+      },
+      {
+        "label": "Marcus Aurelius, Meditations 2.17 (tr. George Long)",
+        "author": "Marcus Aurelius",
+        "work": "Meditations",
+        "chunk": "91d589f4-e634-4a3b-bb13-d76e1cd70273"
+      },
+      {
+        "label": "John C. Joy, The Emperor Marcus Aurelius - A study in ideals",
+        "author": "John C. Joy",
+        "work": "The Emperor Marcus Aurelius - A study in ideals",
+        "chunk": "43adda7d-f205-46a8-a63b-4c15769d9c0e"
+      },
+      {
+        "label": "John C. Joy, The Emperor Marcus Aurelius - A study in ideals",
+        "author": "John C. Joy",
+        "work": "The Emperor Marcus Aurelius - A study in ideals",
+        "chunk": "d1184ee6-4a55-4bd7-8dac-7e303ba1c68b"
+      },
+      {
+        "label": "John C. Joy, The Emperor Marcus Aurelius - A study in ideals",
+        "author": "John C. Joy",
+        "work": "The Emperor Marcus Aurelius - A study in ideals",
+        "chunk": "4b015be6-67c5-4fdd-824f-065437f9cf49"
+      },
+      {
+        "label": "John C. Joy, The Emperor Marcus Aurelius - A study in ideals",
+        "author": "John C. Joy",
+        "work": "The Emperor Marcus Aurelius - A study in ideals",
+        "chunk": "d5f317d6-7e8e-4146-bcbf-8b0674d2d739"
+      },
+      {
+        "label": "John C. Joy, The Emperor Marcus Aurelius - A study in ideals",
+        "author": "John C. Joy",
+        "work": "The Emperor Marcus Aurelius - A study in ideals",
+        "chunk": "4a1e6604-7955-42bc-8742-37e92640fa24"
+      },
+      {
+        "label": "Marcus Aurelius, Meditations 7.2 (tr. George Long)",
+        "author": "Marcus Aurelius",
+        "work": "Meditations",
+        "chunk": "809ca1c6-bbe1-476a-9137-09ad396da53a"
+      },
+      {
+        "label": "Marcus Aurelius, Meditations 12.14 (tr. George Long)",
+        "author": "Marcus Aurelius",
+        "work": "Meditations",
+        "chunk": "8e2891cd-2146-4922-9cfc-bf1fb6a75156"
+      },
+      {
+        "label": "Brad Inwood, The Pitfalls of Perfection: Stoicism for Non-Sages",
+        "author": "Brad Inwood",
+        "work": "The Pitfalls of Perfection: Stoicism for Non-Sages",
+        "chunk": "65b702d3-ffb0-4473-90c8-0f2a408276e0"
+      },
+      {
+        "label": "Marcus Aurelius, Meditations 5.9 (tr. George Long)",
+        "author": "Marcus Aurelius",
+        "work": "Meditations",
+        "chunk": "d4861da6-c46d-43be-9dba-6b8b67017ff2"
+      },
+      {
+        "label": "Marcus Aurelius, Meditations 6.11 (tr. George Long)",
+        "author": "Marcus Aurelius",
+        "work": "Meditations",
+        "chunk": "7d205edd-35da-4474-bbec-704b2fd31a3a"
+      },
+      {
+        "label": "Marcus Aurelius, Meditations 10.8 (tr. George Long)",
+        "author": "Marcus Aurelius",
+        "work": "Meditations",
+        "chunk": "91ccf104-8c1f-4b48-a92e-42e2aa1682d1"
+      },
+      {
+        "label": "Marcus Aurelius, Meditations 5.11 (tr. George Long)",
+        "author": "Marcus Aurelius",
+        "work": "Meditations",
+        "chunk": "57754188-f10e-4cf7-9b4e-6af979088b2d"
+      },
+      {
+        "label": "Marcus Aurelius, Meditations 7.59 (tr. George Long)",
+        "author": "Marcus Aurelius",
+        "work": "Meditations",
+        "chunk": "95e798ef-4db9-4ebc-92e0-8a3d0c2d50ef"
+      },
+      {
+        "label": "Marcus Aurelius, Meditations 11.12 (tr. George Long)",
+        "author": "Marcus Aurelius",
+        "work": "Meditations",
+        "chunk": "3ac29b93-7f79-4d3f-bd5c-97ebb2450f4e"
+      },
+      {
+        "label": "Marcus Aurelius, Meditations 12.3 (tr. George Long)",
+        "author": "Marcus Aurelius",
+        "work": "Meditations",
+        "chunk": "9ba18cd9-902a-43de-a6a1-24787b28f4b4"
+      }
+    ],
+    "model": "claude",
+    "generatedAt": "2026-12-11T02:07:01.059Z"
+  },
 };
