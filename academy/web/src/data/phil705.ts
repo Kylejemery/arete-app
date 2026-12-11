@@ -2858,8 +2858,8 @@ export const PHIL_705_SESSIONS_SOURCE: Phil705Session[] = [
   "id": 16,
   "title": "Fate, Providence, and the Rational Cosmos",
   "block": "Block G",
-  "primarySources": "L&S 46A–C, 54U; DL VII.135–139; Cicero, De Fato 17–20; Marcus Aurelius, Meditations 4.3, 9.28",
-  "keyConcepts": "Heimarmenē (fate); pronoia (providence); the Logos; determinism and compatibilism; cylinder argument",
+  "primarySources": "Diogenes Laërtius VII.22–24, 135–137 and 148–150; Cicero, De Fato (Yonge's chapters 10–11, 13–14 and 17–20; the cylinder is sections 41–43); Seneca, Letter 107; Epictetus, Enchiridion 53; Marcus Aurelius, Meditations 4.3 and 12.14; Augustine, City of God 5.8; Arnold and Zeller on fate and causes; Šuster on the cylinder (the Long and Sedley passages are not in the course corpus and are not used here)",
+  "keyConcepts": "Fate (heimarmenē) as the endless chain of causes and the reason by which the world goes on; providence (pronoia) and the dispute between Cleanthes and Chrysippus over whether everything fated is providential; the lazy argument and confatal events; principal and auxiliary causes; the cylinder; bivalence as a premise of the doctrine of fate; the willing follower of Cleanthes's hymn; Marcus's alternative, providence or atoms",
   "preSeminarBriefing": {
     "problem": "The Stoics believed the cosmos is a rational, ordered whole — governed by a divine rational principle called the Logos. Every event, including every human action, is part of the causal chain that flows from the Logos. This is heimarmenē: fate. But we have also established (Sessions 6–7) that assent is up to us, that we are responsible for our passions, that the dichotomy of control is logically grounded. How can both be true?",
     "whyItMatters": "The Stoic answer to this tension is one of the most sophisticated attempts in ancient philosophy to reconcile determinism with moral responsibility. It prefigures the modern compatibilist tradition (Hume, Kant, Frankfurt) by two millennia. Understanding it is essential for grasping why Stoic ethics is not fatalism — the view that effort is pointless — but a rigorous account of what genuine agency within a determined cosmos looks like.",
@@ -2942,124 +2942,124 @@ export const PHIL_705_SESSIONS_SOURCE: Phil705Session[] = [
   ],
   "exercises": [
     {
-      "title": "Exercise 16.1 — Reconstruction",
-      "body": "Apply the cylinder argument to the following case: a person who has spent years training in Stoic philosophy encounters an unexpected insult in public. Their response is measured and calm — they do not react with anger.\na) What is the antecedent cause?\nb) What is the principal cause of their measured response?\nc) Is their measured response 'fated'? In what sense?\nd) Are they responsible for it? Why?",
-      "answer": "a) Antecedent cause: the insult — the external event that produces the impression in the soul. b) Principal cause: the soul's own rational character, developed through years of Stoic training — the disposition to withhold assent from 'this is an injury' and to respond from logos rather than passion. c) Yes — in the sense that given the full causal history (their character, the situation, prior events), this response is the necessary outcome. But it is fated through their own character, not despite it. d) Yes — they are responsible because the response flows from their own rational nature and character. They cultivated that character; its expressions are their own. The fact that character-development was itself part of the causal order does not reduce responsibility — it extends it."
+      "title": "Exercise 16.1: The Cylinder Applied",
+      "body": "A driver is cut off in traffic and feels the first jolt of the impression that she has been wronged. One minute later she is shouting.\na) In Chrysippus's terms as Cicero reports them, what is the auxiliary and proximate cause here, and what is the principal cause?\nb) Is the shouting fated? Is it up to her? Answer both, using the cylinder.\nc) Why does Chrysippus think this answer keeps praise and blame just?",
+      "answer": "a) The auxiliary and proximate cause is the impression: being cut off, and the appearance of having been wronged. The principal cause is her own mind, which assents to that appearance; Zeller's summary: 'it is our will which assents to the impressions received.'\n\nb) Both. On the Stoic view everything happens by fate, so the shouting has antecedent causes. But, like the cylinder, which rolls 'according to its own proper force and nature' once pushed, she responds according to her own character. The push came from outside; the assent came from her. That is the sense in which it is up to her.\n\nc) Because responsibility tracks the principal cause. Cicero reports that Chrysippus held that 'though all happens by fate, he still denies that all happens by necessary and compulsory causes.' Her assent is not compelled by the impression, so blame for the outburst falls on her mind, not on the driver who cut her off. A strong answer adds that a different mind, given the same push, could have declined to assent."
     },
     {
-      "title": "Exercise 16.2 — Analysis",
-      "body": "The Stoic compatibilist position requires the distinction between antecedent and principal causes to do significant philosophical work. Test its limits:\na) Suppose a person was raised in an environment that systematically instilled false values — they cannot easily distinguish cognitive from non-cognitive impressions. Is their failure to assent correctly their responsibility?\nb) How does the Stoic answer differ from a hard determinist who says 'no one is ever really responsible'?\nc) How does it differ from a libertarian who says 'free will requires a break in the causal chain'?",
-      "answer": "a) The Stoic answer is nuanced: to the extent that the person's character (even if shaped by bad environment) is still their own rational nature, their actions are their own. But the Stoics also recognized that some people are so damaged by environment that philosophical progress requires external help — the role of the teacher (Epictetus, Musonius Rufus) is to provide the antecedent conditions that enable the principal cause (the student's own reason) to operate better. b) Hard determinism: responsibility is an illusion — all causes are antecedent, and no response is truly the agent's own. Stoics deny this: principal causes are real causes, and the soul's own rational nature is a genuine explanatory factor. c) Libertarians require agent-causation outside the natural causal order. Stoics say this is unnecessary: freedom is internal self-determination, not a break in causation."
+      "title": "Exercise 16.2: The Anti-Fate Argument in Logical Form",
+      "body": "Cicero reports an argument that runs from 'If all happens by fate, then every effect is determined by an anterior cause' to the conclusion that 'all praise and blame must be equally unjust.'\na) Write the argument as a chain of conditionals ending in a single conditional: if all happens by fate, then praise and blame are unjust.\nb) The opponent of fate then adds a premise and draws a conclusion. Which indemonstrable does this final step have the form of?\nc) Which link in your chain does Chrysippus reject, and how?",
+      "answer": "a) If all happens by fate, every effect is determined by an anterior cause. If every effect is so determined, the cause of appetite does not depend on us. If the cause of appetite does not depend on us, appetite is not in our power. If appetite is not in our power, neither is what follows from it. If what follows from appetite is not in our power, praise and blame are unjust. So: if all happens by fate, praise and blame are unjust.\n\nb) The second indemonstrable: if the first, the second; not the second; therefore not the first. If all happens by fate, praise and blame are unjust; praise and blame are not unjust; therefore not all happens by fate.\n\nc) He accepts the first link and rejects the move from 'determined by an anterior cause' to 'not in our power'. He distinguishes principal causes from auxiliary and proximate ones: the impression is an antecedent cause, but the assent belongs to the mind, as the cylinder's rolling belongs to its shape. So the effect can be fated without being necessary in the compulsory sense, and praise and blame survive."
     },
     {
-      "title": "Exercise 16.3 — Socratic Proctor Warm-Up",
-      "body": "The Stoics held the cosmos is providential — arranged for the best. A student recently lost a close friend to illness. They say: 'How can this be part of a providential order? It is simply evil.' Write 150–200 words articulating the Stoic response with philosophical precision — and without dismissing the student's grief.",
-      "answer": "[Open response. Strong Stoic answer: the Stoics do not say individual losses are not painful or that the cosmos optimizes for individual comfort. They say: (1) the loss is a dispreferred indifferent — genuinely painful, but not a genuine evil in the ethical sense, because it does not damage the soul's rational capacity; (2) providence operates at the level of the whole, not individual events — the cosmos is arranged for the flourishing of rational nature in general, not for any one person's ease; (3) the Sage grieves — the Stoics did not deny natural emotional responses (propatheiai) — but does not add the judgment 'this is a great evil that destroys my good.' The response should acknowledge the grief while distinguishing it from the further evaluative judgment that grief tempts us to add.]"
+      "title": "Exercise 16.3: Confatal Events",
+      "body": "a) State the lazy argument as Cicero gives it, and Chrysippus's reply.\nb) Cicero's Milo example says that 'he will contend' is a copulative proposition. Using Session 8, explain what that means and why it defeats the lazy argument.\nc) The session says the confatal reply shows that action is not pointless, but does not yet show that action is up to us. Explain the difference.",
+      "answer": "a) 'Whether you consult a physician, or whether you do not, you will recover.' Chrysippus replies that 'it is as much fated that you shall consult a physician as that you shall recover.' Recovery and consultation are confatal: fated together.\n\nb) A copulative proposition is a conjunction, true only if every conjunct is true. 'Milo will wrestle' includes 'someone will wrestle with Milo'; there is no contest without an adversary. So you cannot keep the fated outcome while dropping a part of it. Likewise the fated proposition is 'you will consult a physician and recover', and the lazy man cannot detach the recovery.\n\nc) The confatal reply shows that what we do is among the causes of what happens, so doing nothing is not an option that leaves the outcome the same. But a determinist can grant all that and still say the consulting was itself fixed by outside causes. Whether the consulting is up to us needs the theory of principal and auxiliary causes in Part 3."
     },
     {
-      "title": "Exercise 16.4 — Formal Logic",
-      "body": "The lazy argument (Session 10) used the conditional to argue that fate makes action pointless. Now apply the cylinder argument to refute it formally:\nLazy argument: 'If it is fated that you recover, you recover whether you act or not. Therefore acting makes no difference.'\nCylinder rebuttal: identify which part of the lazy argument's conditional conflates antecedent and principal causes, and state the corrected conditional.",
-      "answer": "The error: 'you recover whether you act or not' treats the outcome as independent of the agent's own causal contribution — as if fate operates only through antecedent causes external to the agent. The cylinder argument corrects this: the agent's own action (principal cause) is part of the causal chain that produces the recovery. The corrected conditional: 'If it is fated that you recover via your own action (antecedent cause: your rational character disposes you to seek treatment; principal cause: you actually seek it), then you are fated to recover — through acting.' The agent's action is inside the fate-conditional, not outside it. Fate does not bypass the agent's own causal contribution; it includes it."
+      "title": "Exercise 16.4: Providence, Evil, and Marcus's Alternative",
+      "body": "a) Arnold reports a disagreement between Cleanthes and Chrysippus about fate and providence. State it and the reason Cleanthes gave.\nb) Marcus writes 'either there is providence or atoms.' What does he conclude follows for his conduct under either branch?\nc) Is Marcus's alternative a retreat from the doctrine of the founders? Give a reason for your view.",
+      "answer": "a) The school agreed that all that happens by providence also happens by fate. But Cleanthes would not allow, as Chrysippus did, that everything that happens by fate happens providentially, because, 'being deeply conscious of the evil existing in the universe', he 'refused to hold providence responsible for it.'\n\nb) Under either branch, his own ruling part remains his to use well. In 12.14 he tells himself that even in a purposeless confusion he should be content that he has in himself a ruling intelligence. If there is providence, he should recall that the world is a kind of political community and accept his share.\n\nc) [Open response. A good answer notes that the founders argued that everything happens by fate and by providence, while Marcus treats the question as unsettled for practical purposes. One view: it is a retreat, since Chrysippus worked to prove 'everything is done in consequence of fate.' Another view, offered in the session as the course's own reading: it is a practical rule that does not deny the doctrine, only refuses to let right conduct wait on it.]"
     }
   ],
   "quiz": [
     {
-      "question": "The Stoic term 'heimarmenē' refers to:",
+      "question": "According to Diogenes Laërtius, God is one and the same with:",
       "options": [
-        "A) The divine rational principle immanent in all matter",
-        "B) Fate — the causal chain through which the Logos is expressed in time",
-        "C) The Sage's immunity to false impressions",
-        "D) The natural affiliation of creatures with their own constitution"
-      ],
-      "correct": "B"
-    },
-    {
-      "question": "The 'Logos' in Stoic physics is:",
-      "options": [
-        "A) The faculty of language in rational beings",
-        "B) The set of valid logical inference rules",
-        "C) The Sage's inner voice of conscience",
-        "D) The divine rational principle that is immanent in the cosmos — the active force that orders passive matter"
-      ],
-      "correct": "D"
-    },
-    {
-      "question": "In the cylinder argument, the 'antecedent cause' is:",
-      "options": [
-        "A) The cylinder's own shape and weight",
-        "B) The rational soul's character",
-        "C) The external push that initiates the motion",
-        "D) The outcome of the motion"
+        "A) The four elements",
+        "B) Fortune and chance",
+        "C) Reason, Fate, and Zeus",
+        "D) The void"
       ],
       "correct": "C"
     },
     {
-      "question": "In the cylinder argument, the 'principal cause' is:",
+      "question": "On Arnold's report, what would Cleanthes not allow that Chrysippus was prepared to accept?",
       "options": [
-        "A) The external push",
-        "B) The outcome of the action",
-        "C) The cylinder's own nature — what determines the character of its response",
-        "D) The fate that determined the cylinder would be pushed"
-      ],
-      "correct": "C"
-    },
-    {
-      "question": "Stoic compatibilism holds that an action is 'up to us' when:",
-      "options": [
-        "A) It has no prior causes at all",
-        "B) It is caused by a supernatural free will outside the causal order",
-        "C) The agent was unaware of any prior causes",
-        "D) It flows from the agent's own rational nature and character, as opposed to external compulsion"
-      ],
-      "correct": "D"
-    },
-    {
-      "question": "Harry Frankfurt's distinction between first-order desires and second-order volitions maps onto the Stoic framework as:",
-      "options": [
-        "A) The distinction between impulse (hormē) and assent — freedom consists in second-order endorsement of first-order impulses",
-        "B) The distinction between lekta and external objects",
-        "C) The distinction between fate and providence",
-        "D) The distinction between the Sage and the prokopton"
+        "A) That all things that happen by fate happen providentially",
+        "B) That all that happens by providence also happens by fate",
+        "C) That fate is a chain of causes",
+        "D) That divination is real"
       ],
       "correct": "A"
     },
     {
-      "question": "Stoic 'providence' (pronoia) means:",
+      "question": "When Zeno's slave pleaded that it was his fate to steal, Zeno replied:",
       "options": [
-        "A) Every individual event is pleasant and just",
-        "B) The cosmos as a whole is rationally ordered for the flourishing of rational beings, even if individual events are painful",
-        "C) The Logos personally intervenes in human affairs",
-        "D) Death and loss are illusions within the rational order"
+        "A) That nothing is fated",
+        "B) That theft is indifferent",
+        "C) That the slave should consult a diviner",
+        "D) Yes, and to be beaten too"
+      ],
+      "correct": "D"
+    },
+    {
+      "question": "What was Chrysippus's reply to the lazy argument about recovering from illness?",
+      "options": [
+        "A) Recovery is never fated",
+        "B) Consulting the physician is as much fated as recovering; the two are confatal",
+        "C) Physicians cannot change what is fated, so there is no need to consult one",
+        "D) The argument is valid but its premise is unknowable"
       ],
       "correct": "B"
     },
     {
-      "question": "The Stoic response to the worry about 'moral luck' (that character is shaped by prior causes) is:",
+      "question": "In Cicero's Milo example, why can't Milo be fated to wrestle whether or not he meets an opponent?",
       "options": [
-        "A) Luck is real — responsibility is therefore a fiction",
-        "B) Only the Sage has a character that is genuinely their own",
-        "C) External causes fully explain character, so the Stoic abandons the concept of responsibility",
-        "D) Philosophical training is itself part of the causal order, and choosing to engage in it is an exercise of one's rational nature"
+        "A) Wrestling is not in our power",
+        "B) Fate does not govern athletic contests",
+        "C) 'He will contend' is a copulative proposition, since there is no contest without an adversary",
+        "D) The proposition is neither true nor false"
       ],
-      "correct": "D"
+      "correct": "C"
     },
     {
-      "question": "The key difference between Stoic compatibilism and hard determinism is:",
+      "question": "In the cylinder analogy, what corresponds to the push?",
       "options": [
-        "A) Hard determinism denies that principal causes are real causal contributions; Stoicism affirms that the soul's own rational nature is a genuine cause",
-        "B) Hard determinism accepts fate; Stoicism rejects it",
-        "C) Hard determinism requires the Logos; Stoicism does not",
-        "D) There is no meaningful difference — both positions entail that no one is responsible"
+        "A) The impression that strikes the senses, an auxiliary and proximate cause",
+        "B) The mind's assent, the principal cause",
+        "C) Providence",
+        "D) The cylinder's shape"
       ],
       "correct": "A"
     },
     {
-      "question": "Chrysippus's cylinder argument was specifically designed to:",
+      "question": "Once pushed, why does the cylinder roll rather than slide?",
       "options": [
-        "A) Prove that fate does not exist",
-        "B) Show that freedom requires a break in the causal chain",
-        "C) Distinguish antecedent from principal causes, preserving responsibility within a deterministic framework",
-        "D) Refute the lazy argument by denying fate"
+        "A) Because the push was strong enough",
+        "B) Because fate requires it to roll",
+        "C) By chance",
+        "D) Because it moves according to its own proper force and nature"
+      ],
+      "correct": "D"
+    },
+    {
+      "question": "Why, according to Cicero, did Chrysippus need every proposition to be either true or false?",
+      "options": [
+        "A) Otherwise the Liar could not be solved",
+        "B) Otherwise he could not prove that everything happens by fate",
+        "C) Otherwise the indemonstrables would be invalid",
+        "D) Otherwise divination would be impossible"
+      ],
+      "correct": "B"
+    },
+    {
+      "question": "How does Cicero describe Chrysippus's position in the debate between necessity and free assent?",
+      "options": [
+        "A) He holds a middle course, like an honorary arbiter, but comes nearest those who free the soul from necessity",
+        "B) He sides entirely with those who say the soul acts by compulsion",
+        "C) He denies that there are antecedent causes",
+        "D) He agrees with Epicurus's swerve"
+      ],
+      "correct": "A"
+    },
+    {
+      "question": "In the lines of Cleanthes that Seneca translates, what happens to the unwilling soul?",
+      "options": [
+        "A) It escapes fate",
+        "B) It is led",
+        "C) It is dragged along",
+        "D) It is destroyed"
       ],
       "correct": "C"
     }
