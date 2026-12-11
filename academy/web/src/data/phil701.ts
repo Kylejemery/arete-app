@@ -11,6 +11,8 @@
 
 import type { LanguageSession } from '@/data/grek101';
 import type { QuizQuestion } from '@/components/StudentQuiz';
+import type { DeepenedSession, DeepenedSource } from '@/data/deepened';
+import { PHIL701_DEEPENED } from '@/data/phil701_deepened';
 
 export interface Phil701Session {
   id: number;                        // 2–14
@@ -38,6 +40,7 @@ export interface Phil701Session {
   // open (question + reference answer, graded by the Proctor), mc, or msq —
   // see StudentQuiz.
   quiz: QuizQuestion[];
+  sources?: DeepenedSource[];        // corpus passages a rewritten session cites
   practiceAssignment?: {
     coreIdea: string;
     assignment: string;
@@ -46,7 +49,7 @@ export interface Phil701Session {
   };
 }
 
-export const PHIL_701_SESSIONS: Phil701Session[] = [
+const PHIL_701_SESSIONS_SOURCE: Phil701Session[] = [
   {
     "id": 2,
     "title": "The Good, the Bad, and the Indifferent",
@@ -69,8 +72,8 @@ export const PHIL_701_SESSIONS: Phil701Session[] = [
         },
         {
           "source": "Sellars, Stoicism (2006)",
-          "passage": "as assigned",
-          "note": "Best single-volume overview of the complete Stoic system — physics, logic, ethics. Clear, rigorous, current. PHIL 701 spine."
+          "passage": "Ch. 5, 'Stoic ethics' (pp. 107–134)",
+          "note": "The ethics chapter, which opens on oikeiōsis as the origin of value. Read it for the Stoic account of good, bad and indifferent; the session's argument is in the primary texts."
         },
         {
           "source": "Sellars, The Art of Living (2003)",
@@ -256,8 +259,8 @@ export const PHIL_701_SESSIONS: Phil701Session[] = [
         },
         {
           "source": "Sellars, Stoicism (2006)",
-          "passage": "as assigned",
-          "note": "Best single-volume overview of the complete Stoic system — physics, logic, ethics. Clear, rigorous, current. PHIL 701 spine."
+          "passage": "Ch. 3, 'Stoic logic' (pp. 55–80)",
+          "note": "The Stoics filed the theory of knowledge under logic, and this chapter covers it alongside dialectic and language: read it for impressions and assent."
         }
       ]
     },
@@ -602,8 +605,8 @@ export const PHIL_701_SESSIONS: Phil701Session[] = [
         },
         {
           "source": "Sellars, Stoicism (2006)",
-          "passage": "as assigned",
-          "note": "Best single-volume overview of the complete Stoic system — physics, logic, ethics. Clear, rigorous, current. PHIL 701 spine."
+          "passage": "Ch. 5, 'Stoic ethics' (pp. 107–134)",
+          "note": "The chapter opens on oikeiōsis, the natural affiliation the session builds on, before turning to appropriate actions."
         }
       ]
     },
@@ -929,8 +932,8 @@ export const PHIL_701_SESSIONS: Phil701Session[] = [
         },
         {
           "source": "Sellars, Stoicism (2006)",
-          "passage": "as assigned",
-          "note": "Best single-volume overview of the complete Stoic system — physics, logic, ethics. Clear, rigorous, current. PHIL 701 spine."
+          "passage": "Ch. 5, 'Stoic ethics' (pp. 107–134)",
+          "note": "The ethics chapter, read this time for the passions and the good feelings of the wise."
         }
       ]
     },
@@ -1101,8 +1104,8 @@ export const PHIL_701_SESSIONS: Phil701Session[] = [
         },
         {
           "source": "Sellars, Stoicism (2006)",
-          "passage": "as assigned",
-          "note": "Best single-volume overview of the complete Stoic system — physics, logic, ethics. Clear, rigorous, current. PHIL 701 spine."
+          "passage": "Ch. 4, 'Stoic physics' (pp. 81–106)",
+          "note": "The Stoics treated fate and providence as part of physics, so they sit in this chapter."
         }
       ]
     },
@@ -1575,8 +1578,8 @@ export const PHIL_701_SESSIONS: Phil701Session[] = [
         },
         {
           "source": "Sellars, Stoicism (2006)",
-          "passage": "as assigned",
-          "note": "Best single-volume overview of the complete Stoic system — physics, logic, ethics. Clear, rigorous, current. PHIL 701 spine."
+          "passage": "Ch. 2, 'The Stoic system' (pp. 31–54)",
+          "note": "How the Stoics understood philosophy itself: practical, lived, and divided into logic, physics and ethics. Background for the seminar on the examined life."
         }
       ]
     },
@@ -1711,8 +1714,8 @@ export const PHIL_701_SESSIONS: Phil701Session[] = [
         },
         {
           "source": "Sellars, Stoicism (2006)",
-          "passage": "as assigned",
-          "note": "Best single-volume overview of the complete Stoic system — physics, logic, ethics. Clear, rigorous, current. PHIL 701 spine."
+          "passage": "'Guide to further reading' (pp. 167–186)",
+          "note": "Sellars's guide to the scholarship at the back of the book. Use it to find secondary sources for your paper."
         }
       ]
     },
@@ -1892,8 +1895,8 @@ export const PHIL_701_SESSIONS: Phil701Session[] = [
         },
         {
           "source": "Sellars, Stoicism (2006)",
-          "passage": "as assigned",
-          "note": "Best single-volume overview of the complete Stoic system — physics, logic, ethics. Clear, rigorous, current. PHIL 701 spine."
+          "passage": "Ch. 2, 'The Stoic system' (pp. 31–54)",
+          "note": "Reread for the synthesis: how logic, physics and ethics fit together as one system."
         }
       ]
     },
@@ -2146,11 +2149,6 @@ export const PHIL_701_SESSIONS: Phil701Session[] = [
           "source": "Musonius Rufus",
           "passage": "Lecture 5, 'Which is more effective, theory or practice?'",
           "note": "The standard the Examination applies, stated by a teacher of Epictetus."
-        },
-        {
-          "source": "Sellars, Stoicism (2006)",
-          "passage": "as assigned",
-          "note": "Best single-volume overview of the complete Stoic system — physics, logic, ethics. Clear, rigorous, current. PHIL 701 spine."
         }
       ]
     },
@@ -2344,6 +2342,24 @@ export const PHIL_701_SESSIONS: Phil701Session[] = [
     }
   }
 ];
+
+// A rewritten session replaces the briefing fields it gives and the lesson
+// parts, and adds its sources; the required reading, title, exercises, quiz
+// and practice assignment stay as above.
+function applyDeepened701(sessions: Phil701Session[], deepened: Record<number, DeepenedSession>): Phil701Session[] {
+  return sessions.map(s => {
+    const d = deepened[s.id];
+    if (!d) return s;
+    return {
+      ...s,
+      preSeminarBriefing: { ...s.preSeminarBriefing, ...(d.briefingFields ?? { problem: d.briefing }) },
+      parts: d.parts,
+      sources: d.sources,
+    };
+  });
+}
+
+export const PHIL_701_SESSIONS: Phil701Session[] = applyDeepened701(PHIL_701_SESSIONS_SOURCE, PHIL701_DEEPENED);
 
 // Adapts a Phil701Session into the LanguageSession-compatible object the
 // LanguageLessonContent renderer expects. Sessions have no explicit learning
