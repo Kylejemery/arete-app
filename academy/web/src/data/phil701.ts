@@ -1471,8 +1471,8 @@ const PHIL_701_SESSIONS_SOURCE: Phil701Session[] = [
       {
         "title": "Part 1 — The Stoic Telos: Three Senses of 'Nature'",
         "content": [
-          "The Stoic formula '{{kata-phusin|live according to nature}}' was introduced by Zeno and refined through the school's history. Diogenes Laertius reports Zeno's version as 'living consistently' (homologoumenōs zēn), later refined by Cleanthes as 'living consistently with nature' and by Chrysippus as 'living in accordance with the experience of events that happen by nature.'",
-          "The three senses of 'nature' that must be combined: First, cosmic nature — the {{logos|logos}} governing the universe. Living according to cosmic nature means accepting what the logos brings, embracing fate with amor fati, and not resisting what cannot be changed. Second, human nature — the rational, social animal. Living according to human nature means exercising reason fully, living in community with other rational beings, and meeting one's obligations as a social animal. Third, individual nature — your particular constitution, talents, roles, and circumstances. Living according to individual nature means playing the roles you have been given as well as they can be played, using your particular capacities in service of virtue."
+          "The Stoic formula '{{kata-phusin|live according to nature}}' was introduced by Zeno and refined through the school's history. Diogenes Laertius (VII.87, Hicks) says Zeno was the first to designate as the end \"life in agreement with nature,\" which is \"the same as a virtuous life,\" and that Cleanthes, Posidonius and Hecato said the same. Chrysippus put it as \"living in accordance with experience of the actual course of nature.\" At VII.89 Diogenes adds that Chrysippus meant both universal nature and the nature of man, while Cleanthes meant the nature of the universe alone. The often-repeated story that Zeno said only 'live consistently' and Cleanthes added 'with nature' comes from later summaries (for example Stock's Guide to Stoicism), not from Diogenes.",
+          "The three senses of 'nature' that must be combined: First, cosmic nature — the {{logos|logos}} governing the universe. Living according to cosmic nature means accepting what the logos brings, being, in Marcus's words, \"satisfied with everything that is assigned to it by the common nature\" (Meditations 8.7), and not resisting what cannot be changed. (The Latin label amor fati is Nietzsche's, not an ancient Stoic term.) Second, human nature — the rational, social animal. Living according to human nature means exercising reason fully, living in community with other rational beings, and meeting one's obligations as a social animal. Third, individual nature — your particular constitution, talents, roles, and circumstances. Living according to individual nature means playing the roles you have been given as well as they can be played, using your particular capacities in service of virtue. Diogenes names only the first two senses; the closest ancient source for the third is Cicero's \"two characters\" in De Officiis 1.107, where one is universal and \"The other character is the one that is assigned to individuals in particular.\" The three-way split is this course's summary."
         ],
         "tables": [
           [
@@ -1483,7 +1483,7 @@ const PHIL_701_SESSIONS_SOURCE: Phil701Session[] = [
             ],
             [
               "Cosmic nature (logos, fate)",
-              "Acceptance of and alignment with what happens; amor fati",
+              "Acceptance of and alignment with what happens (Meditations 8.7)",
               "Discipline of desire: want what the logos brings"
             ],
             [
@@ -1504,7 +1504,7 @@ const PHIL_701_SESSIONS_SOURCE: Phil701Session[] = [
         "content": [
           "The goal of living according to nature is {{eudaimonia|eudaimonia}} — a Greek term often translated 'happiness' but better understood as 'flourishing' or 'the good life.' Eudaimonia for the Stoics is not a feeling state (not what we mean by 'feeling happy') but a condition of the soul: the stable, excellent functioning of the rational faculty in accordance with {{arete|virtue}}.",
           "The Stoic account of eudaimonia has three distinctive features that separate it from rival theories. First, it is internal — eudaimonia is a condition of your soul, not a state of your circumstances. The Sage is eudaimōn in prison. Second, it is complete — virtue is sufficient for eudaimonia; nothing external is needed. Third, it is active — eudaimonia is not a passive state of satisfaction but the active exercise of rational virtue in the circumstances of one's life.",
-          "Aristotle's competing view is instructive by contrast. For Aristotle, eudaimonia requires external goods — health, friendship, a degree of wealth, civic participation. The absolutely destitute person cannot flourish. The Stoic response: Aristotle has confused the occasions for virtue with the conditions of flourishing. You need health to exercise certain virtues (courage in athletic contexts, generosity when you have something to give) — but the health is not itself constitutive of flourishing. The virtuous exercise is."
+          "Aristotle's competing view is instructive by contrast. For Aristotle, eudaimonia requires external goods — health, friendship, a degree of wealth, civic participation. He says happiness \"does require the addition of external goods\" because \"without appliances it is impossible, or at all events not easy, to do noble actions\" (NE 1.8), and he holds that no one calls Priam happy after his losses (NE 1.9–1.10), though the good man, like \"a good shoemaker,\" makes the best of what he is given and is never wretched. The Stoic response: Aristotle has confused the occasions for virtue with the conditions of flourishing. You need health to exercise certain virtues (courage in athletic contexts, generosity when you have something to give) — but the health is not itself constitutive of flourishing. The virtuous exercise is."
         ]
       },
       {
@@ -1512,13 +1512,13 @@ const PHIL_701_SESSIONS_SOURCE: Phil701Session[] = [
         "content": [
           "What does the life 'according to nature' actually look like from the outside? Not, as the caricature has it, a life of cold detachment and indifference to everything that happens. The Stoic {{telos|telos}} produces a specific kind of engagement with the world.",
           "Engagement without attachment: the Stoic acts fully and cares deeply about what she does, while holding all outcomes with the reserve clause. She is present, responsive, vigorous in pursuit of what virtue requires — but not devastated when outcomes differ from hopes.",
-          "Rationality as the form of every activity: the Stoic does not do a separate 'philosophy' activity and then live the rest of life differently. The Stoic's rational examination of impressions, discipline of desire, and fulfilment of role obligations are not practices added to life — they are the form that life takes. Philosophy, as Hadot insists, is not a theory about life — it is a way of living.",
+          "Rationality as the form of every activity: the Stoic does not do a separate 'philosophy' activity and then live the rest of life differently. The Stoic's rational examination of impressions, discipline of desire, and fulfilment of role obligations are not practices added to life — they are the form that life takes. The modern scholar Pierre Hadot made this reading famous: philosophy as a way of living rather than a theory about life. It is his interpretation, not an ancient formula.",
           "The integration of the three disciplines: living according to nature is the simultaneous operation of all three disciplines — governing desire (wanting what the logos brings), acting appropriately (fulfilling kathēkonta in all roles), and maintaining constant vigilance over assent (prosochē as the background condition of rational living). These are not three separate things; they are three aspects of one way of being."
         ],
         "tables": [
           [
             [
-              "Epictetus Discourses 1.20: 'The philosophers say that the first and greatest task of philosophy is the testing of appearances (phantasiai), and not admitting any untested appearance.' The testing is the life."
+              "Epictetus, Discourses 1.20 (Long): \"it is the chief and the first work of a philosopher to examine appearances, and to distinguish them, and to admit none without examination.\" He compares it to the assayer who tests a coin by sight, touch, smell and hearing. The testing is the life."
             ]
           ]
         ]
@@ -1528,7 +1528,7 @@ const PHIL_701_SESSIONS_SOURCE: Phil701Session[] = [
       {
         "title": "Exercise 10.1 — The Three Senses of Nature",
         "body": "For each of the following situations, identify which sense of 'nature' is most relevant and what 'living according to nature' requires:\n1. You have been diagnosed with a chronic illness.\n2. You are deciding whether to report a colleague's misconduct.\n3. You are considering whether to spend more time developing a particular talent.",
-        "answer": "1. Primarily cosmic nature (fate): living according to nature means accepting this event as part of the logos's ordering — amor fati, not resistance. Individual nature is also relevant: your particular circumstances now include this illness; living according to your individual nature means playing your roles as well as possible within this constraint. The illness is a dispreferred indifferent — the response to it is a preferred action.\n2. Primarily human nature (rational, social animal): your role as a rational, social animal generates obligations of justice. The kathēkon of your human role requires that you act for the common good, which includes reporting genuine misconduct. Individual nature may specify how: your particular position, relationships, and circumstances determine the appropriate form of action.\n3. Primarily individual nature: your particular talents are part of your given constitution. Developing them in service of your roles and in accordance with virtue is living according to your individual nature. The relevant question: does this development serve virtue and your roles, or does it serve vanity and the desire for external recognition?"
+        "answer": "1. Primarily cosmic nature (fate): living according to nature means accepting this event as part of the common nature's ordering, being \"satisfied with everything that is assigned\" (Meditations 8.7), not resisting it. Individual nature is also relevant: your particular circumstances now include this illness; living according to your individual nature means playing your roles as well as possible within this constraint. The illness is a dispreferred indifferent — the response to it is a preferred action.\n2. Primarily human nature (rational, social animal): your role as a rational, social animal generates obligations of justice. The kathēkon of your human role requires that you act for the common good, which includes reporting genuine misconduct. Individual nature may specify how: your particular position, relationships, and circumstances determine the appropriate form of action.\n3. Primarily individual nature: your particular talents are part of your given constitution. Developing them in service of your roles and in accordance with virtue is living according to your individual nature. The relevant question: does this development serve virtue and your roles, or does it serve vanity and the desire for external recognition?"
       },
       {
         "title": "Exercise 10.2 — Eudaimonia vs. Happiness",
@@ -1538,12 +1538,17 @@ const PHIL_701_SESSIONS_SOURCE: Phil701Session[] = [
       {
         "title": "Exercise 10.3 — Hadot's Contribution",
         "body": "Pierre Hadot argues that ancient philosophy was not primarily a set of theoretical doctrines but a way of life. How does PHIL 701 as a course embody this claim? What would be different if it were merely theoretical?",
-        "answer": "If PHIL 701 were merely theoretical, its goal would be: understand what the Stoics said, evaluate the arguments, reach correct beliefs about Stoic ethics. The assignments would test comprehension and argument analysis. If it embodies Hadot's claim, its goal is: through engagement with Stoic arguments and exercises, begin to practice the disciplines — to test impressions, redirect desire, fulfill obligations better, practice prosochē. The assignments are then not just analytical but formative: they ask you to apply, to reflect on your own experience, to practice. The difference shows in what counts as success: for the theoretical course, correct belief; for the practical course, a changed way of engaging with impressions, desires, and actions. Hadot's claim: the ancient philosophical school was not a university — it was a gymnasium for the soul. The doctrines were the equipment; the practice was the workout."
+        "answer": "If PHIL 701 were merely theoretical, its goal would be: understand what the Stoics said, evaluate the arguments, reach correct beliefs about Stoic ethics. The assignments would test comprehension and argument analysis. If it embodies Hadot's claim, its goal is: through engagement with Stoic arguments and exercises, begin to practice the disciplines — to test impressions, redirect desire, fulfill obligations better, practice prosochē. The assignments are then not just analytical but formative: they ask you to apply, to reflect on your own experience, to practice. The difference shows in what counts as success: for the theoretical course, correct belief; for the practical course, a changed way of engaging with impressions, desires, and actions. The gymnasium image is this course's summary of Hadot's modern interpretation (Philosophy as a Way of Life). The ancient texts point the same way: Epictetus says the first work of a philosopher is to test appearances, not to collect doctrines (Discourses 1.20)."
       },
       {
         "title": "Exercise 10.4 — Your Telos",
         "body": "Return to the sentence you prepared before the session: your current statement of what you take to be the goal of your life. Examine it against the Stoic formula. Is it eph' hēmin? Does it depend on externals? Could it be revised to be more consistent with the Stoic telos without losing what you care about most?",
         "answer": "Personal response — no single answer. The exercise aims to make the Stoic telos personally relevant. Strong responses will identify what in their stated goal is genuinely eph' hēmin (the quality of effort, the virtuous engagement) and what is not (external outcomes, others' recognition, specific results). The revision should preserve the orientation (what they care about) while releasing the attachment to outcomes. Most students will find that what they most care about — genuine connection, excellent work, contribution to others — can be reformulated in ways consistent with the Stoic telos. What gets released in the revision is usually the anxiety about whether the external results materialize."
+      },
+      {
+        "title": "Exercise 10.5 — Priam and the Shoemaker",
+        "body": "Aristotle says happiness \"does require the addition of external goods\" and that no one calls Priam happy after his losses (Nicomachean Ethics 1.8–1.10). Diogenes reports the Stoic reply: \"it is in virtue that happiness consists\" (VII.89). Seneca (Letter 76) argues from how we judge people: a man with health, riches and pedigree who is \"confessedly bad\" is disapproved of. Write the strongest case for each side. Then say where Aristotle and the Stoics actually agree, using Aristotle's shoemaker who \"makes the handsomest shoe he can out of the leather which has been given him\" (NE 1.10).",
+        "answer": "Aristotle's side: virtue needs material to act on; a person stripped of friends, family and means cannot do the noble actions virtue consists in, and a life ending like Priam's is not one anyone would call blessed. The Stoic side: if happiness depended on externals, it would be hostage to fortune and the good person could be robbed of the good; but we judge people good or bad by character, not by possessions (Seneca 76), and virtue is \"choice-worthy for its own sake\" (DL VII.89). The agreement: both say the good person bears misfortune well and is never wretched (Aristotle's shoemaker, NE 1.10). The disagreement is narrower: Aristotle says Priam's good man is not wretched but not blessed either; the Stoics say virtue alone is enough for happiness, and externals are the leather, not the goodness of the shoe."
       }
     ],
     "quiz": [
@@ -1552,18 +1557,18 @@ const PHIL_701_SESSIONS_SOURCE: Phil701Session[] = [
         "question": "1. What is the Stoic telos?",
         "options": ["Pleasure wisely managed (hēdonē)", "Living according to nature (kata phusin zēn)", "Freedom from all feeling (apatheia as numbness)", "Political honor earned through service"],
         "correct": 1,
-        "explanation": "The telos is living according to nature — the three-fold alignment with cosmic nature (the logos), human nature (rational and social), and individual nature (your constitution and roles)."
+        "explanation": "Diogenes Laertius (VII.87): Zeno was first to designate the end as \"life in agreement with nature,\" which is \"the same as a virtuous life.\" Pleasure, the Stoics said, is a by-product, not the goal (VII.86)."
       },
       {
-        "question": "2. Who introduced the formula 'live consistently' and who developed it?",
-        "answer": "Zeno introduced it; Cleanthes refined it as 'consistently with nature'; Chrysippus as 'in accordance with experience of events that happen by nature'"
+        "question": "2. According to Diogenes Laertius (VII.87–89), who first named the end as life in agreement with nature, and how did Chrysippus and Cleanthes differ?",
+        "answer": "Zeno was first (\"life in agreement with nature\"), and Cleanthes, Posidonius and Hecato followed him. Chrysippus put it as \"living in accordance with experience of the actual course of nature,\" meaning both universal nature and the nature of man; Cleanthes meant the nature of the universe alone. The version where Zeno said only 'live consistently' and Cleanthes added 'with nature' comes from later summaries, not Diogenes."
       },
       {
         "type": "msq",
         "question": "3. Which of the following are the three senses of 'nature' in the Stoic formula?",
         "options": ["Cosmic nature (the logos/fate)", "Animal nature (instinct and appetite)", "Human nature (rational, social animal)", "Divine nature apart from the world", "Individual nature (your constitution, roles, circumstances)"],
         "correct": [0, 2, 4],
-        "explanation": "Cosmic, human, and individual — the whole, the kind, and the particular. Instinct is what reason supersedes, and the Stoic God is not apart from the world but immanent in it."
+        "explanation": "Cosmic, human, and individual: the whole, the kind, and the particular. This three-way split is the course's summary: Diogenes (VII.89) names universal and human nature, and the individual sense is closest to Cicero's second \"character\" (De Officiis 1.107). Instinct is what reason supersedes (\"reason supervenes to shape impulse scientifically,\" DL VII.86), and the Stoic God is not apart from the world but immanent in it."
       },
       {
         "question": "4. What is eudaimonia?",
@@ -1575,11 +1580,11 @@ const PHIL_701_SESSIONS_SOURCE: Phil701Session[] = [
       },
       {
         "question": "6. How does the Stoic telos differ from Aristotle's?",
-        "answer": "Aristotle requires external goods (health, friendship, wealth) for eudaimonia. The Stoics hold virtue is sufficient — external goods are occasions for virtue, not constitutive of flourishing."
+        "answer": "Aristotle says happiness \"does require the addition of external goods\" (NE 1.8) and no one calls Priam happy after his losses. The Stoics hold virtue is sufficient (\"it is in virtue that happiness consists,\" DL VII.89) — external goods are occasions for virtue, not constitutive of flourishing."
       },
       {
         "question": "7. What is Hadot's central claim about ancient philosophy?",
-        "answer": "Ancient philosophy was primarily a way of life, not a set of theoretical doctrines. The philosophical school was a gymnasium for the soul; doctrines were equipment, practice was the workout."
+        "answer": "Ancient philosophy was primarily a way of life, not a set of theoretical doctrines. (This is Hadot's modern interpretation; the gymnasium image is the course's summary of it.)"
       },
       {
         "question": "8. Translate and explain: kata phusin zēn.",
@@ -1590,8 +1595,8 @@ const PHIL_701_SESSIONS_SOURCE: Phil701Session[] = [
         "answer": "Acting fully and caring deeply about what you do, pursuing virtue's requirements with full commitment, while holding all external outcomes with the reserve clause — not devastated by adverse results"
       },
       {
-        "question": "10. Epictetus: 'The testing of appearances is the first and greatest task of philosophy.' Why?",
-        "answer": "The testing of appearances (impressions) is prosochē — the discipline of assent. It is the foundational practice because all other disciplines presuppose it. You cannot redirect desire or act appropriately if you cannot first accurately evaluate what the world is presenting to you."
+        "question": "10. Epictetus (Discourses 1.20, Long): \"it is the chief and the first work of a philosopher to examine appearances, and to distinguish them, and to admit none without examination.\" Why?",
+        "answer": "Reason was \"given by nature\" for \"the right use of appearances\" (1.20), so testing them is reason doing its own work. The testing of appearances (impressions) is the discipline of assent, kept up by prosochē (attention). It is the foundational practice because all other disciplines presuppose it. You cannot redirect desire or act appropriately if you cannot first accurately evaluate what the world is presenting to you."
       }
     ],
     "practiceAssignment": {
