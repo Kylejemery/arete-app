@@ -46,12 +46,13 @@ function SignupForm() {
       <div className="min-h-screen bg-academy-bg flex items-center justify-center p-6">
         <div className="w-full max-w-md text-center">
           <p className="text-5xl mb-4">📜</p>
-          <h2 className="font-serif text-3xl text-academy-gold mb-3">Application Received</h2>
+          <h2 className="font-serif text-3xl text-academy-gold mb-3">Check your email</h2>
           <p className="text-academy-muted text-sm leading-relaxed mb-6">
-            Check your email to confirm your account. Once confirmed, you may begin your studies.
+            We sent a confirmation link to {email.trim()}. Once you confirm,
+            {redirectTo ? ' sign in here and you will pick up where you left off.' : ' sign in to begin PHIL 701.'}
           </p>
           <Link href={loginHref} className="text-academy-gold font-semibold hover:opacity-80">
-            Proceed to Sign In →
+            Sign in →
           </Link>
         </div>
       </div>
@@ -64,11 +65,11 @@ function SignupForm() {
         <div className="text-center mb-10">
           <p className="text-academy-muted text-xs tracking-[0.3em] uppercase mb-2">Arete</p>
           <h1 className="font-serif text-5xl text-academy-gold tracking-wide mb-3">Academy</h1>
-          <p className="text-academy-muted text-sm">14-day free Auditor trial. No credit card required.</p>
+          <p className="text-academy-muted text-sm">A free account opens PHIL 701. No card needed.</p>
         </div>
 
         <div className="bg-academy-card border border-academy-border rounded-xl p-8">
-          <h2 className="font-serif text-2xl text-academy-text mb-6">Create Account</h2>
+          <h2 className="font-serif text-2xl text-academy-text mb-6">Create your free account</h2>
           <form onSubmit={handleSubmit} className="space-y-5">
             <div>
               <label className="block text-xs font-semibold text-academy-muted mb-1.5 uppercase tracking-wider">Email</label>
@@ -115,13 +116,13 @@ function SignupForm() {
               disabled={loading}
               className="w-full bg-academy-gold text-academy-bg font-semibold py-3.5 rounded-lg hover:opacity-90 transition-opacity disabled:opacity-50"
             >
-              {loading ? 'Creating account…' : 'Start Auditing Free'}
+              {loading ? 'Creating account…' : 'Create free account'}
             </button>
           </form>
 
           <p className="text-center text-academy-muted text-sm mt-6">
-            Already enrolled?{' '}
-            <Link href={loginHref} className="text-academy-gold hover:opacity-80 font-semibold">Sign In</Link>
+            Already have an account?{' '}
+            <Link href={loginHref} className="text-academy-gold hover:opacity-80 font-semibold">Sign in</Link>
           </p>
         </div>
 
