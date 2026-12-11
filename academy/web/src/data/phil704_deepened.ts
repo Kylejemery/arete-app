@@ -1918,4 +1918,282 @@ export const PHIL704_DEEPENED: Record<number, DeepenedSession> = {
     "model": "claude",
     "generatedAt": "2026-12-11T16:36:49.850Z"
   },
+  10: {
+    "briefing": "Session 9 asked whether a rich philosopher could teach the good life. This session asks a harder question: what can a philosopher do when the person he advises holds absolute power? On Clemency is Seneca's answer, written while he was inside that situation. It is addressed by name to Nero, early in his reign, by the man who had been his tutor since Seneca \"was recalled to Rome, and raised to the praetorship by Agrippina\" in A.D. 49. It opens with an image of real nerve. Seneca will \"serve as a mirror\" in which the young emperor can see himself.\n\nThe treatise works on three levels, and the seminar will ask you to keep them apart. The first is political theory. With the Republic gone, the emperor is \"the bond which fastens the commonwealth together,\" and the only check on his power is his own character. The second is a set of careful distinctions between mercy and the things that imitate it: cruelty on one side, pity and pardon on the other. These distinctions are the treatise's lasting contribution, and they apply to anyone who has to decide how to respond to another person's fault. The third level is not in the text at all. It is what happened next.\n\nSeneca announces a work in three parts. What survives is the first book and the opening of the second, which breaks off in the middle of an image about gardeners straightening crooked trees. Read it as a document of a particular moment, the first years of a reign that began well and ended in murder. A few years after it was written, Nero had his mother killed, and Davis records that it was a killing \"which Nero defended in a letter to the senate, penned, according to Tacitus, by Seneca.\" The question for the session is what that outcome proves about the treatise, and what it does not.\n\nBefore the seminar, name one place in your own life where another person's fault comes before you and the response is yours to set: a child, someone who reports to you, a student, a stranger who has wronged you. Write down the last time you corrected or punished someone there, in any form, even a cold silence. Then ask the question this treatise keeps asking: was the response set by the case in front of you, or by how you felt about it?",
+    "parts": [
+      {
+        "title": "The Mirror and the Monologue",
+        "content": [
+          "The first sentence sets the method for the whole work: \"I have determined to write a book upon clemency, Nero Caesar, in order that I may as it were serve as a mirror to you, and let you see yourself arriving at the greatest of all pleasures.\" Seneca does not tell the emperor to become merciful. He describes the emperor as already merciful and invites him to enjoy the sight. The next clause is pure Stoic doctrine, a reminder of Session 9: \"the true enjoyment of good deeds consists in the performance of them, and virtues have no adequate reward beyond themselves.\" The pleasure on offer is the pleasure of a good conscience, the only kind the school thinks worth having.",
+          "Then Seneca writes a speech for Nero to say to himself, and it is one of the most remarkable passages in Latin prose. It begins with the full weight of the power: \"Have I of all mankind been chosen and thought fit to perform the office of a god upon earth? I am the arbiter of life and death to mankind.\" The speech catalogues what that power could do to cities, nations and kings. Then it turns, and the rest of the monologue is a record of restraint. \"My sword is sheathed, nay, fixed in its sheath: I am sparing of the blood even of the lowest of my subjects: a man who has nothing else to recommend him, will nevertheless find favour in my eyes because he is a man.\" The ground of mercy here is not usefulness or rank. It is shared humanity, the Stoic idea that every person belongs to the one community of reason.",
+          "The monologue's last claim is its strangest and its deepest: \"when I could find no reason for showing mercy, I have had mercy upon myself.\" Read it slowly. When the case gives no ground for leniency, the ruler spares the offender anyway, for the sake of the kind of ruler he wants to be. Mercy here is something a person owes to his own character as much as to the person in the dock. That thought will matter when we reach the definitions in Book 2.",
+          "Now notice the leash inside the praise. Seneca congratulates Nero on \"a glory which is most rare, and which has been obtained by no emperor before you, that of innocence,\" and tells him that \"yours is a pattern reign.\" Every word of flattery is also a standard. Once the portrait is public, every later cruelty costs the emperor the portrait. Seneca adds a sentence that he offers as reassurance and that reads, in hindsight, like a warning: \"for no one can wear a mask for long, and fictitious qualities soon give place to true ones.\" He meant that Nero's goodness was natural and would last. The sentence is true either way.",
+          "The political premise of the treatise appears almost in passing. Seneca tells Nero that Romans now admit their happiness, because \"the form of our government is so happy, as to contain all the essentials of liberty except the power of destroying itself.\" Hold that sentence against Session 8, where Cato died rather than live under Caesar. Seneca does not propose to restore the Republic. He accepts one-man rule and proposes to form the man. If power cannot be limited from outside, it must be limited from inside, and the treatise is an attempt to write that inner limit.",
+          "He then answers an objection: clemency only helps the guilty, so why should the innocent care for it? His answer is an image you will meet again: \"although a physician is only useful to the sick, yet he is held in honour among the healthy also.\" Mercy is honoured by everyone because everyone knows they might need it. But he immediately warns against indiscriminate leniency, \"for to pardon every one is as great cruelty as to pardon none.\" The practical rule that follows is the most usable sentence in the first book. The true mean is hard to find, so \"let us be careful, if we depart from it, to do so upon the side of humanity.\""
+        ]
+      },
+      {
+        "title": "The Prince as the Soul of the State",
+        "content": [
+          "Seneca grounds the argument in a claim he says every school must grant: \"That clemency, which is the most humane of virtues, is that which best befits a man.\" Zeller, surveying Stoic ethics, picks out exactly this sentence from the treatise in its Latin form, \"Nullam ex omnibus virtutibus magis homini convenire, cum sit nulla humanior,\" as the school's view of the value of mercy. If mercy befits every person, it befits rulers most, for \"great power is glorious and admirable only when it is beneficent; since to be powerful only for mischief is the power of a pestilence.\" Power is justified by what it does for the governed, not by the fact that it exists.",
+          "Then comes the political theory, built on the Stoic picture of the soul ruling the body. The multitude is the body, the prince its mind. \"He is the bond which fastens the commonwealth together, he is the breath of life to all those thousands.\" Without that directing mind, Seneca says, the empire would fly apart, and \"the last day of Rome's empire will be that upon which it forgets how to obey.\" The image cuts both ways, and Seneca draws the second edge out explicitly. If \"you are the soul of the state, and the state is your body,\" then cruelty to citizens is self-mutilation, \"for when you appear to spare another, you are really sparing yourself.\"",
+          "The scale of the office changes the moral weight of every act. \"Cruelty in a private man can do but very little harm; but the ferocity of princes is war.\" A ruler also cannot act privately. \"Do you think you are leaving your house? nay, you are dawning upon the world.\" And because his power has no limit, his subjects judge him less by his record than by his potential: \"in the case of one whose power is absolute, men do not think of what he has done, so much as of what he may do.\" Severity therefore spreads fear far beyond its targets, and it multiplies the opposition it means to destroy, \"so a cruel king increases the number of his enemies by destroying them,\" as the relatives of each victim take his place.",
+          "This leads to the treatise's distinction between a king and a tyrant. They hold the same powers and wear the same insignia; the difference is in their relation to punishment. \"Tyrants take delight in cruelty, whereas kings are only cruel for good reasons and because they cannot help it.\" The tyrant is trapped by his own method. Hated because he is feared, he wants to be feared because he is hated, and he forgets that terror pushed too far produces its opposite: \"No courage is so great as that which is born of utter desperation.\" The safe ruler is the one who makes others safe, \"for it is a mistake to suppose that the king can be safe in a state where nothing is safe from the king.\" Seneca's summary is meant to stick: \"The one fortification which cannot be stormed is the love of his countrymen.\"",
+          "Notice that two kinds of argument run side by side through these chapters. One is moral: power exists for the governed, and cruelty betrays its purpose. The other is prudential: mercy keeps the ruler alive and cruelty gets him killed. Strict Stoic doctrine needs only the first, since virtue is the only good and safety is at most a preferred indifferent. Seneca keeps the second because he is writing to a young man who may not yet care about the first. That is a teacher's tactic, and it carries a risk. If the prudential argument fails, a reader who was persuaded only by it has nothing left. Hold that thought for the next part and the last."
+        ]
+      },
+      {
+        "title": "Augustus and Cinna",
+        "content": [
+          "To show that mercy works, Seneca turns to Nero's own family. He does not pretend that Augustus was always mild. In his youth \"he had already hidden daggers under the clothes of his friends, he had already conspired to assassinate Marcus Antonius, the consul, he had already taken part in the proscription.\" The story comes from the emperor's old age. Augustus learns that Lucius Cinna, a grandson of Pompey, is plotting to kill him while he sacrifices, and he summons a council of friends to decide Cinna's fate. Then \"He passed a disturbed night.\"",
+          "Seneca gives us the night in the emperor's own words, alternating between rage and exhaustion. The second voice is the more striking: \"Why do you live, if it be to so many men's advantage that you should die? Is there no end to these executions? to this bloodshed?\" Livia breaks in with a physician's advice: \"Do as the physicians do, who, when the usual remedies fail, try their opposites.\" Her reasoning is empirical. \"Hitherto you have gained nothing by harsh measures,\" she says, and she lists the conspirators who followed one another after each execution. Montaigne, retelling the scene in his Essays, keeps her opening line, \"Will you take a woman's counsel?\"",
+          "Augustus dismisses the council and sends for Cinna alone. What follows is not a pardon in the simple sense. The emperor sets out every detail of the plot, the place, the day, the accomplices, and he talks for a long time, \"for he is known to have spoken for more than two hours, lengthening out this punishment, which was the only one which he intended to inflict.\" The interview is a judgment. Cinna is made to see exactly what he did and to whom. Only then: \"Cinna, I grant you your life for the second time,\" followed by an offer, \"From this day forth let us be friends: let us try which of us is the more sincere.\" The result, as Seneca tells it, could not be better: \"Cinna made the emperor his sole heir, and no one ever again formed any plot against him.\"",
+          "Seneca then turns the story toward his reader. Augustus became gentle only after Actium, Perusia and the proscriptions, and Seneca refuses to give that the full name of the virtue: \"But I do not call it clemency to be wearied of cruelty.\" True clemency, he tells Nero, is \"that which you display, which has not begun from remorse at its past ferocity, on which there is no stain, which has never shed the blood of your countrymen.\" This is the mirror again, and it is the most uncomfortable sentence in the book. Britannicus, Nero's stepbrother and rival, was already dead, and ancient writers blamed Nero. Davis, in an older history of the school, is careful: \"It is uncertain how far Seneca was implicated in the murder of Britannicus.\" Most scholars date the treatise after that death. Either Seneca believed his own portrait, or he was drawing the man he hoped Nero would agree to become.",
+          "Montaigne's retelling adds a lesson Seneca does not draw. After the Cinna story he describes a French prince of his own century who showed the same generosity to a conspirator and was later killed by another, and he concludes: \"so vain and futile a thing is human prudence.\" That is a fair blow against the prudential argument. Mercy sometimes buys safety and sometimes does not. If clemency is right, it has to be right for reasons that survive the cases where it fails."
+        ]
+      },
+      {
+        "title": "The Doctrine: Mercy, Cruelty, Pity and Pardon",
+        "content": [
+          "Book 2 opens with a scene from life. Burrus, Nero's prefect, \"was about to order two brigands to be executed\" and pressed the emperor to sign the warrant. Nero, reluctant, cried out: \"Would that I had never learned my letters!\" Seneca treats the remark as a sign of a good nature that needs to grow into settled judgment, and he insists he is not flattering: \"I would rather offend by telling the truth than curry favour by flattery.\" Then he does what a Stoic teacher does with a good impulse. He defines it.",
+          "Mercy has two definitions. It is \"a restraining of the mind from vengeance when it is in its power to avenge itself,\" or \"gentleness shown by a powerful man in fixing the punishment of a weaker one.\" Both definitions require power. Mercy is possible only for someone who could do more and chooses not to. In ordinary speech, \"all men understand mercy to consist in coming short of the penalty which might with justice be inflicted.\" The opposite of mercy is not strictness, because \"no virtue is the opposite of another virtue.\" Strictness is a virtue too. The opposite is cruelty, \"which is nothing more than obstinacy in exacting punishments.\"",
+          "Seneca refines the account of cruelty. Killing strangers for pleasure, like the tyrants and pirates of legend, is not strictly cruelty, because no offence prompted it; it is ferocity, a kind of madness. Cruelty is excess in punishing real wrongs, and the simplest definition is \"a tendency of the mind towards harsh measures.\" \"Mercy repels cruelty and bids it be far from her: with strictness she is on terms of amity.\" Mercy and strictness work together. Both judge the case. In the first book Seneca had already traced where cruelty ends: \"this accursed disease of the mind reaches its highest pitch of madness when cruelty itself turns into pleasure, and the act of killing a man becomes enjoyment.\" To Alexander, who had a friend thrown to a lion, he says: \"it is you that have the lion's maw, and the lion's fierceness.\"",
+          "On the other side of mercy stands pity, which many praise as a virtue. Seneca says of it, \"This also is a disease of the mind.\" The danger runs in both directions, \"lest under the name of strictness we be led into cruelty, and under the name of mercy into pity.\" His analogy is exact: \"Just as the gods are worshipped by religion, but are dishonoured by superstition, so all good men will show mercy and mildness, but will avoid pity.\" The difference between them is a difference in what they look at. \"Pity considers a man's misfortunes and does not consider to what they are due: mercy is combined with reason.\" Pity reacts to the tears. Mercy examines the case.",
+          "Is this cold? Seneca anticipates the charge, and his reply is the best passage in the second book. The wise man does everything the pitying person does. He helps the shipwrecked, the exile and the poor, and not in the condescending way of those who give at arm's length, \"but as one man would give another something out of the common stock.\" The difference is inward: \"he will dry the tears of others, but will not mingle his own with them.\" The reason is practical, \"nothing clear and true can flow from a disturbed source,\" and a disturbed mind helps badly. \"Thus the wise man will not pity men, but will help them and be of service to them.\" The Stoic claim is not that suffering does not matter. It is that suffering is best met by someone steady enough to think.",
+          "Last comes pardon. \"Pardon is the remitting of a deserved punishment,\" and the Stoics say the wise man does not grant it, because he never omits what he ought to do. Yet he reaches the same results by another road: \"he will act just as though he were pardoning you, but nevertheless he will not pardon you.\" He reprimands the young, acquits the deceived, and lets honourable enemies go. Mercy, unlike pardon, \"gives her decision, not under any statute, but according to equity and goodness.\" Seneca, unusually candid about his own school, admits: \"In my opinion, this is a mere dispute about words, and we are agreed about the thing itself.\" The substance is that \"The wise man will remit many penalties, and will save many who are wicked, but whose wickedness is not incurable.\" The text breaks off a few lines later, with gardeners propping up crooked trees.",
+          "Read the whole taxonomy as medicine, which is how Seneca presents it. \"We are not angry with diseases, but apply remedies to them.\" A ruler who executes freely has failed at his job: \"Many executions are as disgraceful to a sovereign as many funerals are to a physician.\" And the speed of judgment is itself evidence, \"for he who condemns quickly is not far from being willing to condemn.\" Each of these sentences applies wherever one person has power over another's correction."
+        ]
+      },
+      {
+        "title": "The Experiment and What Its Failure Proves",
+        "content": [
+          "Now set the treatise beside the record. Seneca and Burrus guided the early years of the reign, and the course's sources agree that the balance changed when Burrus died. Davis quotes Tacitus: \"By the death of Burrus, Seneca lost the chief support of his power.\" Before that, Nero had already had his mother killed, and the defence sent to the senate was one \"which Nero defended in a letter to the senate, penned, according to Tacitus, by Seneca.\" Seneca later withdrew from the court. In the end, Davis records, \"he was accused of treason,\" and Nero condemned him. The man who wrote the mirror for the prince was destroyed by the prince who looked into it.",
+          "There are three ways to judge this, and each has evidence behind it. The damning verdict says Seneca lent the language of virtue to a tyranny. He drafted the letter that justified a matricide and stayed long after he should have left. Davis states the problem plainly: \"it is difficult to reconcile the theory and the practice.\" Arnold, more sympathetic, still concedes that Seneca \"did not possess the zeal of a reformer, and doubtless tolerated many an abuse, and often bowed his head before power even when linked with tyranny.\"",
+          "The tragic verdict weighs what staying achieved. For some years, the treatise's description of a peaceful reign was not simply flattery, and a minister who left would have been replaced by a worse one. Arnold notes that \"if he did not imitate the unbending stiffness of Cato, we have still no reason to credit the personal calumnies that pursued him at court.\" On this reading Seneca chose the station where he could do the most good, held it as long as it could be held, and paid for it with his life. The third verdict is institutional, and the treatise itself supplies the evidence. Mercy, by its own definition, decides \"not under any statute.\" Its whole value is that it answers to the case, not to a rule. But that means it offers no protection once the soul that exercises it goes bad. A constitution that contains \"all the essentials of liberty except the power of destroying itself\" has nothing to fall back on when the one mind it depends on fails.",
+          "What the failure does not prove is that the distinctions are false. A patient who relapses does not refute medicine. The difference between mercy and pity, between judgment and pardon, between strictness and cruelty, holds whether or not Nero ever learned it. And the prudential argument, which Montaigne showed to be fragile, was never the foundation. The foundation was the first book's claim that a person deserves consideration \"because he is a man,\" and that the one who holds power owes it to his own character to use it well.",
+          "For your own practice, the treatise transfers almost whole. \"Cruelty in a private man can do but very little harm,\" Seneca says, but little is not none, and every household, office and classroom has its own small throne. When someone's fault comes before you, separate the case from your disturbance. Ask what the case deserves, then decide how far short of it you can stop without failing the person or anyone else. Watch for the moment when correcting someone starts to feel good. And remember the rule from the first book: when the mean is hard to find, err \"upon the side of humanity.\" Session 11 turns back to the letters, to the last one in the collection, and to the whole course."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Seneca, Clemency (tr. Aubrey Stewart)",
+        "author": "Seneca",
+        "work": "Clemency",
+        "chunk": "a390ff9a-e243-4e32-bbcf-858ea2f4ae65"
+      },
+      {
+        "label": "Charles H. Stanley Davis, Greek and Roman Stoicism and Some of Its Disciples",
+        "author": "Charles H. Stanley Davis",
+        "work": "Greek and Roman Stoicism and Some of Its Disciples",
+        "chunk": "d89f0589-b737-4f2d-b81d-db301fb93e24"
+      },
+      {
+        "label": "Seneca, Clemency (tr. Aubrey Stewart)",
+        "author": "Seneca",
+        "work": "Clemency",
+        "chunk": "a4323add-7699-45c9-9a24-69fefb66e46c"
+      },
+      {
+        "label": "Seneca, Clemency (tr. Aubrey Stewart)",
+        "author": "Seneca",
+        "work": "Clemency",
+        "chunk": "0f93c7ba-e1a9-4499-b757-1e5f14085e56"
+      },
+      {
+        "label": "Seneca, Clemency (tr. Aubrey Stewart)",
+        "author": "Seneca",
+        "work": "Clemency",
+        "chunk": "4844e3d9-ec26-4668-ae94-65fed3b17f43"
+      },
+      {
+        "label": "Seneca, Clemency (tr. Aubrey Stewart)",
+        "author": "Seneca",
+        "work": "Clemency",
+        "chunk": "3435461f-6ba7-4852-a880-cc11dc2e1225"
+      },
+      {
+        "label": "Seneca, Clemency (tr. Aubrey Stewart)",
+        "author": "Seneca",
+        "work": "Clemency",
+        "chunk": "0b30d505-be68-45d9-9669-23e02f5e14a0"
+      },
+      {
+        "label": "Charles H. Stanley Davis, Greek and Roman Stoicism and Some of Its Disciples",
+        "author": "Charles H. Stanley Davis",
+        "work": "Greek and Roman Stoicism and Some of Its Disciples",
+        "chunk": "3fc26ab7-cf37-4639-9f5f-2e455f802a11"
+      },
+      {
+        "label": "Seneca, Clemency (tr. Aubrey Stewart)",
+        "author": "Seneca",
+        "work": "Clemency",
+        "chunk": "1321187c-086b-4021-b1db-97fb4435b3ee"
+      },
+      {
+        "label": "Seneca, Clemency (tr. Aubrey Stewart)",
+        "author": "Seneca",
+        "work": "Clemency",
+        "chunk": "2137391d-e527-4840-97a2-61fc095d21e0"
+      },
+      {
+        "label": "Seneca, Clemency (tr. Aubrey Stewart)",
+        "author": "Seneca",
+        "work": "Clemency",
+        "chunk": "89e4f25c-b906-4b9e-873b-1a92e708ec9a"
+      },
+      {
+        "label": "Seneca, Clemency (tr. Aubrey Stewart)",
+        "author": "Seneca",
+        "work": "Clemency",
+        "chunk": "8f6481d1-914d-4078-abfa-8b359720e1e6"
+      },
+      {
+        "label": "Eduard Zeller, The Stoics, Epicureans and Sceptics (tr. Oswald J. Reichel)",
+        "author": "Eduard Zeller",
+        "work": "The Stoics, Epicureans and Sceptics",
+        "chunk": "bf69f991-c51b-4f61-bf87-049648c31392"
+      },
+      {
+        "label": "Seneca, Clemency (tr. Aubrey Stewart)",
+        "author": "Seneca",
+        "work": "Clemency",
+        "chunk": "b17838e5-e2ba-46da-8223-2b36d7ecaf42"
+      },
+      {
+        "label": "Seneca, Clemency (tr. Aubrey Stewart)",
+        "author": "Seneca",
+        "work": "Clemency",
+        "chunk": "96955686-09f1-4219-8aec-ff99eb4a8a97"
+      },
+      {
+        "label": "Seneca, Clemency (tr. Aubrey Stewart)",
+        "author": "Seneca",
+        "work": "Clemency",
+        "chunk": "e07f9af7-cc53-4ebf-b212-ce67e8926457"
+      },
+      {
+        "label": "Seneca, Clemency (tr. Aubrey Stewart)",
+        "author": "Seneca",
+        "work": "Clemency",
+        "chunk": "dbe8631a-93f6-4dbd-b931-f55c73afeecb"
+      },
+      {
+        "label": "Seneca, Clemency (tr. Aubrey Stewart)",
+        "author": "Seneca",
+        "work": "Clemency",
+        "chunk": "7ec0a52a-8751-4257-884f-c6c081ded090"
+      },
+      {
+        "label": "Seneca, Clemency (tr. Aubrey Stewart)",
+        "author": "Seneca",
+        "work": "Clemency",
+        "chunk": "fe1bdc5a-5270-42a0-873b-3ef72a9b8c91"
+      },
+      {
+        "label": "Seneca, Clemency (tr. Aubrey Stewart)",
+        "author": "Seneca",
+        "work": "Clemency",
+        "chunk": "441c4779-e567-43b9-8720-d01fad6dc075"
+      },
+      {
+        "label": "Seneca, Clemency (tr. Aubrey Stewart)",
+        "author": "Seneca",
+        "work": "Clemency",
+        "chunk": "377005c3-984e-411b-b5e3-a33beb2a03f8"
+      },
+      {
+        "label": "Michel de Montaigne, Essays",
+        "author": "Michel de Montaigne",
+        "work": "Essays",
+        "chunk": "df8ab81f-b411-41ec-ae8c-cd2661788d34"
+      },
+      {
+        "label": "Seneca, Clemency (tr. Aubrey Stewart)",
+        "author": "Seneca",
+        "work": "Clemency",
+        "chunk": "7ee00ba4-9369-4447-ade7-52e83c5f72fc"
+      },
+      {
+        "label": "Seneca, Clemency (tr. Aubrey Stewart)",
+        "author": "Seneca",
+        "work": "Clemency",
+        "chunk": "88afa5b5-611f-40a4-8213-2cede3f8983b"
+      },
+      {
+        "label": "Seneca, Clemency (tr. Aubrey Stewart)",
+        "author": "Seneca",
+        "work": "Clemency",
+        "chunk": "855f6f85-f22b-4a7b-bff7-bad5dbf15cf6"
+      },
+      {
+        "label": "Michel de Montaigne, Essays",
+        "author": "Michel de Montaigne",
+        "work": "Essays",
+        "chunk": "9fcf4046-db77-469c-84a9-fd981e285e07"
+      },
+      {
+        "label": "Seneca, Clemency (tr. Aubrey Stewart)",
+        "author": "Seneca",
+        "work": "Clemency",
+        "chunk": "4cd603c7-6df0-477c-a879-0a2c6bed9bad"
+      },
+      {
+        "label": "Seneca, Clemency (tr. Aubrey Stewart)",
+        "author": "Seneca",
+        "work": "Clemency",
+        "chunk": "16dcfc8a-cd52-42d6-a83a-9f4611138adb"
+      },
+      {
+        "label": "Seneca, Clemency (tr. Aubrey Stewart)",
+        "author": "Seneca",
+        "work": "Clemency",
+        "chunk": "112c5253-16bc-4989-8d11-eabf01793ca2"
+      },
+      {
+        "label": "Seneca, Clemency (tr. Aubrey Stewart)",
+        "author": "Seneca",
+        "work": "Clemency",
+        "chunk": "4502de1b-ed56-40b6-be15-7843259eb65f"
+      },
+      {
+        "label": "Seneca, Clemency (tr. Aubrey Stewart)",
+        "author": "Seneca",
+        "work": "Clemency",
+        "chunk": "7262c3db-693f-49d9-b114-e60e80753d85"
+      },
+      {
+        "label": "Seneca, Clemency (tr. Aubrey Stewart)",
+        "author": "Seneca",
+        "work": "Clemency",
+        "chunk": "5b503fd3-056f-46b0-9515-5acfd1a37256"
+      },
+      {
+        "label": "Seneca, Clemency (tr. Aubrey Stewart)",
+        "author": "Seneca",
+        "work": "Clemency",
+        "chunk": "c6eebb0a-9094-49a9-acf1-000999399ca8"
+      },
+      {
+        "label": "Seneca, Clemency (tr. Aubrey Stewart)",
+        "author": "Seneca",
+        "work": "Clemency",
+        "chunk": "1a0966e0-5fbf-4252-a189-add38f8c358e"
+      },
+      {
+        "label": "Charles H. Stanley Davis, Greek and Roman Stoicism and Some of Its Disciples",
+        "author": "Charles H. Stanley Davis",
+        "work": "Greek and Roman Stoicism and Some of Its Disciples",
+        "chunk": "862317ff-d794-47ff-9ebb-6c78ddcb56db"
+      },
+      {
+        "label": "E. Vernon Arnold, Roman Stoicism",
+        "author": "E. Vernon Arnold",
+        "work": "Roman Stoicism",
+        "chunk": "f1c8a155-93c6-4801-85db-746024829f51"
+      }
+    ],
+    "model": "claude",
+    "generatedAt": "2026-12-11T16:43:57.316Z"
+  },
 };
