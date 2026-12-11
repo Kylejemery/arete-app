@@ -1707,8 +1707,8 @@ export const PHIL_705_SESSIONS_SOURCE: Phil705Session[] = [
   "id": 10,
   "title": "Seminar I: The Conditional and Ethical Inference",
   "block": "Block D",
-  "primarySources": "Epictetus Discourses 1.1, 1.7; L&S 34 (conditional); L&S 62 (fate and conditionals)",
-  "keyConcepts": "Seminar synthesis; logical conditionals in ethical argument; fate and the conditional; the Master Argument (Diodorus)",
+  "primarySources": "Epictetus, Discourses 1.1, 1.7, 2.18–2.19; Cicero, On Fate (the lazy argument, co-fated events, Chrysippus's chain from bivalence, Carneades); Arnold, Roman Stoicism; Zeller and Mates on the Master Argument (L&S 38 and 55, not checked here)",
+  "keyConcepts": "Ethical argument as dilemma and conditional; abiding by granted premises; the lazy argument and co-fated (confatal) events; Chrysippus's chain from bivalence to fate and Carneades's reply; the ruling argument and who gave up which proposition",
   "preSeminarBriefing": {
     "problem": "SEMINAR FORMAT: This session is a full Socratic seminar — no lecture parts. The Proctor will open with a question and follow your reasoning wherever it leads. There is no fixed endpoint; the seminar ends when you are satisfied that you have worked through the central problem. Come with your own position defended and your objections ready.\n\nTHE CENTRAL PROBLEM: We have spent two sessions on the conditional — what it takes for 'If P then Q' to be a genuine conditional. Now we bring that logical question into contact with two live philosophical problems.\n\nPROBLEM 1 — CONDITIONALS AND ETHICS: Stoic ethics is full of conditionals. 'If something is not up to us, it is nothing to us.' 'If virtue is sufficient for happiness, the Sage is always happy.' 'If an action flows from assent, and assent is up to us, then the action is up to us.' Do these ethical conditionals pass Chrysippus's conflict criterion? Are they genuine strict conditionals — or are they closer to practical heuristics?\n\nPROBLEM 2 — FATE AND THE CONDITIONAL: The Stoics believed in fate (heimarmenē) — the causal chain of the universe. But they also believed assent is up to us. These beliefs are held together by a specific use of the conditional: 'If fate determines all events, and assent is an event, then fate determines assent.' The Stoics denied the conclusion. How? What does their response tell us about the logic of the conditional?\n\nTHE MASTER ARGUMENT: Diodorus Cronus constructed a famous argument (the Master Argument, or Kurieuōn logos) to prove that only what is or will be true is possible. It turns on the conditional and the nature of time. Come prepared to engage with it.",
     "whyItMatters": "",
@@ -1766,133 +1766,133 @@ export const PHIL_705_SESSIONS_SOURCE: Phil705Session[] = [
     }
   ],
   "seminarPrompts": [
-    "PROMPT 1 — Ethical Conditionals The Stoic ethical argument chain (assent is up to us → we are responsible for judgments → we are responsible for passions) satisfies Chrysippus's conflict criterion. But a critic might say: 'satisfying the conflict criterion' just means 'is definitionally true.' The conditionals are analytic — true by definition — not synthetic truths about the world. Does this undermine their force? Or is definitional truth exactly what ethics needs?",
-    "PROMPT 2 — Fate and Agency Chrysippus's co-fated events move preserves rational agency within a fated universe. But does it fully succeed? If everything — including my deliberation, my effort, my choice to call the doctor — is itself fated, in what sense is any of it up to me? Is Chrysippus's solution a genuine resolution or a sophisticated restatement of the problem?",
-    "PROMPT 3 — The Master Argument Diodorus's Master Argument concludes that only the actual is possible. If this is correct, what follows for Stoic ethics? The Stoic dichotomy of control assumes that we could have assented otherwise — that withholding assent was genuinely possible. Does the Master Argument threaten this assumption? How would Chrysippus respond?",
-    "PROMPT 4 — Synthesis Across Sessions 8–10, we have seen the Stoics develop an account of the conditional that (a) captures genuine necessity rather than mere correlation, (b) grounds ethical argument in logical necessity, and (c) preserves rational agency within a deterministic cosmos. Are these three projects compatible? Or does the strictness of the conflict criterion — necessity everywhere — make genuine agency harder to defend, not easier?"
+    "Prompt 1: Rufus's dilemma. Musonius Rufus answers Thrasea with two conditionals: if death is the heavier misfortune, choosing it is folly; if it is the lighter, no one gave you the choice. Is this a valid argument by Chrysippus's standard, in which the antecedent must conflict with the denial of the consequent? Or does its force come from rhetoric? Defend an answer from Discourses 1.1.",
+    "Prompt 2: The lazy argument. Chrysippus answers the lazy argument by calling some fated events co-fated: recovery is fated together with the consultation. Is that a genuine refutation of the argument's conditionals, or a restatement of the problem one level up? Say exactly which premise of the argument the reply attacks.",
+    "Prompt 3: Bivalence and fate. Chrysippus argues from every proposition is either true or false to everything happens by fate. Cicero would sooner give up bivalence than accept fate, and Carneades runs the chain backwards from some things are in our power. Which conditional in Chrysippus's chain is weakest, and is Cicero's own remark that a true future is no more fearful than a true past the better way out?",
+    "Prompt 4: The ruling argument. Epictetus states three propositions that cannot all be held together. Diodorus gave up the third, Cleanthes and Antipater the first, Chrysippus the second. Which would you give up, and what does the choice cost Stoic ethics? Then answer Epictetus's challenge: what difference should holding that view make to how you act?"
   ],
   "exercises": [
     {
-      "title": "Exercise 10.1 — Pre-Seminar Position Statement",
-      "body": "Choose one of the four Seminar Prompts above. Write a 200-word opening statement defending a clear position. Your statement should: (1) state your thesis in one sentence; (2) give the strongest argument for it; (3) anticipate and address the most powerful objection. Submit this to the Proctor to begin the seminar.",
-      "answer": "[Open response — graded on clarity of thesis, strength of argument, and genuine engagement with the objection. There is no single correct position. The Proctor will probe whichever position the student takes.]"
+      "title": "Exercise 10.1: Pre-seminar position statement",
+      "body": "Choose one of the four seminar prompts. Write a 200-word opening statement that (1) states your thesis in one sentence, (2) gives the strongest text for it from the background, and (3) names the objection you most expect and answers it. Submit it to the Proctor to open the seminar.",
+      "answer": "[Open response. Graded on a clear thesis, an accurate use of a cited passage, and a real engagement with the objection. There is no single correct position; the Proctor will press whichever one you take.]"
     },
     {
-      "title": "Exercise 10.2 — Logical Analysis of the Lazy Argument",
-      "body": "The lazy argument has this structure:\nP1: If it is fated that you recover, you recover whether or not you act.\nP2: If it is fated that you do not recover, you do not recover whether or not you act.\nP3: Either it is fated that you recover or it is not.\nC: Therefore, acting makes no difference.\nIdentify the logical error using Chrysippus's concept of co-fated events. Write out the corrected logical structure.",
-      "answer": "The error: P1 treats 'it is fated that you recover' as an unconditional fact independent of your action. But Chrysippus argues fate is conditional — it is fated that 'you recover given that you call the doctor.' The correct formulation: P1': If it is fated that [you call the doctor AND you recover], then calling the doctor is part of what you are fated to do. P2': If it is fated that [you do not call the doctor AND you do not recover], the same. Under this formulation, the conclusion 'acting makes no difference' cannot be derived — the action is inside the fate-conditional, not external to it. The lazy argument commits the fallacy of treating a conditional fate as if it were an unconditional one."
+      "title": "Exercise 10.2: Where the lazy argument fails",
+      "body": "Cicero reports the lazy argument this way.\nP1: If it is fated that you recover, you will recover whether or not you call a physician.\nP2: If it is fated that you do not recover, you will not recover whether or not you call a physician.\nP3: Either it is fated that you recover or it is fated that you do not.\nC: Calling a physician is useless.\n(a) Which premise does Chrysippus's distinction between simple and compound (copulative) fates attack? (b) Restate what is fated on his view. (c) Apply the conflict test to P1 as Chrysippus would understand it.",
+      "answer": "(a) P1 (and likewise P2). The disjunction P3 can stand; what fails is the claim that the outcome holds whether or not you act. (b) What is fated is a compound: that you will consult a physician and recover, as Milo's contest is fated together with an opponent and Laius's son together with Laius's union with his wife. In Cicero's words, it is as much fated that you shall consult a physician as that you shall recover. (c) P1 is true only if its antecedent, fate wills your recovery, conflicts with the denial of its consequent, that you fail to recover after refusing the physician. On Chrysippus's view there is no such conflict, because the fated recovery comes through the consultation; a world in which you refuse and do not recover is not ruled out by the antecedent as it was stated. So P1 is false, and the argument is unsound, not merely unpersuasive."
     },
     {
-      "title": "Exercise 10.3 — Master Argument Reconstruction",
-      "body": "Reconstruct the Master Argument in standard form:\n(i) Every past true proposition is now necessary.\n(ii) The impossible does not follow from the possible.\n(iii) [Assume for reductio] There is something possible that neither is nor will be true.\nShow how (i) and (ii) together entail the negation of (iii). What assumption about the relationship between possibility and the future does the argument rely on?",
-      "answer": "The reductio: Take any possible proposition P that is never true. For P to be possible, it must be possible for it to become true at some future time. But at that future time, when P would have to become true, the present moment (now) will have become past. At that point, the present moment's propositions will be necessary (by premise i). If P is possible at the future moment but all truths leading up to it are necessary, then the actualization of P would require an impossible deviation from necessary truths — violating premise (ii). So P cannot be genuinely possible. Therefore (iii) is false: everything possible either is or will be true. The argument relies on the assumption that the passage of time converts present truths into necessary past truths, progressively constraining what possibilities remain open."
+      "title": "Exercise 10.3: Three propositions, three choices",
+      "body": "Epictetus (Discourses 2.19) gives the three propositions of the ruling argument: (i) everything past and true is necessary; (ii) an impossibility does not follow a possibility; (iii) something is possible which neither is nor will be true.\n(a) Which proposition did Diodorus deny, and what did he conclude about possibility? (b) Which did Chrysippus deny, according to Epictetus and Arnold, and what example does Arnold use for what he kept? (c) Why would a Stoic who cares about deliberation want to keep (iii)? (d) What do our sources say about how the three actually conflict?",
+      "answer": "(a) Diodorus kept (i) and (ii) and denied (iii), concluding that nothing is possible which neither is nor will be true. (b) Chrysippus kept (i) and (iii) and denied (ii). Arnold's example is the pearl that is breakable and may be broken, though fate has ordained that it never will be; for Chrysippus a possibility can become impossible because fate decided otherwise. (c) If (iii) goes, the only possible courses are the ones that happen, and deliberation is never a choice between real options; keeping (iii) preserves possibilities that are never realized. (d) No complete ancient proof survives. Zeller says Chrysippus rejected (ii) without exposing its confusion between sequence in time and causal relation; Mates, in the summary the corpus holds, finds Zeller's reconstruction unconvincing and leaves the matter open. A good answer says this rather than inventing a proof."
     },
     {
-      "title": "Exercise 10.4 — Integration",
-      "body": "Write a 250-word reflection answering: What is the single most important thing you have learned in Sessions 8–10 about the Stoic conditional, and how does it change or deepen your understanding of either Stoic logic or Stoic ethics?",
-      "answer": "[Open response. Strong answers will connect the logical material (conflict criterion, strict implication) to the ethical or metaphysical material (fate, co-fated events, the Master Argument). Example: understanding that Chrysippus's conditional is strict — necessity-based — explains why Stoic ethics can claim its conditionals are more than heuristics. If 'if assent is up to us, we are responsible for our passions' satisfies the conflict criterion, it is a genuine logical necessity, not a practical suggestion. This gives Stoic ethics an unusual logical foundation: the ethical claims are as tight as mathematical theorems.]"
+      "title": "Exercise 10.4: The storm test",
+      "body": "In Discourses 2.19 Epictetus mocks students who can recite who held which position on the ruling argument but have formed no opinion of their own, and then pictures a student at sea asking whether shipwreck is a vice. In 250 words, explain what Epictetus thinks the logic is for, and say whether his storm test is fair to the study of logic.",
+      "answer": "[Open response. Strong answers note that Epictetus does not reject logic: in 1.7 he insists a person must learn how one thing follows from another, and when to withdraw from premises that have changed. His target in 2.19 is reciting positions without judging them. A strong answer connects that to the storm: a doctrine that only exists as a story about who held what does not reach assent when the sail rattles. A good critical answer asks whether the test is fair, since a sound argument does not become unsound because someone is frightened.]"
     }
   ],
   "quiz": [
     {
-      "question": "The 'lazy argument' (argos logos) concluded that:",
+      "question": "The lazy argument, as Cicero reports it, concludes that:",
       "options": [
-        "A) Logical reasoning is impossible under fate",
-        "B) The Stoic conditional is logically invalid",
-        "C) Fate and assent are incompatible concepts",
-        "D) Rational action makes no difference because outcomes are fated independently of action"
+        "A) Logical reasoning is impossible if fate is true",
+        "B) Every proposition about the future is false",
+        "C) Fate and assent are incompatible",
+        "D) Calling a physician is useless, since the outcome is fated either way"
       ],
       "correct": "D"
     },
     {
-      "question": "Chrysippus's response to the lazy argument introduced the concept of:",
+      "question": "Chrysippus's reply to the lazy argument rests on a distinction between:",
       "options": [
-        "A) Apodictic necessity — all fated events are logically necessary",
-        "B) Temporal conditionals — fate operates through time, not logic",
-        "C) Co-fated events — outcomes fated along with the actions that produce them",
-        "D) Voluntary fate — the Sage chooses to accept fate"
+        "A) Necessary and contingent truths",
+        "B) Simple fated events and compound (copulative or co-fated) ones",
+        "C) Philonian and Diodorean conditionals",
+        "D) Things in our power and things not in our power"
+      ],
+      "correct": "B"
+    },
+    {
+      "question": "Cicero's example of Milo is meant to show that:",
+      "options": [
+        "A) A prediction that Milo will contend includes an opponent, because there is no contest without an adversary",
+        "B) Athletes cannot be fated to win",
+        "C) Future propositions are neither true nor false",
+        "D) Milo's victory follows from the conflict criterion"
+      ],
+      "correct": "A"
+    },
+    {
+      "question": "In Rufus's reply to Thrasea, the argument has the form of:",
+      "options": [
+        "A) A single conditional and its converse",
+        "B) A dilemma: two conditionals that reach the same conclusion on either branch of a disjunction",
+        "C) A reductio of the claim that death is a misfortune",
+        "D) An induction from examples of exile"
+      ],
+      "correct": "B"
+    },
+    {
+      "question": "According to Epictetus (Discourses 1.7), you must abide by premises you have granted:",
+      "options": [
+        "A) Always, since a granted premise can never be withdrawn",
+        "B) Only if the conclusion is true",
+        "C) For as long as the premises remain such as they were when you granted them",
+        "D) Only in formal debate, not in ethics"
       ],
       "correct": "C"
     },
     {
-      "question": "The logical error in the lazy argument, on Chrysippus's account, is:",
+      "question": "Which of these is one of the three propositions of the ruling (Master) argument, as Epictetus gives them?",
       "options": [
-        "A) Treating a conditional fate (if you act, you recover) as an unconditional fact",
-        "B) Using an exclusive disjunction instead of an inclusive one",
-        "C) Confusing the material conditional with the conflict conditional",
-        "D) Assuming the future is already past"
+        "A) An impossibility does not follow a possibility",
+        "B) Every conditional is true when its consequent is true",
+        "C) Fate governs all things",
+        "D) Only the wise man is free"
       ],
       "correct": "A"
     },
     {
-      "question": "The Master Argument (Kurieuōn logos) was constructed by:",
+      "question": "According to Arnold, Chrysippus responded to the Master Argument by:",
       "options": [
-        "A) Chrysippus",
-        "B) Zeno of Citium",
-        "C) Arcesilaus",
-        "D) Diodorus Cronus"
+        "A) Accepting all three propositions",
+        "B) Denying that everything past and true is necessary",
+        "C) Accepting the first and third propositions and denying the second",
+        "D) Denying that anything is possible which neither is nor will be true"
       ],
-      "correct": "D"
+      "correct": "C"
     },
     {
-      "question": "The conclusion of the Master Argument is:",
+      "question": "Arnold's pearl example illustrates which Chrysippean claim?",
       "options": [
-        "A) No proposition can be both possible and false",
-        "B) Only what is or will be true is possible — the possible is exhausted by the actual",
-        "C) The past is necessary and the future is contingent",
-        "D) Conditionals cannot be used to reason about possibility"
-      ],
-      "correct": "B"
-    },
-    {
-      "question": "Premise (i) of the Master Argument states:",
-      "options": [
-        "A) Every past true proposition is now necessary",
-        "B) The future is open and undetermined",
-        "C) Impossible events follow from impossible premises",
-        "D) The possible includes everything that can be conceived"
+        "A) A thing may be possible, such as the pearl's breaking, even though fate has ordained it will never happen",
+        "B) Nothing is possible except what is or will be true",
+        "C) The past can be changed by fate",
+        "D) Physical objects are not bodies"
       ],
       "correct": "A"
     },
     {
-      "question": "The Stoic response to the Master Argument required:",
+      "question": "Cicero says that, rather than grant that fate governs all things, he would:",
       "options": [
-        "A) Accepting that the possible is exhausted by the actual",
-        "B) Rejecting the concept of fate entirely",
-        "C) Revising the conflict criterion to allow weaker conditionals",
-        "D) Defending a concept of genuine modality — real possibilities that may never be actualized"
-      ],
-      "correct": "D"
-    },
-    {
-      "question": "The Stoic ethical conditionals ('if assent is up to us, we are responsible for our judgments') satisfy Chrysippus's conflict criterion because:",
-      "options": [
-        "A) They are empirically well-supported by evidence",
-        "B) They are definitionally or analytically true — the antecedent-true-consequent-false combination is impossible by definition",
-        "C) They were endorsed by the Sage",
-        "D) They appear in Epictetus's Enchiridion"
+        "A) Accept Diodorus's account of the possible",
+        "B) Deny, with Epicurus, that every proposition is either true or false",
+        "C) Give up the conflict criterion",
+        "D) Deny that some things are in our power"
       ],
       "correct": "B"
     },
     {
-      "question": "The concept of co-fated events (sunkatēramena) is important for Stoic ethics because:",
+      "question": "In Discourses 2.19, the student who can say who held which position on the ruling argument but has no opinion of his own is compared to:",
       "options": [
-        "A) It proves that all events are logically necessary",
-        "B) It allows the Sage to override fate through virtue",
-        "C) It demonstrates that the Master Argument is unsound",
-        "D) It shows that rational deliberation and action are part of the causal order, not external to it — preserving the relevance of agency within fate"
+        "A) A sailor in a storm",
+        "B) A sculptor following Phidias",
+        "C) The grammarian",
+        "D) The Sage"
       ],
-      "correct": "D"
-    },
-    {
-      "question": "The debate between Stoics and Diodorus Cronus over the Master Argument anticipates which modern philosophical debate?",
-      "options": [
-        "A) The debate over the existence of abstract objects",
-        "B) The debate over the analytic/synthetic distinction",
-        "C) The debate about the reference of proper names",
-        "D) The debate in modal logic about the relationship between possibility and actuality"
-      ],
-      "correct": "D"
+      "correct": "C"
     }
   ]
 },
