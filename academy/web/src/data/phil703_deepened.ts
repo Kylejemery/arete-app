@@ -1520,4 +1520,284 @@ export const PHIL703_DEEPENED: Record<number, DeepenedSession> = {
     "model": "claude",
     "generatedAt": "2026-12-11T15:19:12.709Z"
   },
+  9: {
+    "briefing": "Discourses 4.1 is the longest discourse Arrian preserved, and it is about the word this whole course has been circling: freedom. It opens with a definition that nobody could reject, \"He is free who lives as he wishes to live,\" and then tests every Roman who thought himself free against it. The senator, the man who has been consul twice, the friend of Caesar, the freed slave who climbed to the senate: each one fails the test, because each one wants or fears something that someone else controls. Epictetus is not counting legal titles. He is counting dependencies.\n\nThen he rebuilds. If freedom is living as you wish, and any wish aimed at what others control can be blocked, then freedom is possible only for a will trained to want what cannot be blocked. That is the Stoic paradox at its sharpest, and Epictetus states it plainly near the end: \"freedom is acquired not by the full possession of the things which are desired, but by removing the desire.\" Read the discourse slowly and notice how often he argues by asking questions the listener has to answer himself. The discourse is built so that you convict yourself.\n\nTwo examples carry the end of the discourse: Diogenes, who was free \"not because he was born of free parents,\" and Socrates, who had a wife, children and a city and still could not be made to do a base act. Hadot's chapter on Socrates, assigned with this session, is the companion reading for that ending. Notice, too, the sentence where Epictetus declines to offer himself as the example: \"I wish, by the Gods, and pray to be free; but I am not yet able to face my masters.\" The former slave who taught freedom for decades would not claim to have finished learning it.",
+    "parts": [
+      {
+        "title": "The Definition and the Census",
+        "content": [
+          "Discourses 4.1 begins at the end of the book before it. The last words of Book 3 name the chief evil a person faces: it \"is not death, but rather the fear of death,\" and the student is told to make every exercise and every reading tend toward overcoming that fear, because only that makes a person free. Then comes the title, About Freedom, and a definition: \"He is free who lives as he wishes to live,\" one \"who is neither subject to compulsion nor to hindrance, nor to force.\" It adds that his impulses are not blocked, his desires reach their object, and he does not fall into what he would avoid. The whole discourse is the slow discovery of what that definition commits you to.",
+          "The first consequence follows at once. Nobody chooses to live deceived, unjust or unrestrained, and nobody chooses to live in sorrow, fear and envy. So \"Not one then of the bad lives as he wishes; nor is he then free.\" Now imagine saying this to a man who has been twice consul. If you flatter him by calling the argument a philosopher's game, he will forgive you. If you tell him plainly that he differs not at all from a slave \"thrice sold,\" Epictetus says, \"what else ought you to expect than blows?\" The consul's reply is a list of titles: \"What, I a slave, I whose father was free, whose mother was free? I whom no man can purchase? I am also of senatorial rank, and a friend of Caesar, and I have been a consul, and I own many slaves.\"",
+          "Epictetus ignores the titles and asks: \"Does it seem to you to be nothing to do a thing unwillingly, with compulsion, with groans, has this nothing to do with being a slave?\" The consul concedes it is something, but adds that only Caesar can compel him. Then you have admitted one master already, Epictetus says, and the fact that Caesar is everyone's master should not console you: \"know that you are a slave in a great family.\" He adds a joke at the expense of his own city, where people swore by the fortune of Caesar that they were free. Then he turns to private life: \"have you never flattered your little slave? have you never kissed her feet?\" A man who would call it tyranny to be made to kiss Caesar's feet does the same thing freely for someone he desires.",
+          "The census widens. Thrasonides, a soldier in a comedy, says \"A worthless girl has enslaved me, me whom no enemy ever did,\" and Epictetus answers him: \"Unhappy man, who are the slave even of a girl, and a worthless girl.\" Animals make the same point from the other side. A tame lion is fed and carried about, but who will say that this lion is free? \"Is it not the fact that the more he lives at his ease, so much the more he is in a slavish condition?\" Diogenes is quoted telling the Persian king that \"You cannot enslave the Athenian state any more than you can enslave fishes,\" because a fish that is caught dies. The lesson Epictetus draws is about where people look: \"if you look for it in a different place from where it is, what wonder if you never find it?\"",
+          "The sharpest portrait in the census is the freed slave, and Epictetus, who had been one, draws it from the inside. The slave wishes to be set free immediately, imagining that \"If I shall be set free, immediately it is all happiness, I care for no man, I speak to all as an equal and like to them.\" He is freed, has nowhere to eat, and \"looks for some man to flatter, someone with whom he shall sup.\" Soon he misses his old condition: \"what evil did I suffer in my state of slavery? Another clothed me, another supplied me with shoes, another fed me, another looked after me in sickness,\" and now he is \"a slave to many instead of to one.\" So he seeks the gold rings of rank, then military service, where \"He suffers as much as a flogged slave, and nevertheless he asks for a second service and a third.\" At the top of the ladder he enters the senate, where \"then he serves the finer and most splendid slavery.\"",
+          "The census reaches its highest rung with the friend of Caesar, and here Epictetus calls the man himself as witness. Ask him when he slept better, before or after. \"Stop, I entreat you, and do not mock me: you know not what miseries I suffer, and sleep does not come to me.\" At dinner \"he sups like a slave with his master, all the while being anxious that he does not say or do anything foolish,\" and what he fears is not a whipping but that \"he is afraid that he may lose his head.\" The conclusion covers every rank at once: \"if the great king (the Persian king) is unhappy, he cannot be free, nor can a little king, nor a man of consular rank, nor one who has been twice consul.\" Those who flatter for little things are little slaves, and those who flatter for a consulship deserve to be called \"great slaves, as they deserve to be.\"",
+          "Epictetus then gives the student a test to apply to anyone. Ignore ancestry and purchase records. \"Whomsoever then it is in the power of another to hinder and compel, declare that he is not free.\" If you hear a man say \"Master\" from his heart, \"even if the twelve fasces precede him (as consul), call him a slave.\" If he shows none of these signs, examine his opinions before calling him free; he may be a slave on holiday: \"call him a slave who has a holiday in the Saturnalia,\" and \"say that his master is from home; he will return soon, and you will know what he suffers.\" The census is a method of examination, and its last subject is the student holding it."
+        ]
+      },
+      {
+        "title": "The Law of Mastery and the Mirror",
+        "content": [
+          "Who is the master who will return after the holiday? The answer is the hinge of the discourse: \"Whoever has in himself the power over anything which is desired by the man, either to give it to him or to take it away.\" The Enchiridion, which you studied in PHIL 701, keeps the same law in a single sentence: \"He is the master of every man who has the power over the things, which another person wishes or does not wish, the power to confer them on him or to take them away.\" And it draws the consequence at once: \"Whoever then wishes to be free, let him neither wish for any thing nor avoid anything which depends on others: if he does not observe this rule, he must be a slave.\"",
+          "Mastery is no longer a legal relation between two people. It runs through things. \"For no man fears Caesar himself, but he fears death, banishment, deprivation of his property, prison, and disgrace.\" Whoever controls those things inherits the power over us, and we have as many masters as we have desires and fears that others can satisfy or confirm. Epictetus even explains why such people are treated with something like worship: \"Therefore we adore them even as gods,\" he says, and the reason is that \"for we think that what possesses the power of conferring the greatest advantage on us is divine.\" The mistake is in the premise. We assume wrongly that another person holds our greatest good, and every conclusion drawn from that premise is false.",
+          "What then makes a person free? \"For wealth does not do it, nor consulship, nor provincial government, nor royal power; but something else must be discovered.\" As knowledge of writing frees the writer from hindrance, so \"Therefore in life also it is the science of life.\" Freedom is a competence, not a status.",
+          "This is where the biography of the speaker becomes impossible to ignore. Arnold states the fact plainly: \"Epictetus was born a slave, and only obtained his freedom in mature years.\" His owner was Epaphroditus, and in Discourses 1.19 Epictetus remembers a shoemaker his master sold as useless who was then \"bought by one of Caesar's men, and became Caesar's shoemaker,\" after which Epaphroditus treated him with deep respect. \"Had he not sold the man as good for nothing? Who then made him wise all at once?\" Discourses 4.1 names the same man, Felicion, among those whose favour the ambitious must court. The man who had lived under the legal form of slavery saw the courtiers above him living under a worse one, and saw it close up.",
+          "Hence the inversion that runs through the discourse. The freed slave's career proves that manumission settles nothing: the papers change and the dependencies multiply. The chains were never the essential thing; the wanting was. Epictetus gives the principle its final form near the end: \"for freedom is acquired not by the full possession of the things which are desired, but by removing the desire.\" Those who have not yet got what they want imagine that everything good will come with it, but \"then, when they are come, the feverish feeling is the same, the tossing to and fro is the same.\" The prize only renews the slavery.",
+          "It would be a mistake to read the census as an attack on the Roman social order. The audience is not the senate. It is the young men in the school at Nicopolis, many from wealthy families, and Epictetus turns the argument on them by name: \"who have a powerful master (Caesar), and who live in obedience to his nod and motion, and who faint if he only looks at you with a scowling countenance.\" He imagines a bystander catching one of them making a fuss over spilled oil: \"Philosopher, you say something different in the school. Why do you deceive us?\" The discourse is a mirror. Name what you cannot bear to lose and you have named your master.",
+          "This also marks the limit of the doctrine, which a careful reader should state honestly. Because the external condition of a slave was, for the Stoics, a thing indifferent, their teaching aimed at the slave's inner life rather than his chains. Hicks puts it this way: \"the Stoics were most anxious that the slave should attain to true inward freedom,\" while \"The amelioration of his external lot, being a thing indifferent, was of secondary importance.\" Discourses 4.1 does not argue that legal slavery is good; it argues that legal freedom does not deliver what people expect from it. Whether that is enough is a question the Qualifying Conversation may put to you."
+        ]
+      },
+      {
+        "title": "The Rebuild: What Cannot Be Blocked",
+        "content": [
+          "Having shown that every Roman is someone's slave, Epictetus asks whether anything at all is free. Is the body in your power, its health, its beauty, its life? No. \"Your body then is another's, subject to every man who is stronger than yourself.\" Nor are estate, house, children or friends. Is nothing yours alone? Epictetus asks: \"Is any man able to make you assent to that which is false\". No man. \"In the matter of assent then you are free from hindrance and obstruction.\"",
+          "The next step is impulse, the movement toward action. Can anyone force you to move toward something you do not choose? \"He can, for when he threatens me with death or bonds, he compels me to desire to move towards it.\" Epictetus answers with a question: \"If then, you despise death and bonds, do you still pay any regard to him?\" The threat works only through a judgment that death and bonds are evils, and that judgment is yours. When the interlocutor objects that someone can stop him from walking, Epictetus asks whether the obstacle touches the faculty of assent. \"No: but my poor body.\" \"Yes, as he would do with a stone.\" Walking was never on the list of things free from hindrance; \"where there is need of body and its cooperation, you have heard long ago that nothing is your own.\"",
+          "The interlocutor sees where this leads and asks the obvious question: \"Must I then not desire health? By no means, nor anything else that belongs to another.\" What is not in your power to acquire or keep when you please belongs to another, and so \"Keep then far from it not only your hands, but more than that, even your desires. If you do not, you have surrendered yourself as a slave.\" This is the hard core of the rebuild. Freedom is not the satisfaction of desire for externals. It is desire withdrawn from them and placed in what no one can reach.",
+          "Epictetus makes the point with one of his best images. \"You ought to possess your whole body as a poor ass loaded, as long as it is possible, as long as you are allowed.\" But if there is a press, and \"a soldier should lay hold of it, let it go, do not resist, nor murmur.\" Otherwise \"you will receive blows, and nevertheless you will also lose the ass.\" Soldiers could requisition a traveller's animal, and the traveller who fought back lost the animal anyway and took a beating besides. That is the whole answer to the charge that Stoic acceptance is mere surrender. Resistance to what cannot be prevented does not save the ass. It adds the blows. And if the body is the ass, everything kept for the body is its gear: packsaddles, shoes, \"barley, fodder. Let these also go: get rid of them quicker and more readily than of the ass.\"",
+          "Once a person has practised this discipline, \"to distinguish that which belongs to another from that which is your own,\" whom can he fear? Not anyone who threatens his own goods, because \"who has power over these things? who can take them away? who can impede them? No man can, no more than he can impede God.\" A man becomes formidable only when he controls things we want. So Epictetus asks how the acropolis, the fortress of a tyrant, is pulled down: \"Not by the sword, not by fire, but by opinion.\" Destroying the citadel in the city does nothing about the one within, and the task is to \"cast out the tyrants within us\" by treating body, possessions, reputation, offices, children, brothers and friends as belonging to others.",
+          "Then comes the positive statement, in the first person. \"But I have never been hindered in my will, nor compelled when I did not will.\" How is that possible? Epictetus says he has placed his impulse in obedience to God. \"Is it his will that I shall have fever? It is my will also.\" \"Is it his will that I should obtain anything? It is my wish also.\" Does he not will? I do not wish. So \"Who then is still able to hinder me contrary to my own judgment, or to compel me? No more than he can hinder or compel Zeus.\" Arnold places this passage in a Stoic line that runs from Cleanthes through Seneca, who said that he did not obey God but agreed with him, and he notes that it leads to \"the paradox that 'obedience to God is liberty.\" He also notes that \"The personal bent of Epictetus leads him to develope this idea in the direction of suffering rather than of acting.\"",
+          "A cautious traveller who hears of bandits waits to join an official's party. In life \"There are many companies of robbers, tyrants, storms, difficulties, losses of that which is dearest,\" and attaching yourself to a rich patron or to Caesar is no protection, since \"if I become Caesar's friend, he also is mortal.\" The only safe companion is God, and attaching yourself to God means \"that whatever God wills, a man also shall will; and what God does not will, a man also shall not will.\" W.L. Davidson reads this as the Stoic idea of \"true freedom of will,\" which is not caprice but acquiescence in the universal order, and in practice \"emancipation from the thraldom of irrational desires.\"",
+          "Epictetus anticipates the objection that this is defeat with better manners. His reply is that resistance is not only useless but unjust. \"Why then do I fight against God? why do I will what does not depend on the will?\" Things should be had \"In the way in which they are given and as long as they are given. But he who has given takes away.\" And then: \"I do not say that I shall be a fool if I use force to one who is stronger, but I shall first be unjust.\" Everything we have came from another, including ourselves; \"are you angry and do you blame the giver if he takes anything from you?\" The man who fights what happens gets it anyway, plus grief and injustice.",
+          "The rebuild ends with a training plan, because the doctrine is useless without practice. Epictetus calls life a festival, a time \"to join with him in the spectacle and the festival for a short time,\" and says that when the festival ends one should \"go away like a grateful and modest man; make room for others.\" For the things we think we need, the advice is direct: \"Do not attach yourself to them and they will not be necessary.\" Then the exercise: \"This study you ought to practice from morning to evening, beginning with the smallest things and those most liable to damage: with an earthen pot, with a cup.\" Proceed to a tunic, a little dog, a horse, a small estate, and only then to body, children, wife and brothers."
+        ]
+      },
+      {
+        "title": "The Open Door and the Tyrant's Summons",
+        "content": [
+          "One more support holds up the whole structure, and Epictetus names it in many places with the same phrase: the door is open. In Discourses 1.25 he puts it in household terms. \"Has it smoked in the chamber? If the smoke is moderate, I will stay; if it is excessive, I go out: for you must always remember this and hold it fast, that the door is open.\" Discourses 4.1 says the same in the language of the festival: \"And if the conditions do not suit you, depart.\" \"He has no need of a spectator who is not satisfied.\" The Stoic position is that a person is never finally trapped, because death remains possible, and so no threat has an absolute hold.",
+          "The point of the open door is not that it should be used. Its point is what it does to coercion. Every threat ends in some version of \"or else,\" and every \"or else\" ends in an external thing or in death. In 1.25 Epictetus quotes Demetrius the Cynic answering Nero: \"You threaten me with death, but nature threatens you.\" And he explains the mechanism of capture: \"If I set my admiration on the poor body, I have given myself up to be a slave: if on my little possessions, I also make myself a slave: for I immediately make it plain with what I may be caught.\" A person who has stopped fearing death and stopped admiring externals has no handle by which to be caught.",
+          "Epictetus guards this teaching carefully. In Discourses 1.9 he imagines young students eager to leave life to prove that tyrants have no power over them, and he holds them back: \"Friends, wait for God: when He shall give the signal\" and \"release you from this service, then go to Him; but for the present endure to dwell in this place where He has put you.\" And again: \"Wait then, do not depart without a reason.\" The open door is not an invitation. Its work is done by its existence, which is why Epictetus can say of tyrants and their power, \"We shall not care for that which they can do; and what we do care for, that they cannot do.\"",
+          "Discourses 4.1 tests all of this with a scene. \"The tyrant summons you to say something which does not become you. Do you say it or do you not? Answer me.\" The student replies, \"Let me consider.\" Epictetus is scornful. \"Will you consider now? But when you were in the school, what was it which you used to consider?\" In the school the answers were settled: just and honourable acts are good, unjust and disgraceful acts are bad, and life, death and prison are neither. If you really believed that, \"Such an inquiry is never made,\" because you would see the answer at once, \"as you would do (in other cases) by the vision.\" The pause to deliberate shows what the student really believes.",
+          "The failure Epictetus describes is a split between the school and the street, where the philosophy disappears: \"thus in the senate a man does not say what he thinks; in private (in the school) he proclaims his opinions.\" His verdict on such a student is one of the hardest lines in the Discourses: \"You are a cold and miserable little opinion, suspended from idle words as from a hair.\" The cure is the training of the previous part, so that the opinion is strong enough to hold when the tyrant calls. Epictetus states the goal in Cleanthes's words, which he quotes as the road to freedom: \"Lead me, O Zeus, and thou O destiny, The way that I am bid by you to go.\""
+        ]
+      },
+      {
+        "title": "Diogenes, Socrates, and the Teacher Who Was Not Yet Free",
+        "content": [
+          "Near the end, Epictetus's interlocutor turns the question on him: are you free? The answer is one of the most important sentences in the course. \"I wish, by the Gods, and pray to be free; but I am not yet able to face my masters, I still value my poor body, I value greatly the preservation of it entire, though I do not possess it entire.\" The teacher who has spent the whole discourse unmasking false freedom refuses to claim the real thing. The phrase about a body he does not possess entire is a quiet reference to his own lameness. Instead of himself he offers another: \"But I can point out to you a free man, that you may no longer seek an example. Diogenes was free.\"",
+          "Diogenes was free \"not because he was born of free parents,\" but \"because he had cast off all the handles of slavery, and it was not possible for any man to approach him, nor had any man the means of laying hold of him to enslave him. He had everything easily loosed, everything only hanging to him.\" He would let go of property, leg, body, friends or country alike. \"For he knew from whence he had them, and from whom, and on what conditions.\" When captured by pirates and sold, he did not look for a master: \"How was he sold? Did he seek a master? no; but a slave.\" Asked how he could speak freely with kings, his answer, as Epictetus gives it, is \"Because I do not consider the poor body to be my own, because I want nothing,\" and because law was everything to him.",
+          "Epictetus knows the obvious objection: Diogenes had no wife or children, so of course nothing could pull at him. So he does not want you to think he is showing you only \"a man who is a solitary person,\" and he offers a second example: \"take Socrates and observe that he had a wife and children, but he did not consider them as his own.\" Socrates had a city and served it as a soldier; he had friends and kinsmen; but he held them all under law. When the tyrants sent him to arrest Leon, \"he did not even deliberate about the matter, because he thought that it was a base action.\" Compare the student who said \"Let me consider.\" Socrates did not consider, \"for he intended to preserve something else, not his poor flesh, but his fidelity, his honorable character.\"",
+          "Then the prison. Crito urged him, \"Escape for the sake of your children,\" and Socrates did not treat the chance of escape as a windfall. As Epictetus tells it, \"For he did not choose, he said, to save his poor body, but to save that which is increased and saved by doing what is just, and is impaired and destroyed by doing what is unjust.\" Escape would have meant acting on the judgment that death is an evil and that a life bought by injustice is worth having, judgments he had spent his life refuting. \"It is not possible to save such a man's life by base acts, but he is saved by dying, not by running away.\" Epictetus adds the actor's analogy: \"the good actor also preserves his character by stopping when he ought to stop, better than when he goes on acting beyond the proper time.\" And he notes the lightness: \"See how he gives to death a gentle name and mocks it.\"",
+          "We would have reasoned, \"I shall be useful to many, if my life is saved, and if I die, I shall be useful to no man.\" But Socrates dead has been more useful than any of us alive: \"And now Socrates being dead, no less useful to men, and even more useful, is the remembrance of that which he did or said when he was alive.\" Elsewhere in the course you met the line that Anytus and Meletus could kill him but not harm him; here, in 4.1, Epictetus makes the same point about his accusers directly: Socrates did not fare badly, \"his judges and his accusers did.\"",
+          "This is why the discourse ends on examples rather than on a final syllogism. \"Think of these things, these opinions, these words: look to these examples, if you would be free.\" An argument can show that freedom is located in the will. Only a life can show that a person can actually stand there under pressure. Hadot's chapter, read alongside this session, treats Socrates in that way, as a figure whose existence does work that argument alone cannot do. As you read it, test that idea against Epictetus's practice: he does not prove that the standard is livable; he points to people who lived it and asks you to look.",
+          "Epictetus refused to name himself as the example, and the refusal is part of the lesson. Yet the course can say what he would not. A man born a slave, lame, owned by a member of Nero's court, taught the Socratic idea of freedom for decades at Nicopolis. His Diogenes was free \"not because he was born of free parents,\" and his own life makes the same point about birth, health and legal status. The freedom of Discourses 4.1 asks for none of them, only for training.",
+          "The discourse closes with a price and an invitation. For the sake of so-called liberty people have killed themselves and cities have been destroyed; will you not, for true liberty, \"give back to God when he demands them the things which he has given\"? If you will not, \"you will be a slave among slaves, even if you be ten thousand times a consul.\" The final advice is the census turned into a plan of life: as you laboured for those things, transfer the labour here, and \"pay court to a philosopher instead of to a rich old man.\" And if you do not succeed, Epictetus says, \"try at least: the trial (attempt) is not disgraceful.\" Your practice assignment begins exactly there, with the smallest key you can revoke this week."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Epictetus, Discourses 3.26–4.1 (tr. George Long)",
+        "author": "Epictetus",
+        "work": "Discourses",
+        "chunk": "89af926d-92e7-41b9-9eac-0d7ff9ff1419"
+      },
+      {
+        "label": "Epictetus, Discourses 4.1 (tr. George Long)",
+        "author": "Epictetus",
+        "work": "Discourses",
+        "chunk": "9c85b5b1-c2c4-4580-b060-b25b0ba30c8d"
+      },
+      {
+        "label": "Epictetus, Discourses 4.1–4.2 (tr. George Long)",
+        "author": "Epictetus",
+        "work": "Discourses",
+        "chunk": "dc45eb77-2d52-4171-b46c-2ea6c741aa89"
+      },
+      {
+        "label": "Epictetus, Discourses 4.1 (tr. George Long)",
+        "author": "Epictetus",
+        "work": "Discourses",
+        "chunk": "65afad59-89ca-4b62-ad7e-47e21d149413"
+      },
+      {
+        "label": "Epictetus, Discourses 4.1 (tr. George Long)",
+        "author": "Epictetus",
+        "work": "Discourses",
+        "chunk": "445ec98b-9e4b-4427-a0eb-f116129e8556"
+      },
+      {
+        "label": "Epictetus, Discourses 4.1 (tr. George Long)",
+        "author": "Epictetus",
+        "work": "Discourses",
+        "chunk": "3bfd1d75-e868-487b-921c-2d80b285c58f"
+      },
+      {
+        "label": "Epictetus, Discourses 4.1 (tr. George Long)",
+        "author": "Epictetus",
+        "work": "Discourses",
+        "chunk": "ec1dc5d9-831e-4cd4-9100-7cb5ad3d11db"
+      },
+      {
+        "label": "Epictetus, Discourses 4.1 (tr. George Long)",
+        "author": "Epictetus",
+        "work": "Discourses",
+        "chunk": "a66966b1-61fa-4d9d-a141-afcfc53adb47"
+      },
+      {
+        "label": "Epictetus, Discourses 4.1 (tr. George Long)",
+        "author": "Epictetus",
+        "work": "Discourses",
+        "chunk": "5a1c105a-73d3-4ab6-a62c-224be4030db6"
+      },
+      {
+        "label": "Epictetus, Discourses 4.1 (tr. George Long)",
+        "author": "Epictetus",
+        "work": "Discourses",
+        "chunk": "c6f42a3e-2f57-4e0c-982c-a85077b967e9"
+      },
+      {
+        "label": "Epictetus, Discourses 4.1 (tr. George Long)",
+        "author": "Epictetus",
+        "work": "Discourses",
+        "chunk": "fcaf4465-db0c-4d6e-88ca-3b49c27ea861"
+      },
+      {
+        "label": "Epictetus, Discourses 4.1 (tr. George Long)",
+        "author": "Epictetus",
+        "work": "Discourses",
+        "chunk": "57e9bf48-80f2-4d28-b1d0-e068e197d410"
+      },
+      {
+        "label": "Epictetus, Enchiridion (tr. Long) 14 (tr. George Long)",
+        "author": "Epictetus",
+        "work": "Enchiridion (tr. Long)",
+        "chunk": "3c5f5969-2873-4178-a8c5-9763185806d6"
+      },
+      {
+        "label": "Epictetus, Discourses 4.1 (tr. George Long)",
+        "author": "Epictetus",
+        "work": "Discourses",
+        "chunk": "9da88270-8d55-46b3-8cf7-780204748382"
+      },
+      {
+        "label": "E. Vernon Arnold, Roman Stoicism",
+        "author": "E. Vernon Arnold",
+        "work": "Roman Stoicism",
+        "chunk": "09130bd0-b311-44ad-ab6b-519059bf9244"
+      },
+      {
+        "label": "Epictetus, Discourses 1.19 (tr. George Long)",
+        "author": "Epictetus",
+        "work": "Discourses",
+        "chunk": "a324fb11-7a46-4232-a8e2-26119b68bf4a"
+      },
+      {
+        "label": "Epictetus, Discourses 1.19 (tr. George Long)",
+        "author": "Epictetus",
+        "work": "Discourses",
+        "chunk": "0c66b933-f305-43fe-9d6d-9ebfc14f00fd"
+      },
+      {
+        "label": "Epictetus, Discourses 4.1 (tr. George Long)",
+        "author": "Epictetus",
+        "work": "Discourses",
+        "chunk": "5d001d0d-cd50-451e-9fd8-7c93084f855a"
+      },
+      {
+        "label": "R.D. Hicks, Stoic and Epicurean",
+        "author": "R.D. Hicks",
+        "work": "Stoic and Epicurean",
+        "chunk": "3e6b54f1-6959-4b06-8ad2-b326df2dc784"
+      },
+      {
+        "label": "Epictetus, Discourses 4.1 (tr. George Long)",
+        "author": "Epictetus",
+        "work": "Discourses",
+        "chunk": "22ad6b16-56b9-4bf7-891a-c22f91c8f2b7"
+      },
+      {
+        "label": "Epictetus, Discourses 4.1 (tr. George Long)",
+        "author": "Epictetus",
+        "work": "Discourses",
+        "chunk": "cd3a0f00-a6eb-46da-bb11-4e9e47a566f2"
+      },
+      {
+        "label": "Epictetus, Discourses 4.1 (tr. George Long)",
+        "author": "Epictetus",
+        "work": "Discourses",
+        "chunk": "604c8d4e-5ce7-4980-875f-bd8832673685"
+      },
+      {
+        "label": "Epictetus, Discourses 4.1 (tr. George Long)",
+        "author": "Epictetus",
+        "work": "Discourses",
+        "chunk": "1f01387c-c3e7-402f-88f7-2d3fa4eb1fec"
+      },
+      {
+        "label": "E. Vernon Arnold, Roman Stoicism",
+        "author": "E. Vernon Arnold",
+        "work": "Roman Stoicism",
+        "chunk": "c341de4e-844a-4da0-bc4f-d9a7c7427bfd"
+      },
+      {
+        "label": "Epictetus, Discourses 4.1 (tr. George Long)",
+        "author": "Epictetus",
+        "work": "Discourses",
+        "chunk": "29e3f3eb-2d97-4865-ba53-6e2b5d209254"
+      },
+      {
+        "label": "W.L. Davidson, The Stoic Creed",
+        "author": "W.L. Davidson",
+        "work": "The Stoic Creed",
+        "chunk": "ad86bc64-e8d1-477e-913d-ac328656cd1e"
+      },
+      {
+        "label": "Epictetus, Discourses 4.1 (tr. George Long)",
+        "author": "Epictetus",
+        "work": "Discourses",
+        "chunk": "d68c0aa5-0fb1-4d9d-b6a8-b154c83dc4a5"
+      },
+      {
+        "label": "Epictetus, Discourses 4.1 (tr. George Long)",
+        "author": "Epictetus",
+        "work": "Discourses",
+        "chunk": "05392350-c326-498f-b025-8bed44bce7bc"
+      },
+      {
+        "label": "Epictetus, Discourses 4.1 (tr. George Long)",
+        "author": "Epictetus",
+        "work": "Discourses",
+        "chunk": "81973596-3790-41be-9386-5986a729b9f2"
+      },
+      {
+        "label": "Epictetus, Discourses 1.25 (tr. George Long)",
+        "author": "Epictetus",
+        "work": "Discourses",
+        "chunk": "4d5c8801-8121-436c-8851-9f4a079e03fb"
+      },
+      {
+        "label": "Epictetus, Discourses 1.9 (tr. George Long)",
+        "author": "Epictetus",
+        "work": "Discourses",
+        "chunk": "8d29dbd5-308a-41e4-a83c-353715df6c99"
+      },
+      {
+        "label": "Epictetus, Discourses 4.1 (tr. George Long)",
+        "author": "Epictetus",
+        "work": "Discourses",
+        "chunk": "6c027536-8c83-4301-a322-1cd9894585b1"
+      },
+      {
+        "label": "Epictetus, Discourses 4.1 (tr. George Long)",
+        "author": "Epictetus",
+        "work": "Discourses",
+        "chunk": "334c73af-8d3f-42ee-9b15-043081e8f1ac"
+      },
+      {
+        "label": "Epictetus, Discourses 4.1 (tr. George Long)",
+        "author": "Epictetus",
+        "work": "Discourses",
+        "chunk": "7db0dbb7-3e80-49fe-a8b9-c59553de6a1d"
+      },
+      {
+        "label": "Epictetus, Discourses 4.1 (tr. George Long)",
+        "author": "Epictetus",
+        "work": "Discourses",
+        "chunk": "1bf8754d-9a0b-4c4c-86a9-b64f2064be13"
+      }
+    ],
+    "model": "claude",
+    "generatedAt": "2026-12-11T15:28:09.248Z"
+  },
 };
