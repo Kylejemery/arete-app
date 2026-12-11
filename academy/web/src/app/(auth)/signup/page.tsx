@@ -29,7 +29,16 @@ function SignupForm() {
     if (password.length < 6) { setError('Password must be at least 6 characters.'); return; }
     setLoading(true);
     try {
-      const { data, error: authError } = await supabase.auth.signUp({ email: email.trim(), password });
+      // The confirmation link comes back to this site, signs the new member in
+      // and goes on to where they were headed (the quiz, or the dashboard).
+      // Supabase honours it only if this site's address is on the project's
+      // list of allowed redirect URLs; otherwise the link opens the Site URL.
+      const emailRedirectTo = `${window.location.origin}/auth/callback?next=${encodeURIComponent(redirectTo || '/dashboard')}`;
+      const { data, error: authError } = await supabase.auth.signUp({
+        email: email.trim(),
+        password,
+        options: { emailRedirectTo },
+      });
       if (authError) { setError(authError.message); return; }
       // Signed in straight away when email confirmation is off.
       if (data.session) { window.location.href = redirectTo || '/dashboard'; return; }

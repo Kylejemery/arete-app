@@ -24,6 +24,14 @@ export async function GET(request: Request) {
   }
 
   const loginUrl = new URL('/login', origin)
-  loginUrl.searchParams.set('error', 'This link is invalid or has expired. Please request a new one.')
+  if (next === '/reset-password') {
+    loginUrl.searchParams.set('error', 'This link is invalid or has expired. Please request a new one.')
+  } else {
+    // A sign-up confirmation opened in another browser or on another device
+    // has no code verifier to finish with, but Supabase has already confirmed
+    // the email by then. Say so, and keep where they were headed.
+    loginUrl.searchParams.set('error', 'We could not sign you in from that link. If you just confirmed your email, sign in below.')
+    if (next !== '/') loginUrl.searchParams.set('redirectTo', next)
+  }
   return NextResponse.redirect(loginUrl)
 }
