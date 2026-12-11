@@ -1,0 +1,551 @@
+{
+  "course": "phil-704",
+  "session_id": 6,
+  "title": "On the Shortness of Life: Time, Leisure, and the Annexed Past",
+  "generated_at": "2026-12-11T16:22:38.024Z",
+  "model": "claude",
+  "models_used": [
+    "claude"
+  ],
+  "effort": null,
+  "method": "Written in a Claude thread from rag_corpus searches, no API run. Every quotation was checked against the stored passage by SQL.",
+  "sql_checked_at": "2026-12-11: 72 quotations and 31 cited passages checked against rag_corpus, 0 failed",
+  "status": "accepted",
+  "problems": [],
+  "stats": {
+    "briefingWords": 353,
+    "sessionWords": 3618,
+    "parts": 5,
+    "distinctCites": 31
+  },
+  "usage": {},
+  "cost_usd": 0,
+  "briefing": [
+    {
+      "text": "The first letter to Lucilius made a claim that sounds like a slogan: \"Nothing, Lucilius, is ours, except time.\" This session reads the essay in which Seneca had already worked that slogan out at full length, years before the letters, for a busy man named Paulinus who ran the grain supply of Rome. On the Shortness of Life opens by turning a universal complaint upside down. We say nature gave us too little time. Seneca answers: \"Life is long enough, if you know how to use it.\" The shortness is not in the span. It is in the spending.",
+      "cites": [
+        "9622a69e-ea3f-438a-8d79-b24c0974a9ec",
+        "daa38ee9-031e-4f6a-a4f2-f0a33e6b6928"
+      ]
+    },
+    {
+      "text": "The essay has a clear shape, and it helps to see it before you read. First comes the diagnosis: a long, satirical catalog of the people Seneca calls occupied, from the drunk to the ambitious to the hobbyist who spends his days on antique bronzes and his barber. Then comes the analysis, the heart of the essay, which divides time into three tenses and asks which of them a person actually holds. Then comes the cure, which is philosophy understood as the only true leisure. Last comes a direct appeal to Paulinus to leave his office and come home to himself.",
+      "cites": [
+        "e6e1fa16-45e8-43bc-9495-5ab2304f0a33",
+        "9eb3cc4d-6e65-4d3f-8783-d362aaac3b12",
+        "c5d0b013-410b-4a6d-afc7-e67befb09de0",
+        "6c47d801-aec0-4f81-afa3-5aee431f6674"
+      ]
+    },
+    {
+      "text": "Read with three questions in hand. What exactly does the occupied man lose, if the years keep coming either way? Why does Seneca say the past is the one tense we securely own, and what does it take to visit it? And is his advice to Paulinus, to retire from a vital public post, wisdom or an excuse? Seneca himself would spend years at the center of power before he took his own advice, and a Stoic historian of the school will press that point against him.",
+      "cites": [
+        "9eb3cc4d-6e65-4d3f-8783-d362aaac3b12",
+        "0b394618-6684-4918-88de-e3efa5e8f57e",
+        "db5d2615-44ab-4246-8f98-63930fd7099d"
+      ]
+    },
+    {
+      "text": "Before the seminar, try one small audit that Seneca proposes to an old man. Take yesterday and ask where each hour went: to whom, for what, by whose choice. He predicts the result bluntly: \"you will see that you have not lived as many years as you count.\" You need not accept the verdict. But bring the ledger, because the session will ask what it shows.",
+      "cites": [
+        "dbea4a96-f535-404b-aef8-2e78fab72fc6"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "title": "The Complaint Reversed",
+      "paragraphs": [
+        {
+          "text": "The essay begins with an argument people have been having with nature since there were people. Aristotle, the physicians, the crowd: all agree that life is short and art is long. Seneca refuses the premise. \"Life is long enough, if you know how to use it.\" The span nature gives is ample for a person who disposes of it well, the way a modest fortune grows in the hands of a careful manager and a great one vanishes in the hands of a spendthrift. What we call a short life is a long life badly spent. He then takes a line of poetry that sounds like a lament, \"We live a small part only of our lives,\" and reads it as an accusation. The rest of our time was not life at all: \"But all duration is time, not life.\"",
+          "cites": [
+            "daa38ee9-031e-4f6a-a4f2-f0a33e6b6928"
+          ]
+        },
+        {
+          "text": "That distinction between time and life is the essay's first philosophical move, and everything else follows from it. Time is what passes for everyone, the clock's measure, duration. Life is the part of time that a person actually inhabits as their own. A man can accumulate great quantities of the first while possessing almost none of the second. Seneca's catalog of the occupied shows how. One is consumed by avarice, another by useless diligence, another by wine, another by the courting of great men. The variety is the point: the vices differ, but the result is the same. \"No one lays claim to his own self, every one wastes his time over some one else.\" He puts it more starkly a few lines later, in a sentence that reads like the motto of a whole society: \"no one belongs to himself.\"",
+          "cites": [
+            "daa38ee9-031e-4f6a-a4f2-f0a33e6b6928",
+            "a733b0bd-c924-4606-a614-9ecc1d13c874"
+          ]
+        },
+        {
+          "text": "The sharpest image in the opening chapters is about property. A Roman will go to law, even come to blows, over a strip of boundary at the edge of his estate. Yet the same man lets anyone at all walk onto his life and settle there. \"You cannot find any one who wants to distribute his money; yet among how many people does every one distribute his life?\" The irony is exact. We guard the things that can be replaced and give away freely the one thing that cannot. Seneca makes the same point in the first letter in the language of accounts: time is \"the one loan which even a grateful recipient cannot repay,\" and yet no one counts himself in debt for having received it. The letter's command, \"set yourself free for your own sake; gather and save your time,\" is the essay's thesis compressed into a single instruction.",
+          "cites": [
+            "dbea4a96-f535-404b-aef8-2e78fab72fc6",
+            "9622a69e-ea3f-438a-8d79-b24c0974a9ec"
+          ]
+        },
+        {
+          "text": "Then comes the audit. Seneca imagines stopping a man in his hundredth year and asking him to reckon his life in black and white: how much went to creditors, to a mistress, to clients, to quarrels with his wife, to disciplining slaves, to running about the city. Subtract the illness we bring on ourselves and the hours that simply lay idle, and the verdict follows: \"you will see that you have not lived as many years as you count.\" Notice that this is not a moral sermon but a piece of arithmetic. The old man has not been told he was wicked. He has been shown that most of his years were spent at another person's disposal, which means that, by the essay's definition, they were not his life.",
+          "cites": [
+            "dbea4a96-f535-404b-aef8-2e78fab72fc6"
+          ]
+        },
+        {
+          "text": "Why do we live this way? Seneca's answer is a single sentence that holds the whole psychology of the occupied: \"You fear everything, like mortals as you are, and yet you desire everything as if you were immortals.\" We fear like creatures who know they will die, and we spend like creatures who think they never will. The man who says he will retire at fifty or sixty has made exactly this error. He has assumed a future that is not his to promise, and he has reserved for himself only the leftovers of a life. \"How late it is to begin life just when we have to be leaving it!\"",
+          "cites": [
+            "c0dd60b3-61e4-4b3e-9aff-75a8f1706a11"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "The Occupied Man",
+      "paragraphs": [
+        {
+          "text": "Seneca's word for the people he describes is occupati, the busy or preoccupied. It does not mean people who work. It means people whose lives are taken up by things that are not their own choosing, whether those things are labor or pleasure. To prove that busyness is a condition and not a schedule, he brings in the most powerful men in Roman memory. Augustus, master of the world, wrote to the Senate of his longing for rest and kept himself going with the thought that he would someday live for himself; his leisure was always in the future, and \"this was the wish of him who could accomplish the wishes of all other men.\" Cicero, during his worst years, called himself \"half a prisoner\" in his own villa. Seneca's comment is a line of pure Stoic doctrine: the wise man would never be even half a prisoner, \"for what can be greater than the man who is greater than Fortune?\"",
+          "cites": [
+            "7181eb71-629b-40ab-a862-cd53dbd9e0f7",
+            "846d86fd-8490-49b9-8875-456145f60539"
+          ]
+        },
+        {
+          "text": "The essay then widens the definition of busyness in a way that still unsettles readers. Leisure is not the absence of work. \"Some men's leisure is busy,\" Seneca says: the man in his country house fussing over his Corinthian bronzes, the man at the barber holding councils over each hair, the host who stages his banquet with the anxiety of a general, are not at leisure at all. Their \"very business is sloth.\" The most memorable portrait is the pampered man carried from his bath who asks his slaves, \"Am I seated?\" Seneca's verdict follows from his definition: \"he only is at leisure who feels that he is at leisure.\" Leisure is a state of the mind that possesses its time, not a gap in the calendar.",
+          "cites": [
+            "e6e1fa16-45e8-43bc-9495-5ab2304f0a33",
+            "031e2239-5e24-42f7-9e5e-d6ea2c4e6239",
+            "e5f9a441-0388-4e1c-8de7-9df4c454fb0c"
+          ]
+        },
+        {
+          "text": "Even study can be a form of occupation. Seneca mocks the antiquarian who spends his days on how many rowers Ulysses had, or which Roman general first displayed elephants in a triumph. The trouble is not that such facts are false, though many are. It is that they change nothing in the one who knows them. Seneca's test is the test of the whole Stoic curriculum: \"whose mistakes will be made fewer by such stories? whose passions will be restrained? whom will they make more brave, more just, or more gentlemanly?\" The same complaint returns decades later in the hundred and eighth letter against teachers \"who teach us how to debate and not how to live,\" with a sentence that could stand as this paragraph's summary: \"Thus the study of wisdom has become the study of words.\"",
+          "cites": [
+            "e5f9a441-0388-4e1c-8de7-9df4c454fb0c",
+            "0c70051d-e694-439f-b37e-c09c71b95dce",
+            "28ea9c1f-7f65-4321-a670-fbb703cf0d5a"
+          ]
+        },
+        {
+          "text": "Behind the satire lies a claim about learning. Every other art, Seneca observes, can be taught quickly, some of them to boys. Living cannot. \"No man knows less about living than a business man,\" and the reason is that the art of living takes the whole of the life it is practiced on: \"one's whole life must be spent in learning how to live, and, which may perhaps surprise you more, one's whole life must be spent in learning how to die.\" This is why the occupied cannot simply catch up at the end. The skill they deferred is not a skill one can cram. It is built from the very days they gave away.",
+          "cites": [
+            "5eb33fee-e610-452b-9626-17b355e902c6"
+          ]
+        },
+        {
+          "text": "One more passage deserves close attention, because it joins the satire to Stoic physics. Why, Seneca asks, do people who would never hand over a coin hand over their days without a thought? His answer: \"we play with what is the most precious of all things: yet it escapes men's notice, because it is an incorporeal thing, and because it does not come before our eyes; and therefore it is held very cheap.\" This is not a passing figure of speech. The Stoics were materialists who said that only bodies truly exist, yet they made exceptions. Zeller lists them: \"Among such include empty space, place, time, and expression.\" Arnold records the same reluctant admission, that the Stoics placed time \"in the list of things not bodily.\" Seneca turns a puzzle in metaphysics into a diagnosis in ethics. Because time has no body, the senses never register its loss, and what the senses do not register the passions do not defend.",
+          "cites": [
+            "7ced2fd4-a8ab-4dbf-8078-96efa733fe81",
+            "5b46a93d-0787-4c26-ab39-7fa9697a1f2a",
+            "aadd5fb6-a5ad-4940-addb-8a6b3e06bbbe"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Three Tenses",
+      "paragraphs": [
+        {
+          "text": "The analytic center of the essay begins with an attack on postponement. The worldly wise, Seneca says, labor now in order to live better later, which means they spend life on the preparation for life. His reply is one of his strongest sentences: \"postponement is the greatest waste of life: it wrings day after day from us, and takes away the present by promising something hereafter.\" He adds the diagnosis in terms that the first letter will repeat almost word for word: \"there is no such obstacle to true living as waiting, which loses to-day while it is depending on the morrow.\" The letter's version is shorter still: \"While we are postponing, life speeds by.\"",
+          "cites": [
+            "262c4da8-8912-4a9c-aece-22b8f33407ca",
+            "9622a69e-ea3f-438a-8d79-b24c0974a9ec"
+          ]
+        },
+        {
+          "text": "The error in postponement is a confusion about ownership. \"You dispose of that which is in the hand of Fortune, and you let go that which is in your own.\" The future belongs to fortune; only the present act is ours. So Seneca's command is not a counsel of pleasure but of possession: \"everything future is uncertain: live now straightway.\" He then quotes Vergil, \"The best of wretched mortals' days is that Which is the first to fly,\" and draws the lesson that our use of time must match its speed: \"Our swiftness in making use of our time ought therefore to vie with the swiftness of time itself.\" The hundred and eighth letter returns to this same line of Vergil to show how a grammarian and a philosopher read differently. The grammarian notes how often the poet uses the word for flying. The philosopher hears the warning: \"Time rolls swiftly ahead, and rolls us with it.\"",
+          "cites": [
+            "262c4da8-8912-4a9c-aece-22b8f33407ca",
+            "28ea9c1f-7f65-4321-a670-fbb703cf0d5a"
+          ]
+        },
+        {
+          "text": "Now the central analysis. \"Life is divided into three parts: that which has been, that which is, and that which is to come: of these three stages, that which we are passing through is brief, that which we are about to pass is uncertain, and that which we have passed is certain.\" Each tense has its character. The present is a point always in motion; the future belongs to fortune. The past alone is fixed, and that fixity makes it a possession: \"this it is over which Fortune has lost her rights, and which can fall into no other man's power.\" Then the twist that gives the argument its edge: \"and this is what busy men lose.\"",
+          "cites": [
+            "9eb3cc4d-6e65-4d3f-8783-d362aaac3b12"
+          ]
+        },
+        {
+          "text": "Why would anyone lose the one tense that cannot be taken? Because visiting the past requires a conscience one can bear to face. The man who has \"ambitiously desired, haughtily scorned,\" and greedily snatched \"must needs fear his own memory.\" He will not look back, because looking back means reviewing what he regrets. Yet the past is \"a holy and consecrated part of our time,\" and only one kind of person can enter it: \"It is the privilege of a tranquil and peaceful mind to review all the parts of its life: but the minds of busy men are like animals under the yoke, and cannot bend aside or look back.\" The occupied man is therefore confined to the two worst tenses, a present too brief to grasp and a future that is fortune's, and he loses even the present because he is always somewhere else.",
+          "cites": [
+            "0b394618-6684-4918-88de-e3efa5e8f57e"
+          ]
+        },
+        {
+          "text": "Seneca's image for this condition is a leaking vessel: \"it matters not how much time you give men if it can find no place to settle in, but leaks away through the chinks and holes of their minds.\" This is why he insists that age proves nothing about length of life. A man with grey hair \"has not lived long, but has only been long alive,\" just as a ship blown in circles outside its harbor \"has not travelled much, he has only been much tossed about.\" The two images make the same claim from opposite directions. Length of life is not a measure of duration. It is a measure of how much of the duration was held, kept, and possessed, and that is why, when death finally arrives, the occupied \"may rather be said to be dragged out of this life than to depart from it.\"",
+          "cites": [
+            "0b394618-6684-4918-88de-e3efa5e8f57e",
+            "7ced2fd4-a8ab-4dbf-8078-96efa733fe81",
+            "4e93e71a-79f6-4335-a59f-de263ec0763f"
+          ]
+        },
+        {
+          "text": "For the practice of this course, the three tenses yield a concrete discipline that Seneca describes elsewhere as the evening review. If the past is the one tense we own, then reviewing the day is not self-punishment but taking possession. The review converts a day that passed into a day that was lived, because it is held in memory under the eye of a judgment that can face it. The occupied man avoids this review for exactly the reason that makes it valuable: it would show him his ledger. The essay invites the opposite habit, a mind that looks back without fear because it has nothing it must hide from itself.",
+          "cites": [
+            "0b394618-6684-4918-88de-e3efa5e8f57e",
+            "9eb3cc4d-6e65-4d3f-8783-d362aaac3b12"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Annexing Every Age",
+      "paragraphs": [
+        {
+          "text": "After the diagnosis comes the cure, and it is stated with startling confidence: \"The only persons who are really at leisure are those who devote themselves to philosophy: and they alone really live: for they do not merely enjoy their own lifetime, but they annex every century to their own.\" The verb is a Roman one, the language of conquest and territory. The occupied man has given away his own estate. The student of philosophy extends his estate backward through every age that has produced wisdom. \"Since Nature allows us to commune with every age,\" Seneca asks, why confine ourselves to our own brief span?",
+          "cites": [
+            "c5d0b013-410b-4a6d-afc7-e67befb09de0"
+          ]
+        },
+        {
+          "text": "What this means in practice is reading as conversation. \"We may argue with Socrates, doubt with Carneades, repose with Epicurus, overcome human nature with the Stoics, out-herod it with the Cynics.\" Notice the range of that list. Seneca does not tell Paulinus to read only Stoics. He names a skeptic and an Epicurean beside the founders of his own school, and he assigns each a verb: we argue, doubt, rest, overcome, exceed. The great dead are not authorities to be memorized but partners in thought, and each school offers a different exercise of the mind.",
+          "cites": [
+            "c5d0b013-410b-4a6d-afc7-e67befb09de0"
+          ]
+        },
+        {
+          "text": "These partners have a further advantage over the patrons a Roman courted every morning. The great man at home may keep you waiting, deny you entrance, or slip out by the back door. The philosophers never do. \"None of these men will force you to die, but all of them will teach you how to die.\" From them a person \"will hear truth without insult, praise without flattery.\" And unlike earthly patrons, they can be chosen. We cannot pick our parents, Seneca observes, but in philosophy we can choose our family: \"there are several families of the noblest intellects: choose which you would like to belong to.\" Their inheritance has a strange property, too. It is not diminished by division: \"the more persons you divide it among the larger it becomes.\"",
+          "cites": [
+            "6f591c16-26b8-40c1-a936-46bbaab3c023",
+            "b1ca4ba2-3b03-41b0-9264-b4a74036a3bb"
+          ]
+        },
+        {
+          "text": "The climax of the argument brings the three tenses back in a single sentence about the wise man: \"If any time be past, he recals it by his memory; if it be present, he uses it; if it be future, he anticipates it: his life is a long one because he concentrates all times into it.\" Set this beside its mirror image a few lines later: \"Those men lead the shortest and unhappiest lives who forget the past, neglect the present, and dread the future.\" The structure is exact. The wise man relates to each tense with an act of his own, remembering, using, anticipating. The occupied man relates to each with a failure, forgetting, neglecting, dreading. Length of life turns out to be a matter of how one stands toward time, and at the end the occupied \"learn too late\" that \"they were busied all the while that they were doing nothing.\"",
+          "cites": [
+            "b1ca4ba2-3b03-41b0-9264-b4a74036a3bb"
+          ]
+        },
+        {
+          "text": "The occupied have one further defense: they say the days feel long, that they are bored and wish the hours away. Seneca answers that this proves the opposite. They wish to skip the hours between their pleasures because they cannot stand themselves without distraction, and every pleasure, when it comes, is shadowed by the fear of losing it. So one ambition succeeds another without end: \"they do not seek for an end to their wretchedness, but they change its subject.\" The result is the essay's bleakest sentence about the occupied life: \"leisure will always be wished for, and never enjoyed.\"",
+          "cites": [
+            "98391939-1e41-454f-b53a-e0022a51f159",
+            "6c47d801-aec0-4f81-afa3-5aee431f6674"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Paulinus and the Grain Supply",
+      "paragraphs": [
+        {
+          "text": "The essay ends with a letter inside the essay. Paulinus holds the prefecture of the grain supply, the office that keeps the city fed, and Seneca urges him to leave it: \"tear yourself away from the common herd.\" The appeal is respectful. Paulinus has managed the revenues of the world honestly and earned love in an office where hatred is easier to earn. But \"the greater, certainly the better part of your life, has been given to your country; take now some part of your time for yourself as well.\" Then the line Seneca must have known would sting: \"it is better to understand your own mind than to understand the corn-market.\"",
+          "cites": [
+            "6c47d801-aec0-4f81-afa3-5aee431f6674",
+            "51f89d60-51f1-427d-9069-01b6367fe15d"
+          ]
+        },
+        {
+          "text": "The argument here deserves a careful hearing, because it is weaker than the rest of the essay and Seneca seems to know it. He reminds Paulinus how dangerous the post is: \"a hungry people will not endure reason, will not be appeased by justice, and will not hearken to any prayers.\" He recalls that under Gaius the city came within days of famine, and that the officials concealed the danger, rightly, he says, \"for some diseases must be cured without the patient's knowledge.\" That remark is interesting in a Stoic. It admits that public life sometimes requires the managed truth, and it implies that the managers did a necessary and honorable thing. Yet the essay's conclusion is that a man of Paulinus's gifts should hand the necessary thing to others and turn to the study of nature, the soul, and the gods.",
+          "cites": [
+            "51f89d60-51f1-427d-9069-01b6367fe15d",
+            "c48d1057-628e-4853-82b4-e7b9398e5ca4"
+          ]
+        },
+        {
+          "text": "The essay's closing pages press the case with examples of the opposite choice. Men \"throw away all their years in order to have one year named after them as consul.\" Old men cling to their work past their strength. Seneca tells of Turannius, who at ninety, relieved of his post, \"ordered himself to be laid out on his bed and mourned for as though he were dead,\" and of the household that mourned \"for the leisure of its old master, and did not lay aside its mourning until his work was restored to him.\" The law releases soldiers at fifty and senators at sixty, but \"men have more difficulty in obtaining their own consent than that of the law to a life of leisure.\" Meanwhile \"no one keeps death well before his eyes.\"",
+          "cites": [
+            "2358001e-20b3-47bb-828b-a7d1f4a6ca2e",
+            "2de40d16-933f-4583-b2a4-f0343c93e993"
+          ]
+        },
+        {
+          "text": "Here a reader of this course must stop and ask the question the essay invites about its own author. Seneca wrote these pages and then, for years afterward, stayed at the center of Nero's court as tutor and minister, withdrawing only in his last years. Arnold, a sympathetic historian of the school, records both halves of that story. He grants that Seneca, near the end, \"resigned political power, that he might devote himself to what he deemed a more important task.\" He also says plainly that Seneca \"often bowed his head before power even when linked with tyranny.\" And he turns the essay's argument against its own author: Seneca's \"wise man will not go out of the way to mix in politics,\" and he would have been \"a more faithful disciple of Zeno and Cleanthes if he had borne the burden of public life to the end.\"",
+          "cites": [
+            "f1c8a155-93c6-4801-85db-746024829f51",
+            "db5d2615-44ab-4246-8f98-63930fd7099d"
+          ]
+        },
+        {
+          "text": "Arnold's objection is a real one, and it touches the whole Stoic tradition. The early Stoics taught that the wise man takes part in public life unless something prevents him. Seneca's essay seems to reverse the default: withdraw unless something compels you. Arnold sees in this a loss of nerve, a place where \"the Socratic 'strength and force' is wanting.\" There is a defense, though, and it lies in the essay's own definitions. Seneca does not tell Paulinus to stop working. He tells him to stop being occupied, to choose work worthy of his mind instead of work assigned by others, and he describes the retired life as \"knowledge of how to live and die, deep repose,\" not as idleness. The occupied condition, he says, is worst for those whose \"very love and hate, the freest things in the world, are at another's bidding.\" Whether one can hold public office without that bondage is the question the essay raises and does not settle.",
+          "cites": [
+            "db5d2615-44ab-4246-8f98-63930fd7099d",
+            "c48d1057-628e-4853-82b4-e7b9398e5ca4",
+            "2358001e-20b3-47bb-828b-a7d1f4a6ca2e"
+          ]
+        },
+        {
+          "text": "For your own practice, the essay leaves a test that does not depend on retiring from anything. Ask of your days the question Seneca asks of a long career: how much of this time is my own? He frames it as a direct challenge to anyone who wonders how short life is: \"let them think how small a fraction of them is their own.\" The answer will not be zero, and it need not be all. The work is to move the line, a little each week, by choosing what you serve rather than drifting into it, by reviewing the day so that it becomes possessed, and by spending some part of every day in the company of the great dead. That is the essay's promise in its plainest form: time cannot be stretched, but life can be enlarged, because life is the part of time you hold. The next session turns from this diagnosis to its treatment, in the essay Seneca wrote for a friend who was neither sick nor well.",
+          "cites": [
+            "2358001e-20b3-47bb-828b-a7d1f4a6ca2e",
+            "c5d0b013-410b-4a6d-afc7-e67befb09de0",
+            "0b394618-6684-4918-88de-e3efa5e8f57e"
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "9622a69e-ea3f-438a-8d79-b24c0974a9ec",
+      "author": "Seneca",
+      "work": "Letters",
+      "locator": "1",
+      "translator": "Richard Mott Gummere",
+      "text_type": "primary"
+    },
+    {
+      "id": "daa38ee9-031e-4f6a-a4f2-f0a33e6b6928",
+      "author": "Seneca",
+      "work": "On the Shortness of Life",
+      "locator": null,
+      "translator": "Aubrey Stewart",
+      "text_type": "primary"
+    },
+    {
+      "id": "e6e1fa16-45e8-43bc-9495-5ab2304f0a33",
+      "author": "Seneca",
+      "work": "On the Shortness of Life",
+      "locator": null,
+      "translator": "Aubrey Stewart",
+      "text_type": "primary"
+    },
+    {
+      "id": "9eb3cc4d-6e65-4d3f-8783-d362aaac3b12",
+      "author": "Seneca",
+      "work": "On the Shortness of Life",
+      "locator": null,
+      "translator": "Aubrey Stewart",
+      "text_type": "primary"
+    },
+    {
+      "id": "c5d0b013-410b-4a6d-afc7-e67befb09de0",
+      "author": "Seneca",
+      "work": "On the Shortness of Life",
+      "locator": null,
+      "translator": "Aubrey Stewart",
+      "text_type": "primary"
+    },
+    {
+      "id": "6c47d801-aec0-4f81-afa3-5aee431f6674",
+      "author": "Seneca",
+      "work": "On the Shortness of Life",
+      "locator": null,
+      "translator": "Aubrey Stewart",
+      "text_type": "primary"
+    },
+    {
+      "id": "0b394618-6684-4918-88de-e3efa5e8f57e",
+      "author": "Seneca",
+      "work": "On the Shortness of Life",
+      "locator": null,
+      "translator": "Aubrey Stewart",
+      "text_type": "primary"
+    },
+    {
+      "id": "db5d2615-44ab-4246-8f98-63930fd7099d",
+      "author": "E. Vernon Arnold",
+      "work": "Roman Stoicism",
+      "locator": null,
+      "translator": null,
+      "text_type": "scholarship"
+    },
+    {
+      "id": "dbea4a96-f535-404b-aef8-2e78fab72fc6",
+      "author": "Seneca",
+      "work": "On the Shortness of Life",
+      "locator": null,
+      "translator": "Aubrey Stewart",
+      "text_type": "primary"
+    },
+    {
+      "id": "a733b0bd-c924-4606-a614-9ecc1d13c874",
+      "author": "Seneca",
+      "work": "On the Shortness of Life",
+      "locator": null,
+      "translator": "Aubrey Stewart",
+      "text_type": "primary"
+    },
+    {
+      "id": "c0dd60b3-61e4-4b3e-9aff-75a8f1706a11",
+      "author": "Seneca",
+      "work": "On the Shortness of Life",
+      "locator": null,
+      "translator": "Aubrey Stewart",
+      "text_type": "primary"
+    },
+    {
+      "id": "7181eb71-629b-40ab-a862-cd53dbd9e0f7",
+      "author": "Seneca",
+      "work": "On the Shortness of Life",
+      "locator": null,
+      "translator": "Aubrey Stewart",
+      "text_type": "primary"
+    },
+    {
+      "id": "846d86fd-8490-49b9-8875-456145f60539",
+      "author": "Seneca",
+      "work": "On the Shortness of Life",
+      "locator": null,
+      "translator": "Aubrey Stewart",
+      "text_type": "primary"
+    },
+    {
+      "id": "031e2239-5e24-42f7-9e5e-d6ea2c4e6239",
+      "author": "Seneca",
+      "work": "On the Shortness of Life",
+      "locator": null,
+      "translator": "Aubrey Stewart",
+      "text_type": "primary"
+    },
+    {
+      "id": "e5f9a441-0388-4e1c-8de7-9df4c454fb0c",
+      "author": "Seneca",
+      "work": "On the Shortness of Life",
+      "locator": null,
+      "translator": "Aubrey Stewart",
+      "text_type": "primary"
+    },
+    {
+      "id": "0c70051d-e694-439f-b37e-c09c71b95dce",
+      "author": "Seneca",
+      "work": "On the Shortness of Life",
+      "locator": null,
+      "translator": "Aubrey Stewart",
+      "text_type": "primary"
+    },
+    {
+      "id": "28ea9c1f-7f65-4321-a670-fbb703cf0d5a",
+      "author": "Seneca",
+      "work": "Letters",
+      "locator": "108",
+      "translator": "Richard Mott Gummere",
+      "text_type": "primary"
+    },
+    {
+      "id": "5eb33fee-e610-452b-9626-17b355e902c6",
+      "author": "Seneca",
+      "work": "On the Shortness of Life",
+      "locator": null,
+      "translator": "Aubrey Stewart",
+      "text_type": "primary"
+    },
+    {
+      "id": "7ced2fd4-a8ab-4dbf-8078-96efa733fe81",
+      "author": "Seneca",
+      "work": "On the Shortness of Life",
+      "locator": null,
+      "translator": "Aubrey Stewart",
+      "text_type": "primary"
+    },
+    {
+      "id": "5b46a93d-0787-4c26-ab39-7fa9697a1f2a",
+      "author": "Eduard Zeller",
+      "work": "The Stoics, Epicureans and Sceptics",
+      "locator": null,
+      "translator": null,
+      "text_type": "scholarship"
+    },
+    {
+      "id": "aadd5fb6-a5ad-4940-addb-8a6b3e06bbbe",
+      "author": "E. Vernon Arnold",
+      "work": "Roman Stoicism",
+      "locator": null,
+      "translator": null,
+      "text_type": "scholarship"
+    },
+    {
+      "id": "262c4da8-8912-4a9c-aece-22b8f33407ca",
+      "author": "Seneca",
+      "work": "On the Shortness of Life",
+      "locator": null,
+      "translator": "Aubrey Stewart",
+      "text_type": "primary"
+    },
+    {
+      "id": "4e93e71a-79f6-4335-a59f-de263ec0763f",
+      "author": "Seneca",
+      "work": "On the Shortness of Life",
+      "locator": null,
+      "translator": "Aubrey Stewart",
+      "text_type": "primary"
+    },
+    {
+      "id": "6f591c16-26b8-40c1-a936-46bbaab3c023",
+      "author": "Seneca",
+      "work": "On the Shortness of Life",
+      "locator": null,
+      "translator": "Aubrey Stewart",
+      "text_type": "primary"
+    },
+    {
+      "id": "b1ca4ba2-3b03-41b0-9264-b4a74036a3bb",
+      "author": "Seneca",
+      "work": "On the Shortness of Life",
+      "locator": null,
+      "translator": "Aubrey Stewart",
+      "text_type": "primary"
+    },
+    {
+      "id": "98391939-1e41-454f-b53a-e0022a51f159",
+      "author": "Seneca",
+      "work": "On the Shortness of Life",
+      "locator": null,
+      "translator": "Aubrey Stewart",
+      "text_type": "primary"
+    },
+    {
+      "id": "51f89d60-51f1-427d-9069-01b6367fe15d",
+      "author": "Seneca",
+      "work": "On the Shortness of Life",
+      "locator": null,
+      "translator": "Aubrey Stewart",
+      "text_type": "primary"
+    },
+    {
+      "id": "c48d1057-628e-4853-82b4-e7b9398e5ca4",
+      "author": "Seneca",
+      "work": "On the Shortness of Life",
+      "locator": null,
+      "translator": "Aubrey Stewart",
+      "text_type": "primary"
+    },
+    {
+      "id": "2358001e-20b3-47bb-828b-a7d1f4a6ca2e",
+      "author": "Seneca",
+      "work": "On the Shortness of Life",
+      "locator": null,
+      "translator": "Aubrey Stewart",
+      "text_type": "primary"
+    },
+    {
+      "id": "2de40d16-933f-4583-b2a4-f0343c93e993",
+      "author": "Seneca",
+      "work": "On the Shortness of Life",
+      "locator": null,
+      "translator": "Aubrey Stewart",
+      "text_type": "primary"
+    },
+    {
+      "id": "f1c8a155-93c6-4801-85db-746024829f51",
+      "author": "E. Vernon Arnold",
+      "work": "Roman Stoicism",
+      "locator": null,
+      "translator": null,
+      "text_type": "scholarship"
+    }
+  ],
+  "passages": {
+    "9622a69e-ea3f-438a-8d79-b24c0974a9ec": "set yourself free for your own sake; gather and save your time Nothing, Lucilius, is ours, except time. While we are postponing, life speeds by. And yet time is the one loan which even a grateful recipient cannot repay.",
+    "daa38ee9-031e-4f6a-a4f2-f0a33e6b6928": "Life is long enough, if you know how to use it. “We live a small part only of our lives.” But all duration is time, not life",
+    "e6e1fa16-45e8-43bc-9495-5ab2304f0a33": "Some men’s leisure is busy their very business is sloth",
+    "9eb3cc4d-6e65-4d3f-8783-d362aaac3b12": "busy people never notice that they are moving till they are at the end of it. Life is divided into three parts: that which has been, that which is, and that which is to come: of these three stages, that which we are passing through is brief, that which we are about to pass is uncertain, and that which we have passed is certain: this it is over which Fortune has lost her rights, and which can fall into no other man’s power: and this is what busy men lose",
+    "c5d0b013-410b-4a6d-afc7-e67befb09de0": "The only persons who are really at leisure are those who devote themselves to philosophy: and they alone really live: for they do not merely enjoy their own lifetime, but they annex every century to their own we may argue with Socrates, doubt with Carneades, repose with Epicurus, overcome human nature with the Stoics, out-herod it with the Cynics. Since Nature allows us to commune with every age",
+    "6c47d801-aec0-4f81-afa3-5aee431f6674": "leisure will always be wished for, and never enjoyed. tear yourself away from the common herd the greater, certainly the better part of your life, has been given to your country; take now some part of your time for yourself as well.",
+    "0b394618-6684-4918-88de-e3efa5e8f57e": "must needs fear his own memory; yet this is a holy and consecrated part of our time It is the privilege of a tranquil and peaceful mind to review all the parts of its life: but the minds of busy men are like animals under the yoke, and cannot bend aside or look back. it matters not how much time you give men if it can find no place to settle in, but leaks away through the chinks and holes of their minds.",
+    "db5d2615-44ab-4246-8f98-63930fd7099d": "the Socratic ‘strength and force’ is wanting His heart is in his books; to them he gives up entirely his closing years. His wise man will not go out of the way to mix in politics a more faithful disciple of Zeno and Cleanthes if he had borne the burden of public life to the end",
+    "dbea4a96-f535-404b-aef8-2e78fab72fc6": "You cannot find any one who wants to distribute his money; yet among how many people does every one distribute his life? you will see that you have not lived as many years as you count.",
+    "a733b0bd-c924-4606-a614-9ecc1d13c874": "no one lays claim to his own self, every one wastes his time over some one else. no one belongs to himself.",
+    "c0dd60b3-61e4-4b3e-9aff-75a8f1706a11": "You fear everything, like mortals as you are, and yet you desire everything as if you were immortals. How late it is to begin life just when we have to be leaving it!",
+    "7181eb71-629b-40ab-a862-cd53dbd9e0f7": "this was the wish of him who could accomplish the wishes of all other men.",
+    "846d86fd-8490-49b9-8875-456145f60539": "Cicero called himself “half a prisoner,” for what can be greater than the man who is greater than Fortune?",
+    "031e2239-5e24-42f7-9e5e-d6ea2c4e6239": "“Am I seated?”",
+    "e5f9a441-0388-4e1c-8de7-9df4c454fb0c": "he only is at leisure who feels that he is at leisure",
+    "0c70051d-e694-439f-b37e-c09c71b95dce": "whose mistakes will be made fewer by such stories? whose passions will be restrained? whom will they make more brave, more just, or more gentlemanly?",
+    "28ea9c1f-7f65-4321-a670-fbb703cf0d5a": "who teach us how to debate and not how to live; Thus the study of wisdom has become the study of words. Time rolls swiftly ahead, and rolls us with it.",
+    "5eb33fee-e610-452b-9626-17b355e902c6": "No man knows less about living than a business man one’s whole life must be spent in learning how to live, and, which may perhaps surprise you more, one’s whole life must be spent in learning how to die.",
+    "7ced2fd4-a8ab-4dbf-8078-96efa733fe81": "such a man has not lived long, but has only been long alive. such a man has not travelled much, he has only been much tossed about. we play with what is the most precious of all things: yet it escapes men’s notice, because it is an incorporeal thing, and because it does not come before our eyes; and therefore it is held very cheap",
+    "5b46a93d-0787-4c26-ab39-7fa9697a1f2a": "Among such include empty space, place, time, and expression Admitting these to be incorporeal, they still would not allow that they do not exist at all.",
+    "aadd5fb6-a5ad-4940-addb-8a6b3e06bbbe": "the Stoics included space and time, which they had previously explained as functions of body, in the list of things not bodily",
+    "262c4da8-8912-4a9c-aece-22b8f33407ca": "postponement is the greatest waste of life: it wrings day after day from us, and takes away the present by promising something hereafter: there is no such obstacle to true living as waiting, which loses to-day while it is depending on the morrow. You dispose of that which is in the hand of Fortune, and you let go that which is in your own. everything future is uncertain: live now straightway. “The best of wretched mortals’ days is that Which is the first to fly.” Our swiftness in making use of our time ought therefore to vie with the swiftness of time itself",
+    "4e93e71a-79f6-4335-a59f-de263ec0763f": "they may rather be said to be dragged out of this life than to depart from it. all of it is, so to speak, invested at good interest.",
+    "6f591c16-26b8-40c1-a936-46bbaab3c023": "None of these men will force you to die, but all of them will teach you how to die from whom he will hear truth without insult, praise without flattery",
+    "b1ca4ba2-3b03-41b0-9264-b4a74036a3bb": "there are several families of the noblest intellects: choose which you would like to belong to the more persons you divide it among the larger it becomes. If any time be past, he recals it by his memory; if it be present, he uses it; if it be future, he anticipates it: his life is a long one because he concentrates all times into it. Those men lead the shortest and unhappiest lives who forget the past, neglect the present, and dread the future they were busied all the while that they were doing nothing",
+    "98391939-1e41-454f-b53a-e0022a51f159": "they do not seek for an end to their wretchedness, but they change its subject.",
+    "51f89d60-51f1-427d-9069-01b6367fe15d": "it is better to understand your own mind than to understand the corn-market. a hungry people will not endure reason, will not be appeased by justice, and will not hearken to any prayers.",
+    "c48d1057-628e-4853-82b4-e7b9398e5ca4": "for some diseases must be cured without the patient’s knowledge knowledge of how to live and die, deep repose",
+    "2358001e-20b3-47bb-828b-a7d1f4a6ca2e": "whose very love and hate, the freest things in the world, are at another’s bidding. let them think how small a fraction of them is their own. Men throw away all their years in order to have one year named after them as consul ordered himself to be laid out on his bed and mourned for as though he were dead. The whole house mourned for the leisure of its old master, and did not lay aside its mourning until his work was restored to him.",
+    "2de40d16-933f-4583-b2a4-f0343c93e993": "men have more difficulty in obtaining their own consent than that of the law to a life of leisure. no one keeps death well before his eyes",
+    "f1c8a155-93c6-4801-85db-746024829f51": "He did not possess the zeal of a reformer, and doubtless tolerated many an abuse, and often bowed his head before power even when linked with tyranny For the last few years of his life he resigned political power, that he might devote himself to what he deemed a more important task"
+  }
+}
