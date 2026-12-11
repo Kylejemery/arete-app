@@ -1,5 +1,6 @@
 // PHIL 703 — Required Reading (data seed)
-// Transcribed verbatim from PHIL_701_704_Required_Reading.docx.
+// Transcribed from PHIL_701_704_Required_Reading.docx. Dec 11: notes on the Long
+// chapters corrected against Long (2002) to say what each chapter covers.
 // Not yet wired into any component — a data seed for the future PHIL 703 build.
 // Keyed by session number (1–11).
 
@@ -36,7 +37,7 @@ export const PHIL703_READING: Record<number, ReadingItem[]> = {
     {
       "source": "Long, Epictetus Ch. 2",
       "passage": "as assigned",
-      "note": "Epictetus as inheritor of Socratic method."
+      "note": "Long's Ch. 2 (The Discourses): Arrian's record, the scope and themes of the discourses, their three styles of teaching, and the theme of progress."
     }
   ],
   "3": [
@@ -53,7 +54,7 @@ export const PHIL703_READING: Record<number, ReadingItem[]> = {
     {
       "source": "Long, Epictetus Ch. 3",
       "passage": "as assigned",
-      "note": "How Epictetus uses argument as a tool for life."
+      "note": "Long's Ch. 3 (The Socratic Paradigm): Socrates as Epictetus's model, the elenchus in his classroom, and the use and abuse of argument."
     }
   ],
   "4": [
@@ -65,7 +66,7 @@ export const PHIL703_READING: Record<number, ReadingItem[]> = {
     {
       "source": "Long, Epictetus Ch. 4",
       "passage": "as assigned",
-      "note": "The good, freedom, and the dichotomy of control."
+      "note": "Long's Ch. 4 (Philosophy and Pedagogy): what Epictetus asked of would-be Stoics, the three fields of study, and what his teaching aimed at. Long's 1.5 sets out freedom and the other unifying concepts."
     }
   ],
   "5": [
@@ -77,7 +78,7 @@ export const PHIL703_READING: Record<number, ReadingItem[]> = {
     {
       "source": "Long, Epictetus Ch. 5",
       "passage": "as assigned",
-      "note": "The prokopton, moral development, Stoic pedagogy."
+      "note": "Long's Ch. 5 (Reading Epictetus): close readings of two whole discourses, 1.20 and 4.9. Long's 9.2 treats roles and professions, the theme of Discourses II.10."
     }
   ],
   "6": [
@@ -89,7 +90,7 @@ export const PHIL703_READING: Record<number, ReadingItem[]> = {
     {
       "source": "Long, Epictetus Ch. 6",
       "passage": "as assigned",
-      "note": "Stoic social ethics and oikeiōsis."
+      "note": "Long's Ch. 6 (Natures: Divine, Human, Animal): providence, kinship with God, and what sets rational beings apart. Long treats self-interest and society in 7.4."
     }
   ],
   "7": [
@@ -101,7 +102,7 @@ export const PHIL703_READING: Record<number, ReadingItem[]> = {
     {
       "source": "Long, Epictetus Ch. 7",
       "passage": "as assigned",
-      "note": "Stoic providence and the logos."
+      "note": "Long's Ch. 7 (From Theology to Ethics): living in agreement with nature and the theological basis of Epictetus's ethics. Long's Ch. 6 is the fuller account of providence."
     }
   ],
   "8": [
@@ -113,7 +114,7 @@ export const PHIL703_READING: Record<number, ReadingItem[]> = {
     {
       "source": "Long, Epictetus Ch. 8",
       "passage": "as assigned",
-      "note": "The inner citadel and inviolable selfhood."
+      "note": "Long's Ch. 8 (Autonomy and Integrity): volition, the self, and freedom as integrity."
     }
   ],
   "9": [
@@ -154,7 +155,12 @@ export const PHIL703_READING: Record<number, ReadingItem[]> = {
     {
       "source": "Long, Epictetus Ch. 9",
       "passage": "as assigned",
-      "note": "Why Epictetus matters — modern relevance and influence."
+      "note": "Long's Ch. 9 (Appropriate Actions and Feelings): roles and professions, feelings and passions, and tolerance toward other people."
+    },
+    {
+      "source": "Long, Epictetus Epilogue",
+      "passage": "as assigned",
+      "note": "Why Epictetus matters: his afterlife in Europe and America, and what we can make of him today."
     }
   ]
 };
