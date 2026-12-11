@@ -177,7 +177,7 @@ export const LIBRARY_ITEMS: LibraryItem[] = [
     id: 'sep-stoicism',
     title: 'Stoicism',
     author: 'Baltzly, D.',
-    year: 2019,
+    year: 2023,
     type: 'encyclopedia',
     accessType: 'open-access',
     url: 'https://plato.stanford.edu/entries/stoicism/',
