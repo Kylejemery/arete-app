@@ -1,169 +1,214 @@
 import Link from 'next/link';
-import { perspectives } from '@/content/perspectives';
-import { situations } from '@/content/playground/situations';
+import { createClient } from '@/lib/supabase-server';
+import { RELEASED_PLAYGROUND } from '@/lib/playground-share';
+import AskCabinet from '@/components/playground/AskCabinet';
+import WorkshopCards from './WorkshopCards';
 
 /**
- * The Playground hub — an index of experiments. Each card links to a surface
- * where an idea is put to the corpus: the perspective essays and the
- * situations game today, with room to add more.
+ * The Playground's front door, public since the Stoic playground sketch.
+ *
+ * The list is the exhibits catalog, the same rows the app's Garden reads:
+ * every gallery row, grouped by branch, each with the Academy session that
+ * teaches it and a question to take to the Cabinet (exhibit_next_steps). The
+ * quiz sits above them as the way in. Nothing here is hardcoded per piece:
+ * putting a row in the gallery puts it on this page, in the app and on the
+ * web app's Garden at once.
+ *
+ * A gallery row is listed only if its page is reachable: an academy embed
+ * must be in RELEASED_PLAYGROUND, so the list can never link to a 404.
+ *
+ * The owner also sees the bench below the list (WorkshopCards).
  */
-export default function PlaygroundHub() {
-  const featured = perspectives[0];
+
+export const dynamic = 'force-dynamic';
+
+const ACADEMY_ORIGIN = 'https://academy.pursuearete.com';
+
+type Branch = 'logic' | 'physics' | 'ethics';
+
+const BRANCHES: { key: Branch; label: string; line: string }[] = [
+  { key: 'logic', label: 'Logic', line: 'How to judge what appears to you, and when to give or hold back your assent.' },
+  { key: 'physics', label: 'Physics', line: 'What the world is, and your small, real place in it.' },
+  { key: 'ethics', label: 'Ethics', line: 'How to live, given the other two.' },
+];
+
+interface ExhibitRow {
+  slug: string;
+  title: string;
+  summary: string | null;
+  branch: Branch;
+  thinkers: string[] | null;
+  kind: 'native' | 'web_embed' | 'external';
+  embed_url: string | null;
+  sort_order: number | null;
+}
+
+interface NextStepRow {
+  exhibit_slug: string;
+  course_id: string | null;
+  session_id: number | null;
+  session_title: string | null;
+  cabinet_question: string;
+  cabinet_counselor: string;
+}
+
+interface Card extends ExhibitRow {
+  href: string;
+  external: boolean;
+  next: NextStepRow | null;
+}
+
+/** Where a row opens on the web, or null when it has no reachable page. */
+function hrefFor(row: ExhibitRow): { href: string; external: boolean } | null {
+  if (!row.embed_url) return null; // native: lives in the app only
+  const prefix = `${ACADEMY_ORIGIN}/playground/`;
+  if (row.embed_url.startsWith(prefix)) {
+    const piece = row.embed_url.slice(prefix.length).replace(/\/$/, '');
+    if (!RELEASED_PLAYGROUND.includes(piece)) return null;
+    return { href: `/playground/${piece}`, external: false };
+  }
+  if (row.kind === 'external' && row.embed_url.startsWith('https://')) {
+    return { href: row.embed_url, external: true };
+  }
+  return null;
+}
+
+function courseCode(courseId: string): string {
+  return courseId.replace(/^([a-z]+)-(\d+)$/i, (_, a: string, n: string) => `${a.toUpperCase()} ${n}`);
+}
+
+async function loadCards(): Promise<{ cards: Card[]; isOwner: boolean }> {
+  const supabase = await createClient();
+
+  const [exhibitsRes, stepsRes, userRes] = await Promise.all([
+    supabase
+      .from('exhibits')
+      .select('slug, title, summary, branch, thinkers, kind, embed_url, sort_order')
+      .eq('status', 'gallery')
+      .order('sort_order', { ascending: true }),
+    // Before the migration that adds it, this table is missing: treat that
+    // as no next steps rather than failing the page.
+    supabase
+      .from('exhibit_next_steps')
+      .select('exhibit_slug, course_id, session_id, session_title, cabinet_question, cabinet_counselor'),
+    supabase.auth.getUser(),
+  ]);
+
+  const steps = new Map<string, NextStepRow>();
+  for (const s of (stepsRes.error ? [] : stepsRes.data ?? []) as NextStepRow[]) {
+    steps.set(s.exhibit_slug, s);
+  }
+
+  const cards: Card[] = [];
+  for (const row of (exhibitsRes.error ? [] : exhibitsRes.data ?? []) as ExhibitRow[]) {
+    const target = hrefFor(row);
+    if (!target) continue;
+    cards.push({ ...row, ...target, next: steps.get(row.slug) ?? null });
+  }
+
+  const adminEmail = process.env.ADMIN_EMAIL;
+  const email = userRes.data?.user?.email;
+  return { cards, isOwner: !!adminEmail && !!email && email === adminEmail };
+}
+
+function ExhibitCard({ card }: { card: Card }) {
+  const { next } = card;
+  const thinkers = (card.thinkers ?? []).join(', ');
+  const hasSession = !!(next && next.course_id && next.session_id);
+
+  return (
+    <article className="pg-card pg-ex">
+      {thinkers ? <p className="pg-card-kicker">{thinkers}</p> : null}
+      <h2>
+        {card.external ? (
+          <a href={card.href} target="_blank" rel="noopener noreferrer">{card.title}</a>
+        ) : (
+          <a href={card.href}>{card.title}</a>
+        )}
+      </h2>
+      {card.summary ? <p>{card.summary}</p> : null}
+
+      {next ? (
+        <div className="pg-ex-next">
+          {hasSession ? (
+            <a
+              className="pg-ex-learn"
+              href={`/dashboard/courses/${next.course_id}?session=${next.session_id}`}
+            >
+              <span className="pg-ex-label">Learn it</span>
+              <span className="pg-ex-session">
+                {courseCode(next.course_id!)}, session {next.session_id}: {next.session_title}
+              </span>
+            </a>
+          ) : null}
+          <div className="pg-ex-cabinet">
+            <span className="pg-ex-label">For your Cabinet</span>
+            <p className="pg-ex-question">{next.cabinet_question}</p>
+            <AskCabinet question={next.cabinet_question} counselor={next.cabinet_counselor} />
+          </div>
+        </div>
+      ) : null}
+
+      <a className="pg-card-go" href={card.href} {...(card.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
+        Open it →
+      </a>
+    </article>
+  );
+}
+
+export default async function PlaygroundHub() {
+  const { cards, isOwner } = await loadCards();
 
   return (
     <main className="pg">
       <header className="pg-hero">
-        <p className="pg-eyebrow">Arete Academy · Workshop</p>
+        <p className="pg-eyebrow">Arete Academy</p>
         <h1>The Playground</h1>
         <p className="pg-lede">
-          A workshop for testing ideas against the tradition. Read, take a side,
-          and let the corpus answer back.
+          Pieces you can play with, each built on a passage from the sources.
+          Learn the lesson behind one, then take its question to your Cabinet.
         </p>
       </header>
 
       <div className="pg-grid">
-        {featured ? (
-          <Link className="pg-card" href={`/playground/perspectives/${featured.slug}`}>
-            <p className="pg-card-kicker">Perspectives</p>
-            <h2>{featured.title}</h2>
-            <p>{featured.standfirst}</p>
-            <span className="pg-card-go">Read &amp; discuss →</span>
-          </Link>
-        ) : null}
-
-        <Link className="pg-card" href="/playground/situations">
-          <p className="pg-card-kicker">The Situations Game</p>
-          <h2>What would the school say?</h2>
+        <Link className="pg-card pg-wayin" href="/stoic-week">
+          <p className="pg-card-kicker">Start here</p>
+          <h2>How Stoic is your week?</h2>
           <p>
-            {situations.length} everyday situations, each with the response the
-            tradition would give — then argue it out with the corpus.
+            Eighteen everyday scenes. Find your strongest and weakest
+            discipline, then come back here to play with the ideas behind them.
           </p>
-          <span className="pg-card-go">Play →</span>
+          <span className="pg-card-go">Take the quiz →</span>
         </Link>
-
-        <Link className="pg-card" href="/playground/happiness-scale">
-          <p className="pg-card-kicker">The Scale of Happiness</p>
-          <h2>Κλίμακα Εὐδαιμονίας</h2>
-          <p>
-            Locate yourself from Ataraxia to Epithumia, read the zones, and see
-            where the philosophers land — then pressure-test your own.
-          </p>
-          <span className="pg-card-go">Find your zone →</span>
-        </Link>
-
-        <Link className="pg-card" href="/playground/kosmopolis">
-          <p className="pg-card-kicker">Kosmopolis</p>
-          <h2>A world built for virtue</h2>
-          <p>
-            A living simulation where the physics reward virtue. Seed souls, watch
-            them evolve, and spend the Oracle to awaken one to reason.
-          </p>
-          <span className="pg-card-go">Enter →</span>
-        </Link>
-
-        <Link className="pg-card" href="/playground/view-from-above">
-          <p className="pg-card-kicker">The View from Above</p>
-          <h2>All of time, in one frame</h2>
-          <p>
-            Compress the universe into a year, the Earth into a day, our species
-            into an hour — then set the hand to your own age and see how brief,
-            and how astonishing, your place in it is.
-          </p>
-          <span className="pg-card-go">Rise above →</span>
-        </Link>
-
-        <Link className="pg-card" href="/playground/the-long-filter">
-          <p className="pg-card-kicker">The Long Filter</p>
-          <h2>Why the sky is quiet</h2>
-          <p>
-            A civilization that can end itself eventually will. Weigh malice
-            against how fast we improve, and error against how fast we learn to
-            handle what we build — a galaxy quietly crowded, or empty.
-          </p>
-          <span className="pg-card-go">Run the odds →</span>
-        </Link>
-
-        <Link className="pg-card" href="/playground/the-passage">
-          <p className="pg-card-kicker">The Passage</p>
-          <h2>What the crossing costs</h2>
-          <p>
-            The Long Filter asks whether anybody gets through. This one asks what
-            it is like from inside — set the two clocks, then drag the centuries
-            and watch which institutions dissolve, and when.
-          </p>
-          <span className="pg-card-go">Cross it →</span>
-        </Link>
-
-        <Link className="pg-card" href="/playground/zenos-hand">
-          <p className="pg-card-kicker">Zeno&apos;s Hand</p>
-          <h2>Four positions, one hand</h2>
-          <p>
-            Zeno taught the whole of Stoic epistemology with a gesture: open,
-            curled, closed, then gripped with the other hand. Step through it,
-            then test your own assent against nine cases from the ancient
-            argument and see whether the second hand can close on yours.
-          </p>
-          <span className="pg-card-go">Close the hand →</span>
-        </Link>
-
-        <Link className="pg-card" href="/playground/stoic-qca">
-          <p className="pg-card-kicker">Research · Working paper</p>
-          <h2>Who lived what they taught?</h2>
-          <p>
-            A qualitative comparative analysis of eighteen Stoics, from Zeno to
-            Marcus Aurelius. Every score is editable: rescore a life and watch
-            the truth table and the paths to consistency move.
-          </p>
-          <span className="pg-card-go">Rescore the Stoics →</span>
-        </Link>
-
-        {/* A plain link: the essay is a standalone HTML page served by a
-            route handler, so it needs a full page load, not client routing. */}
-        <a className="pg-card" href="/playground/no-one-errs-willingly">
-          <p className="pg-card-kicker">Essay · Socrates and the Stoics</p>
-          <h2>No one errs willingly</h2>
-          <p>
-            Socrates denied that anyone acts against their better judgement.
-            Restate your own lapse the way he would, test your assent against
-            five impressions, and check the distinction.
-          </p>
-          <span className="pg-card-go">Read the essay →</span>
-        </a>
-
-        {/* Unreleased (not in RELEASED_PLAYGROUND): a draft for specialist
-            review, visible to the owner only. See /playground/themata. */}
-        <Link className="pg-card" href="/playground/themata">
-          <p className="pg-card-kicker">The Themata Project · Draft</p>
-          <h2>Chrysippus&apos;s themata, machine checked</h2>
-          <p>
-            Which reconstructions of the Stoic reduction rules derive exactly
-            what the sources accept? The Phase 5 findings, for specialist
-            review. Not released.
-          </p>
-          <span className="pg-card-go">Read the findings →</span>
-        </Link>
-
-        {/* Unreleased (not in RELEASED_PLAYGROUND): the explorer over the
-            harness export, visible to the owner only until the specialist
-            review. See /playground/themata-machine. */}
-        <Link className="pg-card" href="/playground/themata-machine">
-          <p className="pg-card-kicker">The Themata Project · Explorer</p>
-          <h2>The Themata Machine</h2>
-          <p>
-            Every candidate reconstruction against every formal item, under
-            each reading of the connectives, with the derivations the Lean
-            harness found. Not released.
-          </p>
-          <span className="pg-card-go">Open the machine →</span>
-        </Link>
-
-        <div className="pg-card pg-card-soon" aria-disabled="true">
-          <p className="pg-card-kicker">Coming soon</p>
-          <h2>More experiments</h2>
-          <p>New ways to pressure-test the doctrine are on the bench.</p>
-          <span className="pg-card-go">In progress</span>
-        </div>
       </div>
+
+      {BRANCHES.map((b) => {
+        const inBranch = cards.filter((c) => c.branch === b.key);
+        if (inBranch.length === 0) return null;
+        return (
+          <section key={b.key} className="pg-branch" aria-labelledby={`pg-branch-${b.key}`}>
+            <header className="pg-branch-head">
+              <h2 id={`pg-branch-${b.key}`}>{b.label}</h2>
+              <p>{b.line}</p>
+            </header>
+            <div className="pg-grid">
+              {inBranch.map((c) => (
+                <ExhibitCard key={c.slug} card={c} />
+              ))}
+            </div>
+          </section>
+        );
+      })}
+
+      {isOwner ? (
+        <section className="pg-branch" aria-labelledby="pg-branch-bench">
+          <header className="pg-branch-head">
+            <h2 id="pg-branch-bench">The bench</h2>
+            <p>Only you see this: pieces not in the public list yet.</p>
+          </header>
+          <WorkshopCards />
+        </section>
+      ) : null}
     </main>
   );
 }

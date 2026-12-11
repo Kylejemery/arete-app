@@ -12,7 +12,7 @@ import {
 } from 'react-native';
 import {
     BRANCHES, BRANCH_GLOSS, BRANCH_LABEL, FIELD_CITATION, FIELD_PASSAGE,
-    GARDEN_SUBTITLE, GARDEN_TITLE,
+    GARDEN_SUBTITLE, GARDEN_TITLE, WAY_IN,
     byBranch, listGalleryExhibits, thinkersOf, type Exhibit,
 } from '@/lib/exhibits';
 
@@ -79,6 +79,21 @@ export default function GardenScreen() {
             <ScrollView contentContainerStyle={s.scroll}>
                 <Text style={s.title}>{GARDEN_TITLE}</Text>
                 <Text style={s.subtitle}>{GARDEN_SUBTITLE}</Text>
+
+                {/* The way in: find where you stand, then play. The quiz is
+                    not an exhibit, so it heads the room rather than sitting
+                    in a branch. Opens the member version in the signed-in
+                    Academy view, as the Explore drawer does. */}
+                <TouchableOpacity
+                    style={s.wayIn}
+                    activeOpacity={0.85}
+                    onPress={() => router.push({ pathname: '/academy', params: { path: WAY_IN.memberPath } } as any)}
+                >
+                    <Text style={s.kicker}>{WAY_IN.kicker}</Text>
+                    <Text style={s.cardTitle}>{WAY_IN.title}</Text>
+                    <Text style={s.cardSummary}>{WAY_IN.summary}</Text>
+                </TouchableOpacity>
+
                 {/* The room's own source, in the treatment an exhibit gives
                     its own: gold rule, italic passage, gold citation. */}
                 <View style={s.source}>
@@ -204,6 +219,15 @@ const s = StyleSheet.create({
     chipActive: { backgroundColor: '#c9a84c1f', borderColor: '#c9a84c88' },
     chipText: { color: '#e0d5b5', fontSize: 13 },
     chipTextActive: { color: GOLD, fontWeight: '600' },
+
+    wayIn: {
+        padding: 16,
+        marginTop: 22,
+        borderRadius: 2,
+        backgroundColor: '#c9a84c12',
+        borderWidth: 1,
+        borderColor: '#c9a84c66',
+    },
 
     branchSection: { marginTop: 32 },
     branchTitle: {

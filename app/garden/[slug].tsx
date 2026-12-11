@@ -2,7 +2,7 @@ import { useLocalSearchParams } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { ActivityIndicator, SafeAreaView, StyleSheet, Text, View } from 'react-native';
 import ExhibitTemplate from '@/components/exhibits/ExhibitTemplate';
-import { getExhibit, type Exhibit } from '@/lib/exhibits';
+import { getExhibit, getNextStep, type Exhibit, type NextStep } from '@/lib/exhibits';
 
 /**
  * One exhibit. Fetched by slug, so a workshop exhibit opens here for
@@ -12,6 +12,7 @@ import { getExhibit, type Exhibit } from '@/lib/exhibits';
 export default function ExhibitScreen() {
     const { slug } = useLocalSearchParams<{ slug: string }>();
     const [exhibit, setExhibit] = useState<Exhibit | null>(null);
+    const [nextStep, setNextStep] = useState<NextStep | null>(null);
     const [state, setState] = useState<'loading' | 'ready' | 'missing' | 'error'>('loading');
 
     useEffect(() => {
@@ -19,10 +20,13 @@ export default function ExhibitScreen() {
         (async () => {
             if (!slug) { setState('missing'); return; }
             try {
-                const row = await getExhibit(slug);
+                // getNextStep never throws, so a missing next step leaves the
+                // exhibit itself drawing as before.
+                const [row, step] = await Promise.all([getExhibit(slug), getNextStep(slug)]);
                 if (cancelled) return;
                 if (!row) { setState('missing'); return; }
                 setExhibit(row);
+                setNextStep(step);
                 setState('ready');
             } catch {
                 if (!cancelled) setState('error');
@@ -31,7 +35,7 @@ export default function ExhibitScreen() {
         return () => { cancelled = true; };
     }, [slug]);
 
-    if (state === 'ready' && exhibit) return <ExhibitTemplate exhibit={exhibit} />;
+    if (state === 'ready' && exhibit) return <ExhibitTemplate exhibit={exhibit} nextStep={nextStep} />;
 
     return (
         <SafeAreaView style={s.container}>

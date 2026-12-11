@@ -58,6 +58,7 @@
       "expo-status-bar",
       "expo-web-browser",
       "expo-localization",
+      "expo-iap",
       "expo-sharing",
       [
         "react-native-device-activity",

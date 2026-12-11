@@ -231,6 +231,35 @@ export function trialCopy(state: FreeWeekState, endsAt: number | null): { line: 
   };
 }
 
+// The same three lines when the plan is bought through the App Store. Apple
+// bills at purchase unless the product carries an introductory free trial
+// (set in App Store Connect, read back as `introOffer`, e.g. "1 week free"),
+// so the web promise of "nothing is charged until your free week ends" must
+// not appear here.
+export function appleTrialCopy(
+  state: FreeWeekState,
+  endsAt: number | null,
+  introOffer: string | null,
+): { line: string | null; note: string; cta: string } {
+  const freeWeekLine = state === 'active' && endsAt != null
+    ? `Your free Premium week runs until ${formatFreeWeekDate(endsAt)}`
+    : null;
+  if (introOffer) {
+    return {
+      line: freeWeekLine ?? `New subscribers start with ${introOffer}`,
+      note: `New subscribers start with ${introOffer}, then the plan renews at the price shown. If you've had an App Store trial for Arete before, the plan starts right away.`,
+      cta: state === 'active' ? 'Keep Premium' : 'Start free trial',
+    };
+  }
+  return {
+    line: freeWeekLine,
+    note: state === 'active'
+      ? 'The App Store starts your plan, and its first charge, today. Your free week stays yours until it ends.'
+      : 'The App Store starts your plan, and its first charge, today.',
+    cta: state === 'active' ? 'Keep Premium' : 'Subscribe',
+  };
+}
+
 // The header for a paywall opened from `src`. Limit sources name the
 // counselor; other known sources use SOURCE_COPY; anything else gets null
 // and the caller shows its generic header.
