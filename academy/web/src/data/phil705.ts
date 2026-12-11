@@ -800,7 +800,7 @@ export const PHIL_705_SESSIONS_SOURCE: Phil705Session[] = [
     id: 5,
     title: 'Impressions II: The Cognitive Impression',
     block: 'Block B',
-    primarySources: 'L&S 40C–E; Cicero, Academica II.77–78; Sextus AM 7.248–252',
+    primarySources: 'Diogenes Laërtius VII.46–54; Cicero, Academica, Books I and II (L&S 40)',
     keyConcepts: 'Katalēptikē phantasia (cognitive impression); criterion of truth; Academic skepticism',
     preSeminarBriefing: {
       problem:
@@ -854,14 +854,14 @@ export const PHIL_705_SESSIONS_SOURCE: Phil705Session[] = [
         body:
           'The Stoics defined the cognitive impression with three conditions. Test each condition against the following case: you are dreaming vividly that you are talking to your friend Cato. The dream impression feels completely real.\na) Does the dream impression satisfy condition (1)? Explain.\nb) Does it satisfy condition (2)? What would the Stoics say?\nc) What is the crucial point at condition (3)? How do Stoics argue that dream impressions fail it?',
         answer:
-          "a) No — the impression does not arise from the real Cato but from the dreaming mind. Condition (1) fails. b) It may feel like it corresponds, but it does not — the 'Cato' in the dream is not Cato. c) Condition (3): the dream impression lacks the distinctive character that only a real object can produce. The Stoics would say that on reflection, dream impressions betray themselves — their clarity and distinctiveness are subtly inferior to waking cognitive impressions. This is the contested claim.",
+          "a) No — the impression does not arise from the real Cato but from the dreaming mind. Condition (1) fails. b) It may feel like it corresponds, but it does not — the 'Cato' in the dream is not Cato. c) Condition (3): a cognitive impression must be of a kind that could not come from what is not, and the dream impression came from nothing real. In Cicero's Academica, Lucullus argues that the Academics are inconsistent, granting a difference between the impressions of the waking and the dreaming at one time and denying it at another. Whether a waking impression carries a mark that no dream could copy is the contested claim.",
       },
       {
         title: 'Exercise 5.2 — Analysis',
         body:
-          "Arcesilaus's twin argument: if Castor and Pollux are physically identical, my impression of Castor and my impression of Pollux are indistinguishable. Therefore no impression can satisfy condition (3).\na) State the Stoic reply about individual differentiation in nature.\nb) Is the Stoic reply convincing? What assumption does it require?\nc) Does Arcesilaus's argument work even if no actual twins are perfectly identical?",
+          "The Academic twin argument (Cicero's example is the brothers Publius and Quintus Servilius Geminus): if two brothers look exactly alike, my impression of one and my impression of the other are indistinguishable. Therefore no impression can satisfy condition (3).\na) State the Stoic reply about individual differentiation in nature.\nb) Is the Stoic reply convincing? What assumption does it require?\nc) Does Arcesilaus's argument work even if no actual twins are perfectly identical?",
         answer:
-          'a) Chrysippus argued that no two natural objects are in fact qualitatively identical — nature individuates. Therefore a real impression of Castor would differ from a real impression of Pollux, even if the difference is subtle. b) This requires the assumption that nature always produces discernible differences — a strong metaphysical claim not obviously true. c) The argument works as a thought experiment — if we can conceive of indistinguishable impressions, the criterion\'s self-certifying character seems undermined even if the case never actually occurs.',
+          'a) Lucullus, defending the Stoic side in Cicero's Academica, replies that things can be alike but are never actually the same: nature individuates, and Cicero reports the Stoic claim that no hair or grain is in every respect like another. So an impression of one brother would differ from an impression of the other, even if only practice can see it, as a mother tells her twins apart. b) This requires the assumption that nature always produces discernible differences — a strong metaphysical claim not obviously true. c) The argument works as a thought experiment — if we can conceive of indistinguishable impressions, the criterion\'s self-certifying character seems undermined even if the case never actually occurs.',
       },
       {
         title: 'Exercise 5.3 — Socratic Proctor Warm-Up',
