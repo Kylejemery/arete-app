@@ -23,7 +23,7 @@
 -- Embeddings: no new vectors were made (the only embedding model in the
 -- pipeline is OpenAI's, which is not in use right now). The thirteen edited
 -- windows keep the vector of their shorter text. That vector still describes
--- 80 to 95 percent of the window, so they stay findable, but the restored
+-- most of the window (75 to 99 percent of it), so they stay findable, but the restored
 -- lines themselves only become directly searchable by meaning once
 -- `academy/corpus-ingestion/reembed-stale.js` is run with an embedding key.
 -- Keyword search already reads the new text.
