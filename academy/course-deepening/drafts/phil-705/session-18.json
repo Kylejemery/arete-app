@@ -2,7 +2,7 @@
   "course": "phil-705",
   "session_id": 18,
   "title": "Value Theory: Goods, Evils, and Indifferents",
-  "generated_at": "2026-12-11T22:46:37.376Z",
+  "generated_at": "2026-12-11T22:47:05.401Z",
   "model": "claude",
   "models_used": [
     "claude"
@@ -293,7 +293,7 @@
       "id": "631240be-7183-4ea7-8699-71521455d156",
       "author": "Seneca",
       "work": "Letters",
-      "locator": "76.24–28",
+      "locator": "76",
       "translator": "Richard Mott Gummere",
       "text_type": "primary"
     },
@@ -325,7 +325,7 @@
       "id": "6f71f289-0850-4764-88bf-3abe071537d3",
       "author": "Seneca",
       "work": "Letters",
-      "locator": "76.9–13",
+      "locator": "76",
       "translator": "Richard Mott Gummere",
       "text_type": "primary"
     },
@@ -333,7 +333,7 @@
       "id": "2fe10b0d-bb7a-433d-aff2-48e10f669432",
       "author": "Seneca",
       "work": "Letters",
-      "locator": "76.16–20",
+      "locator": "76",
       "translator": "Richard Mott Gummere",
       "text_type": "primary"
     },
@@ -365,7 +365,7 @@
       "id": "ced053fa-78b2-4846-bf9c-8bedcabb6e38",
       "author": "Epictetus",
       "work": "Discourses",
-      "locator": "2.5",
+      "locator": "2.4–2.5",
       "translator": "George Long",
       "text_type": "primary"
     },
@@ -381,7 +381,7 @@
       "id": "c2bb9d74-be8a-4d43-929c-30cc188cfd8d",
       "author": "Seneca",
       "work": "Letters",
-      "locator": "71.18–22",
+      "locator": "71",
       "translator": "Richard Mott Gummere",
       "text_type": "primary"
     },
@@ -389,7 +389,7 @@
       "id": "e8f1ffef-6ed0-4440-acbe-c8b13aeace22",
       "author": "Seneca",
       "work": "Letters",
-      "locator": "66.37–42",
+      "locator": "66",
       "translator": "Richard Mott Gummere",
       "text_type": "primary"
     },
@@ -397,7 +397,7 @@
       "id": "6998985d-9aa1-49d3-9384-b286b98e28b7",
       "author": "Seneca",
       "work": "Letters",
-      "locator": "66.5–8",
+      "locator": "66",
       "translator": "Richard Mott Gummere",
       "text_type": "primary"
     },

@@ -3185,7 +3185,7 @@ export const PHIL705_DEEPENED: Record<number, DeepenedSession> = {
         "chunk": "8e7649cd-24b9-46d2-939a-163841f572b4"
       },
       {
-        "label": "Seneca, Letters 76.24–28 (tr. Richard Mott Gummere)",
+        "label": "Seneca, Letters 76 (tr. Richard Mott Gummere)",
         "author": "Seneca",
         "work": "Letters",
         "chunk": "631240be-7183-4ea7-8699-71521455d156"
@@ -3209,13 +3209,13 @@ export const PHIL705_DEEPENED: Record<number, DeepenedSession> = {
         "chunk": "6083215c-915a-49e8-a23d-00a5b088d610"
       },
       {
-        "label": "Seneca, Letters 76.9–13 (tr. Richard Mott Gummere)",
+        "label": "Seneca, Letters 76 (tr. Richard Mott Gummere)",
         "author": "Seneca",
         "work": "Letters",
         "chunk": "6f71f289-0850-4764-88bf-3abe071537d3"
       },
       {
-        "label": "Seneca, Letters 76.16–20 (tr. Richard Mott Gummere)",
+        "label": "Seneca, Letters 76 (tr. Richard Mott Gummere)",
         "author": "Seneca",
         "work": "Letters",
         "chunk": "2fe10b0d-bb7a-433d-aff2-48e10f669432"
@@ -3239,7 +3239,7 @@ export const PHIL705_DEEPENED: Record<number, DeepenedSession> = {
         "chunk": "df7cc0f8-eaf5-44bb-bd69-d7fc1a5078a2"
       },
       {
-        "label": "Epictetus, Discourses 2.5 (tr. George Long)",
+        "label": "Epictetus, Discourses 2.4–2.5 (tr. George Long)",
         "author": "Epictetus",
         "work": "Discourses",
         "chunk": "ced053fa-78b2-4846-bf9c-8bedcabb6e38"
@@ -3251,19 +3251,19 @@ export const PHIL705_DEEPENED: Record<number, DeepenedSession> = {
         "chunk": "4dbe152d-46f5-47bd-b792-99a2a3f2bb9a"
       },
       {
-        "label": "Seneca, Letters 71.18–22 (tr. Richard Mott Gummere)",
+        "label": "Seneca, Letters 71 (tr. Richard Mott Gummere)",
         "author": "Seneca",
         "work": "Letters",
         "chunk": "c2bb9d74-be8a-4d43-929c-30cc188cfd8d"
       },
       {
-        "label": "Seneca, Letters 66.37–42 (tr. Richard Mott Gummere)",
+        "label": "Seneca, Letters 66 (tr. Richard Mott Gummere)",
         "author": "Seneca",
         "work": "Letters",
         "chunk": "e8f1ffef-6ed0-4440-acbe-c8b13aeace22"
       },
       {
-        "label": "Seneca, Letters 66.5–8 (tr. Richard Mott Gummere)",
+        "label": "Seneca, Letters 66 (tr. Richard Mott Gummere)",
         "author": "Seneca",
         "work": "Letters",
         "chunk": "6998985d-9aa1-49d3-9384-b286b98e28b7"
@@ -3300,6 +3300,6 @@ export const PHIL705_DEEPENED: Record<number, DeepenedSession> = {
       }
     ],
     "model": "claude",
-    "generatedAt": "2026-12-11T22:46:37.376Z"
+    "generatedAt": "2026-12-11T22:47:05.401Z"
   },
 };
