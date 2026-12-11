@@ -2114,8 +2114,8 @@ export const PHIL_705_SESSIONS_SOURCE: Phil705Session[] = [
   "id": 12,
   "title": "Analysis and the Themata",
   "block": "Block E",
-  "primarySources": "L&S 36B–D; Sextus AM 8.229–238 (analysis; the synthetic theorem at 8.231); Sextus PH 2.146–150 (redundancy); Apuleius, De Interpretatione 209 (first thema); Alexander, in An. Pr. 278, and Simplicius, in De Caelo 237 (third thema)",
-  "keyConcepts": "Analysis (analusis); the four themata; hypothetical syllogism; argument reduction; the synthetic theorem; redundancy (parolkē)",
+  "primarySources": "Diogenes Laërtius VII.76–79 and the catalogue of Chrysippus's logical works (VII.195–198); Epictetus, Discourses 1.29, 2.3, 4.4; Seneca, Letters 82, 83, 87, 113; Plutarch, On Stoic Self-Contradictions (Zeno's dilemma); Cicero, On Fate (the astrologers' conditionals); the themata themselves survive only in later writers (Sextus, Apuleius, Alexander, Galen), reached here through Mates",
+  "keyConcepts": "Analysis (resolution); syllogistic versus merely conclusive; the first and third themata; the dialectical theorem; derived arguments; the claim of completeness; redundancy and the four kinds of invalid argument; equivocation",
   "preSeminarBriefing": {
     "problem": "We have the five indemonstrables — the atomic valid inference forms. But philosophical arguments are rarely single-step. How do multi-step arguments work in Stoic logic? And how do we know when a complex argument is valid? The answer is analysis (analusis): the reduction of any complex valid argument to a sequence of indemonstrables. The tools for this reduction are the four themata — meta-rules that govern how indemonstrable steps can be chained.",
     "whyItMatters": "Analysis is what makes Stoic logic a genuine system rather than a list of five useful patterns. The Stoics held that every syllogism reduces to indemonstrables, so that to test an argument you ask whether it reduces. Whether the system is complete in the modern sense (every argument valid under some semantics is derivable) is a question the ancient sources do not settle. It can only be asked of a modern reconstruction, and reconstructions differ on the themata and on what counts as valid. There is no ancient proof of completeness.",
@@ -2182,124 +2182,124 @@ export const PHIL_705_SESSIONS_SOURCE: Phil705Session[] = [
   ],
   "exercises": [
     {
-      "title": "Exercise 12.1 — Analysis",
-      "body": "Reduce the following argument to a sequence of indemonstrables, labeling each step:\n'If it is day, it is light. If it is light, Dion can see. It is day. Therefore Dion can see.'\nHow many indemonstrable steps are required? Which thema connects them?",
-      "answer": "Step 1 — 1st indemonstrable:\n\nPremise: If it is day, it is light.\n\nPremise: It is day.\n\nConclusion: It is light. [Intermediate]\n\nStep 2 — 1st indemonstrable:\n\nPremise: If it is light, Dion can see.\n\nPremise: It is light. [From Step 1]\n\nConclusion: Dion can see. [Final conclusion]\n\nTwo indemonstrable steps, connected by the Third Thema: the conclusion of Step 1 (it is light) substitutes into Step 2 as a premise. The argument is a hypothetical syllogism — the paradigm case of chained modus ponens. The Third Thema licenses the substitution."
+      "title": "Exercise 12.1: A simple chain",
+      "body": "Analyse this argument into indemonstrables, labelling each step:\nIf it is day, it is light. If it is light, Dion can see. It is day. Therefore Dion can see.\nHow many indemonstrable steps are there, and which rule joins them?",
+      "answer": "Step 1, first indemonstrable: if it is day, it is light; it is day; therefore it is light. Step 2, first indemonstrable: if it is light, Dion can see; it is light (the conclusion of step 1); therefore Dion can see. Two steps. The third thema joins them: the propositions that yield the premiss 'it is light' can stand in for it, so the intermediate conclusion does its work and drops out of the final list of premisses. Sextus's dialectical theorem, as Mates reports it, makes the same move explicit by letting a derived conclusion serve as a premiss."
     },
     {
-      "title": "Exercise 12.2 — Mixed Chain",
-      "body": "Reduce the following argument to indemonstrables:\n'Either Cato is a fool or Cato is wise. If Cato is wise, Cato is happy. Cato is not a fool. Therefore Cato is happy.'\nIdentify each indemonstrable step, label the connective type at each step, and name the thema that joins them. Then say what goes wrong if the conditional is replaced by 'If Cato is a fool, Cato is unhappy' and the conclusion by 'Cato is not unhappy.'",
-      "answer": "Step 1, 5th indemonstrable (exclusive disjunction):\n\nEither Cato is a fool or Cato is wise.\n\nCato is not a fool.\n\nTherefore: Cato is wise. [Intermediate]\n\nStep 2, 1st indemonstrable (conditional):\n\nIf Cato is wise, Cato is happy.\n\nCato is wise. [From Step 1]\n\nTherefore: Cato is happy. [Final conclusion]\n\nThe Third Thema joins them: the conclusion of Step 1 is fed into Step 2 as a premise, together with the external premise 'If Cato is wise, Cato is happy.' Every premise does work, so there is no redundancy.\n\nThe variant fails. 'If Cato is a fool, Cato is unhappy; Cato is not a fool; therefore Cato is not unhappy' denies the antecedent. That is not the 2nd indemonstrable and it is not valid: as far as the conditional says, Cato could be unhappy for some other reason. The 2nd indemonstrable needs the consequent denied ('Cato is not unhappy') to conclude that the antecedent is false ('Cato is not a fool'). The disjunction would also be redundant, since no step uses it."
+      "title": "Exercise 12.2: Sextus's second example",
+      "body": "Analyse this argument, which has the shape of Sextus's second example as Mates reports it:\nIf Cato is both just and brave, he does not fear death. Cato fears death. Cato is just. Therefore Cato is not brave.\n(a) Name each indemonstrable and the intermediate conclusion.\n(b) Is the argument sound? What would you need to know?",
+      "answer": "(a) Step 1, second indemonstrable: if Cato is both just and brave, he does not fear death; he fears death; therefore not both: Cato is not both just and brave. Step 2, third indemonstrable: not both just and brave; Cato is just; therefore Cato is not brave. The intermediate conclusion is the denied conjunction, and it is exactly the major premiss the third indemonstrable needs. (b) Valid, but soundness depends on the premisses. Whether a just and brave man never fears death is an ethical claim; whether Cato fears death is a fact about Cato. Analysis certifies only the shape."
     },
     {
-      "title": "Exercise 12.3 — Redundant Premises",
-      "body": "Consider this argument: 'If it is day, it is light. It is day. It is also raining. Therefore it is light.'\na) Is this argument valid by Stoic standards? Is it valid in modern classical logic?\nb) Which premise is redundant?\nc) What do the Stoic sources say about arguments with redundant premises?\nd) Is there an ethical or practical lesson in the idea of proof economy — using exactly the premises you need?",
-      "answer": "a) By Stoic standards, no: it is invalid by redundancy (parolkē), and Sextus (PH 2.146–150) gives almost this example. In modern classical logic it is valid, because classical logic allows Thinning: adding a premise never destroys validity. b) 'It is also raining' is redundant; it plays no role in the inference to 'it is light.' c) The Stoics counted redundancy as one of four ways an argument fails to be conclusive, alongside disconnection, bad form, and deficiency. Remove the extra premise and what is left is a 1st indemonstrable. d) Open-ended: the practical lesson is that good reasoning — and good living — requires knowing exactly what your conclusions depend on. Carrying unnecessary assumptions is an intellectual version of the Stoic vice of over-attachment: you think your conclusion requires more than it does, making it seem more precarious than it is."
+      "title": "Exercise 12.3: Using the first thema",
+      "body": "Start from the first indemonstrable: If it is day, it is light; it is day; therefore it is light.\n(a) State the first thema in your own words.\n(b) Apply it twice, once to each premiss, to produce two new valid arguments.\n(c) Which of your new arguments is itself one of the five indemonstrables? Which is not?",
+      "answer": "(a) If two premisses together yield a conclusion, then either premiss together with the contradictory of the conclusion yields the contradictory of the other premiss. (b) Keep the conditional and add 'it is not light': therefore it is not day. Keep 'it is day' and add 'it is not light': therefore it is not the case that if it is day, it is light. (c) The first is the second indemonstrable. The second is not one of the five, but the first thema shows it valid: with day and no light, the conditional cannot be true."
     },
     {
-      "title": "Exercise 12.4 — Proctor Warm-Up",
-      "body": "The Stoic claim that every syllogism reduces to the five indemonstrables looks like a completeness claim. Compare it to Euclid's claim that all geometric theorems follow from his five postulates.\na) What would it mean for the Stoic system to be 'complete' in the modern logical sense?\nb) Is there evidence that Chrysippus was aware of this as a theoretical achievement?\nc) Can you think of a valid argument that might resist reduction to the five indemonstrables — and what would that show?",
-      "answer": "a) Completeness in the modern sense: every proposition that is logically valid (true in all interpretations) is derivable from the axioms/rules. For Chrysippus, completeness would mean: every propositionally valid argument is reducible to the five indemonstrables via the themata. b) The sources report the reduction claim, and the themata were plainly designed to make reduction possible. But there is no ancient proof of completeness, and the Stoics themselves recognised valid arguments that are not syllogisms and do not reduce (the 'unmethodically concluding' arguments reported by Alexander and Galen). So the evidence supports only that the Stoics claimed every syllogism reduces. Whether a reconstruction of the system is complete is a modern result about that reconstruction, and reconstructions differ. c) Arguments involving quantification ('All men are mortal; Socrates is a man; therefore Socrates is mortal') cannot be reduced to the five indemonstrables as stated — they require predicate logic. This shows that Stoic propositional logic is not complete for all of classical logic, only for propositional logic. The limitation was recognized but not fully addressed in antiquity."
+      "title": "Exercise 12.4: Form passed, argument failed",
+      "body": "Seneca (Letter 82) reports Zeno's syllogism: No evil is glorious; but death is glorious; therefore death is no evil.\n(a) Restate it as a Stoic indemonstrable about this one case, and name the form.\n(b) Using Seneca's own reply, say where the argument fails.\n(c) Why can analysis not detect this failure? What can?",
+      "answer": "(a) If death is an evil, it is not glorious; death is glorious; therefore death is not an evil. That is the second indemonstrable. (b) Seneca says mere death is not glorious, but a brave death is; whatever virtue has visited and touched is made glorious by virtue. So 'glorious' in the second premiss describes a brave death, while the conclusion is about death as such: the word shifts meaning, which is Arnold's general verdict on Zeno's syllogisms. (c) Analysis checks only whether the steps have valid forms, and the form here is flawless. Equivocation lives in the meaning of a word, so only attention to what the premisses mean, and whether they are true, can catch it."
     }
   ],
   "quiz": [
     {
-      "question": "In Stoic logic, 'analysis' (analusis) refers to:",
+      "question": "According to Diogenes Laërtius, an argument is syllogistic when it:",
       "options": [
-        "A) The reduction of a complex valid argument to a sequence of indemonstrable steps",
-        "B) Philosophical self-examination in the Socratic tradition",
-        "C) The process of identifying false impressions",
-        "D) Breaking a conjunction into its individual conjuncts"
-      ],
-      "correct": "A"
-    },
-    {
-      "question": "The 'themata' in Stoic logic are:",
-      "options": [
-        "A) The five indemonstrable argument forms",
-        "B) The four types of lekta recognized by Chrysippus",
-        "C) Meta-rules governing how indemonstrables can be combined and proofs constructed",
-        "D) Logical axioms from which the indemonstrables are derived"
-      ],
-      "correct": "C"
-    },
-    {
-      "question": "Modern scholars compare the Third Thema to Gentzen's Cut rule because:",
-      "options": [
-        "A) It lets a derived conclusion serve as a premise for a further step and then drops it from the final argument",
-        "B) It cuts invalid premises from an argument",
-        "C) It cuts the conclusion from the premises",
-        "D) It was used by Chrysippus to refute opponents"
-      ],
-      "correct": "A"
-    },
-    {
-      "question": "A hypothetical syllogism ('If P then Q; if Q then R; P; therefore R') reduces to:",
-      "options": [
-        "A) Two applications of the 1st indemonstrable, connected by the Third Thema",
-        "B) One application of the 1st indemonstrable",
-        "C) One application of the 2nd indemonstrable",
-        "D) The 4th indemonstrable under exclusive disjunction"
-      ],
-      "correct": "A"
-    },
-    {
-      "question": "The Stoic view (Sextus, PH 2.146–150) of arguments with redundant premises was:",
-      "options": [
-        "A) They are valid but inelegant: a good proof uses exactly the premises needed",
-        "B) They are the most reliable form of argument because they have extra support",
-        "C) They are invalid: a premise that does no work makes the argument inconclusive",
-        "D) They are valid, since adding a premise can never destroy validity"
-      ],
-      "correct": "C"
-    },
-    {
-      "question": "The First Thema establishes:",
-      "options": [
-        "A) If two premises yield a conclusion, either premise with the contradictory of the conclusion yields the contradictory of the other",
-        "B) That contradictories cannot both be true",
-        "C) A transitivity rule: premises that yield a conclusion yield whatever that conclusion yields",
-        "D) That the order of premises does not matter"
-      ],
-      "correct": "A"
-    },
-    {
-      "question": "The motivation for analysis in Stoic logic is primarily:",
-      "options": [
-        "A) To make arguments shorter and easier to memorize",
-        "B) To impress opponents in debate",
-        "C) Epistemological — only arguments traceable to indemonstrables can be known to be valid with certainty",
-        "D) To convert ethical claims into mathematical statements"
-      ],
-      "correct": "C"
-    },
-    {
-      "question": "What kind of arguments resist full reduction to the Stoic five indemonstrables?",
-      "options": [
-        "A) Arguments about the gods",
-        "B) Arguments with more than three premises",
-        "C) Arguments involving 'all' or 'some' — quantified arguments requiring predicate logic",
-        "D) Arguments about fate and possibility"
-      ],
-      "correct": "C"
-    },
-    {
-      "question": "The analogy between Chrysippus's reduction to indemonstrables and modern proof theory is that:",
-      "options": [
-        "A) Both use exactly five rules",
-        "B) Both establish validity by tracing every step back to basic immediately valid inference rules",
-        "C) Both are incomplete — valid arguments exist that cannot be derived",
-        "D) Both were developed in the twentieth century"
+        "A) Relates three terms, as in Aristotle",
+        "B) Either needs no proof or is reducible to arguments that need none",
+        "C) Has only true premisses",
+        "D) Was approved by Zeno"
       ],
       "correct": "B"
     },
     {
-      "question": "In Stoic terminology, the minor premise of an argument is called the:",
+      "question": "In Stoic logic, analysis is:",
       "options": [
-        "A) Proslēpsis",
-        "B) Hēgoumenon",
-        "C) Epilogos",
-        "D) Anapodeikton"
+        "A) The reduction of a complex argument to a sequence of indemonstrables",
+        "B) The Socratic examination of a person's life",
+        "C) The sorting of impressions into true and false",
+        "D) The splitting of a conjunction into its parts"
+      ],
+      "correct": "A"
+    },
+    {
+      "question": "According to Mates, which of the four themata have content that is directly attested?",
+      "options": [
+        "A) All four",
+        "B) The first and the third",
+        "C) Only the second",
+        "D) None of them"
+      ],
+      "correct": "B"
+    },
+    {
+      "question": "The first thema says that if two premisses together yield a conclusion, then:",
+      "options": [
+        "A) The premisses can be stated in either order",
+        "B) Any further premiss may be added without loss",
+        "C) The conclusion can serve as a premiss in a later step",
+        "D) Either premiss together with the contradictory of the conclusion yields the contradictory of the other premiss"
+      ],
+      "correct": "D"
+    },
+    {
+      "question": "What does the third thema make possible?",
+      "options": [
+        "A) Arguments with one premiss",
+        "B) Exclusive disjunction",
+        "C) A chain of indemonstrables counting as one argument, with the intermediate conclusion dropping out",
+        "D) The conversion of conditionals into conjunctions"
+      ],
+      "correct": "C"
+    },
+    {
+      "question": "Sextus's example 'If p and q, then r; not r; p; therefore not q' analyses into:",
+      "options": [
+        "A) A second indemonstrable followed by a third",
+        "B) Two first indemonstrables",
+        "C) A fourth indemonstrable followed by a fifth",
+        "D) A single third indemonstrable"
+      ],
+      "correct": "A"
+    },
+    {
+      "question": "Chrysippus's dog at the fork of three roads was taken to perform:",
+      "options": [
+        "A) One first indemonstrable",
+        "B) Two successive applications of the fifth indemonstrable",
+        "C) An argument from two conditionals",
+        "D) No reasoning of any kind"
+      ],
+      "correct": "B"
+    },
+    {
+      "question": "What does Mates say about the Stoic claim that redundant arguments are invalid?",
+      "options": [
+        "A) It is obviously correct",
+        "B) It was invented by Seneca",
+        "C) It shows the Stoics rejected exclusive disjunction",
+        "D) By standard criteria such arguments are valid, so Sextus may have erred or used a poor handbook"
+      ],
+      "correct": "D"
+    },
+    {
+      "question": "Seneca's objection to Zeno's syllogism 'No evil is glorious; but death is glorious; therefore death is no evil' is that:",
+      "options": [
+        "A) It is not one of the five indemonstrables",
+        "B) It has too many premisses",
+        "C) Mere death is not glorious, only a brave death, so the argument trades on a shifting word and cannot cure fear",
+        "D) Zeno never wrote it"
+      ],
+      "correct": "C"
+    },
+    {
+      "question": "When Epictetus says he can resolve syllogisms but asks 'in life how do I act?', his point is that:",
+      "options": [
+        "A) Skill in checking arguments does not by itself carry over to the judgments that govern one's life",
+        "B) Logic is useless and should be dropped",
+        "C) Syllogisms are too easy for a serious student",
+        "D) Only the Sage can resolve syllogisms"
       ],
       "correct": "A"
     }

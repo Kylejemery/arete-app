@@ -1977,4 +1977,192 @@ export const PHIL705_DEEPENED: Record<number, DeepenedSession> = {
     "model": "claude",
     "generatedAt": "2026-12-11T21:58:40.663Z"
   },
+  12: {
+    "briefing": "In the last session you met the five indemonstrables. Real arguments are longer. Diogenes Laërtius reports that the Stoics called an argument syllogistic when it either needs no proof or is \"reducible to such as do not admit of, immediate proof.\" Carrying out that reduction was called analysis, and Chrysippus wrote on it: the catalogue of his works lists \"On the Analysis of Syllogisms, one book\" and \"Syllogistic Arguments by Resolution in Indemonstrable Arguments, one book.\"\n\nAnalysis ran on a handful of rules the Stoics called themata. Only two of the four survive in a form we can state, and Benson Mates, in the summaries the corpus holds, is plain that the other two are lost. This session works through what survives, tries it on real Stoic arguments, and then turns to the Roman Stoics, who knew this machinery and argued about what it was for.\n\nAnalysis is where Stoic logic stops being a list of forms and becomes a method. A method lets you check an argument you have never seen before, which is what a person needs when a clever case is made for fearing exile or chasing money. It is also where the Stoics made their boldest claim: Mates reports remarks in Sextus and Diogenes suggesting that the Stoics thought every valid argument could be proved from the five and the rules for analysis.\n\nThe Roman writers keep the method honest. Seneca mocks Zeno's syllogism \"No evil is glorious; but death is glorious; therefore death is no evil.\" Epictetus says that he can resolve syllogisms and still lives badly. Both complaints are about analysis: what it can show, and what it cannot.\n\nWatch three things. First, the difference between an argument that is conclusive and one that is syllogistic, which Diogenes keeps apart. Second, which parts of the account come from surviving texts and which from Mates's reconstruction, since the themata reach us only through later writers whose texts this corpus does not hold. Third, the places where a perfectly analysable argument is still a bad one, because one of its words has shifted meaning between the premisses.\n\nBefore the session, take Diogenes's example \"If Dion walks, then Dion is in motion; but Dion is walking, therefore Dion is in motion\" and write it as a mood, with the first and the second. Then build an argument of your own with three premisses and one intermediate conclusion, about something you actually fear, and try to say which indemonstrable each step uses. Bring it: Part 2 will ask you to analyse it, and Part 4 will ask whether any of its words shift meaning.",
+    "briefingFields": {
+      "problem": "In the last session you met the five indemonstrables. Real arguments are longer. Diogenes Laërtius reports that the Stoics called an argument syllogistic when it either needs no proof or is \"reducible to such as do not admit of, immediate proof.\" Carrying out that reduction was called analysis, and Chrysippus wrote on it: the catalogue of his works lists \"On the Analysis of Syllogisms, one book\" and \"Syllogistic Arguments by Resolution in Indemonstrable Arguments, one book.\"\n\nAnalysis ran on a handful of rules the Stoics called themata. Only two of the four survive in a form we can state, and Benson Mates, in the summaries the corpus holds, is plain that the other two are lost. This session works through what survives, tries it on real Stoic arguments, and then turns to the Roman Stoics, who knew this machinery and argued about what it was for.",
+      "whyItMatters": "Analysis is where Stoic logic stops being a list of forms and becomes a method. A method lets you check an argument you have never seen before, which is what a person needs when a clever case is made for fearing exile or chasing money. It is also where the Stoics made their boldest claim: Mates reports remarks in Sextus and Diogenes suggesting that the Stoics thought every valid argument could be proved from the five and the rules for analysis.\n\nThe Roman writers keep the method honest. Seneca mocks Zeno's syllogism \"No evil is glorious; but death is glorious; therefore death is no evil.\" Epictetus says that he can resolve syllogisms and still lives badly. Both complaints are about analysis: what it can show, and what it cannot.",
+      "whatToWatchFor": "Watch three things. First, the difference between an argument that is conclusive and one that is syllogistic, which Diogenes keeps apart. Second, which parts of the account come from surviving texts and which from Mates's reconstruction, since the themata reach us only through later writers whose texts this corpus does not hold. Third, the places where a perfectly analysable argument is still a bad one, because one of its words has shifted meaning between the premisses.",
+      "yourTask": "Before the session, take Diogenes's example \"If Dion walks, then Dion is in motion; but Dion is walking, therefore Dion is in motion\" and write it as a mood, with the first and the second. Then build an argument of your own with three premisses and one intermediate conclusion, about something you actually fear, and try to say which indemonstrable each step uses. Bring it: Part 2 will ask you to analyse it, and Part 4 will ask whether any of its words shift meaning."
+    },
+    "parts": [
+      {
+        "title": "Part 1: What Analysis Is and Why the Stoics Needed It",
+        "content": [
+          "Diogenes divides conclusive arguments into two kinds. Some are \"conclusive proper,\" which draw a conclusion but not by syllogism. His example: the statement that it is both day and night is false; now it is day; therefore it is not night. Others are syllogistic: \"The syllogistic are such as either do not admit of, or are reducible to such as do not admit of, immediate proof in respect of one or more of the premisses.\" The arguments that admit of no proof are the five indemonstrables. The arguments reducible to them are everything that can be brought back to the five.",
+          "So analysis has a definite job. You start with a complex argument that seems to follow, and you show, step by step, that it is built out of indemonstrables. If you can, the argument is syllogistic. If you cannot, it may still be valid, but you have not shown why. Mates reports that the Stoics used this to separate arguments that are merely valid from those that are syllogistic, so that a valid argument could fail to be syllogistic. The point is not pedantry. A procedure that ends in the five turns the feeling that a conclusion follows into a demonstration of how it follows.",
+          "The catalogue in Diogenes shows how much of Chrysippus's working life went into this. Alongside \"On the Analysis of Syllogisms, one book\" stand \"Of Redundant Arguments, addressed to Pasylus, two books\" and \"Syllogistic Arguments by Resolution in Indemonstrable Arguments, one book.\" There is also \"Hypothetical Syllogisms upon the Laws, again addressed to Meleager, one book,\" which suggests that the method was turned on legal and practical reasoning, not only on puzzles about day and night. The books are lost. Their titles tell us what Chrysippus thought worth writing about.",
+          "Long's translation of Epictetus speaks again and again of the resolution of syllogisms. The corpus text does not show the Greek, so I am inferring that resolution there stands for analysis; it is the natural English for it. Epictetus describes a student \"like a young man from a school who has practiced the resolution of syllogisms\" who, offered an easy one, says \"rather propose to me a syllogism which is skillfully complicated that I may exercise myself on it.\" The image is admiring: the student wants hard cases because hard cases train him. Epictetus turns it at once to life, where the hard case set for us is \"such a body as you have, such parents, such brethren, such a country.\"",
+          "Diogenes also records a device which shows that analysis was done in writing and at length. The symbolical argument mixes full sentences and placeholders: \"If Plato is alive, he breathes; but the first is true, therefore the second is true.\" It was introduced \"in order that when dealing with long complex arguments we should not have to repeat the minor premiss, if it be long.\" Nobody invents shorthand for arguments they never write down.",
+          "Mates draws attention to remarks in Sextus and Diogenes suggesting that the Stoics believed their logic complete: every valid argument, apart from those turning on terms about language itself, could be proved from the five and the rules for analysis. He hedges at once. Whether the system really was complete cannot be settled until all four themata are recovered, and they have not been. Hold on to that caution through the rest of the session. The rules we can state are fewer than the rules the Stoics used."
+        ]
+      },
+      {
+        "title": "Part 2: The Themata",
+        "content": [
+          "Mates describes analysis as the reduction of complex arguments to sequences of basic undemonstrated arguments, governed by four general rules, the themata. Only the first and third are directly attested. Their sources are late writers whose texts this corpus does not hold, so what follows rests on Mates's summaries. I state the rules in plain words, close to his.",
+          "The first thema: if two premisses together yield a conclusion, then either premiss together with the contradictory of the conclusion yields the contradictory of the other premiss. Take Diogenes's first indemonstrable about Dion: if Dion walks, he is in motion; he walks; therefore he is in motion. The first thema hands you two new valid arguments at once. From the conditional and \"Dion is not in motion\" you get \"Dion does not walk,\" which is the second indemonstrable. From \"Dion walks\" and \"Dion is not in motion\" you get the denial of the conditional itself. That second argument is not one of the five, yet it is valid, and the first thema certifies it.",
+          "The third thema joins arguments together. If two premisses yield a conclusion, and some further propositions yield one of those premisses, then those further propositions together with the other premiss yield the original conclusion. This is what lets a chain of indemonstrables count as a single argument: the intermediate conclusion does its work and then drops out of the final list of premisses. My own comparison, which you are welcome to test: it plays the part that the rule called cut plays in modern proof theory, where a lemma proved once can be used and then discharged.",
+          "Sextus also reports a dialectical theorem which, as Mates describes it, permits analysts to treat any conclusion derived during analysis as if it were an additional premiss. Mates thinks it probably one of the four themata, perhaps the second, but concedes that it might simply restate the third. He illustrates the procedure with two of Sextus's examples. The first, if p then if p then q; p; therefore q, comes apart into two first indemonstrables. The second, if p and q then r; not r; p; therefore not q, comes apart into a second indemonstrable followed by a third.",
+          "Work the second example by hand. From the conditional if p and q then r, together with not r, the second indemonstrable gives \"not both p and q.\" By the dialectical theorem, that intermediate conclusion is now available as a premiss. From \"not both p and q\" and \"p,\" the third indemonstrable gives \"not q.\" Two moves, each one of the five, linked by one rule. Here is an ethical instance of my own: if the wise man is both just and brave, he does not fear death; he fears death; he is just; therefore he is not brave. Notice that nothing in the analysis checks whether the conditional is true. Analysis certifies the shape. The premisses are a separate question, and Part 4 will press it.",
+          "Mates stresses that the Stoics kept arguments distinct from conditionals. Every argument corresponds to a conditional whose antecedent joins the premisses and whose consequent is the conclusion, but the conditional is not the argument. He also finds in the fragments something close to the modern principle that if a conclusion follows from premisses, that corresponding conditional is true, with four qualifications: the Stoics stated it as an equivalence, it appears in reports of a criterion rather than in proofs, its notion of necessity is Diodorean, and no example of its use in a proof survives. He endorses Sextus's criticism that, since the Stoics disputed what makes a conditional true, the principle offered no practical test of validity. Analysis by the themata is the practical test."
+        ]
+      },
+      {
+        "title": "Part 3: Analysis at Work",
+        "content": [
+          "Chrysippus liked to show that analysis describes reasoning that really happens. Mates reports his example of a dog chasing prey to a fork of three roads. Having ruled out two paths by smell, it runs down the third without sniffing. Chrysippus took this as two successive applications of the fifth indemonstrable: either the first road or the second or the third; not the first; therefore the second or the third; not the second; therefore the third. Mates accepts the analysis.",
+          "Arnold, drawing on Sextus, gives the other half of the Stoic view of animals. The dog follows a scent and in a way recognises it as a sign, but \"still he is incapable of expressing this belief in the form of a correct syllogism.\" On my reading the two passages fit together if analysis describes the structure of a performance rather than the performer's grasp of it. The dog acts in the shape of two fifth indemonstrables. Only a rational being can state them, check them, and decline to act on them when a premiss is false. That last power is the one ethics needs.",
+          "A second derived form, Mates reports, is the argument from two conditionals, illustrated by a puzzle about knowing one's own death: if you know you are dead, you are dead; if you know you are dead, you are not dead; therefore you do not know you are dead. Try to analyse it with the two themata we have; what follows is my own attempt. From the first conditional and the premiss that you are not dead, the second indemonstrable gives the conclusion that you do not know you are dead. The second conditional plus \"you know you are dead\" supplies \"you are not dead,\" and the third thema chains the two. But the chain still needs \"you know you are dead\" as a premiss. Getting rid of it needs a further principle, roughly that a premiss which yields its own contradictory may be dropped and denied. Whether a lost thema supplied that, we do not know.",
+          "Plutarch preserves a dilemma of Zeno's against the maxim that one should hear both sides: \"If he who spake first has plainly proved his cause, the second is not to be heard, for the question is at an end.\" And if he has not proved it, there is still no need to hear the second, \"so that, whether he has proved or not proved his cause, the second is not to be heard.\" Plutarch turns the form on Zeno himself: \"Now Plato has either proved or not proved those things which he writ in his Commonweal; but in neither case was it necessary to write against him.\" A form that proves this much is suspect.",
+          "Zeno's dilemma has the shape of a schema that Mates records without any surviving Stoic reduction: if sign exists, sign exists; if sign does not exist, sign exists; either sign exists or it does not; therefore sign exists. My own diagnosis, offered for discussion: the disjunction can be used only by the fourth or fifth indemonstrable, and both need one disjunct asserted or denied as a further premiss, which a dilemma never supplies. So the dilemma meets the same obstacle as the two conditionals. And notice where Zeno's argument actually fails. It is valid. What is false is the first conditional, since a case that seems plainly proved before the reply is heard may not survive the reply. Analysis would pass the argument; judgment of the premiss sinks it.",
+          "Sometimes a premiss had to be restated before any indemonstrable could get a grip on it. Cicero, hostile, reports that Chrysippus told the astrologers to recast their predictions: \"He would rather have them announce the prognostic in this fashion,\" as the denial of a conjunction rather than a conditional. Cicero asks what proposition \"cannot be changed from a conditional affirmative into a negative conjunctive,\" and complains that \"it would be harder to understand these contortions of phraseology, than to learn with precision the rising and setting of every star in the heavens.\" You met the fate side of this in sessions 3 and 9. Here notice the logical side: the denied conjunction is exactly the major premiss of the third indemonstrable, so the restatement changes which analyses are open. Yonge's English garbles the recast sentence itself, so lean on Cicero's description of the move rather than on the example as printed."
+        ]
+      },
+      {
+        "title": "Part 4: Redundancy, Equivocation, and What Analysis Is For",
+        "content": [
+          "Chrysippus wrote two books on redundant arguments, and Mates reports that the Stoics listed redundancy among four kinds of invalid argument: incoherent ones, whose premisses have no connection to each other or to the conclusion; redundant ones, with a superfluous premiss; those in an invalid schema; and deficient ones, resting on an incomplete premiss such as a disjunction that leaves out an alternative. Mates notes, pointedly, that by standard criteria a redundant argument counts as valid, and suggests that either Sextus erred or he worked from a poor handbook.",
+          "Here is a reason the Stoics might have meant it, which is my own suggestion and not in our sources. If syllogistic means analysable into indemonstrables, a superfluous premiss is one that the analysis never uses, and an argument that carries one is not quite the argument the analysis certified. On that reading redundancy is a fault in what an argument claims about its own grounds, not a failure of validity in the modern sense. Chrysippus's two lost books would tell us whether he thought so.",
+          "Seneca shows what the method cannot do. He warns Lucilius against those who argue \"by means of their hair-splitting logic, that death is no evil,\" and gives the example: \"Our master Zeno uses a syllogism like this: No evil is glorious; but death is glorious; therefore death is no evil.\" His reply: \"A cure, Zeno! I have been freed from fear; henceforth I shall not hesitate to bare my neck on the scaffold.\" He cannot decide \"whether he who thought that he was quenching the fear of death by setting up this syllogism was the more foolish, or he who attempted to refute it.\"",
+          "Seneca's diagnosis is equivocation. Against the counter-syllogism he says that \"mere death is, in fact, not glorious; but a brave death is glorious,\" and that any indifferent thing \"that virtue has visited and touched is made honourable and glorious by virtue.\" Arnold's general verdict on Zeno's syllogisms is the same: \"as a rule the term which is common to the major and minor premisses suffers a shift of meaning.\" Analysis cannot catch this. To bring Zeno's argument into Stoic form you would restate it about one case, for instance: if death is an evil, it is not glorious; death is glorious; therefore death is not an evil. That is a flawless second indemonstrable, as my restatement shows, and the fault sits untouched in the word glorious.",
+          "Letter 83 runs the same test on Zeno's argument that a good man will not be drunk. Posidonius tried to rescue it by distinguishing two senses of drunken. Seneca refuses the rescue, since \"there is a great difference between a man who is drunk and a drunkard,\" and if Zeno meant the second sense, \"he was trying to avail himself of an equivocal word in order to work in a fallacy; and no man ought to do this when truth is the object of inquiry.\"",
+          "Seneca is not against argument as such. In Letter 87 he reports how Posidonius framed a syllogism whose premisses carry their weight: \"Things which bestow upon the soul no greatness or confidence or freedom from care are not goods. But riches and health and similar conditions do none of these things; therefore, riches and health are not goods.\" Arnold adds that Zeno's compressed syllogisms \"are excellent aids to the memory, and so serve the same end as the catechisms of the Reformation period.\" Put together, these suggest a division of labour: analysis checks the joints, and ethical reflection checks the timber.",
+          "Where Seneca draws the line is at chains that are valid and pointless. He laughs at the school argument that virtues are living things: \"I split with laughter whenever I reflect that solecisms and barbarisms and syllogisms are living things.\" His demand is a different question: \"Teach me, not whether Bravery be a living thing, but prove that no living thing is happy without bravery.\"",
+          "Epictetus puts the gap in the first person. He can resolve syllogisms, he says, and yet: \"But in life how do I act? At one time I call a thing good, and at another time bad. What is the reason? The contrary to that which is in the case of syllogisms, ignorance and inexperience.\" In Book 4 he accuses his students of stopping short: \"we terminate in this, in learning what is said, and in being able to expound it to another, in resolving a syllogism.\" The complaint is not that analysis is useless. It is that the skill of checking an argument has to be carried over to the arguments that run our desires, where most of us are still beginners.",
+          "So the session ends with two results and a caution. Analysis is a real method: a small set of forms, a few rules for joining them, and a claim that nothing valid escapes. It checks form and only form, so equivocation and false premisses pass straight through. And the method as we have it is incomplete, because two of its rules are lost and some arguments the Stoics accepted cannot yet be reduced with what survives. Epictetus's student who asks for a complicated syllogism has the right instinct, and Epictetus gives it its proper object: \"It is your business to propose; it is mine to exercise myself well.\""
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Diogenes Laërtius, Lives of Eminent Philosophers, Book VII 7.76–7.79 (tr. R.D. Hicks)",
+        "author": "Diogenes Laërtius",
+        "work": "Lives of Eminent Philosophers, Book VII",
+        "chunk": "f9d254ff-01b0-4b37-b98d-9d71132839a9"
+      },
+      {
+        "label": "Diogenes Laërtius, Lives of Eminent Philosophers, Book VII 7.195–7.198 (tr. R.D. Hicks)",
+        "author": "Diogenes Laërtius",
+        "work": "Lives of Eminent Philosophers, Book VII",
+        "chunk": "6a33f045-1c35-4799-92d3-04fe5330989d"
+      },
+      {
+        "label": "Benson Mates, Stoic Logic",
+        "author": "Benson Mates",
+        "work": "Stoic Logic",
+        "chunk": "f02a4416-3430-4014-bd73-fbdb3ed20170"
+      },
+      {
+        "label": "Benson Mates, Stoic Logic",
+        "author": "Benson Mates",
+        "work": "Stoic Logic",
+        "chunk": "401a8e59-19ef-4e5e-80f0-dbeb990103a0"
+      },
+      {
+        "label": "Benson Mates, Stoic Logic",
+        "author": "Benson Mates",
+        "work": "Stoic Logic",
+        "chunk": "d9268300-6d68-4084-bcb7-3902c24a08b9"
+      },
+      {
+        "label": "Seneca, Letters 82.5–82.9 (tr. Richard Mott Gummere)",
+        "author": "Seneca",
+        "work": "Letters",
+        "chunk": "423377aa-7328-41aa-887c-e473ba452aae"
+      },
+      {
+        "label": "Epictetus, Discourses 2.3–2.4 (tr. George Long)",
+        "author": "Epictetus",
+        "work": "Discourses",
+        "chunk": "988f8d8f-f875-4f16-80be-9771027f5462"
+      },
+      {
+        "label": "E. Vernon Arnold, Roman Stoicism",
+        "author": "E. Vernon Arnold",
+        "work": "Roman Stoicism",
+        "chunk": "f595350a-4842-4688-a065-bb762d4d8b1b"
+      },
+      {
+        "label": "Benson Mates, Stoic Logic",
+        "author": "Benson Mates",
+        "work": "Stoic Logic",
+        "chunk": "75308eaa-e5b4-4273-a743-5fda1b54555a"
+      },
+      {
+        "label": "Epictetus, Discourses 1.29 (tr. George Long)",
+        "author": "Epictetus",
+        "work": "Discourses",
+        "chunk": "c362290c-83ee-4fac-b7d6-49f95b655a96"
+      },
+      {
+        "label": "Benson Mates, Stoic Logic",
+        "author": "Benson Mates",
+        "work": "Stoic Logic",
+        "chunk": "a4ae644b-a31b-4d6b-aa90-31b0695def28"
+      },
+      {
+        "label": "E. Vernon Arnold, Roman Stoicism",
+        "author": "E. Vernon Arnold",
+        "work": "Roman Stoicism",
+        "chunk": "a41808ae-03c3-4a3a-9ddf-ce4c99c28e0e"
+      },
+      {
+        "label": "Plutarch, On Stoic Self-Contradictions (tr. W.W. Goodwin)",
+        "author": "Plutarch",
+        "work": "On Stoic Self-Contradictions",
+        "chunk": "b7bac862-b5ae-4902-a496-291098a4ae52"
+      },
+      {
+        "label": "Cicero, De Fato (tr. C.D. Yonge)",
+        "author": "Cicero",
+        "work": "De Fato",
+        "chunk": "dfd1d864-021a-4b4a-b9b6-71223d8d16fb"
+      },
+      {
+        "label": "Cicero, De Fato (tr. C.D. Yonge)",
+        "author": "Cicero",
+        "work": "De Fato",
+        "chunk": "7f047d3a-ebec-40a8-b0f4-93c6ee32aaf4"
+      },
+      {
+        "label": "Benson Mates, Stoic Logic",
+        "author": "Benson Mates",
+        "work": "Stoic Logic",
+        "chunk": "6dea256b-8bed-46db-9df4-e015a90e5636"
+      },
+      {
+        "label": "Seneca, Letters 82.9–82.13 (tr. Richard Mott Gummere)",
+        "author": "Seneca",
+        "work": "Letters",
+        "chunk": "324b93ce-8d0b-4d94-955f-3acc24e51f4a"
+      },
+      {
+        "label": "Seneca, Letters 83.10–83.13 (tr. Richard Mott Gummere)",
+        "author": "Seneca",
+        "work": "Letters",
+        "chunk": "d20c3312-00a0-406d-8064-becb180131e2"
+      },
+      {
+        "label": "Seneca, Letters 87.35–87.39 (tr. Richard Mott Gummere)",
+        "author": "Seneca",
+        "work": "Letters",
+        "chunk": "9cb5904c-bffa-4d6c-8fd4-484c67979a89"
+      },
+      {
+        "label": "Seneca, Letters 113.25–113.30 (tr. Richard Mott Gummere)",
+        "author": "Seneca",
+        "work": "Letters",
+        "chunk": "0a2e34d4-eb4d-4ed2-a8d4-60915ec2c77f"
+      },
+      {
+        "label": "Epictetus, Discourses 4.4 (tr. George Long)",
+        "author": "Epictetus",
+        "work": "Discourses",
+        "chunk": "98a948d3-cbe8-46e5-b39d-f6f83528ecf7"
+      }
+    ],
+    "model": "claude",
+    "generatedAt": "2026-12-11T22:05:48.879Z"
+  },
 };
