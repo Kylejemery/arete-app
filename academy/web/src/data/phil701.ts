@@ -1038,37 +1038,42 @@ const PHIL_701_SESSIONS_SOURCE: Phil701Session[] = [
       },
       {
         "title": "Exercise 7.3 — Grief",
-        "body": "Epictetus says: 'Never say about anything, I have lost it; but, I have returned it.' A critic responds: 'This is monstrous — to tell someone who has lost a child that they haven't lost anything, just returned her.' Respond to this criticism.",
-        "answer": "The critic misreads the instruction. Epictetus is not saying the child's death is not a terrible event, or that grief is inappropriate, or that the parent should feel nothing. He is offering a reframing of the judgment embedded in grief: the child was not the parent's possession — she was a mortal entrusted to the parent's care. The loss is real. The pain is real. What the instruction targets is the specific judgment 'a genuine evil has befallen me' — the judgment that the parent's own good has been damaged. The parent's good consists in her virtue, love, and rational nature — none of which is destroyed by the child's death. The grief is the appropriate propatheia; the ongoing despair that says 'my life is ruined' is the passion that embeds a false judgment. Epictetus is not telling the parent not to weep. He is offering a way to weep without the additional suffering of the false judgment."
+        "body": "Enchiridion 11 (Higginson) says: Never say of anything, \"I have lost it;\" but, \"I have restored it.\" \"Has your child died? It is restored.\" A critic responds: 'This is monstrous, to tell someone who has lost a child that they haven't lost anything, just returned her.' Respond to this criticism. Use Enchiridion 16 and Discourses 1.11 as well.",
+        "answer": "The critic misreads the instruction. Epictetus is not saying the child's death is not a terrible event, or that grief is inappropriate, or that the parent should feel nothing. He is offering a reframing of the judgment embedded in grief: the child was not the parent's possession — she was a mortal entrusted to the parent's care. The loss is real. The pain is real. What the instruction targets is the specific judgment 'a genuine evil has befallen me' — the judgment that the parent's own good has been damaged. The parent's good consists in her virtue, love, and rational nature — none of which is destroyed by the child's death. The grief is the appropriate propatheia; the ongoing despair that says 'my life is ruined' is the passion that embeds a false judgment. Epictetus is not telling the parent not to weep. Elsewhere he allows a Stoic to groan with a mourner, \"Take heed, however, not to groan inwardly too\" (Ench. 16), and Seneca says, \"We may weep, but we must not wail\" (Letters 63). Discourses 1.11 shows Epictetus treating affection for one's children as natural and good. He is offering a way to weep without the additional suffering of the false judgment."
       },
       {
         "title": "Exercise 7.4 — Is Joy Enough?",
         "body": "The Stoics say the Sage experiences joy (chara) rather than pleasure (hēdonē), and that joy is sufficient for a good emotional life. A critic says: 'The Stoic has traded a rich emotional life for a thin tranquility.' Is this a fair criticism?",
-        "answer": "The criticism has force if joy is understood as mere absence of passion — flat serenity without depth. But the Stoic account of joy is richer than this. Seneca describes it as the 'solid and stable good of the soul' that accompanies virtuous life — not the temporary elation of pleasure but the calm abundance of a life lived rightly. Marcus Aurelius's Meditations, written in his private journal, suggest an emotional life of considerable depth: he grieves, he admires, he feels the weight of his obligations, he finds beauty in the world. If this is 'thin tranquility,' the criticism fails. The real question is whether Stoic joy is emotionally adequate to the full range of human experience. The most honest answer: it is adequate for a person who has genuinely redirected her attachments. For those still attached to external outcomes, the Stoic emotional life would feel thin — because it lacks the highs that depend on external success. But the Stoic point is that those highs are inseparable from corresponding lows — and the tranquility of well-founded joy, once achieved, is not thin. It is deep."
+        "answer": "The criticism has force if joy is understood as mere absence of passion — flat serenity without depth. But the Stoic account of joy is richer than this. Seneca says the joy he means \"is something solid,\" and that \"it is a characteristic of real joy that it never ceases, and never changes into its opposite\" (Letters 23 and 59). He also admits it \"is not a cheerful joy.\" Diogenes Laertius lists delight, mirth and cheerfulness among the good states. Marcus Aurelius's Meditations, written in his private journal, suggest an emotional life of considerable depth: he grieves, he admires, he feels the weight of his obligations, he finds beauty in the world. If this is 'thin tranquility,' the criticism fails. The real question is whether Stoic joy is emotionally adequate to the full range of human experience. The most honest answer: it is adequate for a person who has genuinely redirected her attachments. For those still attached to external outcomes, the Stoic emotional life would feel thin — because it lacks the highs that depend on external success. But the Stoic point is that those highs are inseparable from corresponding lows — and the tranquility of well-founded joy, once achieved, is not thin. It is deep."
+      },
+      {
+        "title": "Exercise 7.5 — The Father Who Ran Away",
+        "body": "In Discourses 1.11 a magistrate tells Epictetus that when his little daughter was sick and in danger, \"I could not endure to stay with her, but I left home till a person sent me news that she had recovered,\" and insists, \"I acted naturally.\" Reconstruct Epictetus's argument that the flight was not an act of affection. Then say what judgment, on Epictetus's account, actually caused it, and what the father should have done instead.",
+        "answer": "Model answer: Epictetus grants that \"affection to those of your family\" is natural and good, and that what is reasonable cannot contradict it. He then tests the father's claim: if affection required leaving, the mother, the nurse and the pedagogue, who also love the child, should have left too, and the child would have been \"left alone and without help on account of the great affection\" of everyone around her. The father would not want to be loved that way when sick himself. So the flight was not affection. Its cause was the father's own choice, driven by the judgment that his distress at watching her suffer was something he could not bear: \"to you this was the very cause of your then running away, that you chose to do so.\" The Stoic correction is to stay, care for her, and treat his own pain as an impression to examine rather than a command to obey. The case shows that Stoic theory aims to make love steadier, not colder."
       }
     ],
     "quiz": [
       {
         "question": "1. How do the Stoics define a passion (pathos)?",
-        "answer": "An irrational and unnatural movement of the soul arising from a false judgment about value"
+        "answer": "Zeno defined it as \"an irrational and unnatural movement in the soul, or again as impulse in excess\" (Diogenes Laertius 7.110), and Chrysippus held \"the emotions to be judgements,\" for example \"avarice being a supposition that money is a good.\""
       },
       {
         "type": "msq",
         "question": "2. Which of the following are the four Stoic passions?",
         "options": ["Desire (epithumia)", "Anger (orgē)", "Fear (phobos)", "Pleasure (hēdonē)", "Envy (phthonos)", "Distress (lupē)"],
         "correct": [0, 2, 3, 5],
-        "explanation": "The four generic passions: desire, fear, pleasure, distress. Anger and envy are species of these (anger a form of desire for revenge; envy a form of distress), not the generic four."
+        "explanation": "Diogenes Laertius gives \"four great classes, grief, fear, desire or craving, pleasure.\" Anger and envy are species: anger is ranged under desire, \"a craving or desire to punish,\" and envy under grief, \"grief at others' prosperity.\""
       },
       {
         "type": "msq",
         "question": "3. Which of the following are the three eupatheiai?",
         "options": ["Wish (boulēsis)", "Hope (elpis)", "Caution (eulabeia)", "Joy (chara)", "Pity (eleos)"],
         "correct": [0, 2, 3],
-        "explanation": "The good emotions: wish (rational desire), caution (rational aversion), joy (rational elation). There is no rational counterpart to distress — the Sage has no occasion for it."
+        "explanation": "Diogenes Laertius 7.116: \"there are three emotional states which are good, namely, joy, caution, and wishing.\" Joy is \"rational elation,\" caution \"rational avoidance,\" and wishing \"rational appetency.\" There is no good counterpart to grief."
       },
       {
         "question": "4. Why is there no eupatheia corresponding to distress?",
-        "answer": "The Sage has no occasion for distress — the Sage never assents to the false judgment that a genuine evil has befallen her"
+        "answer": "The Sage has no occasion for it. Grief is a contraction at a present evil, and the only evil is vice, which the Sage does not have: \"Nor indeed will the wise man ever feel grief; seeing that grief is irrational contraction of the soul\" (Diogenes Laertius 7.118)."
       },
       {
         "question": "5. What is the false judgment embedded in fear?",
@@ -1076,7 +1081,7 @@ const PHIL_701_SESSIONS_SOURCE: Phil701Session[] = [
       },
       {
         "question": "6. What is a propatheia?",
-        "answer": "A pre-passion — the involuntary first response to an event, before assent is given. Not itself a passion; not within our direct control."
+        "answer": "A pre-passion: the involuntary first response, before assent. Seneca describes it in On Anger 2.4 as \"the first emotion,\" which \"is involuntary, and is, as it were, a preparation for a passion,\" like the soldier's knees shaking at the signal for battle. The Greek term comes from later writers and is not in our corpus texts."
       },
       {
         "question": "7. Is the Stoic Sage emotionless?",
@@ -1084,15 +1089,15 @@ const PHIL_701_SESSIONS_SOURCE: Phil701Session[] = [
       },
       {
         "question": "8. How does Stoic love differ from ordinary love?",
-        "answer": "Stoic love holds its object with the reserve clause — the beloved is loved as a mortal, not confused with a condition of one's own happiness"
+        "answer": "It holds its object as mortal. Enchiridion 3: \"if you embrace your child, or your wife, that you embrace a mortal,—and thus, if either of them dies, you can bear it.\" Affection itself is kept: Diogenes lists it under wishing, and Discourses 1.11 calls affection for one's family natural and good."
       },
       {
         "question": "9. What is the Stoic eupatheia corresponding to ordinary desire?",
         "answer": "Wish (boulēsis) — rational desire directed at genuine goods (virtue), never at indifferents"
       },
       {
-        "question": "10. Seneca describes joy as what?",
-        "answer": "'The solid and stable good of the soul' — not temporary elation but the calm abundance accompanying a life lived in accordance with virtue"
+        "question": "10. In Letter 59, what does Seneca say is characteristic of real joy?",
+        "answer": "\"It is a characteristic of real joy that it never ceases, and never changes into its opposite.\" He adds that \"joy can be attained only by the wise,\" and that what people usually call joy, like a friend's marriage, is \"more often the beginnings of sorrow to come.\""
       }
     ],
     "practiceAssignment": {
