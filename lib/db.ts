@@ -1086,6 +1086,31 @@ export async function completeGoal(goalId: string): Promise<Goal> {
   return data
 }
 
+/**
+ * Change a goal the reader already has: its words, date or category, or
+ * whether it is done. Pass completed false to reopen a finished goal.
+ */
+export async function updateGoal(
+  goalId: string,
+  fields: {
+    title?: string
+    description?: string | null
+    target_date?: string | null
+    category?: string
+    completed?: boolean
+    completed_at?: string | null
+  },
+): Promise<Goal> {
+  const { data, error } = await supabase
+    .from('goals')
+    .update({ ...fields, updated_at: new Date().toISOString() })
+    .eq('id', goalId)
+    .select()
+    .single()
+  if (error) throw error
+  return data as Goal
+}
+
 export async function deleteGoal(goalId: string): Promise<void> {
   const { error } = await supabase
     .from('goals')

@@ -20,8 +20,8 @@ import {
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useSwipeNavigation } from '../../hooks/useSwipeNavigation';
 import { useTierLimits } from '../../hooks/useTierLimits';
-import { defaultCardYear } from '@/lib/areteCard';
-import { getJournalEntries, createJournalEntry, updateJournalEntry, deleteJournalEntry, getGoals, upsertGoal, completeGoal, getReadingData } from '@/lib/db';
+import { MAX_GOAL_LENGTH, defaultCardYear, getCard, saveSquare, squareLabel, writtenGoals, type CardSquare } from '@/lib/areteCard';
+import { getJournalEntries, createJournalEntry, updateJournalEntry, deleteJournalEntry, getGoals, upsertGoal, updateGoal, completeGoal, deleteGoal, getReadingData } from '@/lib/db';
 import { supabase } from '@/lib/supabase';
 import { API_BASE_URL } from '../../services/claudeService';
 import type { Goal, Book } from '@/lib/types';
@@ -153,6 +153,12 @@ export default function JournalScreen() {
     const [toastMessage, setToastMessage] = useState<string | null>(null);
     const toastOpacity = useRef(new Animated.Value(0)).current;
     const [goalStatuses, setGoalStatuses] = useState<Record<string, GoalStatus>>({});
+    // The goal open in the Add Goal sheet, when it is being edited rather than added.
+    const [editingGoal, setEditingGoal] = useState<Goal | null>(null);
+    // Goals written on this year's Arete card, listed beside the goals above.
+    // Edits here save to the card's square, so the card and the list agree.
+    const [cardSquares, setCardSquares] = useState<CardSquare[]>([]);
+    const [cardEdit, setCardEdit] = useState<{ square: CardSquare; body: string } | null>(null);
 
     useFocusEffect(
         useCallback(() => {
@@ -410,8 +416,15 @@ export default function JournalScreen() {
             const { data: { user } } = await supabase.auth.getUser();
             if (!user) return;
             setUserId(user.id);
-            const data = await getGoals(user.id);
+            const [data, card] = await Promise.all([
+                getGoals(user.id),
+                getCard(user.id, defaultCardYear()).catch(e => {
+                    console.error('load card goals error:', e);
+                    return [] as CardSquare[];
+                }),
+            ]);
             setGoals(data);
+            setCardSquares(card);
         } catch (e) {
             console.error('loadGoals error:', e);
         } finally {
@@ -462,6 +475,17 @@ export default function JournalScreen() {
         if (!newTitle.trim() || !userId) return;
         setSaving(true);
         try {
+            if (editingGoal) {
+                const updated = await updateGoal(editingGoal.id, {
+                    title: newTitle.trim(),
+                    description: newDescription.trim() || null,
+                    target_date: normalizeTargetDate(newTargetDate) ?? null,
+                    category: newCategory,
+                });
+                setGoals(prev => prev.map(g => g.id === updated.id ? updated : g));
+                closeModal();
+                return;
+            }
             const created = await upsertGoal({
                 user_id: userId,
                 title: newTitle.trim(),
@@ -479,13 +503,97 @@ export default function JournalScreen() {
             setNewCategory('GENERAL');
         } catch (e) {
             console.error('upsertGoal error:', e);
+            Alert.alert('Could not save', 'That goal did not save. Try again.');
         } finally {
             setSaving(false);
         }
     };
 
+    const openEditGoal = (goal: Goal) => {
+        setEditingGoal(goal);
+        setNewTitle(goal.title);
+        setNewDescription(goal.description ?? '');
+        setNewTargetDate(goal.target_date ?? '');
+        setNewCategory((goal.category || 'GENERAL').toUpperCase());
+        setShowAddModal(true);
+    };
+
+    const reopenGoal = async (goal: Goal) => {
+        try {
+            const updated = await updateGoal(goal.id, { completed: false, completed_at: null });
+            setGoals(prev => prev.map(g => g.id === updated.id ? updated : g));
+            setGoalStatuses(prev => ({ ...prev, [goal.id]: 'active' }));
+            closeModal();
+        } catch (e) {
+            console.error('reopenGoal error:', e);
+            Alert.alert('Could not save', 'That goal did not save. Try again.');
+        }
+    };
+
+    const confirmDeleteGoal = (goal: Goal) => {
+        Alert.alert('Delete this goal?', `"${goal.title}" will be gone for good.`, [
+            { text: 'Cancel', style: 'cancel' },
+            {
+                text: 'Delete', style: 'destructive', onPress: async () => {
+                    try {
+                        await deleteGoal(goal.id);
+                        setGoals(prev => prev.filter(g => g.id !== goal.id));
+                        closeModal();
+                    } catch (e) {
+                        console.error('deleteGoal error:', e);
+                        Alert.alert('Could not delete', 'Try again.');
+                    }
+                },
+            },
+        ]);
+    };
+
+    // ── Goals on the Arete card ──────────────────────────────────────────────
+    const saveCardSquare = async (next: CardSquare) => {
+        if (!userId) return;
+        const prev = cardSquares;
+        setCardSquares(sq => sq.map(s => s.position === next.position ? next : s));
+        try {
+            await saveSquare(userId, defaultCardYear(), next);
+        } catch (e) {
+            console.error('saveSquare error:', e);
+            setCardSquares(prev);
+            Alert.alert('Could not save', 'That change to your card did not save. Try again.');
+        }
+    };
+
+    const saveCardEdit = async (done?: boolean) => {
+        if (!cardEdit) return;
+        const body = cardEdit.body.trim();
+        if (!body) return;
+        let completed_at = cardEdit.square.completed_at;
+        if (done === true) completed_at = completed_at ?? new Date().toISOString();
+        if (done === false) completed_at = null;
+        const square = cardEdit.square;
+        setCardEdit(null);
+        await saveCardSquare({ ...square, body, completed_at });
+        if (done === true) showToast('Goal achieved. 🏛️');
+    };
+
+    const clearCardGoal = (square: CardSquare) => {
+        Alert.alert(
+            'Take this goal off your card?',
+            `Square ${squareLabel(square.position)} will be blank again.`,
+            [
+                { text: 'Cancel', style: 'cancel' },
+                {
+                    text: 'Take off', style: 'destructive', onPress: async () => {
+                        setCardEdit(null);
+                        await saveCardSquare({ ...square, body: '', completed_at: null });
+                    },
+                },
+            ],
+        );
+    };
+
     const closeModal = () => {
         setShowAddModal(false);
+        setEditingGoal(null);
         setNewTitle('');
         setNewDescription('');
         setNewTargetDate('');
@@ -514,6 +622,10 @@ export default function JournalScreen() {
 
     const activeGoals = goals.filter(g => !g.completed);
     const completedGoals = goals.filter(g => g.completed);
+    const cardGoals = writtenGoals(cardSquares);
+    const activeCardGoals = cardGoals.filter(s => !s.completed_at);
+    const completedCardGoals = cardGoals.filter(s => !!s.completed_at);
+    const cardYear = defaultCardYear();
 
     // ── Sub-screen: Input Form ───────────────────────────────────────────────
     if (showInputForm && inputType) {
@@ -902,17 +1014,17 @@ export default function JournalScreen() {
                         <Ionicons name="chevron-forward" size={18} color="#c9a84c" />
                     </TouchableOpacity>
 
-                    {!goalsLoading && goals.length === 0 && (
+                    {!goalsLoading && goals.length === 0 && cardGoals.length === 0 && (
                         <View style={styles.emptyContainer}>
                             <Ionicons name="flag-outline" size={52} color="#c9a84c22" />
                             <Text style={styles.emptyText}>No goals yet.</Text>
                             <Text style={styles.emptySubtext}>
-                                Your goals from onboarding will appear here. You can also add your own.
+                                Your goals from onboarding and your Arete card appear here. You can also add your own.
                             </Text>
                         </View>
                     )}
 
-                    {activeGoals.length > 0 && (
+                    {activeGoals.length + activeCardGoals.length > 0 && (
                         <>
                             <Text style={styles.sectionLabel}>Active</Text>
                             {activeGoals.map(goal => {
@@ -925,7 +1037,12 @@ export default function JournalScreen() {
                                         key={goal.id}
                                         style={[styles.goalCard, { borderLeftColor: accentColor, borderLeftWidth: 3 }]}
                                     >
-                                        <View style={styles.goalCardBody}>
+                                        <TouchableOpacity
+                                            style={styles.goalCardBody}
+                                            activeOpacity={0.7}
+                                            onPress={() => openEditGoal(goal)}
+                                            accessibilityLabel={`Edit goal: ${goal.title}`}
+                                        >
                                             <Text style={[styles.goalCategoryLabel, { color: accentColor }]}>
                                                 {category}
                                             </Text>
@@ -936,7 +1053,7 @@ export default function JournalScreen() {
                                             {goal.target_date ? (
                                                 <Text style={styles.goalDate}>By {formatTargetDate(goal.target_date)}</Text>
                                             ) : null}
-                                        </View>
+                                        </TouchableOpacity>
                                         <TouchableOpacity
                                             style={[
                                                 styles.statusPill,
@@ -952,17 +1069,42 @@ export default function JournalScreen() {
                                     </View>
                                 );
                             })}
+                            {activeCardGoals.map(square => (
+                                <View
+                                    key={`card-${square.position}`}
+                                    style={[styles.goalCard, { borderLeftColor: '#c9a84c', borderLeftWidth: 3 }]}
+                                >
+                                    <TouchableOpacity
+                                        style={styles.goalCardBody}
+                                        activeOpacity={0.7}
+                                        onPress={() => setCardEdit({ square, body: square.body })}
+                                        accessibilityLabel={`Edit card goal: ${square.body}`}
+                                    >
+                                        <Text style={[styles.goalCategoryLabel, { color: '#c9a84c' }]}>
+                                            {cardYear} card · {squareLabel(square.position)}
+                                        </Text>
+                                        <Text style={styles.goalTitle}>{square.body}</Text>
+                                    </TouchableOpacity>
+                                    <TouchableOpacity
+                                        style={[styles.statusPill, { backgroundColor: '#c9a84c22', borderColor: '#c9a84c88' }]}
+                                        onPress={() => setCardEdit({ square, body: square.body })}
+                                        hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
+                                    >
+                                        <Text style={[styles.statusPillText, { color: '#c9a84c' }]}>ON CARD</Text>
+                                    </TouchableOpacity>
+                                </View>
+                            ))}
                         </>
                     )}
 
-                    {completedGoals.length > 0 && (
+                    {completedGoals.length + completedCardGoals.length > 0 && (
                         <>
                             <TouchableOpacity
                                 style={styles.completedToggle}
                                 onPress={() => setShowCompleted(prev => !prev)}
                             >
                                 <Text style={styles.completedToggleText}>
-                                    {showCompleted ? 'Hide completed' : `Show completed (${completedGoals.length})`}
+                                    {showCompleted ? 'Hide completed' : `Show completed (${completedGoals.length + completedCardGoals.length})`}
                                 </Text>
                                 <Ionicons
                                     name={showCompleted ? 'chevron-up' : 'chevron-down'}
@@ -976,7 +1118,12 @@ export default function JournalScreen() {
                                 const accentColor = CATEGORY_COLORS[category] || CATEGORY_COLORS.GENERAL;
                                 return (
                                     <View key={goal.id} style={[styles.goalCard, styles.goalCardCompleted, { borderLeftColor: accentColor + '66', borderLeftWidth: 3 }]}>
-                                        <View style={styles.goalCardBody}>
+                                        <TouchableOpacity
+                                            style={styles.goalCardBody}
+                                            activeOpacity={0.7}
+                                            onPress={() => openEditGoal(goal)}
+                                            accessibilityLabel={`Edit goal: ${goal.title}`}
+                                        >
                                             <Text style={[styles.goalCategoryLabel, { color: accentColor + '99' }]}>
                                                 {category}
                                             </Text>
@@ -989,11 +1136,35 @@ export default function JournalScreen() {
                                                     Completed {formatCompletedDate(goal.completed_at)}
                                                 </Text>
                                             ) : null}
-                                        </View>
+                                        </TouchableOpacity>
                                         <Ionicons name="checkmark-circle" size={28} color="#4caf5088" />
                                     </View>
                                 );
                             })}
+                            {showCompleted && completedCardGoals.map(square => (
+                                <View
+                                    key={`card-${square.position}`}
+                                    style={[styles.goalCard, styles.goalCardCompleted, { borderLeftColor: '#c9a84c66', borderLeftWidth: 3 }]}
+                                >
+                                    <TouchableOpacity
+                                        style={styles.goalCardBody}
+                                        activeOpacity={0.7}
+                                        onPress={() => setCardEdit({ square, body: square.body })}
+                                        accessibilityLabel={`Edit card goal: ${square.body}`}
+                                    >
+                                        <Text style={[styles.goalCategoryLabel, { color: '#c9a84c99' }]}>
+                                            {cardYear} card · {squareLabel(square.position)}
+                                        </Text>
+                                        <Text style={[styles.goalTitle, styles.goalTitleCompleted]}>{square.body}</Text>
+                                        {square.completed_at ? (
+                                            <Text style={styles.goalCompletedDate}>
+                                                Completed {formatCompletedDate(square.completed_at)}
+                                            </Text>
+                                        ) : null}
+                                    </TouchableOpacity>
+                                    <Ionicons name="checkmark-circle" size={28} color="#4caf5088" />
+                                </View>
+                            ))}
                         </>
                     )}
                 </ScrollView>
@@ -1106,7 +1277,7 @@ export default function JournalScreen() {
                         <View style={styles.modalOverlay}>
                             <TouchableWithoutFeedback>
                                 <View style={styles.modalSheet}>
-                                    <Text style={styles.modalTitle}>Add Goal</Text>
+                                    <Text style={styles.modalTitle}>{editingGoal ? 'Edit Goal' : 'Add Goal'}</Text>
                                     <TextInput
                                         style={styles.modalInput}
                                         placeholder="Title *"
@@ -1170,7 +1341,95 @@ export default function JournalScreen() {
                                             {saving ? 'Saving...' : 'Save Goal'}
                                         </Text>
                                     </TouchableOpacity>
+                                    {editingGoal?.completed ? (
+                                        <TouchableOpacity style={styles.menuOption} onPress={() => reopenGoal(editingGoal)}>
+                                            <Ionicons name="refresh-outline" size={18} color="#c9a84c" />
+                                            <Text style={styles.menuOptionText}>Mark not done</Text>
+                                        </TouchableOpacity>
+                                    ) : null}
+                                    {editingGoal ? (
+                                        <TouchableOpacity
+                                            style={[styles.menuOption, styles.menuOptionDestructive]}
+                                            onPress={() => confirmDeleteGoal(editingGoal)}
+                                        >
+                                            <Ionicons name="trash-outline" size={18} color="#ff4444" />
+                                            <Text style={[styles.menuOptionText, styles.menuOptionTextDestructive]}>Delete goal</Text>
+                                        </TouchableOpacity>
+                                    ) : null}
                                     <TouchableOpacity style={styles.cancelButton} onPress={closeModal}>
+                                        <Text style={styles.cancelText}>Cancel</Text>
+                                    </TouchableOpacity>
+                                </View>
+                            </TouchableWithoutFeedback>
+                        </View>
+                    </TouchableWithoutFeedback>
+                </KeyboardAvoidingView>
+            </Modal>
+            {/* Edit a goal on the Arete card */}
+            <Modal
+                visible={!!cardEdit}
+                transparent
+                animationType="slide"
+                onRequestClose={() => setCardEdit(null)}
+            >
+                <KeyboardAvoidingView
+                    style={{ flex: 1 }}
+                    behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+                >
+                    <TouchableWithoutFeedback onPress={() => setCardEdit(null)}>
+                        <View style={styles.modalOverlay}>
+                            <TouchableWithoutFeedback>
+                                <View style={styles.modalSheet}>
+                                    <Text style={styles.modalTitle}>
+                                        {cardEdit ? `${cardYear} card · ${squareLabel(cardEdit.square.position)}` : ''}
+                                    </Text>
+                                    <TextInput
+                                        style={[styles.modalInput, styles.modalInputMultiline]}
+                                        placeholder="A goal for the year"
+                                        placeholderTextColor="#555"
+                                        value={cardEdit?.body ?? ''}
+                                        onChangeText={t => setCardEdit(c => (c ? { ...c, body: t } : c))}
+                                        maxLength={MAX_GOAL_LENGTH}
+                                        multiline
+                                        textAlignVertical="top"
+                                        autoFocus
+                                    />
+                                    <TouchableOpacity
+                                        style={[styles.saveButton, !cardEdit?.body.trim() && styles.saveButtonDisabled]}
+                                        onPress={() => saveCardEdit()}
+                                        disabled={!cardEdit?.body.trim()}
+                                    >
+                                        <Text style={styles.saveButtonText}>Save</Text>
+                                    </TouchableOpacity>
+                                    <TouchableOpacity
+                                        style={styles.menuOption}
+                                        onPress={() => saveCardEdit(!cardEdit?.square.completed_at)}
+                                        disabled={!cardEdit?.body.trim()}
+                                    >
+                                        <Ionicons
+                                            name={cardEdit?.square.completed_at ? 'refresh-outline' : 'checkmark-circle-outline'}
+                                            size={18}
+                                            color="#c9a84c"
+                                        />
+                                        <Text style={styles.menuOptionText}>
+                                            {cardEdit?.square.completed_at ? 'Mark not done' : 'Mark done'}
+                                        </Text>
+                                    </TouchableOpacity>
+                                    <TouchableOpacity
+                                        style={styles.menuOption}
+                                        onPress={() => { setCardEdit(null); router.push('/arete-card' as any); }}
+                                    >
+                                        <Ionicons name="grid-outline" size={18} color="#c9a84c" />
+                                        <Text style={styles.menuOptionText}>Open the card</Text>
+                                    </TouchableOpacity>
+                                    <TouchableOpacity
+                                        style={[styles.menuOption, styles.menuOptionDestructive]}
+                                        onPress={() => cardEdit && clearCardGoal(cardEdit.square)}
+                                    >
+                                        <Ionicons name="trash-outline" size={18} color="#ff4444" />
+                                        <Text style={[styles.menuOptionText, styles.menuOptionTextDestructive]}>Take off card</Text>
+                                    </TouchableOpacity>
+                                    <TouchableOpacity style={styles.cancelButton} onPress={() => setCardEdit(null)}>
                                         <Text style={styles.cancelText}>Cancel</Text>
                                     </TouchableOpacity>
                                 </View>
