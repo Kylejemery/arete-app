@@ -856,12 +856,12 @@ const PHIL_701_SESSIONS_SOURCE: Phil701Session[] = [
     "exercises": [
       {
         "title": "Exercise 6.1 — Testing an Impression",
-        "body": "Apply the three-step test (eph' hēmin? genuine good/bad? accurate content?) to the following impressions:\n1. 'The traffic jam is going to make me late and ruin the meeting.'\n2. 'My friend forgot my birthday — she doesn't care about me.'\n3. 'I failed the test — I am not capable of this work.'",
+        "body": "Apply three questions drawn from Enchiridion 1 and Meditations 8.49 (eph' hēmin? genuine good/bad? accurate content, with nothing added?) to the following impressions:\n1. 'The traffic jam is going to make me late and ruin the meeting.'\n2. 'My friend forgot my birthday — she doesn't care about me.'\n3. 'I failed the test — I am not capable of this work.'",
         "answer": "1. (a) The traffic jam: not eph' hēmin. (b) Being late: dispreferred indifferent, not a genuine bad. Meeting outcome: not fully eph' hēmin. (c) Content test: does the traffic jam make the meeting impossible, or merely harder? Corrected assent: 'I will arrive late. This is a dispreferred indifferent. I will communicate the situation and do my best with the time I have.'\n2. (a) Friend's memory: not eph' hēmin. (b) Being cared for: important preferred indifferent, not a genuine good whose absence constitutes harm to character. (c) Content test: does forgetting = not caring? That's an inference, not a fact. Corrected assent: 'She forgot. I don't know why. I can raise it with her. My assessment of our friendship should wait for evidence.'\n3. (a) Test results: not fully eph' hēmin. (b) Test performance: preferred indifferent. (c) Content test: does one failure prove incapacity? That inference is not warranted. Corrected assent: 'I did not perform well on this test. This gives me information about my preparation. It says nothing definitive about my capacity.'"
       },
       {
         "title": "Exercise 6.2 — Morning Preparation",
-        "body": "Epictetus recommends beginning each day by preparing for the impressions the day will bring. Write a 100-word morning preparation in the Stoic style — not a motivational affirmation but a philosophical preparation for the kinds of impressions you will face.",
+        "body": "Marcus Aurelius opens Book 2 of the Meditations this way: \"Begin the morning by saying to thyself, I shall meet with the busybody, the ungrateful, arrogant, deceitful, envious, unsocial.\" He prepares in advance for the impressions the day will bring. Write a 100-word morning preparation in the Stoic style — not a motivational affirmation but a philosophical preparation for the kinds of impressions you will face.",
         "answer": "Model answer: 'Today I will encounter people who act badly, circumstances that resist my plans, and situations I did not choose. None of these constitutes a genuine harm to me unless I give assent to that impression. My ruling faculty is my own — it cannot be seized, insulted, or diminished except by my own false assent. I will meet each impression with the question: is this eph' hēmin? Is this a genuine good or bad, or an indifferent dressed in the appearance of importance? I will hold outcomes with a reserve clause and commit fully to the actions that virtue requires. The rest belongs to fate.'"
       },
       {
@@ -873,6 +873,11 @@ const PHIL_701_SESSIONS_SOURCE: Phil701Session[] = [
         "title": "Exercise 6.4 — The Three Disciplines Together",
         "body": "Having now studied all three disciplines, explain how they form an integrated practice. How do the disciplines of desire, action, and assent depend on each other?",
         "answer": "The three disciplines are not independent practices but three aspects of a single capacity — the rational governance of the ruling faculty in different domains. Assent is foundational: without the discipline of assent (prosochē), you cannot identify which impressions are driving your desires or how to evaluate them. Without accurate assent, the discipline of desire has nothing to work with. The discipline of desire (redirecting desire and aversion toward eph' hēmin) depends on the discipline of assent, because redirection requires first seeing clearly what you are desiring and why. The discipline of action (kathēkon, roles, reserve clause) depends on both prior disciplines: you need accurate assent to identify what the situation requires, and disciplined desire to act without attachment to outcomes. The integration: a Stoic morning begins with assent (preparing to watch impressions), proceeds through action (performing kathēkonta with reserve clause), and continuously returns to assent (evaluating each impression as it arises). Desire is governed throughout: nothing external is craved; virtue is wanted wholeheartedly; outcomes are held lightly."
+      },
+      {
+        "title": "Exercise 6.5 — Appearances, Wait for Me",
+        "body": "Discourses 2.18 tells the student to say to a strong impression, \"Appearances, wait for me a little: let me see who you are, and what you are about,\" and the Enchiridion (34) says of a tempting pleasure, \"let the affair wait your leisure, and procure yourself some delay.\" Pick one impression that regularly carries you off (an urge to check your phone, a flash of anger, a craving). For three days, each time it comes, say Epictetus's sentence to it and count slowly to ten before acting. Then answer: what did the delay show you about the impression, and did you need the second step, bringing in \"some other beautiful and noble appearance\"?",
+        "answer": "Model answer: Epictetus's method has two steps. Delay comes first, because \"if you once gain time and respite, you will more easily command yourself\" (Ench. 20). The delay lets the student see that the impression is a claim and not a fact, and it stops the mind from drawing \"lively pictures of the things which will follow.\" Delay alone is often not enough, so the second step replaces the impression with a better one: Ench. 34 sets the later regret against the pleasure, and \"how you will rejoice and applaud yourself, if you abstain.\" A good answer notes what the impression claimed, what was added to it, and whether counting the days of success, as Epictetus does with anger in Discourses 2.18, made the habit weaker."
       }
     ],
     "quiz": [
@@ -881,7 +886,7 @@ const PHIL_701_SESSIONS_SOURCE: Phil701Session[] = [
         "question": "1. What is prosochē?",
         "options": ["The evening review of the day's actions", "Continuous attention and vigilance over impressions as they arise", "The contemplation of death", "The view from above"],
         "correct": 1,
-        "explanation": "Prosochē is the standing watchfulness over the ruling faculty — the foundational spiritual exercise on which the others depend."
+        "explanation": "Prosochē is the Greek word for attention. Epictetus gives it a chapter of its own, Discourses 4.12, which Long titles \"On Attention\": keeping the core principles ready, \"and without them not to sleep, not to rise, not to drink, not to eat,\" so that each impression is met by them as it arrives. The evening review and the view from above are other exercises."
       },
       {
         "question": "2. Who coined the term 'discipline of assent' in modern scholarship?",
@@ -889,38 +894,38 @@ const PHIL_701_SESSIONS_SOURCE: Phil701Session[] = [
       },
       {
         "type": "msq",
-        "question": "3. Which of the following are the three steps in testing an impression?",
+        "question": "3. Which of these questions belong to testing an impression, as Enchiridion 1 and Meditations 8.49 present it?",
         "options": ["Is this eph' hēmin or not?", "Is this pleasurable or painful?", "Is this a genuine good/bad or an indifferent?", "Does this advance my ambitions?", "Is the content of the impression accurate?"],
         "correct": [0, 2, 4],
-        "explanation": "The assay asks jurisdiction (up to me?), value (good, bad, or indifferent?), and accuracy (is the claim true?). Pleasure and ambition are exactly what the test screens out."
+        "explanation": "Enchiridion 1 asks first \"whether it concerns the things which are within our own power, or those which are not,\" and if not, says it \"is nothing to you,\" which is the question of value. Meditations 8.49 checks accuracy: \"Say nothing more to thyself than what the first appearances report.\" Grouping these as three steps is the course's summary, not a list found in the texts. Pleasure and ambition are what the test screens out."
       },
       {
         "question": "4. What is the Stoic Sage's relationship to assent?",
-        "answer": "The Sage never gives false assent — she never affirms an inaccurate impression. This perfection of assent is what defines the Sage's wisdom."
+        "answer": "On the Stoic view the Sage never gives false assent: she never affirms an impression that is not accurate. This perfection of assent is part of what defines the Sage's wisdom, and Epictetus admits he is still disturbed at times \"because in this matter (topic) I am not disciplined\" (Discourses 4.12)."
       },
       {
         "question": "5. Why is the Sage compared to the phoenix?",
-        "answer": "Seneca (Ep. 42.1) says the truly good man is born, like the phoenix, once every five hundred years. The Sage appears extremely rarely — the concept defines the direction of progress, not an easily achievable standard."
+        "answer": "Seneca (Letters 42.1, Gummere) says a good man \"of the first class perhaps springs into existence, like the phoenix, only once in five hundred years,\" and that most people we call good are \"of the second grade.\" The Sage is very rare, so the ideal sets the direction of progress rather than a standard most people will reach."
       },
       {
         "question": "6. What is the difference between a prokopton and a Sage?",
         "answer": "The prokopton (one making progress) practices the disciplines imperfectly — improving but not yet perfect. The Sage performs all three disciplines with complete reliability and no error."
       },
       {
-        "question": "7. How does Hadot describe the mature result of the discipline of assent?",
-        "answer": "A transformation of perception — not just correcting impressions but coming to see the world differently, so that indifferents appear as indifferents and virtue appears as the only genuine good"
+        "question": "7. In Meditations 3.11, what does Marcus say comes from examining each impression methodically?",
+        "answer": "Elevation of mind: \"nothing is so productive of elevation of mind as to be able to examine methodically and truly every object which is presented to thee in life.\" Seeing each thing \"in its nudity\" and naming it lets him judge \"what value everything has with reference to the whole.\""
       },
       {
-        "question": "8. What is the morning preparation for?",
-        "answer": "To rehearse the Stoic framework before impressions arrive — so that when they do arise during the day, they are automatically placed in the correct category"
+        "question": "8. How does Epictetus answer the person who says, \"Tomorrow I will begin to attend\"?",
+        "answer": "He says the promise really means \"Today I will be shameless, disregardful of time and place, mean,\" and asks, \"If it is good to use attention tomorrow, how much better is it to do so today?\" (Discourses 4.12). Each lapse also builds \"a habit of deferring your attention.\""
       },
       {
-        "question": "9. Translate: 'Never say about anything, I have lost it; but, I have returned it.'",
-        "answer": "From Ench. §11 — reframing loss as return: what was never truly mine has been given back to its owner (fate, nature). Corrects the impression that loss is genuine harm."
+        "question": "9. Explain Enchiridion 11: Never say of anything, \"I have lost it;\" but, \"I have restored it.\"",
+        "answer": "Higginson's Enchiridion 11 reframes loss as return: what was held \"as something not your own; as do travellers at an inn\" has been given back to the one who gave it. The new wording withholds assent from the impression that something of mine has been taken from me."
       },
       {
         "question": "10. Which discipline is most fundamental and why?",
-        "answer": "The discipline of assent (prosochē) — because it governs the other two. You cannot redirect desire without accurate assent to what you are desiring; you cannot identify appropriate action without accurate assent to the situation."
+        "answer": "The discipline of assent, practised through prosochē, because it governs the other two. You cannot redirect desire without accurate assent to what you are desiring; you cannot identify appropriate action without accurate assent to the situation."
       }
     ],
     "practiceAssignment": {
