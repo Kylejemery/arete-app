@@ -1351,7 +1351,7 @@ export const PHIL_705_SESSIONS_SOURCE: Phil705Session[] = [
     keyConcepts: 'Simple vs. complex axiōmata; negation; conjunction; disjunction; the conditional (sunēmmenon)',
     preSeminarBriefing: {
       problem:
-        'We have established that the axioma — the proposition — is the basic unit of Stoic logic. Now we need to know the full taxonomy: what kinds of propositions are there, and how do they combine? This session is the propositional logic session — the point where the Stoic system most clearly anticipates modern formal logic. Chrysippus built a complete propositional calculus 300 years before Frege, and what you learn in this session is that calculus.',
+        'We have established that the axioma — the proposition — is the basic unit of Stoic logic. Now we need to know the full taxonomy: what kinds of propositions are there, and how do they combine? This session is the propositional logic session — the point where the Stoic system most clearly anticipates modern formal logic. Chrysippus built a calculus of propositions more than two thousand years before Frege, and what you learn in this session is that calculus.',
       whyItMatters:
         'The argument forms of Sessions 10–11 (the five indemonstrables) are built entirely from the proposition types introduced here. You cannot understand Stoic valid argument without understanding conjunctions, disjunctions, and conditionals. This session gives you the vocabulary.',
       whatToWatchFor:
@@ -3691,11 +3691,11 @@ export const PHIL_705_SESSIONS_SOURCE: Phil705Session[] = [
         "9. Oikeiōsis — natural affiliation; the original orientation toward one's own constitution",
         "From Block D (Sessions 9–10):",
         "10. Conflict criterion — Chrysippus's test for a genuine conditional",
-        "11. Sunkatēramena — co-fated events; Chrysippus's response to the lazy argument",
-        "12. Master Argument — Diodorus's proof that only the actual is possible",
+        "11. Confatalia (co-fated events), Cicero's word for Chrysippus's reply to the lazy argument",
+        "12. Master Argument: Diodorus's argument that nothing is possible which neither is true nor will be true",
         "From Block E (Sessions 11–13):",
         "13. Anapodeiktoi — the five indemonstrables; basic valid argument forms",
-        "14. Third Thema — the substitution rule enabling argument analysis",
+        "14. Third thema: the rule that joins arguments together, so that what yields a premise can stand in for it",
         "15. Pseudomenos — the Liar Paradox",
         "From Block F (Sessions 14–15):",
         "16. Epistēmē — secure, systematic, immune knowledge",
@@ -3793,7 +3793,7 @@ export const PHIL_705_SESSIONS_SOURCE: Phil705Session[] = [
         "Block F — Epistemology and the examined life: knowledge, opinion, Seminar II",
         "Block G — The ethics completed: fate, passions as false judgments, value theory",
         "Block H — Ancient and modern: Frege, Chrysippus, the Final Examination",
-        "'Philosophy promises above all: common sense, humanity, and fellowship.' — Seneca, Letters 5.4"
+        "'The first thing which philosophy undertakes to give is fellow-feeling with all men; in other words, sympathy and sociability.' Seneca, Letter 5 (Gummere)"
       ]
     },
     {
@@ -3832,7 +3832,7 @@ export const PHIL_705_COURSE = {
   track: 'Logic',
   year: 2,
   description:
-    'The propositional logic system Chrysippus built 300 years before Frege. Twenty sessions from the lekton through the five indemonstrables to the Liar Paradox — and back to the examined life.',
+    'The propositional logic Chrysippus built more than two thousand years before Frege. Twenty sessions from the lekton through the five indemonstrables to the Liar Paradox, and back to the examined life.',
   sessions: PHIL_705_SESSIONS,
   agent: 'socratic-proctor',
   prerequisite: 'phil-701',
