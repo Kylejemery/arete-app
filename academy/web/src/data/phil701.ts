@@ -180,6 +180,11 @@ const PHIL_701_SESSIONS_SOURCE: Phil701Session[] = [
         "title": "Exercise 2.4 — Written Argument",
         "body": "Defend or attack the following claim in 150–200 words: 'The Stoic who says health is indifferent is engaged in self-deception — everyone, including the Stoic Sage, would rather be healthy than ill.'",
         "answer": "Strong defense: The Stoic does not deny that health is preferable to illness — that is precisely what 'preferred indifferent' means. The Stoic would rather be healthy. The claim is that this preference does not constitute a judgment that health is good in the moral sense, or that illness constitutes a genuine harm to one's flourishing as a rational agent. The Sage prefers health the way she prefers the right tool for a job — it makes the work easier, but the work's quality depends on the craftsperson's skill, not the tool's quality. Strong attack: The preference for health is so deep and universal that calling it 'indifferent' seems to evacuate the word of meaning. If the Sage prefers health, seeks health, mourns the loss of health — in what meaningful sense is it indifferent? The Stoic may be drawing a distinction (between genuine goodness and mere preferability) that does real philosophical work, but ordinary language resists it strongly."
+      },
+      {
+        "title": "Exercise 2.5 — Cicero's Objection",
+        "body": "In De Finibus IV Cicero asks how the same person can say that the honourable is the only good and also that our desire for what suits human life comes from nature. Using the archer image from Book III and Epictetus's ball game (Discourses 2.5), write a reply of 150 to 200 words on the Stoics' behalf, then name the one point where you think Cicero's objection still bites.",
+        "answer": "A good reply separates two questions. What to aim at in a given action is settled by value: the preferred indifferents (health, the patient's recovery, the ball well caught) give real reasons, and the archer must do everything to hit the mark. What a life's worth consists in is settled by goodness: only the quality of the aiming, the skill and consistency of the choosing, counts, just as the player cares about throwing and catching well rather than about the ball. On this reading nature supplies the material and the starting points, and reason, once discovered, becomes dearer than the starting points (De Finibus III). Where the objection still bites: if preferred things give genuine reasons to act, it is hard to say why securing them adds nothing at all to how well a life goes; Zeller thought the Stoics had here overstrained a point. Credit any answer that keeps the two scales distinct and names a real remaining difficulty."
       }
     ],
     "quiz": [
@@ -223,7 +228,7 @@ const PHIL_701_SESSIONS_SOURCE: Phil701Session[] = [
       },
       {
         "question": "9. How does a Stoic decide between two preferred indifferents in conflict?",
-        "answer": "The one consistent with virtue is always chosen. Preferred indifferents lose their selective value when acquiring them requires moral compromise."
+        "answer": "By weighing their value in the circumstances. Preferred things carry selective value, more or less of it, so wisdom selects the one that better accords with nature in this situation (Epictetus's foot that must sometimes step into the mud). Neither is good, so the choice is made with care but without staking happiness on the outcome, and never at the cost of virtue."
       },
       {
         "question": "10. Is happiness all-or-nothing for the Stoics, or does it admit of degrees?",
