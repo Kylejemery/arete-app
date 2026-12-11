@@ -1137,4 +1137,333 @@ export const PHIL704_DEEPENED: Record<number, DeepenedSession> = {
     "model": "claude",
     "generatedAt": "2026-12-11T16:22:38.024Z"
   },
+  7: {
+    "briefing": "The last session read an essay about time written for a busy official. This one reads an essay about steadiness written for an anxious friend. Annaeus Serenus was a younger man in Seneca's circle, sympathetic to Stoicism, honest about himself, and stuck. The essay that Stewart's translation calls On Peace of Mind opens with something almost unique in ancient philosophy: the student's own case history, in his own voice, followed by the teacher's diagnosis and a long, practical prescription. Serenus asks for no theory. He says, \"I will tell you what befalls me, you must find out the name of the disease.\"\n\nWhat befalls him is not a crisis. He is \"neither ill nor well.\" He likes his plain table and plain clothes until he visits a rich house, and then, as he admits, \"When I return from seeing it I am a sadder, though not a worse man.\" His principles hold and his mood does not: \"None of these things alter my principles, yet all of them disturb me.\" He decides to enter public life, is rebuffed, and retreats to his books; he decides to write plainly, and catches himself reaching for grandeur. His own image for the condition gives the session its title: \"I am not suffering from a storm, but from sea-sickness.\"\n\nSeneca's reply has three movements, and it helps to see them before you read. First he names the condition and the goal: the Greek word is euthymia, Seneca's Latin is tranquillitas, and Stewart renders it peace of mind. Then he traces the restlessness to its root, a mind that cannot bear its own company, which is why travel and novelty never cure it. Then he prescribes, and the prescription is the most practical in all his writing: how much public life to attempt and how to retreat from it, how much property to keep, which friends to choose, how to hold everything as a loan, how to expect reversals, and how to rest.\n\nRead with three questions in hand. Is Serenus's instability a sign that he is failing at philosophy, or a normal stage of making progress in it? When Seneca tells a man under a dangerous emperor to \"retire slowly, at a foot's pace,\" is that courage or prudence, and can you tell the difference from outside? And when a Stoic prescribes holidays, walks, laughter and even wine, has he abandoned the school's rigor, or shown what it was for?\n\nBefore the seminar, keep one small record for two or three days. Each evening, note one moment when your principles held but your mood moved: a visit, a message, a comparison, a slight. Write down only what happened and what you felt, without judging it. Serenus's confession works because he describes before he condemns, and the exercise asks you to do the same. Bring the list. It is the raw material for the prescription.",
+    "parts": [
+      {
+        "title": "Serenus's Case History",
+        "content": [
+          "Most philosophical dialogues give the student lines that exist to be refuted. Serenus is given a whole opening chapter, and nothing in it is refuted, because nothing in it is an argument. It is an observation of himself, made with unusual care. \"I will tell you what befalls me, you must find out the name of the disease.\" The division of labor is exact. The patient reports symptoms; the physician names and treats. That is the model on which the Stoics understood their whole enterprise, and E. Vernon Arnold notes how seriously they took it: \"Chrysippus spent much time in comparing diseases of the soul to those of the body.\" Seneca, here, is the physician at the bedside.",
+          "The symptoms are worth listing, because each is a small, familiar betrayal. Serenus loves simplicity in food, dress and household. Then he walks through a rich man's house, with its polished floors, crowds of slaves and gleaming plate, and the sight works on him. He says he resists it in principle: \"I can lift up my heart against it more easily than my eyes. When I return from seeing it I am a sadder, though not a worse man.\" The distinction is precise. His judgments are intact. What has changed is his comfort with his own life. He has not been corrupted; he has been unsettled, and the unsettling repeats with every visit.",
+          "The same pattern runs through his public ambitions and his writing. He resolves to follow the masters of the school into public affairs, then notices with some irony that Zeno, Cleanthes and Chrysippus were teachers \"all of whom bid one take part in public affairs, though none of them ever did so himself.\" One rebuff, one waste of time on someone else's business, and he goes home to his books. He resolves to write plainly, and then a great subject carries his style upward. His summary is the sentence every honest student will recognize: \"None of these things alter my principles, yet all of them disturb me.\"",
+          "Seneca's own letters show he knew this from the inside. In the seventh letter he admits, of going out among crowds, \"I never bring back home the same character that I took abroad with me.\" What Serenus describes is not a peculiar weakness but the condition of anyone whose convictions are newer than their habits. Serenus himself sees the difficulty of seeing it. \"Who dares to tell himself the truth?\" he asks; we flatter ourselves more than anyone else flatters us. And then he gives the image that governs the essay: \"I am not suffering from a storm, but from sea-sickness.\" Nothing is wrong enough to rouse an emergency. The pitching is small and endless, and it makes a man useless on a calm sea. He asks only to be helped as one might \"help one who is in distress within sight of land.\"",
+          "Notice what kind of patient this is, four courses into this curriculum. Serenus is not tempted toward grand vice. He is not even backsliding. His trouble is oscillation: resolve, then deflation; plainness, then envy; engagement, then retreat. For a student of Stoicism the oscillation can feel like proof that the training has failed. Seneca's reply begins by refusing that conclusion."
+        ]
+      },
+      {
+        "title": "Naming the Disease and the Goal",
+        "content": [
+          "Seneca's first move is reassurance, though not flattery. People in Serenus's condition, he says, \"are not unhealthy, but they are not accustomed to being healthy.\" The image is of a convalescent who keeps feeling for symptoms that are no longer there, and whose very vigilance prolongs his unease. The disease has passed; the habit of health has not yet formed. So the first prescription is almost the opposite of a rebuke: \"have confidence in yourself, and believe that you are proceeding on the right path.\" Instability in the middle of progress is not evidence that the path is wrong.",
+          "Then he names the goal. Democritus called it euthymia, a word for the soul's good spirits, and Seneca renders it into Latin as tranquillitas: \"I call it peace of mind.\" He is careful to say that the name matters less than the thing, and he defines the thing exactly. The inquiry is \"how the mind may always pursue a steady, unruffled course, may be pleased with itself, and look with pleasure upon its surroundings, and experience no interruption of this joy, but abide in a peaceful condition without being ever either elated or depressed.\" Read the definition slowly. It does not ask for flatness or the absence of feeling. It asks for a course, a direction held, and it includes pleasure in oneself and in one's surroundings. What it excludes is the up and down, the level that rises and falls with every delivery from outside.",
+          "Arnold places this definition inside the Stoic physics of the soul. The healthy mind, on the school's account, is a matter of tone. \"From the standpoint of physics the right condition is a proper strain or tension, as opposed to slackness or unsteadiness,\" he writes, and he adds that \"in a quiet mood the Stoic may describe it as a restful and calm condition.\" The two descriptions are one state seen from two sides. Serenus's seasickness is precisely unsteadiness of tension. His mind is not too tight or too loose; it keeps changing its pitch.",
+          "Seneca then traces the forms the condition takes, and they reach far beyond Serenus. Some people are tormented by \"that tossing to and fro of a mind which can nowhere find rest,\" hopes that are never settled, desires that are never chosen between. Some fail and then resent others' success. The essay's word for the general state is self-dissatisfaction: the passions have the effect of \"making people dissatisfied with themselves.\" The restless person turns, like Homer's Achilles shifting from side to side in bed, \"using changes as though they were remedies.\" Each change brings a moment of relief, which is why each change is mistaken for a cure.",
+          "The great false cure is travel. People set out for the coast, then for the interior, then home again: \"Thus one journey succeeds another, and one sight is changed for another.\" But the traveler cannot outrun the traveler. \"He follows himself and weighs himself down by his own most burdensome companionship,\" and the lesson Seneca draws is the hinge of the essay: \"what we suffer from is not the fault of the places but of ourselves.\" Years later, in the twenty-eighth letter, he says it to Lucilius in a single line, \"You need a change of soul rather than a change of climate,\" and he gives Socrates the sharpest form of it: \"Why do you wonder that globe-trotting does not help you, seeing that you always take yourself with you?\"",
+          "So the diagnosis is not a list of external troubles but a single internal one. The mind cannot bear its own company, and so it keeps arranging new company, new scenes and new projects. Every remedy that follows in the essay aims at the same point: to make the mind a place where it can stay."
+        ]
+      },
+      {
+        "title": "Athenodorus and the Retreat by Degrees",
+        "content": [
+          "The first prescription concerns work, because Serenus's oscillation began there. Seneca opens by quoting another Stoic, Athenodorus, who had faced the question of public life before him. Arnold identifies him as a teacher of Octavius, the future Augustus, a man who \"had the credit of exercising a restraining influence on his patron\" and who seems to have \"written chiefly on popular moral subjects.\" His advice was that the best remedy for restlessness is to be occupied in useful affairs, and that when public life becomes too dangerous or corrupt, a man may withdraw to private study and still serve. Of such a man he said, \"such a man does service to the public though in a private station.\"",
+          "Seneca agrees with the principle and corrects the pace. \"Athenodorus seems to have yielded too completely to the times, to have fled too soon.\" His own counsel is a slow, staged withdrawal: \"one ought to retire slowly, at a foot's pace, without losing one's ensigns or one's honour as a soldier.\" The military image matters. A soldier who cannot hold the front line does not desert; he takes the post that is still open. Seneca lays out the stations in descending order. If you cannot be a magistrate, be an advocate; if you cannot speak in the forum, help privately, at dinners and among friends; and if even the rights of a citizen are lost, there is still a lower and wider rank: \"Suppose that he has lost the status of a citizen; then let him exercise that of a man.\"",
+          "That last step reaches into Stoic political theory. Above the city of one's birth stands the city of the world, and a person barred from the first remains a citizen of the second. Eduard Zeller, collecting the Stoic texts on public life, sets Athenodorus beside Seneca's later teaching that we belong to two commonwealths, one great and shared by gods and men, the other assigned by birth, and he remarks of it: \"Does it not seem like reading Augustin's De Civitate Dei?\" For the practical purpose of the essay the theory yields a simple rule. There is always a post. \"The services of a good citizen are never thrown away,\" and the wise course is \"to mingle leisure with business,\" never to choose one absolutely.",
+          "Seneca's example is Socrates under the Thirty Tyrants at Athens. The city was ruled by murderers, the senate was terrified, and Socrates went about the streets as before, consoling the despairing and rebuking the rich. He was, Seneca says, admirable \"because he walked a free man in the midst of thirty masters.\" The lesson is double. Even a corrupt state leaves room for a good man to act. And prudence is not the same as hiding: \"to keep oneself safe does not mean to bury oneself.\" The person who withdraws completely commits what Seneca calls the worst error of all: \"the worst evil of all is to leave the ranks of the living before one dies.\"",
+          "Before any undertaking, then, Seneca asks for three examinations: of oneself, of the business proposed, and of the people for whom or with whom it is done. Know your strength, because \"the bearer ought always to be more powerful than his load.\" Choose tasks that can be finished, rather than ones that breed further tasks without end. And do not force a nature into work it cannot do: \"it is vain to struggle against Nature.\" Serenus's swings between ambition and retreat were partly the result of choosing loads he had not measured.",
+          "It is impossible to read this section without thinking of its author. Seneca wrote it while serving at the court of Nero, and its advice about retreating by degrees, keeping one's honor while giving up the front line, reads like a man thinking through his own position. You need not decide here whether he followed it. But the seminar should ask whether the doctrine of graded service is a principled account of usefulness, or a theory a courtier would find convenient. Both readings have defenders, and the text supports a serious discussion of each."
+        ]
+      },
+      {
+        "title": "Lightening the Load",
+        "content": [
+          "The second group of prescriptions concerns what we carry: friends, property, possessions, and expectations. On friends Seneca is practical rather than idealistic. Choose those whose company steadies you, a friend \"whose knowledge of your actions you fear less than your own conscience,\" because the opposite also holds: \"for vices are contagious.\" Perfect friends are not available, so lower the standard sensibly: \"in the place of the best possible man take him who is least bad.\" But one class should be avoided above all: \"avoid dismal men who grumble at whatever happens.\" A chronic complainer does more damage to peace of mind than an open enemy, because his mood seeps in under the guard of friendship.",
+          "Property he calls \"that most fertile source of human sorrows.\" His examples are pointed. Diogenes the Cynic, when his only slave ran away, refused to chase him, and in stripping himself of everything he \"made it impossible that anything should be taken from him.\" Seneca does not ask Serenus to become Diogenes. He asks for a measure: \"the best amount of property to have is that which is enough to keep us from poverty, and which yet is not far removed from it.\" The reasoning is about exposure. Every possession beyond need is another place where fortune can strike, so \"we must draw our affairs into a small compass, to make the darts of Fortune of no avail.\"",
+          "The same measure applies even to books, the most respectable of luxuries. Seneca's attack on the great library at Alexandria has annoyed readers for centuries, and it is easy to dismiss. But his point is about use, not learning. A shelf of unread volumes is a display, not a study, and \"A student is overwhelmed by such a mass, not instructed, and it is much better to devote yourself to a few writers than to skim through many.\" When an imagined critic protests that books are a nobler extravagance than bronze vases, Seneca answers with a rule that covers all the rest: \"everything that is carried to excess is wrong.\"",
+          "For burdens that cannot be put down, Seneca prescribes adaptation. Prisoners in fetters suffer at first, but \"necessity teaches them to bear them bravely, and habit to bear them easily.\" Then comes one of the most striking passages in his writing. \"We are all chained to Fortune: some men's chain is loose and made of gold, that of others is tight and of meaner metal.\" The magistrate is bound by office, the rich man by his wealth, the exile by his place of banishment. The conclusion is not despair but practical acceptance: \"All life is slavery: let each man therefore reconcile himself to his lot, complain of it as little as possible, and lay hold of whatever good lies within his reach.\" And there is always some good within reach: \"No condition can be so wretched that an impartial mind can find no compensations in it.\"",
+          "The deepest lightening concerns ownership itself. The wise man, Seneca says, regards everything he has, even his body and his very self, as held on loan: \"he lives as though he had borrowed them, and is ready to return them cheerfully whenever they are claimed.\" This is not indifference. Because \"he knows that he is not his own,\" he manages what he holds with the care of a trustee, and when it is recalled he can say, in the words Seneca gives him, \"Take back my spirit, which is better than when you gave it me.\" The loan does not make the goods worthless; it makes their loss bearable. And Seneca ties it to the old Stoic theme of death: \"a man cannot live well if he knows not how to die well.\"",
+          "The last item in this group is expectation, and here the essay gathers up a practice that runs through the whole curriculum, the rehearsal of misfortune. By looking forward to every evil as possible, the prepared mind \"takes the sting out of all evils.\" Seneca quotes a line of the playwright Publilius: \"What one hath suffered may befall us all.\" His Roman examples, the fall of Sejanus, kings led in chains, make the line concrete. \"Know then that every station of life is transitory, and that what has ever happened to anybody may happen to you also.\" The point is timing: \"It is too late to school the mind to endurance of peril after peril has come.\"",
+          "From this follows a precise doctrine about plans. Seneca does not tell the wise man to expect only success, or to expect nothing. He tells him to add a reserve clause to every intention: I will sail, unless something prevents me. Then whatever happens, nothing comes as a total surprise. The Stoics, he explains, do not claim the wise man is exempt from accidents: \"we do not make him exempt from the chances of human life, but from its mistakes,\" and his life does not run \"as he wished it would, but as he thought it would.\" Later Stoics would call this acting with reservation. Here it is offered simply as a way to sleep at night."
+        ]
+      },
+      {
+        "title": "Rhythm, Rest, and the Unremitting Watch",
+        "content": [
+          "Before the essay turns to rest, it diagnoses the opposite of rest that looks like work. Seneca describes the men who run about Rome all morning, calling on people who will not see them and attending the funerals of strangers, returning home exhausted without knowing why they went out. It is \"a state of restless indolence,\" and its root is the same one the essay found in travel. After knocking at a dozen doors, such a man \"finds that the most difficult person of all to find at home is himself.\" Democritus' rule applies: \"he who would live at peace must not do much business either public or private,\" meaning business that is unnecessary, not duty.",
+          "The cure is to make the mind a home. \"Let it confide in itself, rejoice in itself, admire its own works,\" Seneca writes, and he gives examples of minds that had done so. When Zeno heard that a shipwreck had taken all his property, he said, \"Fortune bids me follow philosophy in lighter marching order.\" Julius Kanus, sentenced to death by Caligula, replied, \"I thank you, most excellent prince,\" spent his last ten days calmly, and on the way to execution told his grieving friends: \"you are enquiring whether our souls are immortal, but I shall presently know.\" Seneca's comment, \"Here was peace in the very midst of the storm,\" completes the essay's governing image. Kanus \"did not merely continue to learn until he died, but learned something even from death itself.\"",
+          "Then the essay turns, unexpectedly, to the moods we bring to other people's folly. When the vices of the world press on us, Seneca says, we should take Democritus as our model rather than Heraclitus: the one laughed at human affairs, the other wept. \"It better becomes a man to scoff at life than to lament over it,\" because laughter leaves hope of improvement and tears do not. He adds a sharp observation about public grief, which has become a performance of its own: \"even grief, the simplest of all emotions, begins to be counterfeited.\" The person who performs feelings cannot rest, and Seneca extends the point to all concealment: \"life is neither happy nor safe when one always has to wear a mask.\" Better, he says, \"to be scorned for one's simplicity than to bear the burden of unceasing hypocrisy,\" though \"there is a great difference between living simply and living slovenly.\"",
+          "Now the prescription for rhythm. Solitude and society each correct the other's excess: \"solitude will cure us when we are sick of crowds, and crowds will cure us when we are sick of solitude.\" Work and rest must alternate in the same way. Socrates played with children, Cato relaxed with wine, Scipio danced. \"Men's minds ought to have relaxation: they rise up better and more vigorous after rest,\" because \"continuous toil produces a sort of numbness and sluggishness.\" Seneca draws the boundary with care: \"There is a great difference between slackening your hold of a thing and letting it go.\" Rest is not abandonment of the work. It is part of the work.",
+          "This was not the only Stoic view. Arnold notes that the Roman Stoic Musonius held that to relax the mind was almost to lose it, a sterner position than Seneca's. Seneca's answer is physiological: \"We must humour our minds and grant them rest from time to time, which acts upon them like food, and restores their strength.\" He goes further than any reader of the Stoic caricature expects. Walks in the open air, travel for refreshment, good company, and even wine have their place: \"at times we ought to drink even to intoxication, not so as to drown, but merely to dip ourselves in wine.\" The license is bounded at once: \"Yet moderation is wholesome both in freedom and in wine.\" And he gives inspiration its due, quoting the saying he attributes to Aristotle that \"no great genius has ever been without a touch of insanity.\"",
+          "The essay ends not with a promise but a warning. Seneca has listed what preserves peace of mind, what restores it, and what undermines it, and he tells Serenus that none of it will last on its own momentum. None of these remedies is strong enough \"unless we watch over our vacillating mind with intense and unremitting care.\" The last word is vigilance, not arrival. Peace of mind is not a possession Serenus will acquire and keep. It is a course that must be steered, every day, in the same waters that made him sick.",
+          "That ending sets up the next session. Late in the essay Seneca touches the hardest case for any account of tranquility: good people who meet terrible ends, Socrates in prison, Cato on his sword. He answers briefly here. In On Providence he answers at length, taking up the question that Serenus's small seasickness only hints at: if the world is governed by reason, why do good people suffer at all?"
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Seneca, On Peace of Mind (tr. Aubrey Stewart)",
+        "author": "Seneca",
+        "work": "On Peace of Mind",
+        "chunk": "d12ac1fd-8ab8-4952-884e-43dd6269f1ce"
+      },
+      {
+        "label": "Seneca, On Peace of Mind (tr. Aubrey Stewart)",
+        "author": "Seneca",
+        "work": "On Peace of Mind",
+        "chunk": "cad67478-c438-49f3-b09b-df1a8a87293d"
+      },
+      {
+        "label": "Seneca, On Peace of Mind (tr. Aubrey Stewart)",
+        "author": "Seneca",
+        "work": "On Peace of Mind",
+        "chunk": "9ebef2c0-dcaf-49cc-87c2-a8e83de52c6f"
+      },
+      {
+        "label": "Seneca, On Peace of Mind (tr. Aubrey Stewart)",
+        "author": "Seneca",
+        "work": "On Peace of Mind",
+        "chunk": "86264c51-7be5-4f1f-9a3d-281e2369fb2d"
+      },
+      {
+        "label": "Seneca, On Peace of Mind (tr. Aubrey Stewart)",
+        "author": "Seneca",
+        "work": "On Peace of Mind",
+        "chunk": "6beedcab-86df-4225-80ba-922cfcdaf250"
+      },
+      {
+        "label": "Seneca, On Peace of Mind (tr. Aubrey Stewart)",
+        "author": "Seneca",
+        "work": "On Peace of Mind",
+        "chunk": "771da847-575a-402a-9a9f-9fd6cd8a9947"
+      },
+      {
+        "label": "E. Vernon Arnold, Roman Stoicism",
+        "author": "E. Vernon Arnold",
+        "work": "Roman Stoicism",
+        "chunk": "495ac28a-dea6-455e-82b3-4db5085fac49"
+      },
+      {
+        "label": "Seneca, On Peace of Mind (tr. Aubrey Stewart)",
+        "author": "Seneca",
+        "work": "On Peace of Mind",
+        "chunk": "6afe5c09-0264-4eb0-8444-48bde26e3a67"
+      },
+      {
+        "label": "Seneca, Letters 6–7 (tr. Richard Mott Gummere)",
+        "author": "Seneca",
+        "work": "Letters",
+        "chunk": "5a0672c1-3ff7-408d-9d9d-61309e1c0c5a"
+      },
+      {
+        "label": "Seneca, On Peace of Mind (tr. Aubrey Stewart)",
+        "author": "Seneca",
+        "work": "On Peace of Mind",
+        "chunk": "c2d8f56b-6ae2-44db-bd9b-cbdcd4560b2c"
+      },
+      {
+        "label": "E. Vernon Arnold, Roman Stoicism",
+        "author": "E. Vernon Arnold",
+        "work": "Roman Stoicism",
+        "chunk": "d860cd67-3ce4-4fee-a3d9-ba0dab42bfc0"
+      },
+      {
+        "label": "Seneca, On Peace of Mind (tr. Aubrey Stewart)",
+        "author": "Seneca",
+        "work": "On Peace of Mind",
+        "chunk": "2d6acaf2-7d8a-402b-b7e4-f9765f709b57"
+      },
+      {
+        "label": "Seneca, On Peace of Mind (tr. Aubrey Stewart)",
+        "author": "Seneca",
+        "work": "On Peace of Mind",
+        "chunk": "9058bb2d-cde2-43dc-af5f-108bd32a2e18"
+      },
+      {
+        "label": "Seneca, Letters 27–28 (tr. Richard Mott Gummere)",
+        "author": "Seneca",
+        "work": "Letters",
+        "chunk": "0afb53cd-176c-4b9e-91a2-77e0838d5212"
+      },
+      {
+        "label": "E. Vernon Arnold, Roman Stoicism",
+        "author": "E. Vernon Arnold",
+        "work": "Roman Stoicism",
+        "chunk": "df56422b-af01-4962-9d74-50ff04b43953"
+      },
+      {
+        "label": "Seneca, On Peace of Mind (tr. Aubrey Stewart)",
+        "author": "Seneca",
+        "work": "On Peace of Mind",
+        "chunk": "dc1ecbdf-2d0e-40fa-88b8-16b41fad788e"
+      },
+      {
+        "label": "Seneca, On Peace of Mind (tr. Aubrey Stewart)",
+        "author": "Seneca",
+        "work": "On Peace of Mind",
+        "chunk": "d405188a-3f80-46bf-b329-bc1081c01c82"
+      },
+      {
+        "label": "Eduard Zeller, The Stoics, Epicureans and Sceptics",
+        "author": "Eduard Zeller",
+        "work": "The Stoics, Epicureans and Sceptics",
+        "chunk": "0845aa0f-d272-4f4b-ad65-bb6d50d5fcf0"
+      },
+      {
+        "label": "Seneca, On Peace of Mind (tr. Aubrey Stewart)",
+        "author": "Seneca",
+        "work": "On Peace of Mind",
+        "chunk": "6d8162ea-0902-4626-be44-f19dec1faa91"
+      },
+      {
+        "label": "Seneca, On Peace of Mind (tr. Aubrey Stewart)",
+        "author": "Seneca",
+        "work": "On Peace of Mind",
+        "chunk": "cd33a783-e309-4ce9-8777-9f7c63b97476"
+      },
+      {
+        "label": "Seneca, On Peace of Mind (tr. Aubrey Stewart)",
+        "author": "Seneca",
+        "work": "On Peace of Mind",
+        "chunk": "3c6d38bb-4b24-4526-84b4-da2a77b96633"
+      },
+      {
+        "label": "Seneca, On Peace of Mind (tr. Aubrey Stewart)",
+        "author": "Seneca",
+        "work": "On Peace of Mind",
+        "chunk": "97354b29-cd75-42aa-9397-3abaf146a399"
+      },
+      {
+        "label": "Seneca, On Peace of Mind (tr. Aubrey Stewart)",
+        "author": "Seneca",
+        "work": "On Peace of Mind",
+        "chunk": "129da947-0a0a-4437-98d5-cf71e7309c05"
+      },
+      {
+        "label": "Seneca, On Peace of Mind (tr. Aubrey Stewart)",
+        "author": "Seneca",
+        "work": "On Peace of Mind",
+        "chunk": "ab1a149d-2555-4ea9-9603-9fec78807711"
+      },
+      {
+        "label": "Seneca, On Peace of Mind (tr. Aubrey Stewart)",
+        "author": "Seneca",
+        "work": "On Peace of Mind",
+        "chunk": "e9cd1d6b-e6e0-48b7-92d2-5f37b4763d73"
+      },
+      {
+        "label": "Seneca, On Peace of Mind (tr. Aubrey Stewart)",
+        "author": "Seneca",
+        "work": "On Peace of Mind",
+        "chunk": "fd22a913-e80b-425a-bf4b-d8c8dc369ea2"
+      },
+      {
+        "label": "Seneca, On Peace of Mind (tr. Aubrey Stewart)",
+        "author": "Seneca",
+        "work": "On Peace of Mind",
+        "chunk": "af9a33d3-0030-457b-b271-04cdb80af2ba"
+      },
+      {
+        "label": "Seneca, On Peace of Mind (tr. Aubrey Stewart)",
+        "author": "Seneca",
+        "work": "On Peace of Mind",
+        "chunk": "13ab940f-373b-4851-a619-ef761f4b38e9"
+      },
+      {
+        "label": "Seneca, On Peace of Mind (tr. Aubrey Stewart)",
+        "author": "Seneca",
+        "work": "On Peace of Mind",
+        "chunk": "975308d3-50a0-4a6c-be02-039051b4d9c7"
+      },
+      {
+        "label": "Seneca, On Peace of Mind (tr. Aubrey Stewart)",
+        "author": "Seneca",
+        "work": "On Peace of Mind",
+        "chunk": "ccc775cd-c61f-4b20-a159-344964c6b46c"
+      },
+      {
+        "label": "Seneca, On Peace of Mind (tr. Aubrey Stewart)",
+        "author": "Seneca",
+        "work": "On Peace of Mind",
+        "chunk": "b84f0cd8-b05c-4138-b759-7957687bc869"
+      },
+      {
+        "label": "Seneca, On Peace of Mind (tr. Aubrey Stewart)",
+        "author": "Seneca",
+        "work": "On Peace of Mind",
+        "chunk": "bf9dcfe6-2797-41c7-ae13-cdb472f87c12"
+      },
+      {
+        "label": "Seneca, On Peace of Mind (tr. Aubrey Stewart)",
+        "author": "Seneca",
+        "work": "On Peace of Mind",
+        "chunk": "f8b0fce0-c17a-4212-b42f-70ab883003f8"
+      },
+      {
+        "label": "Seneca, On Peace of Mind (tr. Aubrey Stewart)",
+        "author": "Seneca",
+        "work": "On Peace of Mind",
+        "chunk": "a7d1f687-41aa-4aee-aec0-7cdb07e4c57a"
+      },
+      {
+        "label": "Seneca, On Peace of Mind (tr. Aubrey Stewart)",
+        "author": "Seneca",
+        "work": "On Peace of Mind",
+        "chunk": "244533fd-334f-49d2-82c3-50d2970bc660"
+      },
+      {
+        "label": "Seneca, On Peace of Mind (tr. Aubrey Stewart)",
+        "author": "Seneca",
+        "work": "On Peace of Mind",
+        "chunk": "3473e4f0-cd4d-44a9-9feb-09a8d38fe9e8"
+      },
+      {
+        "label": "Seneca, On Peace of Mind (tr. Aubrey Stewart)",
+        "author": "Seneca",
+        "work": "On Peace of Mind",
+        "chunk": "90cc942d-30df-4184-8208-b6af34ca650b"
+      },
+      {
+        "label": "Seneca, On Peace of Mind (tr. Aubrey Stewart)",
+        "author": "Seneca",
+        "work": "On Peace of Mind",
+        "chunk": "2c8b53cb-2636-4120-b3d3-2bf77f42b603"
+      },
+      {
+        "label": "Seneca, On Peace of Mind (tr. Aubrey Stewart)",
+        "author": "Seneca",
+        "work": "On Peace of Mind",
+        "chunk": "06ea29b8-5249-4595-a2f9-8ab354c4166b"
+      },
+      {
+        "label": "Seneca, On Peace of Mind (tr. Aubrey Stewart)",
+        "author": "Seneca",
+        "work": "On Peace of Mind",
+        "chunk": "82e61a94-3307-4cec-88a6-8f25c0f5213a"
+      },
+      {
+        "label": "Seneca, On Peace of Mind (tr. Aubrey Stewart)",
+        "author": "Seneca",
+        "work": "On Peace of Mind",
+        "chunk": "25d23b9f-f192-4a84-8b7d-2d099edee2e4"
+      },
+      {
+        "label": "Seneca, On Peace of Mind (tr. Aubrey Stewart)",
+        "author": "Seneca",
+        "work": "On Peace of Mind",
+        "chunk": "862d9ff6-ba9b-44c2-8924-e6a9144315d8"
+      },
+      {
+        "label": "Seneca, On Peace of Mind (tr. Aubrey Stewart)",
+        "author": "Seneca",
+        "work": "On Peace of Mind",
+        "chunk": "cfdcc05f-0815-4b8e-a5a2-dc56253d19ce"
+      },
+      {
+        "label": "Seneca, On Peace of Mind (tr. Aubrey Stewart)",
+        "author": "Seneca",
+        "work": "On Peace of Mind",
+        "chunk": "9aea77cd-68d3-496e-9b7e-b0dfab4c5f76"
+      }
+    ],
+    "model": "claude",
+    "generatedAt": "2026-12-11T16:28:14.588Z"
+  },
 };
