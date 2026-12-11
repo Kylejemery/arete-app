@@ -2671,8 +2671,8 @@ export const PHIL_705_SESSIONS_SOURCE: Phil705Session[] = [
   "id": 15,
   "title": "Seminar II: The Dichotomy of Control Revisited",
   "block": "Block F",
-  "primarySources": "Epictetus, Enchiridion 1–5; Discourses 1.1; L&S 41; L&S 53; Marcus Aurelius, Meditations 5.8, 6.32, 8.7",
-  "keyConcepts": "Seminar synthesis — epistemology meets ethics; the logical foundations of the dichotomy; knowledge, progress, and the examined life",
+  "primarySources": "Epictetus, Enchiridion 1, 2, 5 and 19, and Discourses 1.1, 1.17, 1.28, 2.26 and 4.1; Marcus Aurelius, Meditations 4.7, 5.1, 5.9, 8.7 and 8.47; Cicero, Academica I.40–42 and II.76–78, and Paradoxa Stoicorum 5; Diogenes Laërtius VII.46–48; Seneca, Letter 75; Zeller on Arcesilaus (the Long and Sedley passages are not in the course corpus and are not used here)",
+  "keyConcepts": "The division of things in our power and not in our power (Enchiridion 1); the right use of appearances (Discourses 1.1); assent free from outside compulsion (Discourses 1.17) yet bound by what plainly appears (1.28); opinions, not things, as the source of disturbance (Enchiridion 5); freedom as living as one wishes (Discourses 4.1) and the paradox that only the wise man is free; the three stages of instruction; the person making progress (prokoptōn)",
   "preSeminarBriefing": {
     "problem": "SEMINAR FORMAT: This is Seminar II — a full Socratic discussion with no lecture. The Proctor will open with a question. Come with a position defended and objections ready. The seminar ends when you have worked through the central problem to your satisfaction.\n\nTHE SYNTHESIS PROBLEM: We began this course in Sessions 2–3 with lekta — the logical structure of language. We moved through impressions, cognitive grasp, assent, impulse, propositions, connectives, indemonstrables, analysis, the Liar, and finally, last session, the epistemology of knowledge and opinion. All of it now converges.\n\nThe dichotomy of control — Epictetus's opening claim in the Enchiridion — is not a self-help principle. It is a logical consequence of everything we have studied:\n\n(1) Assent is up to us. [From Session 6 — the mechanism of rational agency]\n\n(2) Knowledge requires assent to cognitive impressions only. [From Session 14 — epistēmē]\n\n(3) Passions arise from assent to evaluative propositions. [From Session 7 — hormē and pathos]\n\n(4) Therefore: what is up to us (assent) is also what determines whether we have knowledge or opinion, virtue or passion.\n\nThe dichotomy of control is the intersection of epistemology, logic, and ethics — all three parts of Stoic philosophy converging on a single point.\n\nTHE DEEPER QUESTION: But is it fully coherent? The Stoics say only the Sage has epistēmē. The Sage's assent is infallible. But assent is up to us — we could always assent otherwise. Can infallible assent be something we choose? Or does the Sage's epistēmē make their assent in some sense necessary, not free?",
     "whyItMatters": "",
@@ -2724,133 +2724,133 @@ export const PHIL_705_SESSIONS_SOURCE: Phil705Session[] = [
     }
   ],
   "seminarPrompts": [
-    "PROMPT 1 — The Logical Foundation We showed that the first paragraph of the Enchiridion is a chain of first indemonstrables. Does reducing the dichotomy to formal logic strengthen or weaken it? If the dichotomy is logically necessary — a consequence of definitions — is it a discovery about the world or a logical tautology? What follows if it is 'merely' analytic?",
-    "PROMPT 2 — Epistemology and the Examined Life The Stoic response to Academic skepticism is not just theoretical — it is a defense of the possibility of the examined life. If no criterion of truth exists, is the examined life possible? Or can one live well on the basis of katalepsis — individual cognitive grasps — without ever achieving systematic epistēmē? Is progress without perfection enough?",
-    "PROMPT 3 — The Freedom of the Sage The Sage's assent is immune to revision. The prokopton's assent is revisable. Is the Sage more free or less free than the prokopton? Does freedom require the capacity to choose badly — and if so, does the Sage lose freedom when they achieve wisdom? Or is there a better account of freedom that avoids this conclusion?",
-    "PROMPT 4 — Marcus Aurelius as Prokopton Marcus Aurelius is perhaps the most documented prokopton in history — a man who understood Stoic theory deeply but struggled to live it consistently. The Meditations record his daily effort to close the gap between theory and practice. Does the gap between knowing and living ever close? Is the prokopton's condition permanent — or is Sagehood genuinely achievable, and if so, what would it feel like from the inside?"
+    "Prompt 1: The logical foundation. Epictetus states the division in Enchiridion 1; he does not argue for it. Try to reconstruct the argument behind it in the forms studied in Sessions 11 and 12. Which steps fit the first indemonstrable, which need recasting, and which premise carries the weight? Does putting the dichotomy in logical form strengthen it, or only show where it is weakest?",
+    "Prompt 2: Assent and the examined life. Discourses 1.17 says no one can compel you to receive what is false; Discourses 1.28 says you cannot persuade yourself that it is night. Is assent free in a sense that can support the dichotomy? If Arcesilas is right that a wise person forms no opinions and acts on probability, can the dichotomy survive without the Stoic theory of knowledge?",
+    "Prompt 3: The freedom of the Sage. Epictetus defines the free man as one who lives as he wishes, subject to no compulsion, hindrance or force, and concludes that none of the bad is free. Cicero makes it a paradox: only the wise man is free. The Sage cannot be argued out of what he knows. Is the Sage more free or less free than the person making progress, and is this freedom or only correctness under another name?",
+    "Prompt 4: Marcus in the gap. The Meditations show a man who knows the theory and keeps returning to it: rising unwillingly, failing, going back. What is the gap between knowing and living made of? Is it a lack of knowledge, in the sense of Session 14, or something closer to weakness of will, which the Stoics mostly denied? Use the passages in Seminar Background IV."
   ],
   "exercises": [
     {
-      "title": "Exercise 15.1 — Pre-Seminar Position Statement",
-      "body": "Choose one of the four Seminar Prompts above. Write a 200-word opening statement defending a clear position. Your statement should: (1) state your thesis in one sentence; (2) give the strongest argument for it; (3) anticipate and address the most powerful objection. Submit this to the Proctor to begin the seminar.",
-      "answer": "[Open response. Graded on clarity of thesis, quality of argument, and genuine engagement with the objection. No single correct position. The Proctor will probe whichever position the student defends.]"
+      "title": "Exercise 15.1: Pre-Seminar Position Statement",
+      "body": "Choose one of the four seminar prompts. Write a 200-word opening statement defending a clear position. Your statement should (1) state your thesis in one sentence; (2) name the passage from the seminar background that best supports it; (3) state and answer the strongest objection.",
+      "answer": "[Open response. Graded on clarity of thesis, use of a passage from the background, and real engagement with the objection. There is no single correct position. The Proctor will press whichever position you defend.]"
     },
     {
-      "title": "Exercise 15.2 — Formal Reconstruction",
-      "body": "Reconstruct Epictetus's full argument in the opening of the Enchiridion as a chain of indemonstrables. Use the premises from Seminar Background I and add any needed bridge premises. Label each step with the indemonstrable used. How many steps does the full chain require?",
-      "answer": "Full chain (one correct reconstruction):\n\nStep 1 — 1st indemonstrable: If assent is up to us AND judgments are acts of assent, then judgments are up to us. Assent is up to us (S6); judgments are acts of assent (S4–6). Therefore: our judgments are up to us.\n\nStep 2 — 1st indemonstrable: If judgments are up to us AND impulses arise from judgments, then impulses are (indirectly) up to us. Impulses arise from assents (S7). Therefore: our impulses are up to us.\n\nStep 3 — 1st indemonstrable: If impulses are up to us AND desires/aversions are species of impulse, then desires/aversions are up to us. Desires = positive impulse; aversions = negative impulse (aphormē) (S7). Therefore: our desires and aversions are up to us.\n\nStep 4 — 2nd indemonstrable (contrapositive): If something is not our own action, it is not up to us. Body, property, reputation are not our own actions. Therefore: body, property, reputation are not up to us.\n\nFour steps, using the 1st and 2nd indemonstrables. The entire dichotomy is a four-step formal argument."
+      "title": "Exercise 15.2: Reconstructing the Division",
+      "body": "Enchiridion 1 begins: \"Of things some are in our power, and others are not.\"\na) Does Epictetus argue for this division in the chapter, or state it?\nb) Using the reconstruction in Seminar Background I, say which steps have the form of the first indemonstrable and which do not as written.\nc) Which premise carries the weight of the whole argument, and where in the course corpus is it attested?",
+      "answer": "a) He states it. The chapter lists what is in our power and what is not, contrasts the two in kind, makes a promise and sets an exercise; it gives no argument for the division itself. An earlier version of this course called it a chain of first indemonstrables, which it is not.\n\nb) In the course's reconstruction, steps (4) to (6) have the first indemonstrable's form: if impulse, desire and aversion follow from assent, they are in our power; they do follow from assent; so they are in our power. Steps (1) to (3) join a general premise to a particular case, which is a categorical inference; they fit the first indemonstrable only once (1) is recast as a conditional about opinion in particular.\n\nc) The premise that assent is in our power. Cicero reports that Zeno held assent to be 'placed in ourselves and voluntary' (Academica I.40), and Epictetus argues for it in Discourses 1.17. A strong answer notes that the reconstruction is the course's own, not Epictetus's."
     },
     {
-      "title": "Exercise 15.3 — Integration Essay",
-      "body": "Write a 300-word essay answering: 'What is the relationship between Stoic logic and Stoic ethics?' Use specific content from at least three different sessions in the course (Sessions 2–14) to support your answer. The essay should demonstrate that logic is not merely a preliminary to ethics but is constitutively connected to it.",
-      "answer": "[Open response. Strong essays will draw on: (1) lekta and the propositional structure of rational impressions — ethics depends on logic because the impressions we act on have propositional content that can be correct or incorrect (S2–4); (2) the cognitive impression as criterion of truth — practical wisdom requires identifying which impressions to act on (S5, S14); (3) assent as the hinge — the same act that makes us epistemically responsible (assenting to true propositions) makes us morally responsible (S6); (4) the chain of indemonstrables underlying the dichotomy — Epictetus's ethics IS formal logic applied to the soul (S11, S15); (5) the Sage as the convergence point — the person with epistēmē is also the person with perfect virtue, because both require flawless assent.]"
+      "title": "Exercise 15.3: Two Kinds of Freedom",
+      "body": "Read Discourses 1.17 and 1.28 as given in Seminar Background II, and Discourses 4.1 with Cicero's fifth paradox as given in Seminar Background III.\na) In what sense is assent free in 1.17, and in what sense is it bound in 1.28?\nb) State Epictetus's definition of the free man and the argument that none of the bad is free.\nc) Give one objection to the claim that the Sage is the freest person, and one reply.",
+      "answer": "a) In 1.17 assent is free from outside compulsion: no one can hinder you from assenting to the truth or compel you to receive what is false. In 1.28 it is bound by what plainly appears: you cannot persuade yourself that it is now night. Both hold if freedom means freedom from compulsion by others, not the power to believe anything at all.\n\nb) 'He is free who lives as he wishes to live', one who is subject to no compulsion, hindrance or force. No one chooses to live in error; the bad live in error; so they do not live as they wish, and 'Not one then of the bad lives as he wishes; nor is he then free.'\n\nc) Objection: if the Sage's assent always inclines one way, like Epictetus's pair of scales, freedom collapses into correctness and the word does no work. Reply (one reading, offered in the session as the course's own): freedom in Epictetus was never the power to choose either way but freedom from compulsion, and the Sage is the one person whom no argument, threat or pleasure can make assent to what is false. Other replies are acceptable if they use the texts."
     },
     {
-      "title": "Exercise 15.4 — Self-Assessment",
-      "body": "Write a 150-word honest self-assessment: Where are you on the prokopton's path as you understand it after Sessions 2–15? Identify: (a) one area of genuine katalepsis — something you genuinely grasp with some stability; (b) one area of doxa — a belief you hold but could be argued out of; (c) one practical implication of this course for how you evaluate impressions in daily life.",
-      "answer": "[Entirely open response. No 'correct' answer. The Proctor will engage with whatever the student writes. The purpose is to connect the logical-epistemological material to lived practice — to make the examined life concrete. Strong responses will be specific and honest rather than generic.]"
+      "title": "Exercise 15.4: Marcus in the Gap",
+      "body": "Read Meditations 5.1, 5.9 and 8.7 as given in Seminar Background II and IV.\na) What does 8.7 say a rational nature must do to go on its way well? Which clause is the dichotomy?\nb) What standard does 5.9 set for the time after a failure?\nc) Describe one recent occasion when you assented to an impression about something not in your power. Which stage of Enchiridion 5 did your response show?",
+      "answer": "a) It must assent to nothing false or uncertain, direct its movements to social acts only, confine its desires and aversions to the things in its power, and be satisfied with what the common nature assigns. The clause about confining desires and aversions to the things in its power is the dichotomy; the first clause is the sage's freedom from precipitancy studied in Session 14.\n\nb) Not to be disgusted, discouraged or dissatisfied, but to return, and to be content if the greater part of what one does is consistent with human nature.\n\nc) [Open response. A good answer names the impression, the assent and the reaction, and places it honestly: blaming others (ill-instructed), blaming oneself (begun to be instructed), or blaming no one (instruction completed).]"
     }
   ],
   "quiz": [
     {
-      "question": "The first paragraph of Epictetus's Enchiridion ('Of things, some are up to us...') is logically structured as:",
+      "question": "Which of these does Enchiridion 1 (Long's translation) list among the things in our power?",
       "options": [
-        "A) A rhetorical appeal to the reader's emotions",
-        "B) A disjunction between freedom and necessity",
-        "C) A chain of first indemonstrables (modus ponens) deriving what is up to us from the nature of assent",
-        "D) A statement of Stoic physics, not logic"
-      ],
-      "correct": "C"
-    },
-    {
-      "question": "The Stoic response to Academic skepticism is 'existential' because:",
-      "options": [
-        "A) It requires the Sage to exist",
-        "B) If no criterion of truth exists, the examined life — the possibility of progressively aligning assent with truth — is impossible",
-        "C) It is based on personal experience rather than argument",
-        "D) Only the Sage can evaluate impressions accurately"
+        "A) The body",
+        "B) Opinion, movement towards a thing, desire and aversion",
+        "C) Property",
+        "D) Reputation and offices"
       ],
       "correct": "B"
     },
     {
-      "question": "The 'dichotomy of control' converges logic, epistemology, and ethics because:",
+      "question": "What does this session say about the logical form of the opening of the Enchiridion?",
       "options": [
-        "A) All three parts of Stoic philosophy are studied in the same course",
-        "B) The five indemonstrables apply to ethical arguments as well as logical ones",
-        "C) The Sage studies all three parts simultaneously",
-        "D) Assent — the act studied in logic and epistemology — is also what is up to us in ethics, making the quality of cognitive and ethical life the same thing"
+        "A) It is a chain of first indemonstrables",
+        "B) It is a reductio ad absurdum",
+        "C) It is a syllogism in the first figure",
+        "D) Epictetus states the division there; any argument behind it is a reconstruction"
       ],
       "correct": "D"
     },
     {
-      "question": "The puzzle about the Sage's freedom arises because:",
+      "question": "In Discourses 1.1, what is the one thing the gods have placed in our power?",
       "options": [
-        "A) The Sage never makes decisions",
-        "B) The Sage is subject to fate like everyone else",
-        "C) The Sage has no impulses to govern",
-        "D) The Sage's epistēmē makes their assent immune to revision — which seems to threaten the condition that assent is free (could always be otherwise)"
-      ],
-      "correct": "D"
-    },
-    {
-      "question": "The Stoic resolution of the freedom puzzle holds that the Sage's immunity to false assent is:",
-      "options": [
-        "A) A form of compulsion — the Sage is determined by nature",
-        "B) Only possible through divine intervention",
-        "C) A theoretical ideal that cannot be coherently described",
-        "D) Not unfreedom but perfection — full self-determination by reason, with no ignorance or external compulsion"
-      ],
-      "correct": "D"
-    },
-    {
-      "question": "Marcus Aurelius's Meditations are philosophically significant in this context because:",
-      "options": [
-        "A) They contain the clearest statement of the five indemonstrables",
-        "B) They prove that the Sage ideal is achievable",
-        "C) They document a prokopton's daily struggle to close the gap between knowing Stoic theory and living it — making the gap between katalepsis and epistēmē concrete",
-        "D) They were written to refute Academic skepticism"
-      ],
-      "correct": "C"
-    },
-    {
-      "question": "The claim that the examined life is possible depends on:",
-      "options": [
-        "A) The cognitive impression existing and being identifiable — so that assent can progressively align with truth",
-        "B) The Liar Paradox being fully resolved",
-        "C) The prokopton already having some epistēmē",
-        "D) The five indemonstrables being complete for all valid arguments"
+        "A) The right use of appearances",
+        "B) Health",
+        "C) The body",
+        "D) A good reputation"
       ],
       "correct": "A"
     },
     {
-      "question": "The relationship between the three parts of Stoic philosophy (logic, physics, ethics) is best described as:",
+      "question": "In Discourses 1.17, Epictetus first shows that the will is free in the matter of:",
       "options": [
-        "A) Structurally unified — each part contributes to the single system of rational life, and the dichotomy of control is their convergence point",
-        "B) Parallel and independent — each can be studied without the others",
-        "C) Hierarchical — ethics depends on physics, which depends on logic",
-        "D) Contradictory — the logical parts conflict with the ethical parts"
-      ],
-      "correct": "A"
-    },
-    {
-      "question": "A prokopton who understands the theory of assent but still feels pulled by passionate impressions illustrates:",
-      "options": [
-        "A) That the Stoic theory is false",
-        "B) That passions cannot be controlled",
-        "C) The gap between katalepsis (grasping the theory) and epistēmē (systematic immunity) — knowing it intellectually and having it fully integrated are different",
-        "D) That logic and ethics are unrelated in practice"
+        "A) Desire",
+        "B) Action",
+        "C) Assent",
+        "D) Aversion"
       ],
       "correct": "C"
     },
     {
-      "question": "If the dichotomy of control is 'merely analytic' — true by definition — which of the following best states its philosophical value?",
+      "question": "How does the session reconcile Discourses 1.17 (no one can compel your assent) with Discourses 1.28 (you cannot persuade yourself that it is night)?",
       "options": [
-        "A) None — analytic truths add no information and have no value",
-        "B) Significant — it clarifies what our concepts of 'up to us,' 'assent,' and 'judgment' actually commit us to, and makes the practical implications of those concepts explicit",
-        "C) Reduced — analytic truths are less important than synthetic discoveries about the world",
-        "D) Eliminated — the dichotomy should be replaced by an empirical account of agency"
+        "A) Freedom of assent means freedom from outside compulsion, not the power to believe anything at all",
+        "B) Epictetus simply contradicts himself",
+        "C) Discourses 1.28 is about desire, not assent",
+        "D) Assent is not voluntary at all"
+      ],
+      "correct": "A"
+    },
+    {
+      "question": "Why does Enchiridion 2 tell the beginner to destroy desire completely for the present?",
+      "options": [
+        "A) Desire is always bad",
+        "B) Socrates had no desires",
+        "C) The body corrupts every desire",
+        "D) Of the things it would be good to desire, nothing is yet before the beginner"
+      ],
+      "correct": "D"
+    },
+    {
+      "question": "How does Epictetus define the free man in the discourse on freedom?",
+      "options": [
+        "A) One who owns his own property",
+        "B) One who lives as he wishes, subject to no compulsion, hindrance or force",
+        "C) A Roman citizen",
+        "D) One who commands others"
       ],
       "correct": "B"
+    },
+    {
+      "question": "According to Enchiridion 5, what marks one whose instruction is completed?",
+      "options": [
+        "A) He blames others for his bad condition",
+        "B) He lays the blame on himself",
+        "C) He blames neither another nor himself",
+        "D) He blames the gods"
+      ],
+      "correct": "C"
+    },
+    {
+      "question": "What does Seneca say of the person making progress?",
+      "options": [
+        "A) He is already wise",
+        "B) He is no different from the fools",
+        "C) He can never slip back",
+        "D) He is still numbered with the fools but separated from them by a long interval"
+      ],
+      "correct": "D"
+    },
+    {
+      "question": "According to Zeller, what did Arcesilaus hold was enough for sensible action?",
+      "options": [
+        "A) Probability, with no knowledge needed",
+        "B) A firm comprehension",
+        "C) The assent of the sage",
+        "D) Nothing, since action is impossible without knowledge"
+      ],
+      "correct": "A"
     }
   ]
 },
