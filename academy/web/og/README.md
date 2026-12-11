@@ -18,3 +18,21 @@ cp src/app/opengraph-image.png src/app/twitter-image.png
 ```
 
 LinkedIn and others cache previews; re-scrape in LinkedIn Post Inspector after a change.
+
+## The quiz card
+
+`/stoic-week` ("How Stoic is your week?") has its own preview,
+`src/app/stoic-week/opengraph-image.png` and `twitter-image.png`, so a shared
+quiz link shows the quiz rather than the Academy card. It is drawn in
+`og/stoic-week.mjs` with the ImageResponse renderer that ships inside Next, so
+it needs no browser. From `academy/web`, after `npm ci`:
+
+```bash
+node og/stoic-week.mjs
+```
+
+The fonts it uses are static TTF cuts of the site's own woff2 files, kept in
+`og/fonts` with their licences (SIL Open Font License 1.1), because the
+renderer cannot read woff2 or variable fonts. Remade with fontTools from
+`src/fonts`: Playfair Display and Inter instanced at the weights named in each
+file, Cormorant Garamond and JetBrains Mono converted as they are.
