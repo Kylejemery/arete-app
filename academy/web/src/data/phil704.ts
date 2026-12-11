@@ -11,11 +11,15 @@
 // Conversation. Rendered via the shared Phil702SessionContent path.
 
 import type { Phil702Session } from '@/data/phil702';
+import { applyDeepened } from '@/data/deepened';
+import { PHIL704_DEEPENED } from '@/data/phil704_deepened';
 
 // Structurally identical to Phil702Session — one shape, one renderer.
 export type Phil704Session = Phil702Session;
 
-export const PHIL_704_SESSIONS: Phil704Session[] = [
+// The sessions as written by hand. PHIL_704_SESSIONS below lays the rewritten
+// prose from phil704_deepened.ts over them, session by session.
+export const PHIL_704_SESSIONS_SOURCE: Phil704Session[] = [
   // ── SESSION 1 ──────────────────────────────────────────────────────────────
   {
     id: 1,
@@ -1081,6 +1085,8 @@ export const PHIL_704_SESSIONS: Phil704Session[] = [
     },
   },
 ];
+
+export const PHIL_704_SESSIONS: Phil704Session[] = applyDeepened(PHIL_704_SESSIONS_SOURCE, PHIL704_DEEPENED);
 
 // Adapts a Phil704Session for the LanguageLessonContent renderer — identical
 // contract to phil702ToLesson.

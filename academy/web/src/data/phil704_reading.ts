@@ -1,5 +1,6 @@
 // PHIL 704 — Required Reading (data seed)
-// Transcribed verbatim from PHIL_701_704_Required_Reading.docx.
+// Transcribed from PHIL_701_704_Required_Reading.docx. Dec 11: the session 8
+// Long chapter corrected against Long (2002) to the chapter on providence.
 // Not yet wired into any component — a data seed for the future PHIL 704 build.
 // Keyed by session number (1–11).
 
@@ -101,9 +102,9 @@ export const PHIL704_READING: Record<number, ReadingItem[]> = {
       "note": "Primary text — required reading."
     },
     {
-      "source": "Long, Epictetus Ch. 7",
+      "source": "Long, Epictetus Ch. 6",
       "passage": "as assigned",
-      "note": "Stoic providence and the logos."
+      "note": "Long's Ch. 6 (Natures: Divine, Human, Animal): providence, kinship with God, and the divine in each rational mind, the theology De Providentia takes for granted. Long's Ch. 7 shows how that theology grounds the ethics."
     }
   ],
   "9": [

@@ -25,6 +25,16 @@ const COURSES = {
     outFile: 'phil703_deepened.ts',
     outExport: 'PHIL703_DEEPENED',
   },
+  'phil-704': {
+    code: 'PHIL 704',
+    title: 'The Examined Correspondence: Seneca',
+    file: 'phil704.ts',
+    sessionsExport: 'PHIL_704_SESSIONS_SOURCE',
+    readingFile: 'phil704_reading.ts',
+    readingExport: 'PHIL704_READING',
+    outFile: 'phil704_deepened.ts',
+    outExport: 'PHIL704_DEEPENED',
+  },
 };
 
 module.exports = { COURSES };
