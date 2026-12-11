@@ -1277,4 +1277,253 @@ export const PHIL702_DEEPENED: Record<number, DeepenedSession> = {
     "model": "claude",
     "generatedAt": "2026-12-11T01:34:04.667Z"
   },
+  6: {
+    "briefing": "Some of the most memorable pages of the Meditations are written from a height. Marcus repeatedly lifts his mind above the place where he is standing and looks down: at the city, at the empire, at the whole earth, and then along the whole length of time. Pierre Hadot called this the view from above, and he treated it as one of the central spiritual exercises of the book. Marcus credits the idea to Plato. Meditations 7.48 calls it \"a fine saying of Plato: That he who is discoursing about men should look also at earthly things as if he viewed them from some higher place\". What follows in that entry is a panorama: assemblies, armies, marriages, treaties, births, deaths, markets, \"a mixture of all things and an orderly combination of contraries.\"\n\nThe exercise comes in two forms, and this session teaches both. The first is spatial. Meditations 6.36 shrinks the map: \"Asia, Europe, are corners of the universe; all the sea a drop in the universe; Athos a little clod of the universe\". The second is temporal. Meditations 7.49 sets the present against the whole run of history: \"to have contemplated human life for forty years is the same as to have contemplated it for ten thousand years. For what more wilt thou see?\" Often the two are combined, as in Meditations 6.24, where Alexander the Great and the man who looked after his animals (Long's translation says his groom; others say mule-driver) \"by death were brought to the same state\".\n\nIt would be easy to read all this as a way of saying that nothing matters. That is the misreading this session is built to correct. Marcus is not arguing that human life is worthless. He is arguing that the mind's sense of scale is distorted by closeness. Whatever is nearest looks largest, and an ordinary difficulty can fill the whole field of vision until it feels like a catastrophe. The view from above corrects the distortion. It is meant to clarify rather than to comfort, and Marcus always ends the exercise by naming what is still worth caring about once the noise is gone. Meditations 12.32 is typical: having shown how small a part of time and of the earth is ours, it concludes, \"consider nothing to be great, except to act as thy nature leads thee, and to endure that which the common nature brings.\"\n\nThe session has four parts. The first lays out the exercise and its two forms. The second shows why it is proportion and not nihilism. The third ties it to the discipline of desire, with Marcus's two hardest test cases, death and power. The fourth turns it into a method you can practise, stage by stage, with the help of Epictetus, Seneca and Cicero.",
+    "parts": [
+      {
+        "title": "Seeing Earthly Things from a Higher Place",
+        "content": [
+          "Start with the most vivid version. Meditations 9.30 begins with a command: \"Look down from above on the countless herds of men and their countless solemnities, and the infinitely varied voyagings in storms and calms\". The word herds is deliberate. From high enough, human crowds look like cattle moving across a field. Marcus then adds the dimension of time in the same breath: consider \"the life lived by others in olden time, and the life of those who will live after thee, and the life now lived among barbarous nations\". The spatial and the temporal views are already working together.",
+          "Meditations 12.24 states the exercise as one of three principles Marcus wanted always ready. The first concerns justice in action and the second the composition and dissolution of every living thing. The third is the view from above: \"if thou shouldst suddenly be raised up above the earth, and shouldst look down on human things, and observe the variety of them how great it is\". What would you see? Marcus's answer is that as often as you were raised up \"thou wouldst see the same things, sameness of form and shortness of duration.\" The entry ends with a question that sounds like a man talking to himself: \"Are these things to be proud of?\"",
+          "The spatial form shrinks distances. Meditations 6.36 goes from continents to a point: \"Asia, Europe, are corners of the universe; all the sea a drop in the universe; Athos a little clod of the universe: all the present time is a point in eternity.\" Mount Athos was the most famous peak in the Greek world. Seen against the universe it is a lump of earth. Meditations 10.17 offers two images for the same contraction: \"all individual things as to substance are a grain of a fig, and as to time the turning of a gimlet\". A gimlet is a small hand drill. One turn of it is over before you notice.",
+          "The temporal form works by repetition. Meditations 4.32 runs a kind of historical experiment. \"Consider, for example, the times of Vespasian. Thou wilt see all these things, people marrying, bringing up children, sick, dying, warring, feasting\". The list goes on through flattering, plotting, grumbling about the present, \"heaping up treasure, desiring consulship, kingly power.\" Then the verdict: \"that life of these people no longer exists at all.\" Move forward to the reign of Trajan and run it again: \"Again, all is the same. Their life too is gone.\" Meditations 7.49 draws the general lesson. Because the patterns of human life repeat, \"to have contemplated human life for forty years is the same as to have contemplated it for ten thousand years.\" Meditations 2.14 puts it more sharply still: it \"makes no difference whether a man shall see the same things during a hundred years, or two hundred, or an infinite time\".",
+          "Meditations 6.24 is the most famous single entry of this kind, because it compresses both forms into one sentence. \"Alexander the Macedonian and his groom by death were brought to the same state\". Alexander conquered most of the known world. The man who looked after his animals conquered nothing. Marcus does not pause to decide between the two accounts of what happens after death that were current in his day. Either both \"were received among the same seminal principles of the universe, or they were alike dispersed among the atoms.\" Whichever is true, the distinction of rank that seemed so enormous during their lives did not survive them. Death levels rank and achievement, and seeing that clearly is part of seeing from above."
+        ]
+      },
+      {
+        "title": "Proportion, Not Nihilism",
+        "content": [
+          "A reader meeting these passages for the first time might conclude that Marcus thought human life was pointless. The text does not support that reading, and the reason is visible in the same entries. Look at how Meditations 4.32 ends. After the parade of vanished reigns, Marcus does not say that nothing matters. He says something about proportion: \"it is necessary to remember that the attention given to everything has its proper value and proportion. For thus thou wilt not be dissatisfied, if thou appliest thyself to smaller matters no further than is fit.\" The point of the exercise is to give each thing the amount of attention it deserves, no more and no less.",
+          "The diagnosis behind this is that ordinary perception is distorted by proximity. What is close looks large. A difficult conversation tomorrow can occupy more of the mind than a war on another continent, not because it is more important but because it is nearer. Anxiety is in this sense a failure of perspective. The view from above does not deny value. It corrects for the distortion that closeness introduces, much as a navigator corrects a compass for a known error.",
+          "Marcus makes this explicit by always naming what survives the zoom. Meditations 4.33 begins with oblivion. Famous names grow old like old words, \"all things soon pass away and become a mere tale, and complete oblivion soon buries them.\" Even an eternal remembrance would be \"A mere nothing.\" But the entry does not stop there. \"What then is that about which we ought to employ our serious pains? This one thing, thoughts just, and acts social, and words which never lie, and a disposition which gladly accepts all that happens\". Justice, community, honesty and acceptance are untouched by the shrinking of everything else. They become clearer, not smaller.",
+          "Meditations 9.29 adds a correction in the other direction, aimed at grandiosity rather than despair. Marcus warns himself against waiting for the perfect state: \"nor yet expect Plato's Republic: but be content if the smallest thing goes on well, and consider such an event to be no small matter.\" The same man who sees the earth as a point insists that a small good thing done well is no small matter. That is the opposite of nihilism. The view from above takes away the false size of things, including the false size of our ambitions, and leaves their real worth in place.",
+          "Even the unpleasant parts of nature are not dismissed as meaningless. In Meditations 6.36, after reducing Asia and Europe to corners, Marcus turns to the things people find ugly or dangerous: \"the lion's gaping jaws, and that which is poisonous, and every harmful thing, as a thorn, as mud, are after-products of the grand and beautiful.\" The cosmos seen from above is not a void. It is an ordered whole in which even the thorn has its place. That is why the exercise can produce calm rather than despair.",
+          "A.A. Long gives the philosophical reason this matters for Stoic ethics. In his account, the Stoic goal is not reached by looking inward alone. Long argues that full understanding of one's end requires seeing how one fits within the rational order of nature as a whole. On this reading the view from above is not a detour from ethics into cosmology. It is how a Stoic learns where a human life sits in the whole, and so what it is for.",
+          "Epictetus gives the same idea a civic form. In his discourse on discovering our duties from our names, he reminds his students that each of them is a citizen of the world and a part of it, and not a minor part, since \"you are capable of comprehending the divine administration and of considering the connection of things.\" He then explains what such a citizen would do: act \"as the hand or foot would do, if they had reason and understood the constitution of nature, for they would never put themselves in motion nor desire anything otherwise than with reference to the whole.\" Seeing the whole is not a way to stop caring. It changes what you care about, from the part treated as if it were everything to the part understood as a part.",
+          "Massimo Pigliucci, following Hadot, describes the cosmic perspective as the Stoic counterweight to the urgency of the present moment. The Stoics ask us to live each day with full attention, which can become frantic. Placing oneself within vast space and time dissolves personal anxiety, in Pigliucci's summary, by showing that one's only real task is to do one's best while one can. The two exercises balance each other. One concentrates attention on now. The other keeps that concentration from turning into panic."
+        ]
+      },
+      {
+        "title": "The Discipline of Desire from Altitude",
+        "content": [
+          "The view from above is not a freestanding meditation. It serves the discipline of desire, which session 3 introduced. That discipline asks us to want only what is truly good and to treat everything else as indifferent, even when some indifferents are reasonably preferred. The trouble is that preferred indifferents do not look indifferent from close up. Reputation, health, office and wealth press on the mind with an urgency that feels like importance. Altitude strips that urgency away and lets them be seen as what they are: things it is reasonable to prefer, which do not decide whether a life is good.",
+          "Reputation is Marcus's most frequent target, and the view from above is his main weapon against it. Meditations 4.3, the long entry on the inner retreat, takes up the case directly: \"But perhaps the desire of the thing called fame will torment thee.\" His answer is a spatial and temporal zoom in one breath. Look at \"the chaos of infinite time on each side of [the present], and the emptiness of applause\". Then shrink the stage: \"For the whole earth is a point, and how small a nook in it is this thy dwelling, and how few are there in it, and what kind of people are they who will praise thee.\"",
+          "He returns to fame again and again. Meditations 8.21: \"Short lived are both the praiser and the praised, and the rememberer and the remembered\". Meditations 3.10 adds that posthumous fame is carried only \"by a succession of poor human beings, who will very soon die, and who know not even themselves, much less him who died long ago.\" Meditations 9.30 notices how quickly opinion turns: \"how they who perhaps now are praising thee will very soon blame thee\". The temporal zoom is especially effective on this kind of anxiety, because reputation is a matter of what other people will think later, and later is exactly what the zoom lets you see.",
+          "Death is the second test case, and the hardest. Meditations 2.17 begins with the view from above applied to a single life: \"Of human life the time is a point, and the substance is in a flux\". It ends by naming philosophy as the one guide, and part of what philosophy teaches is \"waiting for death with a cheerful mind, as being nothing else than a dissolution of the elements of which every living being is compounded.\" The argument is short. The elements change into one another constantly without harm. Death is one more change of that kind. \"For it is according to nature, and nothing is evil which is according to nature.\" The entry carries a last line: \"This in Carnuntum.\" Marcus wrote it in a frontier camp on the Danube during a war.",
+          "This is why fearing death can be called the most basic failure of the discipline of desire. Desire, rightly trained, wants what is in accordance with nature and is not averse to it. Death is not an accident that befalls a few. It is the condition of every living thing, and the view from above makes that impossible to overlook. Meditations 4.48 lists the doctors and astrologers who predicted the deaths of others and then died themselves: \"how many physicians are dead after often contracting their eyebrows over the sick\". To fear death is to be averse to reality as it necessarily is. Epictetus puts the same thought plainly: \"I am not an immortal being, but a man, a part of the whole, as an hour is a part of the day; I must be present like the hour, and past like the hour.\"",
+          "Power is the third case, and it is the one that makes these pages unusual. Most philosophers who wrote about the vanity of empire had none to lose. Marcus had the largest one in the world. Meditations 8.31 surveys the household of the first emperor: \"Augustus' court, wife, daughter, descendants, ancestors, sister, Agrippa, kinsmen, intimates, friends\". The list ends flatly: \"the whole court is dead.\" In Meditations 9.29 he refuses to measure himself against the famous conquerors. \"Come now and tell me of Alexander and Philippus and Demetrius of Phalerum.\" Whether they understood what nature required is for them to answer. \"But if they acted like tragedy heroes, no one has condemned me to imitate them. Simple and modest is the work of philosophy.\"",
+          "The claim implied here is practical. An emperor who believes his power is permanent and his glory immortal will make decisions to protect them. An emperor who sees that power is borrowed, and that its works mostly pass, is freer to govern well, because his judgment is not bent by the need to preserve what cannot be preserved. The view from above does not tell Marcus what policy to choose. It removes one of the strongest pressures that would distort the choice.",
+          "None of this is comforting in the ordinary sense. It does not say that things will turn out well, or that your loss is small. It says that most of what feels urgent will not last and that the things that do matter are of another kind. That is clarifying. Meditations 9.32 describes the effect as gaining room: remove what disturbs you, since it lies in your opinion, \"and thou wilt then gain for thyself ample space by comprehending the whole universe in thy mind\". Meditations 7.47 calls the same practice a cleansing: \"such thoughts purge away the filth of the terrene life.\" The space that opens is space in which to see what to do."
+        ]
+      },
+      {
+        "title": "Practising the Zoom",
+        "content": [
+          "The view from above is a concrete exercise with a method, not only an attitude. The spatial form starts from the immediate situation and widens the frame in deliberate stages: the argument with a colleague, then the workplace, the city, the country, the earth, the solar system and the cosmos. At each stage you ask one question. Does the thing that is disturbing me keep its full urgency from here? Meditations 5.24 gives the pattern in miniature: \"Think of the universal substance, of which thou hast a very small portion; and of universal time, of which a short and indivisible interval has been assigned to thee\".",
+          "The stage at which the trouble shrinks to its real size is useful information. If an argument at work still looks enormous from the city but suddenly proportionate from the country, that tells you how contracted your view had become. The size of the gap between the first frame and the frame where things settle is a measure of how much distortion closeness had introduced. Meditations 12.32 runs the stages almost exactly: a small part of time, a small part of substance, a small part of the universal soul, and \"on what a small clod of the whole earth thou creepest!\"",
+          "Epictetus offers a gentler version of the first stage. In the ninth discourse of his first book, he asks why anyone would call himself an Athenian or a Corinthian rather than \"a citizen of the world\". To name yourself after one city is to belong \"to the small nook only into which your poor body was cast at birth\". Widening the frame here is not a way of losing your place. It is a way of finding a larger one. In Discourses 1.12 he presses harder, addressing someone who complains about an injured leg: \"Wretch, do you then on account of one poor leg find fault with the world?\" The question that follows is the view from above in a sentence: \"Know you not how small a part you are compared with the whole.\"",
+          "Seneca, writing to console his mother during his own exile, describes the upward look as something he still enjoyed after losing everything else. As long as he could watch the stars and \"raise my spirit aloft to view its kindred sparks above, what does it matter upon what soil I tread?\" He adds a hard sentence about those who cannot do this: \"It must be a narrow mind that takes pleasure in things of the earth\". Later in the same letter he says that a free mind cannot really be exiled, because \"his thoughts are directed to all the heavens and to all times past and future\". Cicero's Stoic speaker in De Natura Deorum makes a similar point about human nature itself: men are made \"not simply to dwell here as inhabitants of the earth, but to be, as it were, spectators of the heavens and the stars\".",
+          "The temporal zoom uses the same stages, laid out along time instead of space: this week, this year, your whole life, the century, the millennium. Ask how many people have faced exactly this situation before, how many of them are remembered, and how it looked to anyone fifty years later. Meditations 4.32 is the model, with its walk from the reign of Vespasian to the reign of Trajan. The temporal zoom is most useful for anxiety about reputation and legacy, because those are the things that feel most urgent now and look slightest from a modest distance in time.",
+          "Epictetus suggests one more frame, and it keeps the exercise warm rather than cold. He describes life as a festival to which we were invited for a while. God introduced each of us \"to observe his administration, and to join with him in the spectacle and the festival for a short time\". When it ends we should leave with thanks \"for what you have heard and seen\". He applies this even to the crowds that irritate us: \"If you fall into a crowd, call it a celebration of games, a panegyris, a festival: try to enjoy the festival with other men.\" Seen from above, the noise of other people becomes part of a spectacle, and our part in it becomes something to do well while it lasts.",
+          "This session's practice puts the method to work. Take the concern that is occupying the most space in your mind right now and write it down in one sentence. Then perform the spatial zoom, writing a sentence on how it looks from the perspective of your city, your country, the earth and the cosmos. Then perform the temporal zoom: how does it look from fifty years from now, a hundred years, a thousand? Note the point at which it shrinks to its actual size. Finally, ask the question Marcus always asks at the end. What remains important even from the furthest perspective? If his answer in Meditations 4.33 is right, what is left will be some form of \"thoughts just, and acts social, and words which never lie\"."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Marcus Aurelius, Meditations 7.48 (tr. George Long)",
+        "author": "Marcus Aurelius",
+        "work": "Meditations",
+        "chunk": "fbec598f-dab8-4a4f-ad9c-e9b1a5dab028"
+      },
+      {
+        "label": "Marcus Aurelius, Meditations 6.36 (tr. George Long)",
+        "author": "Marcus Aurelius",
+        "work": "Meditations",
+        "chunk": "5db69bc5-2c21-47f1-9b52-9334588e7164"
+      },
+      {
+        "label": "Marcus Aurelius, Meditations 7.49 (tr. George Long)",
+        "author": "Marcus Aurelius",
+        "work": "Meditations",
+        "chunk": "6b785515-3361-4092-87e7-cc177b853587"
+      },
+      {
+        "label": "Marcus Aurelius, Meditations 6.24 (tr. George Long)",
+        "author": "Marcus Aurelius",
+        "work": "Meditations",
+        "chunk": "7e27f1b4-cad8-4276-8a7c-27ccae3988f1"
+      },
+      {
+        "label": "Marcus Aurelius, Meditations 12.32 (tr. George Long)",
+        "author": "Marcus Aurelius",
+        "work": "Meditations",
+        "chunk": "2c4cbf53-a0de-45c1-a23f-d222b91e345d"
+      },
+      {
+        "label": "Marcus Aurelius, Meditations 4.32 (tr. George Long)",
+        "author": "Marcus Aurelius",
+        "work": "Meditations",
+        "chunk": "e2badb21-cafe-4782-b8a2-13854f3930c4"
+      },
+      {
+        "label": "Marcus Aurelius, Meditations 9.30 (tr. George Long)",
+        "author": "Marcus Aurelius",
+        "work": "Meditations",
+        "chunk": "dc736015-3f70-4394-90de-94bc2de1b09b"
+      },
+      {
+        "label": "Marcus Aurelius, Meditations 12.24 (tr. George Long)",
+        "author": "Marcus Aurelius",
+        "work": "Meditations",
+        "chunk": "84d15ca9-4131-4b99-83c1-2afcb5ecce4b"
+      },
+      {
+        "label": "Marcus Aurelius, Meditations 10.17 (tr. George Long)",
+        "author": "Marcus Aurelius",
+        "work": "Meditations",
+        "chunk": "442c2066-73b9-4b3a-b762-c52762695a2f"
+      },
+      {
+        "label": "Marcus Aurelius, Meditations 2.14 (tr. George Long)",
+        "author": "Marcus Aurelius",
+        "work": "Meditations",
+        "chunk": "59e899d9-dc40-47ab-8722-6bf6e31b341c"
+      },
+      {
+        "label": "Marcus Aurelius, Meditations 4.33 (tr. George Long)",
+        "author": "Marcus Aurelius",
+        "work": "Meditations",
+        "chunk": "0792cc84-93e1-41ed-bb6e-149b256a4e92"
+      },
+      {
+        "label": "Marcus Aurelius, Meditations 9.29 (tr. George Long)",
+        "author": "Marcus Aurelius",
+        "work": "Meditations",
+        "chunk": "92d5e38d-8da9-471b-8966-44f438c07463"
+      },
+      {
+        "label": "A.A. Long, Stoic Studies",
+        "author": "A.A. Long",
+        "work": "Stoic Studies",
+        "chunk": "cb46d871-77e1-4160-b861-406ceb87a14f"
+      },
+      {
+        "label": "Epictetus, Discourses 2.9–2.10 (tr. George Long)",
+        "author": "Epictetus",
+        "work": "Discourses",
+        "chunk": "39150d42-5a7b-467e-8f99-0a590c5710f3"
+      },
+      {
+        "label": "Massimo Pigliucci, Philosophy As A Way Of Life",
+        "author": "Massimo Pigliucci",
+        "work": "Philosophy As A Way Of Life",
+        "chunk": "b49cbed1-3797-4182-9a07-1c9e38e6bb6d"
+      },
+      {
+        "label": "Marcus Aurelius, Meditations 4.3 (tr. George Long)",
+        "author": "Marcus Aurelius",
+        "work": "Meditations",
+        "chunk": "81c52c23-cddc-4f67-8bf4-3cda1ab3760f"
+      },
+      {
+        "label": "Marcus Aurelius, Meditations 8.21 (tr. George Long)",
+        "author": "Marcus Aurelius",
+        "work": "Meditations",
+        "chunk": "47b5916b-1c13-4c00-814a-e22b5002dfc8"
+      },
+      {
+        "label": "Marcus Aurelius, Meditations 3.10 (tr. George Long)",
+        "author": "Marcus Aurelius",
+        "work": "Meditations",
+        "chunk": "53f48ed3-21d0-4361-ab78-81af8dfa5730"
+      },
+      {
+        "label": "Marcus Aurelius, Meditations 2.17 (tr. George Long)",
+        "author": "Marcus Aurelius",
+        "work": "Meditations",
+        "chunk": "91d589f4-e634-4a3b-bb13-d76e1cd70273"
+      },
+      {
+        "label": "Marcus Aurelius, Meditations 4.48 (tr. George Long)",
+        "author": "Marcus Aurelius",
+        "work": "Meditations",
+        "chunk": "83ab9067-b693-425a-96af-8ef4c3e0da14"
+      },
+      {
+        "label": "Epictetus, Discourses 2.5 (tr. George Long)",
+        "author": "Epictetus",
+        "work": "Discourses",
+        "chunk": "aafdbbda-f24e-4075-a12c-df688c58a149"
+      },
+      {
+        "label": "Marcus Aurelius, Meditations 8.31 (tr. George Long)",
+        "author": "Marcus Aurelius",
+        "work": "Meditations",
+        "chunk": "8f918eb4-0c03-4aa6-b166-a9c488fe2aff"
+      },
+      {
+        "label": "Marcus Aurelius, Meditations 9.32 (tr. George Long)",
+        "author": "Marcus Aurelius",
+        "work": "Meditations",
+        "chunk": "7815ae35-d245-46a3-aae9-03154ff5e61b"
+      },
+      {
+        "label": "Marcus Aurelius, Meditations 7.47 (tr. George Long)",
+        "author": "Marcus Aurelius",
+        "work": "Meditations",
+        "chunk": "008eca40-8588-40b9-b2ab-41f4e1ebc757"
+      },
+      {
+        "label": "Marcus Aurelius, Meditations 5.24 (tr. George Long)",
+        "author": "Marcus Aurelius",
+        "work": "Meditations",
+        "chunk": "014d24f3-116f-4a86-9e64-c4483dca55a3"
+      },
+      {
+        "label": "Epictetus, Discourses 1.8–1.9 (tr. George Long)",
+        "author": "Epictetus",
+        "work": "Discourses",
+        "chunk": "a9e05a0a-002a-4301-bdef-d205ccf5dbe6"
+      },
+      {
+        "label": "Epictetus, Discourses 1.12 (tr. George Long)",
+        "author": "Epictetus",
+        "work": "Discourses",
+        "chunk": "ab0ee8cf-e868-4909-9c7e-3a1168bafaa9"
+      },
+      {
+        "label": "Seneca, Consolation to Helvia (tr. Aubrey Stewart)",
+        "author": "Seneca",
+        "work": "Consolation to Helvia",
+        "chunk": "931541e2-05ac-4460-a8f9-310f6dd32e02"
+      },
+      {
+        "label": "Seneca, Consolation to Helvia (tr. Aubrey Stewart)",
+        "author": "Seneca",
+        "work": "Consolation to Helvia",
+        "chunk": "a0e50fad-76d9-41c9-9e6b-56a2799bf451"
+      },
+      {
+        "label": "Cicero, De Natura Deorum 2.140–2.144 (tr. C.D. Yonge)",
+        "author": "Cicero",
+        "work": "De Natura Deorum",
+        "chunk": "b2f384fb-4f5c-469a-a544-02a08127adbb"
+      },
+      {
+        "label": "Epictetus, Discourses 4.1 (tr. George Long)",
+        "author": "Epictetus",
+        "work": "Discourses",
+        "chunk": "d68c0aa5-0fb1-4d9d-b6a8-b154c83dc4a5"
+      },
+      {
+        "label": "Epictetus, Discourses 4.4 (tr. George Long)",
+        "author": "Epictetus",
+        "work": "Discourses",
+        "chunk": "8343b7f5-0275-4c53-b8b7-4590a8c95be1"
+      }
+    ],
+    "model": "claude",
+    "generatedAt": "2026-12-11T01:38:55.737Z"
+  },
 };
