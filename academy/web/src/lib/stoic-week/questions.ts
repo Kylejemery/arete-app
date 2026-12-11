@@ -15,11 +15,18 @@
 // version they offer "Doesn't apply to me", which drops the question from
 // that discipline's total.
 //
+// `level` is how hard a scene is: 1 everyday, 2 harder, 3 a hard case where
+// the trained answer is less obvious and a wrong answer can look like
+// philosophy. The 27 here are the classic set, still what everyone sees on a
+// first take; scenes 28 onward live in bank.ts and rotate in on retakes
+// (see draw.ts).
+//
 // Keep this file in step with the doc. Copy rule: no dashes, and no answer
 // uses the word "Stoic", "virtue" or "indifferent".
 
 export type Discipline = 'desire' | 'action' | 'assent';
 export type Virtue = 'wisdom' | 'justice' | 'courage' | 'moderation';
+export type Level = 1 | 2 | 3;
 export type Tag =
   | 'D1' | 'D2' | 'D3'
   | 'A1' | 'A2' | 'A3' | 'A4'
@@ -45,6 +52,7 @@ export interface Question {
   source: string;
   free: boolean;
   canSkip?: boolean;
+  level: Level;
 }
 
 export const DISCIPLINES: Discipline[] = ['desire', 'action', 'assent'];
@@ -77,6 +85,24 @@ export function tagDiscipline(tag: Tag): Discipline | null {
   return null;
 }
 
+/** The classic scenes the doc marks as harder; every other classic one is level 1. */
+const CLASSIC_LEVEL_2 = new Set([7, 11, 17, 26]);
+
+/** Builds a scene from its four answers, best first. Exported for bank.ts. */
+export function scene(
+  n: number,
+  discipline: Discipline,
+  virtue: Virtue,
+  level: Level,
+  title: string,
+  text: string,
+  answers: [string, [string, Tag], [string, Tag], [string, Tag]],
+  source: string,
+  canSkip = false,
+): Question {
+  return { ...q(n, discipline, virtue, title, text, answers, source, false, canSkip), level };
+}
+
 function q(
   n: number,
   discipline: Discipline,
@@ -92,6 +118,7 @@ function q(
   return {
     n, discipline, virtue, title, scene, source, free,
     ...(canSkip ? { canSkip } : {}),
+    level: CLASSIC_LEVEL_2.has(n) ? 2 : 1,
     answers: [
       { id: 'a', text: best, points: 3 },
       { id: 'b', text: two[0], points: 2, tag: two[1] },
