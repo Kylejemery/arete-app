@@ -2488,8 +2488,8 @@ export const PHIL_705_SESSIONS_SOURCE: Phil705Session[] = [
   "id": 14,
   "title": "Epistemology: Knowledge, Opinion, and the Sage",
   "block": "Block F",
-  "primarySources": "L&S 41A–C; DL VII.46–48; Sextus AM 7.151–157; L&S 40P–Q",
-  "keyConcepts": "Epistēmē (knowledge); doxa (opinion); katalepsis (cognitive grasp); the Sage as epistemic ideal; the prokopton",
+  "primarySources": "Cicero, Academica I.40–44 and II.18, II.76–78, II.143–145; Diogenes Laërtius VII.46–48; Epictetus, Discourses 1.28, 2.26 and 3.3; Seneca, Letters 42 and 75; Plutarch's essay on progress in virtue (Sextus Empiricus and Stobaeus are not in the course corpus and are not used here)",
+  "keyConcepts": "Impression (phantasia) and the apprehending impression; assent (sunkatathesis) as voluntary; comprehension (katalēpsis) placed between knowledge and ignorance and open to wise and foolish alike; knowledge (epistēmē) as a grasp that cannot be shaken by argument; opinion (doxa) as weak assent; freedom from precipitancy, wariness and irrefutability; the sage and the person making progress (prokoptōn), who is still counted among the fools",
   "preSeminarBriefing": {
     "problem": "We have established the Stoic theory of impressions and the criterion of truth — the cognitive impression (katalēptikē phantasia). Now we ask: what is the relationship between a cognitive impression and knowledge? The Stoics drew a sharp distinction between epistēmē (knowledge — secure, stable, irrefutable) and doxa (mere opinion — unstable, fallible, open to revision). Only the Sage has epistēmē. The rest of us have, at best, katalepsis — a cognitive grasp that falls short of the Sage's secure knowledge.",
     "whyItMatters": "The Stoic epistemology is not just theory — it is a diagnosis and a program. The diagnosis: most human beings mistake opinion for knowledge and therefore live unstably, blown about by arguments, impressions, and circumstances. The program: through philosophical training, one progresses from opining to grasping to knowing — from the non-Sage to the Sage.",
@@ -2544,126 +2544,126 @@ export const PHIL_705_SESSIONS_SOURCE: Phil705Session[] = [
   ],
   "exercises": [
     {
-      "title": "Exercise 14.1 — Reconstruction",
-      "body": "Apply the three-way distinction (epistēmē, katalepsis, doxa) to each of the following cases. Explain your classification:\na) A student correctly answers a geometry problem by copying a method from memory without understanding why it works.\nb) A philosopher correctly identifies a cognitive impression in the moment — 'this apple is red' — with firm assent and no error.\nc) The Sage assesses the entire natural order and understands the interconnected necessity of all things.\nd) A person believes the earth is round because everyone says so, has no arguments for it, but happens to be correct.",
-      "answer": "a) True doxa — correct answer by mechanical reproduction without understanding. Could be shaken by a different problem type. No genuine grasp. b) Katalepsis — firm assent to a cognitive impression. A genuine cognitive achievement, but isolated — does not yet constitute systematic knowledge. c) Epistēmē — the Sage's systematic, immune, interconnected grasp. d) True doxa — correct belief without the right epistemic grounds. If challenged, the person has no resources. The Stoics would say: this is epistemically indistinguishable from false doxa in terms of its grounds, even though it happens to be true."
+      "title": "Exercise 14.1: The Ladder of the Hand",
+      "body": "Cicero reports that Zeno illustrated his theory with four gestures: the open palm, the fingers a little closed, the closed fist, and the fist gripped by the other hand.\na) Name the stage each gesture stands for.\nb) Match each of the first three stages to a clause in the Stoic definitions quoted in Part 1.\nc) Why does only the last stage belong to the wise alone?",
+      "answer": "a) Open palm: perception or impression. Fingers partly closed: assent. Fist: comprehension (katalēpsis). Fist gripped by the other hand: knowledge.\n\nb) The impression: Diogenes' apprehending presentation, 'that which proceeds from a real object, agrees with that object itself, and has been imprinted seal-fashion and stamped upon the mind'. Assent: Cicero's 'placed in ourselves and voluntary'. Comprehension: an impression that 'had been received and approved', that is, assent given to an apprehending impression.\n\nc) Because knowledge is a grasp that 'could not be eradicated by reason', or in Diogenes' words a state that 'cannot be shaken by argument'. A fool can grasp a true impression, but in a mind full of opinions any single grasp can still be argued away. Only the sage holds every belief firmly, so only the sage's grasps are knowledge. The image of the second hand as the rest of one's beliefs is the course's gloss, not Zeno's."
     },
     {
-      "title": "Exercise 14.2 — Analysis",
-      "body": "The Stoics claimed there is no stable intermediate between knowledge and ignorance. Evaluate this claim:\na) What is the strongest argument for it? (Use the swamp analogy or construct your own.)\nb) What is the strongest objection? (Consider: isn't most of science 'stable intermediate' knowledge — highly reliable but not immune to revision?)\nc) How might a Stoic respond to the scientific-knowledge objection?\nd) Is the Stoic position a useful ideal even if it is never fully realized?",
-      "answer": "a) Strongest argument: if a belief can be revised by argument, it was not truly knowledge — it was a strongly held opinion. Genuine knowledge must be immune to rational challenge because it is based on a complete and correct grasp of the grounds. The person whose 'knowledge' can be overturned by a clever sophist was never truly knowing — just firmly opining. b) Strongest objection: science produces highly reliable, well-evidenced beliefs that are in principle revisable but in practice extraordinarily stable. Newtonian mechanics is 'not immune to revision' (Einstein) but it is certainly not mere doxa. c) Stoic response: scientific reliability is a matter of degree of katalepsis, not epistēmē. Scientific beliefs are maximally refined doxa — much better than ordinary opinion — but until they are grounded in a complete systematic understanding of why everything must be as it is, they remain revisable and therefore not epistēmē. d) Yes — the ideal orients the direction of progress even if it is never fully reached. The value of a perfect circle as a concept does not require that any actual circle be perfect."
+      "title": "Exercise 14.2: Between Knowledge and Ignorance",
+      "body": "Cicero's Varro says Zeno placed comprehension 'between knowledge and ignorance'. Seneca says that one who makes progress 'is still numbered with the fools'.\na) Does Seneca contradict Varro? Explain.\nb) What did Arcesilas deny, according to Zeller, and why does his denial show what the Stoics held?\nc) An earlier version of this course said the Stoics allowed no intermediate between knowledge and ignorance. Rewrite that claim so that it is true.",
+      "answer": "a) No. Varro is talking about acts of grasping: comprehension is a true and trustworthy grasp that falls short of knowledge. Seneca is talking about persons: there is no third kind of person between the wise and the fool. A fool can have many comprehensions and still be a fool.\n\nb) Arcesilas denied that there could be 'a kind of conviction common to the wise and the unwise', holding instead that the wise man's conviction is always knowledge and the fool's always opinion. He would only need to deny this if the Stoics asserted it, so his attack confirms that comprehension was meant to be available to the non-wise.\n\nc) Something like: there is no intermediate between the wise and the foolish person, or between virtue and vice; but between knowledge and ignorance stands comprehension, which wise and foolish share."
     },
     {
-      "title": "Exercise 14.3 — Socratic Proctor Warm-Up",
-      "body": "The Stoic Sage is described as having knowledge that is 'immune to argument' — no counterargument can dislodge it. A critic might say: this is not an epistemic ideal but an epistemic vice. Immunity to argument sounds like dogmatism. Write 150–200 words distinguishing Stoic epistēmē from dogmatism.",
-      "answer": "[Open response. Strong answer: dogmatism is the refusal to consider counterarguments on the basis of authority, habit, or emotion — not on the basis of actual understanding. Stoic epistēmē is immune to argument not because the Sage ignores counterarguments but because the Sage's grasp of the truth is so complete and well-grounded that no argument can provide a genuine challenge. The Sage can evaluate every counterargument and see where it goes wrong. This is not closed-mindedness — it is the confidence of complete understanding. Compare: a master mathematician is 'immune' to an invalid proof of 2+2=5 not because they refuse to look at it but because they understand exactly why it fails. That immunity is the sign of knowledge, not dogmatism.]"
+      "title": "Exercise 14.3: Arcesilas against Zeno",
+      "body": "Using Cicero, Academica II.76–78, set out Arcesilas's challenge as an argument with numbered premises.\na) What did Zeno add to his definition when pressed, and why?\nb) Show how, if the added clause can never be met, the wise person must withhold all assent.\nc) Which premise would a Stoic deny?",
+      "answer": "a) Asked whether a true impression could be of the same character as a false one, Zeno accepted the addition 'That nothing false could be perceived; nor anything true either, if it was of such a character as that which was false.' Without it, a person could grasp something that might as well have been false, which is no grasp at all.\n\nb) 1. The wise person never opines (both sides agree). 2. To assent to what is not graspable is to opine. 3. An impression is graspable only if no false impression could be just like it. 4. For every true impression a false one could be just like it (Arcesilas's claim). 5. So no impression is graspable. 6. So the wise person must never assent.\n\nc) Premise 4. The Stoics hold that apprehending impressions have a distinctive character, which Cicero's Varro calls 'some especial character' of the things seen, that no false impression shares. Zeller notes that they could defend this only by a relative test, the strength with which such impressions press themselves on us, which is where the Academics kept attacking."
     },
     {
-      "title": "Exercise 14.4 — Formal Logic",
-      "body": "The Stoics held: 'If S has epistēmē, then S cannot be argued out of it. S can be argued out of their belief B. Therefore S does not have epistēmē regarding B.'\na) Which indemonstrable is this?\nb) Is the argument valid? Is it sound for ordinary humans?\nc) Now run the contrapositive: 'If S cannot be argued out of B, then S has epistēmē regarding B.' Is this the same argument? Is it valid? Is it too strong?",
-      "answer": "a) 2nd indemonstrable (modus tollens): If P then Q; not-Q; therefore not-P. Valid. b) Valid — the logical form is correct. Sound for ordinary humans: the minor premise ('S can be argued out of their belief') is almost always true for non-Sages. Most people can be argued out of almost any belief. So the argument is sound as a general diagnosis of the human epistemic condition. c) The contrapositive is logically equivalent to the original — 'If not-Q then not-P' is the same as 'If P then Q' by contraposition. But the direction of use is different: using it to conclude that stubbornness = knowledge would be wrong. 'Cannot be argued out of' can describe dogmatism as well as epistēmē. The Stoics would say: the immunity must arise from complete understanding, not mere resistance. The contrapositive is valid but requires careful interpretation of 'cannot be argued out of.'"
+      "title": "Exercise 14.4: Medea and Assent",
+      "body": "Read Epictetus, Discourses 1.28, as quoted in Part 3.\na) What does Epictetus say we cannot do with an impression that plainly seems false?\nb) What was Medea's error, on his account, and what would cure it?\nc) If we cannot assent to what plainly seems false, in what sense is assent 'voluntary'?",
+      "answer": "a) We cannot assent to it: 'Imagine (persuade yourself), if you can, that it is now night. It is not possible.' No one assents to a falsehood as false; 'the falsity seemed to him to be true'.\n\nb) She judged that vengeance on Jason was more profitable than sparing her children. 'It was so; but she was deceived.' The cure is to show her plainly that she is deceived; then 'she will not do it'. Her error is a false judgment about what is good, not a choice against what she saw as best.\n\nc) The course's suggestion: freedom lies where impressions are not plain. Epictetus names three natural responses, to assent to the true, dissent from the false and 'remain in suspense as to that which is uncertain'. Most impressions are unclear, and there we choose whether to rush or wait; Zeller puts it that assent 'generally speaking, rests with us'. Training in this choice is what Diogenes calls freedom from precipitancy."
     }
   ],
   "quiz": [
     {
-      "question": "The Stoic term 'epistēmē' is best defined as:",
+      "question": "In Zeno's demonstration as Cicero reports it, what did the closed fist stand for?",
       "options": [
-        "A) Secure, stable, systematic cognitive grasp immune to argument — possessed only by the Sage",
-        "B) Any true belief held with confidence",
-        "C) The act of apprehending a cognitive impression",
-        "D) A well-evidenced scientific hypothesis"
-      ],
-      "correct": "A"
-    },
-    {
-      "question": "The difference between katalepsis and epistēmē is:",
-      "options": [
-        "A) Katalepsis is false; epistēmē is true",
-        "B) Katalepsis is individual cognitive grasp of particular truths; epistēmē is systematic, immune, interconnected knowledge",
-        "C) Katalepsis requires a cognitive impression; epistēmē does not",
-        "D) There is no meaningful distinction — they are synonyms"
-      ],
-      "correct": "B"
-    },
-    {
-      "question": "Doxa (opinion) can be:",
-      "options": [
-        "A) Only false — doxa is always a mistake",
-        "B) Elevated to epistēmē by repeated confirmation",
-        "C) True or false — but even true doxa is epistemically worthless because it is not properly grounded",
-        "D) Only held by non-philosophers"
+        "A) Assent",
+        "B) Knowledge",
+        "C) Comprehension",
+        "D) Perception"
       ],
       "correct": "C"
     },
     {
-      "question": "The Stoic claim that 'there is no stable intermediate between knowledge and ignorance' means:",
+      "question": "According to Cicero's Varro, where did Zeno place comprehension?",
       "options": [
-        "A) Humans either know everything or know nothing",
-        "B) Any belief that can be revised by argument is merely doxa, however firmly held — there is no dignified stable middle ground",
-        "C) Progress in philosophy is impossible",
-        "D) The Sage knows nothing and the fool knows everything"
-      ],
-      "correct": "B"
-    },
-    {
-      "question": "The 'prokopton' is:",
-      "options": [
-        "A) One who is making philosophical progress — developing katalepsis, working toward the Sage ideal",
-        "B) The ideal Stoic Sage who has achieved epistēmē",
-        "C) A Stoic term for doxa",
-        "D) A student who has memorized the five indemonstrables"
+        "A) Between knowledge and ignorance, trustworthy but neither right nor wrong",
+        "B) Above knowledge, as its foundation and completion",
+        "C) Among the opinions, since it can be argued away",
+        "D) Only in the mind of the sage"
       ],
       "correct": "A"
     },
     {
-      "question": "The Stoics compared the epistemic difference between doxa and epistēmē to:",
+      "question": "How does Diogenes Laërtius report the Stoic definition of knowledge?",
       "options": [
-        "A) The difference between running and walking",
-        "B) The difference between youth and old age",
-        "C) Looking through clear glass versus frosted glass",
-        "D) Standing on firm ground versus standing in a swamp — the swamp may not be sinking you now, but it is unstable"
+        "A) Any true assent",
+        "B) Assent given to an apprehending impression",
+        "C) An opinion confirmed by the wise",
+        "D) Unerring apprehension, or a state that in receiving impressions cannot be shaken by argument"
       ],
       "correct": "D"
     },
     {
-      "question": "Why does the Stoic Sage's immunity to argument NOT constitute dogmatism, according to the Stoic view?",
+      "question": "Which claim does this session attribute to the Stoics?",
       "options": [
-        "A) Because the Sage never engages with opposing arguments",
-        "B) Because the Sage has been certified by a philosophical institution",
-        "C) Because the Sage's immunity arises from complete understanding of the grounds — the Sage can evaluate every counterargument and see where it fails",
-        "D) Because the Sage uses only the five indemonstrables"
+        "A) No act of grasping lies between knowledge and ignorance",
+        "B) One who makes progress is still counted among the fools, though separated from them by a long interval",
+        "C) The person making progress is half wise and half foolish",
+        "D) A true opinion is as good as knowledge"
+      ],
+      "correct": "B"
+    },
+    {
+      "question": "What is freedom from precipitancy, in Diogenes' list?",
+      "options": [
+        "A) Knowledge of when to give or withhold assent to impressions",
+        "B) Refusing all assent, as the Academics advised",
+        "C) Speed and skill in answering questions",
+        "D) Trust in the senses whatever they report"
+      ],
+      "correct": "A"
+    },
+    {
+      "question": "How does Zeno describe opinion in Cicero's report?",
+      "options": [
+        "A) Firm assent held by the wise",
+        "B) The name for a fool's comprehensions",
+        "C) Weak, and compatible with what was false or unknown",
+        "D) The same as knowledge in the unwise"
       ],
       "correct": "C"
     },
     {
-      "question": "The three parts of Stoic philosophical education (logic, physics, ethics) relate to the prokopton's epistemic development because:",
+      "question": "What does Epictetus claim in Discourses 1.28?",
       "options": [
-        "A) Each part must be memorized before the next can be studied",
-        "B) Together they build the systematic interconnected understanding required for epistēmē — logic for evaluating impressions, physics for understanding the world, ethics for aligning action with truth",
-        "C) Only logic contributes to epistēmē; physics and ethics produce doxa",
-        "D) The three parts are independent — progress in one does not affect the others"
+        "A) We can assent to anything we choose",
+        "B) No one assents to a falsehood as false; the falsity seemed true",
+        "C) Medea saw that vengeance was wrong and chose it anyway",
+        "D) Only the sage assents voluntarily"
       ],
       "correct": "B"
     },
     {
-      "question": "True doxa differs from false doxa in:",
+      "question": "What is Seneca's point about the phoenix in Letter 42?",
       "options": [
-        "A) Its stability — true doxa cannot be revised",
-        "B) Its relation to cognitive impressions — true doxa is always based on a cognitive impression",
-        "C) The degree of confidence with which it is held",
-        "D) Its truth value only — both are epistemically equivalent in terms of their grounds and reliability"
+        "A) The wise are reborn every five hundred years",
+        "B) The Stoic sage is a myth and should be dropped",
+        "C) His friend is a good man of the first class",
+        "D) A good man of the first class may arise perhaps once in five hundred years, and the friend is at best of the second grade"
       ],
       "correct": "D"
     },
     {
-      "question": "The Stoic claim that the Sage is 'rarer than the phoenix' indicates:",
+      "question": "How does Seneca describe the first class of those making progress in Letter 75?",
       "options": [
-        "A) That the Sage ideal is impossible and should be abandoned",
-        "B) That Sagehood is a practical ideal rarely achieved — but this does not diminish the value of the prokopton's progress",
-        "C) That the Stoics did not believe their own epistemology",
-        "D) That the Sage exists only in the past, not the present"
+        "A) They have laid aside passions and vices and cannot slip back, but are not yet aware of it",
+        "B) They have escaped avarice but still feel anger",
+        "C) They can still slip back into their former state",
+        "D) They are already wise"
       ],
-      "correct": "B"
+      "correct": "A"
+    },
+    {
+      "question": "In Cicero's account, what did Arcesilas press Zeno on?",
+      "options": [
+        "A) Whether the gods exist",
+        "B) Whether every proposition is true or false",
+        "C) Whether a true impression could be just like a false one",
+        "D) The meaning of the four hand gestures"
+      ],
+      "correct": "C"
     }
   ]
 },
