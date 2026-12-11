@@ -977,7 +977,7 @@ export const PHIL_705_SESSIONS_SOURCE: Phil705Session[] = [
     id: 6,
     title: 'Assent: Synkatathesis',
     block: 'Block B',
-    primarySources: 'L&S 53A–B; Epictetus, Discourses 1.1.1–12; L&S 40N',
+    primarySources: 'Epictetus, Discourses 1.1, 1.28, 3.3; Enchiridion 5; Gellius, Attic Nights 19.1; Seneca, On Anger 2.1–2.5; Cicero, Academica (L&S 53A–B, 40N)',
     keyConcepts: 'Synkatathesis (assent); withholding assent (epochē); the bridge to ethics; responsibility',
     preSeminarBriefing: {
       problem:
@@ -1029,7 +1029,7 @@ export const PHIL_705_SESSIONS_SOURCE: Phil705Session[] = [
         body:
           'Trace the full chain from Sessions 4–6 for the following scenario: you are told that a close friend has died. Map the Stoic psychological sequence:\na) What impression arrives, and what is its propositional content?\nb) What is the Stoic account of the pain you feel?\nc) What assent would the non-Sage give that the Sage would not?\nd) What would the Sage assent to instead?',
         answer:
-          "a) The impression: 'My friend has died' — propositional content available for assent. b) The pain (the sensation of loss) arrives as a natural response — the Stoics do not deny this. They called these propatheiai — pre-emotional responses that are not in themselves passions. c) Non-Sage assents to: 'This is terrible, this is a great evil, my happiness is destroyed.' d) Sage might assent to: 'My friend has died' (the fact) but withholds assent from 'this is terrible' — recognizing death as an indifferent, not an evil.",
+          "a) The impression: 'My friend has died' — propositional content available for assent. b) The pain (the sensation of loss) arrives as a natural response — the Stoics do not deny this. Seneca, in Book II of On Anger, calls such first movements rudiments that may grow into passions; later writers call them propatheiai. They are not in themselves passions. c) Non-Sage assents to: 'This is terrible, this is a great evil, my happiness is destroyed.' d) Sage might assent to: 'My friend has died' (the fact) but withholds assent from 'this is terrible' — recognizing death as an indifferent, not an evil.",
       },
       {
         title: 'Exercise 6.2 — Analysis',
@@ -1041,9 +1041,9 @@ export const PHIL_705_SESSIONS_SOURCE: Phil705Session[] = [
       {
         title: 'Exercise 6.3 — Socratic Proctor Warm-Up',
         body:
-          "The Stoics claimed assent is always up to us — we can always withhold it. But consider compelled beliefs: if you are shown overwhelming evidence that 2+2=4, can you withhold assent? If someone points a gun at your head, can you withhold assent from the impression 'this is dangerous'? Write 150–200 words on whether there are compelled assents, and whether this undermines the Stoic theory.",
+          "The Stoics claimed assent is up to us. Yet in the Academica Lucullus says the mind must yield to what is evident, as a scale sinks under a weight, and Epictetus says you cannot persuade yourself that it is night while you look at the day. If someone points a gun at your head, can you withhold assent from the impression 'there is a gun'? From 'this is terrible'? Write 150–200 words on whether there are compelled assents, and whether this undermines the Stoic theory.",
         answer:
-          "[Open response. Strong Stoic answer: the Stoics acknowledged that cognitive impressions compel assent in the Sage — but this is because the impression is objectively reliable, not because the Sage has lost control. The Sage assents to 2+2=4 because it is a cognitive impression, not because they are forced. The question is about the evaluative assents — the 'this is terrible' — which are never compelled. Even facing a gun, the Sage can assent to 'there is a gun' (factual) without assenting to 'this is terrible for me' (evaluative).]",
+          "[Open response. Strong Stoic answer: yes, assent to what is plainly evident is compelled, for everyone and not only the Sage. Lucullus says the mind must yield to the evident, and Epictetus compares the soul to a money-changer who cannot refuse Caesar's coin. But the compulsion comes from the nature of reason itself, which inclines to the true; nothing outside forces the assent in, so it is still the mind's own act. The gun shows the line. 'There is a gun' is evident and draws assent at once. 'This is terrible for me' is not evident at all: it is a further judgment about value, and there the mind can and should hold back. The bodily shock that comes first, the pallor Gellius saw in the Stoic on the ship, is not an assent and is not up to us.]",
       },
       {
         title: 'Exercise 6.4 — Formal Logic',
@@ -1129,7 +1129,7 @@ export const PHIL_705_SESSIONS_SOURCE: Phil705Session[] = [
         options: [
           'A) The Sage feels no impressions of loss or pain',
           'B) The Sage has a different physical soul-substance',
-          'C) The Sage assents only to cognitive impressions and withholds assent from evaluative additions',
+          'C) The Sage receives the same frightening impressions but refuses assent to false evaluative additions, such as that the event is terrible',
           'D) The Sage never receives impressions of bad events',
         ],
         correct: 'C',
@@ -1139,7 +1139,7 @@ export const PHIL_705_SESSIONS_SOURCE: Phil705Session[] = [
         options: [
           'A) It shows that ethics can be reduced to formal argument',
           'B) It establishes that our judgments — which are acts of assent — are the source of our emotional states and actions, making us responsible for them',
-          'C) It demonstrates that all ethical claims are propositions subject to truth-value assessment',
+          'C) It shows that ethical claims, unlike logical ones, have no truth value',
           'D) It proves that the Sage has no emotions',
         ],
         correct: 'B',
