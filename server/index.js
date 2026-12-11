@@ -18,6 +18,7 @@ const { logRetrieval, attributeUsage } = require('./lib/retrieval-log');
 const { createAcademyGuard, withLeadingUserTurn } = require('./lib/academy-guard');
 const { expandCandidates, retrievalMode } = require('./lib/graph-boost');
 const { aboveSimilarityFloor, belowFloorLogRow } = require('./lib/cabinet-retrieval');
+const { createRateLimiter, clientIp, clampMaxTokens } = require('./lib/rate-limit');
 const { counselorRetrievalParams, isCounselorVisible, modernFenceParams, passesModernFence } = require('./lib/corpus-fence');
 const corpusSearch = require('./lib/corpus-search');
 const { detectNamedAuthors, getPrimaryAuthors, reserveNamedPrimary, withinTimeout } = require('./lib/author-mentions');
@@ -360,6 +361,8 @@ async function callOpenAICompat(route, { model, system, messages, maxTokens }) {
 
 // Floor for /api/chat, whose callers pass their own ceiling.
 const CHAT_MIN_MAX_TOKENS = 1500;
+// Ceiling for the same callers: the clients ask for 2000 at most today.
+const CHAT_MAX_MAX_TOKENS = 8000;
 
 /**
  * A reply that stops because it hit its token ceiling ends mid-word, and the
@@ -820,6 +823,61 @@ async function isAdmin(userId) {
 
 const MESSAGE_LIMITS = { free: 10, premium: 50, pro: null };
 
+// Hourly limits on the routes that call a model (security review, Dec 2026).
+// Signed-in members are counted by their id; a request with no valid sign-in
+// is counted by its address, and every unsigned request to a route also shares
+// one hourly total, so rotating addresses cannot run the model key without end.
+// The member numbers sit well above normal use: they are there to stop abuse,
+// not to meter anyone. In memory only (server/lib/rate-limit.js).
+const modelCallLimiter = createRateLimiter({ windowMs: 60 * 60 * 1000 });
+const MODEL_ROUTE_LIMITS = {
+  chat_anonymous:   { perUser: null, perIp: 30, anonTotal: 300 },
+  memory_summarize: { perUser: 120, perIp: 30, anonTotal: 300 },
+  scrolls_generate: { perUser: 30,  perIp: 10, anonTotal: 100 },
+  onboard:          { perUser: 40,  perIp: 15, anonTotal: 100 },
+  ask:              { perUser: 60,  perIp: 15, anonTotal: 100 },
+  openai_compat:    { perUser: 60,  perIp: 15, anonTotal: 100 },
+};
+
+// Counts one call for this route. Sends a 429 and returns false when over a
+// limit. verifiedUserId is a JWT-verified id or null; a body id never counts.
+function takeModelCall(req, res, route, verifiedUserId) {
+  const cfg = MODEL_ROUTE_LIMITS[route];
+  if (!cfg) return true;
+  const refuse = (r) => {
+    res.set('Retry-After', String(r.retryAfterSeconds));
+    res.status(429).json({ error: 'rate_limited', message: 'Too many requests. Please try again a little later.', retryAfterSeconds: r.retryAfterSeconds });
+    return false;
+  };
+  if (verifiedUserId) {
+    if (cfg.perUser == null) return true;
+    const r = modelCallLimiter.take(`user:${route}:${verifiedUserId}`, cfg.perUser);
+    return r.allowed ? true : refuse(r);
+  }
+  const ipKey = `ip:${route}:${clientIp(req)}`;
+  const byIp = modelCallLimiter.take(ipKey, cfg.perIp);
+  if (!byIp.allowed) {
+    console.warn(`[rate-limit] ${route} refused an unsigned caller (per address)`);
+    return refuse(byIp);
+  }
+  const total = modelCallLimiter.take(`anon:${route}`, cfg.anonTotal);
+  if (!total.allowed) {
+    modelCallLimiter.refund(ipKey);
+    console.warn(`[rate-limit] ${route} refused an unsigned caller (hourly total for unsigned callers)`);
+    return refuse(total);
+  }
+  return true;
+}
+
+// Express middleware form, for routes that do no sign-in check of their own.
+function limitModelRoute(route) {
+  return async (req, res, next) => {
+    let verifiedUserId = null;
+    try { verifiedUserId = await getAuthenticatedUserId(req); } catch { verifiedUserId = null; }
+    if (takeModelCall(req, res, route, verifiedUserId)) next();
+  };
+}
+
 // Canonical tiers are free | premium | pro (profiles.tier + is_premium,
 // written only by the billing webhooks). Legacy spellings fold into premium;
 // the old profiles.subscription_tier column is dead — never read it.
@@ -993,7 +1051,9 @@ async function enforceMessageLimit(req, res) {
   const { userId, tier } = await resolveUserTier(req);
   // Stash for the model ladder — one lookup per request.
   req.areteTier = tier;
-  if (!userId) return false; // anonymous flows: nothing to count against
+  // Anonymous flows have no daily count, so they get the hourly limit by
+  // address instead (they used to have no limit at all).
+  if (!userId) return !takeModelCall(req, res, 'chat_anonymous', null);
   // Run B, Part B5: a locked account (under 13) gets no Cabinet.
   if (req.areteLocked) {
     res.status(403).json({ error: 'account_locked' });
@@ -1050,6 +1110,31 @@ async function enforceMessageLimit(req, res) {
  * so a shared session always lists everyone present. The 'pending' placeholder
  * the client sends before a partner has actually joined is filtered out.
  */
+// Shared Cabinet sessions: decide server-side whether the signed-in member
+// belongs to the session, and list its participants from the database rather
+// than from the request. The session is a cabinet_conversations row; its owner
+// and its active session_participants rows are the participants (the same
+// rule as is_session_participant() in the database). Returns { ok: false }
+// for an unsigned request, a missing session or a non-participant.
+async function resolveSharedSessionAccess(verifiedUserId, sessionId) {
+  if (!verifiedUserId || typeof sessionId !== 'string' || !sessionId) return { ok: false };
+  try {
+    const [{ data: convo }, { data: rows }] = await Promise.all([
+      supabase.from('cabinet_conversations').select('user_id').eq('id', sessionId).maybeSingle(),
+      supabase.from('session_participants').select('user_id, status').eq('session_id', sessionId),
+    ]);
+    const active = (rows || []).filter(r => r?.user_id && (r.status || 'active') === 'active').map(r => r.user_id);
+    const ownerId = convo?.user_id || null;
+    const isMember = verifiedUserId === ownerId || active.includes(verifiedUserId);
+    if (!isMember) return { ok: false };
+    const participantIds = [...new Set([ownerId, ...active].filter(Boolean))];
+    return { ok: true, userId: verifiedUserId, participantIds };
+  } catch (err) {
+    console.error('[Cabinet] shared session check failed:', err?.message || err);
+    return { ok: false };
+  }
+}
+
 async function getParticipantProfiles(participantIds) {
   const ids = Array.isArray(participantIds)
     ? [...new Set(participantIds.filter(id => typeof id === 'string' && id && id !== 'pending'))]
@@ -1779,7 +1864,7 @@ app.post('/api/chat', async (req, res) => {
         // cutoff, since a reply ends when the model reaches end_turn. The
         // check-in callers ask for 350, which a normal check-in reply runs
         // past — so a client asking for less than the floor gets the floor.
-        max_tokens: Math.max(max_tokens || 1500, CHAT_MIN_MAX_TOKENS),
+        max_tokens: clampMaxTokens(max_tokens, { min: CHAT_MIN_MAX_TOKENS, max: CHAT_MAX_MAX_TOKENS, fallback: 1500 }),
         system: systemBlocks,
         messages: truncatedMessages,
         tools: [{ type: 'web_search_20250305', name: 'web_search' }],
@@ -1935,23 +2020,37 @@ async function handleCabinetChat(req, res) {
   // When sessionType is 'shared', fetch every participant's Know Thyself
   // profile and build a block the counselors see, so they respond to the
   // group dynamic. Solo sessions (the default) skip this entirely.
+  //
+  // Security: the participant list and the session are checked server-side.
+  // The ids in the body are not trusted, because anyone could otherwise name
+  // another member's id and read their profile, or write into a session they
+  // are not part of. Only a signed-in participant gets the shared context and
+  // the shared writes; anyone else is answered as a solo chat.
+  const sharedAccess = sessionType === 'shared'
+    ? await resolveSharedSessionAccess(req.areteVerifiedUserId || null, sessionId)
+    : null;
   let sharedContext = '';
-  if (sessionType === 'shared' && Array.isArray(participantIds) && participantIds.length > 0) {
-    const participants = await getParticipantProfiles(participantIds);
+  if (sharedAccess?.ok && sharedAccess.participantIds.length > 0) {
+    const participants = await getParticipantProfiles(sharedAccess.participantIds);
     sharedContext = buildSharedContext(participants);
   }
+
+  // Private context (journal-derived memory and the Know Thyself profile) is
+  // loaded only for the signed-in member, never for an id named in the body.
+  // An unsigned request gets the Cabinet without that context.
+  const privateUserId = req.areteVerifiedUserId || null;
 
   // --- Longitudinal memory (Layer 5) ---
   // One cached lookup per user per session — injected into every counselor's
   // system prompt below so they know this person over time. Empty for new users.
-  const longitudinalContext = await getLongitudinalContext(userId);
+  const longitudinalContext = privateUserId ? await getLongitudinalContext(privateUserId) : '';
 
   // --- Know Thyself (retention plan R6) ---
   // Built server-side so the parallel Cabinet finally sees the profile (and
   // so older app builds get it too). The client counts the assistant replies
   // since kt_completed_at and sends ktRepliesSinceComplete; under
   // KT_FRESH_REPLIES each reply is asked to make one explicit connection.
-  const ktSettings = await loadKnowThyselfSettings(userId);
+  const ktSettings = privateUserId ? await loadKnowThyselfSettings(privateUserId) : null;
   const ktRepliesSinceComplete = Number.isFinite(req.body?.ktRepliesSinceComplete) ? req.body.ktRepliesSinceComplete : null;
   const ktFresh = ktRepliesSinceComplete !== null && ktRepliesSinceComplete < KT_FRESH_REPLIES;
   const knowThyselfBlock = buildKnowThyselfBlock(ktSettings, { fresh: ktFresh });
@@ -2222,11 +2321,11 @@ async function handleCabinetChat(req, res) {
     // (already shown optimistically) while the partner receives them. Writes go
     // through the service-role client (RLS bypassed). Solo sessions skip this;
     // best-effort — a write failure never blocks the chat response.
-    if (sessionType === 'shared' && sessionId && userId) {
+    if (sharedAccess?.ok) {
       try {
         await supabase.from('session_messages').insert({
           session_id: sessionId,
-          user_id: userId,
+          user_id: sharedAccess.userId,
           role: 'user',
           content: question,
         });
@@ -2234,7 +2333,7 @@ async function handleCabinetChat(req, res) {
           .filter(r => !r.error && r.response)
           .map(r => ({
             session_id: sessionId,
-            user_id: userId,
+            user_id: sharedAccess.userId,
             role: 'assistant',
             content: r.response,
             counselor_id: r.counselorId ?? null,
@@ -2356,12 +2455,12 @@ async function handleCabinetChat(req, res) {
   // path — user message before the model fires, counselor reply after. Writes
   // go through the service-role client (RLS bypassed); best-effort, never block
   // the response. Solo sessions skip this entirely.
-  const isSharedWrite = sessionType === 'shared' && sessionId && userId;
+  const isSharedWrite = !!sharedAccess?.ok;
   if (isSharedWrite) {
     try {
       await supabase.from('session_messages').insert({
         session_id: sessionId,
-        user_id: userId,
+        user_id: sharedAccess.userId,
         role: 'user',
         content: lastUserMessage,
       });
@@ -2374,7 +2473,7 @@ async function handleCabinetChat(req, res) {
     try {
       await supabase.from('session_messages').insert({
         session_id: sessionId,
-        user_id: userId,
+        user_id: sharedAccess.userId,
         role: 'assistant',
         content: text,
         counselor_id: counselorSlug ?? null,
@@ -3337,7 +3436,7 @@ app.post('/api/broadcasts/seen', async (req, res) => {
 
 // ─── Conversation memory summarization ───────────────────────────────────────
 
-app.post('/api/memory/summarize', async (req, res) => {
+app.post('/api/memory/summarize', limitModelRoute('memory_summarize'), async (req, res) => {
   if (!CLAUDE_API_KEY) {
     return res.status(500).json({ error: 'Server configuration error: CLAUDE_API_KEY not set' });
   }
@@ -3404,7 +3503,7 @@ Return only the summary text — no preamble, no labels, no formatting.`,
 });
 
 // Onboarding agent endpoint — supports tools for structured profile generation
-app.post('/api/onboard', async (req, res) => {
+app.post('/api/onboard', limitModelRoute('onboard'), async (req, res) => {
   if (!CLAUDE_API_KEY) {
     return res.status(500).json({ error: 'Server configuration error: CLAUDE_API_KEY not set' });
   }
@@ -3434,7 +3533,7 @@ app.post('/api/onboard', async (req, res) => {
       },
       body: JSON.stringify({
         model: onboardModel,
-        max_tokens: Math.max(max_tokens || 0, 8000),
+        max_tokens: clampMaxTokens(max_tokens, { min: 8000, max: 16000, fallback: 8000 }),
         ...(onboardModel === 'claude-opus-5-5' ? { output_config: { effort: 'medium' } } : {}),
         system,
         messages,
@@ -3977,7 +4076,7 @@ You must respond with ONLY valid JSON in exactly this format, nothing else:
   return { title: scroll.title, body: scroll.body, counselor };
 }
 
-app.post('/api/scrolls/generate', async (req, res) => {
+app.post('/api/scrolls/generate', limitModelRoute('scrolls_generate'), async (req, res) => {
   if (!CLAUDE_API_KEY) {
     return res.status(500).json({ error: 'Server configuration error: CLAUDE_API_KEY not set' });
   }
@@ -5989,7 +6088,7 @@ END PASSAGES`;
 }
 
 // POST /ask — simple JSON endpoint
-app.post('/ask', async (req, res) => {
+app.post('/ask', limitModelRoute('ask'), async (req, res) => {
   try {
     const { question, author, top_k } = req.body;
     if (!question) return res.status(400).json({ error: 'question is required' });
@@ -6031,7 +6130,7 @@ app.post('/ask', async (req, res) => {
 });
 
 // POST /v1/chat/completions — OpenAI-compatible endpoint
-app.post('/v1/chat/completions', async (req, res) => {
+app.post('/v1/chat/completions', limitModelRoute('openai_compat'), async (req, res) => {
   try {
     const { messages, max_tokens } = req.body;
     if (!messages || !messages.length) {
@@ -6060,7 +6159,7 @@ app.post('/v1/chat/completions', async (req, res) => {
       },
       body: JSON.stringify({
         model: 'claude-sonnet-5-5',
-        max_tokens: max_tokens || 1024,
+        max_tokens: clampMaxTokens(max_tokens, { max: 2048, fallback: 1024 }),
         thinking: { type: 'between_tools' },
         system: finalSystem,
         messages: userMessages,
