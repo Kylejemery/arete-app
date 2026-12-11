@@ -55,7 +55,7 @@ export const PHIL_704_SESSIONS_SOURCE: Phil704Session[] = [
     quiz: [
       {
         type: 'mc',
-        question: "1. 'Vindica te tibi' — the command that opens the Letters — means:",
+        question: "1. The command that opens the Letters (Latin vindica te tibi; Gummere renders it 'set yourself free for your own sake') means:",
         options: [
           "'Avenge yourself upon others'",
           "'Claim yourself for yourself'",
@@ -83,11 +83,11 @@ export const PHIL_704_SESSIONS_SOURCE: Phil704Session[] = [
           "Stop reading and practice instead",
         ],
         correct: 2,
-        explanation: "'Everywhere is nowhere.' Wandering among many books feeds restlessness; the method is few masters, daily dosage — one thing (unum aliquid) digested against the day's troubles.",
+        explanation: "'Everywhere means nowhere.' Wandering among many books feeds restlessness; the method is few masters, daily dosage — one thing (unum aliquid) digested against the day's troubles.",
       },
       {
         question: "5. Why does Seneca — a Stoic — end his early letters with quotations from Epicurus?",
-        answer: "'What is true is mine, whoever said it.' The daily gift teaches that the practice matters more than school property lines, and that a mind in training needs one small, portable maxim to carry — compression for daily use.",
+        answer: "'Whatever is well said by anyone is mine,' as Ep. 16 puts it. The daily gift teaches that the practice matters more than school property lines, and that a mind in training needs one small, portable maxim to carry — compression for daily use.",
       },
       {
         question: "6. In what sense do the Letters have two addressees?",
@@ -103,7 +103,7 @@ export const PHIL_704_SESSIONS_SOURCE: Phil704Session[] = [
       },
       {
         question: "9. Why does Ep. 5 forbid the costume of philosophy — the filthy cloak, the ostentatious austerity?",
-        answer: "Because display repels the people philosophy would help and corrupts the practitioner: the advertisement becomes the practice. The difference should be inward — 'let our outside conform to the crowd' — discipline without costume.",
+        answer: "Because display repels the people philosophy would help and corrupts the practitioner: the advertisement becomes the practice. The difference should be inward: 'Inwardly, we ought to be different in all respects, but our exterior should conform to society.' Discipline without costume.",
       },
       {
         question: "10. How does Ep. 1's time audit continue the training of PHIL 703's discipline of desire?",
@@ -157,10 +157,10 @@ export const PHIL_704_SESSIONS_SOURCE: Phil704Session[] = [
       },
       {
         type: 'mc',
-        question: "2. 'The way is long through precepts…' — Ep. 6 completes the sentence:",
+        question: "2. 'The way is long if one follows precepts…' Ep. 6 completes the sentence:",
         options: [
           "'…and longer still through books'",
-          "'…short and effective through examples'",
+          "'…but short and helpful, if one follows patterns'",
           "'…but sure through repetition'",
           "'…unless the teacher is severe'",
         ],
@@ -176,7 +176,7 @@ export const PHIL_704_SESSIONS_SOURCE: Phil704Session[] = [
         answer: "He needs no friend — his happiness rests on no external — but wants friends as virtue's field of exercise: someone to sit beside, rescue, and benefit. Because he does not lean on the friendship, his love is dependable precisely where the needy person's fails.",
       },
       {
-        question: "5. What distinguishes chosen friendship from friendship 'bought for a price'?",
+        question: "5. What distinguishes chosen friendship from the kind Ep. 9 calls 'a bargain and not a friendship'?",
         answer: "Utility friendships are contracted for advantage and dissolve exactly when advantage ends — when you need them. Judged friendship is chosen by character, invested in mutually, and holds at the sickbed and in disaster.",
       },
       {
@@ -197,7 +197,7 @@ export const PHIL_704_SESSIONS_SOURCE: Phil704Session[] = [
         answer: "Appoint an exemplary figure — a Cato — and live as if he watched, ordering every action as if seen. It exploits the fact that character forms under observation: the imagined witness applies the crowd's shaping force in reverse.",
       },
       {
-        question: "8. Explain 'the single circuit': how is one day a whole life in Ep. 12?",
+        question: "8. Ep. 12 pictures life as 'large circles enclosing smaller.' How is one day a whole life?",
         answer: "A day contains life's entire arc — dawn its childhood, dusk its death. Held rightly, each completed day is a completed life: 'let us say, I have lived.' Whoever ends the day so owes nothing to tomorrow, and whatever more comes is surplus received as gift.",
       },
       {
@@ -252,7 +252,7 @@ export const PHIL_704_SESSIONS_SOURCE: Phil704Session[] = [
     quiz: [
       {
         question: "1. How does Ep. 41 redirect Lucilius's piety, and what replaces petition?",
-        answer: "The divine is not remote and above, needing prayers sent up — 'God is near you, with you, within you.' A sacred spirit dwells inside, observing conduct and treating us as we treat it. Conduct replaces petition: every act is already the offering.",
+        answer: "The divine is not remote and above, needing prayers sent up — 'God is near you, he is with you, he is within you.' A sacred spirit dwells inside, observing conduct and treating us as we treat it. Conduct replaces petition: every act is already the offering.",
       },
       {
         type: 'mc',
@@ -272,11 +272,11 @@ export const PHIL_704_SESSIONS_SOURCE: Phil704Session[] = [
       },
       {
         question: "4. Reconstruct the drumbeat opening of Ep. 47 and its rhetorical work.",
-        answer: "'They are slaves. No — men. Slaves. No — housemates. Slaves. No — humble friends. Slaves. No — fellow slaves, since fortune has equal power over both.' Each correction strips one layer of the status costume until only shared humanity and shared exposure to fortune remain.",
+        answer: "'“They are slaves,” people declare. Nay, rather they are men. “Slaves!” No, comrades. “Slaves!” No, they are unpretentious friends. “Slaves!” No, they are our fellow-slaves, if one reflects that Fortune has equal rights over slaves and free men alike.' Each correction strips one layer of the status costume until only shared humanity and shared exposure to fortune remain.",
       },
       {
         question: "5. What does Seneca say the master's dining-room cruelty actually purchases?",
-        answer: "Hatred and danger: slaves who cannot speak before his face speak about him behind his back. 'As many enemies as slaves' describes what masters manufacture, not what slaves are. Respect, not fear, is the only safe currency — whom you respect, you cannot fear.",
+        answer: "Hatred and danger: slaves who cannot speak before his face speak about him behind his back. The proverb 'As many enemies as you have slaves' describes what masters manufacture, not what slaves are. Respect, not fear, is the only safe currency — whom you respect, you cannot fear.",
       },
       {
         type: 'msq',
@@ -292,7 +292,7 @@ export const PHIL_704_SESSIONS_SOURCE: Phil704Session[] = [
         explanation: "Everything but abolition. The letter humanizes radically — same seed, reversible fortune, the Golden Rule, voluntary slavery of the vicious — yet reforms the master's soul, not the law. That boundary is the letter's standing tension.",
       },
       {
-        question: "7. What is 'the lowest slavery' in Ep. 47, and why does it invert the room?",
+        question: "7. Ep. 47 says 'No servitude is more disgraceful than that which is self-imposed.' What is that servitude, and why does it invert the room?",
         answer: "Voluntary slavery — to lust, greed, ambition, and above all fear. Show me who is not a slave: the man in chains may be inwardly free while the master is owned by his appetites. Legal status and actual freedom come apart completely.",
       },
       {
@@ -362,15 +362,15 @@ export const PHIL_704_SESSIONS_SOURCE: Phil704Session[] = [
         explanation: "Duration adds nothing to a performance's quality. A short play well acted is complete; a long one badly acted is more of the badness. Quality, not quantity, completes.",
       },
       {
-        question: "2. What does 'the wise man lives as long as he ought, not as long as he can' deny?",
+        question: "2. What does 'the wise man will live as long as he ought, not as long as he can' deny?",
         answer: "That mere duration is a good. If length itself had value, declining more life could never be rational; but life's value is its moral quality, which does not accumulate by addition — so the measure of when to stop is 'ought' (honor, reason), not 'can' (biology, permission).",
       },
       {
         question: "3. What is the architectural function of the open door, in both Seneca and Epictetus?",
-        answer: "Every threat bottoms out in 'or you will die (sooner).' Because the exit exists and is known, that ultimate threat has no floor — so no compulsion built on it can grip. The door works closed: you live free precisely because you could leave.",
+        answer: "Every threat bottoms out in the same last clause: or else you will die sooner. Because the exit exists and is known, that ultimate threat has no floor — so no compulsion built on it can grip. The door works closed: you live free precisely because you could leave.",
       },
       {
-        question: "4. How does Seneca guard the doctrine against the 'lust for dying' (libido moriendi)?",
+        question: "4. How does Seneca guard the doctrine against the 'lust for death' (libido moriendi)?",
         answer: "The doctrine licenses leaving at reason's limit — the tyrant, the unendurable — not fleeing life. He condemns the appetite for death as its own pathology and counsels endurance through mere pain: the brave man's part is not to flee living but to know how to leave it.",
       },
       {
@@ -378,16 +378,16 @@ export const PHIL_704_SESSIONS_SOURCE: Phil704Session[] = [
         answer: "That he was not deliberating a great matter: living is common — slaves and animals live; the great matter is to die honorably, prudently, bravely. It relocates the deliberation from quantity of life (not a good) to quality of action (the only good) — the whole ethics applied at the hardest point.",
       },
       {
-        question: "6. Translate and unpack 'Vita non est imperfecta si honesta est.'",
-        answer: "'A life is not incomplete if it is honorable.' Completeness is a property of form, not length — wherever you stop, if you stop well, the whole is whole. Corollary: no amount of added years completes a life that never found its form.",
+        question: "6. Unpack Ep. 77's claim that 'life is not incomplete if it is honourable.'",
+        answer: "Completeness is a property of form, not length: 'At whatever point you leave off living, provided you leave off nobly, your life is a whole.' Corollary: no amount of added years completes a life that never found its form.",
       },
       {
         question: "7. What is Seneca's answer to the man who begs for more time?",
-        answer: "More time for what? 'You will do nothing new; you will see nothing new' — eat, sleep, desire, tire; the wheel repeats and only the rider ages. The plea for years is usually a plea to repeat oneself; the formed life is not in debt to tomorrow.",
+        answer: "More time for what? Ep. 24 gives the weary man's own words: 'I do nothing new; I see nothing new; sooner or later one sickens of this, also.' Eat, sleep, desire, tire; the wheel repeats and only the rider ages. The plea for years is usually a plea to repeat oneself; the formed life is not in debt to tomorrow.",
       },
       {
-        question: "8. Why is 'he who has learned to die has unlearned to be a slave' a sentence of political philosophy?",
-        answer: "Because every apparatus of compulsion — tyrant, flatterer, conscience-buying safety — bottoms out in the death threat. The person for whom death is rehearsed and unfeared is 'beyond the reach' of that power; severing the root fear disables the whole machinery of control.",
+        question: "8. Why is 'He who has learned to die has unlearned slavery' a sentence of political philosophy?",
+        answer: "Because every apparatus of compulsion — tyrant, flatterer, conscience-buying safety — bottoms out in the death threat. The person for whom death is rehearsed and unfeared is, in the letter's words, 'above any external power'; severing the root fear disables the whole machinery of control.",
       },
       {
         type: 'msq',
@@ -404,7 +404,7 @@ export const PHIL_704_SESSIONS_SOURCE: Phil704Session[] = [
       },
       {
         question: "10. What did Seneca bequeath his friends in 65 AD, and what standing does the scene give the letters?",
-        answer: "Forbidden his will, he left them 'the one thing he still possessed, and the best — the pattern of his life' (imago vitae suae), dictating through a slow, botched death. Whatever the verdict on his wealth, the death matched the letters: the premeditation was real rehearsal, performed when the order came.",
+        answer: "Forbidden his will, he left them, as L'Estrange tells it, 'the image of his life' (imago vitae suae), dictating through a slow, botched death. Whatever the verdict on his wealth, the death matched the letters: the premeditation was real rehearsal, performed when the order came.",
       },
     ],
     practiceAssignment: {
@@ -457,11 +457,11 @@ export const PHIL_704_SESSIONS_SOURCE: Phil704Session[] = [
           "The gods, teaching through inspiration",
         ],
         correct: 1,
-        explanation: "Cleverness (sagacitas) invented the mill and the arch — 'devised by lowly slaves.' Wisdom 'sits higher and trains not the hands but the soul.' Confusing the two confuses comfort with goodness.",
+        explanation: "Cleverness (sagacitas) invented the mill and the arch, things 'devised by the lowest grade of slaves.' 'Wisdom’s seat is higher; she trains not the hands, but is mistress of our minds.' Confusing the two confuses comfort with goodness.",
       },
       {
         question: "2. What is Seneca's evidence that nature made the necessities easy, and what did invention actually multiply?",
-        answer: "Thatch keeps out rain as well as gilded ceilings; hunger is satisfied long before luxury. Past the modest point of need, invention multiplied appetite rather than meeting it — 'the crafts ceased to be necessary when luxury began to be.'",
+        answer: "Thatch keeps out rain as well as gilded ceilings; hunger is satisfied long before luxury. Past the modest point of need, invention multiplied appetite rather than meeting it: 'All this sort of thing was born when luxury was being born.'",
       },
       {
         question: "3. Why is Ep. 90 not primitivism, and what is its actual diagnosis?",
@@ -469,14 +469,14 @@ export const PHIL_704_SESSIONS_SOURCE: Phil704Session[] = [
       },
       {
         question: "4. What does wisdom make, per Ep. 90, and how does the golden age sharpen the point?",
-        answer: "The soul's arts — justice, courage, self-command, knowledge of good and bad: 'philosophy did not make weapons or walls; it makes peace.' The golden age's innocents were good by ignorance of vice; the philosopher must reach innocence through knowledge — virtue chosen with the alternatives in view, which is harder and higher.",
+        answer: "The soul's arts — justice, courage, self-command, knowledge of good and bad: 'It is not wisdom that contrives arms, or walls, or instruments useful in war; nay, her voice is for peace.' The golden age's innocents were good by ignorance of vice; the philosopher must reach innocence through knowledge — virtue chosen with the alternatives in view, which is harder and higher.",
       },
       {
         question: "5. State Ep. 92's definition of the happy life and the argument that yields it.",
         answer: "A mind independent, upright, fearless, steadfast — reason perfected, i.e., virtue. Argument: good and evil live only in the rational part, where judgment is; what completes the rational part completes the human being; nothing bodily or external reaches it.",
       },
       {
-        question: "6. What does 'goods of the body, not of the man' demote, and to what status?",
+        question: "6. What does Ep. 92's line between goods of the body and goods of the man demote, and to what status?",
         answer: "Health, comfort, freedom from pain. They are preferred and used — conditions of performance, like a good stage for a play — but contribute nothing to the performance's worth, which lies wholly in the acting.",
       },
       {
@@ -484,12 +484,12 @@ export const PHIL_704_SESSIONS_SOURCE: Phil704Session[] = [
         answer: "Yes — diminished in no respect that counts, because the only respect that counts (virtue, the rational part) is untouched by the rack. The claim follows strictly from virtue's being the only good; to reject it you must locate and reject a premise, not just recoil.",
       },
       {
-        question: "8. How does Ep. 92 'close the loop' opened by Ep. 41?",
+        question: "8. How does Ep. 92 close the loop opened by Ep. 41?",
         answer: "Ep. 41 said aspirationally: praise only perfected reason. Ep. 92 grounds it analytically via the function argument: each thing's good is the excellence of its proper work; man's work is rational agency; so man's good is rational agency perfected. The rest of Stoicism is downstream bookkeeping.",
       },
       {
         type: 'msq',
-        question: "9. Which are the two 'marketing errors' of philosophy the pair of letters answers?",
+        question: "9. Which are the two marketing errors of philosophy the pair of letters answers?",
         options: [
           "Promising that inner work yields outer goods — practice and prosper",
           "Promising perfected reason to every student",
@@ -555,19 +555,19 @@ export const PHIL_704_SESSIONS_SOURCE: Phil704Session[] = [
           "Length of life is fortune's gift and cannot be influenced",
         ],
         correct: 1,
-        explanation: "The complaint against nature is reversed: like wealth, time squandered vanishes and time invested grows. 'We are not poor in it, but wasteful' — the embezzler is blaming his salary.",
+        explanation: "The complaint against nature is reversed: like wealth, time squandered vanishes and time invested grows. men 'covetously guard their property from waste, but when it comes to waste of time, they are most prodigal.' The embezzler is blaming his salary.",
       },
       {
         question: "2. Who are the occupati, and what is the distinction that indicts them?",
-        answer: "The preoccupied — busy with levees, lawsuits, fortunes, banquets, fame — everything except living. The distinction: mere duration versus lived life. 'The part of life we really live is small'; the rest 'is not life, but time.'",
+        answer: "The preoccupied — busy with levees, lawsuits, fortunes, banquets, fame — everything except living. The distinction: mere duration versus lived life. 'We live a small part only of our lives'; the rest of 'all duration is time, not life.'",
       },
       {
         question: "3. Why is postponement 'the greatest waste of life'?",
-        answer: "It denies the present — the only time that is yours — by promising a future that belongs to fortune. 'At fifty I will retire' mortgages existing days against a maturity date fortune never signed; arranging 'the leftovers of your life for wisdom' is the shame of the deferral.",
+        answer: "It denies the present — the only time that is yours — by promising a future that belongs to fortune. Planning to retire at fifty mortgages existing days against a maturity date fortune never signed; saving only life's leftovers for wisdom is the shame of the deferral.",
       },
       {
         question: "4. Characterize the three tenses in chapter 10's arithmetic.",
-        answer: "The present is brief — a moving point; the future is doubtful — fortune's property; the past is certain — the one tense beyond fortune's jurisdiction, 'a sacred and dedicated possession' that cannot be disturbed.",
+        answer: "The present is brief — a moving point; the future is doubtful — fortune's property; the past is certain — the one tense beyond fortune's jurisdiction, 'a holy and consecrated part of our time' that cannot be disturbed.",
       },
       {
         question: "5. Why can only the untroubled mind visit its past, and what does this cost the busy man?",
@@ -575,15 +575,15 @@ export const PHIL_704_SESSIONS_SOURCE: Phil704Session[] = [
       },
       {
         question: "6. In what precise sense is the wise person's life 'long'?",
-        answer: "Retrospectively: a life is as long as the past it can bear to visit. Each deliberately lived day is banked irrevocably; the wise person's treasury compounds, while the busy octogenarian 'has existed long' but lived briefly — an infancy of actual life under white hair.",
+        answer: "Retrospectively: a life is as long as the past it can bear to visit. Each deliberately lived day is banked irrevocably; the wise person's treasury compounds, while the busy octogenarian 'has not lived long, but has only been long alive' — an infancy of actual life under white hair.",
       },
       {
         question: "7. What is Seneca's answer to 'is the alternative to busyness idleness?'",
-        answer: "No — 'leisure without letters is death, a tomb for the living man.' The alternative is the one occupation that repays time instead of consuming it: philosophy. Only those who make time for wisdom are truly at leisure, and only they truly live.",
+        answer: "No. As Ep. 82 puts it, 'Leisure without study is death; it is a tomb for the living man.' The alternative is the one occupation that repays time instead of consuming it: philosophy. Only those who make time for wisdom are truly at leisure, and only they truly live.",
       },
       {
-        question: "8. Explain 'annexing every age': what does the student of wisdom gain that the occupied man cannot?",
-        answer: "Admission to all time: arguing with Socrates, doubting with Carneades — the great dead receive every caller and send none away empty. These are the ancestors one chooses ('adopted' into the noblest families of intellect), making the wise life 'long as memory itself' across past, present, and future at once.",
+        question: "8. Students of philosophy 'annex every century to their own.' What do they gain that the occupied man cannot?",
+        answer: "Admission to all time: arguing with Socrates, doubting with Carneades — the great dead receive every caller and send none away empty. These are the ancestors one chooses, adopted into the noblest families of intellect, making the wise life as long as memory itself across past, present, and future at once.",
       },
       {
         type: 'msq',
@@ -596,7 +596,7 @@ export const PHIL_704_SESSIONS_SOURCE: Phil704Session[] = [
           "Sleep",
         ],
         correct: [0, 1, 2],
-        explanation: "'Call your days to account': others' claims, appetite's drift, and performance are the leaks. Philosophy is the one expenditure that repays; sleep Seneca leaves alone — the audit targets waking waste.",
+        explanation: "'Balance your account, and run over all the days of your life': others' claims, appetite's drift, and performance are the leaks. Philosophy is the one expenditure that repays; sleep Seneca leaves alone — the audit targets waking waste.",
       },
       {
         question: "10. Name the two ironies framing the essay and what each teaches.",
@@ -646,11 +646,11 @@ export const PHIL_704_SESSIONS_SOURCE: Phil704Session[] = [
     quiz: [
       {
         question: "1. Describe Serenus's condition in his own governing image, and why it is hard to treat.",
-        answer: "His soul is 'not storm-tossed, but seasick' — no crisis, just endless small pitching: dazzled by luxury after dining out, deflated from public service by one rebuff, oscillating between plain and grand style. It is hard to treat because nothing is dramatically wrong; the disease is the churn itself.",
+        answer: "His soul is, in his words, 'not suffering from a storm, but from sea-sickness' — no crisis, just endless small pitching: dazzled by luxury after dining out, deflated from public service by one rebuff, oscillating between plain and grand style. It is hard to treat because nothing is dramatically wrong; the disease is the churn itself.",
       },
       {
         question: "2. What is displicentia sui, and at what stage of practice does Seneca locate it?",
-        answer: "Self-discontent — the vacillation of a mind that nowhere finds rest, having left vice but not yet arrived at stability, 'unaccustomed to either.' It is the standard condition of the intermediate student: progress's middle miles feel like seasickness, expected rather than shameful.",
+        answer: "Self-discontent — the vacillation of a mind that nowhere finds rest, having left vice but not yet arrived at stability, used to neither. It is the standard condition of the intermediate student: progress's middle miles feel like seasickness, expected rather than shameful.",
       },
       {
         type: 'mc',
@@ -662,15 +662,15 @@ export const PHIL_704_SESSIONS_SOURCE: Phil704Session[] = [
           "It is forbidden to the philosopher",
         ],
         correct: 2,
-        explanation: "'They make journey after journey because they cannot change themselves' — the sick man changing position in bed, treating the mattress instead of the disease. (Travel as refreshment, distinct from escape, he later allows.)",
+        explanation: "'Thus one journey succeeds another, and one sight is changed for another,' yet the traveller 'follows himself': the sick man changing position in bed, treating the mattress instead of the disease. (Travel as refreshment, distinct from escape, he later allows.)",
       },
       {
         question: "4. State the first prescription and its crucial calibration.",
-        answer: "Activity on behalf of the commonwealth — the soul steadies in useful action. Calibrated: measure the task against your actual strength, and when full public life is closed or toxic, retreat by degrees, never absolutely — 'he who serves well as a private has not deserted.' Usefulness has a hundred stations between consul and hermit.",
+        answer: "Activity on behalf of the commonwealth — the soul steadies in useful action. Calibrated: measure the task against your actual strength, and when full public life is closed or toxic, retreat by degrees, never absolutely: 'The services of a good citizen are never thrown away.' Usefulness has a hundred stations between consul and hermit.",
       },
       {
         question: "5. What is the 'middle measure' of wealth and its rationale?",
-        answer: "Holdings 'which neither fall into poverty nor depart far from it' — enough to need nothing, little enough that fortune holds no hostage. Every possession above the line is surface area for anxiety: the man besieged by his own fortune.",
+        answer: "'The best amount of property to have is that which is enough to keep us from poverty, and which yet is not far removed from it': enough to need nothing, little enough that fortune holds no hostage. Every possession above the line is surface area for anxiety: the man besieged by his own fortune.",
       },
       {
         type: 'msq',
@@ -687,7 +687,7 @@ export const PHIL_704_SESSIONS_SOURCE: Phil704Session[] = [
       },
       {
         question: "7. Define euthymia/tranquillitas and name what the definition excludes — and does not exclude.",
-        answer: "The mind 'always equal, going its way steadily, at peace with itself, gladdened by what it has, adding nothing from outside.' It excludes dependence — a level set by outside deliveries. It does not exclude intensity, engagement, or grief's first bite; the tranquil mind is not the flat mind.",
+        answer: "The mind always equal, going its way steadily, at peace with itself, glad of what it has, adding nothing from outside. It excludes dependence — a level set by outside deliveries. It does not exclude intensity, engagement, or grief's first bite; the tranquil mind is not the flat mind.",
       },
       {
         question: "8. Explain 'the calm of a constitution ratified.'",
@@ -695,11 +695,11 @@ export const PHIL_704_SESSIONS_SOURCE: Phil704Session[] = [
       },
       {
         question: "9. How does premeditation of reversals serve tranquility, per this essay?",
-        answer: "Holding all externals 'as on loan, ready to return them without sadness when asked' removes the shock-exposure that keeps the soul pitching. What is rehearsed cannot ambush; the PHIL 702 discipline is cited as tranquility's foundation.",
+        answer: "Holding all externals as on loan, ready to say to fortune 'I give it back to you and return it willingly and thankfully,' removes the shock-exposure that keeps the soul pitching. What is rehearsed cannot ambush; the PHIL 702 discipline is cited as tranquility's foundation.",
       },
       {
         question: "10. What is the essay's closing counsel, and why is it the humane completion of the discipline?",
-        answer: "Mercy toward oneself: lapses will come — correct, resume, and refuse to despair over the disease (the meta-disease). The mind must be given repose 'as nourishment and strength.' The examined life includes examined rest; the strongest citadel has a commander who sleeps well.",
+        answer: "Mercy toward oneself: lapses will come — correct, resume, and refuse to despair over the disease (the meta-disease). Minds 'rise up better and more vigorous after rest.' The examined life includes examined rest; the strongest citadel has a commander who sleeps well.",
       },
     ],
     practiceAssignment: {
@@ -745,35 +745,35 @@ export const PHIL_704_SESSIONS_SOURCE: Phil704Session[] = [
     quiz: [
       {
         question: "1. State the essay's double inversion of Lucilius's question.",
-        answer: "First: nothing bad happens to good men — the 'bad things' (exile, poverty, pain, bereavement) are externals, which were never evils. Second: what does happen to them is providence's regard, not neglect — testing and training, 'God does not make a spoiled pet of a good man.'",
+        answer: "First: nothing bad happens to good men — the 'bad things' (exile, poverty, pain, bereavement) are externals, which were never evils. Second: what does happen to them is providence's regard, not neglect — testing and training: 'He does not pet the good man: He tries him, hardens him, and fits him for Himself.'",
       },
       {
-        question: "2. Why is 'nothing bad can happen to a good man' not wordplay?",
-        answer: "It cashes out the function argument under pressure: if the human good is perfected reason, the only genuine harm is what damages that — one's own false assent or vice. Externals harm body and estate ('goods of the body, not of the man') but cannot make the good person worse — and what cannot make you worse is not, strictly, an evil.",
+        question: "2. Why is 'no evil can befall a good man' not wordplay?",
+        answer: "It cashes out the function argument under pressure: if the human good is perfected reason, the only genuine harm is what damages that — one's own false assent or vice. Externals harm body and estate, goods of the body rather than of the man, but cannot make the good person worse — and what cannot make you worse is not, strictly, an evil.",
       },
       {
         type: 'mc',
-        question: "3. 'Quos deus probat…' — the essay's training formula runs:",
+        question: "3. The essay's training formula runs:",
         options: [
-          "'Those whom God approves, he rewards with ease'",
-          "'Those whom God approves, he hardens, examines, exercises'",
-          "'Those whom God approves, he shields from fortune'",
-          "'Those whom God approves, he takes early'",
+          "God rewards those he approves with ease",
+          "'God hardens, reviews, and exercises those whom He tests and loves'",
+          "God shields those he approves from fortune",
+          "God takes those he approves early",
         ],
         correct: 1,
-        explanation: "And those seemingly favored with ease are being 'kept soft for evils to come.' God's love is 'a father's love, not a mother's fondness' — the gymnasium and the army, not the nursery.",
+        explanation: "And 'those whom He seems to indulge and spare, He is keeping out of condition to meet their coming misfortunes.' 'God bears a fatherly mind towards good men': the gymnasium and the army, not the nursery.",
       },
       {
         question: "4. How does the chosen soldier read his hard assignment, and what does the reading teach?",
-        answer: "'The general has judged well of me' — not 'wronged me.' Hard lots are commissions, evidence of estimation rather than neglect. The same event is injury or honor depending entirely on the judgment brought to it.",
+        answer: "'He has judged well of me,' not 'he has wronged me.' Hard lots are commissions, evidence of estimation rather than neglect. The same event is injury or honor depending entirely on the judgment brought to it.",
       },
       {
         question: "5. Whom does Seneca pity most, and why?",
-        answer: "The man no adversity has ever touched: 'you have passed through life without an adversary — no one will know what you could do, not even you.' Untested calm is untried glass; capacity unknown is capacity unowned.",
+        answer: "The man no adversity has ever touched: 'you have passed through your life without meeting an antagonist: no one will know your powers, not even you yourself.' Untested calm is untried glass; capacity unknown is capacity unowned.",
       },
       {
-        question: "6. What is 'a spectacle worthy of God'?",
-        answer: "A brave man matched with bad fortune — the one contest in the human arena the divine watches with interest. The image dignifies trial as the arena where virtue becomes actual rather than hypothetical: fire tests gold, misfortune brave men.",
+        question: "6. What is the 'pair worthy of a god'?",
+        answer: "A brave man matched with bad fortune — the one contest in the human arena the divine watches with interest. The image dignifies trial as the arena where virtue becomes actual rather than hypothetical: 'Fire tries gold, misfortune tries brave men.'",
       },
       {
         type: 'msq',
@@ -789,7 +789,7 @@ export const PHIL_704_SESSIONS_SOURCE: Phil704Session[] = [
       },
       {
         question: "8. What role does the open door play in the theodicy's closing speech?",
-        answer: "God's speech ends: 'I have made nothing easier than dying — the exit is open.' Providence asks endurance of no one forever; every arena has a gate. Therefore remaining is chosen, and chosen remaining is what virtue is — the theodicy is honest enough to include the escape.",
+        answer: "God's speech ends: 'I have made nothing easier for you than to die.' Providence asks endurance of no one forever; every arena has a gate. Therefore remaining is chosen, and chosen remaining is what virtue is — the theodicy is honest enough to include the escape.",
       },
       {
         question: "9. Compare Seneca's theodicy to the theodicies of desert and of mystery.",
@@ -843,11 +843,11 @@ export const PHIL_704_SESSIONS_SOURCE: Phil704Session[] = [
     quiz: [
       {
         question: "1. Why does the essay open by disqualifying the majority as evidence about the happy life?",
-        answer: "Because the crowd follows the crowd — 'each pushed onto the next by the one behind,' ruined by examples. 'A crowd of adherents is proof of the worse'; the happy life must be reasoned to, not voted on — the methodological secession that precedes the definition.",
+        answer: "Because the crowd follows the crowd — 'those who go before cause the destruction of those who follow them,' and 'the more people do a thing the worse it is likely to be'; the happy life must be reasoned to, not voted on — the methodological secession that precedes the definition.",
       },
       {
         question: "2. State the essay's definition of the happy life and the placement that generates it.",
-        answer: "Life in agreement with its own nature: a sound, vigorous mind, adapted to circumstances, careful of the body without anxiety, placing its whole good in itself — 'he for whom nothing is good or bad but a good or bad mind.' Tranquility and unbroken joy (gaudium) flow from that placement because the source cannot be confiscated.",
+        answer: "Life in agreement with its own nature: a sound, vigorous mind, adapted to circumstances, careful of the body without anxiety, placing its whole good in itself — the man 'who knows good and bad only in the form of good or bad minds.' Tranquility and unbroken joy (gaudium) flow from that placement because the source cannot be confiscated.",
       },
       {
         type: 'mc',
@@ -859,19 +859,19 @@ export const PHIL_704_SESSIONS_SOURCE: Phil704Session[] = [
           "The scout sent ahead of virtue",
         ],
         correct: 1,
-        explanation: "Pleasure accompanies, never leads: 'not the reward of virtue, nor its cause, but an accessory.' The inversion — making the byproduct the aim — hands the rudder to the one faculty that cannot navigate.",
+        explanation: "Pleasure accompanies, never leads: 'pleasure is not the reward or the cause of virtue, but comes in addition to it.' The inversion — making the byproduct the aim — hands the rudder to the one faculty that cannot navigate.",
       },
       {
         question: "4. Reconstruct the prosecutor's indictment of chapter 17 — and what is remarkable about its authorship.",
         answer: "Why do you speak more bravely than you live — cringe at frowns, hold estates beyond need, dine past your maxims, weep at losses, mind reputation? The remarkable fact: Seneca drafted the case against himself, itemizing his own biography, before answering it.",
       },
       {
-        question: "5. What is the first movement of the defense — 'non sum sapiens' — and what does it preserve?",
-        answer: "Guilty, and irrelevant: 'I am not wise, and I will not be; demand that I be better than the bad, reducing my vices daily.' It preserves the possibility of moral teaching at all: guides are patients who have read the chart — Plato and Zeno spoke of how one ought to live, not how they lived. 'I praise the life I have not attained.'",
+        question: "5. What is the first movement of the defense (non sum sapiens, I am not wise), and what does it preserve?",
+        answer: "Guilty, and irrelevant: 'I am not a wise man, and I will not be one in order to feed your spite.' He asks only to be 'better than the worst,' taking away 'something from my vices' every day. It preserves the possibility of moral teaching at all: guides are patients who have read the chart — Plato and Zeno spoke of how one ought to live, not how they lived. He praises 'that life which I do not, indeed, lead, but which I know I ought to lead.'",
       },
       {
-        question: "6. 'In the wise man's house, riches are a servant; in the fool's, a master.' Unpack the doctrine underneath.",
-        answer: "Wealth is a preferred indifferent: the sage prefers it, receives it 'into his house, not into his soul,' holds it at the door ready for return, and uses it as material for virtue (liberality, hospitality, judgment). The difference from the miser is not the ledger but the grip.",
+        question: "6. 'Riches are slaves in the house of a wise man, but masters in that of a fool.' Unpack the doctrine underneath.",
+        answer: "Wealth is a preferred indifferent: the sage prefers it, 'does not receive them into his spirit, but only into his house,' holds it at the door ready for return, and uses it as material for virtue (liberality, hospitality, judgment). The difference from the miser is not the ledger but the grip.",
       },
       {
         question: "7. What is the strongest evidence the defense never answers?",
@@ -890,11 +890,11 @@ export const PHIL_704_SESSIONS_SOURCE: Phil704Session[] = [
         explanation: "The doctrine stands by argument (a doctor's smoking doesn't refute the diagnosis); sincerity is evidenced by the letters and the death; the life's defensibility stays an open file. Running the three together is the crowd's confusion.",
       },
       {
-        question: "9. Why is 'if you speak against virtue because I fall short of it, you speak against your own excuse' decisive?",
+        question: "9. Why is Seneca's retort decisive: that attacking virtue because its teacher falls short of it only defends your own excuse?",
         answer: "Because it exposes the prosecutor's motive: the demand that preachers be perfect before practice begins is not a standard but an exit — a way to postpone one's own practice indefinitely. The messenger's failure leaves the message's truth untouched.",
       },
       {
-        question: "10. In what sense is keeping 'sanity among riches' harder than among rags — and what does the claim do for the course thesis?",
+        question: "10. In what sense is keeping a sound mind among riches harder than among rags — and what does the claim do for the course thesis?",
         answer: "Poverty removes the temptations wealth multiplies; holding abundance loosely is the more demanding training, since every possession is a standing test of the grip. The claim makes the rich philosopher's position philosophically coherent — while leaving open whether this rich philosopher passed the test.",
       },
     ],
@@ -941,7 +941,7 @@ export const PHIL_704_SESSIONS_SOURCE: Phil704Session[] = [
     quiz: [
       {
         question: "1. What is the mirror device, and how does it govern?",
-        answer: "Seneca describes Nero as already merciful — 'a mirror to show you to yourself' — hanging the best version of the ruler before him. Praise becomes leash: every future cruelty costs him the portrait. Instruction and flattery fuse into one instrument.",
+        answer: "Seneca describes Nero as already merciful, writing to 'serve as a mirror to you, and let you see yourself,' and hanging the best version of the ruler before him. Praise becomes leash: every future cruelty costs him the portrait. Instruction and flattery fuse into one instrument.",
       },
       {
         question: "2. What startling political premise does De Clementia accept, and what follows from it?",
@@ -965,11 +965,11 @@ export const PHIL_704_SESSIONS_SOURCE: Phil704Session[] = [
       },
       {
         question: "5. In what precise sense is pity a 'vice,' given that the sage does everything the pitying man does?",
-        answer: "Pity acts from disturbance — 'a weak mind giving way at the sight of suffering' — looking at the tears rather than the case, freeing guilty and innocent by the same reflex. The sage brings the same help with a steady hand: he 'succors, but does not suffer with.' The surgeon moved by the wound operates worse than one moved by the patient.",
+        answer: "Pity acts from disturbance, 'a vice incident to weak minds which cannot endure the sight of another’s sufferings,' looking at the tears rather than the case, freeing guilty and innocent by the same reflex. The sage brings the same help with a steady hand: 'he will dry the tears of others, but will not mingle his own with them.' The surgeon moved by the wound operates worse than one moved by the patient.",
       },
       {
         question: "6. Diagnose cruelty per Seneca, and name its abyss.",
-        answer: "Not anger (which at least has an injury) but 'harshness of mind in exacting punishment' — reason failed on the hard side. Its abyss is pleasure in punishment itself, where killing turns from remedy to appetite: Caligula, observed at close range.",
+        answer: "Not anger (which at least has an injury) but 'extravagance in exacting the penalties of wrongdoing': reason failed on the hard side. Its abyss is pleasure in punishment itself, where killing turns from remedy to appetite: Caligula, observed at close range.",
       },
       {
         question: "7. Why is mercy the discipline of assent at its most consequential?",
@@ -1046,7 +1046,7 @@ export const PHIL_704_SESSIONS_SOURCE: Phil704Session[] = [
       },
       {
         question: "3. Why does the correspondence teach by example rather than precept, and how is the form itself the lesson?",
-        answer: "'The way is long through precepts, short and effective through examples' (Ep. 6): doctrine transmits slowly, a visible practitioner fast. The letters make one soul's formation observable in installments — direction of a particular life, with the reader as second addressee.",
+        answer: "'The way is long if one follows precepts, but short and helpful, if one follows patterns' (Ep. 6): doctrine transmits slowly, a visible practitioner fast. The letters make one soul's formation observable in installments — direction of a particular life, with the reader as second addressee.",
       },
       {
         question: "4. State the one 'relocation' Ep. 41 and Ep. 47 perform in opposite directions.",
@@ -1062,14 +1062,14 @@ export const PHIL_704_SESSIONS_SOURCE: Phil704Session[] = [
       },
       {
         question: "7. Give De Brevitate's three-tense arithmetic and its definition of a long life.",
-        answer: "Present brief, future fortune's, past the one secure possession — visitable only by the untroubled mind. A life is as long as the past it can bear to visit; the busy man 'has existed long' but lived briefly, while the student of wisdom annexes every age.",
+        answer: "Present brief, future fortune's, past the one secure possession — visitable only by the untroubled mind. A life is as long as the past it can bear to visit; the busy man 'has not lived long, but has only been long alive', while the student of wisdom annexes every age.",
       },
       {
         question: "8. Define euthymia and name the two practices De Tranquillitate builds it from.",
         answer: "The mind always equal, at peace with itself, adding nothing from outside — steadiness without flatness. Built from calibrated engagement (usefulness matched to strength, retreat by degrees) and the ratified constitution: settle the recurring questions once, alternate work and rest, and extend mercy to your own lapses.",
       },
       {
-        question: "9. State De Providentia's answer to 'why do the good suffer' in one breath, with its guard-rails.",
+        question: "9. State De Providentia's answer to why the good suffer, in one breath, with its guard-rails.",
         answer: "Nothing bad happens to the good (externals aren't evils), and what happens is training — whom God approves, he exercises; fire tests gold. Guard-rails: suffering stays dispreferred, victims are never blamed, hardship trains only the equipped — and the exit is always open, so remaining is chosen.",
       },
       {
