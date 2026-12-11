@@ -42,20 +42,23 @@ Must match `lib/appleIapTypes.ts` and `web/src/lib/appleIap.ts`.
 
 | Product id | Plan | Duration | Price |
 |---|---|---|---|
-| `com.kylejemery.areteapp.premium.monthly` | Arete (Premium) | 1 month | $9.99 |
-| `com.kylejemery.areteapp.premium.yearly` | Arete Annual (Premium) | 1 year | $79.99 |
-| `com.kylejemery.areteapp.pro.monthly` | Arete Pro | 1 month | $19.99 |
+| `com.kylejemery.areteapp.arete_monthly` | Arete (Premium) | 1 month | $9.99 |
+| `com.kylejemery.areteapp.arete_yearly` | Arete Annual (Premium) | 1 year | $79.99 |
+| `com.kylejemery.areteapp.arete_pro_monthly` | Arete Pro | 1 month | $19.99 |
 
-All three in one subscription group. Suggested levels: Pro at level 1, the two
-Premium plans together at level 2.
+These are the subscriptions Apple approved in August 2026 for the earlier
+RevenueCat build, in the "Arete Premium" group (id 22062959): Pro at level 1,
+monthly at level 2, yearly at level 3. They were taken off sale when billing
+moved to web checkout, and were put back on sale for 1.4.6 rather than making
+new ones (product ids can never be reused, and new ones would need review).
 
 ## Setup in App Store Connect
 
 1. Finish the Paid Apps Agreement (bank and tax). Subscriptions do not load,
    even in the sandbox, until it is active.
-2. Create the subscription group and the three subscriptions above, each with
-   a display name, a description, a price and a review screenshot of the
-   paywall. An introductory offer (for example 1 week free) is optional; the
+2. The group and the three subscriptions above already exist and are
+   approved. Each needs availability turned back on and a description that
+   matches the paywall. An introductory offer (for example 1 week free) is optional; the
    paywall reads it from the App Store and words the button and note to match.
 3. On the 1.4.6 version page, add the three subscriptions under In-App
    Purchases and Subscriptions. First subscriptions go to review with a build.

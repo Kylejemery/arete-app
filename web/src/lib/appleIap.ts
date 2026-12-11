@@ -41,9 +41,9 @@ export type ApplePlan = 'monthly' | 'yearly' | 'pro'
 // is the same vocabulary the Stripe webhook writes to subscription_events,
 // so the Costs page counts App Store members by plan without a change.
 export const APPLE_PRODUCTS: Record<string, { tier: 'premium' | 'pro'; plan: ApplePlan }> = {
-  'com.kylejemery.areteapp.premium.monthly': { tier: 'premium', plan: 'monthly' },
-  'com.kylejemery.areteapp.premium.yearly': { tier: 'premium', plan: 'yearly' },
-  'com.kylejemery.areteapp.pro.monthly': { tier: 'pro', plan: 'pro' },
+  'com.kylejemery.areteapp.arete_monthly': { tier: 'premium', plan: 'monthly' },
+  'com.kylejemery.areteapp.arete_yearly': { tier: 'premium', plan: 'yearly' },
+  'com.kylejemery.areteapp.arete_pro_monthly': { tier: 'pro', plan: 'pro' },
 }
 
 // ─── Apple's root certificate ────────────────────────────────────────────────

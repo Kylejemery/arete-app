@@ -8,9 +8,9 @@ export type ApplePlanKey = 'premium_monthly' | 'premium_yearly' | 'pro_monthly';
 // web/src/lib/appleIap.ts, which turns a verified purchase into a tier. There
 // is no package shared by both builds, so change both files together.
 export const APPLE_PRODUCT_IDS: Record<ApplePlanKey, string> = {
-  premium_monthly: 'com.kylejemery.areteapp.premium.monthly',
-  premium_yearly: 'com.kylejemery.areteapp.premium.yearly',
-  pro_monthly: 'com.kylejemery.areteapp.pro.monthly',
+  premium_monthly: 'com.kylejemery.areteapp.arete_monthly',
+  premium_yearly: 'com.kylejemery.areteapp.arete_yearly',
+  pro_monthly: 'com.kylejemery.areteapp.arete_pro_monthly',
 };
 
 /** What the App Store says a plan costs, in the member's own currency. */
