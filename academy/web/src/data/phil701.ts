@@ -1195,8 +1195,8 @@ const PHIL_701_SESSIONS_SOURCE: Phil701Session[] = [
     "exercises": [
       {
         "title": "Exercise 8.1 — The Cylinder Argument",
-        "body": "In your own words, explain why the cylinder argument shows that Stoic determinism is compatible with moral responsibility. What is the 'proximate cause' that matters for responsibility?",
-        "answer": "The cylinder argument shows that having causes does not mean lacking responsibility. When a cylinder rolls, both the push and the cylinder's own nature cause the rolling. The push is external and not the cylinder's; the rolling is internal and is the cylinder's own nature expressing itself. In human action: the impression that initiates the process is external (not eph' hēmin). The assent that responds to the impression comes from the agent's own rational character — and that character, though itself part of the causal order, is genuinely the agent's own. The proximate cause of action is always the agent's own rational nature (hexis), which is why the agent is responsible. The Stoic is not asking 'could I have done otherwise in some libertarian sense?' — she is asking 'did the action flow from my own rational character?' If yes, the action is mine and I am responsible. If no (e.g., coerced by force), the action is not mine in the relevant sense."
+        "body": "In your own words, explain why the cylinder argument in Cicero's On Fate is meant to show that Stoic determinism is compatible with moral responsibility. Which cause is external and which belongs to the cylinder, and why does that matter for responsibility?",
+        "answer": "The cylinder argument shows that having causes does not mean lacking responsibility. A push gives a cylinder \"a principle of motion, but not immediately that of revolution\"; once pushed, \"it will continue for the future to move according to its own proper force and nature.\" The push is external. The rolling expresses the cylinder's own shape, and a cone pushed the same way would spin instead. In Cicero's report the impression is an auxiliary cause (he also calls it proximate), while the mind's own nature is the principal cause. The impression is not up to us; the assent that answers it comes from our character, and that character, though itself part of the causal order, is genuinely ours. Chrysippus is not claiming we could have done otherwise with the same mind and the same impression. He is asking whether the action flowed from our own nature. If it did, it is ours and we are responsible. If it was forced on us from outside, it is not ours in the relevant sense."
       },
       {
         "title": "Exercise 8.2 — Amor Fati in Practice",
@@ -1206,12 +1206,17 @@ const PHIL_701_SESSIONS_SOURCE: Phil701Session[] = [
       {
         "title": "Exercise 8.3 — The Problem of Evil",
         "body": "If the Stoic logos is rational and providential, why does it produce events that appear evil — disease, natural disasters, violence? How do the Stoics defend the goodness of their universe?",
-        "answer": "The Stoics gave several responses. (1) The perspective argument: what appears evil from a partial perspective is not evil from the perspective of the whole. A city's destruction may be necessary for a larger historical development; an individual's death is the return of borrowed elements to the whole. The logos, seeing the whole, orders what we see only in part. (2) The moral development argument: apparent evils are necessary conditions for virtue. Courage requires danger; patience requires hardship; generosity requires poverty in others. A universe without apparent evils would be a universe without the occasions for the virtues. (3) The character formation argument: adversity is the logos's way of testing and developing rational souls. Seneca (De Providentia 4.7): 'quos deus probat, quos amat, indurat, recognoscit, exercet' — those whom god approves and loves, he hardens, examines, and trains. These arguments are not fully convincing by modern standards — the scale of natural suffering is hard to accommodate. But they are the Stoic position and should be engaged on their terms."
+        "answer": "The Stoics gave several responses. (1) The perspective argument: what appears evil from a partial perspective is not evil from the perspective of the whole. A city's destruction may be necessary for a larger historical development; an individual's death is the return of borrowed elements to the whole. The logos, seeing the whole, orders what we see only in part. (2) The moral development argument: apparent evils are necessary conditions for virtue. Courage requires danger; patience requires hardship; generosity requires poverty in others. A universe without apparent evils would be a universe without the occasions for the virtues. (3) The character formation argument: adversity is the logos's way of testing and developing rational souls. Seneca, On Providence (Stewart's translation): \"God hardens, reviews, and exercises those whom He tests and loves.\" He also calls misfortune \"virtue's opportunity.\" These arguments are not fully convincing by modern standards — the scale of natural suffering is hard to accommodate. But they are the Stoic position and should be engaged on their terms."
       },
       {
         "title": "Exercise 8.4 — Is Amor Fati Too Demanding?",
         "body": "Nietzsche famously embraced amor fati as his personal ideal. Is the Stoic version the same as Nietzsche's? And is either version psychologically achievable, or is it an impossible ideal?",
         "answer": "The Stoic and Nietzschean versions share the demand to affirm rather than merely accept reality. They differ in foundation: the Stoic grounds amor fati in the conviction that the universe is governed by a rational, providential logos — fate is embraced because it is the expression of divine reason. Nietzsche's amor fati is atheistic — it affirms fate not because fate is rational or good, but as an act of will, a creative yes-saying to existence in its totality including its suffering and meaninglessness. The Stoic version is more philosophically demanding (it requires belief in the providential logos) but psychologically more tractable (love what is rational and good is easier than love what is meaningless). As for achievability: most Stoic teachers, including Epictetus and Marcus Aurelius, present it as an ideal toward which one progresses rather than a state one fully achieves. The Sage has amor fati; the prokopton practices it imperfectly. The practical question is not 'can I achieve perfect amor fati?' but 'can I move from bare endurance toward genuine embrace?' — and to that question, the Stoic tradition says: yes, through practice."
+      },
+      {
+        "title": "Exercise 8.5 — Led or Dragged",
+        "body": "Seneca's Latin version of Cleanthes, in Gummere's English (Letter 107.11), ends: \"Aye, the willing soul Fate leads, but the unwilling drags along.\" Epictetus says that \"Socrates was not in prison, for he was there willingly\" (Discourses 1.12). Pick one constraint in your life this week that you cannot change. Describe how you would go through it dragged, and how you would go through it led. What actually differs between the two?",
+        "answer": "Personal response. Strong answers notice that the outward facts are the same in both versions; what differs is the judgment and the will. In the Enchiridion 53 version of the same lines, refusal changes nothing about where we go: \"I follow cheerfully; and, did I not, / Wicked and wretched, I must follow still.\" The dragged version adds complaint, resentment and the wish that the world were otherwise, which Seneca calls the attitude of one who \"would rather reform the gods than reform himself.\" The led version puts effort into how the constraint is met, which is the actor's job in Enchiridion 17: \"to act well the given part.\" A good answer also says honestly whether the led version feels available yet, or only as an aim."
       }
     ],
     "quiz": [
@@ -1220,46 +1225,46 @@ const PHIL_701_SESSIONS_SOURCE: Phil701Session[] = [
         "question": "1. What is heimarmenē?",
         "options": ["The ruling faculty of the soul", "Fate — the causal chain governing all events, identified with the logos, God, and nature", "A pre-passion preceding emotion", "The Stoic term for chance"],
         "correct": 1,
-        "explanation": "Heimarmenē is fate: the seamless causal weave of the universe, which the Stoics identify with the logos, God, and nature — one thing under four names."
+        "explanation": "Heimarmenē is fate. Diogenes Laërtius 7.149 (Hicks): \"Fate is defined as an endless chain of causation, whereby things are, or as the reason or formula by which the world goes on.\" At 7.135 he adds that \"God is one and the same with Reason, Fate, and Zeus; he is also called by many other names.\""
       },
       {
         "question": "2. What is the logos?",
-        "answer": "The divine rational principle pervading and governing the universe — identical with God, fate, and nature in Stoic cosmology"
+        "answer": "The divine rational principle that orders the universe, identical with God, fate and nature in Stoic physics. Diogenes Laërtius 7.138 says the world is \"ordered by reason and providence\" because \"reason pervades every part of it, just as does the soul in us.\""
       },
       {
         "question": "3. What is the cylinder argument?",
-        "answer": "Chrysippus's compatibilist argument: action has two causes (external impression + agent's own rational nature). The proximate cause is the agent's character; therefore the agent is responsible even in a determined universe."
+        "answer": "Chrysippus's reply, preserved in Cicero's On Fate, to the charge that fate destroys responsibility. A push gives a cylinder \"a principle of motion, but not immediately that of revolution\"; after that it rolls \"according to its own proper force and nature.\" The impression is only an auxiliary cause, which Cicero also calls proximate. The assent comes from the mind's own nature, the principal cause, so it is ours even though everything has causes."
       },
       {
         "question": "4. What is the Stoic compatibilist position?",
-        "answer": "Freedom and determinism are compatible: freedom means acting from one's own rational nature, not acting without causes. The logos works through our rational nature; our actions are both determined and genuinely our own."
+        "answer": "Freedom and determinism are compatible: freedom means acting from one's own rational nature, not acting without causes. Our actions are both caused and genuinely our own. \"Compatibilism\" is the modern label; the ancient sources state the view through Chrysippus's cylinder (Cicero, On Fate) without that word."
       },
       {
         "type": "mc",
         "question": "5. What is amor fati?",
         "options": ["Resigned endurance of what cannot be changed", "Love of fate — the affirmative embrace of reality as governed by a rational, providential logos", "The fear of fate that motivates prudence", "The belief that fate can be bargained with"],
         "correct": 1,
-        "explanation": "Amor fati goes beyond acceptance: not 'I endure what I cannot change' but 'I would not change it — it is the logos's work and the material for virtue.'"
+        "explanation": "Amor fati goes beyond acceptance: not \"I endure what I cannot change\" but \"I would not change it.\" The Latin phrase is Nietzsche's, not a Stoic term. The nearest Stoic sentence is Meditations 7.57 (Long): \"Love that only which happens to thee and is spun with the thread of thy destiny.\""
       },
       {
         "question": "6. How does amor fati differ from mere acceptance?",
-        "answer": "Acceptance says 'I cannot change this, so I endure it.' Amor fati says 'I would not change this even if I could — it is exactly what the logos has brought forth and is the material for virtue.'"
+        "answer": "Acceptance says \"I cannot change this, so I endure it.\" Amor fati says \"I would not change this even if I could.\" Epictetus's Enchiridion 8 points the same way: \"wish them to happen as they do happen.\" Marcus goes as far as \"I say then to the universe, that I love as thou lovest\" (Meditations 10.21)."
       },
       {
-        "question": "7. Marcus Aurelius: 'Everything harmonises with me which is harmonious to thee, O Universe.' (Med. 4.23) What does this express?",
-        "answer": "The affirmative embrace of fate: whatever the cosmos brings — including difficulties — is exactly the material needed for the exercise of virtue. Circumstances are not obstacles to the good life; they are the occasions for living it."
+        "question": "7. Marcus Aurelius: \"Everything harmonizes with me, which is harmonious to thee, O Universe.\" (Meditations 4.23, Long) What does this express?",
+        "answer": "The affirmative embrace of fate: Marcus's will agrees with the order of the whole, so what suits the universe suits him. The next line says so: \"Nothing for me is too early nor too late, which is in due time for thee.\" Circumstances are not obstacles to the good life; they are the occasions for living it."
       },
       {
         "question": "8. What is pneuma?",
-        "answer": "The divine breath/spirit that constitutes all things at varying degrees of tension — the physical medium through which the logos pervades the universe"
+        "answer": "Breath or spirit: in the wider Stoic tradition, the physical stuff of the active principle, present in things at different degrees of tension (tonos). The corpus passage closest to this is Diogenes Laërtius 7.139, where reason passes through some parts \"as a hold or containing force, as is the case with our bones and sinews,\" and through others \"as intelligence.\" The words pneuma and tonos themselves do not appear in the passages read for this session."
       },
       {
         "question": "9. How do the Stoics respond to the problem of evil (why the logos produces apparent evils)?",
-        "answer": "Three arguments: perspective (evils appear bad from partial view but not the whole); necessity (virtues require apparent evils as occasions); character formation (adversity tests and develops rational souls)"
+        "answer": "The course groups the Stoic answers under three headings; the grouping is ours, not ancient. Perspective: \"nothing is injurious to the part if it is for the advantage of the whole\" (Meditations 10.6). Necessity: the virtues need occasions, and \"misfortune is virtue's opportunity\" (Seneca, On Providence). Character formation: \"God hardens, reviews, and exercises those whom He tests and loves\" (On Providence, Stewart)."
       },
       {
         "question": "10. What is the relationship between the human rational soul and the divine logos?",
-        "answer": "The human rational soul is a fragment of the divine logos — the same rational principle present in the universe is present in the human rational faculty. Living according to reason is therefore simultaneously living according to God, nature, and fate."
+        "answer": "The human rational soul is a portion of the divine reason. Epictetus, Discourses 1.14: our souls are \"so bound up and in contact with God as parts of Him and portions of Him.\" Living according to reason is therefore also living according to God, nature and fate."
       }
     ],
     "practiceAssignment": {

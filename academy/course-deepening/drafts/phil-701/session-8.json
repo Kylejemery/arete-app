@@ -1,0 +1,503 @@
+{
+  "course": "phil-701",
+  "session_id": 8,
+  "title": "Fate, Providence, and Amor Fati",
+  "generated_at": "2026-12-11T23:39:22.192Z",
+  "model": "claude",
+  "models_used": [
+    "claude"
+  ],
+  "effort": null,
+  "method": "Written in a Claude thread from rag_corpus searches, no API run. Every quotation was checked against the stored passage by SQL.",
+  "sql_checked_at": "2026-12-11: 66 quotations and 23 cited passages checked against rag_corpus, 0 failed",
+  "status": "accepted",
+  "problems": [],
+  "stats": {
+    "briefingWords": 395,
+    "sessionWords": 2759,
+    "parts": 5,
+    "distinctCites": 23
+  },
+  "usage": {},
+  "cost_usd": 0,
+  "briefing": [
+    {
+      "text": "The Stoics held that everything happens by fate. Diogenes Laërtius reports that \"Fate is defined as an endless chain of causation, whereby things are, or as the reason or formula by which the world goes on.\" They also held that the same cosmos is \"ordered by reason and providence,\" and that we are responsible for what we assent to and choose. That is three claims at once: every event is caused, the causes are rational and good, and our choices are still ours. This session asks whether those claims fit together, and what kind of life follows if they do.",
+      "cites": [
+        "deef00dc-7486-4214-95a8-8bec09596f64",
+        "93aa569e-e684-4018-97e4-eefc33961214"
+      ]
+    },
+    {
+      "text": "The practical teaching of the last four sessions rests on this physics. The advice to \"wish them to happen as they do happen\" in Enchiridion 8 is only reasonable if what happens is not random malice. Marcus makes the dependence explicit when he tells himself to recall \"this alternative; either there is providence or atoms\" whenever he is dissatisfied with his lot. If the cosmos were indifferent chaos, Stoic acceptance would look like surrender. If it is the work of reason, acceptance becomes something closer to agreement.",
+      "cites": [
+        "0849d248-ac29-42cd-bd78-e2f41fe5108e",
+        "81c52c23-cddc-4f67-8bf4-3cda1ab3760f"
+      ]
+    },
+    {
+      "text": "Watch for three things. First, the identity claim: \"God is one and the same with Reason, Fate, and Zeus,\" so that fate is not a blind force but the reason of the whole. Second, Chrysippus's answer to the charge that fate destroys responsibility, which Cicero preserves through the image of a cylinder that is pushed but rolls \"according to its own proper force and nature.\" Third, the difference between following fate willingly and being dragged by it, which Seneca puts in one line of Cleanthes: \"the willing soul Fate leads, but the unwilling drags along.\"",
+      "cites": [
+        "23acd1c5-e9ea-4e37-b0d9-eee02ca6dd47",
+        "111dd661-92c4-4cd1-a617-b020c50575e0",
+        "7a27848b-e8a2-4226-b3b7-3c74344ec7d1"
+      ]
+    },
+    {
+      "text": "Watch also for what the sources do not say. The phrase amor fati is Nietzsche's, not a Stoic term. The nearest Stoic sentence is Marcus's \"Love that only which happens to thee and is spun with the thread of thy destiny.\"",
+      "cites": [
+        "b9268647-7e62-494d-8ad7-0fe2cafb3393"
+      ]
+    },
+    {
+      "text": "Read Meditations 5.8 slowly. Marcus compares what nature assigns us to a doctor's orders: \"Let us then receive these things, as well as those which Aesculapius prescribes.\" Choose one thing in your life you did not choose and would not have chosen. Write two sentences: one describing it as a misfortune, one describing it as a prescription in Marcus's sense. Bring both, and be ready to say which sentence you actually believe.",
+      "cites": [
+        "17b512dd-3d54-4cd7-bb36-8e300d31a0ce"
+      ]
+    }
+  ],
+  "briefing_fields": [
+    "problem",
+    "whyItMatters",
+    "whatToWatchFor",
+    "whatToWatchFor",
+    "yourTask"
+  ],
+  "parts": [
+    {
+      "title": "One Living Cosmos",
+      "paragraphs": [
+        {
+          "text": "Stoic ethics sits inside a physics, and the physics begins with a single claim about what the world is. In the summary preserved by Diogenes Laërtius, \"God is one and the same with Reason, Fate, and Zeus; he is also called by many other names.\" These are not four powers sharing the work. They are four names for one active principle, which Diogenes also calls \"the seminal reason of the universe.\" When a Stoic says that something happened by fate, by providence, by nature or by the will of Zeus, the claim is the same claim under different descriptions.",
+          "cites": [
+            "23acd1c5-e9ea-4e37-b0d9-eee02ca6dd47"
+          ]
+        },
+        {
+          "text": "That principle is not outside the world, directing it from a distance. \"The world, in their view, is ordered by reason and providence,\" the report continues, \"inasmuch as reason pervades every part of it, just as does the soul in us.\" It pervades unevenly: \"in some parts there is more of it, in others less.\" In bones and sinews it is present only as a \"hold\" or containing force, the thing that keeps a body together. In the ruling part of the soul it is present \"as intelligence.\" The conclusion is stated plainly: \"the whole world is a living being, endowed with soul and reason.\"",
+          "cites": [
+            "93aa569e-e684-4018-97e4-eefc33961214"
+          ]
+        },
+        {
+          "text": "The course uses the Greek word pneuma, breath or spirit, for the physical stuff in which this reason travels, and tonos, tension, for the degrees of its presence. Those terms belong to the wider Stoic tradition and to the Sellars chapter assigned for this week. The passages in our corpus describe the same picture in other words, as a single reason passing through the world at different strengths. The point to hold on to is that the Stoic God is a body pervading bodies, not a mind outside matter.",
+          "cites": [
+            "93aa569e-e684-4018-97e4-eefc33961214"
+          ]
+        },
+        {
+          "text": "From this follows a claim about us. Epictetus argues from the regular flowering and fruiting of plants to the unity of everything with the whole, and then asks: \"are not our souls much more? and our souls so bound up and in contact with God as parts of Him and portions of Him.\" Human reason is a portion of the reason that orders everything. That is why, for the Stoics, living according to reason, according to nature and according to God are one project rather than three.",
+          "cites": [
+            "3524ace7-4dcd-4a5f-beac-0c6e203c79a7"
+          ]
+        },
+        {
+          "text": "Cleanthes, Zeno's successor, put the same physics into a prayer. In the translation printed by Chas. H. Stanley Davis, the Hymn to Zeus addresses \"The Lord of nature, ruling all by law,\" and says of the whole world: \"Thee all this cosmos, circling round the earth, Obeys, and willingly is ruled by thee.\" Zeus directs \"The universal reason, which through all Roams, mingling with the lights both great and small.\" Read as philosophy, the hymn is a compressed statement of the identity claim: law, reason and god are one, and the cosmos is their willing subject.",
+          "cites": [
+            "3d1883a1-4eff-4df5-8223-0ac153c552c4"
+          ]
+        },
+        {
+          "text": "The hymn also states the exception that will matter later in this session. \"Nor without thee, O God, is any work Performed on earth or sea, or in the vault Ethereal and divine, save whatso'er The wicked do through folly of their own.\" Everything comes from god except the folly of bad people, and even that is gathered back into the order: \"But thou canst perfect make e'en monstrous things, And order the disordered.\" Cleanthes does not deny that wickedness exists. He claims that it does not defeat the reason of the whole.",
+          "cites": [
+            "3d1883a1-4eff-4df5-8223-0ac153c552c4"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Fate and the Cylinder",
+      "paragraphs": [
+        {
+          "text": "If reason pervades everything, then everything happens in an order. The Stoics accepted the consequence without hesitation. \"That all things happen by fate or destiny is maintained by Chrysippus in his treatise De fato,\" Diogenes reports, and by Posidonius, Zeno and Boethus as well. The definition follows: \"Fate is defined as an endless chain of causation, whereby things are, or as the reason or formula by which the world goes on.\" The second half of the definition matters as much as the first. Fate is a chain of causes, and it is also a reason, a formula, a plan.",
+          "cites": [
+            "deef00dc-7486-4214-95a8-8bec09596f64"
+          ]
+        },
+        {
+          "text": "The Stoics drew a further consequence that modern readers often find surprising. \"What is more, they say that divination in all its forms is a real and substantial fact, if there is really Providence.\" If the world is a rational order, its future is in principle readable from its present. Panaetius, Diogenes adds, denied it. The Stoic school was not unanimous even here, but the main line held that a providential order is a knowable one.",
+          "cites": [
+            "deef00dc-7486-4214-95a8-8bec09596f64"
+          ]
+        },
+        {
+          "text": "The obvious objection is that fate destroys responsibility. If my assent was caused by earlier causes, and those by earlier ones still, in what sense is it mine? Cicero's On Fate preserves Chrysippus's answer. The key move is a distinction between kinds of cause. \"If, says he, every thing happens by fate, I grant that all happens by pre-exist- ent causes\", and in Cicero's report these \"are not principal, but auxiliary.\" Only if everything happened by principal causes outside us would it follow that \"appetite is likewise beyond our control.\"",
+          "cites": [
+            "111dd661-92c4-4cd1-a617-b020c50575e0"
+          ]
+        },
+        {
+          "text": "Then comes the image. \"As then, says he, a man who pushes a cylinder gives it a principle of motion, but not immediately that of revolution; so an object strikes our sense and conveys its image to our soul, yet leaves us free to form our specific sentiment concerning it.\" The push is necessary. Without it the cylinder stays where it is. But once pushed, \"it will continue for the future to move according to its own proper force and nature.\" A cone pushed the same way would spin in a circle. What the motion looks like depends on the shape of the thing that moves.",
+          "cites": [
+            "111dd661-92c4-4cd1-a617-b020c50575e0"
+          ]
+        },
+        {
+          "text": "Translate the image back into psychology. The impression that reaches us is the push, the auxiliary cause, and it is not up to us. The assent that follows comes from the character of the mind that receives it, which is the principal cause. Two people struck by the same insult respond differently because their minds are differently shaped, just as a cylinder and a cone respond differently to the same shove. Responsibility attaches to the response because the response expresses what we are. This is the argument modern philosophers would call compatibilist, though the ancient sources do not use the word.",
+          "cites": [
+            "111dd661-92c4-4cd1-a617-b020c50575e0",
+            "79700ad0-60c8-4244-aa27-1f2131b287d7"
+          ]
+        },
+        {
+          "text": "Two things the argument does not claim. It does not claim that we could have assented otherwise, given exactly the same mind and the same impression; Chrysippus never offers that kind of freedom. And it does not make our character uncaused, since character too has a history. What it claims is that an action is ours when it flows from our own nature rather than from outside force. Epictetus draws the moral when he tells a student that the gods have made him \"accountable only for those which are in your power,\" namely \"the proper use of appearances.\"",
+          "cites": [
+            "111dd661-92c4-4cd1-a617-b020c50575e0",
+            "79700ad0-60c8-4244-aa27-1f2131b287d7"
+          ]
+        },
+        {
+          "text": "Marcus, writing privately, sometimes refuses to settle the metaphysics at all. \"Either the universal intelligence puts itself in motion for every separate effect,\" he writes, \"or it puts itself in motion once, and everything else comes by way of sequence in a manner; or indivisible elements are the origin of all things.\" He ends: \"if there is a god, all is well; and if chance rules, do not thou also be governed by it.\" The practical conclusion survives either way. Even in a world of atoms, the one thing he can govern is himself.",
+          "cites": [
+            "627f5e91-82c0-43ae-a477-0c1dfb454dfd",
+            "00377951-fd9b-4ce2-82be-006cb4ea3cc7"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Led or Dragged",
+      "paragraphs": [
+        {
+          "text": "If everything happens by fate, the question is not whether to follow but how. Epictetus closes the Enchiridion with maxims to keep \"ready at hand,\" and the first is from Cleanthes: \"Conduct me, Zeus, and thou, O Destiny, / Wherever your decrees have fixed my lot.\" The next lines make the logic plain: \"I follow cheerfully; and, did I not, / Wicked and wretched, I must follow still.\" Refusal changes nothing about where we go. It changes only what we are on the way.",
+          "cites": [
+            "069da1f9-ddf6-46b6-bdc0-cd58b6c84332"
+          ]
+        },
+        {
+          "text": "Seneca rendered the same lines into Latin in Letter 107, and Gummere's English gives the last of them its most famous form: \"Aye, the willing soul Fate leads, but the unwilling drags along.\" Seneca's framing is military. \"Whatever happens, assume that it was bound to happen, and do not be willing to rail at Nature.\" The person who complains is like a soldier on the march, \"for it is a bad soldier who grumbles when following his commander.\" The weakling is the one who \"would rather reform the gods than reform himself.\"",
+          "cites": [
+            "7a27848b-e8a2-4226-b3b7-3c74344ec7d1"
+          ]
+        },
+        {
+          "text": "Epictetus gives the same distinction a sharper edge by applying it to prison. \"Where a man is against his will, there he is in prison. So Socrates was not in prison, for he was there willingly.\" The walls are the same either way. What makes a place a prison, in this argument, is the will that resists it. Epictetus then turns the point on a smaller complaint: \"Wretch, do you then on account of one poor leg find fault with the world? Will you not willingly surrender it for the whole?\"",
+          "cites": [
+            "ab0ee8cf-e868-4909-9c7e-3a1168bafaa9"
+          ]
+        },
+        {
+          "text": "This is where the physics reaches the discipline of desire from earlier sessions. Enchiridion 8 is the shortest form: \"Demand not that events should happen as you wish; but wish them to happen as they do happen, and you will go on well.\" Epictetus explains the aim in Discourses 1.12. We do not have power over what happens, and it is not better that we should, but \"as the things around us are what they are and by nature exist, we may maintain our minds in harmony with the things which happen.\" Harmony is the word to notice. The goal is not to stop wanting but to want in tune with the whole.",
+          "cites": [
+            "0849d248-ac29-42cd-bd78-e2f41fe5108e",
+            "ab0ee8cf-e868-4909-9c7e-3a1168bafaa9"
+          ]
+        },
+        {
+          "text": "The actor image in Enchiridion 17 adds a division of labour. \"Remember that you are an actor in a drama of such sort as the author chooses.\" The part may be short or long, poor or royal. \"For this is your business, to act well the given part; but to choose it, belongs to another.\" Fate assigns the role. Virtue is in the performance. The cylinder argument and the actor image say the same thing from two sides: the situation comes from outside, and the quality of the response comes from us.",
+          "cites": [
+            "43d449de-2c81-4cd8-93b8-317afbd5c9b2",
+            "111dd661-92c4-4cd1-a617-b020c50575e0"
+          ]
+        },
+        {
+          "text": "Seneca's treatise On Providence puts the willing attitude in the first person. \"I am constrained to nothing, I suffer nothing against my will, nor am I God’s slave, but his willing follower, and so much the more because I know that everything is ordained and proceeds according to a law that endures for ever.\" The ground of his freedom is precisely his knowledge that \"one long chain of destiny decides all things, public or private.\" For a Stoic, understanding fate is not what threatens freedom. It is what makes willing freedom possible.",
+          "cites": [
+            "741168e0-2cbc-4940-af53-cb11a1b514c8"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Loving What Happens",
+      "paragraphs": [
+        {
+          "text": "Willing acceptance is not yet love. Marcus goes further. In Meditations 5.8 he compares the events nature assigns us to a doctor's prescriptions. Just as people say that Aesculapius ordered a patient cold baths or walking barefoot, \"so we must understand it when it is said, That the nature of the universe prescribed to this man disease, or mutilation, or loss.\" Prescriptions are often unpleasant, \"but we accept them in the hope of health.\" The analogy recasts misfortune as treatment.",
+          "cites": [
+            "17b512dd-3d54-4cd7-bb36-8e300d31a0ce"
+          ]
+        },
+        {
+          "text": "The analogy has a limit, and Marcus marks it. The health served is not always the patient's. \"And so accept everything which happens, even if it seem disagreeable, because it leads to this, to the health of the universe and to the prosperity and felicity of Zeus.\" He gives two reasons for contentment. The first is personal: what happens \"was done for thee and prescribed for thee,\" spun \"originally from the most ancient causes\" with your destiny. The second is cosmic: each event is, to the power that runs the universe, \"a cause of felicity and perfection, nay even of its very continuance.\"",
+          "cites": [
+            "17b512dd-3d54-4cd7-bb36-8e300d31a0ce"
+          ]
+        },
+        {
+          "text": "The second reason produces one of Marcus's strongest claims. \"For the integrity of the whole is mutilated, if thou cuttest off anything whatever from the conjunction and the continuity either of the parts or of the causes.\" To be dissatisfied is, in intention, to wish some link out of the chain, and so to wish the whole different. Meditations 10.6 gives the underlying principle: \"nothing is injurious to the part if it is for the advantage of the whole.\" Whether you find that consoling depends on how far you have accepted the identity of your own reason with the reason of the whole.",
+          "cites": [
+            "17b512dd-3d54-4cd7-bb36-8e300d31a0ce",
+            "00377951-fd9b-4ce2-82be-006cb4ea3cc7"
+          ]
+        },
+        {
+          "text": "From there Marcus speaks in the language of affection. \"Everything harmonizes with me, which is harmonious to thee, O Universe. Nothing for me is too early nor too late, which is in due time for thee.\" He borrows a poet's line about Athens, \"Dear city of Cecrops,\" and turns it: \"wilt not thou say, Dear city of Zeus?\" Elsewhere he quotes poets on the earth that loves the rain and concludes: \"I say then to the universe, that I love as thou lovest.\"",
+          "cites": [
+            "308ced68-ae85-4c02-beaa-68c811af5cfb",
+            "aad8740d-1ed1-431a-ab87-b47258f4142b"
+          ]
+        },
+        {
+          "text": "The single sentence closest to what later writers called amor fati is Meditations 7.57: \"Love that only which happens to thee and is spun with the thread of thy destiny. For what is more suitable?\" The Latin phrase belongs to Nietzsche, who meant something different and had no providence to lean on. The Stoic version is not a heroic act of will in an empty world. It is the love that follows from seeing what happens as the work of a reason you share.",
+          "cites": [
+            "b9268647-7e62-494d-8ad7-0fe2cafb3393"
+          ]
+        },
+        {
+          "text": "Even death falls inside this attitude. \"For it is one of the acts of life, this act by which we die; it is sufficient then in this act also to do well what we have in hand.\" Marcus does not treat dying as the defeat of the plan. It is one more scene in the drama, to be played well like the others, which is the actor image of Enchiridion 17 carried to its last line.",
+          "cites": [
+            "0e6c07d7-be29-445d-9896-c59f383498cb",
+            "43d449de-2c81-4cd8-93b8-317afbd5c9b2"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "The Hard Question",
+      "paragraphs": [
+        {
+          "text": "A providential universe owes an account of suffering. The course has summarised the Stoic responses under three headings: perspective, necessity and the formation of character. That grouping is ours. The ancient texts mix the arguments freely, but each can be found in them.",
+          "cites": [
+            "00377951-fd9b-4ce2-82be-006cb4ea3cc7",
+            "bb4cc08d-98f8-4f05-9118-ac90e1df6db3",
+            "3d1883a1-4eff-4df5-8223-0ac153c552c4"
+          ]
+        },
+        {
+          "text": "The argument from perspective is the one we have just seen in Marcus: the part is served by what serves the whole, and \"nothing is injurious to the part if it is for the advantage of the whole.\" Cleanthes' hymn states a stronger version, in which god has \"harmonized the whole, the good and ill, That one eternal reason dwells in all.\" Evil is real at the level of the part and absorbed at the level of the whole.",
+          "cites": [
+            "00377951-fd9b-4ce2-82be-006cb4ea3cc7",
+            "3d1883a1-4eff-4df5-8223-0ac153c552c4"
+          ]
+        },
+        {
+          "text": "The argument from character is Seneca's. On Providence opens from the question why good people suffer, and answers that suffering is training. \"In like manner God hardens, reviews, and exercises those whom He tests and loves.\" Those who seem spared are not favoured: \"He is keeping out of condition to meet their coming misfortunes.\" The image is the army, where \"the most hazardous services are assigned to the bravest soldiers.\" Seneca compresses the point into four words: \"misfortune is virtue’s opportunity.\"",
+          "cites": [
+            "bb4cc08d-98f8-4f05-9118-ac90e1df6db3"
+          ]
+        },
+        {
+          "text": "Seneca quotes his friend the Cynic Demetrius to push the point to paradox: no one \"seems to me more unhappy than the man whom no misfortune has ever befallen.\" Such a person \"never has had an opportunity of testing himself.\" The argument from necessity sits close by. If courage needs danger and patience needs hardship, a world with no adversity would be a world with no occasion for the virtues the Stoics prized most.",
+          "cites": [
+            "b5b4b9b6-4367-4c80-8cb2-9a3fe32e3220"
+          ]
+        },
+        {
+          "text": "These answers have obvious limits, and the seminar should press them. The perspective argument asks the sufferer to take the view of a whole in which she counts as a part. The character argument fits the soldier who chose his post better than the child who did not. The Stoics were aware of the pressure, which is why Cleanthes leaves room for \"The wicked do through folly of their own\" outside god's work. A fair reading neither dismisses the theodicy nor pretends it is easy to accept.",
+          "cites": [
+            "3d1883a1-4eff-4df5-8223-0ac153c552c4",
+            "bb4cc08d-98f8-4f05-9118-ac90e1df6db3"
+          ]
+        },
+        {
+          "text": "What survives, even for a reader who rejects providence, is Marcus's fallback. Whether the world is reason or atoms, the reply to what happens is still ours to choose, and Epictetus's question still stands: will we be led or dragged? The physics gives the Stoic reasons to love fate. The ethics gives everyone reasons to stop fighting what cannot be changed and to put the effort where it belongs.",
+          "cites": [
+            "627f5e91-82c0-43ae-a477-0c1dfb454dfd",
+            "069da1f9-ddf6-46b6-bdc0-cd58b6c84332"
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "deef00dc-7486-4214-95a8-8bec09596f64",
+      "author": "Diogenes Laërtius",
+      "work": "Lives of Eminent Philosophers, Book VII",
+      "locator": "7.148–7.150",
+      "translator": "R. D. Hicks",
+      "text_type": "primary"
+    },
+    {
+      "id": "93aa569e-e684-4018-97e4-eefc33961214",
+      "author": "Diogenes Laërtius",
+      "work": "Lives of Eminent Philosophers, Book VII",
+      "locator": "7.137–7.139",
+      "translator": "R. D. Hicks",
+      "text_type": "primary"
+    },
+    {
+      "id": "0849d248-ac29-42cd-bd78-e2f41fe5108e",
+      "author": "Epictetus",
+      "work": "Enchiridion",
+      "locator": "8",
+      "translator": "Thomas Wentworth Higginson",
+      "text_type": "primary"
+    },
+    {
+      "id": "81c52c23-cddc-4f67-8bf4-3cda1ab3760f",
+      "author": "Marcus Aurelius",
+      "work": "Meditations",
+      "locator": "4.3",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "23acd1c5-e9ea-4e37-b0d9-eee02ca6dd47",
+      "author": "Diogenes Laërtius",
+      "work": "Lives of Eminent Philosophers, Book VII",
+      "locator": "7.135–7.137",
+      "translator": "R. D. Hicks",
+      "text_type": "primary"
+    },
+    {
+      "id": "111dd661-92c4-4cd1-a617-b020c50575e0",
+      "author": "Cicero",
+      "work": "De Fato",
+      "locator": null,
+      "translator": "C.D. Yonge",
+      "text_type": "primary"
+    },
+    {
+      "id": "7a27848b-e8a2-4226-b3b7-3c74344ec7d1",
+      "author": "Seneca",
+      "work": "Letters",
+      "locator": "107.9–107.12",
+      "translator": "Richard Mott Gummere",
+      "text_type": "primary"
+    },
+    {
+      "id": "b9268647-7e62-494d-8ad7-0fe2cafb3393",
+      "author": "Marcus Aurelius",
+      "work": "Meditations",
+      "locator": "7.57",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "17b512dd-3d54-4cd7-bb36-8e300d31a0ce",
+      "author": "Marcus Aurelius",
+      "work": "Meditations",
+      "locator": "5.8",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "3524ace7-4dcd-4a5f-beac-0c6e203c79a7",
+      "author": "Epictetus",
+      "work": "Discourses",
+      "locator": "1.14",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "3d1883a1-4eff-4df5-8223-0ac153c552c4",
+      "author": "Cleanthes (in Chas. H. Stanley Davis)",
+      "work": "Greek and Roman Stoicism and Some of its’ Disciples",
+      "locator": null,
+      "translator": null,
+      "text_type": "primary"
+    },
+    {
+      "id": "79700ad0-60c8-4244-aa27-1f2131b287d7",
+      "author": "Epictetus",
+      "work": "Discourses",
+      "locator": "1.12",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "627f5e91-82c0-43ae-a477-0c1dfb454dfd",
+      "author": "Marcus Aurelius",
+      "work": "Meditations",
+      "locator": "9.28",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "00377951-fd9b-4ce2-82be-006cb4ea3cc7",
+      "author": "Marcus Aurelius",
+      "work": "Meditations",
+      "locator": "10.6",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "069da1f9-ddf6-46b6-bdc0-cd58b6c84332",
+      "author": "Epictetus",
+      "work": "Enchiridion",
+      "locator": "53",
+      "translator": "Thomas Wentworth Higginson",
+      "text_type": "primary"
+    },
+    {
+      "id": "ab0ee8cf-e868-4909-9c7e-3a1168bafaa9",
+      "author": "Epictetus",
+      "work": "Discourses",
+      "locator": "1.12",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "43d449de-2c81-4cd8-93b8-317afbd5c9b2",
+      "author": "Epictetus",
+      "work": "Enchiridion",
+      "locator": "17",
+      "translator": "Thomas Wentworth Higginson",
+      "text_type": "primary"
+    },
+    {
+      "id": "741168e0-2cbc-4940-af53-cb11a1b514c8",
+      "author": "Seneca",
+      "work": "On Providence",
+      "locator": null,
+      "translator": "Aubrey Stewart",
+      "text_type": "primary"
+    },
+    {
+      "id": "308ced68-ae85-4c02-beaa-68c811af5cfb",
+      "author": "Marcus Aurelius",
+      "work": "Meditations",
+      "locator": "4.23",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "aad8740d-1ed1-431a-ab87-b47258f4142b",
+      "author": "Marcus Aurelius",
+      "work": "Meditations",
+      "locator": "10.21",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "0e6c07d7-be29-445d-9896-c59f383498cb",
+      "author": "Marcus Aurelius",
+      "work": "Meditations",
+      "locator": "6.2",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "bb4cc08d-98f8-4f05-9118-ac90e1df6db3",
+      "author": "Seneca",
+      "work": "On Providence",
+      "locator": null,
+      "translator": "Aubrey Stewart",
+      "text_type": "primary"
+    },
+    {
+      "id": "b5b4b9b6-4367-4c80-8cb2-9a3fe32e3220",
+      "author": "Seneca",
+      "work": "On Providence",
+      "locator": null,
+      "translator": "Aubrey Stewart",
+      "text_type": "primary"
+    }
+  ],
+  "passages": {
+    "deef00dc-7486-4214-95a8-8bec09596f64": "Nature is defined as a force moving of itself, producing and preserving in being its offspring in accordance with seminal principles within definite periods, and effecting results homogeneous with their sources. SECTION 149. . Nature, they hold, aims both at utility and at pleasure, as is clear from the analogy of human craftsmanship. That all things happen by fate or destiny is maintained by Chrysippus in his treatise De fato , by Posidonius in his De fato , book ii., by Zeno and by Boethus in his De fato , book i. Fate is defined as an endless chain of causation, whereby things are, or as the reason or formula by which the world goes on. What is more, they say that divination in all its forms is a real and substantial fact, if there is really Providence.",
+    "93aa569e-e684-4018-97e4-eefc33961214": "The world, in their view, is ordered by reason and providence: so says Chrysippus in the fifth book of his treatise On Providence and Posidonius in his work On the Gods , book iii. — inasmuch as reason pervades every part of it, just as does the soul in us. Only there is a difference of degree; in some parts there is more of it, in others less. SECTION 139. . For through some parts it passes as a “hold” or containing force, as is the case with our bones and sinews; while through others it passes as intelligence, as in the ruling part of the soul. Thus, then, the whole world is a living being, endowed with soul and reason, and having aether for its ruling principle: so says Antipater of Tyre in the eighth book of his treatise On the Cosmos .",
+    "0849d248-ac29-42cd-bd78-e2f41fe5108e": "Demand not that events should happen as you wish; but wish them to happen as they do happen, and you will go on well.",
+    "81c52c23-cddc-4f67-8bf4-3cda1ab3760f": "--But perhaps thou art dissatisfied with that which is assigned to thee out of the universe.--Recall to thy recollection this alternative; either there is providence or atoms [fortuitous concurrence of things]; or remember the arguments by which it has been proved that the world is a kind of political community [and be quiet at last]. One is that things do not touch the soul, for they are external and remain immovable; but our perturbations come only from the opinion which is within. The other is that all these things, which thou seest, change immediately and will no longer be; and constantly bear in mind how many of these changes thou hast already witnessed. The universe is transformation: life is opinion.",
+    "23acd1c5-e9ea-4e37-b0d9-eee02ca6dd47": "A point is the extremity of a line, the smallest possible mark or dot. God is one and the same with Reason, Fate, and Zeus; he is also called by many other names. SECTION 136. . In the beginning he was by himself; he transformed the whole of substance through air into water, and just as in animal generation the seed has a moist vehicle, so in cosmic moisture God, who is the seminal reason of the universe, remains behind in the moisture as such an agent, adapting matter to himself with a view to the next stage of creation.",
+    "111dd661-92c4-4cd1-a617-b020c50575e0": "He therefore meets the consequence which I have just mentioned in this manner. If, says he, every thing happens by fate, I grant that all happens by pre-exist- ent causes ; but these pre-existent causes are not principal, but auxiliary. And if these latter ones are not in our power, we can no longer maintain that appetite itself is in our power. But this must needs be the case, if we say, that all happens by principal causes, since these causes being beyond our control, appetite is likewise beyond our control. Those, therefore, who thus introduce fate, and join necessity with it, rush wildly into this absurd consequence, namely, the destruction of frea-will. But those who admit antecedent causes without supposing them principal, have no such error to fear. In fact, nothing is more natural, according to these philosophers, than the manner in which the sentiments are produced by pre-existent causes. They grant that sentiments cannot arise without some corresponding action of the sense, yet they say that this action, having a proximate cause, not a principal one, takes place as Chrysippus conjectures ; not that this sentiment can arise without some extrinsic cause, (for sentiment and sensation are connected,) but the causal force is perpetuated, as in the case of a revolving wheel or top, which cannot begin to move till the final impulse be given to them. But after they have received it, they continue their gyrations according to their form. CHAPTER 19. As then, says he, a man who pushes a cylinder gives it a principle of motion, but not immediately that of revolution; so an object strikes our sense and conveys its image to our soul, yet leaves us free to form our specific sentiment concerning it ; and, as has been said in the case of the cylinder which is set in motion from without, it will continue for the future to move according to its own proper force and nature.",
+    "7a27848b-e8a2-4226-b3b7-3c74344ec7d1": "9. It is to this law that our souls must adjust themselves, this they should follow, this they should obey. Whatever happens, assume that it was bound to happen, and do not be willing to rail at Nature. That which you cannot reform, it is best to endure, and to attend uncomplainingly upon the God under whose guidance everything progresses; for it is a bad soldier who grumbles when following his commander. 10. For this reason we should welcome our orders with energy and vigour, nor should we cease to follow the natural course of this most beautiful universe, into which all our future sufferings are woven. Let us address Jupiter, the pilot of this world-mass, as did our great Cleanthes in those most eloquent lines—lines which I shall allow myself to render in Latin, after the example of the eloquent Cicero. 11. Lead me, O Master of the lofty heavens, My Father, whithersoever thou shalt wish. I shall not falter, but obey with speed. And though I would not, I shall go, and suffer, In sin and sorrow what I might have done In noble virtue. Aye, the willing soul Fate leads, but the unwilling drags along. 12. Let us live thus, and speak thus; let Fate find us ready and alert. Here is your great soul—the man who has given himself over to Fate; on the other hand, that man is a weakling and a degenerate who struggles and maligns the order of the universe and would rather reform the gods than reform himself.",
+    "b9268647-7e62-494d-8ad7-0fe2cafb3393": "Love that only which happens to thee and is spun with the thread of thy destiny. For what is more suitable?",
+    "17b512dd-3d54-4cd7-bb36-8e300d31a0ce": "Just as we must understand when it is said, That Aesculapius prescribed to this man horse-exercise, or bathing in cold water, or going without shoes, so we must understand it when it is said, That the nature of the universe prescribed to this man disease, or mutilation, or loss, or anything else of the kind. Let us then receive these things, as well as those which Aesculapius prescribes. Many as a matter of course even among his prescriptions are disagreeable, but we accept them in the hope of health. And so accept everything which happens, even if it seem disagreeable, because it leads to this, to the health of the universe and to the prosperity and felicity of Zeus [the universe]. For two reasons then it is right to be content with that which happens to thee; the one, because it was done for thee and prescribed for thee, and in a manner had reference to thee, originally from the most ancient causes spun with thy destiny; and the other, because even that which comes severally to every man is to the power which administers the universe a cause of felicity and perfection, nay even of its very continuance. For the integrity of the whole is mutilated, if thou cuttest off anything whatever from the conjunction and the continuity either of the parts or of the causes. And thou dost cut off, as far as it is in thy power, when thou art dissatisfied, and in a manner triest to put anything out of the way.",
+    "3524ace7-4dcd-4a5f-beac-0c6e203c79a7": "But are plants and our bodies so bound up and united with the whole, and are not our souls much more? and our souls so bound up and in contact with God as parts of Him and portions of Him; and does not God perceive every motion of these parts as being his own motion connate with himself?",
+    "3d1883a1-4eff-4df5-8223-0ac153c552c4": "Most glorious God, invoked by many names, O Zeus, eternally omnipotent, The Lord of nature, ruling all by law, Hail ! For all men may speak to thee unblamed ; 1 The Ethics of Aristotle, p. 328. 59 GREEK AND ROMAN STOICISM From thee we spring, with reasoned speech endowed Alone of tribes that live and creep on earth. Thee will I hymn, and ever sing the power. Thee all this cosmos, circling round the earth, Obeys, and willingly is ruled by thee. Thou holdest in unconquerable hands So grand a minister, the double-edged, The burning, ever living thunderbolt ; For 'neath its strokes, all things in nature awed, Shudder ; and thou therewith directest wise The universal reason, which through all Roams, mingling with the lights both great and small . . . The great supreme, all-penetrating king. Nor without thee, O God, is any work Performed on earth or sea, or in the vault Ethereal and divine, save whatso'er The wicked do through folly of their own. But thou canst perfect make e'en monstrous things, And order the disordered ; things not dear Are dear to thee : for into one thou so Hast harmonized the whole, the good and ill, That one eternal reason dwells in all ; From which the wicked flee, ill-fated men, Who, longing ever to obtain the good, Nor see nor hear God's universal law, Obeying which they might achieve a life Worthy, enriched with mind ; but they in haste Forsaking good, seek each some different ill.",
+    "79700ad0-60c8-4244-aa27-1f2131b287d7": "And will you be vexed and discontented with the things established by Zeus, which he with the Moirae (fates) who were present and spinning the thread of your generation, defined and put in order? Know you not how small a part you are compared with the whole.90 I mean with respect to the body, for as to intelligence you are not inferior to the gods nor less; for the magnitude of intelligence is not measured by length nor yet by height, but by thoughts.91 Will you not then choose to place your good in that in which you are equal to the gods? Do you not rather thank the gods that they have allowed you to be above these things which they have not placed in your power, and have made you accountable only for those which are in your power? As to your parents, the gods have left you free from responsibility; and so with respect to your brothers, and your body, and possessions, and death and life. For what then have they made you responsible? For that which alone is in your power: the proper use of appearances.",
+    "627f5e91-82c0-43ae-a477-0c1dfb454dfd": "The periodic movements of the universe are the same, up and down from age to age. And either the universal intelligence puts itself in motion for every separate effect, and if this is so, be thou content with that which is the result of its activity; or it puts itself in motion once, and everything else comes by way of sequence in a manner; or indivisible elements are the origin of all things.--In a word, if there is a god, all is well; and if chance rules, do not thou also be governed by it (vi. 44; vii. 75).",
+    "00377951-fd9b-4ce2-82be-006cb4ea3cc7": "Whether the universe is [a concourse of] atoms, or nature [is a system], let this first be established, that I am a part of the whole which is governed by nature; next, I am in a manner intimately related to the parts which are of the same kind with myself. For remembering this, inasmuch as I am a part, I shall be discontented with none of the things which are assigned to me out of the whole; for nothing is injurious to the part if it is for the advantage of the whole.",
+    "069da1f9-ddf6-46b6-bdc0-cd58b6c84332": "Upon all occasions we ought to have these maxims ready at hand:— Conduct me, Zeus, and thou, O Destiny, / Wherever your decrees have fixed my lot. / I follow cheerfully; and, did I not, / Wicked and wretched, I must follow still. Whoe’er yields properly to Fate is deemed / Wise among men, and knows the laws of Heaven. And this third:— “O Crito, if it thus pleases the gods, thus let it be.” “Anytus and Melitus may kill me indeed; but hurt me they cannot.”",
+    "ab0ee8cf-e868-4909-9c7e-3a1168bafaa9": "do it, nor is it better that we should have the power⁠—but in order that, as the things around us are what they are and by nature exist, we may maintain our minds in harmony with the things which happen. For can we escape from men? and how is it possible? And if we associate with them, can we change them? Who gives us the power? What then remains, or what method is discovered of holding commerce with them? Is there such a method by which they shall do what seems fit to them, and we not the less shall be in a mood which is conformable to nature? But you are unwilling to endure and are discontented: and if you are alone, you call it solitude; and if you are with men, you call them knaves and robbers; and you find fault with your own parents and children, and brothers and neighbours. But you ought when you are alone to call this condition by the name of tranquillity and freedom, and to think yourself like to the gods; and when you are with many, you ought not to call it crowd, nor trouble, nor uneasiness, but festival and assembly, and so accept all contentedly. What then is the punishment of those who do not accept? It is to be what they are. Is any person dissatisfied with being alone? let him be alone. Is a man dissatisfied with his parents? let him be a bad son, and lament. Is he dissatisfied with his children? let him be a bad father. Cast him into prison. What prison? Where he is already, for he is there against his will; and where a man is against his will, there he is in prison. So Socrates was not in prison, for he was there willingly. Must my leg then be lamed? Wretch, do you then on account of one poor leg find fault with the world? Will you not willingly surrender it for the whole? Will you not withdraw from it? Will you not gladly part with it to him who gave it?",
+    "43d449de-2c81-4cd8-93b8-317afbd5c9b2": "Remember that you are an actor in a drama of such sort as the author chooses,—if short, then in a short one; if long, then in a long one. If it be his pleasure that you should enact a poor man, see that you act it well; or a cripple, or a ruler, or a private citizen. For this is your business, to act well the given part; but to choose it, belongs to another.",
+    "741168e0-2cbc-4940-af53-cb11a1b514c8": "I am constrained to nothing, I suffer nothing against my will, nor am I God’s slave, but his willing follower, and so much the more because I know that everything is ordained and proceeds according to a law that endures for ever. The fates guide us, and the length of every man’s days is decided at the first hour of his birth: every cause depends upon some earlier cause: one long chain of destiny decides all things, public or private. Wherefore, everything must be patiently endured, because events do not fall in our way, as we imagine, but come by a regular law. What is the duty of a good man? to submit himself to fate: it is a great consolation to be swept away together with the entire universe",
+    "308ced68-ae85-4c02-beaa-68c811af5cfb": "Everything harmonizes with me, which is harmonious to thee, O Universe. Nothing for me is too early nor too late, which is in due time for thee. Everything is fruit to me which thy seasons bring, O Nature: from thee are all things, in thee are all things, to thee all things return. The poet says, Dear city of Cecrops; and wilt not thou say, Dear city of Zeus?",
+    "aad8740d-1ed1-431a-ab87-b47258f4142b": "\"The earth loves the shower;\" and \"the solemn ether loves;\" and the universe loves to make whatever is about to be. I say then to the universe, that I love as thou lovest.",
+    "0e6c07d7-be29-445d-9896-c59f383498cb": "Let it make no difference to thee whether thou art cold or warm, if thou art doing thy duty; and whether thou art drowsy or satisfied with sleep; and whether ill-spoken of or praised; and whether dying or doing something else. For it is one of the acts of life, this act by which we die; it is sufficient then in this act also to do well what we have in hand (vi. 22, 28).",
+    "bb4cc08d-98f8-4f05-9118-ac90e1df6db3": "Do not, I beg you, dread those things which the immortal gods apply to our minds like spurs: misfortune is virtue’s opportunity. Those men may justly be called unhappy who are stupified with excess of enjoyment, whom sluggish contentment keeps as it were becalmed in a quiet sea: whatever befalls them will come strange to them. In like manner God hardens, reviews, and exercises those whom He tests and loves: those whom He seems to indulge and spare, He is keeping out of condition to meet their coming misfortunes: for you are mistaken if you suppose that any one is exempt from misfortune: he who has long prospered will have his share some day; those who seem to have been spared them have only had them put off. Why does God afflict the best of men with ill-health, or sorrow, or other troubles? Because in the army the most hazardous services are assigned to the bravest soldiers",
+    "b5b4b9b6-4367-4c80-8cb2-9a3fe32e3220": "Among many grand sayings of our Demetrius is this, which I have but just heard, and which still rings and thrills in my ears: “No one,” said he, “seems to me more unhappy than the man whom no misfortune has ever befallen.” He never has had an opportunity of testing himself; though everything has happened to him according to his wish, nay, even before he has formed a wish, yet the gods have judged him unfavourably; he has never been deemed worthy to conquer ill fortune, which avoids the greatest cowards"
+  }
+}
