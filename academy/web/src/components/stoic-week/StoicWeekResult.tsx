@@ -112,12 +112,11 @@ function ProfileBlock({ score }: { score: Score }) {
 }
 
 /** The public result: scores, band, weakest discipline and one practice. */
-export function FreeResult({ score, onFull, onRestart, onShare, shareLabel }: {
+export function FreeResult({ score, onFull, onRestart, share }: {
   score: Score;
   onFull: () => void;
   onRestart: () => void;
-  onShare: () => void;
-  shareLabel: string;
+  share?: React.ReactNode;
 }) {
   const practice = freePractice(score.profile);
   return (
@@ -140,8 +139,9 @@ export function FreeResult({ score, onFull, onRestart, onShare, shareLabel }: {
         <button onClick={onFull} className="btn-primary">See your full result</button>
       </Panel>
 
+      {share}
+
       <div className="flex flex-wrap gap-6 mt-8 text-sm">
-        <button onClick={onShare} className="text-academy-gold hover:text-parchment">{shareLabel}</button>
         <button onClick={onRestart} className="text-academy-muted hover:text-academy-text">Start over</button>
       </div>
     </div>
@@ -149,13 +149,14 @@ export function FreeResult({ score, onFull, onRestart, onShare, shareLabel }: {
 }
 
 /** The member's result: everything, with last time beside it. */
-export function FullResult({ score, previous, previousOverall, retakeOn, onRetake, savedNote }: {
+export function FullResult({ score, previous, previousOverall, retakeOn, onRetake, savedNote, share }: {
   score: Score;
   previous?: Record<Discipline, number> | null;
   previousOverall?: number | null;
   retakeOn: Date | null;
   onRetake: () => void;
   savedNote?: React.ReactNode;
+  share?: React.ReactNode;
 }) {
   const profile = PROFILES[score.profile];
   const practices = practicesFor(score.profile, score.topTag);
@@ -223,6 +224,8 @@ export function FullResult({ score, previous, previousOverall, retakeOn, onRetak
         <p className="font-serif text-xl text-academy-text italic mb-4">&ldquo;{profile.cabinetQuestion}&rdquo;</p>
         <button onClick={askCabinet} className="btn-ghost">Answer with {CABINET_COUNSELOR.name}</button>
       </Panel>
+
+      {share}
 
       <div className="border-t border-academy-border pt-6">
         {retakeOn && !due ? (

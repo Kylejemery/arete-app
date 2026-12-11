@@ -1,0 +1,479 @@
+{
+  "course": "phil-703",
+  "session_id": 1,
+  "title": "The Former Slave and His School: Introduction",
+  "generated_at": "2026-12-11T14:39:55.656Z",
+  "model": "claude",
+  "models_used": [
+    "claude"
+  ],
+  "effort": null,
+  "method": "Written in a Claude thread from rag_corpus searches, no API run. Every quotation was checked against the stored passage by SQL.",
+  "sql_checked_at": "2026-12-11: 47 quotations and 28 cited passages checked against rag_corpus, 0 failed",
+  "status": "accepted",
+  "problems": [],
+  "stats": {
+    "briefingWords": 417,
+    "sessionWords": 3153,
+    "parts": 4,
+    "distinctCites": 28
+  },
+  "usage": {},
+  "cost_usd": 0,
+  "briefing": [
+    {
+      "text": "PHIL 701 gave you the Enchiridion, a handbook of a few dozen short chapters. This course gives you the school it came from. Its teacher left almost no trace of himself outside his pupil's notebooks, and what is known fits in a paragraph. He came from Hierapolis in Phrygia. E. Vernon Arnold summarises the central fact: \"Epictetus was born a slave, and only obtained his freedom in mature years.\" His owner was Epaphroditus, Nero's freedman, and Epictetus mentions without comment the days when \"we slaves of Epaphroditus\" laughed at a rich man's complaints. His Greek name, Epiktetos, means \"acquired\": it is the kind of name given to property. He was lame. Ancient writers disagreed about why, some blaming a cruel master and others a weak constitution, but Epictetus himself, near the end of a discourse on providence, calls himself simply \"a lame old man.\" The man who taught that the body is not ours spent his life in a damaged body that had once belonged, in law, to somebody else.",
+      "cites": [
+        "09130bd0-b311-44ad-ab6b-519059bf9244",
+        "5686ae94-ba94-4b55-b9f9-ce124b697b04",
+        "6ac645b1-47db-48aa-9fd7-924e33c884c7"
+      ]
+    },
+    {
+      "text": "He wrote nothing. The four books of Discourses we have were taken down by a pupil, Flavius Arrian, who says in his covering letter that he tried to record his teacher \"in his own words as nearly as possible,\" to keep a memorial of his thoughts and of his \"freedom of speech.\" So you are not reading a treatise. You are overhearing a classroom: questions, interruptions, mockery, stories about senators facing Nero, and a teacher who will not let anyone leave comfortable.",
+      "cites": [
+        "a7ad78d9-b194-4488-b36c-bf4047a08348"
+      ]
+    },
+    {
+      "text": "The whole course rests on the first sentence of the first discourse. Of all our faculties, only reason can examine itself, and of everything that exists, Epictetus says, \"the only thing which the gods have placed in our power\" is \"the right use of appearances.\" Body, property, reputation, office and the people we love are not in our power. What we make of them is. The second discourse adds a question that Stoic theory alone cannot answer: given that distinction, what will you endure, and what will you refuse? Epictetus's answer is that you must know your own price.",
+      "cites": [
+        "aee6a314-b33b-4adb-97eb-97a31706210d",
+        "8471a307-5104-44e8-9c35-e31c55a4fab4"
+      ]
+    },
+    {
+      "text": "Before the session, read Discourses 1.1 and 1.2 slowly, preferably aloud, and notice how many voices speak in them: Zeus, a tyrant, a condemned senator, a frightened student. Then read the Enchiridion again from the beginning, holding it beside 1.1. Its first chapter is the same doctrine pressed into a paragraph. Bring the two-column sheet from the practice assignment, filled in honestly. We will use it.",
+      "cites": [
+        "9f076474-c4cc-4e88-a664-4eca6c9fccd3",
+        "e4d670f7-3eb1-4233-a37e-e48369c23cd2"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "title": "A Slave in Nero's Rome",
+      "paragraphs": [
+        {
+          "text": "Start with what can be said for certain, because the legend of Epictetus has grown larger than the evidence. Arnold dates his life to roughly 50 to 130 and places his freedom after Nero's death in 68. His owner, Epaphroditus, was Nero's freedman and one of the most powerful officials of the court, and the Discourses keep a few glimpses of that household from the inside. In Discourses 1.26 Epictetus recalls a man who knelt before Epaphroditus, lamenting that he had only a fortune of a million and a half denarii left, and remembers how \"we slaves of Epaphroditus\" laughed at him while their master pitied him in earnest. There are stories about the lameness, including one in which the master broke his slave's leg out of cruelty, but they are late and doubtful. W.L. Davidson's phrase is about as far as the evidence goes: Stoicism was \"precisely the philosophy for Epictetus, the lame slave, over whom Epaphroditus acted the part of tyrant.\" We should hold the biography that way: firmly where the sources are firm, loosely where they are not.",
+          "cites": [
+            "09130bd0-b311-44ad-ab6b-519059bf9244",
+            "5686ae94-ba94-4b55-b9f9-ce124b697b04",
+            "d18dbf68-7f54-495a-936e-7f5d789f79e1"
+          ]
+        },
+        {
+          "text": "The loose parts do not weaken the main point, which is the strange route by which a slave became a philosopher. E. Vernon Arnold explains it through the economy of the great Roman households. \"In the great slave households, in particular, of imperial Rome unequalled opportunities lay open to talent,\" he writes, and a gifted boy might be trained as a secretary, a reader or a teacher, much as a rich family might collect a library. It was Epaphroditus, Arnold says, who sent the young Epictetus to study with Musonius Rufus, the leading Stoic teacher in Rome. The man who owned Epictetus's body paid for the education that taught him it was not his.",
+          "cites": [
+            "1fdabc3c-3197-47b0-9d75-e525107ee672"
+          ]
+        },
+        {
+          "text": "Musonius left a strong mark, and the Discourses keep several glimpses of him. He tested his pupil's resolve by predicting the harm his master would do him: \"Thus also Musonius Rufus, in order to try me, used to say: This and this will befall you from your master.\" When the young Epictetus answered that such things happen in the ordinary course of life, Musonius asked why he should ever plead with the master for anything, when he could receive it from himself. Elsewhere Epictetus remembers making a slip in a syllogism and defending himself with a joke: \"I suppose, I said, that I have burnt the Capitol.\" Musonius was not amused. Carelessness with arguments, he replied, is a real fault even if no temple burns. And Epictetus reports that Musonius used to discourage would-be pupils on purpose, as a test, saying that a mind naturally good, like a stone thrown upward, would fall back toward its own nature \"the more you repel him.\" Hicks describes the pair as professional teachers who \"devoted their whole lives to the task of instructing all who were willing to hear them.\" Epictetus learned his method by being on the receiving end of it.",
+          "cites": [
+            "1bc92642-20a5-4c33-85cb-a63176b7a161",
+            "8ef20876-6556-4d7d-bb00-37967a5545c2",
+            "ecad7be0-cd5f-4958-8db8-fabecdcc7dd5",
+            "c5fd4375-9268-458f-aeff-c47a2b17f5ce"
+          ]
+        },
+        {
+          "text": "At some point Epictetus was free and teaching in Rome. Then came the expulsion. Arnold writes that he \"was expelled from Rome by Domitian in A.D. 89, when he retired to Nicopolis; there he gave lectures till the time of his death.\" Nicopolis was a city on the western coast of Greece, founded by Augustus to mark the victory at Actium, and it lay on the route between Italy and the East. Students came to it from across the empire, many of them young men of good family on their way to careers in Rome. Epictetus knew exactly what pulled at them. In the same discourse that recalls Epaphroditus, he warns that \"the riches here (at Nicopolis) appear to be trifles\" beside the great prizes of Rome, which is why it is hard there to remain master of one's appearances.",
+          "cites": [
+            "0bcf5670-459f-4c19-bf56-d522db42cccb",
+            "5686ae94-ba94-4b55-b9f9-ce124b697b04"
+          ]
+        },
+        {
+          "text": "His own anecdotes fill in the rest, and they are never decoration. In Discourses 1.18 he tells how he kept an iron lamp beside the images of his household gods, heard a noise one night, ran down, and found it gone. His response is the whole philosophy in a sentence: \"Tomorrow, I said, you will find an earthen lamp: for a man only loses that which he has.\" The thief, he reflects, did nothing strange; he only valued a lamp more than his own integrity, which was a bad bargain for him and no loss to Epictetus. The story matters because it shows the teaching working at the scale of an ordinary night, not a martyrdom. Hold it alongside the lameness. When Epictetus says in the first discourse that a tyrant may chain the leg, he is not reaching for a dramatic example. He is talking about the leg he walked into the classroom on.",
+          "cites": [
+            "e2aef805-f65b-4c31-8803-685c4ae86984",
+            "05cdf1ab-816e-4733-99ff-eb2808c147fe"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "A Classroom Overheard",
+      "paragraphs": [
+        {
+          "text": "Epictetus wrote nothing. Hicks puts it simply: his discourses and manual \"are preserved to us in the lecture notes taken down by his disciple Arrian.\" Flavius Arrian later became a Roman consul, a provincial governor and the historian of Alexander the Great. Arnold records the ancient judgment that Arrian's relation to Epictetus \"much resembled that of Xenophon to Socrates\": a pupil of action, not a professional philosopher, preserving the talk of a teacher who wrote nothing himself. The comparison is worth keeping in mind. Like Xenophon, Arrian gives us the man speaking rather than a system laid out.",
+          "cites": [
+            "c5fd4375-9268-458f-aeff-c47a2b17f5ce",
+            "81f0ffaa-24ec-425d-9cb9-beb2a93a4005"
+          ]
+        },
+        {
+          "text": "Arrian's letter to Lucius Gellius, printed as the preface, tells you how to read what follows. He insists that he did not write the Discourses as a man writes a book, and that they reached the public without his consent. What he attempted was simpler: \"whatever I heard him say, the same I attempted to write down in his own words as nearly as possible.\" The result, he warns, is speech \"such as a man would address without preparation to another, not such as a man would write with the view of others reading them.\" He adds a striking judgment about their purpose. When Epictetus spoke, \"he had no other purpose than to move the minds of his hearers to the best things.\" If the written pages fail to move you, Arrian says, the fault may be his own, or it may be that the thing is unavoidable. Read the Discourses as a transcript of a teacher trying to change the people in front of him, not as an argument addressed to posterity.",
+          "cites": [
+            "a7ad78d9-b194-4488-b36c-bf4047a08348"
+          ]
+        },
+        {
+          "text": "We also do not have all of it. Four books of Discourses survive, and an unexpected witness shows that there were once more. The Roman writer Aulus Gellius, in his Attic Nights, describes a sea crossing in a storm during which a Stoic philosopher turned pale. Afterwards, when the sea was calm, Gellius asked him why, and the philosopher took from his bag \"the fifth book of the Discourses of the philosopher Epictetus,\" arranged by Arrian, and had Gellius read the explanation for himself. No fifth book survives. The anecdote also shows how the Discourses were used within living memory of their author: carried in a bag, consulted after a frightening experience, read as a practical guide.",
+          "cites": [
+            "05423f4f-4736-4773-90b3-fae84433cfe8"
+          ]
+        },
+        {
+          "text": "What kind of school was it? The Discourses record the informal side of the teaching, but they show plainly that a formal curriculum lay beneath it. Students read and expounded the technical texts of the founders, especially Chrysippus, and practised logic: Epictetus's memory of being rebuked by Musonius over a missing premise comes from exactly that kind of exercise. The Enchiridion keeps a sharp line about the danger of stopping there: \"When then any man says to me, Read Chrysippus to me, I rather blush, when I cannot show my acts like to and consistent with his words.\" The talks Arrian took down are what happened around the reading, when the teacher turned from the text to the student and asked whether any of it had reached his life.",
+          "cites": [
+            "8ef20876-6556-4d7d-bb00-37967a5545c2",
+            "37d6935e-36c9-4674-8886-bfb2df2de91c"
+          ]
+        },
+        {
+          "text": "The manner of those talks is unlike anything else in ancient philosophy. Epictetus mocks, impersonates his students' excuses, argues with imaginary tyrants, and stops to tell a story about a senator or an athlete. He explains why in Discourses 3.23, quoting Musonius first: \"If you have leisure to praise me, I am speaking to no purpose.\" Then he gives his own image: \"The philosopher's school, ye men, is a surgery: you ought not to go out of it with pleasure, but with pain.\" One student has a dislocated shoulder, another an abscess, another a headache. A teacher who sends them home pleased has treated nobody. The harshness is not temperament. It is the method, and it assumes that the people in the room are not yet well.",
+          "cites": [
+            "4d7def64-2a2b-476f-a680-36fce4a40d5e"
+          ]
+        },
+        {
+          "text": "Not every reader has admired the result. Arnold, writing a century ago, praised Epictetus as a man of warm feeling and clear head but judged that \"In logic he inclines too much to suspense of judgment, in ethics to resignation,\" and that his teaching suited the household better than the training of a statesman. Keep that criticism in view through the term. Part of our work in PHIL 703 is to decide whether the Discourses teach resignation or something harder: a way of acting fully in the world without staking one's peace on how the world responds.",
+          "cites": [
+            "1fdabc3c-3197-47b0-9d75-e525107ee672"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "What Is Ours: The Opening of Discourses 1.1",
+      "paragraphs": [
+        {
+          "text": "Discourses 1.1 begins with an argument about faculties. Grammar can judge whether a letter is correctly written, music whether a melody is in tune, but neither can tell you whether you should write the letter or play the lute today. Only one faculty examines itself and every other faculty, and decides how they are to be used: the rational faculty, which judges appearances. Epictetus draws the conclusion at once: \"that which is best of all and supreme over all is the only thing which the gods have placed in our power, the right use of appearances; but all other things they have not placed in our power.\" The Greek phrase behind \"in our power\" is eph' hemin, and the Greek behind \"the use of appearances\" is chresis phantasion. Learn both. They are the axis of the whole course.",
+          "cites": [
+            "aee6a314-b33b-4adb-97eb-97a31706210d"
+          ]
+        },
+        {
+          "text": "Why only this? Epictetus imagines Zeus explaining himself. If it had been possible, the god says, he would have made your body and your property free from hindrance. But we live on the earth, bound to a body and to companions, and so \"this body is not yours, but it is clay finely tempered.\" In its place Zeus has given \"a small portion of us\": the faculty of pursuing and avoiding, \"the faculty of desire and aversion, and, in a word, the faculty of using the appearances of things.\" Guard that faculty and treat it as your only possession, the god promises, and \"you will never be hindered, never meet with impediments; you will not lament, you will not blame, you will not flatter any person.\" Notice the order of that promise. It does not say you will get what you want. It says you will be free of a particular kind of misery, the kind that comes from staking yourself on what was never yours.",
+          "cites": [
+            "9f076474-c4cc-4e88-a664-4eca6c9fccd3"
+          ]
+        },
+        {
+          "text": "The rest of the discourse tests the doctrine against the hardest cases Epictetus knew. Sailors wait for a wind and torment themselves watching the sky, though \"God has not made you the manager of the winds, but Aeolus.\" Then the cases turn political. Lateranus, condemned by Nero, stretched out his neck for the executioner, flinched at a weak first blow, and stretched it out again. Epictetus gives the formula a person needs ready at such a moment: \"What is mine, and what is not mine; and what is permitted to me, and what is not permitted to me.\" The tyrant threatens chains, and Epictetus answers in the tyrant's own terms: \"You may fetter my leg, but my will\" is beyond him, and \"not even Zeus himself can overpower\" it. Prison means only the poor body. These, he concludes, \"are the things which philosophers should meditate on, which they should write daily, in which they should exercise themselves.\"",
+          "cites": [
+            "9f076474-c4cc-4e88-a664-4eca6c9fccd3",
+            "05cdf1ab-816e-4733-99ff-eb2808c147fe"
+          ]
+        },
+        {
+          "text": "The discourse ends with Paconius Agrippinus, the senator whose trial was under way while he went about his afternoon. \"I am not a hindrance to myself,\" he said. Told that the Senate was sitting on his case, he said that he hoped it would go well, but \"it is the fifth hour of the day,\" the hour for exercise and a cold bath, and off he went. When word came that he had been condemned to exile, he asked only about his property, found it was not confiscated, and proposed going to Aricia for dinner. Epictetus's comment: \"This it is to have studied what a man ought to study; to have made desire, aversion, free from hindrance.\" The story is almost comic, and it is meant to be. Agrippinus is not straining against fear. He has placed his desire and aversion where the verdict cannot reach them, so the verdict arrives as news, not as catastrophe.",
+          "cites": [
+            "2ffd44e6-5f71-4ef8-a484-352b999d9c33"
+          ]
+        },
+        {
+          "text": "Gellius's storm gives the doctrine its most humane and precise form. The book the pale philosopher showed him distinguishes two things. Appearances themselves strike the mind involuntarily, so that even a wise man may start at a crash of thunder or a collapsing building. But \"the expressions of assent, which they call synkatatheseis, by which these visions are recognized, are voluntary and subject to man's will.\" The wise man, \"after being affected for a short time and slightly in his colour and expression,\" does not assent, while the fool takes the fright for the truth and confirms it. This is what the right use of appearances means in practice. Epictetus does not promise that you will never flinch. He claims that the flinch is not yet a judgment, and that the judgment is yours.",
+          "cites": [
+            "05423f4f-4736-4773-90b3-fae84433cfe8",
+            "53d751f4-a30b-4abe-be87-3841b90771a6"
+          ]
+        },
+        {
+          "text": "Now set Enchiridion 1 beside the discourse. \"OF things some are in our power, and others are not,\" it begins, and it lists them: in our power are \"opinion,\" impulse, desire and aversion; not in our power are \"the body, property, reputation, offices.\" Its first exercise is the one you will practise all term: \"practise saying to every harsh appearance, You are an appearance, and in no manner what you appear to be.\" The handbook is not an independent work. George Long's notes record the editors' view that its chapters were transferred from the Discourses, and the editor Schweighaeuser asks: \"Why should we not say by Arrian, who composed the Encheiridion from the Discourses of Epictetus?\" This is why you are reading the handbook again. In PHIL 701 you met the summary. In PHIL 703 you meet the conversations it was cut from, and each chapter will open out into the classroom scene behind it.",
+          "cites": [
+            "e4d670f7-3eb1-4233-a37e-e48369c23cd2",
+            "46bb5c8e-60b9-4a14-a8a9-135fc71f0763"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Character and Price: Discourses 1.2",
+      "paragraphs": [
+        {
+          "text": "If only the use of appearances is in our power, a practical question follows at once: what will I do when the use of appearances points one way and survival another? Discourses 1.2 answers through an uncomfortable example. For one man it is consistent with reason to hold a chamber pot for another person, since otherwise he will be beaten and go hungry. For another, holding it is intolerable, and so is letting someone else hold it for him. Who is right? Epictetus refuses to decide for the student: \"it is you who know yourself, how much you are worth to yourself, and at what price you sell yourself; for men sell themselves at various prices.\" The Greek term for what each person must consult is prosopon, the role or character one carries, literally the mask an actor wears.",
+          "cites": [
+            "8471a307-5104-44e8-9c35-e31c55a4fab4"
+          ]
+        },
+        {
+          "text": "The examples that follow come from the senators who defied Nero and Vespasian, men Epictetus's students would have known by name. When Florus asked whether to perform in Nero's spectacles, Agrippinus told him to go. Asked why he would not go himself, he answered: \"Because I do not even deliberate about the matter.\" The man who begins to weigh such things, he said, \"comes very near to those who have forgotten their own character.\" Florus, he explained, thought of himself as one thread in a tunic, like the others; Agrippinus wished to be the purple stripe, \"that small part which is bright, and makes all the rest appear graceful and beautiful.\" Helvidius Priscus, ordered by Vespasian to stay out of the Senate or keep silent in it, gave the emperor the most famous exchange in the book: \"it is your part to kill; it is mine to die, but not in fear: yours to banish me; mine to depart without sorrow.\"",
+          "cites": [
+            "8471a307-5104-44e8-9c35-e31c55a4fab4",
+            "692d31ab-8e81-49cf-b1ba-c1c9fb801deb"
+          ]
+        },
+        {
+          "text": "The chapter does not let these heroes become a fantasy. A philosopher athlete, told that he would die unless he submitted to a mutilating operation, refused and died. Asked whether he acted as an athlete or as a philosopher, Epictetus answered: \"As a man.\" Then he turns the case on himself. Ordered to shave his philosopher's beard on pain of death, he would refuse. R.D. Hicks raises the obvious worry: a doctrine of personal honour can be stretched dangerously, since even a trivial insult might be counted as a stain, and \"personal honour and dignity vary with the individual.\" That is precisely Epictetus's point and also its risk. He gives no rule that settles every case. He gives a question that each person must answer from an honest knowledge of who they are.",
+          "cites": [
+            "0621bd13-7cbb-4bf3-b399-2337faacb12f",
+            "bb5eb963-0f5b-45c0-9892-dde3463bfc08"
+          ]
+        },
+        {
+          "text": "How does one come to know one's character? Epictetus's answer is training. The bull discovers its strength when the lion attacks, but \"a bull is not made suddenly, nor a brave man; but we must discipline ourselves in the winter for the summer campaign.\" And the last word of the discourse is addressed to the ordinary student who thinks this is all for Socrates. If I am naturally slow, Epictetus asks, shall I therefore take no pains? \"I hope not. Epictetus is not superior to Socrates; but if he is not inferior,\" that is enough for him. He will never be Milo the wrestler, but he does not neglect his body; he will never be Croesus, but he does not neglect his property. \"Only consider at what price you sell your own will: if for no other reason, at least for this, that you sell it not for a small sum.\"",
+          "cites": [
+            "0621bd13-7cbb-4bf3-b399-2337faacb12f",
+            "66c4505b-2fc5-4749-85ab-550030bb15c1"
+          ]
+        },
+        {
+          "text": "Take the two discourses together and you have the course in miniature. The first establishes what is ours: assent, desire, aversion and impulse, the use of appearances. The second insists that this abstract possession becomes a life only through a concrete self-understanding, a sense of one's role and worth that has been trained, tested and held to under pressure. The sessions ahead follow that path, from the Socratic examination of what one really believes, through the training of judgment, desire and action, to the figure of the Cynic and the long discourse on freedom. Your two-column sheet is the first exercise of the school. Fill it in strictly, as Epictetus would mark it. Then ask the question of 1.2 about each item in the left-hand column: at what price would I sell this?",
+          "cites": [
+            "aee6a314-b33b-4adb-97eb-97a31706210d",
+            "8471a307-5104-44e8-9c35-e31c55a4fab4"
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "09130bd0-b311-44ad-ab6b-519059bf9244",
+      "author": "E. Vernon Arnold",
+      "work": "Roman Stoicism",
+      "locator": null,
+      "translator": null,
+      "text_type": "scholarship"
+    },
+    {
+      "id": "5686ae94-ba94-4b55-b9f9-ce124b697b04",
+      "author": "Epictetus",
+      "work": "Discourses",
+      "locator": "1.26",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "6ac645b1-47db-48aa-9fd7-924e33c884c7",
+      "author": "Epictetus",
+      "work": "Discourses",
+      "locator": "1.16",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "a7ad78d9-b194-4488-b36c-bf4047a08348",
+      "author": "Arrian",
+      "work": "Letter to Lucius Gellius (preface to the Discourses)",
+      "locator": null,
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "aee6a314-b33b-4adb-97eb-97a31706210d",
+      "author": "Epictetus",
+      "work": "Discourses",
+      "locator": "1.1",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "8471a307-5104-44e8-9c35-e31c55a4fab4",
+      "author": "Epictetus",
+      "work": "Discourses",
+      "locator": "1.2",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "9f076474-c4cc-4e88-a664-4eca6c9fccd3",
+      "author": "Epictetus",
+      "work": "Discourses",
+      "locator": "1.1",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "e4d670f7-3eb1-4233-a37e-e48369c23cd2",
+      "author": "Epictetus",
+      "work": "Enchiridion (tr. Long)",
+      "locator": "1",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "d18dbf68-7f54-495a-936e-7f5d789f79e1",
+      "author": "W.L. Davidson",
+      "work": "The Stoic Creed",
+      "locator": null,
+      "translator": null,
+      "text_type": "scholarship"
+    },
+    {
+      "id": "1fdabc3c-3197-47b0-9d75-e525107ee672",
+      "author": "E. Vernon Arnold",
+      "work": "Roman Stoicism",
+      "locator": null,
+      "translator": null,
+      "text_type": "scholarship"
+    },
+    {
+      "id": "1bc92642-20a5-4c33-85cb-a63176b7a161",
+      "author": "Epictetus",
+      "work": "Discourses",
+      "locator": "1.9",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "8ef20876-6556-4d7d-bb00-37967a5545c2",
+      "author": "Epictetus",
+      "work": "Discourses",
+      "locator": "1.7",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "ecad7be0-cd5f-4958-8db8-fabecdcc7dd5",
+      "author": "Epictetus",
+      "work": "Discourses",
+      "locator": "3.6",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "c5fd4375-9268-458f-aeff-c47a2b17f5ce",
+      "author": "R.D. Hicks",
+      "work": "Stoic and Epicurean",
+      "locator": null,
+      "translator": null,
+      "text_type": "scholarship"
+    },
+    {
+      "id": "0bcf5670-459f-4c19-bf56-d522db42cccb",
+      "author": "E. Vernon Arnold",
+      "work": "Roman Stoicism",
+      "locator": null,
+      "translator": null,
+      "text_type": "scholarship"
+    },
+    {
+      "id": "e2aef805-f65b-4c31-8803-685c4ae86984",
+      "author": "Epictetus",
+      "work": "Discourses",
+      "locator": "1.18",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "05cdf1ab-816e-4733-99ff-eb2808c147fe",
+      "author": "Epictetus",
+      "work": "Discourses",
+      "locator": "1.1",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "81f0ffaa-24ec-425d-9cb9-beb2a93a4005",
+      "author": "E. Vernon Arnold",
+      "work": "Roman Stoicism",
+      "locator": null,
+      "translator": null,
+      "text_type": "scholarship"
+    },
+    {
+      "id": "05423f4f-4736-4773-90b3-fae84433cfe8",
+      "author": "Aulus Gellius",
+      "work": "Attic Nights",
+      "locator": null,
+      "translator": null,
+      "text_type": "primary"
+    },
+    {
+      "id": "37d6935e-36c9-4674-8886-bfb2df2de91c",
+      "author": "Epictetus",
+      "work": "Enchiridion (tr. Long)",
+      "locator": "49",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "4d7def64-2a2b-476f-a680-36fce4a40d5e",
+      "author": "Epictetus",
+      "work": "Discourses",
+      "locator": "3.23",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "2ffd44e6-5f71-4ef8-a484-352b999d9c33",
+      "author": "Epictetus",
+      "work": "Discourses",
+      "locator": "1.1",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "53d751f4-a30b-4abe-be87-3841b90771a6",
+      "author": "Aulus Gellius",
+      "work": "Attic Nights",
+      "locator": null,
+      "translator": null,
+      "text_type": "primary"
+    },
+    {
+      "id": "46bb5c8e-60b9-4a14-a8a9-135fc71f0763",
+      "author": "George Long",
+      "work": "Notes to Enchiridion (tr. Long)",
+      "locator": null,
+      "translator": null,
+      "text_type": "scholarship"
+    },
+    {
+      "id": "692d31ab-8e81-49cf-b1ba-c1c9fb801deb",
+      "author": "Epictetus",
+      "work": "Discourses",
+      "locator": "1.2",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "0621bd13-7cbb-4bf3-b399-2337faacb12f",
+      "author": "Epictetus",
+      "work": "Discourses",
+      "locator": "1.2",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "bb5eb963-0f5b-45c0-9892-dde3463bfc08",
+      "author": "R.D. Hicks",
+      "work": "Stoic and Epicurean",
+      "locator": null,
+      "translator": null,
+      "text_type": "scholarship"
+    },
+    {
+      "id": "66c4505b-2fc5-4749-85ab-550030bb15c1",
+      "author": "Epictetus",
+      "work": "Discourses",
+      "locator": "1.2",
+      "translator": "George Long",
+      "text_type": "primary"
+    }
+  ],
+  "passages": {
+    "09130bd0-b311-44ad-ab6b-519059bf9244": "Epictetus was born a slave, and only obtained his freedom in mature years, that is, after the death of Nero in 68 A.D.",
+    "5686ae94-ba94-4b55-b9f9-ce124b697b04": "Did he laugh at him, as we slaves of Epaphroditus did? For there (at Rome) are the really great materials (opportunities), and the riches here (at Nicopolis) appear to be trifles there.",
+    "6ac645b1-47db-48aa-9fd7-924e33c884c7": "For what else can I do, a lame old man, than sing hymns to God?",
+    "a7ad78d9-b194-4488-b36c-bf4047a08348": "But whatever I heard him say, the same I attempted to write down in his own words as nearly as possible, for the purpose of preserving them as memorials to myself afterwards of the thoughts and the freedom of speech of Epictetus. Accordingly, the Discourses are naturally such as a man would address without preparation to another, not such as a man would write with the view of others reading them. for at the time when he uttered them, it was plain that he had no other purpose than to move the minds of his hearers to the best things.",
+    "aee6a314-b33b-4adb-97eb-97a31706210d": "Of all the faculties (except that which I shall soon mention), you will find not one which is capable of contemplating itself, and, consequently, not capable either of approving or disapproving. But when you must write something to your friend, grammar will tell you what words you should write; but whether you should write or not, grammar will not tell you. As then it was fit to be so, that which is best of all and supreme over all is the only thing which the gods have placed in our power, the right use of appearances; but all other things they have not placed in our power.",
+    "8471a307-5104-44e8-9c35-e31c55a4fab4": "For to one man it is consistent with reason to hold a chamber pot for another, for it is you who know yourself, how much you are worth to yourself, and at what price you sell yourself; for men sell themselves at various prices. Because I do not even deliberate about the matter. For he who has once brought himself to deliberate about such matters, and to calculate the value of external things, comes very near to those who have forgotten their own character.",
+    "9f076474-c4cc-4e88-a664-4eca6c9fccd3": "this body is not yours, but it is clay finely tempered. this faculty of pursuing an object and avoiding it, and the faculty of desire and aversion, and, in a word, the faculty of using the appearances of things; and if you will take care of this faculty and consider it your only possession, you will never be hindered, never meet with impediments; you will not lament, you will not blame, you will not flatter any person. for God has not made you the manager of the winds, but Aeolus.",
+    "e4d670f7-3eb1-4233-a37e-e48369c23cd2": "OF things some are in our power, and others are not. In our power are opinion (ὑπόληψις), movement towards a thing (ὁρμή), desire, aversion (ἔκκλισις, turning from a thing); and in a word, whatever are our own acts: not in our power are the body, property, reputation, offices (magisterial power), and in a word, whatever are not our own acts. Straightway then practise saying to every harsh appearance, You are an appearance, and in no manner what you appear to be. Then examine it by the rules which you possess,",
+    "d18dbf68-7f54-495a-936e-7f5d789f79e1": "It was precisely the philosophy for Epictetus, the lame slave, over whom Epaphroditus acted the part of tyrant ;",
+    "1fdabc3c-3197-47b0-9d75-e525107ee672": "In the great slave households, in particular, of imperial Rome unequalled opportunities lay open to talent; In logic he inclines too much to suspense of judgment, in ethics to resignation.",
+    "1bc92642-20a5-4c33-85cb-a63176b7a161": "Thus also Musonius Rufus, in order to try me, used to say: This and this will befall you from your master;",
+    "8ef20876-6556-4d7d-bb00-37967a5545c2": "I suppose, I said, that I have burnt the Capitol. Slave, he replied, was the thing omitted here the Capitol?",
+    "ecad7be0-cd5f-4958-8db8-fabecdcc7dd5": "as a stone, if you cast it upwards, will be brought down to the earth by its own nature, so the man whose mind is naturally good, the more you repel him, the more he turns towards that to which he is naturally inclined.",
+    "c5fd4375-9268-458f-aeff-c47a2b17f5ce": "the discourses and manual of Epictetus are preserved to us in the lecture notes taken down by his disciple Arrian; Professional teachers like Epictetus and his master Musonius Rufus devoted their whole lives to the task of instructing all who were willing to hear them,",
+    "0bcf5670-459f-4c19-bf56-d522db42cccb": "Like other philosophers, he was expelled from Rome by Domitian in A.D. 89, when he retired to Nicopolis; there he gave lectures till the time of his death",
+    "e2aef805-f65b-4c31-8803-685c4ae86984": "I also lately had an iron lamp placed by the side of my household gods: hearing a noise at the door, I ran down, and found that the lamp had been carried off. Tomorrow, I said, you will find an earthen lamp: for a man only loses that which he has.",
+    "05cdf1ab-816e-4733-99ff-eb2808c147fe": "What is mine, and what is not mine; and what is permitted to me, and what is not permitted to me. Me in chains? You may fetter my leg, but my will not even Zeus himself can overpower. These are the things which philosophers should meditate on, which they should write daily, in which they should exercise themselves.",
+    "81f0ffaa-24ec-425d-9cb9-beb2a93a4005": "it was noted that his relation to his teacher Epictetus much resembled that of Xenophon to Socrates.",
+    "05423f4f-4736-4773-90b3-fae84433cfe8": "Thereupon before my eyes he drew from his little bag the fifth book of the Discourses of the philosopher Epictetus, which, as arranged by Arrian, undoubtedly agree with the writings of Zeno and Chrysippus. but the expressions of assent, which they call synkatatheseis, by which these visions are recognized, are voluntary and subject to man's will.",
+    "37d6935e-36c9-4674-8886-bfb2df2de91c": "When then any man says to me, Read Chrysippus to me, I rather blush, when I cannot show my acts like to and consistent with his words.",
+    "4d7def64-2a2b-476f-a680-36fce4a40d5e": "If you have leisure to praise me, I am speaking to no purpose. The philosopher’s school, ye men, is a surgery: you ought not to go out of it with pleasure, but with pain. For you are not in sound health when you enter:",
+    "2ffd44e6-5f71-4ef8-a484-352b999d9c33": "He said, “I am not a hindrance to myself.” it is the fifth hour of the day This it is to have studied what a man ought to study; to have made desire, aversion, free from hindrance,",
+    "53d751f4-a30b-4abe-be87-3841b90771a6": "But the wise man, after being affected for a short time and slightly in his colour and expression, 'does not assent,' but retains the steadfastness and strength of the opinion which he has always had about visions of this kind,",
+    "46bb5c8e-60b9-4a14-a8a9-135fc71f0763": "Why should we not say by Arrian, who composed the Encheiridion from the Discourses of Epictetus?",
+    "692d31ab-8e81-49cf-b1ba-c1c9fb801deb": "But I wish to be purple, that small part which is bright, and makes all the rest appear graceful and beautiful. it is your part to kill; it is mine to die, but not in fear: yours to banish me; mine to depart without sorrow.",
+    "0621bd13-7cbb-4bf3-b399-2337faacb12f": "As a man, Epictetus replied, Now a bull is not made suddenly, nor a brave man; but we must discipline ourselves in the winter for the summer campaign, Only consider at what price you sell your own will: if for no other reason, at least for this, that you sell it not for a small sum.",
+    "bb5eb963-0f5b-45c0-9892-dde3463bfc08": "Besides, personal honour and dignity vary with the individual, and, though suicide for Cato was glorious, that of another man under the same circumstances might not have been so.",
+    "66c4505b-2fc5-4749-85ab-550030bb15c1": "What then, since I am naturally dull, shall I, for this reason, take no pains? I hope not. Epictetus is not superior to Socrates; but if he is not inferior, this is enough for me; for I shall never be a Milo,"
+  }
+}

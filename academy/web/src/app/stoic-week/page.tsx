@@ -11,12 +11,18 @@ export const metadata: Metadata = {
   description:
     'Eighteen everyday scenes, scored against Epictetus\'s three disciplines of desire, action and assent. See where you stand and what to practice this week.',
   alternates: { canonical: '/stoic-week' },
+  // The share image is the opengraph-image and twitter-image files in this
+  // folder (drawn by og/stoic-week.mjs). A page's openGraph replaces the
+  // layout's whole block, so type and siteName are repeated here.
   openGraph: {
+    type: 'website',
+    siteName: 'Arete Academy',
     title: 'How Stoic is your week?',
     description: 'Eighteen everyday scenes. See where you stand in Epictetus\'s three disciplines, and what to practice this week.',
     url: '/stoic-week',
   },
   twitter: {
+    card: 'summary_large_image',
     title: 'How Stoic is your week?',
     description: 'Eighteen everyday scenes. See where you stand in Epictetus\'s three disciplines, and what to practice this week.',
   },

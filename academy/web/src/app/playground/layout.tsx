@@ -15,9 +15,9 @@ import './playground.css';
  */
 
 export const metadata: Metadata = {
-  title: 'The Playground — Arete Academy',
+  title: 'The Playground · Arete Academy',
   description:
-    'An experimental workshop for testing ideas against the corpus — perspective essays, the situations game, and an open line to the tradition.',
+    'Pieces you can play with, each built on a passage from the Stoics, with its lesson in the Academy and a question for your Cabinet. Start with How Stoic is your week?',
 };
 
 export default function PlaygroundLayout({ children }: { children: React.ReactNode }) {
