@@ -1437,4 +1437,205 @@ export const PHIL705_DEEPENED: Record<number, DeepenedSession> = {
     "model": "claude",
     "generatedAt": "2026-12-11T21:42:44.798Z"
   },
+  9: {
+    "briefing": "Last session ended with a sentence from Cicero's Academica that every student of Stoic logic should know by heart. On the question of when a conditional such as If it is day, it shines is true, \"how great a contest there is;\" and then the roll call: \"Diodorus has one opinion, Philo another, Chrysippus a third.\" Cicero's speaker uses the quarrel as evidence that the dogmatists cannot agree even on their own elements. This session takes the quarrel seriously as logic. What does a conditional claim, and when is that claim kept?\n\nDiogenes Laërtius gives the Stoic answer in one line: a conditional \"promises that the second of two things follows consequentially upon the first.\" Zeller adds what the whole dispute turns on. All parties agreed that the truth of a conditional lies in the correctness of the inference it expresses; they disagreed about the conditions under which an inference is correct, and the disagreement ran \"within the Stoic School itself.\" Our job is to set the four ancient answers side by side, test each against the same few sentences, and see what each one lets through.\n\nThe conditional is the joint on which the rest of Stoic logic turns. Zeller notes that in their theory of inference \"chief attention was paid to hypothetical and disjunctive inferences,\" and Diogenes defines an inconclusive argument by the same test of incompatibility that Chrysippus uses for the conditional. So whatever you decide about If it is day, it is light, you have already decided which arguments count as valid. Sessions 11 and 12 build directly on this.\n\nThe question is not only technical. In On Fate, Cicero shows Chrysippus rewriting the astrologers' predictions so that his account of the conditional will not commit him to necessity. Here a choice about a connective carries a view about fate, and the next seminar asks how the same choice bears on ethical argument.\n\nKeep two test sentences in your pocket and run each criterion on both. The first is If it is day, I am conversing, said at a moment when it is day and you are talking: Benson Mates uses it to separate Philo from Diodorus. The second is If it is day, it is day, which Mates uses to separate Chrysippus from the strictest view of all. Watch also for a habit of the ancient sources that modern readers miss: Diogenes says flatly that \"a truth may follow from a falsehood,\" which is a Philonian thought sitting inside an account that officially uses Chrysippus's test.\n\nCome ready to do three things. Give the truth value of each test sentence under each of the four criteria, with a one-line reason. State in your own words what Chrysippus asked the Chaldeans to say instead of a conditional, and why. And decide whether Epictetus's warning about the man who says \"If you admit the hypothesis of a possibility, I will draw you to an impossibility\" is a point about logic or a point about character.",
+    "briefingFields": {
+      "problem": "Last session ended with a sentence from Cicero's Academica that every student of Stoic logic should know by heart. On the question of when a conditional such as If it is day, it shines is true, \"how great a contest there is;\" and then the roll call: \"Diodorus has one opinion, Philo another, Chrysippus a third.\" Cicero's speaker uses the quarrel as evidence that the dogmatists cannot agree even on their own elements. This session takes the quarrel seriously as logic. What does a conditional claim, and when is that claim kept?\n\nDiogenes Laërtius gives the Stoic answer in one line: a conditional \"promises that the second of two things follows consequentially upon the first.\" Zeller adds what the whole dispute turns on. All parties agreed that the truth of a conditional lies in the correctness of the inference it expresses; they disagreed about the conditions under which an inference is correct, and the disagreement ran \"within the Stoic School itself.\" Our job is to set the four ancient answers side by side, test each against the same few sentences, and see what each one lets through.",
+      "whyItMatters": "The conditional is the joint on which the rest of Stoic logic turns. Zeller notes that in their theory of inference \"chief attention was paid to hypothetical and disjunctive inferences,\" and Diogenes defines an inconclusive argument by the same test of incompatibility that Chrysippus uses for the conditional. So whatever you decide about If it is day, it is light, you have already decided which arguments count as valid. Sessions 11 and 12 build directly on this.\n\nThe question is not only technical. In On Fate, Cicero shows Chrysippus rewriting the astrologers' predictions so that his account of the conditional will not commit him to necessity. Here a choice about a connective carries a view about fate, and the next seminar asks how the same choice bears on ethical argument.",
+      "whatToWatchFor": "Keep two test sentences in your pocket and run each criterion on both. The first is If it is day, I am conversing, said at a moment when it is day and you are talking: Benson Mates uses it to separate Philo from Diodorus. The second is If it is day, it is day, which Mates uses to separate Chrysippus from the strictest view of all. Watch also for a habit of the ancient sources that modern readers miss: Diogenes says flatly that \"a truth may follow from a falsehood,\" which is a Philonian thought sitting inside an account that officially uses Chrysippus's test.",
+      "yourTask": "Come ready to do three things. Give the truth value of each test sentence under each of the four criteria, with a one-line reason. State in your own words what Chrysippus asked the Chaldeans to say instead of a conditional, and why. And decide whether Epictetus's warning about the man who says \"If you admit the hypothesis of a possibility, I will draw you to an impossibility\" is a point about logic or a point about character."
+    },
+    "parts": [
+      {
+        "title": "What the Conditional Promises",
+        "content": [
+          "Start with the vocabulary, because the Stoics chose it with care. Diogenes Laërtius says that the conditional conjunction, the if, \"promises that the second of two things follows consequentially upon the first,\" and his example is If it is day, it is light. A promise can be kept or broken, and a conditional is true when its promise is kept. The question that divided the schools is what keeping it requires. Does it require only that we never find the first clause true and the second false? Or does it require some tie between the two that holds whatever the world happens to be doing?",
+          "Zeller states the shared ground before the quarrel. In his account, the truth of a hypothetical judgment lies in the correctness of the inference it expresses, but \"As to the conditions upon which the accuracy of an inference rests, different opinions were entertained within the Stoic School itself.\" He also notes a second use of the same structure. When the first clause states something from which the second may be inferred, the first clause \"is also called an indication or suggestive sign.\" The conditional is therefore not just a sentence type. It is the shape of every Stoic claim that one thing shows another: smoke and fire, a scar and a wound, a symptom and a disease.",
+          "Cicero records the disagreement as a public embarrassment. In the Academica the sceptical speaker asks how a conditional such as If it is day, it shines is to be judged, and answers himself: \"how great a contest there is;\" \"Diodorus has one opinion, Philo another, Chrysippus a third.\" The point of the jibe is that if the masters of dialectic cannot agree about the simplest compound proposition, they cannot claim that their logic secures certain knowledge. The Stoic reply, as we will see, was not to deny the disagreement but to argue that one criterion was right.",
+          "The fullest ancient report of the dispute is in Sextus Empiricus, whom the corpus does not hold. We reach him through two modern readers. Zeller quotes Sextus in Greek to the effect that all dialecticians agree a conditional is sound when its consequent follows its antecedent, and quarrel about when and how it follows. Benson Mates, whose Stoic Logic is represented in the corpus only by summaries, reports that Sextus lists four criteria in ascending order from weakest to strongest. That ordering is the frame for the rest of this session: Philo, Diodorus, Chrysippus, and an unnamed fourth view on which the consequent must be contained in the antecedent.",
+          "One more piece of vocabulary helps. Diogenes distinguishes the plain conditional from two relatives. The inferential proposition, introduced by since, \"guarantees both that the second thing follows from the first and that the first is really a fact.\" The causal proposition, introduced by because, adds that \"the first clause is, as it were, the cause of the second,\" and its truth requires that the conclusion follow from a true premiss \"though the premiss does not follow conversely from the conclusion.\" So since it is day, it is light makes two claims, and because it is day, it is light makes three. The plain conditional makes only one, and that one is the subject of the dispute.",
+          "Why should a reader of Epictetus care? Because Epictetus himself insists on it. A man who means to reason well \"must learn how one thing is a consequence of other things, and when one thing follows from one thing, and when it follows from several collectively.\" He does not say this as a pedant. His concern is that a student who cannot tell what follows will be talked into conclusions, and a person who can be talked into conclusions can be talked into assent, and assent is the one thing that is fully ours. The logic of the conditional is, for him, part of guarding the ruling faculty."
+        ]
+      },
+      {
+        "title": "Four Criteria, Two Test Sentences",
+        "content": [
+          "Philo, the pupil of Diodorus against whom Chrysippus wrote, gave the weakest criterion. Zeller reports that he \"declared all conditional sentences to be right in which a false inferential clause is not drawn from a true leading clause.\" Zeller spells out the result: conditionals are right \"with both clauses true, or both false, or with a false leading clause and true inferential clause.\" Only one combination fails, a true antecedent with a false consequent. Mates notes that the ancient sources list the four combinations in a fixed order and mark only that one as false, and that Charles Peirce was the first modern logician to recognise the match with what we call material implication.",
+          "Run the first test sentence. It is day, and I am talking with you, so If it is day, I am conversing has a true antecedent and a true consequent. On Philo's criterion it is true, now. An hour from now, if it is still day and I have stopped talking, the same sentence will be false. Philo's conditional is true or false at a time, in the way the propositions of the last session were, and nothing in it requires any tie between daylight and talk.",
+          "Diodorus Cronus asked for more. On the report Mates follows, a conditional is true only if it neither is nor ever was possible for its antecedent to be true while its consequent is false. Mates reads this as requiring the Philonian conditional to hold at every moment, past, present and future, so that its clauses behave like open sentences with a hidden variable for time. On that reading If it is day, I am conversing is simply false, because there are and were times when it is day and I am silent. Diodorus does not ask whether the clauses are connected; he asks whether the world, through all of time, ever pulls them apart.",
+          "Mates defends this reading against two modern critics. Martha Hurst argued that a conditional which is merely always true in the actual world differs from Philo's only in being stable, and could never be known with certainty. Mates answers that a criterion we cannot always verify can still be a correct definition, and that Diodorus himself gave as true a conditional whose antecedent is always false. Roderick Chisholm had credited Diodorus with what moderns call strict implication; Mates replies that the passage Chisholm used assigns that criterion to a different party, the one that asks for incompatibility. These are summaries of Mates's argument, not his text, and his book should be read before any of this is relied on in detail.",
+          "The third criterion is the one Diogenes gives as the Stoic test: \"A hypothetical proposition is therefore true, if the contradictory of its conclusion is incompatible with its premiss,\" and his example is again If it is day, it is light. Zeller says this requirement \"was due to Chrysippus\" and that Diogenes mentions it as \"the only criterion of the Stoic School.\" Mates is more cautious about the name: he calls the attribution to Chrysippus tentative and says he found little direct evidence for it. What is not in doubt is the content. A conditional is true when its antecedent and the denial of its consequent cannot be true together.",
+          "Run both test sentences again. If it is day, I am conversing fails, because It is day and It is not the case that I am conversing are perfectly compatible; Diogenes makes the same point with Dion, noting that Dion is not walking \"does not conflict with\" It is day. If it is day, it is day passes easily, since nothing can be day and not day at once. Mates uses this second sentence as the canonical case that the conflict criterion accepts and temporal or truth-functional criteria handle only by accident.",
+          "The fourth view is the strictest. Zeller describes it as requiring that the inferential clause be potentially \"contained in the leading clause.\" Mates adds that on this view even If it is day, it is day is false, because nothing can be included in itself. He reports that the criterion is attested only once, that it seems not to have been widely adopted, and that it would rule out the doubled propositions the Stoics otherwise liked to use as examples. He does not offer a reconstruction of what containment means, and neither should we pretend to one. It stands as a sign that some ancient logicians wanted the consequent to say nothing the antecedent had not already said.",
+          "Put the four side by side and a pattern appears. Philo asks about this moment; Diodorus asks about every moment of the actual world; the conflict criterion asks whether the two clauses could ever be combined at all; the containment view asks whether the second clause adds anything. Mates offers a modern gloss in terms of worlds: the actual world now, the actual world at all times, and all possible worlds. He presents it as his interpretation, not as something the Stoics said, and it is useful exactly to the extent that we keep that warning attached."
+        ]
+      },
+      {
+        "title": "What Each Criterion Lets Through",
+        "content": [
+          "Every criterion pays for its strength or weakness in odd verdicts. Philo's pays most visibly. If a conditional is true whenever its antecedent is false, then any conditional beginning with a falsehood is true, however unrelated its parts. Zeller reports that, according to Sextus, Philo's view \"appears to have gained acceptance among the Stoics, perhaps through Zeno,\" a striking claim given Diogenes's statement that the conflict test was the school's only criterion. Zeller resolves it by reading the relevant Stoic passage as saying that in such cases \"conditional sentences may be right, not that they must be right.\"",
+          "The passage Zeller means is in Diogenes himself, and it is worth reading slowly. \"From a truth a truth follows, according to the Stoics,\" and from a falsehood a falsehood; then: \"Also a truth may follow from a falsehood,\" as The earth exists follows from The earth flies; \"whereas from a truth no falsehood will follow.\" This is Philo's table stated as a rule about following. The only forbidden passage is from true to false. Read with Zeller's gloss, the Stoics are saying which combinations are compatible with a sound conditional, not that every such combination makes one.",
+          "Diodorus's criterion has its own paradox, and Mates says the ancients saw it. If a conditional is true whenever the antecedent is never true together with a false consequent, then a proposition that is false at every time implies anything at all, including its own denial. Mates reports that Diodorus himself offered as true a conditional whose antecedent is always false. The strengthened criterion did not remove the oddity; it moved it from false-now to false-always.",
+          "What about the conflict criterion? Here we have to mark our own reasoning clearly, because the sources in the corpus do not discuss it. If a conditional is true whenever the antecedent and the denied consequent cannot be combined, then an antecedent that is impossible in itself will conflict with every denial, and so will imply everything; and a consequent that is necessary in itself will be implied by everything. Modern logicians call these the paradoxes of strict implication. Mates identifies the conflict criterion with strict implication, so it inherits them. The ascending list does not end the oddities; each step trades one set for another, which is part of why the fourth, containment view was tried at all.",
+          "The choice matters most when the conditional is used to judge arguments. Diogenes defines an inconclusive argument in exactly the terms of the conflict test: \"Inconclusive are such that the contradictory of the conclusion is not incompatible with combination of the premisses.\" His example is If it is day, it is light; but it is day; therefore Dion walks. Every premise may be true and the conclusion too, but the denial of the conclusion sits comfortably with the premises, so nothing follows. Mates reports that the Stoics tied validity to the conditional formed by joining the premises as antecedent and the conclusion as consequent. An argument is valid when that conditional is true, and on the Stoic test that means when premises and denied conclusion conflict.",
+          "This is why a weak conditional would ruin Stoic logic. If the conditional that tests validity were Philonian, every argument with a true conclusion would count as valid, since its test conditional would have a true consequent. The argument about Dion walking would pass whenever Dion happened to be walking. Diogenes also keeps validity apart from truth. True arguments \"draw their conclusions by means of true premisses\"; false ones \"have error in the premisses or are inconclusive.\" Mates stresses the same distinction: a valid argument with a false premise is false but still valid.",
+          "Diogenes adds a warning that every student of logic still needs. Some arguments \"plausibly resemble syllogistic arguments, but are not cogent proof,\" and his example is the one we now call denying the antecedent: If Dion is a horse, he is an animal; but Dion is not a horse; therefore he is not an animal. The conditional is as good as any conditional can be, and still nothing follows from denying its first clause. A correct theory of the conditional tells you what a conditional promises; it does not tell you that every move with a conditional in it keeps the promise."
+        ]
+      },
+      {
+        "title": "Chrysippus Teaches the Chaldeans",
+        "content": [
+          "The most famous use of the conditional in the corpus is not in a logic handbook but in Cicero's On Fate, and it shows why the dispute was more than technical. The astrologers, Cicero says, frame their teachings as conditionals: \"If any one,\" say they, \"is born at the period when the dog-star rises, he will never be drowned in the sea.\" He turns at once to the logician: \"Take care, Chrysippus, and defend your cause as well as you can, for Diodorus, a powerful logician, will have a great contest with you on this subject.\"",
+          "The trap is this. If the astrologers' conditional is true by the conflict test, then being born under the dog star conflicts with dying at sea. Fabius was born under it. Chrysippus holds that true propositions about the past are necessary, because what is past cannot change from true to false. Cicero draws the conclusion that \"if the first member of the conditional proposition be necessary, the consequent is also necessary,\" and he notes that Chrysippus \"denies the universal applicability of this principle.\" Without that denial, Fabius's escape from drowning is as necessary as his birth, and Diodorus wins the argument about the possible that we followed in the last session.",
+          "Chrysippus's answer, in Cicero's telling, is that the Chaldeans should not state their findings as conditionals at all. Yonge's translation makes the proposed form a denied conditional, \"It is not the case that if any one is born under the dog-star he will be drowned in the sea.\" That cannot be right, since denying a conditional is the opposite of what Chrysippus wants. Zeller gives the Latin, which settles it: not Si quis natus est oriente canicula, is in mari non morietur, but Non et natus est quis oriente canicula et is in mari morietur. In English: it is not the case both that someone was born at the dog star's rising and that he will die at sea. The form is a denied conjunction, not a denied conditional.",
+          "Why does the change help? A denied conjunction says only that two things do not in fact go together. It makes no claim that they could not go together, so it does not pass a necessity from the past clause to the future one. Zeller explains the move as a direct result of the conflict criterion: Chrysippus \"refused to allow sentences in which this was not the case to be expressed hypothetically.\" If the astrologers' regularity is only an observed pattern, then by Chrysippus's own test it is not a true conditional, and it should be stated in the weaker form. Mates reports that the Stoics valued the denied conjunction for exactly this kind of everyday and legal reasoning, where we know that two things do not coincide without knowing that they cannot.",
+          "Cicero thinks this is ridiculous. He calls it a joke, says that Chrysippus would rather instruct the Chaldeans than agree with Diodorus, and asks why physicians and mathematicians should not then restate every rule of their arts the same way. \"What proposition is there which, by the employment of such means, cannot be changed from a conditional affirmative into a negative conjunctive ?\" He ends by saying it would be harder to learn these contortions \"than to learn with precision the rising and setting of every star in the heavens.\" The jibe has force, but it misses the point. Chrysippus is not playing with words; he is insisting that a sentence should claim no more than its evidence supports. An astrologer's record of births and drownings shows at most that two things have not gone together, not that they cannot.",
+          "Epictetus brings the topic home. He asks how we should handle hypotheses in argument: \"it is necessary sometimes to demand the granting of some hypothesis as a kind of passage to the argument which follows.\" Must we grant every hypothesis? And what of the man who says, \"If you admit the hypothesis of a possibility, I will draw you to an impossibility\"? Epictetus does not tell the sensible person to refuse all such contests. He tells him to enter them carefully, knowing what follows from what, because only someone with that training \"is skillful in questioning and answering\" and cannot be cheated by false reasoning.",
+          "He is also clear about the price of neglecting this. In another discourse he mocks the man who is elated by praise from someone who, \"in such small matters as a hypothetical syllogism,\" cannot see what follows from the hypothesis. The Roman Stoic did not want logic for its own sake; Zeller judges that Chrysippus erred in making the hypothetical rather than the categorical \"the original form of inference.\" But the Stoic answer, from Chrysippus to Epictetus, is consistent. A person who cannot tell what a conditional promises cannot tell when a premise has been slipped in, and a person who cannot tell that will give assent where it was not earned."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Cicero, Academica (tr. C.D. Yonge)",
+        "author": "Cicero",
+        "work": "Academica",
+        "chunk": "4efe45f7-9f29-4a94-94c1-6c2cbc23bc22"
+      },
+      {
+        "label": "Diogenes Laërtius, Lives of Eminent Philosophers, Book VII 7.69–7.72 (tr. R.D. Hicks)",
+        "author": "Diogenes Laërtius",
+        "work": "Lives of Eminent Philosophers, Book VII",
+        "chunk": "0188bfdf-30f2-4517-8244-1fa27d5ae588"
+      },
+      {
+        "label": "Eduard Zeller, The Stoics, Epicureans and Sceptics (tr. Oswald J. Reichel)",
+        "author": "Eduard Zeller",
+        "work": "The Stoics, Epicureans and Sceptics",
+        "chunk": "f690b358-9c5c-4a53-9a11-21837ed38aec"
+      },
+      {
+        "label": "Diogenes Laërtius, Lives of Eminent Philosophers, Book VII 7.76–7.79 (tr. R.D. Hicks)",
+        "author": "Diogenes Laërtius",
+        "work": "Lives of Eminent Philosophers, Book VII",
+        "chunk": "f9d254ff-01b0-4b37-b98d-9d71132839a9"
+      },
+      {
+        "label": "Cicero, De Fato (tr. C.D. Yonge)",
+        "author": "Cicero",
+        "work": "De Fato",
+        "chunk": "dfd1d864-021a-4b4a-b9b6-71223d8d16fb"
+      },
+      {
+        "label": "Benson Mates, Stoic Logic",
+        "author": "Benson Mates",
+        "work": "Stoic Logic",
+        "chunk": "acc6e721-4a81-421d-8660-5f5c496ddb95"
+      },
+      {
+        "label": "Benson Mates, Stoic Logic",
+        "author": "Benson Mates",
+        "work": "Stoic Logic",
+        "chunk": "521a835c-6f21-4aec-b84d-7567c47f4902"
+      },
+      {
+        "label": "Diogenes Laërtius, Lives of Eminent Philosophers, Book VII 7.79–7.81 (tr. R.D. Hicks)",
+        "author": "Diogenes Laërtius",
+        "work": "Lives of Eminent Philosophers, Book VII",
+        "chunk": "dbaf3427-c4d5-4f04-bd95-b5c332606b3a"
+      },
+      {
+        "label": "Epictetus, Discourses 1.7 (tr. George Long)",
+        "author": "Epictetus",
+        "work": "Discourses",
+        "chunk": "9cd234b8-a6ac-43ad-9f6b-620d1ab02c06"
+      },
+      {
+        "label": "Eduard Zeller, The Stoics, Epicureans and Sceptics (tr. Oswald J. Reichel)",
+        "author": "Eduard Zeller",
+        "work": "The Stoics, Epicureans and Sceptics",
+        "chunk": "524a0d82-8e4b-4147-a8ef-0cfa6cb6d760"
+      },
+      {
+        "label": "Diogenes Laërtius, Lives of Eminent Philosophers, Book VII 7.72–7.74 (tr. R.D. Hicks)",
+        "author": "Diogenes Laërtius",
+        "work": "Lives of Eminent Philosophers, Book VII",
+        "chunk": "14f8f3d9-bf33-4ed6-a6ed-ae36b9bfdc6b"
+      },
+      {
+        "label": "Epictetus, Discourses 1.7 (tr. George Long)",
+        "author": "Epictetus",
+        "work": "Discourses",
+        "chunk": "9284eb0a-c323-4b0d-8c3c-fbd5d1c04159"
+      },
+      {
+        "label": "Benson Mates, Stoic Logic",
+        "author": "Benson Mates",
+        "work": "Stoic Logic",
+        "chunk": "3e60374c-f5db-4e1b-8d8e-407c7bc2a2f8"
+      },
+      {
+        "label": "Benson Mates, Stoic Logic",
+        "author": "Benson Mates",
+        "work": "Stoic Logic",
+        "chunk": "9b9e26c8-317b-43b4-bf43-834337b0c922"
+      },
+      {
+        "label": "Benson Mates, Stoic Logic",
+        "author": "Benson Mates",
+        "work": "Stoic Logic",
+        "chunk": "64a84ab4-1e8d-4039-af0c-6922f71c214d"
+      },
+      {
+        "label": "Eduard Zeller, The Stoics, Epicureans and Sceptics (tr. Oswald J. Reichel)",
+        "author": "Eduard Zeller",
+        "work": "The Stoics, Epicureans and Sceptics",
+        "chunk": "05958d2e-5680-46e2-a7aa-bb5c95a250b7"
+      },
+      {
+        "label": "Benson Mates, Stoic Logic",
+        "author": "Benson Mates",
+        "work": "Stoic Logic",
+        "chunk": "bb329ba6-71a0-4bd3-8178-77231d997169"
+      },
+      {
+        "label": "Benson Mates, Stoic Logic",
+        "author": "Benson Mates",
+        "work": "Stoic Logic",
+        "chunk": "4a3a766b-41ac-4b0f-b118-6fd909b54649"
+      },
+      {
+        "label": "Cicero, De Fato (tr. C.D. Yonge)",
+        "author": "Cicero",
+        "work": "De Fato",
+        "chunk": "549c888b-0585-43eb-80ed-1e959d7eb678"
+      },
+      {
+        "label": "Benson Mates, Stoic Logic",
+        "author": "Benson Mates",
+        "work": "Stoic Logic",
+        "chunk": "fcdf4b9c-1f28-4d6b-89a3-936a405e584e"
+      },
+      {
+        "label": "Cicero, De Fato (tr. C.D. Yonge)",
+        "author": "Cicero",
+        "work": "De Fato",
+        "chunk": "7f047d3a-ebec-40a8-b0f4-93c6ee32aaf4"
+      },
+      {
+        "label": "Epictetus, Discourses 1.26 (tr. George Long)",
+        "author": "Epictetus",
+        "work": "Discourses",
+        "chunk": "5686ae94-ba94-4b55-b9f9-ce124b697b04"
+      },
+      {
+        "label": "Eduard Zeller, The Stoics, Epicureans and Sceptics (tr. Oswald J. Reichel)",
+        "author": "Eduard Zeller",
+        "work": "The Stoics, Epicureans and Sceptics",
+        "chunk": "ef102252-9e87-4f45-9ce9-417bb572e8fa"
+      }
+    ],
+    "model": "claude",
+    "generatedAt": "2026-12-11T21:48:48.922Z"
+  },
 };

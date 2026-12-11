@@ -1529,8 +1529,8 @@ export const PHIL_705_SESSIONS_SOURCE: Phil705Session[] = [
   "id": 9,
   "title": "Connectives and the Logic of Conditionals",
   "block": "Block D",
-  "primarySources": "L&S 35A–D; DL VII.71–74; Sextus AM 8.109–117",
-  "keyConcepts": "The four connective types; paradoxes of material implication; the conflict criterion in depth; causal conditionals; the biconditional",
+  "primarySources": "Diogenes Laërtius VII.71–81; Cicero, Academica (Lucullus) and On Fate 6–8; Epictetus, Discourses 1.7, 1.26 (L&S 35; Sextus, Against the Logicians 2.112–117 and Outlines 2.110–112, reached here through Zeller and Mates)",
+  "keyConcepts": "Philo, Diodorus, the conflict criterion and the containment view; what each criterion lets through; the conditional as the test of a valid argument; inferential and causal propositions; Chrysippus and the Chaldeans",
   "preSeminarBriefing": {
     "problem": "Session 8 introduced the three main propositional connectives — conjunction, disjunction, and the conditional — and flagged the central dispute: Philo's material conditional versus Chrysippus's strict conflict criterion. This session goes deeper. We examine the full range of connective positions held by Hellenistic logicians, explore the paradoxes that motivated Chrysippus's stricter view, and introduce two additional complex proposition types: the causal proposition and the biconditional.",
     "whyItMatters": "The five indemonstrables — the Stoic argument forms — are built from these connectives. You cannot evaluate whether a Stoic argument is valid without understanding precisely what kind of conditional or disjunction it employs. The choice between material and strict conditionals changes which arguments count as valid.",
@@ -1580,24 +1580,24 @@ export const PHIL_705_SESSIONS_SOURCE: Phil705Session[] = [
   ],
   "exercises": [
     {
-      "title": "Exercise 9.1 — Reconstruction",
-      "body": "Apply all four conditional criteria (Philo, Diodorus, Chrysippus, connectionist) to the following conditional: 'If this argument is valid, its conclusion cannot be false when its premises are true.'\na) Is it true on Philo's account? Explain.\nb) Is it true on Diodorus's temporal account?\nc) Is it true on Chrysippus's conflict account?\nd) Is it true on the connectionist relevance account?",
-      "answer": "a) Philo: true if we cannot find a case where 'the argument is valid' is true and 'the conclusion cannot be false when premises are true' is false. Since this is definitionally true of validity, P-true-Q-false never occurs — true on Philo's account. b) Diodorus: true — there is no time at which a valid argument has premises true and conclusion false, by definition. c) Chrysippus: true — 'valid argument AND conclusion possibly false with true premises' is a contradiction. The conflict criterion is satisfied. d) Connectionist: true — the antecedent (valid argument) is directly constitutive of the consequent (preservation of truth). Validity is defined as truth-preservation; the connection is maximally direct. Conclusion: all four accounts agree here — this is a paradigm case of a genuine conditional."
+      "title": "Exercise 9.1: Four criteria, two sentences",
+      "body": "Apply each of the four ancient criteria (Philo, Diodorus, the conflict criterion Diogenes gives as the Stoic test, and the containment view) to two conditionals, said at a moment when it is day and you are talking.\na) If it is day, I am conversing.\nb) If it is day, it is day.\nFor each criterion, give the truth value and one sentence of reason.",
+      "answer": "a) Philo: true now, since both clauses are true and only a true antecedent with a false consequent makes a conditional false. Diodorus: false, since there are and were times when it is day and you are not talking. Conflict criterion: false, since It is day and I am not conversing can be true together. Containment: false, for the same reason and more. b) Philo: true. Diodorus: true, since at no time is it day and not day. Conflict criterion: true, since It is day conflicts with It is not day; Mates treats this as the standard case the criterion accepts. Containment: false, because on that view nothing is contained in itself, as Mates reports."
     },
     {
-      "title": "Exercise 9.2 — Analysis",
-      "body": "Work through paradox 1 from Part 2 with each criterion:\nProposition: 'If it is currently night, then fire is cold.'\nAssume: it is currently day (so the antecedent is false); fire is hot (consequent is false).\na) Philo: what is the truth value? Why is this paradoxical?\nb) Diodorus: what is the truth value? Does his criterion block the paradox?\nc) Chrysippus: what is the truth value? Does his criterion block the paradox?\nd) Which criterion best matches the intuition that this 'conditional' is simply not a real conditional?",
-      "answer": "a) Philo: P is false (it is day), Q is false (fire is hot, not cold). P-false-Q-false = true on Philo's account. Paradoxical because: a 'true conditional' connecting time-of-day to fire temperature has no explanatory or logical content. b) Diodorus: is there ever a time when it is night AND fire is not cold? Yes — every night when fire burns. So the temporal prohibition fails; the conditional is false on Diodorus's account. His criterion blocks this paradox. c) Chrysippus: is 'it is night AND fire is not cold' possible? Obviously yes — fire burns at night all the time. Conflict criterion fails; the conditional is false. His criterion blocks it more decisively than Diodorus's. d) Chrysippus's criterion best matches the intuition — it captures the absence of any necessary connection, not just temporal coincidence."
+      "title": "Exercise 9.2: What Philo lets through",
+      "body": "Diogenes reports that, for the Stoics, a truth follows from a truth and a falsehood from a falsehood, that a truth may follow from a falsehood (The earth exists from The earth flies), and that from a truth no falsehood follows.\na) Which combination of truth values does this rule out, and whose criterion for the conditional does the list match?\nb) Zeller reads this as saying that in the allowed cases a conditional may be right, not that it must be. Why does that reading matter if the Stoics officially used the conflict criterion?\nc) Give one conditional with a false antecedent that is true on Philo's criterion but false on the conflict criterion.",
+      "answer": "a) It rules out only a true antecedent with a false consequent, which matches Philo's table. b) Without Zeller's reading, the passage would make every conditional with a false antecedent true, which is Philo's view and contradicts Diogenes's own statement of the conflict test. With it, the list states which combinations are compatible with a sound conditional, and the conflict test decides which conditionals are in fact sound. c) Any unconnected pair will do, for example said by day: If it is night, Dion is walking. Philo: true, because the antecedent is false. Conflict criterion: false, because It is night and Dion is not walking can be true together."
     },
     {
-      "title": "Exercise 9.3 — Socratic Proctor Warm-Up",
-      "body": "The four conditional positions represent a spectrum from weak (Philo) to strong (relevance). A modern logician might argue: the material conditional is useful precisely because it is weak — it makes fewer assumptions and is easier to work with formally. Write 150–200 words defending Chrysippus's stricter criterion against this pragmatic defense of material implication.",
-      "answer": "[Open response. Strong Stoic/Chrysippan response: formal tractability is not the goal of logic — capturing genuine reasoning is. The indemonstrables (Stoic argument forms) are meant to represent valid inference patterns in the world, not just formal manipulations of symbols. If we use a conditional that calls 'If it is night, fire is cold' true, our logic will validate arguments that no rational person would accept. Chrysippus might also argue: the Stoic goal is to guide assent — to help rational beings evaluate propositions correctly. A logic that licenses absurd inferences fails this goal even if it is formally simple. The price of rigor is worth it.]"
+      "title": "Exercise 9.3: The Chaldeans",
+      "body": "In On Fate Cicero says Chrysippus wanted astrologers to stop saying If someone is born at the dog star's rising, he will not die at sea.\na) Using the conflict criterion and Chrysippus's view that true propositions about the past are necessary, explain the problem the astrologer's conditional creates for him.\nb) Yonge's translation gives Chrysippus's preferred form as It is not the case that if anyone is born under the dog star he will be drowned in the sea. Zeller's Latin gives it as Non et natus est quis oriente canicula et is in mari morietur. Which is the correct form, and what is the difference?\nc) Cicero mocks the move by asking whether physicians and mathematicians must restate their rules the same way. Write 150 to 200 words either defending Chrysippus or pressing Cicero's objection.",
+      "answer": "a) If the conditional is true by the conflict test, being born at the dog star's rising conflicts with dying at sea. Fabius's birth is past and therefore necessary on Chrysippus's view, and if a necessary antecedent passed its necessity to the consequent, Fabius would necessarily not die at sea. Future events would become necessary, which is Diodorus's position, not Chrysippus's. Cicero notes that Chrysippus denies that the principle applies universally. b) Zeller's Latin is correct: a denied conjunction, it is not the case both that someone was born at the dog star's rising and that he will die at sea. Yonge's version is a denied conditional, which would say the opposite of what Chrysippus wants. The denied conjunction claims only that the two do not in fact go together, not that they cannot, so it passes no necessity from past to future. c) Open response. A strong defence says a sentence should claim no more than its evidence supports, and an observed regularity supports at most a denied conjunction. A strong objection says the rewording hides rather than solves the problem, since the rules of medicine and geometry are meant as real connections."
     },
     {
-      "title": "Exercise 9.4 — Formal Logic",
-      "body": "For each pair below, determine whether the relationship is best captured by a conditional, a causal proposition, or a biconditional. Explain in one sentence:\na) 'If it is a bachelor, it is unmarried' / 'It is a bachelor if and only if it is an unmarried adult male.'\nb) 'Because the fire is burning, the room is warm.'\nc) 'If the Sage acts, the Sage acts virtuously' / 'The Sage acts virtuously if and only if the Sage acts.'\nd) 'If it is raining, the ground is wet.'",
-      "answer": "a) The first is a conditional (definitional entailment); the second is a biconditional (if and only if — captures full equivalence of bachelor and unmarried adult male). b) Causal proposition — the burning fire is the explanatory ground for the warmth; not just a conditional but a cause-effect claim. c) The first is a conditional (action entails virtue for the Sage); but is it a biconditional? Only if all virtuous Sage-action is action — which is trivially true. So this is really a conditional where the converse is vacuous. d) Conditional (or causal) — rain causes wet ground; 'if raining then wet ground' expresses a natural causal connection, not mere correlation."
+      "title": "Exercise 9.4: Conditional, inferential, causal",
+      "body": "Diogenes distinguishes the plain conditional (if), the inferential proposition (since) and the causal proposition (because). For each sentence below, say what it claims and when it is true on Diogenes's account.\na) If it is day, it is light.\nb) Since it is day, it is light.\nc) Because it is day, it is light.\nd) Because it is light, it is day.",
+      "answer": "a) Plain conditional: claims only that light follows from day. True on the Stoic test if It is day and It is not light cannot be true together. b) Inferential: claims that light follows from day and that it is in fact day. True only if the conditional holds and the first clause is true. c) Causal: claims that light follows from day, that it is day, and that day is, as it were, the cause of light. Diogenes says it is true if the conclusion follows from a true premiss and the premiss does not follow conversely from the conclusion. d) False on Diogenes's account, on both counts. It is day does not follow from It is light, since there can be light by a lamp at night. And the premiss It is light does follow conversely from the conclusion It is day, which is exactly what Diogenes says a true causal proposition must not allow."
     }
   ],
   "quiz": [
@@ -1606,7 +1606,7 @@ export const PHIL_705_SESSIONS_SOURCE: Phil705Session[] = [
       "options": [
         "A) Diodorus requires a causal connection between antecedent and consequent",
         "B) Diodorus uses inclusive disjunction instead of the conditional",
-        "C) Diodorus requires that P-true-Q-false never occurs at any time — a temporal prohibition",
+        "C) Diodorus requires that there be no time at which the antecedent is true and the consequent false",
         "D) Diodorus requires the antecedent to be a simple proposition"
       ],
       "correct": "C"
@@ -1615,89 +1615,89 @@ export const PHIL_705_SESSIONS_SOURCE: Phil705Session[] = [
       "question": "The 'paradox of material implication' refers to:",
       "options": [
         "A) The impossibility of negating a conditional",
-        "B) The result that on Philo's account, a conditional with a false antecedent is always true — even with no connection to the consequent",
+        "B) The result that on Philo's account a conditional with a false antecedent is true, even with no connection to the consequent",
         "C) The contradiction between Philo's and Chrysippus's logic systems",
         "D) The fact that conditionals cannot appear as premises in Stoic arguments"
       ],
       "correct": "B"
     },
     {
-      "question": "On Philo's material conditional account, 'If it is currently night, 2+2=4' is:",
+      "question": "In On Fate, what did Chrysippus want the Chaldean astrologers to say instead of 'If someone is born at the dog star's rising, he will not die at sea'?",
       "options": [
-        "A) False, because the antecedent and consequent are unrelated",
-        "B) Indeterminate until we know whether it is night",
-        "C) True, because the consequent (2+2=4) is always true",
-        "D) False, because Philo required causal connection"
+        "A) 'If someone is born at the dog star's rising, he will die at sea'",
+        "B) 'It is not the case both that someone was born at the dog star's rising and that he will die at sea'",
+        "C) 'Either someone was born at the dog star's rising or he will die at sea'",
+        "D) 'Because someone was born at the dog star's rising, he will not die at sea'"
       ],
-      "correct": "C"
+      "correct": "B"
     },
     {
-      "question": "The 'conflict criterion' (Chrysippus) holds that 'If P then Q' is true if:",
+      "question": "The conflict criterion, which Diogenes gives as the Stoic test, holds that 'If P then Q' is true if:",
       "options": [
         "A) P and Q are both currently true",
         "B) P is false",
         "C) Q follows temporally after P",
-        "D) The negation of Q is incompatible with P — P and not-Q cannot both obtain"
+        "D) The denial of Q is incompatible with P, so that P and not-Q cannot both be true"
       ],
       "correct": "D"
     },
     {
-      "question": "Which of the following conditionals PASSES Chrysippus's conflict criterion?",
+      "question": "Which of the following conditionals passes the conflict criterion?",
       "options": [
         "A) 'If it is night, fire is cold'",
-        "B) 'If Socrates was Athenian, then 2+2=4'",
-        "C) 'If it is Tuesday, Dion is walking'",
-        "D) 'If a figure has three sides, the sum of its angles is 180 degrees'"
+        "B) 'If Socrates was Athenian, Dion is walking'",
+        "C) 'If it is day, I am conversing'",
+        "D) 'If it is day, it is light'"
       ],
       "correct": "D"
     },
     {
-      "question": "The 'causal proposition' (parasuēmmenon) differs from a conditional in that:",
+      "question": "According to Diogenes Laërtius, a causal proposition ('Because it is day, it is light') is true when:",
       "options": [
-        "A) The causal proposition is always true; the conditional may be false",
-        "B) The causal proposition asserts that the antecedent is the explanatory ground or cause of the consequent, not merely that they are necessarily connected",
-        "C) Causal propositions use 'therefore' rather than 'if...then'",
-        "D) Causal propositions cannot be negated"
+        "A) Its first clause is false",
+        "B) Its conclusion follows from a true premiss, and the premiss does not follow conversely from the conclusion",
+        "C) Its two clauses are both true at the moment of speaking",
+        "D) Its conclusion is necessary in itself"
       ],
       "correct": "B"
     },
     {
-      "question": "The biconditional asserts:",
+      "question": "Which statement does Diogenes Laërtius attribute to the Stoics?",
       "options": [
-        "A) That P and Q are true together and false together — P if and only if Q",
-        "B) That P is the cause of Q",
-        "C) That either P or Q is true, but not both",
-        "D) That the conditional from P to Q has been established by proof"
+        "A) From a falsehood nothing follows",
+        "B) A truth may follow from a falsehood, but no falsehood follows from a truth",
+        "C) From a truth either a truth or a falsehood may follow",
+        "D) Only necessary truths can follow from anything"
+      ],
+      "correct": "B"
+    },
+    {
+      "question": "On the fourth and strictest ancient view, which requires the consequent to be contained in the antecedent, which conditional fails even though the conflict criterion accepts it?",
+      "options": [
+        "A) 'If it is day, it is day'",
+        "B) 'If it is night, fire is cold'",
+        "C) 'If it is day, I am conversing'",
+        "D) 'If Dion is a horse, Dion is an animal' when Dion is not a horse"
       ],
       "correct": "A"
     },
     {
-      "question": "The 'connectionist' (relevance) criterion for the conditional requires:",
+      "question": "On Benson Mates's reading, which ancient criterion corresponds to what modern logicians call strict implication?",
       "options": [
-        "A) That the antecedent be true",
-        "B) That the conditional have been derived from an axiom",
-        "C) That the antecedent be relevant to or part of the truth of the consequent",
-        "D) That antecedent and consequent share at least one term"
-      ],
-      "correct": "C"
-    },
-    {
-      "question": "Which philosopher's view of the conditional most closely anticipates C.I. Lewis's strict implication?",
-      "options": [
-        "A) Philo of Megara",
-        "B) Chrysippus",
-        "C) Diodorus Cronus",
-        "D) Arcesilaus"
+        "A) Philo's",
+        "B) The conflict criterion, which Mates tentatively credits to Chrysippus",
+        "C) Diodorus's",
+        "D) The view of Arcesilaus"
       ],
       "correct": "B"
     },
     {
-      "question": "The four conditional positions (Philo, Diodorus, Chrysippus, connectionists) can be arranged from weakest to strongest requirement as:",
+      "question": "The four conditional positions, as Mates reports Sextus's list, run from weakest to strongest requirement as:",
       "options": [
-        "A) Philo < Diodorus < Chrysippus < connectionists",
-        "B) Connectionists < Philo < Diodorus < Chrysippus",
-        "C) Chrysippus < Diodorus < Philo < connectionists",
-        "D) All four are equivalent — they differ only in terminology"
+        "A) Philo, Diodorus, the conflict criterion, the containment view",
+        "B) The containment view, Philo, Diodorus, the conflict criterion",
+        "C) The conflict criterion, Diodorus, Philo, the containment view",
+        "D) All four are equivalent and differ only in terminology"
       ],
       "correct": "A"
     }
