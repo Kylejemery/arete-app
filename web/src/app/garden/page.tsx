@@ -5,7 +5,7 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import { ag, EmptyNote, GoldRule, Kicker, TopicChip } from '@/components/agora';
 import {
   BRANCHES, BRANCH_GLOSS, BRANCH_LABEL, FIELD_CITATION, FIELD_PASSAGE,
-  GARDEN_SUBTITLE, GARDEN_TITLE,
+  ACADEMY_ORIGIN, GARDEN_SUBTITLE, GARDEN_TITLE, WAY_IN,
   byBranch, listGalleryExhibits, thinkersOf, type Exhibit,
 } from '@/lib/exhibits';
 
@@ -81,6 +81,25 @@ function GardenIndex() {
           Every exhibit belongs to one of the three.
         </p>
       </div>
+
+      {/* The way in: find where you stand, then play. The quiz is not an
+          exhibit, so it heads the room rather than sitting in a branch. */}
+      <a
+        href={`${ACADEMY_ORIGIN}${WAY_IN.publicPath}`}
+        style={{
+          display: 'block', maxWidth: 660, marginBottom: 48, textDecoration: 'none',
+          background: 'rgba(201,168,76,0.07)', border: `1px solid ${ag.gold53}`,
+          borderRadius: 2, padding: 22,
+        }}
+      >
+        <Kicker>{WAY_IN.kicker}</Kicker>
+        <span style={{ display: 'block', fontFamily: ag.serif, fontSize: 24, color: ag.text, margin: '8px 0 0', lineHeight: 1.25 }}>
+          {WAY_IN.title}
+        </span>
+        <span style={{ display: 'block', fontFamily: ag.ui, fontSize: 15, lineHeight: 1.6, color: ag.body, marginTop: 8 }}>
+          {WAY_IN.summary}
+        </span>
+      </a>
 
       {thinkers.length > 1 ? (
         <div style={{ marginBottom: 40 }}>

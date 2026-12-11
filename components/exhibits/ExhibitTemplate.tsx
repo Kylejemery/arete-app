@@ -13,7 +13,7 @@ import {
 } from 'react-native';
 import { WebView } from 'react-native-webview';
 import { renderNative } from '@/exhibits/registry';
-import { BRANCH_LABEL, type Exhibit } from '@/lib/exhibits';
+import { BRANCH_LABEL, sessionLabel, type Exhibit, type NextStep } from '@/lib/exhibits';
 
 export const GOLD = '#c9a84c';
 export const INK = '#1a1a2e';
@@ -22,8 +22,9 @@ export const CARD = '#16213e';
 /**
  * The exhibit frame. Every exhibit in the Garden is drawn by this screen,
  * in this order: title and branch, the one-line summary, the piece itself,
- * the source it comes from, the thinkers it belongs to, and the two ways
- * out (the Academy and the Agora).
+ * the source it comes from, the thinkers it belongs to, and the ways out:
+ * the Academy session that teaches it, a question for the Cabinet, and the
+ * Agora.
  *
  * Nothing on this screen comes from anywhere but the exhibit's own row.
  * The row is checked by assertNoUserContent() before it gets here, and the
@@ -35,9 +36,12 @@ export const CARD = '#16213e';
  */
 export default function ExhibitTemplate({
     exhibit,
+    nextStep,
     discussion,
 }: {
     exhibit: Exhibit;
+    /** Where this exhibit hands the visitor on, from exhibit_next_steps. */
+    nextStep?: NextStep | null;
     discussion?: ReactNode;
 }) {
     const router = useRouter();
@@ -103,14 +107,7 @@ export default function ExhibitTemplate({
                 ) : null}
 
                 {/* 6 and 7: the ways out. */}
-                {exhibit.academy_path ? (
-                    <View style={s.section}>
-                        <Text style={s.kicker}>Go deeper</Text>
-                        <Text style={s.forthcoming}>
-                            A session in the Academy takes this further. The Academy is forthcoming.
-                        </Text>
-                    </View>
-                ) : null}
+                {nextStep ? <NextSteps step={nextStep} /> : null}
 
                 {exhibit.agora_prompt ? (
                     <TouchableOpacity style={s.agoraButton} onPress={writeAbout} activeOpacity={0.85}>
@@ -124,6 +121,49 @@ export default function ExhibitTemplate({
                 {discussion ? <View style={s.discussion}>{discussion}</View> : null}
             </ScrollView>
         </SafeAreaView>
+    );
+}
+
+/**
+ * The ways on from an exhibit: the Academy session that teaches the idea,
+ * opened in the native lesson reader (which says so if the session is still
+ * locked), and one question for the Cabinet, which opens the counselor with
+ * the question asked.
+ */
+function NextSteps({ step }: { step: NextStep }) {
+    const router = useRouter();
+    const label = sessionLabel(step);
+    return (
+        <>
+            {label ? (
+                <View style={s.section}>
+                    <Text style={s.kicker}>Learn it</Text>
+                    <TouchableOpacity
+                        style={s.lessonCard}
+                        activeOpacity={0.85}
+                        onPress={() => router.push(`/courses/${step.course_id}/${step.session_id}` as any)}
+                    >
+                        <Text style={s.lessonCode}>{label}</Text>
+                        <Text style={s.lessonTitle}>{step.session_title}</Text>
+                    </TouchableOpacity>
+                </View>
+            ) : null}
+            <View style={s.section}>
+                <Text style={s.kicker}>For your Cabinet</Text>
+                <Text style={s.cabinetQuestion}>{step.cabinet_question}</Text>
+                <TouchableOpacity
+                    style={s.cabinetButton}
+                    activeOpacity={0.85}
+                    onPress={() => router.push({
+                        pathname: '/counselor-chat',
+                        params: { id: step.cabinet_counselor, initialMessage: step.cabinet_question },
+                    } as any)}
+                >
+                    <Ionicons name="chatbubble-ellipses-outline" size={17} color={GOLD} />
+                    <Text style={s.agoraButtonText}>Ask your Cabinet</Text>
+                </TouchableOpacity>
+            </View>
+        </>
     );
 }
 
@@ -294,7 +334,27 @@ const s = StyleSheet.create({
         borderColor: '#c9a84c33',
     },
     chipText: { color: '#e0d5b5', fontSize: 13 },
-    forthcoming: { color: '#888', fontSize: 13, lineHeight: 20, fontStyle: 'italic' },
+    lessonCard: {
+        padding: 14,
+        borderRadius: 2,
+        backgroundColor: CARD,
+        borderWidth: 1,
+        borderColor: '#c9a84c33',
+    },
+    lessonCode: { color: GOLD, fontSize: 11, fontWeight: '700', letterSpacing: 1.6, textTransform: 'uppercase' },
+    lessonTitle: { color: '#fff', fontSize: 16, fontWeight: '600', marginTop: 6, lineHeight: 22 },
+    cabinetQuestion: { color: '#e8e0d0', fontSize: 16, lineHeight: 24, fontStyle: 'italic', marginBottom: 14 },
+    cabinetButton: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        justifyContent: 'center',
+        gap: 8,
+        paddingVertical: 14,
+        borderRadius: 2,
+        borderWidth: 1,
+        borderColor: '#c9a84c55',
+        backgroundColor: '#c9a84c0d',
+    },
 
     agoraButton: {
         flexDirection: 'row',
