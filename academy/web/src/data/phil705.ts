@@ -3444,8 +3444,8 @@ export const PHIL_705_SESSIONS_SOURCE: Phil705Session[] = [
   "id": 19,
   "title": "Seminar III: Frege, Chrysippus, and Modern Logic",
   "block": "Block H",
-  "primarySources": "L&S 36–37; Frege, 'On Sense and Reference' (1892); Russell, Principia Mathematica (Introduction); Kneale & Kneale, The Development of Logic Ch. 3",
-  "keyConcepts": "Stoic logic and modern propositional calculus; sense vs. reference (Frege) and lekton vs. external object; what ancient logic got right and wrong",
+  "primarySources": "Diogenes Laërtius VII.61–84 (Hicks); Benson Mates, Stoic Logic (1953), and Susanne Bobzien on Stoic syllogistic, both read through the course corpus summaries. Frege, 'On Sense and Reference' (1892) and 'The Thought' (1918), and Bobzien, 'Frege Plagiarized the Stoics' (2021), are background reading and are not in the course corpus.",
+  "keyConcepts": "The sayable (lekton) and Frege's sense; complete and defective sayables; the proposition (axiōma) as bearer of truth, separate from the act of asserting it; non-propositional sayables such as questions and the quasi-proposition; Philo's conditional and the material conditional; Diodorus, Chrysippus and strict implication; validity and the deduction theorem; the Stoic completeness claim and Post's completeness theorem; Stoic syllogistic as non-monotonic and close to connexive and relevance logics; structural parallel, anticipation and transmission; Bobzien's hypothesis about Frege and Prantl",
   "preSeminarBriefing": {
     "problem": "SEMINAR FORMAT: Full Socratic discussion — no lecture. Come with a position and objections ready. This seminar is the most intellectually demanding of the three: it requires holding ancient and modern logic simultaneously and evaluating where they converge and diverge.\n\nTHE CENTRAL QUESTION: We have now studied the Stoic logical system in full — lekta, propositions, connectives, the five indemonstrables, analysis, the Liar, the epistemology, the ethics. How does this system compare to modern mathematical logic — the tradition that runs from Frege (1879) through Russell and Whitehead to contemporary formal logic?\n\nTHREE SPECIFIC COMPARISONS:\n\n1. LEKTON vs. FREGE'S SENSE: Frege distinguished Sinn (sense — the mode of presentation of a reference) from Bedeutung (reference — the object denoted). The lekton is the Stoic analogue. Both are incorporeal (or abstract) entities that mediate between linguistic expressions and the world. How close is the parallel? Where does it break down?\n\n2. STOIC CONDITIONALS vs. MODERN MATERIAL IMPLICATION: Frege and Russell adopted the material conditional. Chrysippus rejected it as too weak. Two thousand years later, C.I. Lewis agreed with Chrysippus. Who was right? Does modern logic's adoption of material implication reveal a weakness in the foundation of formal logic?\n\n3. PROPOSITIONAL COMPLETENESS: The Stoics claimed their five indemonstrables were sufficient for all valid propositional inference. Post and Bernays proved in 1921 that propositional logic (with modus ponens and certain axioms) is complete. The Stoics were doing propositional logic — were they anticipating this completeness result? What would Chrysippus have made of Post's proof?",
     "whyItMatters": "",
@@ -3510,132 +3510,132 @@ export const PHIL_705_SESSIONS_SOURCE: Phil705Session[] = [
     }
   ],
   "seminarPrompts": [
-    "PROMPT 1 — Lekton and Frege The lekton and Frege's Sinn are both abstract, incorporeal (or non-physical) entities that mediate between language and world. But the motivations differ: Frege was solving the puzzle of informative identity statements; the Stoics were building a theory of logical content for assent. Does the difference in motivation matter for evaluating the philosophical adequacy of the two accounts? Or are they genuinely doing the same thing with different vocabulary?",
-    "PROMPT 2 — The Conditional Debate Modern classical logic adopted the material conditional and lives with the paradoxes. Chrysippus's conflict criterion avoids the paradoxes but introduces modal notions (impossibility, necessity) that complicate the system. Was modern logic wrong to adopt the Philonian conditional? Is there a clean solution that captures genuine entailment without modal complications?",
-    "PROMPT 3 — Completeness and the Ancient Mind The Stoics claimed that every syllogism reduces to the five indemonstrables. Post and Bernays proved classical propositional logic complete some two thousand years later, but the Stoic system is not classical: its disjunction is exclusive, its conditional is not material, and it rejects Thinning. Is the Stoic reduction thesis a completeness claim at all? What would it take to state, let alone prove, completeness without truth tables or model theory?",
-    "PROMPT 4 — What Did the Stoics Miss? The Stoic system is powerful — propositional logic with connectives, indemonstrables, and reduction rules. But it lacks predicate quantification ('for all x,' 'there exists an x'), modal operators (possibility, necessity) as explicit operators, and a formal metalanguage. How much of modern logic could have been developed from the Stoic foundation? What was the conceptual obstacle that prevented it?",
-    "PROMPT 5 — The Plagiarism Question Bobzien argues that Frege did not independently discover propositional logic — he absorbed it from the Stoics via Prantl, without acknowledgement. Her strongest evidence: Frege's errors track Prantl's errors, not the original Stoic texts. If Bobzien is right: (a) What follows for the history of modern logic? Is the standard narrative — Frege as the founder of modern logic — false, or merely incomplete? (b) Does it matter philosophically whether Frege invented or recovered these ideas? If the framework is correct, does its provenance change its value? (c) The Stoics built their logic as part of a unified philosophical project — logic, physics, and ethics inseparably connected. Frege built his logic as a foundation for mathematics, detached from ethics or metaphysics. If Frege borrowed the Stoic propositional framework, did he use it for purposes the Stoics would have recognized — or did he strip it of everything that made it Stoic? (d) Bobzien deliberately uses the word 'plagiarism' but says she is 'not concerned with finger pointing or casting moral judgement.' Is this position coherent? If the transmission was real, what should the philosophical community do with this information?"
+    "Prompt 1: Sense and the sayable. Mates finds the Stoic triad of signifier, sayable and object close to Frege's sign, sense and reference, but with differences for proper names and for sentences. Is the overlap deep enough to say the Stoics had Frege's distinction, or does the Stoic denial that a sentence refers to a truth-value make it a different theory?",
+    "Prompt 2: Which conditional is right? Philo's conditional became the material conditional of modern logic; Chrysippus's criterion of conflict is close to strict implication. Defend one of them as the correct account of what if means in ordinary reasoning, and say what your choice costs you.",
+    "Prompt 3: Truth from falsehood. Diogenes reports that a truth may follow from a falsehood but no falsehood from a truth. Is this the same principle as the modern claim that a false proposition implies every proposition, or only a similar form of words? Use the example of the earth flying.",
+    "Prompt 4: A different logic, or an incomplete one? Stoic syllogistic is not monotonic, needs two premises and has no counterpart for many classical forms. Is it a rival logic, closer to connexive or relevance logic, or a partial version of the propositional calculus that the Stoics did not finish?",
+    "Prompt 5: Rediscovery or inheritance? Bobzien proposes that Frege's later philosophy of logic and language drew on Stoic sources through Prantl. Weigh the hypothesis against Mates's account of Prantl's misreadings and the objections raised by her readers. What evidence would settle it, and what difference would it make to how we read either Frege or Chrysippus?"
   ],
   "exercises": [
     {
-      "title": "Exercise 19.1 — Pre-Seminar Position Statement",
-      "body": "Choose one of the four Seminar Prompts above. Write a 200-word opening statement defending a clear position. Your statement should: (1) state your thesis in one sentence; (2) give the strongest argument for it; (3) anticipate and address the most powerful objection.",
-      "answer": "[Open response. Proctor will probe whichever position the student defends. Strong answers demonstrate genuine engagement with both the ancient and modern logical vocabulary developed across this course.]"
+      "title": "Exercise 19.1: Complete and Defective",
+      "body": "Sort each item as a defective sayable, a proposition, or a complete sayable that is not a proposition, and give a one-line reason: (a) writes; (b) Socrates writes; (c) Is Socrates writing?; (d) Write, Socrates!; (e) How like Priam the cowherd is!",
+      "answer": "(a) Defective: a predicate that has to be joined to a subject's case before it says anything complete. (b) A proposition: complete, and either true or false. (c) Complete but not a proposition: an interrogation demands an answer and is neither true nor false. (d) Complete but not a proposition: an imperative, neither true nor false. (e) Complete but not a proposition on the Stoic account: it has the form of a judgement, but the emotion in it puts it in the class Hicks calls the quasi-proposition."
     },
     {
-      "title": "Exercise 19.2 — Comparison Table",
-      "body": "Complete the following comparison. For each item, state the Stoic position and the modern position (Frege/Russell/classical logic), and evaluate: convergence, partial overlap, or genuine divergence?\na) The logical object (what logic studies)\nb) The conditional\nc) The disjunction\nd) The basic inference rules\ne) Completeness",
-      "answer": "a) Logical object: Stoics = lekta (incorporeal sayables, propositional content); Frege/Russell = propositions or propositional functions. Convergence: both posit abstract logical content as the object. Frege adds the sense/reference distinction more explicitly. b) Conditional: Stoics (Chrysippus) = strict/conflict criterion; Classical logic = material conditional (Philo). Genuine divergence — Chrysippus anticipates C.I. Lewis's strict implication, not Russell. c) Disjunction: Stoics = exclusive; Classical logic = inclusive by default. Divergence — though classical logic can express exclusive disjunction as (P or Q) and not (P and Q). d) Basic inference rules: Stoics = five indemonstrables; Modern = introduction/elimination rules in natural deduction. Convergence — functionally equivalent for propositional logic. e) Completeness: Stoics = claimed implicitly (all valid arguments reduce to the five); Modern = proved formally (Post 1921, Bernays 1921). Convergence on the propositional result; Stoics lacked the formal proof machinery."
+      "title": "Exercise 19.2: Three Conditionals",
+      "body": "Take the conditional If it is day, Dion is walking, said at noon while Dion is walking. Say whether it is true on Philo's criterion, on Diodorus's criterion as Mates reads it, and on the criterion the course attributes to Chrysippus. Then do the same for If it is day, it is light.",
+      "answer": "Dion: true for Philo, since the antecedent and consequent are both true now; false for Diodorus, since at some time it is day and Dion is not walking; false for Chrysippus, since denying that Dion walks does not conflict with its being day. Light: true on all three, since it is never day without light and denying that it is light conflicts with its being day."
     },
     {
-      "title": "Exercise 19.3 — The Deeper Question",
-      "body": "Write a 250-word reflection on the following: If Chrysippus had had access to Frege's formal notation, truth tables, and model theory — what would he have done with it? Would the Stoic logical system, formalized with modern tools, be superior to classical logic? Or would Chrysippus have adopted the Fregean framework wholesale and abandoned the conflict criterion?",
-      "answer": "[Open response. Strong answers will engage with the specific technical differences: Chrysippus's preference for strict implication suggests he would not have adopted material implication even with formal tools — the conflict criterion is a deliberate philosophical choice, not a limitation of mathematical sophistication. He might have developed something closer to modal logic or relevant logic with Fregean notation. The question of whether the Stoic system would be 'superior' depends on what we want logic for: if formal tractability is primary, classical logic wins; if capturing genuine inference is primary, strict implication has advantages. Chrysippus was clearly in the second camp.]"
+      "title": "Exercise 19.3: Valid but Not a Syllogism",
+      "body": "For each argument, say whether a modern logician would count it valid and whether the Stoics would count it a syllogism, with a reason. (a) If it is day, it is light; it is day; therefore it is light. (b) It is day; therefore it is day. (c) If it is day, it is light; it is day; Dion is walking; therefore it is light. (d) If p, then q; if q, then r; therefore if p, then r.",
+      "answer": "(a) Valid, and a syllogism: the first indemonstrable. (b) Valid in modern logic, but not a Stoic argument at all, since it has one premise. (c) Valid in modern logic, but not a syllogism for the Stoics, because the extra premise is redundant and monotonicity fails in their system. (d) Valid in modern logic, but wholly hypothetical, which the Stoics did not count as a syllogism."
     },
     {
-      "title": "Exercise 19.4 — Integration",
-      "body": "Write a 200-word assessment: What is the single most important contribution of Stoic logic to the history of formal reasoning? Defend your answer against the objection that Stoic logic was simply rediscovered and superseded by Frege.",
-      "answer": "[Open response. Strong answers might identify: (1) the propositional calculus — the shift from term-logic (Aristotle) to proposition-logic (Chrysippus) is the foundational move of modern logic; (2) the argument form approach — identifying the five indemonstrables as the atomic valid forms anticipates natural deduction; (3) the strict conditional — Chrysippus's conflict criterion is philosophically superior to material implication and prefigures modal and relevant logic; (4) the connection between logic and ethics — the Stoic insight that logical rigor and ethical clarity are the same discipline, pursued in the same spirit, is unique and has no modern counterpart at the same depth. Against 'rediscovered and superseded': Frege did not know the Stoics well and independently rediscovered some of their insights. The Stoic contribution is real — it was the first propositional calculus, 2,200 years before Frege.]"
+      "title": "Exercise 19.4: What Kind of Claim?",
+      "body": "Classify each claim as a structural parallel, an anticipation or a claim of transmission, and say what evidence it would need. (a) Philo's conditional has the same truth conditions as the material conditional. (b) The Stoics stated a principle like the deduction theorem two thousand years before it was proved. (c) Frege took his account of the kinds of complete sentence from Prantl's report of the Stoics.",
+      "answer": "(a) A structural parallel: it needs only a comparison of the two definitions. (b) An anticipation: it needs the ancient principle and the modern one shown to say the same thing, with care that we are not reading the modern result into the fragments. (c) A claim of transmission: it needs evidence that Frege read the source, ideally details such as shared errors that would be unlikely by chance, which is the kind of evidence Bobzien offers."
     }
   ],
   "quiz": [
     {
-      "question": "Frege's distinction between Sinn (sense) and Bedeutung (reference) most closely parallels the Stoic distinction between:",
+      "question": "According to Diogenes Laërtius, what did Chrysippus take the subject of dialectic to be?",
       "options": [
-        "A) Lekton (sayable) and external object — both posit an abstract mediating entity between expression and world",
-        "B) Signifier and external object",
-        "C) Impression and assent",
-        "D) Simple and complex propositions"
-      ],
-      "correct": "A"
-    },
-    {
-      "question": "The 'morning star' and 'evening star' example illustrates Frege's sense/reference distinction because:",
-      "options": [
-        "A) Both expressions have different referents (different planets)",
-        "B) One is a true proposition and the other is false",
-        "C) Both expressions have the same referent (Venus) but different senses — different modes of presentation",
-        "D) The Stoics used both expressions in their logic texts"
-      ],
-      "correct": "C"
-    },
-    {
-      "question": "Modern classical logic (Frege, Russell) adopted which Hellenistic position on the conditional?",
-      "options": [
-        "A) Philo's material conditional",
-        "B) Chrysippus's conflict criterion",
-        "C) Diodorus's temporal strict conditional",
-        "D) The connectionist relevance criterion"
-      ],
-      "correct": "A"
-    },
-    {
-      "question": "C.I. Lewis's strict implication is closest to which ancient position?",
-      "options": [
-        "A) Philo's material conditional",
-        "B) Chrysippus's conflict criterion (modal necessity)",
-        "C) Diodorus's temporal conditional",
-        "D) The connectionist relevance account"
+        "A) Truth, falsehood and what is neither",
+        "B) Signs and things signified",
+        "C) Arguments and their fallacies",
+        "D) Presentations and assent"
       ],
       "correct": "B"
     },
     {
-      "question": "The 'paradoxes of material implication' are theorems of classical logic because:",
+      "question": "Why is a bare predicate such as writes a defective sayable?",
       "options": [
-        "A) Classical logicians made errors in their proofs",
-        "B) Frege rejected the paradoxes as informal",
-        "C) They only apply to propositional logic, not predicate logic",
-        "D) The material conditional is true whenever its antecedent is false or its consequent is true — generating counterintuitive 'true' conditionals with no genuine connection"
+        "A) Because it is false",
+        "B) Because it has no meaning",
+        "C) Because it contains a contradiction",
+        "D) Because it must be joined to a subject's case to yield a proposition"
       ],
       "correct": "D"
     },
     {
-      "question": "Post's 1921 completeness proof (and Bernays's equivalent result) showed:",
+      "question": "Where, on Mates's account, does the parallel between the Stoic sayable and Frege's sense break down for sentences?",
       "options": [
-        "A) That classical propositional logic is complete: every tautology is provable",
-        "B) That predicate logic is complete",
-        "C) That the five indemonstrables are inconsistent",
-        "D) That the Stoic system, with its exclusive disjunction and its rejection of Thinning, is complete"
+        "A) The Stoics have no thesis that a sentence refers to its truth-value",
+        "B) The Stoics deny that sentences have any content",
+        "C) The Stoics locate truth in the spoken sound",
+        "D) Frege denies that sentences have a sense"
       ],
       "correct": "A"
     },
     {
-      "question": "Why does Post's completeness theorem not settle whether the Stoic system is complete?",
+      "question": "On the criterion the course attributes to Chrysippus, If it is day, Dion is walking is:",
       "options": [
-        "A) Because Post worked with axioms rather than inference rules, and the two can never be compared",
-        "B) Because the Liar Paradox makes every propositional system incomplete",
-        "C) Because the five indemonstrables are inconsistent",
-        "D) Because the Stoic system is not classical: exclusive disjunction, a non-material conditional, and no Thinning make some classically valid arguments Stoically invalid"
+        "A) True whenever Dion is walking",
+        "B) True at all times",
+        "C) False, because denying that Dion walks does not conflict with its being day",
+        "D) Neither true nor false"
+      ],
+      "correct": "C"
+    },
+    {
+      "question": "Philo's conditional is false:",
+      "options": [
+        "A) Only when the antecedent is true and the consequent false",
+        "B) Whenever the antecedent is false",
+        "C) Whenever the consequent does not follow from the antecedent",
+        "D) Only at times when the antecedent is true"
+      ],
+      "correct": "A"
+    },
+    {
+      "question": "The view of the conditional that Mates tentatively gives to Chrysippus corresponds to:",
+      "options": [
+        "A) Material implication",
+        "B) Implication that holds at every time",
+        "C) Containment of the consequent in the antecedent",
+        "D) Strict implication"
       ],
       "correct": "D"
     },
     {
-      "question": "The primary difference in motivation between the Stoic lekton and Frege's Sinn is:",
+      "question": "Which argument does Diogenes report as conclusive but not syllogistic?",
       "options": [
-        "A) Frege's Sinn is physical; the lekton is abstract",
-        "B) The lekton applies to all expressions; Frege's Sinn applies only to proper names",
-        "C) The lekton is the logical content of propositions — the object of assent; Frege's Sinn primarily solves the puzzle of informative identity and co-reference",
-        "D) There is no meaningful difference in motivation"
+        "A) An instance of the first indemonstrable",
+        "B) An argument with a disjunctive first premise",
+        "C) An argument whose first premise says a conjunction is false rather than negating it",
+        "D) An argument with true premises and a false conclusion"
       ],
       "correct": "C"
     },
     {
-      "question": "The Stoic thesis that every syllogism reduces to the five indemonstrables is best described in modern terms as:",
+      "question": "In Bobzien's reconstruction, what happens when a redundant premise is added to a valid Stoic syllogism?",
       "options": [
-        "A) Stating the axioms of set theory",
-        "B) Defining the material conditional",
-        "C) A reduction thesis close to a completeness claim, but restricted to syllogisms and never proved in antiquity",
-        "D) A proof of completeness for classical propositional logic"
+        "A) The argument stays a syllogism",
+        "B) The argument is no longer valid, so monotonicity fails",
+        "C) The argument becomes an indemonstrable",
+        "D) The argument becomes wholly hypothetical"
       ],
-      "correct": "C"
+      "correct": "B"
     },
     {
-      "question": "The single most historically significant Stoic contribution to formal logic is often identified as:",
+      "question": "Bobzien's 2021 hypothesis about Frege chiefly concerns:",
       "options": [
-        "A) The first systematic propositional logic — the shift from terms to propositions as the basic unit of logical analysis",
-        "B) The invention of syllogistic reasoning (term logic)",
-        "C) The resolution of the Liar Paradox",
-        "D) The development of modal logic"
+        "A) The propositional calculus of the Begriffsschrift of 1879",
+        "B) Frege's definition of the conditional",
+        "C) Frege's logicist account of arithmetic",
+        "D) His philosophy of logic and language from 1890 onward"
+      ],
+      "correct": "D"
+    },
+    {
+      "question": "What does Mates call Prantl's most basic mistake about Stoic logic?",
+      "options": [
+        "A) Reading the variables the first and the second as standing for terms rather than whole propositions",
+        "B) Attributing the indemonstrables to Aristotle",
+        "C) Confusing Diodorus with Philo",
+        "D) Denying that the Stoics had a theory of the conditional"
       ],
       "correct": "A"
     }
