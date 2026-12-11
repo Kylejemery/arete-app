@@ -1162,7 +1162,7 @@ export const PHIL_705_SESSIONS_SOURCE: Phil705Session[] = [
     id: 7,
     title: 'Impulse and Action: Hormē',
     block: 'Block C',
-    primarySources: 'L&S 53Q–R; DL VII.49–51; L&S 33C (on lekta and impulse)',
+    primarySources: 'Diogenes Laërtius VII.85–86, 108–116; Seneca, Letters 113 and 121; Cicero, De Finibus Book III; Epictetus, Discourses 3.2 (L&S 53Q–R, 57A)',
     keyConcepts: 'Hormē (impulse); aphormē (aversion); the causal chain to action; rational vs. non-rational impulse; oikeiōsis',
     preSeminarBriefing: {
       problem:
@@ -1219,9 +1219,9 @@ export const PHIL_705_SESSIONS_SOURCE: Phil705Session[] = [
       {
         title: 'Exercise 7.2 — Analysis',
         body:
-          "Chrysippus said that in rational beings, assent and impulse are 'the same thing.' This sounds strange — deciding something and being motivated to act seem different.\na) What does Chrysippus mean? What is the insight here?\nb) Is there evidence from your own experience that deciding and being-moved-to are sometimes the same event?\nc) Can you think of cases where they come apart — where you decide to do something but feel no impulse, or feel an impulse but have not decided?",
+          "Plutarch reports that Chrysippus defined impulse in a human being as 'the reason of man commanding him to act.' This sounds strange, because deciding something and being moved to act seem different.\na) What does Chrysippus mean? What is the insight here?\nb) Is there evidence from your own experience that deciding and being moved to act are sometimes the same event?\nc) Plutarch objects that people often love someone they judge they ought to hate. Can you think of cases where judgment and impulse come apart, and how would a Stoic explain them?",
         answer:
-          "a) Chrysippus's point: for rational action, the endorsement of a practical proposition IS the motivational state. There is no gap between 'I judge that I should do X' and 'I am moved to do X' — they are the same act seen from logical and motivational perspectives. b) Open-ended — consider cases of immediate, full-conviction decisions (diving into water to save someone) where the decision and the movement are simultaneous. c) The cases where they come apart (akrasia — weakness of will) are philosophically important. The Stoics largely denied genuine akrasia: apparent weakness of will is a case of fluctuating assent, not a gap between judgment and motivation.",
+          "a) Chrysippus's point: in a rational being impulse is not a separate force that reason must recruit. It is reason itself issuing a command, so the endorsement of a practical proposition is already the motivational state. Seneca's walk in Letter 113 shows the same thing: he walks only after giving himself the command and approving it. b) Open-ended. Consider immediate, full-conviction decisions (diving into water to save someone) where the decision and the movement are one. c) Plutarch's cases are the hard ones. The Stoic reply is that two judgments are in play: a weak general one (I ought to hate this person) and a strong, vivid one renewed at every sight (this person is a great good). The impulse follows the second. So apparent weakness of will is a conflict or fluctuation of assents, not reason failing to move the body.",
       },
       {
         title: 'Exercise 7.3 — Socratic Proctor Warm-Up',
@@ -1233,9 +1233,9 @@ export const PHIL_705_SESSIONS_SOURCE: Phil705Session[] = [
       {
         title: 'Exercise 7.4 — Formal Logic',
         body:
-          "The Stoics held that passions (pathē) are excessive or misdirected impulses — specifically, they are assents to false practical propositions. Map each passion below to the false practical proposition being assented to:\na) Fear (phobos) — defined by the Stoics as 'aversion from an expected apparent evil'\nb) Desire (epithumia) — defined as 'appetite for an expected apparent good'\nc) Pleasure (hēdonē) — defined as 'a fresh opinion that something good is present'\nd) Distress (lupē) — defined as 'a fresh opinion that something bad is present'\nThen identify: in each case, what has gone wrong logically?",
+          "Zeno defined passion as 'impulse in excess,' and Chrysippus held the passions to be judgments. Diogenes Laërtius (Book VII, sections 111 to 114, Hicks) gives these definitions. Map each passion to the false practical proposition being assented to:\na) Fear: 'an expectation of evil'\nb) Desire or craving: 'irrational appetency'\nc) Pleasure: 'an irrational elation at the accruing of what seems to be choiceworthy'\nd) Grief: 'an irrational mental contraction'\nThen identify: in each case, what has gone wrong logically?",
         answer:
-          "a) Fear: assent to 'this upcoming event is a genuine evil to be avoided' — false because externals are not genuine evils. The correct assessment: 'this is a dispreferred indifferent, not an evil.' b) Desire: assent to 'this external thing is a genuine good I must have' — false because externals are not genuine goods. c) Pleasure (in the Stoic pathological sense): assent to 'this external thing is a genuine good that is now present' — same error, present tense. d) Distress: assent to 'this bad thing is now present and is genuinely harmful to me' — false for the same reason. The logical error in all four cases: treating external things (health, pleasure, death, pain) as genuine goods or evils when they are merely preferred or dispreferred indifferents.",
+          "a) Fear: assent to 'this upcoming event is a genuine evil to be avoided' — false because externals are not genuine evils. The correct assessment: 'this is a dispreferred indifferent, not an evil.' b) Desire: assent to 'this external thing is a genuine good I must have' — false because externals are not genuine goods. c) Pleasure (in the Stoic pathological sense): assent to 'this external thing is a genuine good that is now present' — same error, present tense. d) Grief: assent to 'this bad thing is now present and is genuinely harmful to me' — false for the same reason. The logical error in all four cases: treating external things (health, pleasure, death, pain) as genuine goods or evils when they are merely preferred or dispreferred indifferents.",
       },
     ],
     quiz: [
@@ -1260,7 +1260,7 @@ export const PHIL_705_SESSIONS_SOURCE: Phil705Session[] = [
         correct: 'B',
       },
       {
-        question: 'In the four-step Stoic causal chain, the correct order is:',
+        question: 'Which ordering fits Seneca\'s principle in On Anger that no impulse can take place without the consent of the mind?',
         options: [
           'A) Impression → Assent → Impulse → Action',
           'B) Assent → Impression → Impulse → Action',
@@ -1280,12 +1280,12 @@ export const PHIL_705_SESSIONS_SOURCE: Phil705Session[] = [
         correct: 'C',
       },
       {
-        question: "Chrysippus claimed that assent and impulse are 'the same thing' in rational beings. This means:",
+        question: "Plutarch reports Chrysippus defining impulse in a human being as 'the reason of man commanding him to act.' This means:",
         options: [
           'A) There is no psychological difference between thinking and acting',
-          'B) Impulse precedes assent in the causal chain',
-          'C) Rational beings never experience involuntary impulses',
-          'D) The endorsement of a practical proposition is simultaneously the motivational state to act on it',
+          'B) Reason must borrow a separate, non-rational force before it can move the body',
+          'C) Rational beings never experience involuntary first movements',
+          'D) In a rational being, impulse is reason itself issuing a command, so endorsing a practical proposition is already the motivation to act',
         ],
         correct: 'D',
       },
@@ -1324,7 +1324,7 @@ export const PHIL_705_SESSIONS_SOURCE: Phil705Session[] = [
         options: [
           'A) Anger, fear, grief, envy',
           'B) Pride, envy, lust, greed',
-          'C) Fear, desire, pleasure (pathological), distress',
+          'C) Grief, fear, desire or craving, pleasure',
           'D) Anxiety, depression, rage, desire',
         ],
         correct: 'C',
