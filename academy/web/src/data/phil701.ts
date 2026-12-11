@@ -524,7 +524,7 @@ const PHIL_701_SESSIONS_SOURCE: Phil701Session[] = [
       },
       {
         "title": "Exercise 4.2 — The Reserve Clause",
-        "body": "Marcus Aurelius writes: 'Confine yourself to the present.' (Med. 8.7) How does the reserve clause make this possible? What is the connection between the reserve clause and present-moment focus?",
+        "body": "Marcus Aurelius writes: 'Confine thyself to the present.' (Meditations 7.29, Long) How does the reserve clause make this possible? What is the connection between the reserve clause and present-moment focus?",
         "answer": "The reserve clause separates commitment to action (present) from attachment to outcome (future). Without it, present action is infected with anxiety about future results — 'am I doing enough? will it work? what if it fails?' This anxiety is a form of desire reaching into the future toward outcomes not yet determined. With the reserve clause, present action is fully present: I am doing what virtue requires now, and the outcome belongs to fate. The connection to present focus is direct: the reserve clause cuts off the future-oriented desire that pulls attention away from the present act. You can be fully here, fully committed, precisely because you are not grasping at the future outcome."
       },
       {
@@ -534,8 +534,13 @@ const PHIL_701_SESSIONS_SOURCE: Phil701Session[] = [
       },
       {
         "title": "Exercise 4.4 — Personal Inventory",
-        "body": "Revisit the three desires you listed before the session. For each: (a) Is it directed at something eph' hēmin or not? (b) What would a Stoic reformulation of this desire look like? (c) Does the reserve clause feel adequate, or does it feel like a loss?",
+        "body": "Revisit the three wants and one fear you listed before the session. For each: (a) Is it directed at something eph' hēmin or not? (b) What would a Stoic reformulation of this desire look like? (c) Does the reserve clause feel adequate, or does it feel like a loss?",
         "answer": "Personal response — no single answer. The exercise is the point. Key markers of a strong response: (a) accurate identification of eph' hēmin vs. not (external outcomes generally are not; internal commitments generally are); (b) the Stoic reformulation redirects desire toward the quality of engagement rather than the outcome; (c) honest engagement with whether the reserve clause feels like liberation or loss — most students will feel both, and that tension is philosophically productive."
+      },
+      {
+        "title": "Exercise 4.5 — Desire and Wishing",
+        "body": "Diogenes Laërtius reports that the Stoics counted 'desire or craving' as a passion, 'irrational appetency', and counted wishing among the good emotional states, as 'rational appetency' (DL 7.110–7.116). Take one thing you want and describe it twice: once as a craving, once as a wish in the Stoic sense. What exactly changes between the two? Is there still something you want in the second description?",
+        "answer": "Strong answers notice that the object can stay the same while the judgment about it changes. A craving treats the thing as a good that one's happiness depends on, and so it strains toward it 'at full stretch' and suffers when it is blocked (DL 7.113). A wish is governed by a true judgment: the thing is at most a preferred indifferent, pursued with the saving clause, and only virtue is staked. So yes, something is still wanted, but it is wanted calmly and without the demand that the world comply. Weaker answers say the Stoic simply stops wanting, which the theory of the good emotional states rules out."
       }
     ],
     "quiz": [
@@ -544,26 +549,26 @@ const PHIL_701_SESSIONS_SOURCE: Phil701Session[] = [
         "question": "1. Which of the following are Epictetus's three disciplines?",
         "options": ["Desire & aversion", "Wealth & poverty", "Impulse & action", "Pleasure & pain", "Assent & judgment"],
         "correct": [0, 2, 4],
-        "explanation": "The three topoi: desire/aversion (what to want), impulse/action (how to act), assent/judgment (what to affirm). Wealth and pleasure are objects the disciplines govern, not disciplines."
+        "explanation": "Epictetus names three topoi, fields of training (Discourses 3.2): desire and aversion (what to want), the movements toward and away from things (how to act), and assent (what to affirm). Calling them the three disciplines is Pierre Hadot's modern label. Wealth and pleasure are objects the training governs, not fields of it."
       },
       {
         "question": "2. Why is the discipline of desire considered the most urgent?",
-        "answer": "Because most visible human suffering comes from disordered desire — wanting the wrong things, fearing the wrong things — and it is the most direct practical remedy."
+        "answer": "Epictetus calls it 'the chief and the most urgent' because, he says, a disturbing passion is produced in no other way than by failing to get what one desires or falling into what one would avoid (Discourses 3.2). A person in that state cannot even listen to reason, so this field has to come first."
       },
       {
         "question": "3. What is the Stoic instruction for desire in the discipline?",
-        "answer": "Redirect desire toward what is eph' hēmin (virtue, your own judgments) and away from externals. Redirect aversion from externals toward vice alone."
+        "answer": "Point aversion only at what is bad and in your power, which means your own vice, not sickness, death or poverty. For desire, the beginner is told first to 'altogether restrain desire' for the present, because he is not yet secure of what is in his power (Ench. 2). Later, desire is redirected toward what is eph' hēmin and becomes wishing, the rational reach toward a real good."
       },
       {
         "type": "mc",
-        "question": "4. What is the reserve clause (hupexhairesis)?",
+        "question": "4. What is the reserve clause (hypexairesis)?",
         "options": ["A refusal to pursue external goals at all", "A mental reservation added to every pursuit: 'I will do this — fate permitting'", "A prayer for good fortune before acting", "A promise to abandon goals that become difficult"],
         "correct": 1,
-        "explanation": "The reserve clause separates commitment to action from attachment to outcome: full effort, with the result held as fate permits."
+        "explanation": "Seneca calls it the saving clause: the wise man 'begins everything' with the words 'If nothing shall occur to the contrary' (On Benefits 4.34). It separates commitment to action from attachment to outcome: full effort, with the result held as fate permits."
       },
       {
         "question": "5. Translate Encheiridion §8's core instruction.",
-        "answer": "'Seek not that the things which happen should happen as you wish; but wish the things which happen to be as they are.'"
+        "answer": "'Demand not that events should happen as you wish; but wish them to happen as they do happen, and you will go on well.' (Ench. 8, Higginson)"
       },
       {
         "question": "6. Is the Stoic supposed to stop pursuing goals?",
@@ -579,7 +584,7 @@ const PHIL_701_SESSIONS_SOURCE: Phil701Session[] = [
       },
       {
         "question": "9. What does Epictetus say happens to someone whose desire fails?",
-        "answer": "'He who fails to obtain the object of his desire is disappointed' (Ench. 2). The solution is not better luck but better directed desire."
+        "answer": "'He who fails of the object of his desires is disappointed' (Ench. 2, Higginson). The solution is not better luck but better directed desire."
       },
       {
         "question": "10. What is the connection between the discipline of desire and present-moment focus?",

@@ -438,4 +438,153 @@ export const PHIL701_DEEPENED: Record<number, DeepenedSession> = {
     "model": "claude",
     "generatedAt": "2026-12-11T23:11:51.455Z"
   },
+  4: {
+    "briefing": "Session 3 described the machinery: impressions arrive in the ruling part, assent turns them into beliefs, and beliefs set impulses moving. This session asks what to do with that machinery. Epictetus answered by dividing the work of a student into three fields. \"There are three things,\" he says, \"in which a man ought to exercise himself who would be wise and good.\" The first is desire and aversion, the second is action, and the third is assent. He calls the first \"the chief and the most urgent,\" and this session is about why.\n\nThe reason is in his diagnosis of unhappiness. A disturbing emotion, he says, \"is produced in no other way than by a failing to obtain that which a man desires or falling into that which a man would wish to avoid.\" If that is right, the shortest route to a steady life runs through what we want and what we fear.\n\nThe Enchiridion opens with the line most people know about Stoicism: some things are within our power and some are not. Within it are \"opinion, aim, desire, aversion,\" and beyond it are \"body, property, reputation, office.\" The discipline of desire is what that division asks of us in practice. Epictetus states its promise without hedging: \"if you wish not to be disappointed in your desires, that is in your own power.\" Whether that promise is liberating or chilling is the question for the seminar. It decides whether Stoicism is a way of caring well about the world or a way of caring less about it.\n\nWatch the order of instruction. Epictetus does not tell a beginner to desire virtue straight away. He says \"for the present altogether restrain desire,\" because the beginner is \"not yet secure\" of the things that are within our power. Redirecting desire comes later.\n\nWatch also for two words the Stoics kept apart. Desire, the passion, is \"irrational appetency.\" Wishing, one of the good emotional states of the wise, is \"rational appetency.\" The discipline does not aim at a person who wants nothing. It aims at a person whose wanting has been corrected by reason. Last, watch for the saving clause, which Seneca says the wise man uses before every plan: \"If nothing shall occur to the contrary.\"\n\nList three things you want right now and one thing you fear. For each, mark whether it is within your power in Epictetus's sense, using his list in Enchiridion 1. Then take the most important item and write it two ways: as a desire for an outcome, and as an aim you can carry out whatever happens, with Seneca's clause attached. Bring both versions. Come ready to say which one you would actually live by, and whether something is lost in the change.",
+    "briefingFields": {
+      "problem": "Session 3 described the machinery: impressions arrive in the ruling part, assent turns them into beliefs, and beliefs set impulses moving. This session asks what to do with that machinery. Epictetus answered by dividing the work of a student into three fields. \"There are three things,\" he says, \"in which a man ought to exercise himself who would be wise and good.\" The first is desire and aversion, the second is action, and the third is assent. He calls the first \"the chief and the most urgent,\" and this session is about why.\n\nThe reason is in his diagnosis of unhappiness. A disturbing emotion, he says, \"is produced in no other way than by a failing to obtain that which a man desires or falling into that which a man would wish to avoid.\" If that is right, the shortest route to a steady life runs through what we want and what we fear.",
+      "whyItMatters": "The Enchiridion opens with the line most people know about Stoicism: some things are within our power and some are not. Within it are \"opinion, aim, desire, aversion,\" and beyond it are \"body, property, reputation, office.\" The discipline of desire is what that division asks of us in practice. Epictetus states its promise without hedging: \"if you wish not to be disappointed in your desires, that is in your own power.\" Whether that promise is liberating or chilling is the question for the seminar. It decides whether Stoicism is a way of caring well about the world or a way of caring less about it.",
+      "whatToWatchFor": "Watch the order of instruction. Epictetus does not tell a beginner to desire virtue straight away. He says \"for the present altogether restrain desire,\" because the beginner is \"not yet secure\" of the things that are within our power. Redirecting desire comes later.\n\nWatch also for two words the Stoics kept apart. Desire, the passion, is \"irrational appetency.\" Wishing, one of the good emotional states of the wise, is \"rational appetency.\" The discipline does not aim at a person who wants nothing. It aims at a person whose wanting has been corrected by reason. Last, watch for the saving clause, which Seneca says the wise man uses before every plan: \"If nothing shall occur to the contrary.\"",
+      "yourTask": "List three things you want right now and one thing you fear. For each, mark whether it is within your power in Epictetus's sense, using his list in Enchiridion 1. Then take the most important item and write it two ways: as a desire for an outcome, and as an aim you can carry out whatever happens, with Seneca's clause attached. Bring both versions. Come ready to say which one you would actually live by, and whether something is lost in the change."
+    },
+    "parts": [
+      {
+        "title": "Three Fields of Training",
+        "content": [
+          "In the second chapter of the third book of the Discourses, Epictetus lays out a curriculum. \"There are three things,\" he says, \"in which a man ought to exercise himself who would be wise and good.\" The first \"concerns the desires and the aversions, that a man may not fail to get what he desires, and that he may not fall into that which he does not desire.\" The second concerns the movements toward and away from objects, \"and generally in doing what a man ought to do, that he may act according to order, to reason, and not carelessly.\" The third \"concerns freedom from deception and rashness in judgment, and generally it concerns the assents.\"",
+          "The order is deliberate. The first field is first because it is where suffering comes from. \"Of these topics the chief and the most urgent is that which relates to the affects,\" he says, by which he means the disturbing passions, \"for an affect is produced in no other way than by a failing to obtain that which a man desires or falling into that which a man would wish to avoid.\" Epictetus lists what follows from that failure: \"perturbations, disorders, bad fortune, misfortunes, sorrows, lamentations, and envy.\" A person in that state, he adds, is unable \"even to listen to the precepts of reason.\" Logic cannot help someone who is too frightened to hear it.",
+          "The second field guards against a misreading of the first. Epictetus says plainly, \"I ought not to be free from affects,\" and he adds that he should not be unfeeling like a statue. He must keep his relations to others, natural and acquired, \"as a pious man, as a son, as a father, as a citizen.\" The discipline of desire is not meant to produce someone who has stopped caring. It is meant to free a person to act well in the roles life has given him. The third field, assent, is the one that keeps the other two secure, \"so that not even in sleep any appearance unexamined may surprise us, nor in intoxication, nor in melancholy.\"",
+          "Epictetus complains that the philosophers of his day had the order backwards. They neglected \"the first topic and the second\" and spent their time on the third, on clever arguments. His test of progress is blunt: \"If you see a beautiful girl, do you resist the appearance? If your neighbour obtains an estate by will, are you not vexed?\" Reading Chrysippus is not progress. Not being vexed is.",
+          "The same three fields appear in the first book of the Discourses, where Epictetus tells a student where his real work lies: \"In desire and in aversion, that you may not be disappointed in your desire, and that you may not fall into that which you would avoid; in your pursuit and avoiding, that you commit no error; in assent and suspension of assent, that you be not deceived.\" He compares the student to an athlete. He does not want to see the weights; he wants to see the shoulders.",
+          "Marcus Aurelius, who had read Epictetus closely, folds all three into one sentence. A rational nature goes well \"when in its thoughts it assents to nothing false or uncertain, and when it directs its movements to social acts only, and when it confines its desires and aversions to the things which are in its power, and when it is satisfied with everything that is assigned to it by the common nature.\" Modern readers, following Pierre Hadot, call these the three disciplines of assent, action and desire. The ancient texts speak of fields or topics of training, but the structure is the same, and Marcus's sentence shows that the scheme was not only a classroom device. It was how a Stoic emperor tested himself."
+        ]
+      },
+      {
+        "title": "What Desire Is, and Why It Hurts",
+        "content": [
+          "Epictetus begins the second chapter of the Enchiridion with what sounds like a definition. \"Remember that desire demands the attainment of that of which you are desirous; and aversion demands the avoidance of that to which you are averse; that he who fails of the object of his desires is disappointed; and he who incurs the object of his aversion is wretched.\" Desire is not a mild preference. It is a demand placed on the world, and when the world does not comply, the person who made the demand suffers.",
+          "The older Stoics gave this a theory. Zeno defined passion \"as an irrational and unnatural movement in the soul, or again as impulse in excess,\" and sorted the passions into \"four great classes, grief, fear, desire or craving, pleasure.\" Desire in this technical sense is a passion: \"Desire or craving is irrational appetency.\" Chrysippus went further and held \"the emotions to be judgements,\" so that avarice, for example, is \"a supposition that money is a good.\" On this view a craving is not a raw force pushing against reason. It is reason making a mistake about what is good.",
+          "Zeller explains how the four passions fit together. All impulses aim at what appears good or away from what appears evil, and the good or evil may be present or still to come. \"From an irrational opinion as to what is good there arises pleasure, when it refers to things present; desire, when it refers to things future. A faulty opinion of present evils produces care; of future evils, fear.\" Desire and fear are the forward-looking pair. They are the passions of a mind that has staked its good on something that has not happened yet.",
+          "Diogenes gives a vivid picture of desire frustrated. \"Want, then, is a craving when it is baulked and, as it were, cut off from its object, but kept at full stretch and attracted towards it in vain.\" The phrase \"at full stretch\" is the key. The suffering of want is not that the thing is missing. It is that the mind is still straining toward it. Epictetus's student who desires \"the things which are not in his power\" must, he says, \"change with them and be tossed about with them as in a tempest.\"",
+          "The Stoics did not conclude that the wise man wants nothing. Alongside the four passions they named \"three emotional states which are good, namely, joy, caution, and wishing.\" Each corrects one passion. Joy is \"the counterpart of pleasure,\" caution is \"the counterpart of fear,\" and \"they make wishing the counterpart of desire (or craving), inasmuch as it is rational appetency.\" The wise person still reaches toward things. What changes is that the reaching is governed by a true judgment about what is good, and so it does not strain toward what it cannot have. There is no good state corresponding to grief, since for the wise there is no present evil to grieve over."
+        ]
+      },
+      {
+        "title": "Redirecting Desire",
+        "content": [
+          "The opening of the Enchiridion sets the boundary that desire is meant to respect. \"Within our power are opinion, aim, desire, aversion, and, in one word, whatever affairs are our own. Beyond our power are body, property, reputation, office.\" The first group is \"by nature free, unrestricted, unhindered,\" and the second is \"weak, dependent, restricted, alien.\" Notice that desire and aversion appear in the first list. They are things we do, and so they can be corrected.",
+          "The correction runs in two directions. Aversion comes first. \"If, then, you shun only those undesirable things which you can control, you will never incur anything which you shun; but if you shun sickness, or death, or poverty, you will run the risk of wretchedness.\" Aversion should be pointed only at what is bad and in our power, which on Stoic theory means our own vice. Fear of illness is aimed at something we cannot prevent; aversion to cowardice is aimed at something we can.",
+          "Desire gets a surprising instruction. \"But for the present altogether restrain desire; for if you desire any of the things not within our own power, you must necessarily be disappointed; and you are not yet secure of those which are within our power, and so are legitimate objects of desire.\" The beginner is not told to start desiring virtue. He is told to stop desiring for a while. My own reading is that Epictetus sees a danger in turning straight from craving money to craving virtue: the new desire would still be a craving, anxious and self-regarding, only with a nobler object. Until the student is secure, he should act without strong desire at all, and \"where it is practically necessary for you to pursue or avoid anything, do even this with discretion, and gentleness, and moderation.\"",
+          "The aim of all this is freedom, and Epictetus defines slavery by desire. \"A man's master is he who is able to confer or remove whatever that man seeks or shuns. Whoever then would be free, let him wish nothing, let him decline nothing, which depends on others; else he must necessarily be a slave.\" If you want your neighbour's approval, your neighbour is your master. The example he chooses is deliberately hard: \"If you wish your children and your wife and your friends to live forever, you are foolish; for you wish things to be in your power which are not so.\"",
+          "Read carelessly, that sentence sounds cold. It does not say do not love your family. It says do not demand that they never die, because that demand cannot be met and will one day break you. The same chapter makes the positive promise: \"if you wish not to be disappointed in your desires, that is in your own power.\" Elsewhere Epictetus is clear that the man who desires what is not in his power \"can neither be faithful nor free.\" A husband whose peace depends on his wife's health is not more loving than one who has accepted her mortality. He is more frightened.",
+          "The shortest statement of the discipline is the eighth chapter of the Enchiridion. \"Demand not that events should happen as you wish; but wish them to happen as they do happen, and you will go on well.\" This is the hardest line in the handbook, and the seminar should press on it. It does not mean pretending that bad things are good. In Stoic terms the events in question are indifferents, and the instruction is to stop placing one's good in them. Whether a person can sincerely wish for what is actually happening, and not merely put up with it, is a question about the Stoic view of providence that later sessions take up.",
+          "It helps to see the whole sequence as a course of training rather than a single act of will. Epictetus's student starts by restraining desire and pointing aversion only at his own faults. He practises on small things, the bath and the crowd, before large ones. Only when he is \"secure of those which are within our power\" does he begin to desire them, and the desire he then has is what the Stoics called wishing, reason's reach toward a real good. Marcus's sentence describes the finished state: a nature that \"confines its desires and aversions to the things which are in its power\" and \"is satisfied with everything that is assigned to it by the common nature.\" My own reading is that the two halves of that sentence are the two halves of the discipline, a narrowing of what one demands and a widening of what one can accept."
+        ]
+      },
+      {
+        "title": "The Saving Clause and the Present",
+        "content": [
+          "If desire is restrained, how does a Stoic act at all? The answer is a habit of mind that the texts show in action. Epictetus's example is going to the public baths, which in his day meant crowds, splashing and thieves. Before going, he says, picture what happens there, \"some persons pouring out, others pushing in, others scolding, others pilfering,\" and tell yourself that you are going \"to bathe, and keep my own will in harmony with nature.\" Then, when something goes wrong, you can say that it was \"not only to bathe that I desired, but to keep my will in harmony with nature.\"",
+          "The point of the bath example is that every action has two aims. One is the external result, a bath. The other is the condition of one's own will while trying. The first can be blocked; the second cannot, unless one blocks it oneself by becoming \"out of humor at things that happen.\" A Stoic still wants the bath in the sense of choosing it and working for it. What he does not do is stake his peace on getting it.",
+          "Seneca names the habit. The wise man, he says, \"begins everything with the saving clause,\" the words \"If nothing shall occur to the contrary.\" This, he explains, \"is the reason why we say that all goes well with him, and that nothing happens contrary to his expectation, because he bears in mind the possibility of something happening to prevent the realization of his projects.\" Later scholars call this the reserve clause, from a Greek term for exception. Seneca adds that \"it is an imprudent confidence to trust that fortune will be on our side,\" and that the wise man \"weighs certainty of purpose against uncertainty of result.\"",
+          "Two features of Seneca's account matter. First, the clause does not weaken commitment. The wise man \"never changes his plans while the conditions under which he formed them remain the same.\" He is not hedging his effort. He is being accurate about the world. Second, the clause is not a separate act added on special occasions. He is protected by it, Seneca says, \"without which he decides upon nothing, and begins nothing.\" It belongs to the way he forms every intention.",
+          "The connection to the present follows. A desire for an outcome reaches into the future, which is exactly where Zeller locates both desire and fear. An aim held with the saving clause has its centre in what one is doing now. Marcus Aurelius compresses the practice into a string of commands: \"Wipe out the imagination. Stop the pulling of the strings. Confine thyself to the present.\" The strings are the desires and fears that jerk a person about like a puppet. Cutting them leaves a person free to attend to the action in front of him.",
+          "Two objections should be on the table. The first is that this is resignation: if you stop wanting outcomes, you stop trying. The Stoic reply is that the saving clause governs how you hold the outcome, not how hard you work for it, and that a person not distracted by fear may work better. The second objection is subtler. If the wise man truly wishes events to happen as they do happen, has he given up the ability to be outraged by injustice? Epictetus's insistence that he \"ought not to be free from affects\" in the way a statue is, but must keep his relations as son, father and citizen, is part of the answer. The seminar should decide whether it is enough."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Epictetus, Discourses 3.1–3.2 (tr. George Long)",
+        "author": "Epictetus",
+        "work": "Discourses",
+        "chunk": "95c629e9-a8de-4286-aa46-1e82996c69ab"
+      },
+      {
+        "label": "Epictetus, Enchiridion 1 (tr. Thomas Wentworth Higginson)",
+        "author": "Epictetus",
+        "work": "Enchiridion",
+        "chunk": "152825bf-f1c4-493f-8aec-5b601aa4b43e"
+      },
+      {
+        "label": "Epictetus, Enchiridion 14 (tr. Thomas Wentworth Higginson)",
+        "author": "Epictetus",
+        "work": "Enchiridion",
+        "chunk": "6dfd5065-c626-470d-8db8-1d3645818e7f"
+      },
+      {
+        "label": "Epictetus, Enchiridion 2 (tr. Thomas Wentworth Higginson)",
+        "author": "Epictetus",
+        "work": "Enchiridion",
+        "chunk": "3875e20d-fe25-4a17-8d51-bf9d7cd68ee5"
+      },
+      {
+        "label": "Diogenes Laërtius, Lives of Eminent Philosophers, Book VII 7.110–7.113 (tr. R.D. Hicks)",
+        "author": "Diogenes Laërtius",
+        "work": "Lives of Eminent Philosophers, Book VII",
+        "chunk": "b5719c02-ab31-4275-944b-d8597e5b6c1b"
+      },
+      {
+        "label": "Diogenes Laërtius, Lives of Eminent Philosophers, Book VII 7.113–7.116 (tr. R.D. Hicks)",
+        "author": "Diogenes Laërtius",
+        "work": "Lives of Eminent Philosophers, Book VII",
+        "chunk": "1b7ddd6e-64ad-4c19-8393-bf150a7545e7"
+      },
+      {
+        "label": "Seneca, On Benefits 4.34–4.35 (tr. Aubrey Stewart)",
+        "author": "Seneca",
+        "work": "On Benefits",
+        "chunk": "1e986073-2725-4572-a294-f73b62a0e5a7"
+      },
+      {
+        "label": "Epictetus, Discourses 3.2 (tr. George Long)",
+        "author": "Epictetus",
+        "work": "Discourses",
+        "chunk": "8edb0533-abfd-4f5c-a345-37ee14b4a8b1"
+      },
+      {
+        "label": "Epictetus, Discourses 1.4 (tr. George Long)",
+        "author": "Epictetus",
+        "work": "Discourses",
+        "chunk": "2749ed3f-9671-4ca7-b92f-79a4375ea201"
+      },
+      {
+        "label": "Marcus Aurelius, Meditations 8.7 (tr. George Long)",
+        "author": "Marcus Aurelius",
+        "work": "Meditations",
+        "chunk": "4c461fd7-2ad6-4af4-bcb7-7ff5df603cb6"
+      },
+      {
+        "label": "Eduard Zeller, The Stoics, Epicureans and Sceptics (tr. Oswald J. Reichel)",
+        "author": "Eduard Zeller",
+        "work": "The Stoics, Epicureans and Sceptics",
+        "chunk": "51f009f5-60db-43b3-ab67-508d1df1f5c4"
+      },
+      {
+        "label": "Epictetus, Discourses 1.4 (tr. George Long)",
+        "author": "Epictetus",
+        "work": "Discourses",
+        "chunk": "2c336dd5-84f9-414d-a57b-bd94e492f933"
+      },
+      {
+        "label": "Epictetus, Enchiridion 8 (tr. Thomas Wentworth Higginson)",
+        "author": "Epictetus",
+        "work": "Enchiridion",
+        "chunk": "0849d248-ac29-42cd-bd78-e2f41fe5108e"
+      },
+      {
+        "label": "Epictetus, Enchiridion 4 (tr. Thomas Wentworth Higginson)",
+        "author": "Epictetus",
+        "work": "Enchiridion",
+        "chunk": "120b00ea-6c66-48a8-a5a6-1a1eb2913824"
+      },
+      {
+        "label": "Marcus Aurelius, Meditations 7.29 (tr. George Long)",
+        "author": "Marcus Aurelius",
+        "work": "Meditations",
+        "chunk": "5a13e4ef-2984-4dc6-993a-63c485c7e189"
+      }
+    ],
+    "model": "claude",
+    "generatedAt": "2026-12-11T23:17:18.199Z"
+  },
 };
