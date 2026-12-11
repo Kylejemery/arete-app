@@ -696,4 +696,152 @@ export const PHIL703_DEEPENED: Record<number, DeepenedSession> = {
     "model": "claude",
     "generatedAt": "2026-12-11T14:53:10.188Z"
   },
+  5: {
+    "briefing": "Who are you, and what follows from that? Discourses 2.8 to 2.10 answer the first question with the boldest claim in Epictetus, and the second with the most practical method in the school. The claim is that your ruling faculty is not merely like God but a part of God: \"you are a portion separated from the deity; you have in yourself a certain portion of him.\" Whatever you do, you do with a divine instrument, and that turns self-respect from vanity into something closer to piety.\n\nThe method is to read your duties off your names. \"Consider who you are,\" Discourses 2.10 begins. You are a human being, a citizen of the world, a son or daughter, a brother or sister, perhaps a magistrate, old or young. Each of these names, examined, \"marks out the proper duties.\" Duties on this view are not rules handed down from outside. They unfold from relationships you already have.\n\nBetween the two stands a sharp warning in Discourses 2.9. A human being has a promise to keep, and there are two ways to break it: by living like a sheep, for appetite, or like a wild beast, for injury. Worse still is the student who adds the title of philosopher to a life that has not kept even the human promise. Epictetus compares it to a man who cannot lift ten pounds trying to raise the stone of Ajax. Elsewhere he puts the demand in four words: \"show me a Stoic.\"\n\nRead with a pencil. The practice for this session asks you to write your own inventory of roles and to find, for each one, something it asks of you that you are not doing. As you read 2.10, notice how ordinary the duties are. A brother gives up the lettuce or the seat. The ethics is large in its foundation and small in its daily form.",
+    "parts": [
+      {
+        "title": "Where the Good Lives: Discourses 2.8",
+        "content": [
+          "Discourses 2.8 asks what the nature of the good is, and answers with a short syllogism. \"God is beneficial. But the Good also is beneficial.\" And so \"It is consistent then that where the nature of God is, there also the nature of the good should be.\" So what is the nature of God? Flesh? \"Certainly not.\" An estate in land? \"By no means.\" Fame? \"No.\" \"Is it intelligence, knowledge, right reason?\" Yes. \"Herein then simply seek the nature of the good.\" The argument is a ladder of elimination, and it lands where session 1 landed. The good is not found in any thing; it is found in a capacity, the rational use of impressions.",
+          "Epictetus then checks his conclusion against plants and animals. Plants cannot even use impressions, so nobody calls them good. Animals do use impressions; a donkey could not walk without them. But they lack something further, which is \"the faculty of understanding the use of appearances.\" They respond to how things seem; they cannot step back and ask whether the seeming is true. That reflexive power, which session 3 called reason examining itself, is what separates us from them. \"Will you not then seek the nature of good in the rational animal?\" Wherever the good is, it is there, in the power to examine and judge how things appear.",
+          "Now the step that makes this discourse famous. Someone objects that plants and animals are also the works of God. Epictetus agrees, but \"they are not superior things, nor yet parts of the Gods. But you are a superior thing; you are a portion separated from the deity; you have in yourself a certain portion of him.\" The Greek word is apospasma, a piece broken off. In Stoic physics this is not a metaphor. The whole universe is a single rational order, the logos, and God is that order. Your ruling faculty is a detached portion of the very same reason, set inside a body. When you reason well, the reason of the universe is working locally, in you.",
+          "Davidson explains why this physics carried so much moral weight. The Stoics could speak loosely of \"the gods,\" but behind the language was a supreme reason running through everything, and it moved people most \"when the Deity is conceived on His moral side, as purity and righteousness, and the thought of Him is given to man as a motive to the formation of right character.\" That is the use Epictetus makes of it. He is not offering a theory of the soul for its own sake. He is giving his students a reason to care about the quality of their judgments that is stronger than self-interest."
+        ]
+      },
+      {
+        "title": "Carrying God Around: Self-Respect as Piety",
+        "content": [
+          "The argument comes as a rebuke. \"Why then are you ignorant of your own noble descent?\" When you eat, exercise or talk, \"know you not that you are nourishing a god, that you are exercising a god? Wretch, you are carrying about a god with you, and you know it not.\" He heads off a misunderstanding at once. \"Do you think that I mean some God of silver or of gold, and external? You carry him within yourself, and you perceive not that you are polluting him by impure thoughts and dirty deeds.\" The argument has two premises and a sharp conclusion. You would not act shamefully in front of a statue of a god. But the divine is not standing in the corner of the room watching. It is the faculty doing the acting.",
+          "\"And if an image of God were present, you would not dare to do any of the things which you are doing: but when God himself is present within and sees all and hears all, you are not ashamed of thinking such things and doing such things.\" Every degraded judgment, then, is not a private lapse. It is a misuse of a divine instrument you were trusted to carry. Davidson notes that the later Stoics liked to call the ruling faculty \"the diviner part\" of a person, and this is why. The faculty that panics, resents or flatters is the same faculty that could understand the order of the whole.",
+          "Epictetus then compares us with the most famous statues of his world. If you were a statue of Phidias, an Athena or a Zeus, you would think of yourself and of the artist, and you would try to do nothing unworthy of either. But a statue is marble, ivory and gold, and once its hand is stretched out it stands that way forever. \"But the works of God have power of motion, they breathe, they have the faculty of using the appearances of things, and the power of examining them. Being the work of such an artist do you dishonor him?\" And more than that: God \"entrusted you to yourself and made you a deposit to yourself.\" Would you neglect an orphan placed in your care? You have been placed in your own care, with the charge to keep yourself as you are by nature: modest, faithful, upright and unafraid.",
+          "This is how 2.8 turns self-respect into piety. Guarding your ruling faculty, refusing to lend it to panic, resentment or servility, is no longer vanity about your own polish. It is the upkeep of a shrine. Epictetus applies this to himself with humour. When people sneer at a philosopher's supposed arrogance, he says he does not yet have the gravity a philosopher should have, because \"I still fear my own weakness.\" When the work is done, \"then I will show to you the statue, when it is perfected, when it is polished.\" And what will it be able to do? Not escape death or illness, but meet them well: \"dying as becomes a god, sickening as becomes a god. This power I possess; this I can do.\" The strength of a philosopher, he says, is \"A desire never disappointed, an aversion\" that never falls on what it would avoid, and an assent that is not rash.",
+          "The doctrine has a consequence for how people stand to one another. If every rational person carries an identical portion of God, no external rank can add to it or subtract from it. A senator and a lame former slave carry the same thing. Epictetus draws this out in Discourses 1.13, where a master is angry with a slave who brought the water lukewarm. \"Slave yourself, will you not bear with your own brother, who has Zeus for his progenitor, and is like a son from the same seeds and of the same descent from above?\" The master objects, \"But I have purchased them, and they have not purchased me.\" Epictetus answers that the master is looking at the earth, at the laws of the dead, and not at the laws of the gods. His egalitarianism does not come from political theory. It falls straight out of his physics.",
+          "The same kinship grounds the claim to be a citizen of the universe. \"If the things are true which are said by the philosophers about the kinship between God and man, what else remains for men to do than what Socrates did?\" Socrates, he says, never answered the question of his country by saying that he was an Athenian or a Corinthian, \"but that you are a citizen of the world.\" Hold on to this phrase. It is the first name on the list of roles in 2.10, and the one that governs the others."
+        ]
+      },
+      {
+        "title": "Sheep, Wild Beasts and Stoics in Name Only: Discourses 2.9",
+        "content": [
+          "Discourses 2.9 has a long title that is itself an accusation: \"That When We Cannot Fulfil That Which the Character of a Man Promises, We Assume the Character of a Philosopher.\" It begins with a modest claim. \"It is no common (easy) thing to do this only: to fulfil the promise of a man's nature.\" What is a human being? \"The answer is: a rational and mortal being.\" Reason is what separates us, and Epictetus names what it separates us from. \"From wild beasts. And from what others? From sheep and like animals.\"",
+          "Those two animals are two ways of breaking the human promise. \"What then do we do as sheep? When we act gluttonously, when we act lewdly, when we act rashly, filthily, inconsiderately, to what have we declined? To sheep. What have we lost? The rational faculty.\" And the other way: \"When we act contentiously and harmfully and passionately and violently, to what have we declined? To wild beasts.\" The sheep lives for appetite and impulse; the beast lives to injure and dominate. Notice how Epictetus frames failure. It is not falling short of some optional ideal of excellence. It is performing the wrong role entirely, as a lyre that will not play or a dog that will not guard has stopped being what it is. \"But in all these ways the promise of a man acting as a man is destroyed.\"",
+          "How is the promise kept? The same way any skill is kept: by doing it. \"Each man is improved and preserved by corresponding acts: the carpenter by acts of carpentry, the grammarian by acts of grammar.\" Character works like this too. \"Thus modest actions preserve the modest man, and immodest actions destroy him; and actions of fidelity preserve the faithful man, and the contrary actions destroy him.\" The reverse also holds: shamelessness strengthens the shameless person, and anger the angry one. This is why \"philosophers admonish us not to be satisfied with learning only, but also to add study, and then practice.\" Without practice, \"we shall be nothing more than the expositors of the opinions of others.\"",
+          "Then the portrait of the student who has the vocabulary and nothing else. Any of us can recite that some things are good, some bad, and some indifferent, with wealth, health and reputation among the indifferent. Then a loud noise interrupts, or someone laughs at us, and we are rattled. \"Philosopher, where are the things which you were talking about? Whence did you produce and utter them. From the lips, and thence only.\" Epictetus gives the difference an image from the body. \"For it is one thing to lay up bread and wine as in a storehouse, and another thing to eat. That which has been eaten, is digested, distributed, and is become sinews, flesh, bones, blood, healthy color, healthy breath.\" Stored food can be shown off, but you get nothing from it \"except so far as to appear to possess it.\"",
+          "Why is undigested doctrine worse than none? Because it adds pretence to ignorance, and it protects the student against the real treatment. Someone who has memorised the doctrines believes he has already taken the medicine, so the cure never begins. \"Why then do you call yourself a Stoic? Why do you deceive the many?\" Our feelings do not match our words, and so, unable to keep even the promise of a human being, we take on the profession of a philosopher too, a burden \"as if a man who is unable to bear ten pounds should attempt to raise the stone which Ajax\" lifted. In Discourses 2.19 the same complaint becomes a challenge. \"But show me a Stoic, if you can.\" Anyone can show him endless people who repeat the little arguments of the Stoics.",
+          "What would meet the challenge? \"Show me a man who is sick and happy, in danger and happy, dying and happy, in exile and happy, in disgrace and happy.\" Epictetus admits that no one in the room fits the description, and lowers the bar, gently: \"show me at least one who is forming, who has shown a tendency to be a Stoic.\" That is the standard you are held to in this course. Not perfection, and not fluency in the vocabulary, but visible formation, conduct that is being shaped by the doctrines a little more each week."
+        ]
+      },
+      {
+        "title": "Reading Duties off Your Names: Discourses 2.10",
+        "content": [
+          "Discourses 2.10 is called \"How We May Discover the Duties of Life from Names,\" and its method is simple enough to use tonight. \"Consider who you are.\" Start with the most general name: \"In the first place, you are a man,\" and a man is \"one who has nothing superior to the faculty of the will, but all other things subjected to it.\" Then the next: \"you are a citizen of the world,\" and not a servile part of it but one of the leading parts, able to understand how the whole is run. Each name is a fact about you, and each fact, held by a rational and social being, carries its own job description.",
+          "What does the name citizen of the world promise? \"To hold nothing as profitable to himself; to deliberate about nothing as if he were detached from the community, but to act as the hand or foot would do, if they had reason and understood the constitution of nature.\" A hand with reason would never move against the body. Epictetus takes this to a hard place: if a good person knew in advance that sickness or death was assigned to him in the order of the whole, he would cooperate with it. But we do not know the future, so \"it is our duty to stick to the things which are in their nature more suitable for our choice.\" Under uncertainty, we choose health, safety and life, while holding them as a part holds its place in the whole.",
+          "Then the particular names. \"After this remember that you are a son. What does this character promise?\" To treat what is yours as your father's, to obey him, and \"never to blame him to another, nor to say or do anything which does him injury.\" Hicks notes how far Epictetus takes this: he \"requires unlimited obedience of children in all matters indifferent, irrespective of the character of the parent. Nothing short of a command to do something which is immoral justifies the child in disobeying.\" The limit in that last sentence matters, and it introduces the rule for conflicts below. Next, \"know that you are a brother also, and that to this character it is due to make concessions.\" Give way to a brother about the things outside the will, so as to have the larger share of what is within it.",
+          "The example Epictetus chooses is almost comically small. \"For see what a thing it is, in place of a lettuce, if it should so happen, or a seat, to gain for yourself goodness of disposition.\" That is the scale on which most role duties are done: the last helping, the better chair, the phone call, the unblamed parent. Then the list extends to every other name you carry. If you are a senator, remember that you are a senator; if young, that you are young; if old, that you are old. \"For each of such names, if it comes to be examined, marks out the proper duties.\" Arnold observes that this attention to the degrees of relationship \"was a favourite subject with Epictetus, and a useful defence against those who maintained that the Stoic sage was lacking in natural affection.\" The Stoic who reads his duties off his names is not cold. He is unusually attentive to the people nearest him.",
+          "What happens when roles conflict? The order of the discourse answers. The first name is human being, the rational and social creature, and that role governs all the others. No lesser role can require you to become a beast in order to fill it. That is the force of Hicks's limit on obedience, and of Epictetus's warning to a man quarrelling with his brother: \"You have forgotten who you are and what is your name.\" A smith who misuses his hammer has forgotten the smith. A brother who turns into an enemy has swapped one thing for another. \"And if instead of a man, who is a tame animal and social, you are become a mischievous wild beast, treacherous, and biting, have you lost nothing?\"",
+          "The discourse closes with what we might call the argument of the two ledgers. People keep careful accounts of external losses. \"But, (I suppose) you must lose a bit of money that you may suffer damage? And does the loss of nothing else do a man damage?\" If you had lost the art of grammar or music, you would count that a loss; but losing modesty, self-command and gentleness, people count as nothing. Epictetus draws the contrast precisely. External things are lost by causes outside the will, and neither having them nor losing them is shameful. Losses of character come \"by our own fault,\" and \"not to have them and to lose them is shameful and matter of reproach and a misfortune.\" The adulterer loses the modest man, the neighbour and the citizen; the angry person and the coward each lose something too.",
+          "So \"No man is bad without suffering some loss and damage. If then you look for the damage in the loss of money only, all these men receive no harm or damage; it may be they have even profit and gain.\" The image of account books is ours, not his, but it fits. Every action is a transaction in character as well as in externals, and most of us keep only one ledger. Keep both and the comparison becomes obvious: the externals are always the cheaper currency. This is why the practice for this session is a role inventory and not a resolution. Write down every name you hold, then what each one asks that you are not yet doing, and do the cheapest item first. The lettuce and the seat are where this ethics begins."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Epictetus, Discourses 2.8 (tr. George Long)",
+        "author": "Epictetus",
+        "work": "Discourses",
+        "chunk": "3599f68e-10f8-4077-924f-531360d0b0c2"
+      },
+      {
+        "label": "Epictetus, Discourses 2.10 (tr. George Long)",
+        "author": "Epictetus",
+        "work": "Discourses",
+        "chunk": "39150d42-5a7b-467e-8f99-0a590c5710f3"
+      },
+      {
+        "label": "Epictetus, Discourses 2.10 (tr. George Long)",
+        "author": "Epictetus",
+        "work": "Discourses",
+        "chunk": "9e3c02cd-a003-4e92-87e9-6e9d554d15ee"
+      },
+      {
+        "label": "Epictetus, Discourses 2.9 (tr. George Long)",
+        "author": "Epictetus",
+        "work": "Discourses",
+        "chunk": "14f35d1b-744f-4165-9b3a-1624a616e9e7"
+      },
+      {
+        "label": "Epictetus, Discourses 2.9 (tr. George Long)",
+        "author": "Epictetus",
+        "work": "Discourses",
+        "chunk": "fe4cd510-e82c-4a42-ba61-369b26996b2f"
+      },
+      {
+        "label": "Epictetus, Discourses 2.19 (tr. George Long)",
+        "author": "Epictetus",
+        "work": "Discourses",
+        "chunk": "fc6b894c-ca66-4ba3-b64e-a76e724a5a3e"
+      },
+      {
+        "label": "Epictetus, Discourses 2.8 (tr. George Long)",
+        "author": "Epictetus",
+        "work": "Discourses",
+        "chunk": "65346293-1a0a-4b9b-b059-aca00ebd2961"
+      },
+      {
+        "label": "W.L. Davidson, The Stoic Creed",
+        "author": "W.L. Davidson",
+        "work": "The Stoic Creed",
+        "chunk": "5fbc812c-304a-4b4e-90e9-119203c32dfb"
+      },
+      {
+        "label": "W.L. Davidson, The Stoic Creed",
+        "author": "W.L. Davidson",
+        "work": "The Stoic Creed",
+        "chunk": "7b2fb847-6b5a-485e-b774-825f13fa4e48"
+      },
+      {
+        "label": "Epictetus, Discourses 2.8 (tr. George Long)",
+        "author": "Epictetus",
+        "work": "Discourses",
+        "chunk": "82bac651-6b4a-4e2b-8471-a1a3684b70c4"
+      },
+      {
+        "label": "Epictetus, Discourses 1.13 (tr. George Long)",
+        "author": "Epictetus",
+        "work": "Discourses",
+        "chunk": "268e4ef5-0065-4743-8180-fda3a8e62c1f"
+      },
+      {
+        "label": "Epictetus, Discourses 1.9 (tr. George Long)",
+        "author": "Epictetus",
+        "work": "Discourses",
+        "chunk": "a9e05a0a-002a-4301-bdef-d205ccf5dbe6"
+      },
+      {
+        "label": "Epictetus, Discourses 2.9 (tr. George Long)",
+        "author": "Epictetus",
+        "work": "Discourses",
+        "chunk": "e8e4b10d-440f-4d17-af22-df5d07b38dd3"
+      },
+      {
+        "label": "R.D. Hicks, Stoic and Epicurean",
+        "author": "R.D. Hicks",
+        "work": "Stoic and Epicurean",
+        "chunk": "4da5ae62-2069-4540-8525-e4fac91f3384"
+      },
+      {
+        "label": "E. Vernon Arnold, Roman Stoicism",
+        "author": "E. Vernon Arnold",
+        "work": "Roman Stoicism",
+        "chunk": "6cd57fc1-6a11-47b0-b594-4eabc7db98e5"
+      },
+      {
+        "label": "Epictetus, Discourses 2.10 (tr. George Long)",
+        "author": "Epictetus",
+        "work": "Discourses",
+        "chunk": "e39bce8b-f0fb-40a7-a22b-4f0119b8b1a6"
+      }
+    ],
+    "model": "claude",
+    "generatedAt": "2026-12-11T14:57:59.281Z"
+  },
 };
