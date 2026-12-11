@@ -15,6 +15,9 @@ export interface LocalProgress {
   version: 'free' | 'full';
   seed: number;
   responses: Responses;
+  /** The scenes of this take, so a reload shows the same ones. Missing on
+   *  progress saved before the scene bank: that was always the classic set. */
+  items?: number[];
   finishedAt?: string;
 }
 
@@ -37,6 +40,38 @@ export function writeLocal(progress: LocalProgress): void {
 
 export function clearLocal(): void {
   try { window.localStorage.removeItem(LOCAL_KEY); } catch { /* private mode */ }
+}
+
+// Finished free takes in this browser, newest first, so a retake of the free
+// quiz can rotate scenes and step up in difficulty without an account. Only
+// scene numbers and the three scores are kept, never the answers.
+const HISTORY_KEY = 'arete.stoicWeek.history.v1';
+const HISTORY_KEEP = 6;
+
+export interface LocalTake {
+  items: number[];
+  pct: { desire: number; action: number; assent: number };
+  at: string;
+}
+
+export function readLocalHistory(): LocalTake[] {
+  if (typeof window === 'undefined') return [];
+  try {
+    const raw = window.localStorage.getItem(HISTORY_KEY);
+    const parsed = raw ? JSON.parse(raw) : [];
+    return Array.isArray(parsed)
+      ? parsed.filter((t) => t && Array.isArray(t.items) && t.pct && typeof t.pct === 'object')
+      : [];
+  } catch {
+    return [];
+  }
+}
+
+export function pushLocalHistory(take: LocalTake): void {
+  try {
+    const next = [take, ...readLocalHistory()].slice(0, HISTORY_KEEP);
+    window.localStorage.setItem(HISTORY_KEY, JSON.stringify(next));
+  } catch { /* private mode */ }
 }
 
 export interface SavedResult {
