@@ -25,6 +25,8 @@ import { PHIL_705_SESSIONS, PHIL_705_BLOCKS, phil705ToLesson, type Phil705Sessio
 import { PHIL_701_SESSIONS, phil701ToLesson, type Phil701Session } from '@/data/phil701';
 import { PHIL_702_SESSIONS, phil702ToLesson, type Phil702Session } from '@/data/phil702';
 import { PHIL702_READING } from '@/data/phil702_reading';
+import { libraryHref } from '@/data/reading-links';
+import type { DeepenedSource } from '@/data/deepened';
 import { PHIL_703_SESSIONS, type Phil703Session } from '@/data/phil703';
 import { PHIL703_READING } from '@/data/phil703_reading';
 import { PHIL_704_SESSIONS, type Phil704Session } from '@/data/phil704';
@@ -889,6 +891,30 @@ function Phil701SessionContent({ session, courseId, onQuizClick }: { session: Ph
   );
 }
 
+// The corpus passages a rewritten session cites, each opening in the Library.
+function SessionSources({ sources }: { sources: DeepenedSource[] }) {
+  return (
+    <div className="mt-8 border-t border-academy-border pt-5">
+      <p className="font-mono text-academy-gold text-xs uppercase tracking-widest mb-3">Sources cited</p>
+      <ol className="space-y-1.5 list-decimal list-inside">
+        {sources.map(s => (
+          <li key={s.chunk} className="text-sm text-academy-muted leading-relaxed">
+            <a
+              href={libraryHref({ author: s.author, work: s.work, chunk: s.chunk, quote: null })}
+              target="_blank"
+              rel="noopener noreferrer"
+              title="Read this passage in the Library"
+              className="text-academy-gold hover:underline"
+            >
+              {s.label} <span aria-hidden>&rarr;</span>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </div>
+  );
+}
+
 // PHIL 702, 703, and 704 (shared shape): same rendering contract as PHIL 701.
 function Phil702SessionContent({ session, courseId, onQuizClick }: { session: Phil702Session; courseId?: string; onQuizClick?: () => void }) {
   return (
@@ -897,6 +923,7 @@ function Phil702SessionContent({ session, courseId, onQuizClick }: { session: Ph
         session={phil702ToLesson(session)}
         afterPart={courseId === 'phil-801' ? heading => <Phil801PartFigures sessionId={session.id} partTitle={heading} /> : undefined}
       />
+      {session.sources && session.sources.length > 0 && <SessionSources sources={session.sources} />}
       {session.practiceAssignment && (
         <PracticeAssignmentBlock pa={session.practiceAssignment} courseId={courseId} sessionId={session.id} />
       )}

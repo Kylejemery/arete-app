@@ -1,0 +1,681 @@
+{
+  "course": "phil-702",
+  "session_id": 5,
+  "title": "The Discipline of Assent: Guarding the Ruling Faculty",
+  "generated_at": "2026-12-11T01:34:04.667Z",
+  "model": "claude",
+  "models_used": [
+    "claude"
+  ],
+  "effort": null,
+  "method": "Written in a Claude thread from rag_corpus searches, no API run. Every quotation was checked against the stored passage by SQL.",
+  "sql_checked_at": "2026-12-11: 72 quotations and 43 cited passages checked against rag_corpus, 0 failed",
+  "status": "accepted",
+  "problems": [],
+  "stats": {
+    "briefingWords": 430,
+    "sessionWords": 3901,
+    "parts": 5,
+    "distinctCites": 43
+  },
+  "usage": {},
+  "cost_usd": 0,
+  "briefing": [
+    {
+      "text": "The third discipline is the one Pierre Hadot thought went deepest in Marcus, and it is the most exact of the three. The discipline of desire asks what you want. The discipline of action asks what you do. The discipline of assent asks something prior to both: what you agree to believe about what is happening. Every waking moment, impressions arrive. This person has insulted me. This news is a disaster. This delay will ruin everything. Each arrives looking like a plain report of the facts. The discipline of assent is the habit of treating it instead as a proposal, which you are free to examine before you sign.",
+      "cites": [
+        "e4d670f7-3eb1-4233-a37e-e48369c23cd2"
+      ]
+    },
+    {
+      "text": "The Stoics placed this examining power in the hēgemonikon, the ruling or commanding part of the soul. Epictetus opens his handbook by listing what is in our power, and the first item is opinion, the Greek hupolēpsis, a judgment made by the ruling part. His first exercise follows straight from that: \"practise saying to every harsh appearance, You are an appearance, and in no manner what you appear to be.\"",
+      "cites": [
+        "e4d670f7-3eb1-4233-a37e-e48369c23cd2"
+      ]
+    },
+    {
+      "text": "Marcus compresses the whole doctrine into four words in Meditations 4.3: \"life is opinion\". He does not mean that nothing is real. He means that what disturbs us is never the bare event but the judgment we add to it. Meditations 8.49 shows the method at work: \"I see that my child is sick. I do see; but that he is in danger, I do not see.\" The sickness is reported by the senses. The danger is added by the mind.",
+      "cites": [
+        "81c52c23-cddc-4f67-8bf4-3cda1ab3760f",
+        "598901a5-9e07-4335-b07d-4994a4a046db"
+      ]
+    },
+    {
+      "text": "The session moves in four steps. We start with what the ruling faculty is and what assent means in Stoic psychology. We then take Marcus's claim that life is opinion and show why it is a precise claim rather than a comforting saying. Third comes the image Hadot used for the practice, a guard at the gate, together with its sources in Epictetus. Last, we face the real difficulty, which is that impressions arrive fast and feelings follow faster. An ancient anecdote about a Stoic in a storm at sea shows what the Stoics thought could and could not be controlled, and Marcus's notebook shows how he trained himself, morning by morning, to open a space between the impression and the assent.",
+      "cites": [
+        "05423f4f-4736-4773-90b3-fae84433cfe8"
+      ]
+    },
+    {
+      "text": "Hold one sentence of Marcus in mind as you read. In Meditations 8.48 he calls the mind which is free from passions \"a citadel, for man has nothing more secure to which he can fly for refuge\". The citadel stands only as long as someone keeps the gate.",
+      "cites": [
+        "1bef0fd1-3d26-4e9f-8322-682e81ea50f3"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "title": "The Ruling Faculty and the Act of Assent",
+      "paragraphs": [
+        {
+          "text": "Stoic psychology is spare. Plato divided the soul into reason, spirit and appetite, which can pull against one another. The Stoics rejected that picture. For them the adult human mind is one rational power, the hēgemonikon, and everything that matters happens there. Hicks lists its operations: \"The operations of the distinctively human soul may be classified under the heads of sensation, presentation, assent, desire, thought. All alike have their seat in the central or governing part of soul, the mind\". The Stoics located it in the heart, not the head, but the anatomy is beside the point. What matters is the function.",
+          "cites": [
+            "9f535dfe-58cb-4321-b996-fb6cc4fb7bb4"
+          ]
+        },
+        {
+          "text": "A.A. Long stresses that this ruling part is a single subject. It is where impressions occur and where the self resides. Because there is no separate irrational part, there is no inner civil war between reason and passion. What we call passion is reason itself gone wrong, and a mistake of reason is the kind of thing reason can, in principle, correct.",
+          "cites": [
+            "904e426a-831d-4bfa-a809-1d61f3a3e633"
+          ]
+        },
+        {
+          "text": "The key act of the ruling part is assent, in Greek synkatathesis. An impression arrives. It is not yet a belief. It is something like a proposal with content: this is bad, that is dangerous, he meant to hurt me. Assent is the act of accepting the proposal, and it is the hinge between seeing and acting. Long puts it this way in his account of Stoic psychology: assent mediates between impression and impulse, so a representation occurs but acting on it is not automatic. The impression happens to you. The assent is something you do.",
+          "cites": [
+            "d538e7a5-ad3b-44ea-a75d-f715d0c7ebe1"
+          ]
+        },
+        {
+          "text": "This was Zeno's innovation, and Cicero reports it with care. Zeno held that to the impressions received by the senses \"he adds the assent of the mind, which he considers to be placed in ourselves and voluntary.\" Cicero also preserves the gesture Zeno used to teach the idea. He held up an open hand with the fingers spread and called it perception. He curled the fingers a little and said that assent was like that. He closed the hand into a fist and called it comprehension, a firm grasp of the truth. Then he gripped the fist with his other hand and said that knowledge was like that, and that only the wise possessed it. The whole theory of knowledge sits in one hand, and the hinge of it is the moment when the fingers begin to close.",
+          "cites": [
+            "862c6685-81ae-411d-bb06-e646d001db5d",
+            "4efe45f7-9f29-4a94-94c1-6c2cbc23bc22"
+          ]
+        },
+        {
+          "text": "Epictetus builds his ethics on this. The handbook opens with the line between what is in our power and what is not, and the first thing it lists as ours is opinion, hupolēpsis, the judgment that results from assent. Body, property, reputation and office belong to the other side. Marcus speaks of the same faculty with something close to reverence. Meditations 3.9: \"Reverence the faculty which produces opinion. On this faculty it entirely depends whether there shall exist in thy ruling part any opinion inconsistent with nature and the constitution of the rational animal.\" He also names what it offers in return: \"this faculty promises freedom from hasty judgment, and friendship towards men, and obedience to the gods.\" Notice the first of those gifts. The discipline of assent is, before anything else, a cure for hasty judgment.",
+          "cites": [
+            "e4d670f7-3eb1-4233-a37e-e48369c23cd2",
+            "082915cb-16f8-46a3-8c9e-0809c0c524db"
+          ]
+        },
+        {
+          "text": "Meditations 8.40 has a short dialogue with himself about what this faculty is. \"If thou takest away thy opinion about that which appears to give thee pain, thou thyself standest in perfect security.\" Then comes the question and its answer: \"Who is this self? The reason. But I am not reason.\" Marcus concedes the objection, \"Be it so\", and lets the body feel what it feels. But the self that can be kept secure is the reasoning, assenting self. That is the self this session is about.",
+          "cites": [
+            "992c51c7-f84c-4fab-ba80-0904f99c1009"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Life Is Opinion: A Precise Claim",
+      "paragraphs": [
+        {
+          "text": "Meditations 4.3 is the longest entry on the inner retreat, and it ends with two principles Marcus wanted always at hand. The first: \"things do not touch the soul, for they are external and remain immovable; but our perturbations come only from the opinion which is within.\" The second concerns change. Then he closes with a phrase that compresses both: \"The universe is transformation: life is opinion.\" The word Long renders as opinion is hupolēpsis, the same word Epictetus puts first in his list of things in our power. It names the ruling faculty's act of judgment, the result of assent.",
+          "cites": [
+            "81c52c23-cddc-4f67-8bf4-3cda1ab3760f",
+            "e4d670f7-3eb1-4233-a37e-e48369c23cd2"
+          ]
+        },
+        {
+          "text": "Epictetus had put the point in the most quoted sentence of the handbook: \"Men are disturbed not by the things which happen, but by the opinions about the things\". His example is death. If death were terrible, Socrates would have found it so. Socrates did not. So \"the opinion about death, that it is terrible, is the terrible thing.\" Marcus repeats the claim many times and in many forms. Meditations 5.19: \"Things themselves touch not the soul, not in the least degree\". Meditations 8.47: \"it is not this thing that disturbs thee, but thy own judgment about it. And it is in thy power to wipe out this judgment now.\"",
+          "cites": [
+            "d55a3201-ab5b-4bd8-9c04-aa71b3dac66b",
+            "c021d1a0-790b-49d3-834e-03991141260e",
+            "d77df768-dd60-4e1c-b174-0619db425fbd"
+          ]
+        },
+        {
+          "text": "It is easy to hear this as a platitude, a version of \"look on the bright side\". It is not, and the difference matters. The Stoic claim is about a mechanism. Zeller's summary of the doctrine is blunt: \"All emotions arise from faults in judgment, from false notions of good and evil, and may therefore be called, in so many words, judgments or opinions\". Fear, on this view, is a wrong opinion about the future, and distress a wrong opinion about the present. Because emotions run through judgment, they run through assent, and so, Zeller adds, it is for us to say, \"as in the case of every other conviction, whether we will yield or withhold assent.\" The claim locates disturbance at a specific act that can be examined and corrected.",
+          "cites": [
+            "3cfe9a7a-93b2-4857-a787-8c7d46ce15b0"
+          ]
+        },
+        {
+          "text": "Meditations 8.49 shows what the examination looks like in practice. \"Say nothing more to thyself than what the first appearances report.\" Someone tells you that a certain person speaks ill of you. \"This has been reported; but that thou hast been injured, that has not been reported.\" Then Marcus takes a harder case, one that must have been close to home for a father who buried many of his children: \"I see that my child is sick. I do see; but that he is in danger, I do not see.\" The rule follows: \"always abide by the first appearances, and add nothing thyself from within, and then nothing happens to thee.\" The impression \"he insulted me\" presents itself as a fact. Examined, it splits into two parts: what was said, which is a fact, and the judgment that you have been harmed, which is an addition.",
+          "cites": [
+            "598901a5-9e07-4335-b07d-4994a4a046db"
+          ]
+        },
+        {
+          "text": "Epictetus drills the same split in his discourse on exercising against appearances. \"As we exercise ourselves against sophistical questions, so we ought to exercise ourselves daily against appearances; for these appearances also propose questions to us.\" Then the drill itself, almost a catechism: \"Your son is dead. What has happened? Your son is dead. Nothing more? Nothing.\" A ship lost, a man led to prison, the same answer each time. \"But that herein he has fared badly, every man adds from his own opinion.\" The exercise is not to deny the loss. It is to see exactly where the fact ends and the verdict begins.",
+          "cites": [
+            "3c17ff28-c3a6-45ed-8e10-5d81cf986b0d"
+          ]
+        },
+        {
+          "text": "Meditations 4.7 states the consequence as a chain. Take away the opinion, and the complaint goes with it; take away the complaint, \"I have been harmed\", and \"the harm is taken away.\" Meditations 11.16 explains why this is possible. Things do not produce opinions about themselves; \"it is we ourselves who produce the judgments about them, and, as we may say, write them in ourselves, it being in our power not to write them\". The image of writing is apt. A judgment is something the mind inscribes on itself, and what has been written can be erased.",
+          "cites": [
+            "05070319-48e7-47a2-a7e8-4dc8b5add57a",
+            "caa22df4-5b00-4fa9-887d-8d7ae888d699"
+          ]
+        },
+        {
+          "text": "One caution before moving on. The doctrine does not ask you to feel nothing about a sick child or a lost ship. It asks you not to add the verdict that a genuine evil has befallen you, because for the Stoics the only genuine evil is a fault in your own ruling faculty. Meditations 7.14 draws the line: \"But I, unless I think that what has happened is an evil, am not injured. And it is in my power not to think so.\" You may care for the child with your whole strength. What you need not do is assent to the claim that your good has been taken from you.",
+          "cites": [
+            "4dfe79ad-4b78-4ba2-87ec-a4ee68b6f388"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Guarding the Gate",
+      "paragraphs": [
+        {
+          "text": "Hadot pictured the discipline of assent as a guard posted at the gate of the ruling faculty. Impressions arrive all day. The undisciplined person waves them all through. The disciplined person stops each one and asks for its credentials: is this accurate, or is it catastrophizing? Does it treat an indifferent thing, such as money, health or reputation, as if it were a true good or evil? An impression that fails the test does not get in. The image is Hadot's, but its source is Epictetus, who used a closely related one. \"The third topic concerns the assents\", he says, and just as Socrates said we ought not to live an unexamined life, \"so we ought not to accept an appearance without examination\". We should say to each one, in his words, \"Wait, let me see what you are and whence you come\". He compares this to a night watchman who demands the password: \"Have you the signal from nature which the appearance that may be accepted ought to have?\"",
+          "cites": [
+            "e66c6876-db37-463d-ab01-4a6b53e79440"
+          ]
+        },
+        {
+          "text": "In Discourses 1.20 Epictetus says plainly that this is philosophy's main job. Reason was given to us \"For the right use of appearances\", and so \"it is the chief and the first work of a philosopher to examine appearances, and to distinguish them, and to admit none without examination.\" He contrasts this with the care we take over money. A coin assayer tests a coin by sight, touch, smell and even the sound it makes when dropped. \"But in the matter of our miserable ruling faculty, yawning and sleeping, we carelessly admit every appearance, for the harm is not noticed.\" The point is not that we cannot examine impressions. It is that we have never bothered to learn how.",
+          "cites": [
+            "4dd2977f-7191-43e4-bd35-95b7a79083b8"
+          ]
+        },
+        {
+          "text": "The Stoics had names for the virtues of a good gatekeeper. Diogenes Laërtius preserves the definitions. \"Freedom from precipitancy is a knowledge when to give or withhold the mind's assent to impressions.\" And wariness is \"a strong presumption against what at the moment seems probable, so as not to be taken in by it.\" These are not exotic powers. They are the ordinary habits of a careful judge, applied to the stream of one's own experience. Hicks explains why the school held them so high. If an impression does not meet the test of certainty, \"the Stoic sage had no option; he must perforce withhold assent.\" To assent anyway is to fall from knowledge into opinion: the hasty assenter \"descends from the high ground of scientific knowledge to mere fallible opinion, often shown by subsequent experience to be erroneous.\"",
+          "cites": [
+            "a8d4fb15-aace-473a-b02c-ed1f8385a33e",
+            "e26eb0da-c261-4e0f-ac26-5b3e2d799e2e"
+          ]
+        },
+        {
+          "text": "Epictetus's own first rule is the simplest version of the guard's question. \"Straightway then practise saying to every harsh appearance, You are an appearance, and in no manner what you appear to be. Then examine it by the rules which you possess, and by this first and chiefly, whether it relates to the things which are in our power or to things which are not in our power\". The second step is the one that turns this from mere doubt into Stoic practice. The guard does not only ask whether an impression is true. He asks whether it treats something outside your control as if your good depended on it.",
+          "cites": [
+            "e4d670f7-3eb1-4233-a37e-e48369c23cd2"
+          ]
+        },
+        {
+          "text": "Marcus adds a method of his own for the examination. Meditations 3.11 tells him to \"Make for thyself a definition or description of the thing which is presented to thee, so as to see distinctly what kind of a thing it is in its substance, in its nudity, in its complete entirety\". Stripped of its emotional packaging, an object or event usually turns out smaller and plainer than it first appeared. Marcus thought this exercise did more than calm him. \"For nothing is so productive of elevation of mind as to be able to examine methodically and truly every object which is presented to thee in life\".",
+          "cites": [
+            "28d57d81-824c-416d-81f0-ddd99fc08a65"
+          ]
+        },
+        {
+          "text": "This is where the image of the citadel belongs. Meditations 8.48 begins: \"Remember that the ruling faculty is invincible, when self-collected it is satisfied with itself\". It ends with the famous line: \"Therefore the mind which is free from passions is a citadel, for man has nothing more secure to which he can fly for refuge and for the future be inexpugnable.\" Inexpugnable means that it cannot be taken by storm. But the walls are made of judgments, and the citadel falls from the inside, through an open gate, not from outside. Meditations 7.16 says the same thing in plainer words: \"The ruling faculty does not disturb itself; I mean, does not frighten itself or cause itself pain.\" It is never captured unless it lets the enemy in. Marcus closes the citadel entry with a hard sentence: \"He then who has not seen this is an ignorant man; but he who has seen it and does not fly to this refuge is unhappy.\"",
+          "cites": [
+            "1bef0fd1-3d26-4e9f-8322-682e81ea50f3",
+            "46a1c657-22bf-4370-b413-cc5715a367eb"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "The Pause in Real Time",
+      "paragraphs": [
+        {
+          "text": "All of this sounds manageable in the quiet of a seminar room. The real difficulty is speed. The impression arrives in an instant, and the feeling follows almost before the impression has been noticed. By the time you think of examining anything, your face is hot and your answer is already out. The Stoics knew this, and their most honest account of it comes from a story told by the Roman writer Aulus Gellius.",
+          "cites": [
+            "05423f4f-4736-4773-90b3-fae84433cfe8"
+          ]
+        },
+        {
+          "text": "Gellius was crossing from Greece to Italy in a violent storm. A Stoic philosopher on board turned pale with fear, and a rich passenger mocked him for it. The philosopher brushed him off: \"If in such a terrible storm I did show a little fear, you are not worthy to be told the reason for it.\" Later, when the sea was calm, Gellius asked him privately. The philosopher drew from his bag a book of Epictetus and showed him the passage. The impressions that strike the mind, it said, \"are neither voluntary nor controlled by the will, but through a certain power of their own they force their recognition upon men; but the expressions of assent, which they call synkatatheseis, by which these visions are recognized, are voluntary and subject to man's will.\"",
+          "cites": [
+            "05423f4f-4736-4773-90b3-fae84433cfe8"
+          ]
+        },
+        {
+          "text": "The passage goes on to describe what happens when a sudden crash or a terrifying sound strikes. Then \"even the mind of a wise man must necessarily be disturbed, must shrink and feel alarm, not from a preconceived idea of any danger, but from certain swift and unexpected attacks which overthrow the power of the mind and of reason.\" The difference between the wise and the foolish lies in what happens next. The fool takes the frightening impression to be as dreadful as it looks and confirms it with his assent. The wise man, after a brief and slight shock, does not assent. Gellius draws the lesson: when we turn white for a moment, \"we yield rather to human weakness than because we believe that those things are what they seem.\"",
+          "cites": [
+            "53d751f4-a30b-4abe-be87-3841b90771a6"
+          ]
+        },
+        {
+          "text": "This story matters because it shows where the discipline of assent really operates. It does not promise that you will never flinch. The first jolt is not up to you. What is up to you is whether the jolt becomes a settled judgment, and that is decided in the pause after it. Epictetus's advice in the handbook is aimed exactly there: \"When then a man irritates you, you must know that it is your own opinion which has irritated you. Therefore especially try not to be carried away by the appearance. For if you once gain time and delay, you will more easily master yourself.\" Time and delay are the guard's two allies.",
+          "cites": [
+            "e709d03e-11c2-4d45-9f22-9355a7f85566"
+          ]
+        },
+        {
+          "text": "Discourses 2.18 gives the fullest picture of the pause, and a warning about what happens without it. \"But in the first place be not hurried away by the rapidity of the appearance\". Instead, speak to it: \"Appearances, wait for me a little: let me see who you are, and what you are about\". Then comes the warning about phantasia left unchecked, imagination running ahead on its own: \"do not allow the appearance to lead you on and draw lively pictures of the things which will follow; for if you do, it will carry you off wherever it pleases.\" This is how most needless suffering is built. A single impression, such as a curt email, spins out a whole film of consequences, and the film is then reacted to as though it were real.",
+          "cites": [
+            "e2bb3346-e979-4736-a8f3-17560de15922"
+          ]
+        },
+        {
+          "text": "Marcus's notes on this are brisk. Meditations 7.29 is a list of short commands: \"Wipe out the imagination. Stop the pulling of the strings. Confine thyself to the present.\" Cutting the imagination short means stopping the film before it runs, and confining yourself to the present means refusing to react to scenes that have not happened. Meditations 8.29 gives a formula to say at such moments: \"Wipe out thy imaginations by often saying to thyself: Now it is in my power to let no badness be in this soul, nor desire, nor any perturbation at all\". And in a more hopeful mood, Meditations 5.2: \"How easy it is to repel and to wipe away every impression which is troublesome or unsuitable, and immediately to be in all tranquillity.\"",
+          "cites": [
+            "5a13e4ef-2984-4dc6-993a-63c485c7e189",
+            "b54a8464-65dc-4d70-9f68-9f94bf837eb7",
+            "d8a98f82-2412-4824-a0f2-ea38cf5fe11e"
+          ]
+        },
+        {
+          "text": "Epictetus suggests a second tool for the pause: describe, do not judge. \"Does a man drink much wine? do not say that he does this badly, but say that he drinks much. For before you shall have determined the opinion, how do you know whether he is acting wrong?\" The habit of plain description slows the slide from what happened to what it means. It also prepares the counter-move that Discourses 2.18 recommends, to \"bring in to oppose it some other beautiful and noble appearance and cast out this base appearance.\" Epictetus calls the person who can do this an athlete: \"This is the true athlete, the man who exercises himself against such appearances.\" The contest is real. \"For what is a greater storm than that which comes from appearances which are violent and drive away the reason?\"",
+          "cites": [
+            "0c99ba43-5cf5-4eb4-895e-fa1e3df3eee6",
+            "e2bb3346-e979-4736-a8f3-17560de15922"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Building the Pause Before It Is Needed",
+      "paragraphs": [
+        {
+          "text": "If the pause has to be found in the heat of the moment, it will usually not be found. That is why the Stoics trained for it in advance. Epictetus treats assent like any other skill: bad habits of assent are overcome by better habits, deliberately practised. \"We ought to oppose to this habit a contrary habit, and where there is great slipperiness in the appearances, there to oppose the habit of exercise.\" He gives the irritable person a concrete regimen: \"Practice, man, if you are irritable, to endure if you are abused, not to be vexed if you are treated with dishonor.\" And he offers a way to measure progress. In Discourses 2.18 he tells the angry man to \"count the days on which you have not been angry. I used to be in passion every day; now every second day; then every third, then every fourth.\" The habit weakens before it disappears: \"For the habit at first begins to be weakened, and then is completely destroyed.\"",
+          "cites": [
+            "c8924223-604e-4ede-b1d5-cf0fcc205e65",
+            "4d679650-4c0c-4589-b70f-5a922cdacb9c"
+          ]
+        },
+        {
+          "text": "Marcus's morning review is the same training in his own form. Meditations 2.1 opens: \"Begin the morning by saying to thyself, I shall meet with the busybody, the ungrateful, arrogant, deceitful, envious, unsocial.\" He is not predicting the day so much as rehearsing his judgments about it. By telling himself before breakfast that the rudeness he meets will come from ignorance and cannot harm his ruling part, he puts part of the pause in place before the first impression arrives. When the difficult meeting comes at noon, he is not starting from nothing. He has already decided what the impression is.",
+          "cites": [
+            "4b544a66-2eae-4c9d-b164-9b7c1cab7faa"
+          ]
+        },
+        {
+          "text": "Why would a morning rehearsal work? Marcus's answer is that the mind takes on the colour of what it dwells on. Meditations 5.16: \"Such as are thy habitual thoughts, such also will be the character of thy mind; for the soul is dyed by the thoughts.\" A single morning does not change much. Many mornings do. Long makes a related point about Epictetus's idea of the self: the assenting faculty is not a detached observer but a person's moral identity, a character built up out of habitual patterns of assent and refusal. Each time you examine an impression rather than wave it through, you become slightly more the kind of person who examines. That is why the morning examination counts as the foundational practice even though it yields no instant results. Its effect is cumulative. It gradually widens the space between impression and assent, and every other discipline works inside that space.",
+          "cites": [
+            "38b9dfcf-7cdf-430f-89c4-69ae7e08bdab",
+            "b811add7-29fa-4176-b26a-4e4ef1d05789"
+          ]
+        },
+        {
+          "text": "Marcus also knew that principles fade if they are not used. Meditations 7.2 asks how our principles could die \"unless the impressions [thoughts] which correspond to them are extinguished\", and answers that \"it is in thy power continuously to fan these thoughts into a flame.\" It ends with a promise that should encourage anyone who has let the practice lapse: \"To recover thy life is in thy power. Look at things again as thou didst use to look at them; for in this consists the recovery of thy life.\" The discipline is never lost for good. It is taken up again each time you look again.",
+          "cites": [
+            "809ca1c6-bbe1-476a-9137-09ad396da53a"
+          ]
+        },
+        {
+          "text": "Some of Marcus's entries read like reports from days when the practice worked. Meditations 9.13: \"To-day I have got out of all trouble, or rather I have cast out all trouble, for it was not outside, but within and in my opinions.\" Meditations 12.22 offers an image for what that feels like: \"Consider that everything is opinion, and opinion is in thy power. Take away then, when thou choosest, thy opinion, and like a mariner who has doubled the promontory, thou wilt find calm, everything stable, and a waveless bay.\" And Meditations 12.25 is perhaps the shortest summary of the whole discipline: \"Cast away opinion: thou art saved. Who then hinders thee from casting it away?\"",
+          "cites": [
+            "19226a85-98aa-46b0-b9d8-b4f4191aee60",
+            "398996ca-ca05-42a1-bcf1-6c525b1f493b",
+            "04a6b540-2e6e-41e7-b5cf-9acecd523f76"
+          ]
+        },
+        {
+          "text": "That question is the place to start this session's practice. For one day, practise the gate. Each time a strong negative impression arrives, whether frustration, anxiety or a sense of being slighted, stop and state it plainly to yourself or on paper: \"The impression is that X.\" Then examine it as Epictetus and Marcus did. Is X the only way to read what happened? Does X treat something indifferent as if it were a true evil? What would an account look like that said nothing more than what the first appearances report? At the end of the day, write down one impression you examined successfully and one that got through the gate unchecked. The second entry is not a failure. It is information about where the guard is weakest, and it tells you what to rehearse tomorrow morning. Meditations 6.52 is the principle behind the exercise: \"It is in our power to have no opinion about a thing, and not to be disturbed in our soul; for things themselves have no natural power to form our judgments.\"",
+          "cites": [
+            "711bd8bd-41b0-4102-8d4a-ab7497210527"
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "e4d670f7-3eb1-4233-a37e-e48369c23cd2",
+      "author": "Epictetus",
+      "work": "Enchiridion (tr. Long)",
+      "locator": "1",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "81c52c23-cddc-4f67-8bf4-3cda1ab3760f",
+      "author": "Marcus Aurelius",
+      "work": "Meditations",
+      "locator": "4.3",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "598901a5-9e07-4335-b07d-4994a4a046db",
+      "author": "Marcus Aurelius",
+      "work": "Meditations",
+      "locator": "8.49",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "05423f4f-4736-4773-90b3-fae84433cfe8",
+      "author": "Gellius",
+      "work": "Attic Nights",
+      "locator": null,
+      "translator": null,
+      "text_type": "primary"
+    },
+    {
+      "id": "1bef0fd1-3d26-4e9f-8322-682e81ea50f3",
+      "author": "Marcus Aurelius",
+      "work": "Meditations",
+      "locator": "8.48",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "9f535dfe-58cb-4321-b996-fb6cc4fb7bb4",
+      "author": "R.D. Hicks",
+      "work": "Stoic and Epicurean",
+      "locator": null,
+      "translator": null,
+      "text_type": "scholarship"
+    },
+    {
+      "id": "904e426a-831d-4bfa-a809-1d61f3a3e633",
+      "author": "A.A. Long",
+      "work": "Stoic Studies",
+      "locator": null,
+      "translator": null,
+      "text_type": "paper_summary"
+    },
+    {
+      "id": "d538e7a5-ad3b-44ea-a75d-f715d0c7ebe1",
+      "author": "A.A. Long",
+      "work": "Stoic Studies",
+      "locator": null,
+      "translator": null,
+      "text_type": "paper_summary"
+    },
+    {
+      "id": "862c6685-81ae-411d-bb06-e646d001db5d",
+      "author": "Cicero",
+      "work": "Academica",
+      "locator": null,
+      "translator": "C.D. Yonge",
+      "text_type": "primary"
+    },
+    {
+      "id": "4efe45f7-9f29-4a94-94c1-6c2cbc23bc22",
+      "author": "Cicero",
+      "work": "Academica",
+      "locator": null,
+      "translator": "C.D. Yonge",
+      "text_type": "primary"
+    },
+    {
+      "id": "082915cb-16f8-46a3-8c9e-0809c0c524db",
+      "author": "Marcus Aurelius",
+      "work": "Meditations",
+      "locator": "3.9",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "992c51c7-f84c-4fab-ba80-0904f99c1009",
+      "author": "Marcus Aurelius",
+      "work": "Meditations",
+      "locator": "8.40",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "d55a3201-ab5b-4bd8-9c04-aa71b3dac66b",
+      "author": "Epictetus",
+      "work": "Enchiridion (tr. Long)",
+      "locator": "5",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "c021d1a0-790b-49d3-834e-03991141260e",
+      "author": "Marcus Aurelius",
+      "work": "Meditations",
+      "locator": "5.19",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "d77df768-dd60-4e1c-b174-0619db425fbd",
+      "author": "Marcus Aurelius",
+      "work": "Meditations",
+      "locator": "8.47",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "3cfe9a7a-93b2-4857-a787-8c7d46ce15b0",
+      "author": "Eduard Zeller",
+      "work": "The Stoics, Epicureans and Sceptics",
+      "locator": null,
+      "translator": "Oswald J. Reichel",
+      "text_type": "scholarship"
+    },
+    {
+      "id": "3c17ff28-c3a6-45ed-8e10-5d81cf986b0d",
+      "author": "Epictetus",
+      "work": "Discourses",
+      "locator": "3.7–3.8",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "05070319-48e7-47a2-a7e8-4dc8b5add57a",
+      "author": "Marcus Aurelius",
+      "work": "Meditations",
+      "locator": "4.7",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "caa22df4-5b00-4fa9-887d-8d7ae888d699",
+      "author": "Marcus Aurelius",
+      "work": "Meditations",
+      "locator": "11.16",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "4dfe79ad-4b78-4ba2-87ec-a4ee68b6f388",
+      "author": "Marcus Aurelius",
+      "work": "Meditations",
+      "locator": "7.14",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "e66c6876-db37-463d-ab01-4a6b53e79440",
+      "author": "Epictetus",
+      "work": "Discourses",
+      "locator": "3.12–3.13",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "4dd2977f-7191-43e4-bd35-95b7a79083b8",
+      "author": "Epictetus",
+      "work": "Discourses",
+      "locator": "1.20",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "a8d4fb15-aace-473a-b02c-ed1f8385a33e",
+      "author": "Diogenes Laërtius",
+      "work": "Lives of Eminent Philosophers, Book VII",
+      "locator": "7.46–7.49",
+      "translator": "R.D. Hicks",
+      "text_type": "primary"
+    },
+    {
+      "id": "e26eb0da-c261-4e0f-ac26-5b3e2d799e2e",
+      "author": "R.D. Hicks",
+      "work": "Stoic and Epicurean",
+      "locator": null,
+      "translator": null,
+      "text_type": "scholarship"
+    },
+    {
+      "id": "28d57d81-824c-416d-81f0-ddd99fc08a65",
+      "author": "Marcus Aurelius",
+      "work": "Meditations",
+      "locator": "3.11",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "46a1c657-22bf-4370-b413-cc5715a367eb",
+      "author": "Marcus Aurelius",
+      "work": "Meditations",
+      "locator": "7.16",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "53d751f4-a30b-4abe-be87-3841b90771a6",
+      "author": "Gellius",
+      "work": "Attic Nights",
+      "locator": null,
+      "translator": null,
+      "text_type": "primary"
+    },
+    {
+      "id": "e709d03e-11c2-4d45-9f22-9355a7f85566",
+      "author": "Epictetus",
+      "work": "Enchiridion (tr. Long)",
+      "locator": "20",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "e2bb3346-e979-4736-a8f3-17560de15922",
+      "author": "Epictetus",
+      "work": "Discourses",
+      "locator": "2.18–2.19",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "5a13e4ef-2984-4dc6-993a-63c485c7e189",
+      "author": "Marcus Aurelius",
+      "work": "Meditations",
+      "locator": "7.29",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "b54a8464-65dc-4d70-9f68-9f94bf837eb7",
+      "author": "Marcus Aurelius",
+      "work": "Meditations",
+      "locator": "8.29",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "d8a98f82-2412-4824-a0f2-ea38cf5fe11e",
+      "author": "Marcus Aurelius",
+      "work": "Meditations",
+      "locator": "5.2",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "0c99ba43-5cf5-4eb4-895e-fa1e3df3eee6",
+      "author": "Epictetus",
+      "work": "Enchiridion (tr. Long)",
+      "locator": "45",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "c8924223-604e-4ede-b1d5-cf0fcc205e65",
+      "author": "Epictetus",
+      "work": "Discourses",
+      "locator": "3.12",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "4d679650-4c0c-4589-b70f-5a922cdacb9c",
+      "author": "Epictetus",
+      "work": "Discourses",
+      "locator": "2.18",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "4b544a66-2eae-4c9d-b164-9b7c1cab7faa",
+      "author": "Marcus Aurelius",
+      "work": "Meditations",
+      "locator": "2.1",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "38b9dfcf-7cdf-430f-89c4-69ae7e08bdab",
+      "author": "Marcus Aurelius",
+      "work": "Meditations",
+      "locator": "5.16",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "b811add7-29fa-4176-b26a-4e4ef1d05789",
+      "author": "A.A. Long",
+      "work": "Stoic Studies",
+      "locator": null,
+      "translator": null,
+      "text_type": "paper_summary"
+    },
+    {
+      "id": "809ca1c6-bbe1-476a-9137-09ad396da53a",
+      "author": "Marcus Aurelius",
+      "work": "Meditations",
+      "locator": "7.2",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "19226a85-98aa-46b0-b9d8-b4f4191aee60",
+      "author": "Marcus Aurelius",
+      "work": "Meditations",
+      "locator": "9.13",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "398996ca-ca05-42a1-bcf1-6c525b1f493b",
+      "author": "Marcus Aurelius",
+      "work": "Meditations",
+      "locator": "12.22",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "04a6b540-2e6e-41e7-b5cf-9acecd523f76",
+      "author": "Marcus Aurelius",
+      "work": "Meditations",
+      "locator": "12.25",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "711bd8bd-41b0-4102-8d4a-ab7497210527",
+      "author": "Marcus Aurelius",
+      "work": "Meditations",
+      "locator": "6.52",
+      "translator": "George Long",
+      "text_type": "primary"
+    }
+  ],
+  "passages": {
+    "e4d670f7-3eb1-4233-a37e-e48369c23cd2": "OF things some are in our power, and others are not. In our power are opinion (ὑπόληψις), movement towards a thing (ὁρμή), desire, aversion (ἔκκλισις, turning from a thing); and in a word, whatever are our own acts: Straightway then practise saying to every harsh appearance, You are an appearance, and in no manner what you appear to be. Then examine it by the rules which you possess, and by this first and chiefly, whether it relates to the things which are in our power or to things which are not in our power:",
+    "81c52c23-cddc-4f67-8bf4-3cda1ab3760f": "One is that things do not touch the soul, for they are external and remain immovable; but our perturbations come only from the opinion which is within. The universe is transformation: life is opinion.",
+    "598901a5-9e07-4335-b07d-4994a4a046db": "Say nothing more to thyself than what the first appearances report. This has been reported; but that thou hast been injured, that has not been reported. I see that my child is sick. I do see; but that he is in danger, I do not see. Thus then always abide by the first appearances, and add nothing thyself from within, and then nothing happens to thee.",
+    "05423f4f-4736-4773-90b3-fae84433cfe8": "If in such a terrible storm I did show a little fear, you are not worthy to be told the reason for it. are neither voluntary nor controlled by the will, but through a certain power of their own they force their recognition upon men; but the expressions of assent, which they call synkatatheseis, by which these visions are recognized, are voluntary and subject to man's will.",
+    "1bef0fd1-3d26-4e9f-8322-682e81ea50f3": "Remember that the ruling faculty is invincible, when self-collected it is satisfied with itself, Therefore the mind which is free from passions is a citadel, for man has nothing more secure to which he can fly for refuge and for the future be inexpugnable. He then who has not seen this is an ignorant man; but he who has seen it and does not fly to this refuge is unhappy.",
+    "9f535dfe-58cb-4321-b996-fb6cc4fb7bb4": "The operations of the distinctively human soul may be classified under the heads of sensation, presentation, assent, desire, thought. All alike have their seat in the central or governing part of soul, the mind,",
+    "904e426a-831d-4bfa-a809-1d61f3a3e633": "The *hēgemonikon* (\"commanding part\" of the soul, located in the heart) is the locus where representations occur and where the self resides.",
+    "d538e7a5-ad3b-44ea-a75d-f715d0c7ebe1": "Assent is the mediating power between representation and impulse: a representation occurs, but acting on it is not automatic",
+    "862c6685-81ae-411d-bb06-e646d001db5d": "to these things which are perceived, and as it were accepted by the senses, he adds the assent of the mind, which he considers to be placed in ourselves and voluntary.",
+    "4efe45f7-9f29-4a94-94c1-6c2cbc23bc22": "And Zeno professed to illustrate this by a piece of action; for when he stretched out his fingers, and showed the palm of his hand,",
+    "082915cb-16f8-46a3-8c9e-0809c0c524db": "Reverence the faculty which produces opinion. On this faculty it entirely depends whether there shall exist in thy ruling part any opinion inconsistent with nature and the constitution of the rational animal. And this faculty promises freedom from hasty judgment, and friendship towards men, and obedience to the gods.",
+    "992c51c7-f84c-4fab-ba80-0904f99c1009": "If thou takest away thy opinion about that which appears to give thee pain, thou thyself standest in perfect security.--Who is this self?--The reason.--But I am not reason.--Be it so.",
+    "d55a3201-ab5b-4bd8-9c04-aa71b3dac66b": "Men are disturbed not by the things which happen, but by the opinions about the things: for example, death is nothing terrible, for if it were, it would have seemed so to Socrates; for the opinion about death, that it is terrible, is the terrible thing.",
+    "c021d1a0-790b-49d3-834e-03991141260e": "Things themselves touch not the soul, not in the least degree; nor have they admission to the soul, nor can they turn or move the soul: but the soul turns and moves itself alone,",
+    "d77df768-dd60-4e1c-b174-0619db425fbd": "If thou art pained by any external thing, it is not this thing that disturbs thee, but thy own judgment about it. And it is in thy power to wipe out this judgment now.",
+    "3cfe9a7a-93b2-4857-a787-8c7d46ce15b0": "All emotions arise from faults in judgment, from false notions of good and evil, and may therefore be called, in so many words, judgments or opinions; fear is a wrong opinion as regards future, trouble as regards present ills. as in the case of every other conviction, [592] whether we will yield or withhold assent.",
+    "3c17ff28-c3a6-45ed-8e10-5d81cf986b0d": "As we exercise ourselves against sophistical questions, so we ought to exercise ourselves daily against appearances; for these appearances also propose questions to us. Your son is dead. What has happened? Your son is dead. Nothing more? Nothing. Your ship is lost. What has happened? Your ship is lost. A man has been led to prison. What has happened? He has been led to prison. But that herein he has fared badly, every man adds from his own opinion.",
+    "05070319-48e7-47a2-a7e8-4dc8b5add57a": "Take away thy opinion, and then there is taken away the complaint, \"I have been harmed.\" Take away the complaint, \"I have been harmed,\" and the harm is taken away.",
+    "caa22df4-5b00-4fa9-887d-8d7ae888d699": "it is we ourselves who produce the judgments about them, and, as we may say, write them in ourselves, it being in our power not to write them, and it being in our power, if perchance these judgments have imperceptibly got admission to our minds, to wipe them out;",
+    "4dfe79ad-4b78-4ba2-87ec-a4ee68b6f388": "But I, unless I think that what has happened is an evil, am not injured. And it is in my power not to think so.",
+    "e66c6876-db37-463d-ab01-4a6b53e79440": "The third topic concerns the assents, which is related to the things which are persuasive and attractive. so we ought not to accept an appearance without examination, but we should say, “Wait, let me see what you are and whence you come;” like the watch at night (who says) “Show me the pass Have you the signal from nature which the appearance that may be accepted ought to have?”",
+    "4dd2977f-7191-43e4-bd35-95b7a79083b8": "Now reason, for what purpose has it been given by nature? For the right use of appearances. For this reason it is the chief and the first work of a philosopher to examine appearances, and to distinguish them, and to admit none without examination. You see even in the matter of coin, in which our interest appears to be somewhat concerned, how we have invented an art, and how many means the assayer uses to try the value of coin, the sight, the touch, the smell, and lastly the hearing. But in the matter of our miserable ruling faculty, yawning and sleeping, we carelessly admit every appearance, for the harm is not noticed.",
+    "a8d4fb15-aace-473a-b02c-ed1f8385a33e": "Freedom from precipitancy is a knowledge when to give or withhold the mind’s assent to impressions. By wariness they mean a strong presumption against what at the moment seems probable, so as not to be taken in by it.",
+    "e26eb0da-c261-4e0f-ac26-5b3e2d799e2e": "If these conditions were not satisfied, the Stoic sage had no option; he must perforce withhold assent. he descends from the high ground of scientific knowledge to mere fallible opinion, often shown by subsequent experience to be erroneous.",
+    "28d57d81-824c-416d-81f0-ddd99fc08a65": "Make for thyself a definition or description of the thing which is presented to thee, so as to see distinctly what kind of a thing it is in its substance, in its nudity, in its complete entirety, For nothing is so productive of elevation of mind as to be able to examine methodically and truly every object which is presented to thee in life,",
+    "46a1c657-22bf-4370-b413-cc5715a367eb": "The ruling faculty does not disturb itself; I mean, does not frighten itself or cause itself pain.",
+    "53d751f4-a30b-4abe-be87-3841b90771a6": "even the mind of a wise man must necessarily be disturbed, must shrink and feel alarm, not from a preconceived idea of any danger, but from certain swift and unexpected attacks which overthrow the power of the mind and of reason. we yield rather to human weakness than because we believe that those things are what they seem.",
+    "e709d03e-11c2-4d45-9f22-9355a7f85566": "Remember that it is not he who reviles you or strikes you, who insults you, but it is your opinion about these things as being insulting. When then a man irritates you, you must know that it is your own opinion which has irritated you. Therefore especially try not to be carried away by the appearance. For if you once gain time and delay, you will more easily master yourself.",
+    "e2bb3346-e979-4736-a8f3-17560de15922": "But in the first place be not hurried away by the rapidity of the appearance, but say, “Appearances, wait for me a little: let me see who you are, and what you are about: And then do not allow the appearance to lead you on and draw lively pictures of the things which will follow; for if you do, it will carry you off wherever it pleases. But rather bring in to oppose it some other beautiful and noble appearance and cast out this base appearance. This is the true athlete, the man who exercises himself against such appearances. For what is a greater storm than that which comes from appearances which are violent and drive away the reason?",
+    "5a13e4ef-2984-4dc6-993a-63c485c7e189": "Wipe out the imagination. Stop the pulling of the strings. Confine thyself to the present. Understand well what happens either to thee or to another.",
+    "b54a8464-65dc-4d70-9f68-9f94bf837eb7": "Wipe out thy imaginations by often saying to thyself: Now it is in my power to let no badness be in this soul, nor desire, nor any perturbation at all;",
+    "d8a98f82-2412-4824-a0f2-ea38cf5fe11e": "How easy it is to repel and to wipe away every impression which is troublesome or unsuitable, and immediately to be in all tranquillity.",
+    "0c99ba43-5cf5-4eb4-895e-fa1e3df3eee6": "Does a man drink much wine? do not say that he does this badly, but say that he drinks much. For before you shall have determined the opinion, how do you know whether he is acting wrong?",
+    "c8924223-604e-4ede-b1d5-cf0fcc205e65": "we ought to oppose to this habit a contrary habit, and where there is great slipperiness in the appearances, there to oppose the habit of exercise. Practice, man, if you are irritable, to endure if you are abused, not to be vexed if you are treated with dishonor.",
+    "4d679650-4c0c-4589-b70f-5a922cdacb9c": "count the days on which you have not been angry. I used to be in passion every day; now every second day; then every third, then every fourth. For the habit at first begins to be weakened, and then is completely destroyed.",
+    "4b544a66-2eae-4c9d-b164-9b7c1cab7faa": "Begin the morning by saying to thyself, I shall meet with the busybody, the ungrateful, arrogant, deceitful, envious, unsocial.",
+    "38b9dfcf-7cdf-430f-89c4-69ae7e08bdab": "Such as are thy habitual thoughts, such also will be the character of thy mind; for the soul is dyed by the thoughts.",
+    "b811add7-29fa-4176-b26a-4e4ef1d05789": "it just is a person's moral identity: a character shaped by habitual patterns of assent and refusal",
+    "809ca1c6-bbe1-476a-9137-09ad396da53a": "How can our principles become dead, unless the impressions [thoughts] which correspond to them are extinguished? But it is in thy power continuously to fan these thoughts into a flame. To recover thy life is in thy power. Look at things again as thou didst use to look at them; for in this consists the recovery of thy life.",
+    "19226a85-98aa-46b0-b9d8-b4f4191aee60": "To-day I have got out of all trouble, or rather I have cast out all trouble, for it was not outside, but within and in my opinions.",
+    "398996ca-ca05-42a1-bcf1-6c525b1f493b": "Consider that everything is opinion, and opinion is in thy power. Take away then, when thou choosest, thy opinion, and like a mariner who has doubled the promontory, thou wilt find calm, everything stable, and a waveless bay.",
+    "04a6b540-2e6e-41e7-b5cf-9acecd523f76": "Cast away opinion: thou art saved. Who then hinders thee from casting it away?",
+    "711bd8bd-41b0-4102-8d4a-ab7497210527": "It is in our power to have no opinion about a thing, and not to be disturbed in our soul; for things themselves have no natural power to form our judgments."
+  }
+}

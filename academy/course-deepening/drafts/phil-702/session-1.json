@@ -1,0 +1,697 @@
+{
+  "course": "phil-702",
+  "session_id": 1,
+  "title": "The Meditations as Spiritual Exercise — How to Read Marcus",
+  "generated_at": "2026-12-10T21:53:29.416Z",
+  "model": "claude-fable-5-2",
+  "models_used": [
+    "claude-fable-5-2"
+  ],
+  "effort": "high",
+  "status": "accepted",
+  "problems": [],
+  "stats": {
+    "briefingWords": 632,
+    "sessionWords": 4497,
+    "parts": 5,
+    "distinctCites": 46
+  },
+  "usage": {
+    "input_tokens": 56,
+    "output_tokens": 73305,
+    "cache_read_input_tokens": 1213324,
+    "cache_creation_input_tokens": 206437
+  },
+  "cost_usd": 5.2397,
+  "briefing": [
+    {
+      "text": "Most readers come to the Meditations as to a book of wisdom: a quarry of fine sentences, to be admired and now and then quoted. Pierre Hadot's argument in The Inner Citadel, which you are reading alongside this session, is that this is precisely the wrong way to read them, and his reason is a matter of fact before it is a matter of taste. The Meditations were never meant to be a book. They have no preface, no reader in view, and no addressee except their author, who spends most of them telling himself what to do: \"Begin the morning by saying to thyself, I shall meet with the busybody, the ungrateful, arrogant, deceitful, envious, unsocial.\" Twice in the assigned reading a bare note of place survives, as a place name survives at the foot of a page of field notes: one at the close of Book I, locating the writer among the Quadi on the river Granua, and one at the close of Book II that reads simply \"This in Carnuntum\". Both belong to the Danube frontier, where Marcus spent much of his last decade at war. What we hold is a private notebook of self-formation, kept by a ruling emperor in the intervals of his work. Read as aphorisms, its entries look like conclusions. Read as what they are, they are instructions, reminders and reproaches, issued by a man who does not regard himself as finished.",
+      "cites": [
+        "4b544a66-2eae-4c9d-b164-9b7c1cab7faa",
+        "7ef2f3ab-aeb0-4079-a18a-1aff3cfa8b15",
+        "91d589f4-e634-4a3b-bb13-d76e1cd70273"
+      ]
+    },
+    {
+      "text": "The difference changes what counts as understanding the text. Of an aphorism you ask whether it is true and well put. Of an exercise you ask what it is for, what resistance in the writer it is aimed at, and what it would take to perform it yourself. Marcus is on the side of the second set of questions. His teacher Rusticus, he records, taught him to be wary of the forms in which philosophy turns into something to display: he learned from him not to be drawn \"to writing on speculative matters, nor to delivering little hortatory orations\". And Book II has hardly begun before he orders himself, twice within three entries, to put his books aside, on the ground that time is short and he has delayed too long: \"Remember how long thou hast been putting off these things\". So the problem this session works on is not a question about one emperor's habits. It is the question of what separates holding a philosophy from training in one, and why a man who had accepted the Stoic doctrines long before still found it necessary to write them out again, to himself, on campaign.",
+      "cites": [
+        "72b1afa1-fffe-425f-909b-8c36db2d5091",
+        "6d5a92c1-ffd5-4a01-a56f-fdf32cc24b74",
+        "196a26e2-a586-4e8e-8453-08f0322c6497",
+        "8cd4af54-648a-4073-92eb-ea2c1c070ae2"
+      ]
+    },
+    {
+      "text": "Read Book I and then Book II slowly, and bring three observations to the seminar. First, notice who is speaking to whom. Book I is written in the first person, as a ledger of debts to the people who formed him; Book II turns to the second person and largely stays there. Second, do not skim the repetitions. Mark each place where Marcus says again what he said a page earlier, because the session will argue that repetition is the method and not a flaw. Third, for each entry in Book II, try to name the pressure that produced it. An entry that begins by predicting ungrateful and arrogant people was written by someone who expected to be tempted to anger before noon. These three features, the self-address, the repetition and the absence of any system, are the signature of the genre, and together they fix the method of PHIL 702. You are here less to learn what Marcus concluded than to learn how he trained, and each session will end by asking you to perform one of his exercises. The first is the morning exercise of Meditations 2.1, rewritten in your own hand for your own day.",
+      "cites": [
+        "4b544a66-2eae-4c9d-b164-9b7c1cab7faa"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "title": "A Notebook, Not a Book",
+      "paragraphs": [
+        {
+          "text": "Marcus Aurelius was emperor of Rome for nineteen years, years of frontier war, plague and unremitting administration. At some point in them, certainly during the northern campaigns, he wrote the notes we call the Meditations. The first thing to settle is what kind of writing they are, and the text settles it. It is full of allusions no reader was meant to follow. In the portrait of his adoptive father he writes, \"We know how he behaved to the toll-collector at Tusculum who asked his pardon\", and stops. We do not know, and he does not tell us, because the only person addressed already does. He thanks the gods that he never touched Benedicta or Theodotus and leaves the names unexplained. In Meditations 3.14 he lists \"thy own memoirs\" among the things he will not live to reread; the Greek behind Long's word is the ordinary term for personal notes (hypomnemata), and Hadot takes it as the name of the genre to which the whole work belongs. One correction to a common picture: we do not know that Marcus wrote every day. Nothing in the text fixes a rhythm. What it does fix is the audience, which is one man.",
+          "cites": [
+            "f1866de5-64d7-4bcd-b845-c6e7a6fd80ed",
+            "7ef2f3ab-aeb0-4079-a18a-1aff3cfa8b15",
+            "23cbf0da-d497-4cc5-815c-1d54b6de2823"
+          ]
+        },
+        {
+          "text": "The second-person address is the first clue to what the notes are for. Long's thou and thee are simply the English singular you. Look at the grammar of Book II. Its sentences are commands: \"Throw away thy books; no longer distract thyself\", \"Remember how long thou hast been putting off these things\", and in 2.6 the bitter, doubled \"Do wrong to thyself, do wrong to thyself, my soul\". No one records conclusions in this mood. A conclusion is stated in the indicative: such and such is the case. A command presupposes someone not yet complying. The address therefore divides the writer in two, the one who knows what reason requires and the one who has still to be brought to do it, and the notebook is where the first drills the second. For a Stoic these are not two parts of the soul, a rational master and an irrational beast. There is one ruling faculty (the hegemonikon), and \"The ruling principle is that which rouses and turns itself\". The second person is reason recalling itself to what it has already assented to. Sometimes both voices are audible: \"Hast thou reason? I have.\" In 5.1 a voice from under the bedclothes protests that staying there is pleasanter and is cross-examined until it yields. Even where Marcus writes I, the structure holds. In 2.1 the command is in the second person and the speech commanded is in the first: say to thyself, I shall meet them. The thou belongs to the trainer; the I is the script the trainee is given. That is why your assignment asks you to write you. Writing I, one reports. Writing you, one instructs.",
+          "cites": [
+            "4b544a66-2eae-4c9d-b164-9b7c1cab7faa",
+            "6d5a92c1-ffd5-4a01-a56f-fdf32cc24b74",
+            "8cd4af54-648a-4073-92eb-ea2c1c070ae2",
+            "cde9b9fa-9857-4047-944b-1a8e81462cdf",
+            "27866ea3-1bfa-4791-ad42-c84f60b988b1",
+            "95d52ab7-3a00-47ba-b1c3-38c6ee1d65b0",
+            "5ad3e2b0-c5b7-4dc7-96a9-31a5e36a460f"
+          ]
+        },
+        {
+          "text": "The second clue is the absence of system. The Meditations have no overall argument, no progression from premise to conclusion, no arrangement by topic. Book II passes from difficult people to the body, to providence, to procrastination, to death, to other people's minds, and to death again. Hadot's explanation is again the genre: this is what a practice log looks like, and a practice log is not a treatise. A carpenter does not write a theory of woodworking in his workshop notebook. He notes what the wood did today, what the chisel required, what he still cannot do well, and he returns to the same difficulty next week because it is still a difficulty. Marcus would have accepted the comparison, since he habitually thinks of philosophy as a craft: \"Love the art, poor as it may be, which thou hast learned, and be content with it\". This is the point John Sellars presses in The Art of Living: for the Stoics philosophy is an art, acquired like any art by principles and training together, and the Meditations show the second half of the apprenticeship. Two cautions keep the claim honest. Absence of system is not absence of argument: 2.11 contains a compact proof that death is neither good nor evil, and 4.4 is a chain of conditionals running from shared reason to a shared city. What is missing is architecture, not reasoning. And Hadot himself holds that beneath the disorder a constant pattern recurs, the three disciplines that are the subject of our next session.",
+          "cites": [
+            "35f907d5-8a70-4297-80dd-8364f3d15c34",
+            "9e2b4a99-9647-444d-944b-9ea57c0062bb",
+            "a9ba6689-2967-4999-9d27-326758baba3d"
+          ]
+        },
+        {
+          "text": "Where does Book I fit? It is ordered, retrospective and written in the first person, and many scholars think it was composed separately from the rest. Yet it too is an exercise, of gratitude and of holding exemplars before the mind. Nowhere in Book I is a virtue defined. Each is seen in a person: Apollonius allowed him \"to see clearly in a living example\" that one man can be both resolute and yielding. And the book ends in confession, not self-congratulation. The gods, he says, gave him every help, so that \"nothing hindered me from forthwith living according to nature, though I still fall short of it through my own fault\". The entry on Rusticus reads almost as a charter for the notebook that follows. It opens with a diagnosis, \"From Rusticus I received the impression that my character required improvement and discipline\", which is where philosophy as training has to begin. It lists what not to write: nothing speculative, no sermons, nothing done for display. And it names what to do instead: \"to read carefully, and not to be satisfied with a superficial understanding of a book\", and to study Epictetus. The Meditations obey this charter. They are not a treatise, they exhort no one but their author, and so far as we can tell they were shown to nobody.",
+          "cites": [
+            "72b1afa1-fffe-425f-909b-8c36db2d5091",
+            "b57e158f-fa00-4357-8e14-cea449d80828",
+            "7ef2f3ab-aeb0-4079-a18a-1aff3cfa8b15"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Why He Says It Again",
+      "paragraphs": [
+        {
+          "text": "Anyone who reads the Meditations straight through meets the same thoughts again and again, and the repetition is closer than paraphrase. In 2.11 Marcus asks, \"Now that which does not make a man worse, how can it make a man's life worse?\" Two books later, in 4.8, he writes: \"That which does not make a man worse than he was, also does not make his life worse\". In 2.15 he tells himself \"Remember that all is opinion.\" The great entry 4.3 closes on the words \"The universe is transformation: life is opinion.\" Entry 4.7 says it again as an order to take the opinion away, and 5.19 again: \"Things themselves touch not the soul, not in the least degree\". The instruction to stop guessing at what goes on in other people's minds appears in 2.8, in 2.13, at length in 3.4 and once more in 4.18. An editor preparing a book for readers would have cut most of this.",
+          "cites": [
+            "9e2b4a99-9647-444d-944b-9ea57c0062bb",
+            "c556a018-e952-4330-92d0-657094624a11",
+            "d6878630-e283-4d87-81fd-92d1555f6a69",
+            "81c52c23-cddc-4f67-8bf4-3cda1ab3760f",
+            "05070319-48e7-47a2-a7e8-4dc8b5add57a",
+            "c021d1a0-790b-49d3-834e-03991141260e",
+            "f0009e7b-0faa-4893-9d80-d2661dcdf4a9",
+            "c49dbafb-51ef-4861-a805-2f48c172163c",
+            "b0efdd67-18a4-4caa-8145-afa7df2801a2",
+            "1df4836e-6a37-4674-8e73-69f2e649c632"
+          ]
+        },
+        {
+          "text": "Marcus tells us himself why he does it, in three images. The first is dyeing. \"Such as are thy habitual thoughts, such also will be the character of thy mind; for the soul is dyed by the thoughts.\" Cloth does not take a fast colour from one immersion, and character on this view is the accumulated colour of what one has thought repeatedly; so he goes on at once to order a continuous series of such thoughts. The second image is musical. When circumstances have put you out of tune, he says in 6.11, come back quickly, \"for thou wilt have more mastery over the harmony by continually recurring to it\". The third is medical: \"As physicians have always their instruments and knives ready for cases which suddenly require their skill, so do thou have principles ready\". A scalpel is not news to the surgeon. What matters is that it is sharp and within reach when the case comes in. The test of a principle, on this picture, is not whether you once understood it but whether it is available at the moment it is needed. Hence the demand in 4.3: \"let thy principles be brief and fundamental\", short enough to be recalled in the time it takes an impression to arrive. Hence too 4.12, where a man is to have two rules in readiness. The same idea gives the Handbook of Epictetus its title: an encheiridion is a thing kept in the hand.",
+          "cites": [
+            "38b9dfcf-7cdf-430f-89c4-69ae7e08bdab",
+            "7d205edd-35da-4474-bbec-704b2fd31a3a",
+            "db916b0c-3c4b-4458-b500-cf32353d427e",
+            "81c52c23-cddc-4f67-8bf4-3cda1ab3760f",
+            "531d235b-1c60-49dd-bce4-34ab1e4e81f8"
+          ]
+        },
+        {
+          "text": "So the repetition is not carelessness. It is the repetition of an athlete, who knows that a skill not practised is a skill being lost, and Marcus uses the image himself when he describes the good man as \"a fighter in the noblest fight\". Knowledge without practice disappears; it does not sit in the mind like a coin in a drawer. Hadot puts the point by saying that the dogmas of the school must be formulated afresh, again and again, if they are to stay alive in the one who holds them, so that each entry is a new act of making a principle present and not a note of something already possessed. The characteristic verb of the notebook is remember: remember how long you have delayed, remember that all is opinion, \"Remember to retire into this little territory of thy own\", \"Remember too on every occasion which leads thee to vexation to apply this principle\". One reminds oneself only of what one is liable to forget at the moment it counts. The entries record what Marcus still needed to practise, not what he had mastered.",
+          "cites": [
+            "b0efdd67-18a4-4caa-8145-afa7df2801a2",
+            "8cd4af54-648a-4073-92eb-ea2c1c070ae2",
+            "d6878630-e283-4d87-81fd-92d1555f6a69",
+            "81c52c23-cddc-4f67-8bf4-3cda1ab3760f",
+            "542fc5ec-cf92-4bfd-b1f4-800a9518da5c"
+          ]
+        },
+        {
+          "text": "Underneath this lies an old philosophical problem, and seeing it makes the practice more than a regimen. Socrates held that virtue is knowledge and that no one does wrong willingly: the wrongdoer is mistaken about what is good. Marcus accepts this without reserve. The difficult people of 2.1 behave as they do \"by reason of their ignorance of what is good and evil\", and in 4.3 one of the brief principles is that men do wrong involuntarily. But then the question turns back on Marcus. He knows the doctrine. How can he still be angry, distracted, afraid? Either knowledge is not enough, as Aristotle suspected when he insisted on habituation, or Marcus does not yet know in the full sense. The Stoics take the second road. Knowledge, for them, is a grasp so firm that no pressure dislodges it, and what most of us have instead is weak assent, held in the study and surrendered in the street. In the study you agree that an insult is not a harm. In the senate house the impression that you have been harmed arrives with its own vividness, and you agree with that instead. The exercises exist to close the gap between those two assents. Marcus is candid that in his case the gap is open: \"Thou wilt soon die, and thou art not yet simple, nor free from perturbations\".",
+          "cites": [
+            "4b544a66-2eae-4c9d-b164-9b7c1cab7faa",
+            "81c52c23-cddc-4f67-8bf4-3cda1ab3760f",
+            "ee5225e2-84e3-4869-a70a-941c3d95ec90"
+          ]
+        },
+        {
+          "text": "Because this is training, failure is expected and provided for. \"Be not disgusted, nor discouraged, nor dissatisfied, if thou dost not succeed in doing everything according to right principles, but when thou hast failed, return back again\". Return is the basic movement of the whole work. He will be transformed within ten days, he tells himself in 4.16, \"if thou wilt return to thy principles and the worship of reason\". In 6.12 the court is a stepmother to whom he owes duty and philosophy the mother to whom he keeps going home: \"return to philosophy frequently and repose in her\". A log whose entries are so many returns will repeat itself by necessity, and it will not advance toward a conclusion, because the thing it records does not conclude. The unit of meaning in the Meditations is not the doctrine stated but the act of coming back to it.",
+          "cites": [
+            "d4861da6-c46d-43be-9dba-6b8b67017ff2",
+            "3222e030-8199-44d5-94cc-ad4b8706cee5",
+            "b7ab5b18-51f6-4f24-acca-b1e25de21947"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "The Exercises, and the Morning of 2.1",
+      "paragraphs": [
+        {
+          "text": "To see what Marcus is doing we need to know what ancient philosophy was for. Hadot's central claim, developed in Philosophy as a Way of Life and in The Inner Citadel, is that ancient philosophy was primarily a set of practices for transforming the self, not a body of doctrines to be believed. One went to a philosophical school to be trained, not merely to be informed, and the school's texts were instruments of that transformation and not objects of study for their own sake. Marcus's own definition bears him out. Book II ends with a catalogue of everything unstable in human life and then asks, \"What then is that which is able to conduct a man? One thing, and only one, philosophy.\" What follows is not a list of theses. Philosophy, he says, consists in keeping the daemon within (his name for a person's guiding reason) unharmed, superior to pain and pleasure, doing nothing without purpose or with hypocrisy, accepting what is allotted, and waiting for death with a cheerful mind. That describes a condition to be maintained, and a condition is maintained by doing things.",
+          "cites": [
+            "91d589f4-e634-4a3b-bb13-d76e1cd70273"
+          ]
+        },
+        {
+          "text": "Hadot calls those things spiritual exercises. The adjective does not mean religious; it means that the whole mind is engaged, imagination and feeling as well as intellect. He identifies a definite set: the morning review of the day ahead, the evening examination of the day past, the premeditation of adversity, the view from above, the contemplation of death, and the practice of attention (prosoche, continuous watchfulness over one's own judgments). These are not metaphors. They are concrete procedures, prescribed by teachers and carried out by pupils, and the Meditations are the record of Marcus carrying them out. Most can be found in the first few books. The morning exercise opens Book II and returns in 5.1: \"In the morning when thou risest unwillingly, let this thought be present\". The contemplation of death governs 2.11, \"Since it is possible that thou mayest depart from life this very moment, regulate every act and thought accordingly\", and 2.5, where each act is to be done as though it were the last. Attention is the burden of 2.8, where \"those who do not observe the movements of their own minds must of necessity be unhappy\", and it becomes a standing question in 5.11: \"About what am I now employing my own soul?\" The view from above appears in 4.3, where the whole earth is a point, and in 4.32, which surveys the busy, vanished world of Vespasian's time.",
+          "cites": [
+            "4b544a66-2eae-4c9d-b164-9b7c1cab7faa",
+            "5ad3e2b0-c5b7-4dc7-96a9-31a5e36a460f",
+            "9e2b4a99-9647-444d-944b-9ea57c0062bb",
+            "acf1cf26-0bdf-4813-b772-5f0c5b364d15",
+            "f0009e7b-0faa-4893-9d80-d2661dcdf4a9",
+            "57754188-f10e-4cf7-9b4e-6af979088b2d",
+            "81c52c23-cddc-4f67-8bf4-3cda1ab3760f",
+            "e2badb21-cafe-4782-b8a2-13854f3930c4"
+          ]
+        },
+        {
+          "text": "Two qualifications. The evening examination is best attested not in Marcus but in Seneca, who describes in his treatise on anger how he reviewed each day before sleep. The Meditations contain no nightly ledger of that kind, though 5.31 has its shape: \"How hast thou behaved hitherto to the gods, thy parents, brethren, children, teachers\". And the list is not closed. Marcus has techniques of his own, such as taking a thing apart until it loses its glamour: in 2.2 he resolves himself into flesh, breath and the ruling part. His criterion for all of them is use. Of one device, reviewing the long-lived who are dead anyway, he remarks in 4.50 that it is \"a vulgar, but still a useful help\". An exercise is kept because it works on the man who performs it.",
+          "cites": [
+            "86f2a08b-d504-46e0-b144-52ccffafb8d3",
+            "6d5a92c1-ffd5-4a01-a56f-fdf32cc24b74",
+            "50a92fab-7a43-4efb-9f4a-3a32fad1ae7c"
+          ]
+        },
+        {
+          "text": "Now read 2.1 as the performance of one of these exercises. Its first sentence is the premeditation of adversity, the practice of meeting difficulty in thought before it arrives in fact, so that when it comes it comes as something already faced. Seneca recommends rehearsing exile, illness and bereavement for the same reason: what has been expected strikes less hard. Marcus's object is characteristic. He does not rehearse shipwreck. He rehearses people: \"the busybody, the ungrateful, arrogant, deceitful, envious, unsocial\". For an emperor, adversity mostly arrived in the form of the persons admitted to his presence between morning and night. This is not cynicism and it is not complaint. It is the refusal to be surprised by what is certain. He states the principle in 5.17: \"To seek what is impossible is madness: and it is impossible that the bad should not do something of this kind.\" To expect that today, uniquely, everyone will behave well is the real error of judgment, and anger is partly the sound of that expectation breaking.",
+          "cites": [
+            "4b544a66-2eae-4c9d-b164-9b7c1cab7faa",
+            "1a1b993f-9b2b-4b6b-aefa-6be850a4179b"
+          ]
+        },
+        {
+          "text": "But the anticipation takes one sentence, and the entry has five more. It is sometimes said that in an exercise like this the content hardly matters and the act of performing it is everything. The text does not support that. What follows the prediction is a set of reasons, and they are what the exercise installs. First a diagnosis: \"All these things happen to them by reason of their ignorance of what is good and evil.\" This is the Socratic thesis again; the offender is a man making a mistake. Then a claim of kinship: the wrongdoer shares the same intelligence and the same portion of divinity as Marcus. Then a double conclusion: \"I can neither be injured by any of them, for no one can fix on me what is ugly, nor can I be angry with my kinsman, nor hate him.\" The first half protects and the second half obliges. The only injury that counts is to become ugly, that is, vicious, and no one else can do that to me. But the man I am thus safe from is my relative, so safety gives no licence to despise him. Then an image that makes cooperation a fact of anatomy: \"like feet, like hands, like eyelids, like the rows of the upper and lower teeth\". And last a sting: \"it is acting against one another to be vexed and to turn away\". Not only retaliation is ruled out. So is the cold withdrawal that most of us count as restraint.",
+          "cites": [
+            "4b544a66-2eae-4c9d-b164-9b7c1cab7faa"
+          ]
+        },
+        {
+          "text": "So the morning exercise does two things at once. It removes surprise, and it loads the reasons that will govern the response once the surprise is gone. Premeditation alone would produce a braced and armoured man, ready for the worst. Premeditation joined to these principles produces someone prepared to work alongside the people he has just described. Marcus is training his impressions before the day begins, and the exercise is the doctrine brought to bear on this particular morning.",
+          "cites": [
+            "4b544a66-2eae-4c9d-b164-9b7c1cab7faa"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "The Objection: Can Practice Be Separated from Theory?",
+      "paragraphs": [
+        {
+          "text": "The reading developed so far invites an objection, and it should be put as strongly as possible. If the Meditations are a practice log and not philosophy, if what matters is how Marcus trained and not what he believed, then the exercises begin to look like techniques whose content is beside the point: a man telling himself useful things until they stick. Marcus even seems to say so: \"Let these principles be enough for thee; let them always be fixed opinions.\" A critic can press two points. Repetition does not make a proposition true, and a mind dyed by habitual thoughts may simply be a mind well indoctrinated. And the contrast between doctrine and practice is foreign to the Stoics themselves, for whom virtue is a kind of knowledge.",
+          "cites": [
+            "196a26e2-a586-4e8e-8453-08f0322c6497",
+            "38b9dfcf-7cdf-430f-89c4-69ae7e08bdab"
+          ]
+        },
+        {
+          "text": "The answer is in the exercises themselves, which are made of arguments. Consider the retreat into oneself in 4.3. Marcus does not withdraw in order to empty his mind. He withdraws to consult it: \"Recall to thy mind this conclusion, that rational animals exist for one another\", and, if he is discontented with his lot, to \"remember the arguments by which it has been proved that the world is a kind of political community\". The principles are brief because they are abbreviations. Each stands for a demonstration already worked through, which is why 2.11 can still unpack one of them into a full proof when the fear of death requires it. What Marcus admired in his teacher Sextus was the power of discovering and ordering \"the principles necessary for life\" in a methodical way. So the accurate formula is not practice instead of theory but theory in its last stage, the stage of use. The exercises do not make the principles true; they make true principles operative. And since a Stoic counts as knowledge only what actually governs assent, drilling a principle is the completion of knowing it, not an addition from outside. Nor is the door closed to revision. One of the two rules Marcus keeps in readiness in 4.12 is to change his opinion whenever someone shows him he is wrong. A reader unpersuaded by the principles cannot be drilled into them and should not wish to be. That is why this course will keep returning to what Marcus believed and why: it is necessary, although it is not the goal.",
+          "cites": [
+            "81c52c23-cddc-4f67-8bf4-3cda1ab3760f",
+            "9e2b4a99-9647-444d-944b-9ea57c0062bb",
+            "881a85bb-57dc-44c9-89f3-df46196d9cb2",
+            "531d235b-1c60-49dd-bce4-34ab1e4e81f8"
+          ]
+        },
+        {
+          "text": "The same answer dissolves the surface contradictions that a systematic reader finds in the text. Take books. \"Throw away thy books; no longer distract thyself: it is not allowed\", says 2.2, and 2.3 repeats it: \"cast away the thirst after books\". Yet Book I thanks Rusticus for teaching him to read closely and for lending him Epictetus, and in 4.41 he is quoting from memory: \"Thou art a little soul bearing about a corpse, as Epictetus used to say\". The contradiction disappears once we ask what each entry is treating. What 2.3 condemns is a thirst, and the next entry names the disease: \"Remember how long thou hast been putting off these things\". For a bookish man, one more book is the most respectable way of not beginning. Entry 3.14 says so outright: he will never read the extracts he was saving for old age, so let him \"come to thy own aid, if thou carest at all for thyself, while it is in thy power\". And 2.7 prescribes the opposite medicine for the opposite condition. When outward business scatters you, \"Give thyself time to learn something new and good, and cease to be whirled around.\" These are prescriptions written for one patient at particular moments. Providence is a second case. Entry 2.3 asserts it flatly, yet 4.3 offers the alternative \"either there is providence or atoms\", and 6.10 works through both branches. In a treatise this would be vacillation. In an exercise it shows the practical conclusion standing on either hypothesis, so that a moment of doubt cannot become an excuse.",
+          "cites": [
+            "6d5a92c1-ffd5-4a01-a56f-fdf32cc24b74",
+            "196a26e2-a586-4e8e-8453-08f0322c6497",
+            "72b1afa1-fffe-425f-909b-8c36db2d5091",
+            "d54deb99-1cbe-45f8-a4b9-aaa8a9eeec7e",
+            "8cd4af54-648a-4073-92eb-ea2c1c070ae2",
+            "23cbf0da-d497-4cc5-815c-1d54b6de2823",
+            "2c06a4d1-9e20-452a-abbf-7eeb98520d92",
+            "81c52c23-cddc-4f67-8bf4-3cda1ab3760f",
+            "1ce2e914-d4b5-4eea-8b91-d3ca6c5c1fb9"
+          ]
+        },
+        {
+          "text": "A last form of the objection concerns style. If these are private drills, why are they so well written? Rusticus had taught him \"to abstain from rhetoric, and poetry, and fine writing\", and yet the notebook is full of made images. Hadot's reply is that the writing is part of the exercise. A principle repeated in the same flat words loses its hold on the mind; to strike again it must be struck freshly, and so Marcus keeps searching for the formulation that will persuade him this time. \"Be like the promontory against which the waves continually break\" is not there to please a reader. It is there because an image can be held in the mind in the middle of a bad afternoon when an argument cannot. The Meditations keep faith with Rusticus all the same: their rhetoric has an audience of one, and its only purpose is his assent.",
+          "cites": [
+            "72b1afa1-fffe-425f-909b-8c36db2d5091",
+            "542fc5ec-cf92-4bfd-b1f4-800a9518da5c"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "The Surgery: Studying Marcus and Following Him",
+      "paragraphs": [
+        {
+          "text": "Marcus tells us how he came to the teacher who shaped him most. Among his debts to Rusticus he records being made acquainted with \"the discourses of Epictetus, which he communicated to me out of his own collection\". Epictetus used to tell his students that a philosopher's school is a surgery, a doctor's consulting room, and not a lecture hall. People do not come to a doctor in health; they come with something wrong. They should therefore not expect to go away having enjoyed themselves, but having been treated, which is seldom comfortable. The image sets a standard of success. The question to ask on leaving is not what you now know but what has been done to you. Marcus absorbed the picture entire. His principles are the instruments and knives a physician keeps ready, and in 5.9 philosophy is a remedy applied to a sore place. Epictetus speaks as the doctor, and is severe. Marcus is doctor and patient at once, and adds a gentleness the teacher could not afford: \"do not return to philosophy as if she were a master, but act like those who have sore eyes and apply a bit of sponge and egg\". One goes back to the treatment for relief, not to be punished.",
+          "cites": [
+            "72b1afa1-fffe-425f-909b-8c36db2d5091",
+            "db916b0c-3c4b-4458-b500-cf32353d427e",
+            "d4861da6-c46d-43be-9dba-6b8b67017ff2"
+          ]
+        },
+        {
+          "text": "That is the standard of PHIL 702: you should leave each session having felt something change, not merely having acquired new information. The measure is transformation, not the accumulation of knowledge. It follows that this is not a course about Marcus Aurelius. It is a course that takes Marcus as a guide, and the difference is the difference between studying him and following him. To study Marcus is to accumulate knowledge about a Roman emperor: his reign, his teachers, his sources. To follow Marcus is to do what he did, to take the exercises he performed and perform them in your own circumstances, where the busybody and the ungrateful have other names. The first can be done from the spectator's seat. The second cannot. Marcus drew the same line. What he prized in Apollonius was a man who regarded \"his experience and his skill in expounding philosophical principles as the smallest of his merits\".",
+          "cites": [
+            "b57e158f-fa00-4357-8e14-cea449d80828",
+            "4b544a66-2eae-4c9d-b164-9b7c1cab7faa"
+          ]
+        },
+        {
+          "text": "For this reason each session will identify one practice that Marcus is performing in the passages under study and ask you to perform the same practice before the next session. This is not supplementary material. It is the course. The lesson supplies the theory. The assignment supplies the work, and only the work produces change. Without it you have read about Marcus. With it you have begun to train alongside him, and you will read him differently, because someone who has tried to keep a principle ready through an ordinary day knows from the inside why the notebook repeats itself.",
+          "cites": [
+            "db916b0c-3c4b-4458-b500-cf32353d427e"
+          ]
+        },
+        {
+          "text": "The first assignment is the morning exercise. Reread Meditations 2.1, then write your own version: a short paragraph, addressed to yourself, anticipating the specific difficulties of your coming day. The close reading suggests how. Be particular. Marcus lists types because he is writing for a day he knows; you should name the meeting, the person, the temptation. Write you and not I, so that the voice on the page is the trainer's. And do not philosophize: drill. That does not mean leaving the reasons out, since reasons are what 2.1 mostly consists of. It means what Rusticus meant by no speculative writing and no little sermons. Do not argue for your principles, decorate them or explore them. State the difficulty, state in a line the principle you already hold that bears on it, brief and fundamental in the manner of 4.3, and state the response you require of yourself, as Marcus ends by forbidding himself to be vexed or to turn away. Then go through the day and notice whether the words were at hand when they were needed. Marcus's claim for the practice is sober: the mind can turn what blocks it into material, so that \"that which is a hindrance is made a furtherance to an act\". The difficult person you named in the morning is the exercise. And if the day goes badly, the instruction in 5.9 is already written: when you have failed, return. This paragraph is the first entry in your own practice log.",
+          "cites": [
+            "4b544a66-2eae-4c9d-b164-9b7c1cab7faa",
+            "72b1afa1-fffe-425f-909b-8c36db2d5091",
+            "81c52c23-cddc-4f67-8bf4-3cda1ab3760f",
+            "011da514-7261-48db-9164-bfd0931318fb",
+            "d4861da6-c46d-43be-9dba-6b8b67017ff2"
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "4b544a66-2eae-4c9d-b164-9b7c1cab7faa",
+      "author": "Marcus Aurelius",
+      "work": "Meditations",
+      "locator": "2.1",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "7ef2f3ab-aeb0-4079-a18a-1aff3cfa8b15",
+      "author": "Marcus Aurelius",
+      "work": "Meditations",
+      "locator": "1.17",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "91d589f4-e634-4a3b-bb13-d76e1cd70273",
+      "author": "Marcus Aurelius",
+      "work": "Meditations",
+      "locator": "2.17",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "72b1afa1-fffe-425f-909b-8c36db2d5091",
+      "author": "Marcus Aurelius",
+      "work": "Meditations",
+      "locator": "1.7",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "6d5a92c1-ffd5-4a01-a56f-fdf32cc24b74",
+      "author": "Marcus Aurelius",
+      "work": "Meditations",
+      "locator": "2.2",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "196a26e2-a586-4e8e-8453-08f0322c6497",
+      "author": "Marcus Aurelius",
+      "work": "Meditations",
+      "locator": "2.3",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "8cd4af54-648a-4073-92eb-ea2c1c070ae2",
+      "author": "Marcus Aurelius",
+      "work": "Meditations",
+      "locator": "2.4",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "f1866de5-64d7-4bcd-b845-c6e7a6fd80ed",
+      "author": "Marcus Aurelius",
+      "work": "Meditations",
+      "locator": "1.16",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "23cbf0da-d497-4cc5-815c-1d54b6de2823",
+      "author": "Marcus Aurelius",
+      "work": "Meditations",
+      "locator": "3.14",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "cde9b9fa-9857-4047-944b-1a8e81462cdf",
+      "author": "Marcus Aurelius",
+      "work": "Meditations",
+      "locator": "2.6",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "27866ea3-1bfa-4791-ad42-c84f60b988b1",
+      "author": "Marcus Aurelius",
+      "work": "Meditations",
+      "locator": "6.8",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "95d52ab7-3a00-47ba-b1c3-38c6ee1d65b0",
+      "author": "Marcus Aurelius",
+      "work": "Meditations",
+      "locator": "4.13",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "5ad3e2b0-c5b7-4dc7-96a9-31a5e36a460f",
+      "author": "Marcus Aurelius",
+      "work": "Meditations",
+      "locator": "5.1",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "35f907d5-8a70-4297-80dd-8364f3d15c34",
+      "author": "Marcus Aurelius",
+      "work": "Meditations",
+      "locator": "4.31",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "9e2b4a99-9647-444d-944b-9ea57c0062bb",
+      "author": "Marcus Aurelius",
+      "work": "Meditations",
+      "locator": "2.11",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "a9ba6689-2967-4999-9d27-326758baba3d",
+      "author": "Marcus Aurelius",
+      "work": "Meditations",
+      "locator": "4.4",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "b57e158f-fa00-4357-8e14-cea449d80828",
+      "author": "Marcus Aurelius",
+      "work": "Meditations",
+      "locator": "1.8",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "c556a018-e952-4330-92d0-657094624a11",
+      "author": "Marcus Aurelius",
+      "work": "Meditations",
+      "locator": "4.8",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "d6878630-e283-4d87-81fd-92d1555f6a69",
+      "author": "Marcus Aurelius",
+      "work": "Meditations",
+      "locator": "2.15",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "81c52c23-cddc-4f67-8bf4-3cda1ab3760f",
+      "author": "Marcus Aurelius",
+      "work": "Meditations",
+      "locator": "4.3",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "05070319-48e7-47a2-a7e8-4dc8b5add57a",
+      "author": "Marcus Aurelius",
+      "work": "Meditations",
+      "locator": "4.7",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "c021d1a0-790b-49d3-834e-03991141260e",
+      "author": "Marcus Aurelius",
+      "work": "Meditations",
+      "locator": "5.19",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "f0009e7b-0faa-4893-9d80-d2661dcdf4a9",
+      "author": "Marcus Aurelius",
+      "work": "Meditations",
+      "locator": "2.8",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "c49dbafb-51ef-4861-a805-2f48c172163c",
+      "author": "Marcus Aurelius",
+      "work": "Meditations",
+      "locator": "2.13",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "b0efdd67-18a4-4caa-8145-afa7df2801a2",
+      "author": "Marcus Aurelius",
+      "work": "Meditations",
+      "locator": "3.4",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "1df4836e-6a37-4674-8e73-69f2e649c632",
+      "author": "Marcus Aurelius",
+      "work": "Meditations",
+      "locator": "4.18",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "38b9dfcf-7cdf-430f-89c4-69ae7e08bdab",
+      "author": "Marcus Aurelius",
+      "work": "Meditations",
+      "locator": "5.16",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "7d205edd-35da-4474-bbec-704b2fd31a3a",
+      "author": "Marcus Aurelius",
+      "work": "Meditations",
+      "locator": "6.11",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "db916b0c-3c4b-4458-b500-cf32353d427e",
+      "author": "Marcus Aurelius",
+      "work": "Meditations",
+      "locator": "3.13",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "531d235b-1c60-49dd-bce4-34ab1e4e81f8",
+      "author": "Marcus Aurelius",
+      "work": "Meditations",
+      "locator": "4.12",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "542fc5ec-cf92-4bfd-b1f4-800a9518da5c",
+      "author": "Marcus Aurelius",
+      "work": "Meditations",
+      "locator": "4.49",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "ee5225e2-84e3-4869-a70a-941c3d95ec90",
+      "author": "Marcus Aurelius",
+      "work": "Meditations",
+      "locator": "4.37",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "d4861da6-c46d-43be-9dba-6b8b67017ff2",
+      "author": "Marcus Aurelius",
+      "work": "Meditations",
+      "locator": "5.9",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "3222e030-8199-44d5-94cc-ad4b8706cee5",
+      "author": "Marcus Aurelius",
+      "work": "Meditations",
+      "locator": "4.16",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "b7ab5b18-51f6-4f24-acca-b1e25de21947",
+      "author": "Marcus Aurelius",
+      "work": "Meditations",
+      "locator": "6.12",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "acf1cf26-0bdf-4813-b772-5f0c5b364d15",
+      "author": "Marcus Aurelius",
+      "work": "Meditations",
+      "locator": "2.5",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "57754188-f10e-4cf7-9b4e-6af979088b2d",
+      "author": "Marcus Aurelius",
+      "work": "Meditations",
+      "locator": "5.11",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "e2badb21-cafe-4782-b8a2-13854f3930c4",
+      "author": "Marcus Aurelius",
+      "work": "Meditations",
+      "locator": "4.32",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "86f2a08b-d504-46e0-b144-52ccffafb8d3",
+      "author": "Marcus Aurelius",
+      "work": "Meditations",
+      "locator": "5.31",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "50a92fab-7a43-4efb-9f4a-3a32fad1ae7c",
+      "author": "Marcus Aurelius",
+      "work": "Meditations",
+      "locator": "4.50",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "1a1b993f-9b2b-4b6b-aefa-6be850a4179b",
+      "author": "Marcus Aurelius",
+      "work": "Meditations",
+      "locator": "5.17",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "881a85bb-57dc-44c9-89f3-df46196d9cb2",
+      "author": "Marcus Aurelius",
+      "work": "Meditations",
+      "locator": "1.9",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "d54deb99-1cbe-45f8-a4b9-aaa8a9eeec7e",
+      "author": "Marcus Aurelius",
+      "work": "Meditations",
+      "locator": "4.41",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "2c06a4d1-9e20-452a-abbf-7eeb98520d92",
+      "author": "Marcus Aurelius",
+      "work": "Meditations",
+      "locator": "2.7",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "1ce2e914-d4b5-4eea-8b91-d3ca6c5c1fb9",
+      "author": "Marcus Aurelius",
+      "work": "Meditations",
+      "locator": "6.10",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "011da514-7261-48db-9164-bfd0931318fb",
+      "author": "Marcus Aurelius",
+      "work": "Meditations",
+      "locator": "5.20",
+      "translator": "George Long",
+      "text_type": "primary"
+    }
+  ],
+  "passages": {
+    "4b544a66-2eae-4c9d-b164-9b7c1cab7faa": "Begin the morning by saying to thyself, I shall meet with the busybody, the ungrateful, arrogant, deceitful, envious, unsocial. All these things happen to them by reason of their ignorance of what is good and evil. But I who have seen the nature of the good that it is beautiful, and of the bad that it is ugly, and the nature of him who does wrong, that it is akin to me; not [only] of the same blood or seed, but that it participates in [the same] intelligence and [the same] portion of the divinity, I can neither be injured by any of them, for no one can fix on me what is ugly, nor can I be angry with my kinsman, nor hate him. For we are made for co-operation, like feet, like hands, like eyelids, like the rows of the upper and lower teeth. To act against one another, then, is contrary to nature; and it is acting against one another to be vexed and to turn away.",
+    "7ef2f3ab-aeb0-4079-a18a-1aff3cfa8b15": "To the gods I am indebted for having good grandfathers, good parents, a good sister, good teachers, good associates, good kinsmen and friends, nearly everything good. Further, I owe it to the gods that I was not hurried into any offence against any of them, though I had a disposition which, if opportunity had offered, might have led me to do something of this kind; but, through their favor, there never was such a concurrence of circumstances as put me to the trial. Further, I am thankful to the gods that I was not longer brought up with my grandfather's concubine, and that I preserved the flower of my youth, and that I did not make proof of my virility before the proper season, but even deferred the time; that I was subjected to a ruler and father who was able to take away all pride from me, and to bring me to the knowledge that it is possible for a man to live in a palace without wanting either guards or embroidered dresses, or torches and statues, and such-like show; but that it is in such a man's power to bring himself very near to the fashion of a private person, without being for this reason either meaner in thought, or more remiss in action, with respect to the things which must be done for the public interest in a manner that befits a ruler. I thank the gods for giving me such a brother, who was able by his moral character to rouse me to vigilance over myself, and who at the same time pleased me by his respect and affection; that my children have not been stupid nor deformed in body; that I did not make more proficiency in rhetoric, poetry, and the other studies, in which I should perhaps have been completely engaged, if I had seen that I was making progress in them; that I made haste to place those who brought me up in the station of honor, which they seemed to desire, without putting them off with hope of my doing it some other time after, because they were then still young; that I knew Apollonius, Rusticus, Maximus; that I received clear and frequent impressions about living according to nature, and what kind of a life that is, so that, so far as depended on the gods, and their gifts, and help, and inspirations, nothing hindered me from forthwith living according to nature, though I still fall short of it through my own fault, and through not observing the admonitions of the gods, and, I may almost say, their direct instructions; that my body has held out so long in such a kind of life; that I never touched either Benedicta or Theodotus, and that, after having fallen into amatory passions, I was cured, and, though I was often out of humor with Rusticus, I never did anything of which I had occasion to repent; that, though it was my mother's fate to die young, she spent the last years of her life with me; that, whenever I wished to help any man in his need, or on any other occasion, I was never told that I had not the means of doing it; and that to myself the same necessity never happened, to receive anything from another; that I have such a wife, so obedient, and so affectionate, and so simple; that I had abundance of good masters for my children; and that remedies have been shown to me by dreams, both others, and against bloodspitting and giddiness...; and that, when I had an inclination to philosophy, I did not fall into the hands of any sophist, and that I did not waste my time on writers [of histories], or in the resolution of syllogisms, or occupy myself about the investigation of appearances in the heavens; for all these things require the help of the gods and fortune. Among the Quadi at the Granua.",
+    "91d589f4-e634-4a3b-bb13-d76e1cd70273": "Of human life the time is a point, and the substance is in a flux, and the perception dull, and the composition of the whole body subject to putrefaction, and the soul a whirl, and fortune hard to divine, and fame a thing devoid of judgment. And, to say all in a word, everything which belongs to the body is a stream, and what belongs to the soul is a dream and vapor, and life is a warfare and a stranger's sojourn, and after fame is oblivion. What then is that which is able to conduct a man? One thing, and only one, philosophy. But this consists in keeping the daemon within a man free from violence and unharmed, superior to pains and pleasures, doing nothing without a purpose, nor yet falsely and with hypocrisy, not feeling the need of another man's doing or not doing anything; and besides, accepting all that happens, and all that is allotted, as coming from thence, wherever it is, from whence he himself came; and, finally, waiting for death with a cheerful mind, as being nothing else than a dissolution of the elements of which every living being is compounded. But if there is no harm to the elements themselves in each continually changing into another, why should a man have any apprehension about the change and dissolution of all the elements? For it is according to nature, and nothing is evil which is according to nature. This in Carnuntum.",
+    "72b1afa1-fffe-425f-909b-8c36db2d5091": "From Rusticus I received the impression that my character required improvement and discipline; and from him I learned not to be led astray to sophistic emulation, nor to writing on speculative matters, nor to delivering little hortatory orations, nor to showing myself off as a man who practises much discipline, or does benevolent acts in order to make a display; and to abstain from rhetoric, and poetry, and fine writing; and not to walk about in the house in my outdoor dress, nor to do other things of the kind; and to write my letters with simplicity, like the letter which Rusticus wrote from Sinuessa to my mother; and with respect to those who have offended me by words, or done me wrong, to be easily disposed to be pacified and reconciled, as soon as they have shown a readiness to be reconciled; and to read carefully, and not to be satisfied with a superficial understanding of a book; nor hastily to give my assent to those who talk overmuch; and I am indebted to him for being acquainted with the discourses of Epictetus, which he communicated to me out of his own collection.",
+    "6d5a92c1-ffd5-4a01-a56f-fdf32cc24b74": "Whatever this is that I am, it is a little flesh and breath, and the ruling part. Throw away thy books; no longer distract thyself: it is not allowed; but as if thou wast now dying, despise the flesh; it is blood and bones and network, a contexture of nerves, veins, and arteries. See the breath also, what kind of a thing it is; air, and not always the same, but every moment sent out and again sucked in. The third, then, is the ruling part; consider thus: Thou art an old man; no longer let this be a slave, no longer be pulled by the strings like a puppet to unsocial movements, no longer be either dissatisfied with thy present lot, or shrink from the future.",
+    "196a26e2-a586-4e8e-8453-08f0322c6497": "All that is from the gods is full of providence. That which is from fortune is not separated from nature or without an interweaving and involution with the things which are ordered by providence. From thence all things flow; and there is besides necessity, and that which is for the advantage of the whole universe, of which thou art a part. But that is good for every part of nature which the nature of the whole brings, and what serves to maintain this nature. Now the universe is preserved, as by the changes of the elements so by the changes of things compounded of the elements. Let these principles be enough for thee; let them always be fixed opinions. But cast away the thirst after books, that thou mayest not die murmuring, but cheerfully, truly, and from thy heart thankful to the gods.",
+    "8cd4af54-648a-4073-92eb-ea2c1c070ae2": "Remember how long thou hast been putting off these things, and how often thou hast received an opportunity from the gods, and yet dost not use it. Thou must now at last perceive of what universe thou art a part, and of what administrator of the universe thy existence is an efflux, and that a limit of time is fixed for thee, which if thou dost not use for clearing away the clouds from thy mind, it will go and thou wilt go, and it will never return.",
+    "f1866de5-64d7-4bcd-b845-c6e7a6fd80ed": "In my father I observed mildness of temper, and unchangeable resolution in the things which he had determined after due deliberation; and no vain-glory in those things which men call honors; and a love of labor and perseverance; and a readiness to listen to those who had anything to propose for the common weal; and undeviating firmness in giving to every man according to his deserts; and a knowledge derived from experience of the occasions for vigorous action and for remission. And I observed that he had overcome all passion for boys; and he considered himself no more than any other citizen; and he released his friends from all obligation to sup with him or to attend him of necessity when he went abroad, and those who had failed to accompany him, by reason of any urgent circumstances, always found him the same. I observed too his habit of careful inquiry in all matters of deliberation, and his persistency, and that he never stopped his investigation through being satisfied with appearances which first present themselves; and that his disposition was to keep his friends, and not to be soon tired of them, nor yet to be extravagant in his affection; and to be satisfied on all occasions, and cheerful; and to foresee things a long way off, and to provide for the smallest without display; and to check immediately popular applause and all flattery; and to be ever watchful over the things which were necessary for the administration of the empire, and to be a good manager of the expenditure, and patiently to endure the blame which he got for such conduct; and he was neither superstitious with respect to the gods, nor did he court men by gifts or by trying to please them, or by flattering the populace; but he showed sobriety in all things, and firmness, and never any mean thoughts or action, nor love of novelty. And the things which conduce in any way to the commodity of life, and of which fortune gives an abundant supply, he used without arrogance and without excusing himself; so that when he had them, he enjoyed them without affectation, and when he had them not, he did not want them. No one could ever say of him that he was either a sophist or a [home-bred] flippant slave or a pedant; but every one acknowledged him to be a man ripe, perfect, above flattery, able to manage his own and other men's affairs. Besides this, he honored those who were true philosophers, and he did not reproach those who pretended to be philosophers, nor yet was he easily led by them. He was also easy in conversation, and he made himself agreeable without any offensive affectation. He took a reasonable care of his body's health, not as one who was greatly attached to life, nor out of regard to personal appearance, nor yet in a careless way, but so that through his own attention he very seldom stood in need of the physician's art or of medicine or external applications. He was most ready to give without envy to those who possessed any particular faculty, such as that of eloquence or knowledge of the law or of morals, or of anything else; and he gave them his help, that each might enjoy reputation according to his deserts; and he always acted conformably to the institutions of his country, without showing any affectation of doing so. Further, he was not fond of change nor unsteady, but he loved to stay in the same places, and to employ himself about the same things; and after his paroxysms of headache he came immediately fresh and vigorous to his usual occupations. His secrets were not many, but very few and very rare, and these only about public matters; and he showed prudence and economy in the exhibition of the public spectacles and the construction of public buildings, his donations to the people, and in such things, for he was a man who looked to what ought to be done, not to the reputation which is got by a man's acts. He did not take the bath at unseasonable hours; he was not fond of building houses, nor curious about what he ate, nor about the texture and color of his clothes, nor about the beauty of his slaves. His dress came from Lorium, his villa on the coast, and from Lanuvium generally. We know how he behaved to the toll-collector at Tusculum who asked his pardon; and such was all his behavior. There was in him nothing harsh, nor implacable, nor violent, nor, as one may say, anything carried to the sweating point; but he examined all things severally, as if he had abundance of time, and without confusion, in an orderly way, vigorously and consistently. And that might be applied to him which is recorded of Socrates, that he was able both to abstain from, and to enjoy, those things which many are too weak to abstain from, and cannot enjoy without excess. But to be strong enough both to bear the one and to be sober in the other is the mark of a man who has a perfect and invincible soul, such as he showed in the illness of Maximus.",
+    "23cbf0da-d497-4cc5-815c-1d54b6de2823": "No longer wander at hazard; for neither wilt thou read thy own memoirs, nor the acts of the ancient Romans and Hellenes, and the selections from books which thou wast reserving for thy old age. Hasten then to the end which thou hast before thee, and, throwing away idle hopes, come to thy own aid, if thou carest at all for thyself, while it is in thy power.",
+    "cde9b9fa-9857-4047-944b-1a8e81462cdf": "Do wrong to thyself, do wrong to thyself, my soul; but thou wilt no longer have the opportunity of honoring thyself. Every man's life is sufficient.+ But thine is nearly finished, though thy soul reverences not itself, but places thy felicity in the souls of others.",
+    "27866ea3-1bfa-4791-ad42-c84f60b988b1": "The ruling principle is that which rouses and turns itself, and while it makes itself such as it is and such as it wills to be, it also makes everything which happens appear to itself to be such as it wills.",
+    "95d52ab7-3a00-47ba-b1c3-38c6ee1d65b0": "Hast thou reason? I have.--Why then dost not thou use it? For if this does its own work, what else dost thou wish?",
+    "5ad3e2b0-c5b7-4dc7-96a9-31a5e36a460f": "In the morning when thou risest unwillingly, let this thought be present,--I am rising to the work of a human being. Why then am I dissatisfied if I am going to do the things for which I exist and for which I was brought into the world? Or have I been made for this, to lie in the bed-clothes and keep myself warm?--But this is more pleasant.--Dost thou exist then to take thy pleasure, and not at all for action or exertion? Dost thou not see the little plants, the little birds, the ants, the spiders, the bees working together to put in order their several parts of the universe? And art thou unwilling to do the work of a human being, and dost thou not make haste to do that which, is according to thy nature? But it is necessary to take rest also.--It is necessary. However, Nature has fixed bounds to this too: she has fixed bounds to eating and drinking, and yet thou goest beyond these bounds, beyond what is sufficient; yet in thy acts it is not so, but thou stoppest short of what thou canst do. So thou lovest not thyself, for if thou didst, thou wouldst love thy nature and her will. But those who love their several arts exhaust themselves in working at them unwashed and without food; but thou valuest thy own nature less than the turner values the turning art, or the dancer the dancing art, or the lover of money values his money, or the vain-glorious man his little glory. And such men, when they have a violent affection to a thing, choose neither to eat nor to sleep rather than to perfect the things which they care for. But are the acts which concern society more vile in thy eyes and less worthy of thy labor?",
+    "35f907d5-8a70-4297-80dd-8364f3d15c34": "Love the art, poor as it may be, which thou hast learned, and be content with it; and pass through the rest of life like one who has intrusted to the gods with his whole soul all that he has, making thyself neither the tyrant nor the slave of any man.",
+    "9e2b4a99-9647-444d-944b-9ea57c0062bb": "Since it is possible that thou mayest depart from life this very moment, regulate every act and thought accordingly. But to go away from among men, if there are gods, is not a thing to be afraid of, for the gods will not involve thee in evil; but if indeed they do not exist, or if they have no concern about human affairs, what is it to me to live in a universe devoid of gods or devoid of providence? But in truth they do exist, and they do care for human things, and they have put all the means in man's power to enable him not to fall into real evils. And as to the rest, if there was anything evil, they would have provided for this also, that it should be altogether in a man's power not to fall into it. Now that which does not make a man worse, how can it make a man's life worse? But neither through ignorance, nor--having the knowledge but not the power to guard against or correct these things, is it possible that the nature of the universe has overlooked them; nor is it possible that it has made so great a mistake, either through want of power or want of skill, that good and evil should happen indiscriminately to the good and the bad. But death certainly, and life, honor and dishonor, pain and pleasure,--all these things equally happen to good men and bad, being things which make us neither better nor worse. Therefore they are neither good nor evil.",
+    "a9ba6689-2967-4999-9d27-326758baba3d": "If our intellectual part is common, the reason also, in respect of which we are rational beings, is common: if this is so, common also is the reason which commands us what to do, and what not to do; if this is so, there is a common law also; if this is so, we are fellow-citizens; if this is so, we are members of some political community; if this is so, the world is in a manner a state. For of what other common political community will any one say that the whole human race are members? And from thence, from this common political community, comes also our very intellectual faculty and reasoning faculty and our capacity for law; or whence do they come? For as my earthly part is a portion given to me from certain earth, and that which is watery from another element, and that which is hot and fiery from some peculiar source (for nothing comes out of that which is nothing, as nothing also returns to non-existence), so also the intellectual part comes from some source.",
+    "b57e158f-fa00-4357-8e14-cea449d80828": "From Apollonius I learned freedom of will and undeviating steadiness of purpose; and to look to nothing else, not even for a moment, except to reason; and to be always the same, in sharp pains, on the occasion of the loss of a child, and in long illness; and to see clearly in a living example that the same man can be both most resolute and yielding, and not peevish in giving his instruction; and to have had before my eyes a man who clearly considered his experience and his skill in expounding philosophical principles as the smallest of his merits; and from him I learned how to receive from friends what are esteemed favors, without being either humbled by them or letting them pass unnoticed.",
+    "c556a018-e952-4330-92d0-657094624a11": "That which does not make a man worse than he was, also does not make his life worse, nor does it harm him either from without or from within.",
+    "d6878630-e283-4d87-81fd-92d1555f6a69": "Remember that all is opinion. For what was said by the Cynic Monimus is manifest: and manifest too is the use of what was said, if a man receives what may be got out of it as far as it is true.",
+    "81c52c23-cddc-4f67-8bf4-3cda1ab3760f": "Men seek retreats for themselves, houses in the country, sea-shores, and mountains; and thou too art wont to desire such things very much. But this is altogether a mark of the most common sort of men, for it is in thy power whenever thou shalt choose to retire into thyself. For nowhere either with more quiet or more freedom from trouble does a man retire than into his own soul, particularly when he has within him such thoughts that by looking into them he is immediately in perfect tranquillity; and I affirm that tranquillity is nothing else than the good ordering of the mind. Constantly then give to thyself this retreat, and renew thyself; and let thy principles be brief and fundamental, which, as soon as thou shalt recur to them, will be sufficient to cleanse the soul completely, and to send thee back free from all discontent with the things to which thou returnest. For with what art thou discontented? With the badness of men? Recall to thy mind this conclusion, that rational animals exist for one another, and that to endure is a part of justice, and that men do wrong involuntarily; and consider how many already, after mutual enmity, suspicion, hatred, and fighting, have been stretched dead, reduced to ashes; and be quiet at last.--But perhaps thou art dissatisfied with that which is assigned to thee out of the universe.--Recall to thy recollection this alternative; either there is providence or atoms [fortuitous concurrence of things]; or remember the arguments by which it has been proved that the world is a kind of political community [and be quiet at last].--But perhaps corporeal things will still fasten upon thee.--Consider then further that the mind mingles not with the breath, whether moving gently or violently, when it has once drawn itself apart and discovered its own power, and think also of all that thou hast heard and assented to about pain and pleasure [and be quiet at last].--But perhaps the desire of the thing called fame will torment thee.--See how soon everything is forgotten, and look at the chaos of infinite time on each side of [the present], and the emptiness of applause, and the changeableness and want of judgment in those who pretend to give praise, and the narrowness of the space within which it is circumscribed [and be quiet at last]. For the whole earth is a point, and how small a nook in it is this thy dwelling, and how few are there in it, and what kind of people are they who will praise thee. This then remains: Remember to retire into this little territory of thy own, and above all do not distract or strain thyself, but be free, and look at things as a man, as a human being, as a citizen, as a mortal. But among the things readiest to thy hand to which thou shalt turn, let there be these, which are two. One is that things do not touch the soul, for they are external and remain immovable; but our perturbations come only from the opinion which is within. The other is that all these things, which thou seest, change immediately and will no longer be; and constantly bear in mind how many of these changes thou hast already witnessed. The universe is transformation: life is opinion.",
+    "05070319-48e7-47a2-a7e8-4dc8b5add57a": "Take away thy opinion, and then there is taken away the complaint, \"I have been harmed.\" Take away the complaint, \"I have been harmed,\" and the harm is taken away.",
+    "c021d1a0-790b-49d3-834e-03991141260e": "Things themselves touch not the soul, not in the least degree; nor have they admission to the soul, nor can they turn or move the soul: but the soul turns and moves itself alone, and whatever judgments it may think proper to make, such it makes for itself the things which present themselves to it.",
+    "f0009e7b-0faa-4893-9d80-d2661dcdf4a9": "Through not observing what is in the mind of another a man has seldom been seen to be unhappy; but those who do not observe the movements of their own minds must of necessity be unhappy.",
+    "c49dbafb-51ef-4861-a805-2f48c172163c": "Nothing is more wretched than a man who traverses everything in a round, and pries into the things beneath the earth, as the poet says, and seeks by conjecture what is in the minds of his neighbors, without perceiving that it is sufficient to attend to the daemon within him, and to reverence it sincerely. And reverence of the daemon consists in keeping it pure from passion and thoughtlessness, and dissatisfaction with what comes from gods and men. For the things from the gods merit veneration for their excellence; and the things from men should be dear to us by reason of kinship; and sometimes even, in a manner, they move our pity by reason of men's ignorance of good and bad; this defect being not less than that which deprives us of the power of distinguishing things that are white and black.",
+    "b0efdd67-18a4-4caa-8145-afa7df2801a2": "Do not waste the remainder of thy life in thoughts about others, when thou dost not refer thy thoughts to some object of common utility. For thou losest the opportunity of doing something else when thou hast such thoughts as these,--What is such a person doing, and why, and what is he saying, and what is he thinking of, and what is he contriving, and whatever else of the kind makes us wander away from the observation of our own ruling power. We ought then to check in the series of our thoughts everything that is without a purpose and useless, but most of all the over-curious feeling and the malignant; and a man should use himself to think of those things only about which if one should suddenly ask, What hast thou now in thy thoughts? with perfect openness thou mightest immediately answer, This or That; so that from thy words it should be plain that everything in thee is simple and benevolent, and such as befits a social animal, and one that cares not for thoughts about pleasure or sensual enjoyments at all, nor has any rivalry or envy and suspicion, or anything else for which thou wouldst blush if thou shouldst say that thou hadst it in thy mind. For the man who is such, and no longer delays being among the number of the best, is like a priest and minister of the gods, using too the [deity] which is planted within him, which makes the man uncontaminated by pleasure, unharmed by any pain, untouched by any insult, feeling no wrong, a fighter in the noblest fight, one who cannot be overpowered by any passion, dyed deep with justice, accepting with all his soul everything which happens and is assigned to him as his portion; and not often, nor yet without great necessity and for the general interest, imagining what another says, or does, or thinks. For it is only what belongs to himself that he makes the matter for his activity; and he constantly thinks of that which is allotted to himself out of the sum total of things, and he makes his own acts fair, and he is persuaded that his own portion is good. For the lot which is assigned to each man is carried along with him and carries him along with it.+ And he remembers also that every rational animal is his kinsman, and that to care for all men is according to man's nature; and a man should hold on to the opinion not of all, but of those only who confessedly live according to nature. But as to those who live not so, he always bears in mind what kind of men they are both at home and from home, both by night and by day, and what they are, and with what men they live an impure life. Accordingly, he does not value at all the praise which comes from such men, since they are not even satisfied with themselves.",
+    "1df4836e-6a37-4674-8e73-69f2e649c632": "How much trouble he avoids who does not look to see what his neighbor says or does or thinks, but only to what he does himself, that it may be just and pure; or, as Agathon+ says, look not round at the depraved morals of others, but run straight along the line without deviating from it.",
+    "38b9dfcf-7cdf-430f-89c4-69ae7e08bdab": "Such as are thy habitual thoughts, such also will be the character of thy mind; for the soul is dyed by the thoughts. Dye it then with a continuous series of such thoughts as these: for instance, that where a man can live, there he can also live well. But he must live in a palace; well then, he can also live well in a palace. And again, consider that for whatever purpose each thing has been constituted, for this it has been constituted, and towards this it is carried; and its end is in that towards which it is carried; and where the end is, there also is the advantage and the good of each thing. Now the good for the reasonable animal is society; for that we are made for society has been shown above. Is it not plain that the inferior exists for the sake of the superior? But the things which have life are superior to those which have not life, and of those which have life the superior are those which have reason.",
+    "7d205edd-35da-4474-bbec-704b2fd31a3a": "When thou hast been compelled by circumstances to be disturbed in a manner, quickly return to thyself, and do not continue out of tune longer than the compulsion lasts; for thou wilt have more mastery over the harmony by continually recurring to it.",
+    "db916b0c-3c4b-4458-b500-cf32353d427e": "As physicians have always their instruments and knives ready for cases which suddenly require their skill, so do thou have principles ready for the understanding of things divine and human, and for doing everything, even the smallest, with a recollection of the bond which unites the divine and human to one another. For neither wilt thou do anything well which pertains to man without at the same time having a reference to things divine; nor the contrary.",
+    "531d235b-1c60-49dd-bce4-34ab1e4e81f8": "A man should always have these two rules in readiness; the one to do only whatever the reason of the ruling and legislating faculty may suggest for the use of men; the other, to change thy opinion, if there is any one at hand who sets thee right and moves thee from any opinion. But this change of opinion must proceed only from a certain persuasion, as of what is just or of common advantage, and the like, not because it appears pleasant or brings reputation.",
+    "542fc5ec-cf92-4bfd-b1f4-800a9518da5c": "Be like the promontory against which the waves continually break, but it stands firm and tames the fury of the water around it. Unhappy am I because this has happened to me? Not so, but happy am I, though this has happened to me, because I continue free from pain, neither crushed by the present nor fearing the future. For such a thing as this might have happened to every man; but every man would not have continued free from pain on such an occasion. Why then is that rather a misfortune than this a good fortune? And dost thou in all cases call that a man's misfortune which is not a deviation from man's nature? And does a thing seem to thee to be a deviation from man's nature, when it is not contrary to the will of man's nature? Well, thou knowest the will of nature. Will then this which has happened prevent thee from being just, magnanimous, temperate, prudent, secure against inconsiderate opinions and falsehood; will it prevent thee from having modesty, freedom, and everything else, by the presence of which man's nature obtains all that is its own? Remember too on every occasion which leads thee to vexation to apply this principle; not that this is a misfortune, but that to bear it nobly is good fortune.",
+    "ee5225e2-84e3-4869-a70a-941c3d95ec90": "Thou wilt soon die, and thou art not yet simple, nor free from perturbations, nor without suspicion of being hurt by external things, nor kindly disposed towards all; nor dost thou yet place wisdom only in acting justly.",
+    "d4861da6-c46d-43be-9dba-6b8b67017ff2": "Be not disgusted, nor discouraged, nor dissatisfied, if thou dost not succeed in doing everything according to right principles, but when thou hast failed, return back again, and be content if the greater part of what thou doest is consistent with man's nature, and love this to which thou returnest; and do not return to philosophy as if she were a master, but act like those who have sore eyes and apply a bit of sponge and egg, or as another applies a plaster, or drenching with water. For thus thou wilt not fail to + obey reason, and thou wilt repose in it. And remember that philosophy requires only things which thy nature requires; but thou wouldst have something else which is not according to nature.--It may be objected, Why, what is more agreeable than this [which I am doing]? But is not this the very reason why pleasure deceives us? And consider if magnanimity, freedom, simplicity, equanimity, piety, are not more agreeable. For what is more agreeable than wisdom itself, when thou thinkest of the security and the happy course of all things which depend on the faculty of understanding and knowledge?",
+    "3222e030-8199-44d5-94cc-ad4b8706cee5": "Within ten days thou wilt seem a god to those to whom thou art now a beast and an ape, if thou wilt return to thy principles and the worship of reason.",
+    "b7ab5b18-51f6-4f24-acca-b1e25de21947": "If thou hadst a step-mother and a mother at the same time, thou wouldst be dutiful to thy step-mother, but still thou wouldst constantly return to thy mother. Let the court and philosophy now be to thee step-mother and mother: return to philosophy frequently and repose in her, through whom what thou meetest with in the court appears to thee tolerable, and thou appearest tolerable in the court.",
+    "acf1cf26-0bdf-4813-b772-5f0c5b364d15": "Every moment think steadily as a Roman and a man to do what thou hast in hand with perfect and simple dignity, and feeling of affection, and freedom, and justice, and to give thyself relief from all other thoughts. And thou wilt give thyself relief if thou doest every act of thy life as if it were the last, laying aside all carelessness and passionate aversion from the commands of reason, and all hypocrisy, and self-love, and discontent with the portion which has been given to thee. Thou seest how few the things are, the which if a man lays hold of, he is able to live a life which flows in quiet, and is like the existence of the gods; for the gods on their part will require nothing more from him who observes these things.",
+    "57754188-f10e-4cf7-9b4e-6af979088b2d": "About what am I now employing my own soul? On every occasion I must ask myself this question, and inquire, What have I now in this part of me which they call the ruling principle? and whose soul have I now,--that of a child, or of a young man, or of a feeble woman, or of a tyrant, or of a domestic animal, or of a wild beast?",
+    "e2badb21-cafe-4782-b8a2-13854f3930c4": "Consider, for example, the times of Vespasian. Thou wilt see all these things, people marrying, bringing up children, sick, dying, warring, feasting, trafficking, cultivating the ground, flattering, obstinately arrogant, suspecting, plotting, wishing for some to die, grumbling about the present, loving, heaping up treasure, desiring consulship, kingly power. Well, then, that life of these people no longer exists at all. Again, remove to the times of Trajan. Again, all is the same. Their life too is gone. In like manner view also the other epochs of time and of whole nations, and see how many after great efforts soon fell and were resolved into the elements. But chiefly thou shouldst think of those whom thou hast thyself known distracting themselves about idle things, neglecting to do what was in accordance with their proper constitution, and to hold firmly to this and to be content with it. And herein it is necessary to remember that the attention given to everything has its proper value and proportion. For thus thou wilt not be dissatisfied, if thou appliest thyself to smaller matters no further than is fit.",
+    "86f2a08b-d504-46e0-b144-52ccffafb8d3": "How hast thou behaved hitherto to the gods, thy parents, brethren, children, teachers, to those who looked after thy infancy, to thy friends, kinsfolk, to thy slaves? Consider if thou hast hitherto behaved to all in such a way that this may be said of thee,-- And call to recollection both how many things thou hast passed through, and how many things thou hast been able to endure, and that the history of thy life is now complete and thy service is ended; and how many beautiful things thou hast seen; and how many pleasures and pains thou hast despised; and how many things called honorable thou hast spurned; and to how many ill-minded folks thou hast shown a kind disposition.",
+    "50a92fab-7a43-4efb-9f4a-3a32fad1ae7c": "It is a vulgar, but still a useful help towards contempt of death, to pass in review those who have tenaciously stuck to life. What more then have they gained than those who have died early? Certainly they lie in their tombs somewhere at last, Cadicianus, Fabius, Julianus, Lepidus, or any one else like them, who have carried out many to be buried, and then were carried out themselves. Altogether the interval is small [between birth and death]; and consider with how much trouble, and in company with what sort of people, and in what a feeble body, this interval is laboriously passed. Do not then consider life a thing of any value. + For look to the immensity of time behind thee, and to the time which is before thee, another boundless space. In this infinity then what is the difference between him who lives three days and him who lives three generations?",
+    "1a1b993f-9b2b-4b6b-aefa-6be850a4179b": "To seek what is impossible is madness: and it is impossible that the bad should not do something of this kind.",
+    "881a85bb-57dc-44c9-89f3-df46196d9cb2": "From Sextus, a benevolent disposition, and the example of a family governed in a fatherly manner, and the idea of living conformably to nature; and gravity without affectation, and to look carefully after the interests of friends, and to tolerate ignorant persons, and those who form opinions without consideration:+ he had the power of readily accommodating himself to all, so that intercourse with him was more agreeable than any flattery; and at the same time he was most highly venerated by those who associated with him: and he had the faculty both of discovery and ordering, in an intelligent and methodical way, the principles necessary for life; and he never showed anger or any other passion, but was entirely free from passion, and also most affectionate; and he could express approbation without noisy display, and he possessed much knowledge without ostentation.",
+    "d54deb99-1cbe-45f8-a4b9-aaa8a9eeec7e": "Thou art a little soul bearing about a corpse, as Epictetus used to say (i. c. 19).",
+    "2c06a4d1-9e20-452a-abbf-7eeb98520d92": "Do the things external which fall upon thee distract thee? Give thyself time to learn something new and good, and cease to be whirled around. But then thou must also avoid being carried about the other way; for those too are triflers who have wearied themselves in life by their activity, and yet have no object to which to direct every movement, and, in a word, all their thoughts.",
+    "1ce2e914-d4b5-4eea-8b91-d3ca6c5c1fb9": "The universe is either a confusion, and a mutual involution of things, and a dispersion, or it is unity and order and providence. If then it is the former, why do I desire to tarry in a fortuitous combination of things and such a disorder? and why do I care about anything else than how I shall at last become earth? and why am I disturbed, for the dispersion of my elements will happen whatever I do? But if the other supposition is true, I venerate, and I am firm, and I trust in him who governs (iv. 27).",
+    "011da514-7261-48db-9164-bfd0931318fb": "In one respect man is the nearest thing to me, so far as I must do good to men and endure them. But so far as some men make themselves obstacles to my proper acts, man becomes to me one of the things which are indifferent, no less than the sun or wind or a wild beast. Now it is true that these may impede my action, but they are no impediments to my affects and disposition, which have the power of acting conditionally and changing: for the mind converts and changes every hindrance to its activity into an aid; and so that which is a hindrance is made a furtherance to an act; and that which is an obstacle on the road helps us on this road."
+  }
+}

@@ -1,0 +1,452 @@
+{
+  "course": "phil-702",
+  "session_id": 11,
+  "title": "Qualifying Conversation: The Examined Emperor",
+  "generated_at": "2026-12-11T02:12:01.338Z",
+  "model": "claude",
+  "models_used": [
+    "claude"
+  ],
+  "effort": null,
+  "method": "Written in a Claude thread from rag_corpus searches, no API run. Every quotation was checked against the stored passage by SQL.",
+  "sql_checked_at": "2026-12-11: 31 quotations and 26 cited passages checked against rag_corpus, 0 failed",
+  "status": "accepted",
+  "problems": [],
+  "stats": {
+    "briefingWords": 335,
+    "sessionWords": 2908,
+    "parts": 4,
+    "distinctCites": 26
+  },
+  "usage": {},
+  "cost_usd": 0,
+  "briefing": [
+    {
+      "text": "The last session of PHIL 702 is a conversation, not a lecture. Everything you have read since the first session is the material, and the question on the table is simple to state and hard to answer: has this been a course you studied, or a course you practised? Studying gives you knowledge about Marcus Aurelius. Practising means that some of what he did each morning and evening has become part of what you do. Marcus set the standard himself in one line of Meditations 10.16: \"No longer talk at all about the kind of man that a good man ought to be, but be such.\"",
+      "cites": [
+        "67a25ead-d5f7-4330-baeb-c3d98513698a"
+      ]
+    },
+    {
+      "text": "Come prepared to defend one claim, in your own words, about how your engagement with the Meditations has changed the way you live. Not what you now think about Stoicism. What you now do. The pages that follow review the course as a single framework, the three disciplines of desire, action and assent, and set out the questions the conversation will draw on. Expect the conversation to follow its own thread rather than the order of the prompts.",
+      "cites": []
+    },
+    {
+      "text": "Two cautions before you prepare. First, the conversation is not an oral exam on doctrine. You will be expected to use the vocabulary of the course accurately, but the question that matters is what you do with it. Second, honesty counts for more than polish. A clear account of one small practice you have kept, and of the times you failed to keep it, will carry more weight than a confident summary of the whole Stoic system. Marcus filled his notebook with reminders he needed precisely because he kept falling short of them.",
+      "cites": []
+    },
+    {
+      "text": "Before the seminar, reread the passages from the course that changed something for you, and bring them. Then read Discourses 3.23, where Epictetus says what a philosophy school is for, and keep its image in mind as you prepare. You should not leave a good school pleased with yourself. You should leave it having been treated for something.",
+      "cites": [
+        "4d7def64-2a2b-476f-a680-36fce4a40d5e"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "title": "Study or Practice: The Standard of the Course",
+      "paragraphs": [
+        {
+          "text": "Every ancient school of philosophy distinguished between knowing a doctrine and living by it, and the Stoics were the most insistent of all. Meditations 10.16 is one sentence long: \"No longer talk at all about the kind of man that a good man ought to be, but be such.\" It is addressed to the writer himself, and it is impatient. Marcus had read the books and heard the lectures. He knew the doctrine well enough to write it down a hundred different ways. What he was warning himself against was the comfortable habit of discussing goodness as a substitute for practising it.",
+          "cites": [
+            "67a25ead-d5f7-4330-baeb-c3d98513698a"
+          ]
+        },
+        {
+          "text": "Epictetus gave the warning its sharpest image. In Discourses 3.23 he attacks lecturers who perform for applause and quotes his own teacher, Musonius Rufus, who used to say that if his students had leisure to praise him, he was speaking to no purpose. Then comes the line this session is built around: \"The philosopher's school, ye men, is a surgery: you ought not to go out of it with pleasure, but with pain. For you are not in sound health when you enter: one has dislocated his shoulder, another has an abscess, a third a fistula, and a fourth a headache.\" A student who leaves a lecture delighted, with the shoulder still out of joint, has been entertained, not treated. The test of a course in philosophy is not whether you enjoyed it. It is whether something that was wrong with you is now less wrong.",
+          "cites": [
+            "4d7def64-2a2b-476f-a680-36fce4a40d5e"
+          ]
+        },
+        {
+          "text": "The Enchiridion turns the same standard into practical advice. \"On no occasion call yourself a philosopher, and do not speak much among the uninstructed about theorems,\" Epictetus says in Enchiridion 46, \"but do that which follows from them. For example at a banquet do not say how a man ought to eat, but eat as you ought to eat.\" His image for real progress is homely and exact: \"even sheep do not vomit up their grass and show to the shepherds how much they have eaten; but when they have internally digested the pasture, they produce externally wool and milk.\" The evidence of digestion is not a recital of what you swallowed. It is the wool and the milk, the changed conduct. Enchiridion 49 adds a warning aimed at exactly the kind of student a course like this produces. If you admire the exposition of Stoic texts and stop there, \"what else have I been made unless a grammarian instead of a philosopher?\" Asked to read Chrysippus aloud, Epictetus says he blushes \"when I cannot show my acts like to and consistent with his words.\"",
+          "cites": [
+            "dff4be18-81af-4b1c-a7ec-42c1fcb7d9eb",
+            "37d6935e-36c9-4674-8886-bfb2df2de91c"
+          ]
+        },
+        {
+          "text": "Seneca gives the same test in his twentieth letter to Lucilius, whose subject is practising what you preach. Lucilius should \"test your progress, not by mere speech or writings, but by stoutness of heart and decrease of desire. Prove your words by your deeds.\" Then a line that could stand as a motto over this whole course: \"philosophy teaches us to act, not to speak; it exacts of every man that he should live according to his own standards, that his life should not be out of harmony with his words.\" Seneca does not pretend the standard is easy. He admits that very few meet it.",
+          "cites": [
+            "e7fa44e7-eeb4-4018-b2ca-596ce560dc0c"
+          ]
+        },
+        {
+          "text": "Marcus learned this standard early, and he names the teacher who gave it to him. Meditations 1.7 records what he owed to Junius Rusticus: \"the impression that my character required improvement and discipline,\" and the lesson not to be led astray \"to sophistic emulation, nor to writing on speculative matters, nor to delivering little hortatory orations, nor to showing myself off as a man who practises much discipline.\" The same entry thanks Rusticus for lending him a copy of the discourses of Epictetus. It is fitting that the book which gave Marcus his framework arrived with a warning against treating it as material for display.",
+          "cites": [
+            "72b1afa1-fffe-425f-909b-8c36db2d5091"
+          ]
+        },
+        {
+          "text": "So the qualifying conversation will not ask you to recite the course. It will ask what you now do that you did not do before. If the honest answer is nothing, that answer is still worth examining. It may mean the course was studied and not practised, and Epictetus would say that the surgery has not yet begun. It may also mean that the changes are smaller than you expected and harder to see, which is how most real change in character arrives.",
+          "cites": [
+            "4d7def64-2a2b-476f-a680-36fce4a40d5e"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "One Framework: The Three Disciplines Across the Course",
+      "paragraphs": [
+        {
+          "text": "Across twelve books and many years, Marcus worked inside one framework. Following Epictetus, this course has called its parts the three disciplines: the discipline of desire, governing what you want and what you shun (in Greek, orexis); the discipline of action, governing your impulses to act and the duties you take on (hormē); and the discipline of assent, governing which impressions you accept as true (synkatathesis). Marcus never sets these out as a formal system, but he states all three together again and again. Meditations 8.7 is one of the clearest. A rational nature goes well \"when in its thoughts it assents to nothing false or uncertain, and when it directs its movements to social acts only, and when it confines its desires and aversions to the things which are in its power, and when it is satisfied with everything that is assigned to it by the common nature.\" Assent, action and desire, in one sentence, followed by the acceptance of fate.",
+          "cites": [
+            "4c461fd7-2ad6-4af4-bcb7-7ff5df603cb6"
+          ]
+        },
+        {
+          "text": "Meditations 9.6 compresses the same framework into a single line: \"Thy present opinion founded on understanding, and thy present conduct directed to social good, and thy present disposition of contentment with everything which happens.\" He adds only that this is enough. Meditations 7.54 gives the same three in another order, as things that are in your power \"everywhere and at all times\": to accept your present condition, to act justly toward the people around you, and to examine your thoughts so that nothing steals into them unexamined. Massimo Pigliucci, building on Hadot, maps the ancient spiritual exercises onto these three disciplines, while noting that the mapping is his own step. Whatever the exact correspondence, it explains why the course kept returning to the same three themes. They are not three topics. They are three aspects of one way of living.",
+          "cites": [
+            "99a8f7f7-1531-48b6-86f4-fdca90980e09",
+            "727150b7-5aac-4796-96f7-1bd959d5aeda",
+            "e575ef52-c814-4aaa-b4d5-ca8ad88b420a"
+          ]
+        },
+        {
+          "text": "Most of what you studied this term is an application of the framework to a particular problem, and the qualifying conversation may ask you to show how. Take anger, the subject of session 9. Anger is first a failure of desire. You wanted something from another person, such as honesty, respect or cooperation, and you did not get it. Meditations 9.42 asks you to drop the demand: \"Is it possible, then, that shameless men should not be in the world? It is not possible. Do not, then, require what is impossible.\" Anger is then a failure of assent. You accepted the impression that you have been wronged and that striking back is right. The seventh of the heads in Meditations 11.18 says \"it is our own opinions which disturb us,\" and tells you to dismiss the judgment that the act is grievous, \"and thy anger is gone.\" Discipline the desire and the anger has nothing to attach to. Discipline the assent and you examine the judgment before you act on it.",
+          "cites": [
+            "43e84460-5b16-4901-8e22-20fde953a495",
+            "922c3fbd-3575-4a11-9481-d5b70908d6f6"
+          ]
+        },
+        {
+          "text": "The view from above and the contemplation of death, the subjects of sessions 6 and 7, both serve the discipline of desire. Each strips false urgency from things that do not matter. Meditations 9.32 says that many of the things that disturb you \"lie entirely in thy opinion,\" and that you gain \"ample space by comprehending the whole universe in thy mind, and by contemplating the eternity of time.\" Meditations 7.47 asks you to watch the courses of the stars, \"for such thoughts purge away the filth of the terrene life.\" The rehearsal of death works the same way from the other end of time. Meditations 3.14 tells Marcus that he will never read his own memoirs or the books he was saving for old age, and so he should come to his own aid \"while it is in thy power.\" The wide view and the short life both return desire to the one thing worth wanting, which is virtue.",
+          "cites": [
+            "7815ae35-d245-46a3-aae9-03154ff5e61b",
+            "008eca40-8588-40b9-b2ab-41f4e1ebc757",
+            "23cbf0da-d497-4cc5-815c-1d54b6de2823"
+          ]
+        },
+        {
+          "text": "The obstacle that becomes the way, from session 8, joins the discipline of action to the acceptance of fate. Meditations 5.20 is the source. Other people can impede what Marcus does, but not his \"affects and disposition, which have the power of acting conditionally and changing: for the mind converts and changes every hindrance to its activity into an aid.\" Two ideas make this work. The first is reservation. Brad Inwood shows how Stoics from Chrysippus on adopted defeasible strategies when facing uncertainty about particular outcomes, holding their plans open to revision, so an obstacle does not defeat the intention. It changes the situation, and the situation now calls for a different appropriate action. The second is the acceptance of fate. Tim O'Keefe connects acting with reservation to Epictetus's counsel to wish for things to happen as they do happen. If events are the material the world hands you, then the obstacle is where virtue is now to be practised. As Marcus puts it, \"that which is an obstacle on the road helps us on this road.\"",
+          "cites": [
+            "011da514-7261-48db-9164-bfd0931318fb",
+            "65b702d3-ffb0-4473-90c8-0f2a408276e0",
+            "bc5f7fca-ed24-4405-9ca1-a046854848f7"
+          ]
+        },
+        {
+          "text": "And the inner citadel of session 10 is the three disciplines seen as a single structure. Meditations 8.48 calls the mind free from passions \"a citadel,\" the safest refuge a person has. The last session showed that nothing outside the mind can take it. Meditations 7.16 gives the necessary qualification: the ruling faculty is free and unimpeded \"if it does not disturb and impede itself.\" That is the meaning of the phrase you will hear in the conversation, that the citadel cannot be taken but can be surrendered. Surrender happens from inside, through false assent, misdirected desire or failure to act. That is why the defense is the daily practice of the disciplines and not a single act of conversion.",
+          "cites": [
+            "1bef0fd1-3d26-4e9f-8322-682e81ea50f3",
+            "46a1c657-22bf-4370-b413-cc5715a367eb"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "A Notebook Written to Himself",
+      "paragraphs": [
+        {
+          "text": "How you read the Meditations depends on what you think they are. The Greek title found in the manuscripts means roughly To Himself, and Pierre Hadot argued that the book was never intended for publication. It is not a treatise addressed to readers but a private instrument of self-formation: a record of exercises in which Marcus took principles he already accepted and wrote them out again until they changed how he saw. Pigliucci describes this as philosophical journaling and treats it as a concrete daily form of the Stoic exercises. Read this way, the second person in nearly every entry is not a rhetorical device. It is Marcus speaking to the part of himself that needed persuading.",
+          "cites": [
+            "e575ef52-c814-4aaa-b4d5-ca8ad88b420a"
+          ]
+        },
+        {
+          "text": "This changes how the repetitions should be read. A reader who expects a treatise finds the Meditations repetitive. The same arguments about providence or atoms, the same warnings about fame, the same reminders about death come back book after book. But a practice log is supposed to repeat. Marcus says why in Meditations 10.9: \"war, astonishment, torpor, slavery, will daily wipe out those holy principles of thine.\" Principles fade under ordinary pressure, so they have to be renewed, and the renewal is the writing. Meditations 3.14 adds urgency. He will not live to read his own memoirs, so there is no point saving the work for later.",
+          "cites": [
+            "6c049236-32f0-47e3-a592-6b4e4a5d3258",
+            "23cbf0da-d497-4cc5-815c-1d54b6de2823"
+          ]
+        },
+        {
+          "text": "That is also why progress in this course has not been described as the accumulation of new knowledge. Marcus did not move on from the three disciplines to some higher doctrine. He practised the same principles more deeply, and the measure of his progress, as the last session put it, was the shortening of the distance between failure and return. Seneca's twentieth letter makes the point precisely. The life of consistency is hard, and Seneca will not say \"that the philosopher can always keep the same pace. But he can always travel the same path.\" Progress here means keeping to the path at whatever pace you manage, not arriving at the end of it.",
+          "cites": [
+            "e7fa44e7-eeb4-4018-b2ca-596ce560dc0c"
+          ]
+        },
+        {
+          "text": "The privacy of the notebook also raises a question you may want to take up in the conversation. Does a philosophical practice change its nature when it is done for an audience? Epictetus clearly thought so. His complaint in Discourses 3.23 is precisely against philosophy performed for praise. Marcus's notebook escaped that danger because no one was meant to read it. A modern student who journals for a course, or posts reflections online, is in a different position. It is worth asking whether your own practice has been for yourself or for the people watching, and whether that difference has shown up in what you actually changed.",
+          "cites": [
+            "4d7def64-2a2b-476f-a680-36fce4a40d5e"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Resource or Refuge: The Emperor and the Conversation",
+      "paragraphs": [
+        {
+          "text": "One question about Marcus has no settled answer, and the course leaves it to you. Was his philosophy a resource for governing, or a refuge from it? The case for resource is strong. The discipline of action demands full engagement in one's role, and Marcus's role was the empire. Meditations 5.1 is his argument with himself on a cold morning: \"I am rising to the work of a human being. Why then am I dissatisfied if I am going to do the things for which I exist and for which I was brought into the world?\" He asks whether \"the acts which concern society\" are less worthy of his labor than the arts are to the craftsmen who forget to eat for them. Meditations 9.29 tells him to \"do what nature now requires. Set thyself in motion, if it is in thy power, and do not look about thee to see if any one will observe it.\"",
+          "cites": [
+            "5ad3e2b0-c5b7-4dc7-96a9-31a5e36a460f",
+            "92d5e38d-8da9-471b-8966-44f438c07463"
+          ]
+        },
+        {
+          "text": "The case for refuge is also there in the text. Meditations 6.30 opens with a warning that only an emperor could write: \"Take care that thou art not made into a Caesar, that thou art not dyed with this dye; for such things happen.\" Meditations 6.12 calls the court a step-mother and philosophy a mother, the one you return to for rest. Meditations 8.9 reads like a man correcting a habit of grumbling: \"Let no man any longer hear thee finding fault with the court life or with thy own.\" The weariness of the later books, which you met in the last session, is real. Philosophy plainly gave Marcus somewhere to stand apart from what power was doing to him.",
+          "cites": [
+            "f51bbfc9-e304-4174-a694-a7e4423d7d30",
+            "b7ab5b18-51f6-4f24-acca-b1e25de21947",
+            "0c7525c9-b769-4c19-b8be-350187f132fe"
+          ]
+        },
+        {
+          "text": "Perhaps the honest answer is that the refuge was a resource. Marcus went back to philosophy in order to be able to go back to the court, and 6.30 continues by telling him to stay \"simple, good, pure, serious,\" \"strenuous in all proper acts,\" to \"reverence the gods, and help men,\" and to do everything \"as a disciple of Antoninus.\" But the tension does not disappear. The discipline of action asks you to hold outcomes with reservation, and real engagement in the world seems to require caring a great deal about outcomes. Can a person who holds results lightly still govern, build a business, raise children or fight for a cause with the intensity those things demand? Marcus's own modest hope, not to expect Plato's Republic but to \"be content if the smallest thing goes on well,\" suggests one answer. It may also suggest the limits of the answer. This is a question to test against your own life, not one the course can settle for you.",
+          "cites": [
+            "f51bbfc9-e304-4174-a694-a7e4423d7d30",
+            "92d5e38d-8da9-471b-8966-44f438c07463"
+          ]
+        },
+        {
+          "text": "Here, then, are the prompts the conversation will draw on. Marcus drilled the same principles across twelve books: what does that tell you about the nature of philosophical progress, and is your own progress a matter of knowing more or practising what you already know? The Meditations were written to himself: does the privacy of a practice change what it is, and has yours been private or performed? The inner citadel cannot be taken but can be surrendered: under what specific conditions are you most likely to surrender yours, and what has this course given you to resist them? Was Marcus's philosophy a resource for his governance or a refuge from it, and which has it been for you? And finally, the standard of Meditations 10.16 and of the surgery in Discourses 3.23: what has changed in how you live, and if nothing has, what does that tell you?",
+          "cites": [
+            "67a25ead-d5f7-4330-baeb-c3d98513698a",
+            "4d7def64-2a2b-476f-a680-36fce4a40d5e"
+          ]
+        },
+        {
+          "text": "Marcus ends 9.29 with a sentence that is a fair description of what this conversation is looking for: \"Simple and modest is the work of philosophy. Draw me not aside to insolence and pride.\" No one expects you to have become a sage in eleven weeks. The Stoics thought sages were almost nonexistent. What the conversation looks for is evidence of practice, however small: a judgment you now test before you accept it, a desire you have loosened, a duty you now do without needing to be seen doing it, a return to your principles that comes a little faster than it used to.",
+          "cites": [
+            "92d5e38d-8da9-471b-8966-44f438c07463"
+          ]
+        },
+        {
+          "text": "Your practice assignment is to write one page before the seminar on a single question. Which of Marcus's practices have you actually adopted? Not admired, adopted. Describe what your daily practice looks like now that it did not look like before PHIL 702: the morning preparation, the evening review, the question you ask yourself when an impression arrives, the moment you now catch before anger takes hold. Be concrete about frequency and about failures. This page is your stake in the ground for the conversation. It will be read the way Epictetus read his students, looking not for the grass you swallowed but for the wool and the milk.",
+          "cites": [
+            "dff4be18-81af-4b1c-a7ec-42c1fcb7d9eb"
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "67a25ead-d5f7-4330-baeb-c3d98513698a",
+      "author": "Marcus Aurelius",
+      "work": "Meditations",
+      "locator": "10.16",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "4d7def64-2a2b-476f-a680-36fce4a40d5e",
+      "author": "Epictetus",
+      "work": "Discourses",
+      "locator": "3.23",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "dff4be18-81af-4b1c-a7ec-42c1fcb7d9eb",
+      "author": "Epictetus",
+      "work": "Enchiridion (tr. Long)",
+      "locator": "46",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "37d6935e-36c9-4674-8886-bfb2df2de91c",
+      "author": "Epictetus",
+      "work": "Enchiridion (tr. Long)",
+      "locator": "49",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "e7fa44e7-eeb4-4018-b2ca-596ce560dc0c",
+      "author": "Seneca",
+      "work": "Letters",
+      "locator": "19–20",
+      "translator": "Richard Mott Gummere",
+      "text_type": "primary"
+    },
+    {
+      "id": "72b1afa1-fffe-425f-909b-8c36db2d5091",
+      "author": "Marcus Aurelius",
+      "work": "Meditations",
+      "locator": "1.7",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "4c461fd7-2ad6-4af4-bcb7-7ff5df603cb6",
+      "author": "Marcus Aurelius",
+      "work": "Meditations",
+      "locator": "8.7",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "99a8f7f7-1531-48b6-86f4-fdca90980e09",
+      "author": "Marcus Aurelius",
+      "work": "Meditations",
+      "locator": "9.6",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "727150b7-5aac-4796-96f7-1bd959d5aeda",
+      "author": "Marcus Aurelius",
+      "work": "Meditations",
+      "locator": "7.54",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "e575ef52-c814-4aaa-b4d5-ca8ad88b420a",
+      "author": "Massimo Pigliucci",
+      "work": "Philosophy As A Way Of Life",
+      "locator": null,
+      "translator": null,
+      "text_type": "paper_summary"
+    },
+    {
+      "id": "43e84460-5b16-4901-8e22-20fde953a495",
+      "author": "Marcus Aurelius",
+      "work": "Meditations",
+      "locator": "9.42",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "922c3fbd-3575-4a11-9481-d5b70908d6f6",
+      "author": "Marcus Aurelius",
+      "work": "Meditations",
+      "locator": "11.18",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "7815ae35-d245-46a3-aae9-03154ff5e61b",
+      "author": "Marcus Aurelius",
+      "work": "Meditations",
+      "locator": "9.32",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "008eca40-8588-40b9-b2ab-41f4e1ebc757",
+      "author": "Marcus Aurelius",
+      "work": "Meditations",
+      "locator": "7.47",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "23cbf0da-d497-4cc5-815c-1d54b6de2823",
+      "author": "Marcus Aurelius",
+      "work": "Meditations",
+      "locator": "3.14",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "011da514-7261-48db-9164-bfd0931318fb",
+      "author": "Marcus Aurelius",
+      "work": "Meditations",
+      "locator": "5.20",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "65b702d3-ffb0-4473-90c8-0f2a408276e0",
+      "author": "Brad Inwood",
+      "work": "The Pitfalls of Perfection: Stoicism for Non-Sages",
+      "locator": null,
+      "translator": null,
+      "text_type": "paper_summary"
+    },
+    {
+      "id": "bc5f7fca-ed24-4405-9ca1-a046854848f7",
+      "author": "Tim O’Keefe",
+      "work": "The Stoics on Fate and Freedom",
+      "locator": null,
+      "translator": null,
+      "text_type": "paper_summary"
+    },
+    {
+      "id": "1bef0fd1-3d26-4e9f-8322-682e81ea50f3",
+      "author": "Marcus Aurelius",
+      "work": "Meditations",
+      "locator": "8.48",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "46a1c657-22bf-4370-b413-cc5715a367eb",
+      "author": "Marcus Aurelius",
+      "work": "Meditations",
+      "locator": "7.16",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "6c049236-32f0-47e3-a592-6b4e4a5d3258",
+      "author": "Marcus Aurelius",
+      "work": "Meditations",
+      "locator": "10.9",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "5ad3e2b0-c5b7-4dc7-96a9-31a5e36a460f",
+      "author": "Marcus Aurelius",
+      "work": "Meditations",
+      "locator": "5.1",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "92d5e38d-8da9-471b-8966-44f438c07463",
+      "author": "Marcus Aurelius",
+      "work": "Meditations",
+      "locator": "9.29",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "f51bbfc9-e304-4174-a694-a7e4423d7d30",
+      "author": "Marcus Aurelius",
+      "work": "Meditations",
+      "locator": "6.30",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "b7ab5b18-51f6-4f24-acca-b1e25de21947",
+      "author": "Marcus Aurelius",
+      "work": "Meditations",
+      "locator": "6.12",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "0c7525c9-b769-4c19-b8be-350187f132fe",
+      "author": "Marcus Aurelius",
+      "work": "Meditations",
+      "locator": "8.9",
+      "translator": "George Long",
+      "text_type": "primary"
+    }
+  ],
+  "passages": {
+    "67a25ead-d5f7-4330-baeb-c3d98513698a": "No longer talk at all about the kind of man that a good man ought to be, but be such.",
+    "4d7def64-2a2b-476f-a680-36fce4a40d5e": "Rufus was used to say: If you have leisure to praise me, I am speaking to no purpose. The philosopher's school, ye men, is a surgery: you ought not to go out of it with pleasure, but with pain. For you are not in sound health when you enter: one has dislocated his shoulder, another has an abscess, a third a fistula, and a fourth a headache.",
+    "dff4be18-81af-4b1c-a7ec-42c1fcb7d9eb": "On no occasion call yourself a philosopher, and do not speak much among the uninstructed about theorems (philosophical rules, precepts): but do that which follows from them. For example at a banquet do not say how a man ought to eat, but eat as you ought to eat. For even sheep do not vomit up their grass and show to the shepherds how much they have eaten; but when they have internally digested the pasture, they produce externally wool and milk. Do you also show not your theorems to the uninstructed, but show the acts which come from their digestion.",
+    "37d6935e-36c9-4674-8886-bfb2df2de91c": "But if I shall admire the exposition, what else have I been made unless a grammarian instead of a philosopher? When then any man says to me, Read Chrysippus to me, I rather blush, when I cannot show my acts like to and consistent with his words.",
+    "e7fa44e7-eeb4-4018-b2ca-596ce560dc0c": "test your progress, not by mere speech or writings, but by stoutness of heart and decrease of desire. Prove your words by your deeds. philosophy teaches us to act, not to speak; it exacts of every man that he should live according to his own standards, that his life should not be out of harmony with his words, It is indeed a hard undertaking, and I do not say that the philosopher can always keep the same pace. But he can always travel the same path.",
+    "72b1afa1-fffe-425f-909b-8c36db2d5091": "From Rusticus I received the impression that my character required improvement and discipline; and from him I learned not to be led astray to sophistic emulation, nor to writing on speculative matters, nor to delivering little hortatory orations, nor to showing myself off as a man who practises much discipline, or does benevolent acts in order to make a display; and to read carefully, and not to be satisfied with a superficial understanding of a book; and I am indebted to him for being acquainted with the discourses of Epictetus, which he communicated to me out of his own collection.",
+    "4c461fd7-2ad6-4af4-bcb7-7ff5df603cb6": "Every nature is contented with itself when it goes on its way well; and a rational nature goes on its way well when in its thoughts it assents to nothing false or uncertain, and when it directs its movements to social acts only, and when it confines its desires and aversions to the things which are in its power, and when it is satisfied with everything that is assigned to it by the common nature.",
+    "99a8f7f7-1531-48b6-86f4-fdca90980e09": "Thy present opinion founded on understanding, and thy present conduct directed to social good, and thy present disposition of contentment with everything which happens",
+    "727150b7-5aac-4796-96f7-1bd959d5aeda": "Everywhere and at all times it is in thy power piously to acquiesce in thy present condition, and to behave, justly to those who are about thee, and to exert thy skill upon thy present thoughts, that nothing shall steal into them without being well examined.",
+    "e575ef52-c814-4aaa-b4d5-ca8ad88b420a": "Pigliucci presents Marcus's Meditations, written in the second person, as philosophical journaling, a daily implementation of the Stoic exercises, and maps meditative, active and intellectual exercises onto the disciplines of desire, action and assent.",
+    "43e84460-5b16-4901-8e22-20fde953a495": "When thou art offended with any man's shameless conduct, immediately ask thyself, Is it possible, then, that shameless men should not be in the world? It is not possible. Do not, then, require what is impossible.",
+    "922c3fbd-3575-4a11-9481-d5b70908d6f6": "Seventh, that it is not men's acts which disturb us, for those acts have their foundation in men's ruling principles, but it is our own opinions which disturb us. Take away these opinions then, and resolve to dismiss thy judgment about an act as if it were something grievous, and thy anger is gone.",
+    "7815ae35-d245-46a3-aae9-03154ff5e61b": "Thou canst remove out of the way many useless things among those which disturb thee, for they lie entirely in thy opinion; and thou wilt then gain for thyself ample space by comprehending the whole universe in thy mind, and by contemplating the eternity of time, and observing the rapid change of every several thing, how short is the time from birth to dissolution,",
+    "008eca40-8588-40b9-b2ab-41f4e1ebc757": "Look round at the courses of the stars, as if thou wert going along with them; and constantly consider the changes of the elements into one another, for such thoughts purge away the filth of the terrene life.",
+    "23cbf0da-d497-4cc5-815c-1d54b6de2823": "No longer wander at hazard; for neither wilt thou read thy own memoirs, nor the acts of the ancient Romans and Hellenes, and the selections from books which thou wast reserving for thy old age. Hasten then to the end which thou hast before thee, and, throwing away idle hopes, come to thy own aid, if thou carest at all for thyself, while it is in thy power.",
+    "011da514-7261-48db-9164-bfd0931318fb": "Now it is true that these may impede my action, but they are no impediments to my affects and disposition, which have the power of acting conditionally and changing: for the mind converts and changes every hindrance to its activity into an aid; and so that which is a hindrance is made a furtherance to an act; and that which is an obstacle on the road helps us on this road.",
+    "65b702d3-ffb0-4473-90c8-0f2a408276e0": "Inwood argues that non-sages, beginning with Chrysippus as reported by Epictetus and Cicero, adopted defeasible strategies when facing uncertainty about particular outcomes.",
+    "bc5f7fca-ed24-4405-9ca1-a046854848f7": "O'Keefe connects the wise person's acting with reservation to Epictetus's counsel to wish for things to happen as they do happen.",
+    "1bef0fd1-3d26-4e9f-8322-682e81ea50f3": "Therefore the mind which is free from passions is a citadel, for man has nothing more secure to which he can fly for refuge and for the future be inexpugnable. He then who has not seen this is an ignorant man; but he who has seen it and does not fly to this refuge is unhappy.",
+    "46a1c657-22bf-4370-b413-cc5715a367eb": "The leading principle in itself wants nothing, unless it makes a want for itself; and therefore it is both free from perturbation and unimpeded, if it does not disturb and impede itself.",
+    "6c049236-32f0-47e3-a592-6b4e4a5d3258": "war, astonishment, torpor, slavery, will daily wipe out those holy principles of thine.",
+    "5ad3e2b0-c5b7-4dc7-96a9-31a5e36a460f": "In the morning when thou risest unwillingly, let this thought be present,--I am rising to the work of a human being. Why then am I dissatisfied if I am going to do the things for which I exist and for which I was brought into the world? Or have I been made for this, to lie in the bed-clothes and keep myself warm? But are the acts which concern society more vile in thy eyes and less worthy of thy labor?",
+    "92d5e38d-8da9-471b-8966-44f438c07463": "Well then, man: do what nature now requires. Set thyself in motion, if it is in thy power, and do not look about thee to see if any one will observe it; nor yet expect Plato's Republic: but be content if the smallest thing goes on well, and consider such an event to be no small matter. For who can change men's opinions? Simple and modest is the work of philosophy. Draw me not aside to insolence and pride.",
+    "f51bbfc9-e304-4174-a694-a7e4423d7d30": "Take care that thou art not made into a Caesar, that thou art not dyed with this dye; for such things happen. Keep thyself then simple, good, pure, serious, free from affectation, a friend of justice, a worshipper of the gods, kind, affectionate, strenuous in all proper acts. Strive to continue to be such as philosophy wished to make thee. Reverence the gods, and help men. Short is life. Do everything as a disciple of Antoninus.",
+    "b7ab5b18-51f6-4f24-acca-b1e25de21947": "If thou hadst a step-mother and a mother at the same time, thou wouldst be dutiful to thy step-mother, but still thou wouldst constantly return to thy mother. Let the court and philosophy now be to thee step-mother and mother:",
+    "0c7525c9-b769-4c19-b8be-350187f132fe": "Let no man any longer hear thee finding fault with the court life or with thy own"
+  }
+}

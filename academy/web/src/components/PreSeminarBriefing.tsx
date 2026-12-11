@@ -164,7 +164,11 @@ export default function PreSeminarBriefing({
             <p className="font-mono text-academy-muted text-xs uppercase tracking-widest mb-2">
               The Problem
             </p>
-            <p className="text-academy-text text-sm leading-relaxed">{problem}</p>
+            <div className="space-y-3">
+              {problem.split(/\n\s*\n/).map((para, i) => (
+                <p key={i} className="text-academy-text text-sm leading-relaxed">{para}</p>
+              ))}
+            </div>
           </div>
 
           {/* Why It Matters */}
