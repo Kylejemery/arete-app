@@ -10,11 +10,15 @@
 // Phil703Session shares the Phil702Session shape.
 
 import type { Phil702Session } from '@/data/phil702';
+import { applyDeepened } from '@/data/deepened';
+import { PHIL703_DEEPENED } from '@/data/phil703_deepened';
 
 // Structurally identical to Phil702Session — one shape, one renderer.
 export type Phil703Session = Phil702Session;
 
-export const PHIL_703_SESSIONS: Phil703Session[] = [
+// The sessions as written by hand. PHIL_703_SESSIONS below lays the rewritten
+// prose from phil703_deepened.ts over them, session by session.
+export const PHIL_703_SESSIONS_SOURCE: Phil703Session[] = [
   // ── SESSION 1 ──────────────────────────────────────────────────────────────
   {
     id: 1,
@@ -948,6 +952,8 @@ export const PHIL_703_SESSIONS: Phil703Session[] = [
     },
   },
 ];
+
+export const PHIL_703_SESSIONS: Phil703Session[] = applyDeepened(PHIL_703_SESSIONS_SOURCE, PHIL703_DEEPENED);
 
 // Adapts a Phil703Session for the LanguageLessonContent renderer — identical
 // contract to phil702ToLesson (sessions carry no subtitle, objectives, or
