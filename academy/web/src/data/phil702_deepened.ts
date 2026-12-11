@@ -344,4 +344,205 @@ export const PHIL702_DEEPENED: Record<number, DeepenedSession> = {
     "model": "claude-fable-5-2",
     "generatedAt": "2026-12-10T21:53:29.416Z"
   },
+  2: {
+    "briefing": "Session 1 argued that the Meditations are a notebook of exercises and not a book of doctrines. That answer raises the next question at once: exercises in what? A gymnast's training log is organized by apparatus even when the entries are not. It records work on the rings, the bars and the floor, day after day, in whatever order the day brought them. Pierre Hadot's claim, in the chapter of The Inner Citadel assigned for this session, is that Marcus's notebook has an apparatus of exactly this kind, and that it comes from Epictetus. Epictetus taught that there are three fields of training \"in which a man ought to exercise himself who would be wise and good\": desire and aversion, impulse and action, and judgment or assent.\n\nHadot names them with their Greek terms: the discipline of desire (orexis), the discipline of action, which governs impulse (hormē), and the discipline of assent (synkatathesis). Marcus copied the scheme into his own notebook under his teacher's name. Epictetus said, he writes, that \"a man must discover an art with respect to giving his assent\", that our movements must \"have regard to the value of the object\", and that aversion must not be shown \"with respect to any of the things which are not in our power\".\n\nOnce you know the three, the entries start to sort themselves. Book III seems to wander from death to the cracked crust of a loaf to busybodies to the faculty of opinion, but beneath the variety the same three demands keep returning. Marcus states them most compactly in a later book: \"Thy present opinion founded on understanding, and thy present conduct directed to social good, and thy present disposition of contentment with everything which happens\". Three clauses, three disciplines: assent, action, desire.\n\nPrepare in three steps. First, read Book III complete and Meditations 4.1 to 4.10 slowly, and beside each entry write D, A or J (desire, action, judgment) for the discipline it trains, or more than one letter where it trains more than one. Expect to find that few entries belong to one alone. Second, read 4.3, the long entry on retreats, and decide which discipline it chiefly serves before the seminar tells you. Third, keep the practice log for one full day in three columns headed Desire, Action and Assent. In the first, note each time you wanted something that was not in your power or dreaded something you could not prevent. In the second, note each thing you did or failed to do for other people, and whether you did it with care. In the third, note one impression you accepted too fast and one you managed to examine before you believed it. Bring the log, because the seminar will use it.\n\nHadot's further claim, which the session tests, is that the three are not separate projects but one practice seen from three sides, and that this is why a ruler could practise philosophy without retiring from the world. Keep in mind as you read a sentence from Meditations 3.9 that holds all three in one breath: the faculty of judgment, Marcus says, \"promises freedom from hasty judgment, and friendship towards men, and obedience to the gods\".",
+    "parts": [
+      {
+        "title": "Three Fields of Training",
+        "content": [
+          "The scheme comes from Epictetus, and his own statement of it is worth reading before Marcus's adaptations, because the order matters. In Discourses 3.2 he says there are three things \"in which a man ought to exercise himself who would be wise and good\". The first \"concerns the desires and the aversions, that a man may not fail to get what he desires, and that he may not fall into that which he does not desire.\" The second concerns the movements toward and away from things, so \"that he may act according to order, to reason, and not carelessly.\" The third \"concerns freedom from deception and rashness in judgment, and generally it concerns the assents\".",
+          "Two features of the passage shape everything Marcus does with it. The first is that the order is practical, not logical. Epictetus calls the field of desire the chief and the most urgent, because emotional disturbance arises in only one way: from failing to get what one wants or falling into what one would avoid. The second field is the field of duties, and here he refuses a caricature of his own school. The Stoic is not meant to be unfeeling like a statue but to keep up his relations, \"natural and acquired, as a pious man, as a son, as a father, as a citizen\". The third field comes last. It is the one \"which immediately concerns those who are making proficiency\", and its purpose is the security of the other two, \"so that not even in sleep any appearance unexamined may surprise us, nor in intoxication, nor in melancholy.\" Epictetus goes on to complain that the philosophers of his day neglect the first two fields and spend their time on the third, on sophisms and hypothetical arguments, as though logic were a pastime and not a safeguard.",
+          "R. D. Hicks, in Stoic and Epicurean, saw how unusual the scheme was. He summarizes Epictetus's course as having three stages, \"the first relating to desire and aversion, the second to impulse and action, the third to judgment and assent.\" And he points to the oddity in it: \"The novelty here is that a Stoic should separate the species desire from its genus impulse\". In orthodox Stoic psychology desire is one kind of impulse, a movement of the soul toward something taken to be good. Epictetus pulls it out and gives it a field of its own, a choice that Hicks thinks \"was probably dictated by practical considerations\". The reason is not hard to find. Desire is where suffering starts. The impulses that issue in action are aimed at things we do, but desires and aversions are aimed at things that happen to us, and most of what happens to us is not ours to decide. A discipline that trains us to want only what is in our power, and to accept the rest, reaches the root of distress before it ever shows up in conduct.",
+          "Hicks also saw that the third stage is no ivory tower. Epictetus, he writes, \"expressly recommends its postponement until proficiency has been attained in the other two\", and its job is to make the student's principles so firm that no clever argument can talk him out of them. Hicks quotes Epictetus's scorn for students who rush to the third field while their characters are still unformed: all they would make unshakable is their cowardice and their futile desires. Hence his conclusion that the aim of the third topic \"is not theoretical, but directly moral and practical\". Logic, on this view, is the lock on the door and not the house.",
+          "Now Marcus. He knew the scheme from the Discourses, and in Meditations 11.37 he writes out its gist under Epictetus's name. A man \"must discover an art with respect to giving his assent\". His impulses must be suited to circumstances, consistent with the common good, and must \"have regard to the value of the object\". Sensual desire he should avoid altogether, and aversion \"he should not show it with respect to any of the things which are not in our power.\" What Hadot noticed is that the scheme does not stay in Book XI. It runs through the whole notebook, usually unannounced, and once you hold the key many entries that looked scattered fall into place."
+        ]
+      },
+      {
+        "title": "The Pattern Beneath the Disorder",
+        "content": [
+          "The clearest statement is Meditations 8.7, which says what it is for a rational nature to go well. It goes well, Marcus writes, \"when in its thoughts it assents to nothing false or uncertain, and when it directs its movements to social acts only\", when it \"confines its desires and aversions to the things which are in its power\", and when it is content with what the common nature assigns it. Assent, action, desire: the three fields of Epictetus, now in Marcus's order and in Marcus's words. Each discipline has its own object. Assent governs our inner speech about impressions. Action governs what we do toward others. Desire governs how we meet what the world does to us. And each has its own virtue attached: truth and freedom from rash judgment for assent, justice and fellowship for action, acceptance and contentment for desire.",
+          "In 9.6 the formula shrinks to a single sentence of three clauses, each opening with the same two words, thy present: opinion founded on understanding, conduct directed to social good, contentment with everything that happens. Notice the word present. Each discipline is exercised now, on this impression, this act, this event, and on nothing larger. That will matter when we come to the entry on the whole of one's life.",
+          "Read Book III with the three in hand and its disorder begins to look like variation on a theme. Meditations 3.9 is the discipline of assent in its purest form: \"Reverence the faculty which produces opinion\", because on it depends whether any opinion contrary to nature gains a hold in the ruling part. Meditations 3.11 gives the technique in detail: \"Make for thyself a definition or description of the thing which is presented to thee\", so as to see it \"in its substance, in its nudity, in its complete entirety\". Stripping an impression down to what it is, before any word of praise or blame is added, is the core of the discipline. Hadot calls the result a physical definition, and its point is to separate the event from the story we tell ourselves about it.",
+          "But 3.11 does not stop at assent. The same entry goes on to ask what value each thing has \"with reference to the whole, and what with reference to man, who is a citizen of the highest city\". That is the discipline of desire, which sees each event as a part of the whole and weighs it there. And the entry ends with the discipline of action: when a kinsman does wrong out of ignorance, Marcus writes, \"I behave towards him according to the natural law of fellowship with benevolence and justice.\" One entry, three fields. This is typical, and it is the first half of Hadot's explanation of the book's apparent randomness. The entries are not random, because they are not about many different subjects. They are about the same three subjects, approached each day from whatever the day presented.",
+          "The second half of the explanation is the genre we met in session 1. A notebook of exercises repeats because the exercise has to be repeated, and it varies because a principle has to be made vivid again in new words or it goes stale. Marcus supplies the image himself. When circumstances have put you out of tune, return to yourself at once, \"for thou wilt have more mastery over the harmony by continually recurring to it.\" A musician does not play a scale once and file it as known. The three disciplines are Marcus's scales, and the hundreds of entries are his practice.",
+          "Take the two entries the quiz will ask about. Meditations 4.3, the famous entry on retreats, opens with desire: \"Men seek retreats for themselves, houses in the country, sea-shores, and mountains; and thou too art wont to desire such things very much.\" It diagnoses a misplaced wanting. What Marcus wants is not really the seaside but tranquillity, and tranquillity, he says, \"is nothing else than the good ordering of the mind.\" The rest of the entry works through the things that breed discontent, the badness of men, one's lot from the universe, the body, the hunger for fame, and treats each as a failure of desire to be corrected by recalling how the whole is ordered. It closes on two principles to keep at hand: that \"things do not touch the soul, for they are external and remain immovable\", and that everything we see is already changing. So 4.3 belongs chiefly to the discipline of desire, though as always it uses judgment as its tool.",
+          "Meditations 8.36 belongs to assent. \"Do not disturb thyself by thinking of the whole of thy life.\" Marcus is not telling himself to stop planning. He is correcting a particular error of judgment. The imagination gathers every trouble that might come and presents them all at once, as a single unbearable weight. The remedy is to take each impression as it actually arrives and ask, \"What is there in this which is intolerable and past bearing?\" Then he adds the principle that makes the exercise work: \"neither the future nor the past pains thee, but only the present.\" The present, honestly described, is small. The whole life, as the imagination paints it, is a false impression, because it is not something that is happening. To refuse that picture is to withhold assent from an impression that represents nothing real."
+        ]
+      },
+      {
+        "title": "One Practice Seen From Three Sides",
+        "content": [
+          "Hadot's strongest claim is that the three disciplines are not three separate projects. They are one practice seen from three sides, because they are three activities of one and the same ruling faculty. This follows from Stoic psychology. A. A. Long, in a study of Epictetus summarized in our library, stresses that the Stoics rejected Plato's divided soul. The adult human mind is rational through and through, with no separate irrational part that produces passions on its own; what we call irrational behaviour is reason going wrong, a mistaken judgment and not a rival faculty. If that is right, every desire and every impulse already contains an assent. To desire something is to have assented to the judgment that it is good, and to recoil from something is to have assented to the judgment that it is bad.",
+          "Consider anxiety about an outcome you cannot control: the result of a medical test, the verdict on a proposal, the opinion someone will form of you. In the terms of this session, that anxiety is a failure of desire. You have set your aversion against something that is not in your power, which is exactly what Epictetus warned against, and so you are bound to suffer whether or not the thing happens. But the failure has a judgment inside it, namely that this outcome would be a genuine evil, and by Stoic lights the judgment is false, since only vice is evil. It also spills into action, because an anxious person treats others badly: distracted, short, absorbed in himself. One fault, three faces. Marcus puts the cure plainly: \"it is not this thing that disturbs thee, but thy own judgment about it\". And he turns at once to action: \"why dost thou not rather act than complain?\"",
+          "The same unity shows in what a trained desire asks of us. It asks us to want only virtue and avoid only vice, and to treat everything else, health, wealth, reputation, even the length of life, as indifferent: things that may reasonably be preferred or avoided, but not things on which our good depends. Marcus's portrait of the good man in Meditations 3.16 places his distinction exactly here. Other creatures share sensation and appetite, and even scoundrels can reason their way toward what looks suitable. What remains peculiar to the good man is \"to be pleased and content with what happens, and with the thread which is spun for him\". In 3.12 Marcus states the condition of the happy life in a phrase that holds all three disciplines. Work at what is in front of you by right reason, he says, \"expecting nothing, fearing nothing, but satisfied with thy present activity according to nature\". Expecting nothing and fearing nothing are desire disciplined. Present activity according to nature is action. And the right reason that keeps the divine part pure is assent.",
+          "Meditations 3.6 makes the point as a challenge. If you find anything in human life better than justice, truth, temperance and courage, turn to it with all your soul. But if nothing is better than the divinity within, which \"has subjected to itself all thy appetites, and carefully examines all the impressions\", give place to nothing else. Appetites governed and impressions examined: desire and assent in a single clause. And the entry ends by telling him to \"simply and freely choose the better, and hold to it.\" To choose is to act. The three are inseparable because the self that desires, acts and judges is one self.",
+          "This is also why Marcus treats philosophy as diagnostic rather than decorative. A diagnostic tool is worth having only if it tells you where the trouble is. Faced with a bad hour, the three disciplines let you put three questions: what am I wanting that is not mine to have, what do I owe the people in front of me, and what have I told myself that I have not checked? The comparison is Marcus's own: \"As physicians have always their instruments and knives ready for cases which suddenly require their skill\", so the philosopher keeps his principles ready. A surgeon's kit is not an ornament. It is opened when someone is bleeding."
+        ]
+      },
+      {
+        "title": "An Emperor, Not a Monk",
+        "content": [
+          "One question remains, and it is the one most modern readers bring. If tranquillity is found by retiring into oneself, is Stoicism a philosophy of withdrawal? The discipline of action says no, and Marcus's circumstances make the answer vivid. He was not a hermit. He was emperor, writing in camp between campaigns, and his notebook tells him to act as one. In 3.5 he wants the divinity within him to be the guardian of \"a living being, manly and of ripe age, and engaged in matter political, and a Roman, and a ruler, who has taken his post like a man waiting for the signal which summons him from life\". The retreat of 4.3 is not a retreat from that post.",
+          "Read 4.3 again with this in mind. The retreat into oneself is brief, and its purpose is return. The principles kept there should be few and fundamental, so that recurring to them cleanses the soul and is enough \"to send thee back free from all discontent with the things to which thou returnest.\" And the first remedy the entry offers for discontent with the badness of men is a principle of action: \"that rational animals exist for one another\". The inner citadel, which gives this course its last session, is a place one goes in order to come back. John Joy, in his study of Marcus's ideals, puts it neatly. Marcus kept his own thoughts and the Discourses of Epictetus as his mainstay, and \"Having these he bore his cloister always with him.\" He did not need a monastery because he had a notebook.",
+          "Epictetus had already ruled out the monk's version of the ideal. His second field, the field of duties, exists because the Stoic is not meant to be a statue but to keep up his relations, \"natural and acquired, as a pious man, as a son, as a father, as a citizen\". Hicks glosses this as the whole range of duty, to oneself, to God, to one's neighbour and to mankind at large, covering not only the relations we are born into but those we take on by choice. For Marcus that meant the Senate, the legions, the courts and the petitions of the provinces. Meditations 4.4 gives the reasoning behind the duty. If reason is common to all human beings, then law is common and we are fellow citizens, and \"the world is in a manner a state.\" The discipline of action is that cosmopolitan principle put to work on an ordinary morning.",
+          "Action also has its own way of meeting obstacles, which Marcus describes in 4.1. The ruling part \"makes a material for itself out of that which opposes it\", as a strong fire takes whatever is thrown on it and rises higher. Action is undertaken with reservation: one aims at the good result, does what one can, and if the result is blocked, turns the block into the next occasion for virtue. Here action meets desire again. The emperor wants the campaign to succeed, but he does not hang his good on its success. He hangs it on acting justly, which no enemy can prevent. Of the life lived by right reason Marcus says simply, \"And there is no man who is able to prevent this.\"",
+          "Bring all this to your log. The three columns are not three diaries. They are three angles on one day, and the most useful entries will be the ones that turn up in more than one column: the anxious wait that made you curt with a colleague, the curt word that came from a judgment you never examined. Marcus would ask you to find where the chain began. If the analysis of this session is right, it usually began with an assent given too fast, to the impression that something outside your power was a real evil. The aim of the practice, as Meditations 7.54 puts it, is to exert your skill \"upon thy present thoughts, that nothing shall steal into them without being well examined\", so that the self which judges, acts and desires becomes, over many days, one self in good order."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Epictetus, Discourses 3.1–3.2 (tr. George Long)",
+        "author": "Epictetus",
+        "work": "Discourses",
+        "chunk": "95c629e9-a8de-4286-aa46-1e82996c69ab"
+      },
+      {
+        "label": "Marcus Aurelius, Meditations 11.37 (tr. George Long)",
+        "author": "Marcus Aurelius",
+        "work": "Meditations",
+        "chunk": "bb7e071c-3b0b-4ab6-84c1-f4576fea9cd4"
+      },
+      {
+        "label": "Marcus Aurelius, Meditations 9.6 (tr. George Long)",
+        "author": "Marcus Aurelius",
+        "work": "Meditations",
+        "chunk": "99a8f7f7-1531-48b6-86f4-fdca90980e09"
+      },
+      {
+        "label": "Marcus Aurelius, Meditations 4.1 (tr. George Long)",
+        "author": "Marcus Aurelius",
+        "work": "Meditations",
+        "chunk": "0a5634f5-c299-459e-b573-9343a1a16226"
+      },
+      {
+        "label": "Marcus Aurelius, Meditations 4.3 (tr. George Long)",
+        "author": "Marcus Aurelius",
+        "work": "Meditations",
+        "chunk": "81c52c23-cddc-4f67-8bf4-3cda1ab3760f"
+      },
+      {
+        "label": "Marcus Aurelius, Meditations 4.10 (tr. George Long)",
+        "author": "Marcus Aurelius",
+        "work": "Meditations",
+        "chunk": "48aa149e-860b-4f63-bba6-d4d937d4c423"
+      },
+      {
+        "label": "Marcus Aurelius, Meditations 3.9 (tr. George Long)",
+        "author": "Marcus Aurelius",
+        "work": "Meditations",
+        "chunk": "082915cb-16f8-46a3-8c9e-0809c0c524db"
+      },
+      {
+        "label": "Epictetus, Discourses 3.2 (tr. George Long)",
+        "author": "Epictetus",
+        "work": "Discourses",
+        "chunk": "8edb0533-abfd-4f5c-a345-37ee14b4a8b1"
+      },
+      {
+        "label": "R.D. Hicks, Stoic and Epicurean",
+        "author": "R.D. Hicks",
+        "work": "Stoic and Epicurean",
+        "chunk": "2fc42b48-e394-4840-a722-65964d6420bd"
+      },
+      {
+        "label": "R.D. Hicks, Stoic and Epicurean",
+        "author": "R.D. Hicks",
+        "work": "Stoic and Epicurean",
+        "chunk": "36f1f044-5452-4fb4-94a7-c42796c93c87"
+      },
+      {
+        "label": "R.D. Hicks, Stoic and Epicurean",
+        "author": "R.D. Hicks",
+        "work": "Stoic and Epicurean",
+        "chunk": "db25e349-0ed9-4b71-9710-b187d7c431e1"
+      },
+      {
+        "label": "Marcus Aurelius, Meditations 8.7 (tr. George Long)",
+        "author": "Marcus Aurelius",
+        "work": "Meditations",
+        "chunk": "4c461fd7-2ad6-4af4-bcb7-7ff5df603cb6"
+      },
+      {
+        "label": "Marcus Aurelius, Meditations 3.11 (tr. George Long)",
+        "author": "Marcus Aurelius",
+        "work": "Meditations",
+        "chunk": "28d57d81-824c-416d-81f0-ddd99fc08a65"
+      },
+      {
+        "label": "Marcus Aurelius, Meditations 6.11 (tr. George Long)",
+        "author": "Marcus Aurelius",
+        "work": "Meditations",
+        "chunk": "7d205edd-35da-4474-bbec-704b2fd31a3a"
+      },
+      {
+        "label": "Marcus Aurelius, Meditations 8.36 (tr. George Long)",
+        "author": "Marcus Aurelius",
+        "work": "Meditations",
+        "chunk": "dd6fbc62-dbf0-457e-a2c7-378885d178c8"
+      },
+      {
+        "label": "A.A. Long, Stoic Studies",
+        "author": "A.A. Long",
+        "work": "Stoic Studies",
+        "chunk": "d538e7a5-ad3b-44ea-a75d-f715d0c7ebe1"
+      },
+      {
+        "label": "Marcus Aurelius, Meditations 8.47 (tr. George Long)",
+        "author": "Marcus Aurelius",
+        "work": "Meditations",
+        "chunk": "d77df768-dd60-4e1c-b174-0619db425fbd"
+      },
+      {
+        "label": "Marcus Aurelius, Meditations 3.16 (tr. George Long)",
+        "author": "Marcus Aurelius",
+        "work": "Meditations",
+        "chunk": "0f64d7c7-d182-44d0-ba03-cc8b1895cf43"
+      },
+      {
+        "label": "Marcus Aurelius, Meditations 3.12 (tr. George Long)",
+        "author": "Marcus Aurelius",
+        "work": "Meditations",
+        "chunk": "822d6a21-e578-4d73-af95-0d4005916a7b"
+      },
+      {
+        "label": "Marcus Aurelius, Meditations 3.6 (tr. George Long)",
+        "author": "Marcus Aurelius",
+        "work": "Meditations",
+        "chunk": "2ddde882-2627-42b9-8cc1-99083d389d7b"
+      },
+      {
+        "label": "Marcus Aurelius, Meditations 3.13 (tr. George Long)",
+        "author": "Marcus Aurelius",
+        "work": "Meditations",
+        "chunk": "db916b0c-3c4b-4458-b500-cf32353d427e"
+      },
+      {
+        "label": "Marcus Aurelius, Meditations 3.5 (tr. George Long)",
+        "author": "Marcus Aurelius",
+        "work": "Meditations",
+        "chunk": "d5e9d154-6a8d-48dd-a179-4560020beaba"
+      },
+      {
+        "label": "John C. Joy, The Emperor Marcus Aurelius - A study in ideals",
+        "author": "John C. Joy",
+        "work": "The Emperor Marcus Aurelius - A study in ideals",
+        "chunk": "931ed01c-66a9-4df1-bcf8-defdbc62fbcd"
+      },
+      {
+        "label": "Marcus Aurelius, Meditations 4.4 (tr. George Long)",
+        "author": "Marcus Aurelius",
+        "work": "Meditations",
+        "chunk": "a9ba6689-2967-4999-9d27-326758baba3d"
+      },
+      {
+        "label": "Marcus Aurelius, Meditations 7.54 (tr. George Long)",
+        "author": "Marcus Aurelius",
+        "work": "Meditations",
+        "chunk": "727150b7-5aac-4796-96f7-1bd959d5aeda"
+      }
+    ],
+    "model": "claude",
+    "generatedAt": "2026-12-11T01:16:11.671Z"
+  },
 };
