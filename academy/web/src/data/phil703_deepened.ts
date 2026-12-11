@@ -844,4 +844,214 @@ export const PHIL703_DEEPENED: Record<number, DeepenedSession> = {
     "model": "claude",
     "generatedAt": "2026-12-11T14:57:59.281Z"
   },
+  6: {
+    "briefing": "Discourses 2.14 to 2.18 are about the distance between the classroom and the street. A Roman visitor asks what philosophy is for, and Epictetus answers that the philosopher arranges his wishes \"so that neither any of the things which are taking place shall take place contrary to our wish, nor any of the things which do not take place shall not take place when we wish that they should.\" The rest of the sequence asks why so few students get there.\n\nDiscourses 2.15 blocks a dangerous misreading: firmness in a bad judgment is not Stoic strength. \"This is the tone (energy) of madness, not of health.\" Discourses 2.16 names the scandal of the school, that students who argue well in class fall apart at sea. Discourses 2.17 explains why people quarrel at all: not over their general notions of good and just, which everyone shares, but over how to apply them to this case. And Discourses 2.18 gives the law of habit, with an exercise anyone can start today: \"count the days on which you have not been angry.\"\n\nAs you read, notice how often Epictetus turns on his own students and on himself. He does not exempt the teacher; he admits that he panics at sea. Notice too that every one of these discourses ends in practice. The practice for this session is a tally. Choose one habit to starve, and count the days you do not feed it.\n\nKeep one question in mind as you read: where in your own life does a good principle fail at the point of use? You may share every value with a colleague or a relative and still quarrel daily, because you apply those values differently. Epictetus thinks most social friction lives there, and that it yields only to slow training. His word for the result is the athlete: \"This is the true athlete, the man who exercises himself against such appearances.\"",
+    "parts": [
+      {
+        "title": "What a Philosopher Does: Discourses 2.14",
+        "content": [
+          "Discourses 2.14 opens with a small scene. \"When a certain Roman entered with his son and listened to one reading, Epictetus said: This is the method of instruction; and he stopped.\" The visitor, Naso, asks him to go on, and Epictetus explains why he paused. Every art is tedious to watch while it is being learned. Watching a shoemaker learn, or a smith, or a music student practising, is unpleasant to an outsider, but the shoe, the iron work and the music show what the training was for. Philosophy is no different. Its lessons are dull to a visitor. Its product is a kind of life.",
+          "What is that product? Epictetus gives the outsider a one-sentence account. The philosopher adjusts his own wishes to what actually happens, \"so that neither any of the things which are taking place shall take place contrary to our wish, nor any of the things which do not take place shall not take place when we wish that they should.\" The result is \"not to fail in the desire, nor to fall in with that which they would avoid; without uneasiness, without fear, without perturbation to pass through life themselves, together with their associates maintaining the relations both natural and acquired.\" Notice the last clause. This is not a recipe for withdrawal. The list that follows is the list from session 5: son, father, brother, citizen, wife, neighbour, fellow traveller, ruler, ruled. The calm is meant to be carried into society, not kept away from it.",
+          "How is it achieved? By learning certain things, as a carpenter or a pilot does. \"The philosophers say that we ought first to learn that there is a God and that he provides for all things,\" and then what the gods are like, since whoever would please them must try to resemble them. \"If the divine is faithful, man also must be faithful; if it is free, man also must be free; if beneficent, man also must be beneficent.\" Then Epictetus tells his visitor that he must begin by understanding words. The Roman is offended: he uses words every day. Epictetus answers that he uses them as the illiterate use writing, \"as cattle use appearances: for use is one thing, understanding is another.\"",
+          "Naso is a successful man. He is rich, Caesar knows him, he pays his debts and returns favours and injuries alike. Epictetus warns him that if he were shown that he lacks the most necessary things, he would leave in a bad temper. Yet what harm is done, \"unless the mirror also injures the ugly man because it shows him to himself such as he is\"? Nobody calls a doctor insulting for diagnosing a fever. But tell a man \"Your desires are inflamed, your aversions are low, your intentions are inconsistent,\" and that his opinions \"are rash and false,\" and he goes away saying that you insulted him. This, too, is a lesson for life among others. Correction is a service, and the person who cannot receive it cannot be helped.",
+          "Then the image the quiz calls the festival. Life is like a crowded market fair. \"Beasts are brought to be sold and oxen; and the greater part of the men come to buy and sell, and there are some few who come to look at the market and to inquire how it is carried on, and why, and who fixes the meeting and for what purpose.\" Most people, Epictetus says, are like the cattle: they \"trouble themselves about nothing except their fodder,\" and he counts possessions, lands, slaves and offices as fodder. A few come to the fair to watch, \"men who love to look on and consider what is the world, who governs it.\" They conclude that so ordered a system must have an administrator, and they ask what relation they have to him. \"They are ridiculed by the many, as the spectators at the fair are by the traders.\" This is the discipline of desire stated on a cosmic scale. First understand how the whole is run, then stop demanding that it be run otherwise."
+        ]
+      },
+      {
+        "title": "Firmness Is Not Enough: Discourses 2.15",
+        "content": [
+          "Discourses 2.15 corrects a misreading that the previous lessons invite. Some students hear that a person ought to be firm and that the will cannot be compelled, and conclude that \"they ought without deviation to abide by everything which they have determined. But in the first place that which has been determined ought to be sound (true).\" Epictetus compares it to muscle tone. He wants tone in the body, but the tone of a healthy athlete, not the rigid strength of a man in a frenzy. Of that, he says, \"this is not tone, but atony,\" a failure of right tone that only looks like strength.",
+          "The case he gives is grim. One of his companions, for no good reason, had resolved to starve himself to death. On the third day Epictetus went to ask why. The answer was only \"I have resolved,\" and then \"We ought to keep to our determinations.\" Epictetus answered: \"We ought to keep not to all our determinations, but to those which are right.\" If you were persuaded that it was night at noon, would you hold to that too? The order of operations is fixed. \"Will you not make the beginning and lay the foundation in an inquiry whether the determination is sound or not sound, and so then build on it firmness and security?\" And if the foundation is bad, \"will not your miserable little building fall down the sooner, the more and the stronger are the materials which you shall lay on it?\"",
+          "This is why Epictetus calls the starving man's resolve madness and not health. Firmness is a virtue only when the judgment held is sound; applied to a rotten judgment, it armours the disease. Madmen too are firm, \"the more firmly they form a judgment on things which do not exist, the more hellebore\" they need, hellebore being the ancient remedy for madness. \"This is the tone (energy) of madness, not of health.\" The same obstinacy that today refuses money could tomorrow accept a bribe for no reason, and defend that with the same words. Epictetus closes with a medical picture. A sick soul leans now this way, now that, \"but if to this inclination and movement there is added a tone (obstinate resolution), then the evil becomes past help and cure.\"",
+          "The companion was persuaded, with difficulty, and lived. Others cannot be moved, and Epictetus says he now understands the proverb \"That you can neither persuade nor break a fool.\" The lesson for society is direct. A person who takes up Stoic firmness before learning Stoic examination becomes not a sage but a wall: closed to correction, admiring his own rigidity, and harder to help than someone with no principles at all. Examine first. Then be immovable."
+        ]
+      },
+      {
+        "title": "Learned in School, Shipwrecked at Sea: Discourses 2.16",
+        "content": [
+          "Discourses 2.16 has a title that reads as a confession: \"That We Do Not Strive to Use Our Opinions About Good and Evil.\" Every student can recite the catechism. \"Where is the good? In the will.\" Where is evil? In the will. Where is neither? In what is outside it. But does anyone practise giving those answers to events, the way we practise answering questions in class? When money is offered, have you rehearsed the answer that money is not a good? \"Have you practiced yourself in these answers, or only against sophisms?\" Then do not be surprised that you improve where you train and stay the same where you do not.",
+          "Epictetus gives two portraits. The orator has written well and memorised his speech, and is still anxious, because he has trained in declaiming but never in what praise and blame are. The lute player \"knows how to play, sings well, and has a fine dress, and yet he trembles when he enters on the stage; for these matters he understands, but he does not know what a crowd is, nor the shouts of a crowd, nor what ridicule is.\" Then the diagnosis, aimed at everyone in the room. \"What do we admire? Externals. About what things are we busy? Externals.\" Is it any wonder that we are afraid?",
+          "He turns the point on himself. \"Now in the school we are irritable and wordy; and if any little question arises about any of these things, we are able to examine them fully. But drag us to practice, and you will find us miserably shipwrecked.\" Then the test: \"Let some disturbing appearance come on us, and you will know what we have been studying and in what we have been exercising ourselves.\" That last sentence is the key to the whole discourse. In a crisis we produce what we have rehearsed. If you have rehearsed definitions, you will produce definitions, perhaps eloquently, and they will not help. Only what you have practised applying under small pressures will be there under great ones.",
+          "His own example is honest and funny. At sea, looking at deep water and no land, \"I am out of my mind and imagine that I must drink up all this water if I am wrecked, and it does not occur to me that three pints are enough. What then disturbs me? The sea? No, but my opinion.\" In an earthquake he imagines the city falling on him, when one small stone would be enough. Without training, he says, \"we are always adding something to the appearance and representing things to be greater than what they are.\" And to the person who prays to be spared anxiety he answers: \"Fool, have you not hands, did not God make them for you?\" You were given endurance and greatness of mind. Use them, and stop praying that your nose may not run.",
+          "Why does eloquence in a crisis not count as progress? Because it is not what Epictetus is looking for. \"Give me a man who cares how he shall do anything, not for the obtaining of a thing, but who cares about his own energy.\" Davidson notes that Epictetus \"often speaks disparagingly of the power of resolving syllogisms, and of dealing with hypothetical arguments, as compared with the power over oneself and the right use of appearances.\" The student who can argue every case and still weeps when he must leave Athens should, Epictetus says, have been honest about what he did in school. Instead, \"why did you write yourself a philosopher, when you might have written the truth\"?",
+          "The discourse ends with a call to grow up. \"Will you not be weaned now, like children, and take more solid food, and not cry after mammas and nurses,\" for the places and people you are used to? The fear that leaving will grieve others is the same mistake: what grieves them is their own opinion, as yours grieves you. \"My man, as the proverb says, make a desperate effort on behalf of tranquillity of mind, freedom, and magnanimity.\" You are not Hercules, and you cannot cleanse the world of its monsters. \"Clear away your own\": sadness, fear, desire, envy and malice."
+        ]
+      },
+      {
+        "title": "Where Quarrels Begin: Discourses 2.17 and 1.22",
+        "content": [
+          "Discourses 2.17, \"How We Must Adapt Preconceptions to Particular Cases,\" begins with the first step of any education. \"What is the first business of him who philosophizes? To throw away self-conceit.\" The reason is simple: \"For it is impossible for a man to begin to learn that which he thinks that he knows.\" And the thing we most think we know is what good, bad, just and shameful mean, because we use those words all day.",
+          "Epictetus answers the rhetorician Theopompus, who mocked Plato for wanting everything defined. Of course we had notions of the good before Plato. \"Now who tells you, Theopompus, that we had not natural notions of each of these things and preconceptions\" of them? The trouble lies elsewhere. \"But it is not possible to adapt preconceptions to their correspondent objects if we have not distinguished (analyzed) them, and inquired what object must be subjected to each preconception.\" Doctors show the point. Everyone before Hippocrates spoke of health, yet one physician says starve the patient, another feed him, another bleed him. Why? Because \"a man cannot properly adapt the preconception of health to particulars.\"",
+          "Discourses 1.22 states the doctrine in its sharpest form. \"Precognitions are common to all men, and precognition is not contradictory to precognition.\" Everyone agrees that the good is useful and to be pursued, and that justice is fine. \"When then does the contradiction arise? It arises in the adaptation of the precognitions to the particular cases.\" Nobody goes to war over the sentence that holiness should be honoured. \"This is the dispute among the Jews and the Syrians and the Egyptians and the Romans,\" not over whether the holy is to be preferred, but \"whether it is holy to eat pig's flesh or not holy.\" Agamemnon and Achilles both agree that one ought to do what is right. They quarrel over whether Chryseis should be returned. \"It is certain that one of the two makes a wrong adaptation of the precognition\" of duty.",
+          "Two consequences follow, and both matter for living among others. First, we never conflict over preconceptions; we conflict at their application. \"For, generally, if all of us who use those words know sufficiently each of them,\" Epictetus asks, \"why do we differ, why do we quarrel, why do we blame one another?\" Second, two sincere people can share every abstract value and still be enemies, because they apply those values differently. Sincerity is therefore no evidence that you are right. Hicks describes the task this sets: \"by reflection to work out and elaborate these vague preconceptions and make them articulate and distinct, in order that these moral notions may be applied as the standard by which to judge the things of actual experience.\" Education trains application, not conviction.",
+          "Medea is Epictetus's example of conviction gone wrong. She could not bear that what she wanted did not happen, and so she killed her children to punish Jason. In a sense she understood something true, \"for she had a just opinion what it is for a thing not to succeed which a person wishes.\" Her error was in application. \"This is the aberration of soul which possesses great energy. For she did not know wherein lies the doing of that which we wish; that you cannot get this from without, nor yet by the alteration and new adaptation of things.\" Had she not set her desire on Jason, nothing she desired would have failed. The force of her will was real; it was aimed at the wrong object."
+        ]
+      },
+      {
+        "title": "Feeding and Starving the Fire: Discourses 2.18",
+        "content": [
+          "Discourses 2.18 is titled \"How We Should Struggle Against Appearances,\" and it begins with a law. Every habit and faculty \"is maintained and increased by the corresponding actions: the habit of walking by walking, the habit of running by running. If you would be a good reader, read; if a writer, write.\" Stop reading for thirty days, or lie in bed for ten and then try a long walk, and you will see the result. \"Generally then if you would make anything a habit, do it; if you would not make it a habit, do not do it, but accustom yourself to do something else in place of it.\"",
+          "The same law governs the soul. \"When you have been angry, you must know that not only has this evil befallen you, but that you have also increased the habit, and in a manner thrown fuel upon fire.\" An outburst is never only an episode; it is a deposit. The same is true of desire. If reason checks a desire for money, the mind returns to its own authority. If nothing checks it, the next appearance finds it readier, and \"it is inflamed to desire quicker than before\" until the love of money hardens into a disease. There are no neutral repetitions. Every assent feeds a habit or starves one.",
+          "This is why the half cured soul is in special danger. \"For he who has had a fever, and has been relieved from it, is not in the same state that he was before, unless he has been completely cured.\" Something like this happens in the soul. Traces and blisters remain, and unless they are fully healed, \"when he is again lashed on the same places, the lash will produce not blisters (weals) but sores.\" Insight into a vice is the diagnosis. It is not the cure, and a person who stops at insight relapses at the first occasion.",
+          "Then the exercise, plain enough to start tonight. \"If then you wish not to be of an angry temper, do not feed the habit: throw nothing on it which will increase it: at first keep quiet, and count the days on which you have not been angry.\" Epictetus describes the progress in the first person: \"I used to be in passion every day; now every second day; then every third, then every fourth. But if you have intermitted thirty days, make a sacrifice to God.\" The reason is the law again. \"For the habit at first begins to be weakened, and then is completely destroyed.\" He is prescribing a streak, a count of days kept, nearly two thousand years before habit trackers.",
+          "He adds a protocol for the moment when the appearance is strong. First, slow it down: \"Appearances, wait for me a little: let me see who you are, and what you are about.\" Do not let it paint pictures of what will follow, or it will carry you off. Second, set a better picture against it: \"bring in to oppose it some other beautiful and noble appearance and cast out this base appearance.\" Remember Socrates and the victory he won over himself; recall how a day feels when you have won. Third, enlist your self-respect: \"Be willing at length to be approved by yourself, be willing to appear beautiful to God.\" The struggle is real athletics. \"This is the true athlete, the man who exercises himself against such appearances.\"",
+          "The discourse ends with a warning about delay. If you are beaten and promise to win next time, and then say the same again, you will become so weak that you no longer notice your wrongdoing, and \"you will even begin to make apologies (defenses) for your wrongdoing.\" Hicks sums up the teaching: \"Every failure strengthens the evil habit,\" and yet \"failures and backslidings should be no ground for discouragement.\" Davidson puts the hopeful side: \"as virtue is by degrees contracted, vice is by degrees abandoned.\" That is why this session's practice is a count. Choose one habit to starve, mark each day you do not feed it, and when a streak breaks, start counting again. A restarted streak is still a streak."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Epictetus, Discourses 2.14 (tr. George Long)",
+        "author": "Epictetus",
+        "work": "Discourses",
+        "chunk": "788bb11e-3faa-4c96-942a-5a99f5542f74"
+      },
+      {
+        "label": "Epictetus, Discourses 2.15 (tr. George Long)",
+        "author": "Epictetus",
+        "work": "Discourses",
+        "chunk": "17b2f0d8-d65c-41ed-86b6-f6a3494763bb"
+      },
+      {
+        "label": "Epictetus, Discourses 2.16 (tr. George Long)",
+        "author": "Epictetus",
+        "work": "Discourses",
+        "chunk": "8d473bd0-b9a3-48ac-83df-16b0243ee5b8"
+      },
+      {
+        "label": "Epictetus, Discourses 2.17 (tr. George Long)",
+        "author": "Epictetus",
+        "work": "Discourses",
+        "chunk": "379db07b-7854-42c0-bbf1-4f4b9d903e48"
+      },
+      {
+        "label": "Epictetus, Discourses 2.18 (tr. George Long)",
+        "author": "Epictetus",
+        "work": "Discourses",
+        "chunk": "a94fa3df-51dd-41e2-b090-d798e616362c"
+      },
+      {
+        "label": "Epictetus, Discourses 2.18 (tr. George Long)",
+        "author": "Epictetus",
+        "work": "Discourses",
+        "chunk": "4d679650-4c0c-4589-b70f-5a922cdacb9c"
+      },
+      {
+        "label": "Epictetus, Discourses 1.22 (tr. George Long)",
+        "author": "Epictetus",
+        "work": "Discourses",
+        "chunk": "b4053f65-d4e4-4010-80c4-c46669be8f48"
+      },
+      {
+        "label": "Epictetus, Discourses 2.18 (tr. George Long)",
+        "author": "Epictetus",
+        "work": "Discourses",
+        "chunk": "e2bb3346-e979-4736-a8f3-17560de15922"
+      },
+      {
+        "label": "Epictetus, Discourses 2.14 (tr. George Long)",
+        "author": "Epictetus",
+        "work": "Discourses",
+        "chunk": "306bf727-b488-4889-8c58-ad5fcaa74ebc"
+      },
+      {
+        "label": "Epictetus, Discourses 2.14 (tr. George Long)",
+        "author": "Epictetus",
+        "work": "Discourses",
+        "chunk": "8ac883a0-23e1-47d6-80b8-4130bbf64c5b"
+      },
+      {
+        "label": "Epictetus, Discourses 2.14 (tr. George Long)",
+        "author": "Epictetus",
+        "work": "Discourses",
+        "chunk": "51712fe0-79a6-4aee-b704-3135b2babf86"
+      },
+      {
+        "label": "Epictetus, Discourses 2.14 (tr. George Long)",
+        "author": "Epictetus",
+        "work": "Discourses",
+        "chunk": "927102e1-918f-43eb-9b98-71325cb650d1"
+      },
+      {
+        "label": "Epictetus, Discourses 2.15 (tr. George Long)",
+        "author": "Epictetus",
+        "work": "Discourses",
+        "chunk": "b3a94cc4-7b63-4ec5-b76a-ac27bd91ab4d"
+      },
+      {
+        "label": "Epictetus, Discourses 2.16 (tr. George Long)",
+        "author": "Epictetus",
+        "work": "Discourses",
+        "chunk": "51db05ad-35b5-4c02-a48b-23c81ba70a1b"
+      },
+      {
+        "label": "Epictetus, Discourses 2.16 (tr. George Long)",
+        "author": "Epictetus",
+        "work": "Discourses",
+        "chunk": "e901f53e-8ec6-42ab-ae39-4f6d7abc2140"
+      },
+      {
+        "label": "W.L. Davidson, The Stoic Creed",
+        "author": "W.L. Davidson",
+        "work": "The Stoic Creed",
+        "chunk": "71fbda93-2a52-4ca0-ad43-d10df1b0a3c3"
+      },
+      {
+        "label": "Epictetus, Discourses 2.16 (tr. George Long)",
+        "author": "Epictetus",
+        "work": "Discourses",
+        "chunk": "5ff391e6-4f90-4a6d-ba17-ae0f7dab7afe"
+      },
+      {
+        "label": "Epictetus, Discourses 2.16 (tr. George Long)",
+        "author": "Epictetus",
+        "work": "Discourses",
+        "chunk": "7e9e2600-b4ab-442d-a327-61960829634d"
+      },
+      {
+        "label": "Epictetus, Discourses 2.17 (tr. George Long)",
+        "author": "Epictetus",
+        "work": "Discourses",
+        "chunk": "216a780f-4df1-42a4-8e7f-edd9cade2dfe"
+      },
+      {
+        "label": "Epictetus, Discourses 2.17 (tr. George Long)",
+        "author": "Epictetus",
+        "work": "Discourses",
+        "chunk": "570fa6f0-08dc-4144-b504-3fc8880d94c9"
+      },
+      {
+        "label": "R.D. Hicks, Stoic and Epicurean",
+        "author": "R.D. Hicks",
+        "work": "Stoic and Epicurean",
+        "chunk": "c60d2cfc-2e43-43b8-815b-90c36d12e3bf"
+      },
+      {
+        "label": "Epictetus, Discourses 2.17 (tr. George Long)",
+        "author": "Epictetus",
+        "work": "Discourses",
+        "chunk": "ee6f26d7-62e9-4ce1-9fe0-f0f570dce5ef"
+      },
+      {
+        "label": "Epictetus, Discourses 2.18 (tr. George Long)",
+        "author": "Epictetus",
+        "work": "Discourses",
+        "chunk": "671526df-342d-4dcc-91b0-c357b6c0adf3"
+      },
+      {
+        "label": "R.D. Hicks, Stoic and Epicurean",
+        "author": "R.D. Hicks",
+        "work": "Stoic and Epicurean",
+        "chunk": "40a313cc-9238-4816-86a1-3acd3b101042"
+      },
+      {
+        "label": "W.L. Davidson, The Stoic Creed",
+        "author": "W.L. Davidson",
+        "work": "The Stoic Creed",
+        "chunk": "380a1091-4176-42d6-b983-8a12ddbd4f51"
+      }
+    ],
+    "model": "claude",
+    "generatedAt": "2026-12-11T15:03:56.746Z"
+  },
 };
