@@ -1,0 +1,491 @@
+{
+  "course": "phil-702",
+  "session_id": 4,
+  "title": "The Discipline of Action: Doing Your Duty Without Attachment",
+  "generated_at": "2026-12-11T01:27:10.201Z",
+  "model": "claude",
+  "models_used": [
+    "claude"
+  ],
+  "effort": null,
+  "method": "Written in a Claude thread from rag_corpus searches, no API run. Every quotation was checked against the stored passage by SQL.",
+  "sql_checked_at": "2026-12-11: 65 quotations and 29 cited passages checked against rag_corpus, 0 failed",
+  "status": "accepted",
+  "problems": [],
+  "stats": {
+    "briefingWords": 434,
+    "sessionWords": 2781,
+    "parts": 4,
+    "distinctCites": 29
+  },
+  "usage": {},
+  "cost_usd": 0,
+  "briefing": [
+    {
+      "text": "The second discipline governs what Epictetus called impulse, the movement of the soul toward action. Where the discipline of desire asks what you should want, the discipline of action asks what you should do, and above all what you should do for and toward other people. It is the most social of the three. Marcus was at once a son, a husband, a father, a friend, a judge, a general and an emperor, and every one of those roles carried duties. This session is about how he tried to carry them all without resentment, without staking his peace on how things turned out, and without letting other people's failures become his excuse.",
+      "cites": []
+    },
+    {
+      "text": "Two Stoic ideas stand behind the discipline. The first is oikeiōsis, often translated as appropriation or affinity: the natural movement by which a creature first cares for itself and then, as reason grows, extends its care outward. R.D. Hicks, summarizing the doctrine from Cicero, puts the first step plainly: \"The primary duty is that the creature should maintain itself in its natural constitution\". The second idea is kathēkon, the appropriate or fitting act, the thing a person of your nature should do in your role and your circumstances. Epictetus compresses it into one sentence: \"Duties are universally measured by relations\".",
+      "cites": [
+        "e45568e6-43ad-470f-8688-d20b46e8e751",
+        "3549ef19-48cc-47f7-8170-a365937664d3"
+      ]
+    },
+    {
+      "text": "The session's central image is an archer. His task is to aim well and release cleanly. Whether the arrow strikes depends also on the wind. The Stoic acts with full effort and holds the result with what the school called a reservation, a silent clause attached to every intention: if nothing prevents it. Marcus reminds himself in Meditations 6.50 \"that thy attempt was with a reservation\", and that he did not set out to do the impossible.",
+      "cites": [
+        "db07e7e6-f3f1-4416-afa3-1af900c90e94",
+        "56f4a10c-a9b2-4d90-87dd-9e242c812e65"
+      ]
+    },
+    {
+      "text": "Prepare in two steps. First, read Book V from entry 9 to 36 and Book VI entries 1 to 20, and mark each entry that concerns a duty (D) or a difficult person (P). Notice how often the two letters land on the same entry. Second, read Pierre Hadot's chapter on the discipline of action in The Inner Citadel. Then list the roles you hold this week, as Marcus does in Book V when he asks how he has behaved \"to the gods, thy parents, brethren, children, teachers\", and beside each write one duty it asks of you.",
+      "cites": [
+        "86f2a08b-d504-46e0-b144-52ccffafb8d3"
+      ]
+    },
+    {
+      "text": "Bring one sentence with you, the shortest rule in the notebook, from Meditations 12.17: \"If it is not right, do not do it: if it is not true, do not say it.\" Notice what the test leaves out. It does not ask whether the duty is pleasant.",
+      "cites": [
+        "d61c2eb8-aa95-435d-9959-9dc911964c9a"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "title": "Duty Measured by Relations",
+      "paragraphs": [
+        {
+          "text": "The Stoics did not begin their account of duty with rules. They began with an observation about living things. Every animal, from the moment it is born, cares for its own constitution, seeks what preserves it and shrinks from what threatens it. This is oikeiōsis, the sense that something belongs to you and concerns you. Hicks, following Cicero's account, traces how it develops in a human being. First comes the primary duty of self-preservation; \"next, that it should cleave to all that is in harmony with nature and spurn all that is not\". Then something new happens. As soon as a person \"has seen the regular order and harmony ofconduct, he then values that harmony far higher than all the objects for which he had felt the earliest affection\". The care that began with the self widens to family, city and finally the whole human race, and what it comes to value most is not any object but the right ordering of conduct itself.",
+          "cites": [
+            "e45568e6-43ad-470f-8688-d20b46e8e751"
+          ]
+        },
+        {
+          "text": "From that widening circle come the duties. The Stoic term is kathēkon, the appropriate act. Émile Bréhier's account of Chrysippus explains that an appropriate act is one that accords with nature whether or not it is done virtuously. Raising children, returning a deposit and taking part in public life are all appropriate acts, and a bad person can perform them. What the sage adds is the perfect performance of the same act, from a settled understanding of why it is right. So the discipline of action is not a search for special heroic deeds. It is the ordinary work of a person's roles, done in the right spirit.",
+          "cites": [
+            "681b7aba-219d-4cfd-97ee-4eee0ce71032"
+          ]
+        },
+        {
+          "text": "How do you find the appropriate act? Epictetus's answer in the handbook is simple: look at the relation. \"Duties are universally measured by relations\". Is a man your father? Then you owe him care and patience. The hard case follows at once. \"But suppose that he is a bad father. Were you then by nature made akin to a good father? No; but to a father.\" The duty comes from the relation, not from the other person's merit. The same holds for a brother who wrongs you: \"do not examine what he is doing, but what you must do that your will shall be conformable to nature.\" By the same method, Epictetus says, you discover \"your duty from the relation of a neighbour, from that of a citizen, from that of a general\".",
+          "cites": [
+            "3549ef19-48cc-47f7-8170-a365937664d3"
+          ]
+        },
+        {
+          "text": "Hicks stresses how binding this was for the Stoics. The duties of a role can be hard to work out, but \"in any given case there is a line of action prescribed by the relation, whether durable or temporary, occasional or normal, and, however hard to determine, this course of conduct, as being conformable to reason, is absolutely and unconditionally binding.\" He adds that the highest class of duties includes the ones \"which the unwise systematically ignore, such as universal, disinterested benevolence, renunciation of revenge, love of enemies.\" Those three phrases are a fair summary of the last part of this session.",
+          "cites": [
+            "42a41fb3-a79b-4b5b-a24c-c120bb7e2715"
+          ]
+        },
+        {
+          "text": "Marcus audits himself in exactly these terms. Meditations 5.31 runs through his relations one by one: \"How hast thou behaved hitherto to the gods, thy parents, brethren, children, teachers, to those who looked after thy infancy, to thy friends, kinsfolk, to thy slaves?\" One role, though, he treats as a danger in its own right. Meditations 6.30 opens with a warning: \"Take care that thou art not made into a Caesar, that thou art not dyed with this dye; for such things happen.\" The office was a relation like any other, with its own duties, but it was also a force that could reshape the man who held it. Marcus's defence was to name the qualities he meant to keep, \"simple, good, pure, serious, free from affectation, a friend of justice\", and to choose a model: \"Do everything as a disciple of Antoninus.\" He would do the emperor's work without becoming what emperors tended to become.",
+          "cites": [
+            "86f2a08b-d504-46e0-b144-52ccffafb8d3",
+            "f51bbfc9-e304-4174-a694-a7e4423d7d30"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "The Archer, the Ball-Player and the Reserve Clause",
+      "paragraphs": [
+        {
+          "text": "Once you know your duty, how should you hold the outcome? The Stoics answered with images from sport. Cicero, reporting the Stoic view, uses the archer. \"The archer ought to do all in his power to aim straight at the target\". The aiming is his task and his good. The hit is something he wants and works for, but it also depends on the wind, the bow and the distance. An archer who makes the hit the condition of his peace has made a mistake about what his job is. His job is the aim and the release, and the rest is indifferent in the Stoic sense: worth preferring, not worth his peace.",
+          "cites": [
+            "db07e7e6-f3f1-4416-afa3-1af900c90e94"
+          ]
+        },
+        {
+          "text": "Epictetus prefers the ball-player. In Discourses 2.5 he describes \"those doing who play at ball skillfully\". Nobody playing well treats the ball itself as good or bad; the skill is all in the throwing and catching. \"In this therefore is the skill, in this the art, the quickness, the judgment\". Then he raises the stakes. Socrates at his trial was playing ball too, and the ball was \"Life, chains, banishment, a draught of poison, separation from wife, and leaving children orphans.\" He still \"did play and threw the ball skillfully.\" The lesson is stated in one line: \"we must employ all the care of the players, but show the same indifference about the ball.\" Epictetus adds a craftsman's image: \"the weaver does not make wool, but exercises his art upon such as he receives.\"",
+          "cites": [
+            "50e1f924-1c89-4567-8727-a8cbe36f8993"
+          ]
+        },
+        {
+          "text": "It would be easy to read the indifference as permission to be careless. Epictetus closes off that reading in the same discourse. \"Should we use such things carelessly? In no way\". The material is indifferent, but how we handle it is not: \"we should act carefully because the use is not indifferent\". This is the hinge of the whole discipline. The effort is unconditional. Only the outcome is held lightly. The ball-player who stops trying because the ball does not matter has not become a Stoic. He has stopped playing.",
+          "cites": [
+            "aafdbbda-f24e-4075-a12c-df688c58a149"
+          ]
+        },
+        {
+          "text": "The practical form of this attitude is what scholars call the reserve clause, from the Greek hupexairesis. Every intention is formed with a silent condition: I will do this, if nothing prevents it. Seneca describes the wise man who \"begins everything with the saving clause\", namely \"If nothing shall occur to the contrary.\" He adds that \"It is an imprudent confidence to trust that fortune will be on our side\", and that the wise man \"weighs certainty of purpose against uncertainty of result.\" The clause is not an excuse for half-effort. It is an honest admission that the result depends on more than the actor.",
+          "cites": [
+            "1e986073-2725-4572-a294-f73b62a0e5a7"
+          ]
+        },
+        {
+          "text": "Epictetus gives a homely example in the handbook. Before going to the public baths, picture what happens there, the splashing, pushing and stealing, and say to yourself, \"I now intend to bathe, and to maintain my will in a manner conformable to nature.\" Then, if something goes wrong at the bath, you can remind yourself that bathing was not your only intention: \"I intended also to maintain my will in a way conformable to nature; but I shall not maintain it so, if I am vexed at what happens.\" Every project has two aims folded together, the external result and the quality of your own conduct. The reserve clause keeps the second safe when the first fails.",
+          "cites": [
+            "dfc05da8-a3d4-4483-8d53-2c2a732664f1"
+          ]
+        },
+        {
+          "text": "Marcus builds the clause into his picture of the ruling part. Meditations 4.1 says that it \"moves towards its purpose, under certain conditions, however; and it makes a material for itself out of that which opposes it\". Meditations 6.50 spells out the consequence. When someone blocks you by force, turn to another virtue, \"and remember that thy attempt was with a reservation\", that \"thou didst not desire to do impossibilities.\" What you desired was the effort, and the effort was made. Meditations 8.32 describes what happens next: \"by acquiescing in the hindrance and by being content to transfer thy efforts to that which is allowed, another opportunity of action is immediately put before thee in place of that which was hindered\". And Meditations 5.20 states the principle at its strongest: \"the mind converts and changes every hindrance to its activity into an aid\", so that \"that which is an obstacle on the road helps us on this road.\"",
+          "cites": [
+            "0a5634f5-c299-459e-b573-9343a1a16226",
+            "56f4a10c-a9b2-4d90-87dd-9e242c812e65",
+            "51088b36-d5cb-40b3-af3d-e6b248defef2",
+            "011da514-7261-48db-9164-bfd0931318fb"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Duty Without Resentment",
+      "paragraphs": [
+        {
+          "text": "Marcus governed one of the largest states the ancient world had known while wishing, often, to be somewhere quieter. The notebook is full of his tiredness with the work and with the people it brought him. Yet he did not set the role down. The Stoic way of putting this is that remaining emperor was his kathēkon, the action fitting for a person of his nature in his position. The discipline of action required him to stay, and it required more than staying. It required him to do the work well.",
+          "cites": [
+            "f51bbfc9-e304-4174-a694-a7e4423d7d30"
+          ]
+        },
+        {
+          "text": "This is where resentment enters. A resented duty is still a duty. Resentment does not discharge it, and the work remains to be done whether or not you sulk. What resentment changes is the quality of the doing. Work performed with a grudge is half-hearted and tinged with self-pity, and it tends to be worse work. Marcus asks of himself in Meditations 2.5 to \"do what thou hast in hand with perfect and simple dignity, and feeling of affection, and freedom, and justice\". The same entry names what has to go: \"all carelessness and passionate aversion from the commands of reason, and all hypocrisy, and self-love, and discontent with the portion which has been given to thee.\" Discontent with one's portion is resentment under another name.",
+          "cites": [
+            "acf1cf26-0bdf-4813-b772-5f0c5b364d15"
+          ]
+        },
+        {
+          "text": "Meditations 6.2 shows how far he meant to take this. \"Let it make no difference to thee whether thou art cold or warm, if thou art doing thy duty; and whether thou art drowsy or satisfied with sleep; and whether ill-spoken of or praised\". Comfort, rest and reputation are all set aside as irrelevant to the one question that matters, whether the duty is being done. Meditations 6.22 is shorter still: \"I do my duty: other things trouble me not\". The other things, he explains, are either lifeless, or without reason, or people who \"have rambled and know not the way.\"",
+          "cites": [
+            "0e6c07d7-be29-445d-9896-c59f383498cb",
+            "945a8d6c-569b-4802-936a-e1389282eeef"
+          ]
+        },
+        {
+          "text": "The test for whether to act is not pleasantness but rightness. That is the force of Meditations 12.17: \"If it is not right, do not do it: if it is not true, do not say it.\" A duty that is right should be done fully, as if you had chosen it, because in the deepest sense you have. You chose to be the kind of person who does what is right in each relation, and this is one of those relations. Marcus's impatience with talk that does not become action belongs here too. Meditations 10.16 reads, in full: \"No longer talk at all about the kind of man that a good man ought to be, but be such.\"",
+          "cites": [
+            "d61c2eb8-aa95-435d-9959-9dc911964c9a",
+            "67a25ead-d5f7-4330-baeb-c3d98513698a"
+          ]
+        },
+        {
+          "text": "None of this means Marcus expected to succeed every time. Meditations 5.9 is kind to the one who fails: \"Be not disgusted, nor discouraged, nor dissatisfied, if thou dost not succeed in doing everything according to right principles, but when thou hast failed, return back again\". The discipline of action, like the discipline of desire, is a practice and not a possession. What it asks is that you keep returning to your duties in the right spirit, not that you never slip.",
+          "cites": [
+            "d4861da6-c46d-43be-9dba-6b8b67017ff2"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Acting Toward Difficult People",
+      "paragraphs": [
+        {
+          "text": "The hardest place to practise the discipline of action is among people who behave badly, and Marcus returns to the subject more than to almost any other. The best-known entry opens Book II: \"Begin the morning by saying to thyself, I shall meet with the busybody, the ungrateful, arrogant, deceitful, envious, unsocial.\" This is not a man steeling himself to put up with insults. The next sentence explains why the people he will meet act as they do: \"All these things happen to them by reason of their ignorance of what is good and evil.\" And so, he concludes, he cannot be angry with any of them, \"nor can I be angry with my kinsman, nor hate him. For we are made for co-operation, like feet, like hands, like eyelids, like the rows of the upper and lower teeth.\"",
+          "cites": [
+            "4b544a66-2eae-4c9d-b164-9b7c1cab7faa"
+          ]
+        },
+        {
+          "text": "Behind this lies a principle the Stoics took from Socrates: nobody does wrong willingly. Meditations 7.63 cites it directly: \"Every soul, the philosopher says, is involuntarily deprived of truth\". A person who acts badly holds a false belief about what is truly good. He is mistaken, not wicked by choice. Marcus draws the practical conclusion in the same entry: \"It is most necessary to bear this constantly in mind, for thus thou wilt be more gentle towards all.\" He repeats the point in his long list of rules about anger in Book XI: if people do wrong, \"it is plain that they do so involuntarily and in ignorance.\"",
+          "cites": [
+            "6841042d-0396-4411-ba13-182d9d3ee01d",
+            "922c3fbd-3575-4a11-9481-d5b70908d6f6"
+          ]
+        },
+        {
+          "text": "Epictetus gives the argument its sharpest form. Of thieves and robbers he says, \"They are mistaken about good and evil. Ought we then to be angry with them, or to pity them?\" To call for the destruction of such a person, he says, is like asking, \"Ought we not to destroy this blind and deaf man?\" The course puts the same point in a modern image: anger at a wrongdoer is like anger at someone for not knowing mathematics. In both cases the failing is a failure of knowledge, and anger at ignorance is misplaced. Epictetus's advice follows: \"Pity him rather: drop this readiness to be offended and to hate\".",
+          "cites": [
+            "82c3d223-fa9a-4039-a462-d78869df583c"
+          ]
+        },
+        {
+          "text": "It would be a serious misreading to take this as a call to pretend that nothing is wrong. Marcus never asks that. The discipline of action requires him to keep acting appropriately toward the person, and appropriate action may be correction. Meditations 5.22 says that when the community is harmed, \"thou must not be angry with him who does harm to the state. Show him where his error is.\" Meditations 6.27 says the same of people who pursue what they wrongly think is good for them: \"Teach them then, and show them without being angry.\" Meditations 6.50 goes further and allows acting against a person's wishes: \"Let us try to persuade them [men]. But act even against their will, when the principles of justice lead that way.\"",
+          "cites": [
+            "ccfa4b4d-0e9c-4b3a-83e9-ac80891b4f1b",
+            "6e1d7ec1-fe81-4e87-8d93-2bbfc2988af3",
+            "56f4a10c-a9b2-4d90-87dd-9e242c812e65"
+          ]
+        },
+        {
+          "text": "Appropriate action may also mean setting a limit. Meditations 6.20 uses the image of a sparring partner who has scratched or butted you in the gymnasium. You do not hate him or suspect him afterwards, \"and yet we are on our guard against him, not however as an enemy, nor yet with suspicion, but we quietly get out of his way.\" Marcus extends this to the rest of life: \"For it is in our power, as I said, to get out of the way, and to have no suspicion nor hatred.\" Keeping your distance from someone who harms you is compatible with the discipline. Hating him is not. And Meditations 6.6 rules out revenge in a single line: \"The best way of avenging thyself is not to become like\" the person who wronged you.",
+          "cites": [
+            "a33135e7-8322-4b81-94c1-7cc9289ff867",
+            "4b975cbc-fd1f-4f6b-a3b0-2d2c90d70f46"
+          ]
+        },
+        {
+          "text": "Most of all, the discipline means doing your part without requiring the other person's cooperation. Your appropriate act is in your power; how the other person responds is an indifferent. This is what Epictetus meant about the brother who wrongs you: \"Maintain then your own position towards him\". Marcus's ninth rule in Book XI imagines speaking gently to a man at the very moment he is trying to do harm: \"Not so, my child: we are constituted by nature for something else: I shall certainly not be injured, but thou art injuring thyself, my child.\" And the rule he calls a tenth gift from Apollo ends any hope that others will make this easy: \"to expect bad men not to do wrong is madness, for he who expects this desires an impossibility.\"",
+          "cites": [
+            "3549ef19-48cc-47f7-8170-a365937664d3",
+            "922c3fbd-3575-4a11-9481-d5b70908d6f6"
+          ]
+        },
+        {
+          "text": "That brings us to this session's practice. Choose one duty you have been carrying out grudgingly or only in part: a role obligation, a responsibility in a relationship, a commitment at work. For three days, do it as though it were exactly what you would have chosen, with full effort, no resentment, and the outcome released under the reserve clause. If the duty involves a difficult person, prepare in the morning as Marcus did, and remember that your part does not wait on theirs. On the third day, write one sentence on whether the quality of what you did changed once the resentment was gone. Meditations 5.20 is a fair summary of the attitude: man is \"the nearest thing to me, so far as I must do good to men and endure them.\"",
+          "cites": [
+            "011da514-7261-48db-9164-bfd0931318fb"
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "e45568e6-43ad-470f-8688-d20b46e8e751",
+      "author": "R.D. Hicks",
+      "work": "Stoic and Epicurean",
+      "locator": null,
+      "translator": null,
+      "text_type": "scholarship"
+    },
+    {
+      "id": "3549ef19-48cc-47f7-8170-a365937664d3",
+      "author": "Epictetus",
+      "work": "Enchiridion (tr. Long)",
+      "locator": "30",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "db07e7e6-f3f1-4416-afa3-1af900c90e94",
+      "author": "Cicero",
+      "work": "De Finibus",
+      "locator": null,
+      "translator": "C.D. Yonge",
+      "text_type": "primary"
+    },
+    {
+      "id": "56f4a10c-a9b2-4d90-87dd-9e242c812e65",
+      "author": "Marcus Aurelius",
+      "work": "Meditations",
+      "locator": "6.50",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "86f2a08b-d504-46e0-b144-52ccffafb8d3",
+      "author": "Marcus Aurelius",
+      "work": "Meditations",
+      "locator": "5.31",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "d61c2eb8-aa95-435d-9959-9dc911964c9a",
+      "author": "Marcus Aurelius",
+      "work": "Meditations",
+      "locator": "12.17",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "681b7aba-219d-4cfd-97ee-4eee0ce71032",
+      "author": "Émile Bréhier",
+      "work": "Chrysippe (English summary)",
+      "locator": null,
+      "translator": null,
+      "text_type": "paper_summary"
+    },
+    {
+      "id": "42a41fb3-a79b-4b5b-a24c-c120bb7e2715",
+      "author": "R.D. Hicks",
+      "work": "Stoic and Epicurean",
+      "locator": null,
+      "translator": null,
+      "text_type": "scholarship"
+    },
+    {
+      "id": "f51bbfc9-e304-4174-a694-a7e4423d7d30",
+      "author": "Marcus Aurelius",
+      "work": "Meditations",
+      "locator": "6.30",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "50e1f924-1c89-4567-8727-a8cbe36f8993",
+      "author": "Epictetus",
+      "work": "Discourses",
+      "locator": "2.5",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "aafdbbda-f24e-4075-a12c-df688c58a149",
+      "author": "Epictetus",
+      "work": "Discourses",
+      "locator": "2.5",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "1e986073-2725-4572-a294-f73b62a0e5a7",
+      "author": "Seneca",
+      "work": "On Benefits",
+      "locator": "4.34–4.35",
+      "translator": "Aubrey Stewart",
+      "text_type": "primary"
+    },
+    {
+      "id": "dfc05da8-a3d4-4483-8d53-2c2a732664f1",
+      "author": "Epictetus",
+      "work": "Enchiridion (tr. Long)",
+      "locator": "4",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "0a5634f5-c299-459e-b573-9343a1a16226",
+      "author": "Marcus Aurelius",
+      "work": "Meditations",
+      "locator": "4.1",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "51088b36-d5cb-40b3-af3d-e6b248defef2",
+      "author": "Marcus Aurelius",
+      "work": "Meditations",
+      "locator": "8.32",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "011da514-7261-48db-9164-bfd0931318fb",
+      "author": "Marcus Aurelius",
+      "work": "Meditations",
+      "locator": "5.20",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "acf1cf26-0bdf-4813-b772-5f0c5b364d15",
+      "author": "Marcus Aurelius",
+      "work": "Meditations",
+      "locator": "2.5",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "0e6c07d7-be29-445d-9896-c59f383498cb",
+      "author": "Marcus Aurelius",
+      "work": "Meditations",
+      "locator": "6.2",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "945a8d6c-569b-4802-936a-e1389282eeef",
+      "author": "Marcus Aurelius",
+      "work": "Meditations",
+      "locator": "6.22",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "67a25ead-d5f7-4330-baeb-c3d98513698a",
+      "author": "Marcus Aurelius",
+      "work": "Meditations",
+      "locator": "10.16",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "d4861da6-c46d-43be-9dba-6b8b67017ff2",
+      "author": "Marcus Aurelius",
+      "work": "Meditations",
+      "locator": "5.9",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "4b544a66-2eae-4c9d-b164-9b7c1cab7faa",
+      "author": "Marcus Aurelius",
+      "work": "Meditations",
+      "locator": "2.1",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "6841042d-0396-4411-ba13-182d9d3ee01d",
+      "author": "Marcus Aurelius",
+      "work": "Meditations",
+      "locator": "7.63",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "922c3fbd-3575-4a11-9481-d5b70908d6f6",
+      "author": "Marcus Aurelius",
+      "work": "Meditations",
+      "locator": "11.18",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "82c3d223-fa9a-4039-a462-d78869df583c",
+      "author": "Epictetus",
+      "work": "Discourses",
+      "locator": "1.18",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "ccfa4b4d-0e9c-4b3a-83e9-ac80891b4f1b",
+      "author": "Marcus Aurelius",
+      "work": "Meditations",
+      "locator": "5.22",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "6e1d7ec1-fe81-4e87-8d93-2bbfc2988af3",
+      "author": "Marcus Aurelius",
+      "work": "Meditations",
+      "locator": "6.27",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "a33135e7-8322-4b81-94c1-7cc9289ff867",
+      "author": "Marcus Aurelius",
+      "work": "Meditations",
+      "locator": "6.20",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "4b975cbc-fd1f-4f6b-a3b0-2d2c90d70f46",
+      "author": "Marcus Aurelius",
+      "work": "Meditations",
+      "locator": "6.6",
+      "translator": "George Long",
+      "text_type": "primary"
+    }
+  ],
+  "passages": {
+    "e45568e6-43ad-470f-8688-d20b46e8e751": "The primary duty is that the creature should maintain itself in its natural constitution; next, that it should cleave to all that is in harmony with nature and spurn all that is not; but as soon as he has laid hold of general ideas or notions and has seen the regular order and harmony ofconduct, he then values that harmony far higher than all the objects for which he had felt the earliest affection",
+    "3549ef19-48cc-47f7-8170-a365937664d3": "Duties are universally measured by relations (ταῖς σχέσεσι). Is a man a father? The precept is to take care of him, to yield to him in all things, to submit when he is reproachful, when he inflicts blows. But suppose that he is a bad father. Were you then by nature made akin to a good father? No; but to a father. Does a brother wrong you? Maintain then your own position towards him, and do not examine what he is doing, but what you must do that your will shall be conformable to nature. In this way then you will discover your duty from the relation of a neighbour, from that of a citizen, from that of a general, if you are accustomed to contemplate the relations.",
+    "db07e7e6-f3f1-4416-afa3-1af900c90e94": "the archer ought to do all in his power to aim straight at the target, and the other man ought also to do his endeavour to hit the mark, and gain the end which he has proposed to himself: let this then which we call the chief good in life be, as it were, his mark; and his endeavour to hit it must be furthered by careful selection, not by mere desire.",
+    "56f4a10c-a9b2-4d90-87dd-9e242c812e65": "Let us try to persuade them [men]. But act even against their will, when the principles of justice lead that way. and remember that thy attempt was with a reservation [conditionally], that thou didst not desire to do impossibilities.",
+    "86f2a08b-d504-46e0-b144-52ccffafb8d3": "How hast thou behaved hitherto to the gods, thy parents, brethren, children, teachers, to those who looked after thy infancy, to thy friends, kinsfolk, to thy slaves? and to how many ill-minded folks thou hast shown a kind disposition.",
+    "d61c2eb8-aa95-435d-9959-9dc911964c9a": "If it is not right, do not do it: if it is not true, do not say it.",
+    "681b7aba-219d-4cfd-97ee-4eee0ce71032": "An appropriate act (*kathekon*) is one that accords with nature, whether done virtuously or not: seeking wealth, taking part in public life, raising children, returning a deposit. The sage's right action (*katorthoma*) is a perfect appropriate act.",
+    "42a41fb3-a79b-4b5b-a24c-c120bb7e2715": "for in any given case there is a line of action prescribed by the relation, whether durable or temporary, occasional or normal, and, however hard to determine, this course of conduct, as being conformable to reason, is absolutely and unconditionally binding. In the last and highest class are found the duties which the unwise systematically ignore, such as universal, disinterested benevolence, renunciation of revenge, love of enemies.",
+    "f51bbfc9-e304-4174-a694-a7e4423d7d30": "Take care that thou art not made into a Caesar, that thou art not dyed with this dye; for such things happen. Keep thyself then simple, good, pure, serious, free from affectation, a friend of justice, a worshipper of the gods, kind, affectionate, strenuous in all proper acts. Do everything as a disciple of Antoninus.",
+    "50e1f924-1c89-4567-8727-a8cbe36f8993": "This is just what you will see those doing who play at ball skillfully. In this therefore is the skill, in this the art, the quickness, the judgment, And what was the ball in that case? Life, chains, banishment, a draught of poison, separation from wife, and leaving children orphans. These were the things with which he was playing; but still he did play and threw the ball skillfully. So we should do: we must employ all the care of the players, but show the same indifference about the ball. Thus too the weaver does not make wool, but exercises his art upon such as he receives.",
+    "aafdbbda-f24e-4075-a12c-df688c58a149": "What then? Should we use such things carelessly? In no way: for this on the other hand is bad for the faculty of the will, and consequently against nature; but we should act carefully because the use is not indifferent, and we should also act with firmness and freedom from perturbations because",
+    "1e986073-2725-4572-a294-f73b62a0e5a7": "yet he begins everything with the saving clause, \"If nothing shall occur to the contrary.\" It is an imprudent confidence to trust that fortune will be on our side. Without committing himself, he awaits the doubtful and capricious issue of events, and weighs certainty of purpose against uncertainty of result.",
+    "dfc05da8-a3d4-4483-8d53-2c2a732664f1": "When you are going to take in hand any act, remind yourself what kind of an act it is. If you are going to bathe, place before yourself what happens in the bath: some splashing the water, others pushing against one another, others abusing one another, and some stealing: and thus with more safety you will undertake the matter, if you say to yourself, I now intend to bathe, and to maintain my will in a manner conformable to nature. it was not this only that I intended, but I intended also to maintain my will in a way conformable to nature; but I shall not maintain it so, if I am vexed at what happens.",
+    "0a5634f5-c299-459e-b573-9343a1a16226": "For it requires no definite material, but it moves towards its purpose, under certain conditions, however; and it makes a material for itself out of that which opposes it,",
+    "51088b36-d5cb-40b3-af3d-e6b248defef2": "Well, but by acquiescing in the hindrance and by being content to transfer thy efforts to that which is allowed, another opportunity of action is immediately put before thee in place of that which was hindered,",
+    "011da514-7261-48db-9164-bfd0931318fb": "In one respect man is the nearest thing to me, so far as I must do good to men and endure them. But so far as some men make themselves obstacles to my proper acts, man becomes to me one of the things which are indifferent, no less than the sun or wind or a wild beast. for the mind converts and changes every hindrance to its activity into an aid; and that which is an obstacle on the road helps us on this road.",
+    "acf1cf26-0bdf-4813-b772-5f0c5b364d15": "Every moment think steadily as a Roman and a man to do what thou hast in hand with perfect and simple dignity, and feeling of affection, and freedom, and justice, and to give thyself relief from all other thoughts. laying aside all carelessness and passionate aversion from the commands of reason, and all hypocrisy, and self-love, and discontent with the portion which has been given to thee.",
+    "0e6c07d7-be29-445d-9896-c59f383498cb": "Let it make no difference to thee whether thou art cold or warm, if thou art doing thy duty; and whether thou art drowsy or satisfied with sleep; and whether ill-spoken of or praised;",
+    "945a8d6c-569b-4802-936a-e1389282eeef": "I do my duty: other things trouble me not; for they are either things without life, or things without reason, or things that have rambled and know not the way.",
+    "67a25ead-d5f7-4330-baeb-c3d98513698a": "No longer talk at all about the kind of man that a good man ought to be, but be such.",
+    "d4861da6-c46d-43be-9dba-6b8b67017ff2": "Be not disgusted, nor discouraged, nor dissatisfied, if thou dost not succeed in doing everything according to right principles, but when thou hast failed, return back again,",
+    "4b544a66-2eae-4c9d-b164-9b7c1cab7faa": "Begin the morning by saying to thyself, I shall meet with the busybody, the ungrateful, arrogant, deceitful, envious, unsocial. All these things happen to them by reason of their ignorance of what is good and evil. nor can I be angry with my kinsman, nor hate him. For we are made for co-operation, like feet, like hands, like eyelids, like the rows of the upper and lower teeth. To act against one another, then, is contrary to nature; and it is acting against one another to be vexed and to turn away.",
+    "6841042d-0396-4411-ba13-182d9d3ee01d": "Every soul, the philosopher says, is involuntarily deprived of truth; It is most necessary to bear this constantly in mind, for thus thou wilt be more gentle towards all.",
+    "922c3fbd-3575-4a11-9481-d5b70908d6f6": "but if they do not right, it is plain that they do so involuntarily and in ignorance. Not so, my child: we are constituted by nature for something else: I shall certainly not be injured, but thou art injuring thyself, my child. that to expect bad men not to do wrong is madness, for he who expects this desires an impossibility.",
+    "82c3d223-fa9a-4039-a462-d78869df583c": "What do you mean by thieves and robbers? They are mistaken about good and evil. Ought we then to be angry with them, or to pity them? But show them their error, and you will see how they desist from their errors. and that it is just as if you would say, “Ought we not to destroy this blind and deaf man?” Pity him rather: drop this readiness to be offended and to hate,",
+    "ccfa4b4d-0e9c-4b3a-83e9-ac80891b4f1b": "But if the state is harmed, thou must not be angry with him who does harm to the state. Show him where his error is.",
+    "6e1d7ec1-fe81-4e87-8d93-2bbfc2988af3": "For they are certainly moved towards things because they suppose them to be suitable to their nature and profitable to them. But it is not so. Teach them then, and show them without being angry.",
+    "a33135e7-8322-4b81-94c1-7cc9289ff867": "In the gymnastic exercises suppose that a man has torn thee with his nails, and by dashing against thy head has inflicted a wound. and yet we are on our guard against him, not however as an enemy, nor yet with suspicion, but we quietly get out of his way. For it is in our power, as I said, to get out of the way, and to have no suspicion nor hatred.",
+    "4b975cbc-fd1f-4f6b-a3b0-2d2c90d70f46": "The best way of avenging thyself is not to become like [the wrong-doer]."
+  }
+}
