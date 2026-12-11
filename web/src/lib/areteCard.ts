@@ -151,6 +151,15 @@ export async function saveSquare(userId: string, year: number, square: CardSquar
   if (error) throw error
 }
 
+/**
+ * The squares that are goals someone wrote: words in them, and not the free
+ * center. The Goals list shows these beside the reader's other goals, so a
+ * goal put on the card is listed too.
+ */
+export function writtenGoals(squares: CardSquare[]): CardSquare[] {
+  return squares.filter(s => !s.is_free && s.body.trim().length > 0)
+}
+
 /** The column letter and row number of a square, e.g. "R3". */
 export function squareLabel(position: number): string {
   const row = Math.floor(position / CARD_SIZE)
