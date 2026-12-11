@@ -387,4 +387,138 @@ export const PHIL705_DEEPENED: Record<number, DeepenedSession> = {
     "model": "claude",
     "generatedAt": "2026-12-11T21:11:06.729Z"
   },
+  3: {
+    "briefing": "Session 2 showed that the Stoics put truth in the lekton, the thing said, rather than in the sound or the speaker's head. But not everything said can be true. The word writes, on its own, is said, yet nobody can believe it or deny it. Is it day? is a complete question, but answering it with true would be a category mistake. Diogenes Laërtius reports how the school sorted this out: some sayings are defective, some are complete, and among the complete ones only one kind, the judgement or axioma, is such that it \"becomes an assertion, and is either false or true.\"\n\nThis session takes the sorting apart piece by piece. Which sayings are unfinished, and why? Why is a question complete but not true or false? What makes a proposition simple, what makes it a negation, and how do the Stoics build bigger propositions from smaller ones? Zeller remarks that of all the kinds of complete saying, \"Detailed information is, however, only forthcoming in reference to the theory of judgment,\" and the reason is plain: that is where the logic lives.\n\nEvery argument in the rest of PHIL 705 is made of axiomata. Premises, conclusions, the antecedent and consequent of a conditional, the thing a person assents to: all of them are propositions in the Stoic sense. Aristotle had built logic out of terms and the relations between them; the Stoics built it out of whole propositions and the connectives that join them, which is why their system looks so much like the propositional logic taught today. Getting clear on what an axioma is, and on the difference between a simple and a compound one, is the price of admission for Sessions 8 through 12.\n\nWatch the list of complete sayings that are not propositions: the question, the inquiry, the command, the oath, the address, the exclamation and what Hicks calls \"a timid suggestion, the expression of which leaves one at a loss.\" Ask what each lacks.\n\nWatch the six kinds of simple proposition, and especially the negation. Diogenes says that the double negation It is not not day \"presupposes that it is day.\" Ask what that tells you about where the Stoic not goes.\n\nWatch the connectives. Each one, Diogenes says, promises or guarantees something different, and those promises are the beginnings of truth conditions.\n\nBring three sentences you said or wrote this week that were complete but not true or false, and classify each by the Stoic list. Then take one ordinary negative sentence, such as Cato is not wise, and decide whether it is a Stoic negation, a denial, or a privative, and say why the difference could matter in an argument.",
+    "briefingFields": {
+      "problem": "Session 2 showed that the Stoics put truth in the lekton, the thing said, rather than in the sound or the speaker's head. But not everything said can be true. The word writes, on its own, is said, yet nobody can believe it or deny it. Is it day? is a complete question, but answering it with true would be a category mistake. Diogenes Laërtius reports how the school sorted this out: some sayings are defective, some are complete, and among the complete ones only one kind, the judgement or axioma, is such that it \"becomes an assertion, and is either false or true.\"\n\nThis session takes the sorting apart piece by piece. Which sayings are unfinished, and why? Why is a question complete but not true or false? What makes a proposition simple, what makes it a negation, and how do the Stoics build bigger propositions from smaller ones? Zeller remarks that of all the kinds of complete saying, \"Detailed information is, however, only forthcoming in reference to the theory of judgment,\" and the reason is plain: that is where the logic lives.",
+      "whyItMatters": "Every argument in the rest of PHIL 705 is made of axiomata. Premises, conclusions, the antecedent and consequent of a conditional, the thing a person assents to: all of them are propositions in the Stoic sense. Aristotle had built logic out of terms and the relations between them; the Stoics built it out of whole propositions and the connectives that join them, which is why their system looks so much like the propositional logic taught today. Getting clear on what an axioma is, and on the difference between a simple and a compound one, is the price of admission for Sessions 8 through 12.",
+      "whatToWatchFor": "Watch the list of complete sayings that are not propositions: the question, the inquiry, the command, the oath, the address, the exclamation and what Hicks calls \"a timid suggestion, the expression of which leaves one at a loss.\" Ask what each lacks.\n\nWatch the six kinds of simple proposition, and especially the negation. Diogenes says that the double negation It is not not day \"presupposes that it is day.\" Ask what that tells you about where the Stoic not goes.\n\nWatch the connectives. Each one, Diogenes says, promises or guarantees something different, and those promises are the beginnings of truth conditions.",
+      "yourTask": "Bring three sentences you said or wrote this week that were complete but not true or false, and classify each by the Stoic list. Then take one ordinary negative sentence, such as Cato is not wise, and decide whether it is a Stoic negation, a denial, or a privative, and say why the difference could matter in an argument."
+    },
+    "parts": [
+      {
+        "title": "Finished and Unfinished Sayings",
+        "content": [
+          "The first cut in the theory of lekta is between sayings that are finished and sayings that are not. Diogenes gives the test: \"Those are defective the enunciation of which is unfinished,\" and his example is the single word writes, which prompts the question Who? Add a subject, as in Socrates writes, and the saying is complete. \"And so under the head of defective expressions are ranged all predicates,\" while judgements, arguments, questions and inquiries fall among the complete ones. Zeller states the same division in his own terms: \"Utterance may be either perfect or imperfect. It is perfect when it contains a proposition; imperfect when the proposition is incomplete.\"",
+          "The predicate is the central case of the unfinished saying. Diogenes reports two definitions. \"A predicate is, according to the followers of Apollodorus, what is said of something,\" or else it is \"a defective expression which has to be joined on to a nominative case in order to yield a judgement.\" The second definition is grammatical in form and logical in purpose. A predicate is defined by what it needs, a subject in the nominative, and by what it produces when it gets one, a judgement that can be true or false. The incomplete lekton is incomplete precisely because it is not yet the sort of thing that can be true.",
+          "This is where Seneca's being wise from Session 2 belongs. Being wise is a predicate, something said of a person, and so an incomplete lekton. The Stoics did not deny that it was real in its way; they denied that it was a body, and so denied it could be a good. The same structure lies behind their careful grammar of predicates. Diogenes reports that they sorted them into direct, reversed and neutral according to the voice of the verb, and took note of reflexive forms such as getting one's hair cut, where the agent acts on himself. This looks like grammar, and Zeller complains that much of it is, but it served a logical aim: to know exactly how a predicate attaches to its subject, and so exactly what the completed judgement says.",
+          "The unfinished saying is not a defect in the speaker. Writes is a perfectly good lekton; it is the thing you would share with someone who also writes. What it lacks is a place to rest, a subject of which it is said. That is why it cannot be believed or doubted. Belief, as later sessions will show, is assent to a proposition, and you cannot assent to a fragment. The theory of incomplete lekta is the Stoic way of saying that the unit of thought and of truth is the whole proposition, not the single word."
+        ]
+      },
+      {
+        "title": "Many Things Complete, One Thing True",
+        "content": [
+          "Complete is not the same as true or false. Diogenes lists the complete sayings that are not judgements, and the list repays attention. \"For a judgement is that which, when we set it forth in speech, becomes an assertion, and is either false or true: an interrogation is a thing complete in itself like a judgement but demanding an answer,\" and his example, Is it day?, \"and this is so far neither true nor false.\" The interrogation contains everything the judgement contains; it is about the same day and the same light. What it lacks is the assertion. It puts the content forward for someone else to settle.",
+          "The Stoics distinguished the yes or no question from the open one. \"An inquiry is something to which we cannot reply by signs, as you can nod Yes to an interrogation,\" whereas to an inquiry, such as where someone lives, you must answer in words. Then come the imperative, the oath, and the vocative, his example being a line of Homer addressing Agamemnon. There is also the exclamation: \"A quasi-proposition is that which, having the enunciation of a judgement, yet in consequence of the intensified tone or emotion of one of its parts falls outside the class of judgements proper,\" his example being a cry of admiration for the Parthenon. And there is \"what may be called a timid suggestion, the expression of which leaves one at a loss,\" as in the line \"Can it be that pain and life are in some sort akin?\"",
+          "The verdict on all of them is the same. \"Interrogations, inquiries and the like are neither true nor false, whereas judgements (or propositions) are always either true or false.\" Notice that the exclamation and the timid suggestion are excluded even though they have the form of a statement. The exclamation says that the Parthenon is beautiful, but it says it in a way that does not put the claim forward for assessment. The timid suggestion floats a claim without committing to it. The Stoics were interested not just in the words of a saying but in what it does, and only one thing a complete saying can do, asserting, brings truth and falsity with it.",
+          "The exclusions have a practical edge that later sessions will sharpen. An exclamation, a sigh or a rhetorical question can carry a claim without ever presenting it for inspection. Someone who cries out about how unbearable a loss is has said something with the shape of a judgement, but in a form that slips past the question of whether it is true. The Stoics' insistence that only the assertion is true or false is also a reminder that every such outburst hides an assertion that could be pulled out, stated flatly, and then accepted or denied. Session 17 argues that the passions are made of exactly such hidden judgements, and the first step in examining one is to turn it back into an axioma.",
+          "The name axioma carries this point. Diogenes reports that the word comes from a verb meaning to deem or claim, \"as signifying acceptance or rejection,\" and that when you say It is day you seem to accept the fact that it is day. Chrysippus's own definition, also reported there, adds a test: a judgement is \"capable of being denied in and by itself.\" A command cannot be denied; it can only be obeyed or refused. A question cannot be denied; it can only be answered. A judgement is the kind of saying that another person can contradict, and that is what makes it the raw material of argument.",
+          "The Romans struggled to find a word for it. Cicero opens his treatise on fate by saying that \"here we have to explain the nature and force of certain propositions which the Greeks term axioms,\" and Raul Corazzon's survey of Roman logic records how unsettled the Latin stayed: Varro used proloquium, and Cicero moved between effatum, pronuntiatum and enuntiatum without settling on one. The trouble is not just vocabulary. Latin had no school tradition in which a sentence's content was treated as a thing in its own right, and the Stoic axioma needed exactly that."
+        ]
+      },
+      {
+        "title": "Simple Propositions and the Stoic Not",
+        "content": [
+          "\"The followers of Chrysippus, Archedemus, Athenodorus, Antipater and Crinis divide propositions into simple and not simple.\" Hicks's translation then says that simple ones are made of propositions that are not ambiguous and that \"Not simple are those that consist of one or more ambiguous propositions.\" That cannot be quite right, because his own example of a not simple proposition is If it is day, it is day, which contains no ambiguity at all. The point the examples make is structural. A simple proposition is a single proposition. A not simple one is built from a proposition used twice, as in that example, or from two different propositions, as in If it is day, it is light.",
+          "Diogenes then lists six kinds of simple proposition, and each is defined by how it is built. The negative proposition is It is not day. \"By double negative is meant the negation of a negation,\" as in It is not not day, and he adds, \"Now this presupposes that it is day.\" A denial is different: \"A denial contains a negative part or particle and a predication,\" as in No one is walking. A privative contains a prefix that reverses the predicate: \"A privative proposition is one that contains a privative particle reversing the effect of a judgement,\" as in This man is unkind.",
+          "The double negative tells us where the Stoic not goes. If not attached to the predicate, It is not not day would be a strange tangle. Because it attaches to the whole proposition, the rule is simple: negate It is not day and you are back at It is day. The Stoic negation is an operator on propositions, the same operator modern logic writes in front of a formula, and its job is to produce the one proposition that is true exactly when the original is false. That is also why the privative This man is unkind is not a negation. It is a simple affirmation of a negative-looking predicate, and it can be false along with its apparent opposite, for a man can be neither kind nor unkind.",
+          "The remaining three kinds sort simple propositions by their subject. \"An affirmative or assertory proposition is one that consists of a noun in the nominative case and a predicate,\" as in Dion is walking. \"A definitive proposition is one that consists of a demonstrative in the nominative case and a predicate,\" as in This man is walking, said while pointing. \"An indefinitive proposition is one that consists of an indefinite word or words and a predicate,\" as in Someone is walking. Zeller notes what this replaces. Where Aristotle sorted judgements by quantity, all or some, the Stoics sorted them by definiteness: \"a greater or less definiteness of expression is substituted in place of the ordinary difference in respect of quantity.\"",
+          "The definite proposition was the Stoics' favourite, because it is the most closely tied to the world. This man is walking is true just when the man pointed at is walking. Someone is walking is true when some definite proposition of that form is true. Zeller adds the old rule that governs the whole field: \"Of two propositions which are related as contradictories, according to the old rule, one must be true and the other false.\" The negation and its original are such a pair. The denial and the privative are not, which is another reason the Stoics took care to keep them apart."
+        ]
+      },
+      {
+        "title": "From Atoms to Molecules",
+        "content": [
+          "Not simple propositions are built from simple ones by connectives, and Diogenes's list shows how much of later logic was already in place. The hypothetical, or conditional, uses if: \"Now this conjunction promises that the second of two things follows consequentially upon the first,\" as in If it is day, it is light. The inferential uses since, and \"This conjunction guarantees both that the second thing follows from the first and that the first is really a fact.\" The coupled proposition, or conjunction, joins with and. The disjunctive uses either, and \"This conjunction guarantees that one or other of the alternatives is false.\" The causal uses because: \"For the first clause is, as it were, the cause of the second.\" There are even comparative forms built with rather than.",
+          "The verbs in those definitions are worth underlining: promises, guarantees. Each connective commits the speaker to something specific about how the parts relate, and that commitment is what fixes the truth of the whole. Diogenes gives the rule for the conditional at once: \"A hypothetical proposition is therefore true, if the contradictory of its conclusion is incompatible with its premiss.\" Zeller sums up: \"In the correctness of the inference the truth of a hypothetical judgment consists.\" Session 9 takes up the fierce Stoic debate about what counts as such incompatibility. Here the point is only that the truth of a compound is defined by its parts and its connective.",
+          "The other connectives get truth conditions of the same kind, and comparing them shows how finely the Stoics distinguished commitments that ordinary speech runs together. \"An inferential proposition is true if starting from a true premiss it also has a consequent conclusion,\" so Since it is day, the sun is above the horizon is true by day and false by night, even though the connection between its parts never changes. The causal proposition asks for more again: \"A causal proposition is true if its conclusion really follows from a premiss itself true, though the premiss does not follow conversely from the conclusion.\" Because it is day, it is light passes; Because it is light, it is day fails, since light does not bring day with it. If, since and because all link the same two clauses, but each makes a different promise, and an argument that swaps one for another can go wrong without anyone noticing.",
+          "Negation can also apply to a compound, and one surviving dispute shows why the Stoics cared. Cicero reports that Chrysippus, wanting to avoid the conclusion that a false prediction about the future is impossible, told the astrologers to rephrase their rules. Instead of the conditional if someone is born at the rising of the dog star, he will not die at sea, they should assert the negation of a conjunction: it is not the case both that someone is born then and that he will die at sea. \"He would rather have them announce the prognostic in this fashion,\" Cicero says, and he mocks it: \"What proposition is there which, by the employment of such means, cannot be changed from a conditional affirmative into a negative conjunctive?\" The joke works only because the Stoic not can stand in front of a whole compound and turn it into a different proposition with different consequences.",
+          "Behind the whole theory stands one more principle. Diogenes says judgements \"are always either true or false,\" and Cicero in the same treatise takes it as common ground that a philosopher might grant \"that every proposition is either true or false,\" treating it as the premise from which fate seems to follow. The Stoics held it without exception, for propositions about the future as well as the past, and they held that past truths are fixed \"because what is past cannot be changed from true to false.\" Session 8 returns to propositions in more detail, and Session 16 follows this principle into the debate on fate.",
+          "So the picture of this session is simple to state. Lekta divide into the finished and the unfinished. Among the finished, only the axioma asserts, and only what asserts is true or false. Axiomata divide into simple and compound; the simple ones are sorted by how they are built and how definite their subject is; the compound ones are built by connectives that each promise something definite. Cicero's complaint that such propositions are hard to pin down when \"these propositions relate to the future\" is a fair warning of what is to come. But the tools in this session, the proposition, the negation, the connective, are the ones the Stoics used to meet every later challenge."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Diogenes Laërtius, Lives of Eminent Philosophers, Book VII 7.61–7.63 (tr. R.D. Hicks)",
+        "author": "Diogenes Laërtius",
+        "work": "Lives of Eminent Philosophers, Book VII",
+        "chunk": "ccd12ad3-a59d-4677-b77f-629cc660b865"
+      },
+      {
+        "label": "Diogenes Laërtius, Lives of Eminent Philosophers, Book VII 7.66–7.69 (tr. R.D. Hicks)",
+        "author": "Diogenes Laërtius",
+        "work": "Lives of Eminent Philosophers, Book VII",
+        "chunk": "75979fa4-711e-4168-971c-f4e8972e88fc"
+      },
+      {
+        "label": "Eduard Zeller, The Stoics, Epicureans and Sceptics (tr. Oswald J. Reichel)",
+        "author": "Eduard Zeller",
+        "work": "The Stoics, Epicureans and Sceptics",
+        "chunk": "273f302f-1f2e-455e-a516-09032262b788"
+      },
+      {
+        "label": "Diogenes Laërtius, Lives of Eminent Philosophers, Book VII 7.69–7.72 (tr. R.D. Hicks)",
+        "author": "Diogenes Laërtius",
+        "work": "Lives of Eminent Philosophers, Book VII",
+        "chunk": "0188bfdf-30f2-4517-8244-1fa27d5ae588"
+      },
+      {
+        "label": "Diogenes Laërtius, Lives of Eminent Philosophers, Book VII 7.72–7.74 (tr. R.D. Hicks)",
+        "author": "Diogenes Laërtius",
+        "work": "Lives of Eminent Philosophers, Book VII",
+        "chunk": "14f8f3d9-bf33-4ed6-a6ed-ae36b9bfdc6b"
+      },
+      {
+        "label": "Eduard Zeller, The Stoics, Epicureans and Sceptics (tr. Oswald J. Reichel)",
+        "author": "Eduard Zeller",
+        "work": "The Stoics, Epicureans and Sceptics",
+        "chunk": "ffa5a40e-c47f-409a-9c81-643f9e30b964"
+      },
+      {
+        "label": "Diogenes Laërtius, Lives of Eminent Philosophers, Book VII 7.63–7.66 (tr. R.D. Hicks)",
+        "author": "Diogenes Laërtius",
+        "work": "Lives of Eminent Philosophers, Book VII",
+        "chunk": "c572fc1b-0fbb-4c1e-8f46-37b5ac420b62"
+      },
+      {
+        "label": "Cicero, De Fato (tr. C.D. Yonge)",
+        "author": "Cicero",
+        "work": "De Fato",
+        "chunk": "1c92c67e-119f-44e3-864f-01df8cdc0265"
+      },
+      {
+        "label": "Raul Corazzon, Logica",
+        "author": "Raul Corazzon",
+        "work": "Logica",
+        "chunk": "7a7d7833-5b6c-4821-86d4-fcd6a934d63e"
+      },
+      {
+        "label": "Eduard Zeller, The Stoics, Epicureans and Sceptics (tr. Oswald J. Reichel)",
+        "author": "Eduard Zeller",
+        "work": "The Stoics, Epicureans and Sceptics",
+        "chunk": "f690b358-9c5c-4a53-9a11-21837ed38aec"
+      },
+      {
+        "label": "Cicero, De Fato (tr. C.D. Yonge)",
+        "author": "Cicero",
+        "work": "De Fato",
+        "chunk": "dfd1d864-021a-4b4a-b9b6-71223d8d16fb"
+      },
+      {
+        "label": "Cicero, De Fato (tr. C.D. Yonge)",
+        "author": "Cicero",
+        "work": "De Fato",
+        "chunk": "7f047d3a-ebec-40a8-b0f4-93c6ee32aaf4"
+      },
+      {
+        "label": "Cicero, De Fato (tr. C.D. Yonge)",
+        "author": "Cicero",
+        "work": "De Fato",
+        "chunk": "2c7e0240-6f48-4acb-87a2-4781a5c0ee6c"
+      }
+    ],
+    "model": "claude",
+    "generatedAt": "2026-12-11T21:14:32.789Z"
+  },
 };

@@ -461,7 +461,7 @@ export const PHIL_705_SESSIONS_SOURCE: Phil705Session[] = [
     id: 3,
     title: 'Simple and Complete Lekta',
     block: 'Block A',
-    primarySources: 'L&S 33F–H; Diogenes Laertius VII.63–68',
+    primarySources: 'Diogenes Laërtius VII.63–74; Cicero, De Fato (L&S 33F–H)',
     keyConcepts: 'Axioma (proposition); truth-bearers; negation; simple vs. complex lekta',
     preSeminarBriefing: {
       problem:
@@ -585,7 +585,7 @@ export const PHIL_705_SESSIONS_SOURCE: Phil705Session[] = [
       },
       {
         question: "Which of the following is an example of a 'definite' proposition as the Stoics used the term?",
-        options: ["A) 'Someone walks'", "B) 'A man walks'", "C) 'Socrates walks' (pointing to Socrates)", "D) 'All wise men walk'"],
+        options: ["A) 'Someone walks'", "B) 'A man walks'", "C) 'This man walks' (said while pointing to him)", "D) 'All wise men walk'"],
         correct: 'C',
       },
       {
@@ -600,7 +600,7 @@ export const PHIL_705_SESSIONS_SOURCE: Phil705Session[] = [
       },
       {
         question: "A conjunction ('Both P and Q') is true if and only if:",
-        options: ['A) Either P or Q is true', 'B) Both P and Q are true', 'C) P is true', 'D) Neither P nor Q is false'],
+        options: ['A) Either P or Q is true', 'B) Both P and Q are true', 'C) P is true', 'D) P is true and Q is false'],
         correct: 'B',
       },
       {
