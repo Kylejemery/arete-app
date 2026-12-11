@@ -70,7 +70,7 @@ new ones (product ids can never be reused, and new ones would need review).
 
 ## Deploy order
 
-1. Apply `supabase/migrations/20261211180000_apple_in_app_purchase.sql`.
+1. Apply `supabase/migrations/20261211212914_apple_in_app_purchase.sql` (applied to production Dec 11 2026).
 2. Merge, so Vercel deploys `/api/apple/verify` and `/api/apple/notifications`.
 3. A new build: expo-iap is a native module, so this cannot ship as an OTA
    (the fingerprint runtime changes, so no OTA reaches older builds).

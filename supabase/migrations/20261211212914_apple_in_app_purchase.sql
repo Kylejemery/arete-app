@@ -14,8 +14,6 @@
 -- (web/src/app/api/apple/notifications), for review and support. IDs and
 -- types only, no receipts. Service role only.
 
-begin;
-
 alter table public.subscriptions
   add column if not exists apple_original_transaction_id text,
   add column if not exists apple_environment text;
@@ -56,5 +54,3 @@ create index if not exists apple_notifications_original_tx_idx
 alter table public.apple_notifications enable row level security;
 -- No policies: written and read by the service role only.
 revoke all on public.apple_notifications from anon, authenticated;
-
-commit;
