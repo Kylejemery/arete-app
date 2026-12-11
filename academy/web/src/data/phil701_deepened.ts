@@ -240,4 +240,202 @@ export const PHIL701_DEEPENED: Record<number, DeepenedSession> = {
     "model": "claude",
     "generatedAt": "2026-12-11T23:05:32.965Z"
   },
+  3: {
+    "briefing": "Session 2 settled what the Stoics call good: virtue alone, with health, wealth and reputation as indifferents that still carry value. That leaves a harder question. If only virtue is good, and virtue is a condition of the mind, then the whole of ethics turns on what happens inside a mind when the world reaches it. The Stoics answered with a detailed psychology, and they put it first. Diogenes Laertius, quoting the handbook of Diocles, says the Stoics \"agree to put in the forefront the doctrine of presentation and sensation,\" and gives the order of events in one sentence: \"presentation comes first; then thought, which is capable of expressing itself, puts into the form of a proposition that which the subject receives from a presentation.\"\n\nThis session follows that order. It begins with the ruling part of the soul, where everything happens. It then looks at impressions, and at the one kind of impression the Stoics trusted as a test of reality. Next comes assent, the act that turns an impression into a belief. It ends with the first movements that come before assent and are not yet passions, which is where the theory meets a pale face in a storm at sea.\n\nThe dichotomy of control that opens the Enchiridion is often read as advice about attitude. Epictetus gives it a harder basis. In the first chapter of the Discourses he says the gods placed in our power one thing only, \"the right use of appearances,\" and left everything else outside it. If that is true, responsibility, emotion and character all meet at a single point, the moment of assent. If it is false, much of Stoic practice loses its footing. Cicero's Academica shows that the Stoics argued for this rather than assuming it: their spokesman calls assent \"wholly in our own power\" and warns that \"he who denies the existence of perception or assent, puts an end to all action in life.\"\n\nWatch three distinctions. First, impression and assent. The passage of Epictetus that Gellius copied out says impressions \"are neither voluntary nor controlled by the will,\" while acts of assent \"are voluntary and subject to man's will.\" Second, the impression that apprehends a real object and the one that does not, which Diogenes describes as \"not being clear or distinct.\" Third, the first movement and the passion. Seneca calls the early stirrings \"not passions, but rudiments which may grow into passions.\"\n\nWatch also for a strain in the theory. Assent is supposed to rest with us, yet Zeller notes that some impressions \"at once oblige us to bestow on them assent.\" Keep both claims in view and decide at the end whether they can be held together.\n\nBring one recent moment when you reacted strongly: anger, fear, longing. Write the impression down as a sentence that could be true or false, because on the Stoic view thought puts what an impression presents \"into the form of a proposition.\" Then answer three questions. Was there a bodily jolt before you had thought anything? Did you assent to the sentence, and when? Epictetus says that \"if you once gain time and respite, you will more easily command yourself.\" What would a few seconds of respite have changed?",
+    "briefingFields": {
+      "problem": "Session 2 settled what the Stoics call good: virtue alone, with health, wealth and reputation as indifferents that still carry value. That leaves a harder question. If only virtue is good, and virtue is a condition of the mind, then the whole of ethics turns on what happens inside a mind when the world reaches it. The Stoics answered with a detailed psychology, and they put it first. Diogenes Laertius, quoting the handbook of Diocles, says the Stoics \"agree to put in the forefront the doctrine of presentation and sensation,\" and gives the order of events in one sentence: \"presentation comes first; then thought, which is capable of expressing itself, puts into the form of a proposition that which the subject receives from a presentation.\"\n\nThis session follows that order. It begins with the ruling part of the soul, where everything happens. It then looks at impressions, and at the one kind of impression the Stoics trusted as a test of reality. Next comes assent, the act that turns an impression into a belief. It ends with the first movements that come before assent and are not yet passions, which is where the theory meets a pale face in a storm at sea.",
+      "whyItMatters": "The dichotomy of control that opens the Enchiridion is often read as advice about attitude. Epictetus gives it a harder basis. In the first chapter of the Discourses he says the gods placed in our power one thing only, \"the right use of appearances,\" and left everything else outside it. If that is true, responsibility, emotion and character all meet at a single point, the moment of assent. If it is false, much of Stoic practice loses its footing. Cicero's Academica shows that the Stoics argued for this rather than assuming it: their spokesman calls assent \"wholly in our own power\" and warns that \"he who denies the existence of perception or assent, puts an end to all action in life.\"",
+      "whatToWatchFor": "Watch three distinctions. First, impression and assent. The passage of Epictetus that Gellius copied out says impressions \"are neither voluntary nor controlled by the will,\" while acts of assent \"are voluntary and subject to man's will.\" Second, the impression that apprehends a real object and the one that does not, which Diogenes describes as \"not being clear or distinct.\" Third, the first movement and the passion. Seneca calls the early stirrings \"not passions, but rudiments which may grow into passions.\"\n\nWatch also for a strain in the theory. Assent is supposed to rest with us, yet Zeller notes that some impressions \"at once oblige us to bestow on them assent.\" Keep both claims in view and decide at the end whether they can be held together.",
+      "yourTask": "Bring one recent moment when you reacted strongly: anger, fear, longing. Write the impression down as a sentence that could be true or false, because on the Stoic view thought puts what an impression presents \"into the form of a proposition.\" Then answer three questions. Was there a bodily jolt before you had thought anything? Did you assent to the sentence, and when? Epictetus says that \"if you once gain time and respite, you will more easily command yourself.\" What would a few seconds of respite have changed?"
+    },
+    "parts": [
+      {
+        "title": "The Ruling Part",
+        "content": [
+          "Stoic psychology begins in physics. The soul, Diogenes reports, is \"a nature capable of perception,\" and the Stoics \"regard it as the breath of life, congenital with us; from which they infer first that it is a body.\" Zeno, Antipater and Posidonius all \"define the soul as a warm breath; for by this we become animate and this enables us to move.\" This is not a metaphor. For the Stoics only bodies can act or be acted upon, so a soul that perceives and moves the limbs has to be a body too, a fine and active one spread through the coarser body it animates.",
+          "That breath has parts. \"They count eight parts of the soul: the five senses, the generative power in us, our power of speech, and that of reasoning.\" The list looks like an inventory, but the eighth item is different in kind. The senses report to it and speech issues from it. When Diogenes later defines sensation, the first of its three senses is \"the current passing from the principal part of the soul to the senses,\" which pictures the senses as channels reaching out from a centre rather than as independent organs.",
+          "The centre has a name. \"By ruling part of the soul is meant that which is most truly soul proper, in which arise presentations and impulses and from which issues rational speech. And it has its seat in the heart.\" Each phrase in that definition matters for the rest of this session. Presentations, which are impressions, arise in the ruling part. Impulses arise in it too. Speech, the outward form of thought, comes out of it. So the ruling part is not one faculty among many. It is the place where seeing becomes believing and believing becomes acting. The physiology of the heart is wrong, but the claim that the self in the sense that matters is one unified centre, and not a committee of competing parts, is the philosophical point.",
+          "The same passage shows how literal the Stoics were. Sleep \"is caused, they say, by the slackening of the tension in our senses, which affects the ruling part of the soul,\" and \"the passions are caused by the variations of the vital breath.\" A passion, on this account, is a physical event in the breath as well as a judgment. That double description will matter when we reach the passions in the last part of the session.",
+          "There is a cosmic parallel. Zeller points out that the Stoics used the same word for the world's governing principle: deity \"may again be described as a part of the world, as the leading part,\" and also \"as the Soul of the world, as the all-pervading fiery Breath.\" The human ruling part is a small copy of the ruling part of the cosmos. This is one reason the Stoics could say that living by reason is living in agreement with nature. The reason in you and the reason in the world are the same kind of thing.",
+          "Epictetus takes this physics and turns it into a claim about freedom. Every art judges something, he says, but no art judges whether to use itself. \"Grammar will tell you what words you should write; but whether you should write or not, grammar will not tell you.\" Only one faculty does that, \"the only faculty that we have received which examines itself, what it is, and what power it has.\" He calls it \"the faculty which is capable of judging of appearances,\" and he concludes that the gods have placed in our power one thing, the best of all, \"the right use of appearances; but all other things they have not placed in our power.\"",
+          "He then puts the point in the mouth of Zeus. \"This body is not yours, but it is clay finely tempered.\" In place of control over the body, Zeus has given \"a small portion\" of himself, which Epictetus describes as the faculty of pursuit and avoidance, desire and aversion, \"and, in a word, the faculty of using the appearances of things.\" Read beside Diogenes, this is the ruling part under another description. My own reading is that the dichotomy of control in the Enchiridion is not a separate doctrine at all. It is the theory of the ruling part restated as a rule for living: what happens in the ruling part is yours, and everything else, the body included, is not."
+        ]
+      },
+      {
+        "title": "Impressions and the Test of Reality",
+        "content": [
+          "An impression, or presentation, is the first thing that happens when the world reaches the ruling part. Diocles' handbook says the Stoics put it first because \"the standard by which the truth of things is tested is generically a presentation,\" and because the theories of assent and apprehension \"cannot be stated apart from presentation.\" Everything else in Stoic epistemology is built on top of it.",
+          "What is an impression? Zeno had spoken of it as a stamp, like a seal pressed into wax. Chrysippus thought the image misleading if taken literally, since \"it is impossible to suppose that a number of such impressions should be in one and the same spot at one and the same time.\" A mind that held a hundred impressions at once could not be a block of wax with a hundred overlapping seals. So Chrysippus redescribed the impression as \"the act of imprinting something on the soul, that is a process of change.\" The ruling part does not receive a picture. It is altered, and the alteration presents something.",
+          "Not every impression comes through the senses. Some do, \"the impressions conveyed through one or more sense-organs,\" but others \"are those received through the mind itself, as is the case with incorporeal things and all the other presentations which are received by reason.\" In human beings even sensory impressions are not raw. Rational presentations \"are processes of thought,\" and so the same object can present itself differently to different minds: \"a statue is viewed in a totally different way by the trained eye of a sculptor and by an ordinary man.\" This is important for ethics. If what we see is already shaped by what we have learned, then training can change not only how we respond to the world but how the world appears to us.",
+          "The Stoics then divided impressions by their relation to reality. \"There are two species of presentation, the one apprehending a real object, the other not.\" The apprehending impression, the famous kataleptic impression, is the one \"which proceeds from a real object, agrees with that object itself, and has been imprinted seal-fashion and stamped upon the mind.\" The other kind either comes from nothing real or fails to match what it comes from, \"not being clear or distinct.\" The first kind they took to be \"the test of reality,\" the standard of truth.",
+          "Cicero's account of Zeno in the Academica adds the step that makes this an ethics and not only a theory of knowledge. To what the senses present, Zeno \"adds the assent of the mind, which he considers to be placed in ourselves and voluntary.\" He did not trust every impression, \"but only to those which contain some especial character of those things which are seen.\" And he graded the results: what was grasped so firmly \"that it could not be eradicated by reason, he called it knowledge,\" while weak assent was opinion, \"compatible with what was false or unknown.\" The fool and the sage receive many of the same impressions. They differ in what they assent to and how firmly.",
+          "Here the critics pressed hardest, and Zeller states the difficulty plainly. Asked how a true perception can be told from a false one, the Stoics answered that a true one represents its object as it really is. But that only moves the question back a step, and \"the Stoics can only reply by pointing to a relative, but not to an absolute, test,\" namely \"the degree of strength with which certain perceptions force themselves on our notice.\" The whole of Cicero's Academica is a record of this argument. Its Academic speakers ask whether any impression carries a mark that a false impression could not share, and the Stoics never found a reply that satisfied them."
+        ]
+      },
+      {
+        "title": "Assent and the Hand of Zeno",
+        "content": [
+          "Assent is the act by which the ruling part says yes to an impression. Diogenes reports that impressions of real things through the senses \"are accompanied by yielding and assent on our part,\" and Diocles' handbook places the theory of assent right after the theory of presentation. What assent produces is a belief, and because thought puts what an impression presents \"into the form of a proposition,\" the thing believed can always be stated as a sentence that is true or false. You do not assent to a snarling dog. You assent to the proposition that the dog is dangerous.",
+          "Because assent can be done well or badly, the Stoics treated logic as part of virtue. \"Dialectic, they said, is indispensable and is itself a virtue,\" and they listed under it a set of intellectual virtues that read like a description of a careful mind. \"Freedom from precipitancy is a knowledge when to give or withhold the mind's assent to impressions.\" Wariness is \"a strong presumption against what at the moment seems probable, so as not to be taken in by it.\" Knowledge itself is \"a habit or state which in reception of presentations cannot be shaken by argument.\"",
+          "The ethical stakes are stated directly. \"Overhastiness in assertion affects the actual course of events, so that, unless we have our perceptions well trained, we are liable to fall into unseemly conduct and heedlessness.\" Bad assent is not only an error of thought. It is the first step in bad action. A mind that assents too quickly to the impression that it has been insulted will soon be shouting.",
+          "Zeno made the stages visible with his hand. Cicero describes the demonstration. First, \"when he stretched out his fingers, and showed the palm of his hand,\" he said that perception was like this. When he had closed his fingers a little, that was assent. \"Afterwards, when he had completely closed his hand, and held forth his fist, that, he said, was comprehension,\" and from this gesture he coined the word katalepsis, a grasping. Last, he took hold of the fist with his other hand, and \"with it took a firm and tight hold of his fist, knowledge, he said, was of that character; and that was what none but a wise man possessed.\"",
+          "Zeller's version of the story has an extended finger where Cicero has an open palm, but the lesson is the same. As Zeller reads it, \"the whole difference between the four processes is one of degree, and depends on the greater or less strength of conviction.\" Perception, assent, comprehension and knowledge are not four separate faculties. They are four grips of one hand. The sage does not see different things from the rest of us so much as hold what he sees with a firmness that argument cannot loosen.",
+          "Is assent really in our power? The Stoic speaker in the Academica says it is, calling assent \"wholly in our own power,\" and he draws the moral consequence: \"Where, then, is virtue, if nothing depends on ourselves?\" Yet in the same breath he says that \"as it is inevitable that one scale of a balance must be depressed when a weight is put in it, so the mind, too, must yield to what is evident.\" Zeller notices the same tension. Assent \"generally speaking, rests with us,\" but \"some of our perceptions are, however, of such a kind that they at once oblige us to bestow on them assent.\"",
+          "My own suggestion, offered as a reading rather than as the Stoic position, is that the two claims fit if we move responsibility back a step. A balance cannot refuse a weight, but the balance can be true or false. What is in our power is the condition of the ruling part: whether it has been trained to yield to what is evident and to nothing else. The fool's balance tips under any weight; the sage's tips only under the real ones. That reading would explain why the Stoics put so much weight on training and so little on single acts of will.",
+          "Epictetus shows what this looks like under pressure. Faced with a tyrant, a man should have one distinction ready: \"What is mine, and what is not mine; and what is permitted to me, and what is not permitted to me.\" When the tyrant demands a secret, the answer is \"I will not, for this is in my power.\" When he threatens prison, the answer is \"My poor body, you mean.\" The tyrant controls the impressions. He can make the threat vivid and the danger real. What he cannot do is make the prisoner assent to the proposition that the loss of the body is an evil to the self."
+        ]
+      },
+      {
+        "title": "First Movements and the Making of a Passion",
+        "content": [
+          "The hardest test for the theory is the body that reacts before the mind has said anything. Aulus Gellius tells of a voyage on which a storm frightened everyone aboard, including a Stoic philosopher, who turned pale. A rich passenger mocked him for it. The philosopher answered curtly that the man was not worthy to be told the reason, and later, in calm water, he showed Gellius the passage that explained it. He drew from his bag \"the fifth book of the Discourses of the philosopher Epictetus,\" which Gellius says agree \"with the writings of Zeno and Chrysippus.\" The Discourses that survive have four books, so this passage is evidence for a part of Epictetus we have otherwise lost.",
+          "The passage begins with the distinction this session has been building. The mental visions \"are neither voluntary nor controlled by the will, but through a certain power of their own they force their recognition upon men; but the expressions of assent, which they call synkatatheseis, by which these visions are recognized, are voluntary and subject to man's will.\" Impression is not up to us. Assent is.",
+          "Then comes the concession. When a sudden terror strikes, \"even the mind of a wise man must necessarily be disturbed, must shrink and feel alarm, not from a preconceived idea of any danger, but from certain swift and unexpected attacks which overthrow the power of the mind and of reason.\" The sage is not made of stone. What separates him from the fool comes next. The fool \"by his assent he approves of such ideas as if they were rightly to be feared.\" The wise man, \"after being affected for a short time and slightly in his colour and expression,\" does not assent, and holds to his settled view that such things \"excite terror by a false appearance and vain alarms.\"",
+          "Gellius draws the practical lesson himself. We should not think that to turn white for a moment \"is the mark of a foolish and weak man, but in that brief but natural impulse we yield rather to human weakness than because we believe that those things are what they seem.\" The pallor is not a judgment. It is what a human body does before judgment has had time to happen.",
+          "Seneca builds the same distinction into his treatise on anger. \"Our (the Stoics') opinion is, that anger can venture upon nothing by itself, without the approval of mind.\" Anger involves a whole chain of thoughts, that a wrong was done, that we ought not to have been wronged, that revenge is owed, and such a chain, Seneca says, \"cannot belong to a mere impulse which is excited without our consent.\" Other motions are different: \"all the motions which take place without our volition are beyond our control and unavoidable, such as shivering when cold water is poured over us.\" Because anger is of the first kind and not the second, \"anger can be put to flight by wise maxims; for it is a voluntary defect of the mind.\"",
+          "The stirrings that come before assent, Seneca says, \"are not passions, but rudiments which may grow into passions.\" He is precise about where the line falls: \"A passion, therefore, consists not in being affected by the sights which are presented to us, but in giving way to our feelings and following up these chance promptings.\" Pallor, tears and a racing heart prove nothing about the state of the mind, which is why \"the bravest of men often turns pale while he is putting on his armour.\"",
+          "Seneca then gives the stages in order, and his account is more detailed than any other surviving Stoic text on the point. \"The first emotion is involuntary, and is, as it were, a preparation for a passion, and a threatening of one. The next is combined with a wish, though not an obstinate one.\" The third \"is already beyond our control, because it overrides reason.\" Later writers called the first stage a propatheia, a pre-passion, though Seneca does not use that word here. What his sequence shows is that assent is not a single instant. There is a short stretch between the involuntary jolt and the passion that runs away with reason, and on my reading that stretch is where all Stoic practice takes place.",
+          "Epictetus gives the same lesson in the plainest form. \"Men are disturbed not by things, but by the views which they take of things.\" Higginson's word is \"views\"; other translators write \"opinions\" or \"judgments,\" and the Greek term is the one the Stoics used for beliefs, the products of assent. The practical advice follows from the theory: \"it is your own opinion which provokes you,\" so the first task is \"not to be bewildered by appearances,\" and the method is delay, since \"if you once gain time and respite, you will more easily command yourself.\" Respite is the stretch Seneca described, used on purpose.",
+          "The theory also leaves room for ordinary kindness. When a friend is weeping over a loss, Epictetus tells us to \"take care not to be overcome by the apparent evil,\" but he does not tell us to lecture the friend. \"Do not disdain to accommodate yourself to him, and if need be, to groan with him. Take heed, however, not to groan inwardly too.\" The outward groan is like the sage's pallor in the storm. It belongs to the body and to the conversation. The inward groan would be assent to the friend's view that something truly bad has happened, and that is the step to refuse.",
+          "Two questions remain open for the seminar. First, if Seneca's third movement \"overrides reason,\" is a passion still fully voluntary once it has begun, or only at its start? Second, if some impressions oblige assent and their only mark is the force with which they strike us, how could a mind ever be sure it is yielding to the evident and not merely to the vivid? The Stoics had answers to both, and the critics had replies. The rest of the course will show how much of Stoic ethics depends on which side you take."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Diogenes Laërtius, Lives of Eminent Philosophers, Book VII 7.48–7.51 (tr. R.D. Hicks)",
+        "author": "Diogenes Laërtius",
+        "work": "Lives of Eminent Philosophers, Book VII",
+        "chunk": "fde949db-460a-4fb1-8e58-1fa63deb7f8d"
+      },
+      {
+        "label": "Diogenes Laërtius, Lives of Eminent Philosophers, Book VII 7.46–7.49 (tr. R.D. Hicks)",
+        "author": "Diogenes Laërtius",
+        "work": "Lives of Eminent Philosophers, Book VII",
+        "chunk": "a8d4fb15-aace-473a-b02c-ed1f8385a33e"
+      },
+      {
+        "label": "Aulus Gellius, Attic Nights Book XIX, ch. 1",
+        "author": "Aulus Gellius",
+        "work": "Attic Nights",
+        "chunk": "05423f4f-4736-4773-90b3-fae84433cfe8"
+      },
+      {
+        "label": "Epictetus, Discourses 1.1 (tr. George Long)",
+        "author": "Epictetus",
+        "work": "Discourses",
+        "chunk": "aee6a314-b33b-4adb-97eb-97a31706210d"
+      },
+      {
+        "label": "Cicero, Academica Book II, ch. XII (tr. C.D. Yonge)",
+        "author": "Cicero",
+        "work": "Academica",
+        "chunk": "4816c744-93c8-4889-ac4b-1ab98acb1b7d"
+      },
+      {
+        "label": "Seneca, On Anger 2.2–2.3 (tr. Aubrey Stewart)",
+        "author": "Seneca",
+        "work": "On Anger",
+        "chunk": "ba0fbb24-29f2-4376-a947-9b431d026acd"
+      },
+      {
+        "label": "Eduard Zeller, The Stoics, Epicureans and Sceptics (tr. Oswald J. Reichel)",
+        "author": "Eduard Zeller",
+        "work": "The Stoics, Epicureans and Sceptics",
+        "chunk": "ebf69c58-f453-4bf6-9175-d0b43b16d665"
+      },
+      {
+        "label": "Epictetus, Enchiridion 20 (tr. Thomas Wentworth Higginson)",
+        "author": "Epictetus",
+        "work": "Enchiridion",
+        "chunk": "93ab731a-2298-4096-a5fb-8b73c7231812"
+      },
+      {
+        "label": "Diogenes Laërtius, Lives of Eminent Philosophers, Book VII 7.155–7.158 (tr. R.D. Hicks)",
+        "author": "Diogenes Laërtius",
+        "work": "Lives of Eminent Philosophers, Book VII",
+        "chunk": "fbd2359e-2d8b-4327-aac5-7f4288681f33"
+      },
+      {
+        "label": "Diogenes Laërtius, Lives of Eminent Philosophers, Book VII 7.51–7.54 (tr. R.D. Hicks)",
+        "author": "Diogenes Laërtius",
+        "work": "Lives of Eminent Philosophers, Book VII",
+        "chunk": "2cd281a0-6e6b-454d-a3eb-c87ad8d3108e"
+      },
+      {
+        "label": "Diogenes Laërtius, Lives of Eminent Philosophers, Book VII 7.158–7.160 (tr. R.D. Hicks)",
+        "author": "Diogenes Laërtius",
+        "work": "Lives of Eminent Philosophers, Book VII",
+        "chunk": "b4850a55-88b9-432a-843f-a0f80365f640"
+      },
+      {
+        "label": "Eduard Zeller, The Stoics, Epicureans and Sceptics (tr. Oswald J. Reichel)",
+        "author": "Eduard Zeller",
+        "work": "The Stoics, Epicureans and Sceptics",
+        "chunk": "eb38e75a-6ef5-4d48-9d89-76212b287543"
+      },
+      {
+        "label": "Epictetus, Discourses 1.1 (tr. George Long)",
+        "author": "Epictetus",
+        "work": "Discourses",
+        "chunk": "9f076474-c4cc-4e88-a664-4eca6c9fccd3"
+      },
+      {
+        "label": "Cicero, Academica Book I (tr. C.D. Yonge)",
+        "author": "Cicero",
+        "work": "Academica",
+        "chunk": "862c6685-81ae-411d-bb06-e646d001db5d"
+      },
+      {
+        "label": "Cicero, Academica Book II (tr. C.D. Yonge)",
+        "author": "Cicero",
+        "work": "Academica",
+        "chunk": "4efe45f7-9f29-4a94-94c1-6c2cbc23bc22"
+      },
+      {
+        "label": "Eduard Zeller, The Stoics, Epicureans and Sceptics (tr. Oswald J. Reichel)",
+        "author": "Eduard Zeller",
+        "work": "The Stoics, Epicureans and Sceptics",
+        "chunk": "c3c3686a-5908-4bea-8826-f3b77618010e"
+      },
+      {
+        "label": "Epictetus, Discourses 1.1 (tr. George Long)",
+        "author": "Epictetus",
+        "work": "Discourses",
+        "chunk": "05cdf1ab-816e-4733-99ff-eb2808c147fe"
+      },
+      {
+        "label": "Aulus Gellius, Attic Nights Book XIX, ch. 1",
+        "author": "Aulus Gellius",
+        "work": "Attic Nights",
+        "chunk": "53d751f4-a30b-4abe-be87-3841b90771a6"
+      },
+      {
+        "label": "Seneca, On Anger 2.1–2.2 (tr. Aubrey Stewart)",
+        "author": "Seneca",
+        "work": "On Anger",
+        "chunk": "f8df1b13-9250-40ad-a36a-11610dc179b6"
+      },
+      {
+        "label": "Seneca, On Anger 2.3–2.4 (tr. Aubrey Stewart)",
+        "author": "Seneca",
+        "work": "On Anger",
+        "chunk": "b3e0a8c3-c364-4cda-afc8-7a3b4606e610"
+      },
+      {
+        "label": "Epictetus, Enchiridion 5 (tr. Thomas Wentworth Higginson)",
+        "author": "Epictetus",
+        "work": "Enchiridion",
+        "chunk": "f5d69a23-2d5e-4bd7-9206-b3b480564f32"
+      },
+      {
+        "label": "Epictetus, Enchiridion 16 (tr. Thomas Wentworth Higginson)",
+        "author": "Epictetus",
+        "work": "Enchiridion",
+        "chunk": "3134bba7-a43f-4219-93ab-45a073226dfb"
+      }
+    ],
+    "model": "claude",
+    "generatedAt": "2026-12-11T23:11:51.455Z"
+  },
 };
