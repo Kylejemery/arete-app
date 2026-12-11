@@ -26,7 +26,7 @@ import { supabase } from '@/lib/supabase';
 import { getOrCreateSession, appendSeminarMessage, getEnrollment } from '@/lib/db';
 import { proctorBasePrompt } from '@/lib/proctor-prompt';
 import {
-  ROLE_LABEL, SEGMENT_LABEL, seminarAssignedText, seminarProctorContext,
+  ROLE_LABEL, SEGMENT_LABEL, readingLength, readingOpening, seminarAssignedText, seminarProctorContext,
   type SeminarCourse, type SeminarReading, type SeminarTranscript, type SeminarUnit, type SeminarUnitDetail,
 } from '@/lib/seminar-track';
 import { ChatMessage, TypingIndicator } from '@/components/seminar/ChatMessage';
@@ -208,7 +208,10 @@ function ReadingPane({ readings, admin }: { readings: Reading[]; admin: boolean 
         <section key={r.id} className="bg-academy-card border border-academy-border rounded-lg p-5">
           <p className="text-[10px] font-bold tracking-[0.2em] uppercase text-academy-gold mb-1">{ROLE_LABEL[r.role] ?? r.role}</p>
           <h3 className="font-serif text-lg text-academy-text">{r.author}, <em>{r.work}</em></h3>
-          <p className="text-academy-muted text-xs mb-3">{r.locator}</p>
+          <p className="text-academy-muted text-xs mb-3">
+            {r.locator}
+            {r.access === 'full_text_corpus' && r.passages.length > 0 && <> · about {readingLength(r.passages).minutes} min</>}
+          </p>
           {r.reading_guide && (
             <p className="text-sm italic text-[#e0d5b5] border-l-2 border-academy-gold pl-3 mb-4">{r.reading_guide}</p>
           )}
@@ -228,25 +231,7 @@ function ReadingPane({ readings, admin }: { readings: Reading[]; admin: boolean 
 
           {r.passages.length > 0 && (
             r.access === 'full_text_corpus' ? (
-              <div className="space-y-4">
-                {r.passages.map(p => (
-                  <div key={p.chunk_id}>
-                    <div className="flex items-baseline justify-between gap-3 mb-1">
-                      {p.section_label ? <p className="text-[10px] uppercase tracking-widest text-academy-muted">{p.section_label}</p> : <span />}
-                      <a
-                        href={`/library?chunk=${encodeURIComponent(p.chunk_id)}`}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        title="Read this passage in its place in the Library"
-                        className="text-xs text-academy-gold hover:underline whitespace-nowrap"
-                      >
-                        Read in the Library <span aria-hidden>→</span>
-                      </a>
-                    </div>
-                    <p className="whitespace-pre-wrap text-sm leading-relaxed text-academy-text font-serif">{p.text}</p>
-                  </div>
-                ))}
-              </div>
+              <CorpusText passages={r.passages} />
             ) : (
               <details>
                 <summary className="cursor-pointer text-xs uppercase tracking-widest text-academy-muted">Corpus summary</summary>
@@ -258,6 +243,74 @@ function ReadingPane({ readings, admin }: { readings: Reading[]; admin: boolean 
           )}
         </section>
       ))}
+    </div>
+  );
+}
+
+// A printed corpus reading opens on its first paragraphs; the rest waits for
+// "Keep reading". Printed whole, several Seneca readings stacked in one unit
+// ran to thousands of words, an endless scroll on a phone. Expanded, each
+// passage keeps its label and its link to its place in the Library, and
+// "Show less" folds the text and returns the reader to the reading's top.
+function CorpusText({ passages }: { passages: Reading['passages'] }) {
+  const [open, setOpen] = useState(false);
+  const top = useRef<HTMLDivElement>(null);
+  const { minutes } = readingLength(passages);
+  const opening = readingOpening(passages);
+  const libraryLink = (chunkId: string) => (
+    <a
+      href={`/library?chunk=${encodeURIComponent(chunkId)}`}
+      target="_blank"
+      rel="noopener noreferrer"
+      title="Read this passage in its place in the Library"
+      className="text-xs text-academy-gold hover:underline whitespace-nowrap"
+    >
+      Read in the Library <span aria-hidden>→</span>
+    </a>
+  );
+  const paras = (text: string) => text.split(/\n\s*\n/).map(t => t.trim()).filter(Boolean);
+  const prose = 'text-sm leading-relaxed text-academy-text font-serif';
+
+  if (!open) {
+    return (
+      <div ref={top}>
+        <div className="relative">
+          <div className="space-y-3">
+            {opening.paragraphs.map((t, i) => <p key={i} className={prose}>{t}</p>)}
+          </div>
+          {opening.more && <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-academy-card to-transparent" />}
+        </div>
+        <div className="flex flex-wrap items-center gap-x-5 gap-y-2 mt-3">
+          {opening.more && (
+            <button type="button" onClick={() => setOpen(true)} className="text-sm text-academy-gold hover:underline">
+              Keep reading · about {minutes} min
+            </button>
+          )}
+          {libraryLink(passages[0].chunk_id)}
+        </div>
+      </div>
+    );
+  }
+  return (
+    <div ref={top} className="space-y-5">
+      {passages.map(p => (
+        <div key={p.chunk_id}>
+          <div className="flex items-baseline justify-between gap-3 mb-1">
+            {p.section_label ? <p className="text-[10px] uppercase tracking-widest text-academy-muted">{p.section_label}</p> : <span />}
+            {libraryLink(p.chunk_id)}
+          </div>
+          <div className="space-y-3">
+            {paras(p.text).map((t, i) => <p key={i} className={prose}>{t}</p>)}
+          </div>
+        </div>
+      ))}
+      <button
+        type="button"
+        onClick={() => { setOpen(false); top.current?.scrollIntoView({ block: 'start', behavior: 'smooth' }); }}
+        className="text-sm text-academy-gold hover:underline"
+      >
+        Show less
+      </button>
     </div>
   );
 }

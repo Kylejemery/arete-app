@@ -21,6 +21,46 @@ export const SEGMENT_LABEL: Record<string, string> = {
 
 const PROCTOR_CONTEXT_CHARS = 8000;
 
+/** Words in a printed reading, and minutes at an unhurried 220 words a minute. */
+export function readingLength(passages: SeminarPassage[]): { words: number; minutes: number } {
+  const words = passages.reduce((n, p) => n + (p.text.match(/\S+/g)?.length ?? 0), 0);
+  return { words, minutes: Math.max(1, Math.round(words / 220)) };
+}
+
+/**
+ * The opening of a printed reading, shown before the reader chooses to go on:
+ * whole paragraphs from the first passage until about `budget` words, and at
+ * least one. `more` says whether anything is left unshown.
+ */
+export function readingOpening(passages: SeminarPassage[], budget = 140): { paragraphs: string[]; more: boolean } {
+  if (!passages.length) return { paragraphs: [], more: false };
+  const paras = passages[0].text.split(/\n\s*\n/).map(s => s.trim()).filter(Boolean);
+  const out: string[] = [];
+  let used = 0;
+  for (const p of paras) {
+    const n = p.match(/\S+/g)?.length ?? 0;
+    if (out.length && used + n > budget) break;
+    out.push(p);
+    used += n;
+  }
+  // A first paragraph far past the budget (text not yet set in paragraphs)
+  // is cut at the sentence end that passes it.
+  let cut = false;
+  if (used > budget * 2) {
+    const sentences = out[0].split(/(?<=[.!?]["'\u201d\u2019]?)\s+/);
+    let kept = '';
+    let n = 0;
+    for (const sen of sentences) {
+      kept = kept ? `${kept} ${sen}` : sen;
+      n += sen.match(/\S+/g)?.length ?? 0;
+      if (n >= budget) break;
+    }
+    cut = kept.length < out[0].length;
+    out[0] = kept;
+  }
+  return { paragraphs: out, more: cut || out.length < paras.length || passages.length > 1 };
+}
+
 /** What the Proctor reads for "{assigned_text}": the assigned readings, or the course title. */
 export function seminarAssignedText(course: SeminarCourse, detail: Pick<SeminarUnitDetail, 'readings'>): string {
   const assigned = detail.readings.filter(r => r.role === 'assigned').map(r => `${r.author}, ${r.work}, ${r.locator}`).join('; ');
