@@ -100,6 +100,18 @@ function Headline({ score, previousOverall }: { score: Score; previousOverall?: 
   );
 }
 
+/** Says which disciplines were drawn harder than last time, if any. */
+function HarderNote({ harder }: { harder?: Discipline[] }) {
+  if (!harder?.length) return null;
+  const names = harder.map((d) => DISCIPLINE_LABEL[d]);
+  const list = names.length === 1 ? names[0] : `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}`;
+  return (
+    <p className="text-xs text-academy-muted mb-6">
+      Your {list} scenes were harder this time, so a lower number there is expected.
+    </p>
+  );
+}
+
 function ProfileBlock({ score }: { score: Score }) {
   const profile = PROFILES[score.profile];
   return (
@@ -112,8 +124,9 @@ function ProfileBlock({ score }: { score: Score }) {
 }
 
 /** The public result: scores, band, weakest discipline and one practice. */
-export function FreeResult({ score, onFull, onRestart, share }: {
+export function FreeResult({ score, harder, onFull, onRestart, share }: {
   score: Score;
+  harder?: Discipline[];
   onFull: () => void;
   onRestart: () => void;
   share?: React.ReactNode;
@@ -123,7 +136,8 @@ export function FreeResult({ score, onFull, onRestart, share }: {
     <div>
       <Kicker>Your week</Kicker>
       <Headline score={score} />
-      <div className="mb-10"><ScoreBars score={score} /></div>
+      <div className={harder?.length ? 'mb-3' : 'mb-10'}><ScoreBars score={score} /></div>
+      <HarderNote harder={harder} />
       <ProfileBlock score={score} />
 
       <Kicker>One practice for this week</Kicker>
@@ -149,8 +163,9 @@ export function FreeResult({ score, onFull, onRestart, share }: {
 }
 
 /** The member's result: everything, with last time beside it. */
-export function FullResult({ score, previous, previousOverall, retakeOn, onRetake, savedNote, share }: {
+export function FullResult({ score, harder, previous, previousOverall, retakeOn, onRetake, savedNote, share }: {
   score: Score;
+  harder?: Discipline[];
   previous?: Record<Discipline, number> | null;
   previousOverall?: number | null;
   retakeOn: Date | null;
@@ -184,6 +199,7 @@ export function FullResult({ score, previous, previousOverall, retakeOn, onRetak
       <Kicker>Your week</Kicker>
       <Headline score={score} previousOverall={previousOverall} />
       <div className="mb-3"><ScoreBars score={score} previous={previous} /></div>
+      <HarderNote harder={harder} />
       <p className="text-xs text-academy-muted mb-10">{virtueLine} {virtueNumbers}</p>
       {savedNote}
 

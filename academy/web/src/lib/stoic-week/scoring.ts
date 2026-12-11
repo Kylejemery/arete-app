@@ -50,17 +50,24 @@ export function bandFor(score: number): Band {
   return 'Starting out';
 }
 
-/** True when every question of this version has an answer (or a skip, where allowed). */
-export function isComplete(version: Version, responses: Responses): boolean {
-  return questionsFor(version).every((q) => {
+/**
+ * True when every scene of the take has an answer (or a skip, where allowed).
+ * `questions` is the take's scenes; by default the classic set.
+ */
+export function isComplete(version: Version, responses: Responses, questions: Question[] = questionsFor(version)): boolean {
+  return questions.every((q) => {
     const r = responses[q.n];
     if (r === 'skip') return version === 'full' && !!q.canSkip;
     return !!r;
   });
 }
 
-export function score(version: Version, responses: Responses): Score {
-  const questions = questionsFor(version);
+/**
+ * Score a take. `questions` is the scenes it showed: the classic set by
+ * default, or a draw from the bank (draw.ts). Scores are always over the
+ * scenes actually shown, so a drawn take scores on the same scale.
+ */
+export function score(version: Version, responses: Responses, questions: Question[] = questionsFor(version)): Score {
   const points = Object.fromEntries(DISCIPLINES.map((d) => [d, { got: 0, max: 0 }])) as Score['points'];
   const virtue = Object.fromEntries(VIRTUES.map((v) => [v, { got: 0, n: 0 }])) as Record<Virtue, { got: number; n: number }>;
   const tagCounts: Partial<Record<Tag, number>> = {};
@@ -95,8 +102,9 @@ export function score(version: Version, responses: Responses): Score {
   for (const d of DISCIPLINES) if (raw[d] < raw[lowest] - 1e-9) lowest = d;
 
   // Even profile: all three within 2 points of each other, measured against
-  // a full discipline (9 questions, or 6 in the free quiz), and 65 or more
-  // overall. In percentage points that is 2/27 or 2/18 of a discipline.
+  // a full discipline (9 questions, or 6 in the free quiz, whether classic or
+  // drawn), and 65 or more overall. In percentage points that is 2/27 or
+  // 2/18 of a discipline.
   const perDiscipline = (version === 'free' ? 6 : 9) * 3;
   const spread = Math.max(raw.desire, raw.action, raw.assent) - Math.min(raw.desire, raw.action, raw.assent);
   const even = spread <= (2 / perDiscipline) * 100 + 1e-9 && overall >= 65;

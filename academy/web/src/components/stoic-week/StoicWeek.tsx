@@ -8,12 +8,22 @@
 //                                  quiz if this browser took it), saved, with
 //                                  last time beside it and a 30 day retake
 // The phone app opens the member page through its signed-in Academy view.
+//
+// A first take shows the classic set. Retakes draw from the scenario bank,
+// with harder scenes in the disciplines that scored well last time
+// (lib/stoic-week/draw.ts).
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { supabase } from '@/lib/supabase';
-import { QUESTIONS, FREE_QUESTIONS, type Question } from '@/lib/stoic-week/questions';
+import { type Question } from '@/lib/stoic-week/questions';
 import { score as scoreOf, isComplete, showOrder, answerOrder, type Responses, type Score, type Version } from '@/lib/stoic-week/scoring';
-import { readLocal, writeLocal, clearLocal, loadResults, saveResult, retakeDate, type SavedResult } from '@/lib/stoic-week/storage';
+import {
+  readLocal, writeLocal, clearLocal, loadResults, saveResult, retakeDate,
+  readLocalHistory, pushLocalHistory, type SavedResult, type LocalProgress,
+} from '@/lib/stoic-week/storage';
+import {
+  planTake, extendTake, stagesOf, harderThan, itemsOf, scenesOf, classicSet, type PastTake,
+} from '@/lib/stoic-week/draw';
 import { FreeResult, FullResult } from './StoicWeekResult';
 import ShareQuiz from './ShareQuiz';
 import type { Discipline } from '@/lib/stoic-week/questions';
@@ -31,9 +41,24 @@ function previousOf(saved: SavedResult | undefined): Record<Discipline, number> 
   return saved ? { desire: saved.desire_pct, action: saved.action_pct, assent: saved.assent_pct } : null;
 }
 
+function pastOfSaved(saved: SavedResult): PastTake {
+  return { items: itemsOf(saved.responses), pct: { desire: saved.desire_pct, action: saved.action_pct, assent: saved.assent_pct } };
+}
+
+/** The scenes a stored run showed: its own list, or the classic set for runs saved before the bank. */
+function setOfLocal(local: LocalProgress): Question[] {
+  return local.items?.length ? scenesOf(local.items) : classicSet(local.version);
+}
+
+/** A saved or finished take, scored over the scenes it showed. */
+function scoreTake(version: Version, responses: Responses): Score {
+  return scoreOf(version, responses, scenesOf(itemsOf(responses)));
+}
+
+type Shown = { score: Score; savedAt: string | null; previous: SavedResult | undefined; harder: Discipline[] };
+
 export default function StoicWeek({ mode }: { mode: Mode }) {
   const version: Version = mode === 'public' ? 'free' : 'full';
-  const all = version === 'free' ? FREE_QUESTIONS : QUESTIONS;
 
   const [phase, setPhase] = useState<Phase>('loading');
   const [seed, setSeed] = useState(0);
@@ -43,7 +68,9 @@ export default function StoicWeek({ mode }: { mode: Mode }) {
   const [picked, setPicked] = useState<string | null>(null);
   const [userId, setUserId] = useState<string | null>(null);
   const [history, setHistory] = useState<SavedResult[]>([]);
-  const [shown, setShown] = useState<{ score: Score; savedAt: string | null; previous: SavedResult | undefined } | null>(null);
+  // The scenes of this take: the classic set on a first take, a draw after.
+  const [set, setSet] = useState<Question[]>(() => classicSet(version));
+  const [shown, setShown] = useState<Shown | null>(null);
   const [saveState, setSaveState] = useState<'idle' | 'saving' | 'saved' | 'failed'>('idle');
   const [saveError, setSaveError] = useState<string | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
@@ -59,16 +86,32 @@ export default function StoicWeek({ mode }: { mode: Mode }) {
     let cancelled = false;
     (async () => {
       const local = readLocal();
+      const localPast: PastTake[] = readLocalHistory();
       if (mode === 'public') {
-        if (local?.version === 'free' && local.finishedAt && isComplete('free', local.responses)) {
+        if (local?.version === 'free') {
+          const items = setOfLocal(local);
+          setSet(items);
           setSeed(local.seed);
           setResponses(local.responses);
-          setShown({ score: scoreOf('free', local.responses), savedAt: null, previous: undefined });
-          setPhase('result');
+          if (local.finishedAt && isComplete('free', local.responses, items)) {
+            // The finished take is history[0] once saved there; compare with the one before.
+            const nums = items.map((q) => q.n);
+            const before = localPast.find((t) => t.items.join() !== nums.join());
+            const done = scoreOf('free', local.responses, items);
+            // A take finished before the bank shipped is not in the history yet.
+            if (!localPast.some((t) => t.items.join() === nums.join())) {
+              pushLocalHistory({ items: nums, pct: done.pct, at: local.finishedAt });
+            }
+            setShown({ score: done, savedAt: null, previous: undefined, harder: harderThan(nums, before?.items) });
+            setPhase('result');
+            return;
+          }
         } else {
-          if (local?.version === 'free') { setSeed(local.seed); setResponses(local.responses); }
-          setPhase('intro');
+          const s = newSeed();
+          setSeed(s);
+          setSet(planTake('free', localPast, s));
         }
+        setPhase('intro');
         return;
       }
 
@@ -84,21 +127,47 @@ export default function StoicWeek({ mode }: { mode: Mode }) {
       if (cancelled) return;
       setHistory(saved);
 
+      // Earlier takes, newest first: saved ones, then free takes in this browser.
+      const past = [...saved.map(pastOfSaved), ...localPast];
+      const seen = past.map((t) => t.items);
+
       // Answers from the free quiz in this browser, or a run left half done.
       if (local && Object.keys(local.responses).length) {
+        const s = local.seed || newSeed();
+        const base = setOfLocal(local);
+        let items: Question[];
+        if (local.version === 'full') {
+          items = base;
+        } else if (!saved.length && base.every((q) => classicSet('full').includes(q))) {
+          // A first full take after the classic free 18: the classic 27.
+          items = classicSet('full');
+        } else {
+          // The free take's scenes, topped up to a full take at the stages earned.
+          items = extendTake(base, 'full', stagesOf(base.map((q) => q.n)), seen, s);
+        }
         const keep: Responses = {};
-        for (const q of QUESTIONS) {
+        for (const q of items) {
           const r = local.responses[q.n];
           if (r && r !== 'skip') keep[q.n] = r;
           else if (r === 'skip' && local.version === 'full' && q.canSkip) keep[q.n] = r;
         }
+        setSet(items);
         setResponses(keep);
         setCarried(Object.keys(keep).length);
-        setSeed(local.seed || newSeed());
+        setSeed(s);
+      } else {
+        const s = newSeed();
+        setSeed(s);
+        setSet(planTake('full', past, s));
       }
 
       if (saved[0]) {
-        setShown({ score: scoreOf(saved[0].version, saved[0].responses), savedAt: saved[0].created_at, previous: saved[1] });
+        setShown({
+          score: scoreTake(saved[0].version, saved[0].responses),
+          savedAt: saved[0].created_at,
+          previous: saved[1],
+          harder: harderThan(itemsOf(saved[0].responses), saved[1] && itemsOf(saved[1].responses)),
+        });
         setPhase(local && Object.keys(local.responses).length ? 'intro' : 'result');
       } else {
         setPhase('intro');
@@ -111,8 +180,13 @@ export default function StoicWeek({ mode }: { mode: Mode }) {
   const start = useCallback((fresh: boolean) => {
     const s = fresh || !seed ? newSeed() : seed;
     const kept = fresh ? {} : responses;
-    const run = showOrder(all, s).filter((q) => !(q.n in kept));
+    // A fresh start draws again from everything taken so far; otherwise the
+    // take keeps the scenes it began with.
+    const past: PastTake[] = [...(version === 'full' ? history.map(pastOfSaved) : []), ...readLocalHistory()];
+    const items = fresh ? planTake(version, past, s) : set;
+    const run = showOrder(items, s).filter((q) => !(q.n in kept));
     setSeed(s);
+    setSet(items);
     setPending(run);
     setResponses(kept);
     if (fresh) setCarried(0);
@@ -120,22 +194,27 @@ export default function StoicWeek({ mode }: { mode: Mode }) {
     setPicked(null);
     setSaveState('idle');
     setSaveError(null);
-    writeLocal({ version, seed: s, responses: kept });
+    writeLocal({ version, seed: s, responses: kept, items: items.map((q) => q.n) });
     window.scrollTo({ top: 0 });
-    if (!run.length && isComplete(version, kept)) { finishRef.current?.(kept); return; }
+    if (!run.length && isComplete(version, kept, items)) { finishRef.current?.(kept); return; }
     setPhase('quiz');
-  }, [seed, responses, version, all]);
+  }, [seed, responses, version, set, history]);
 
   const finish = useCallback(async (final: Responses) => {
-    const s = scoreOf(version, final);
+    const s = scoreOf(version, final, set);
+    const nums = set.map((q) => q.n);
     if (version === 'free') {
-      writeLocal({ version, seed, responses: final, finishedAt: new Date().toISOString() });
-      setShown({ score: s, savedAt: null, previous: undefined });
+      const at = new Date().toISOString();
+      const before = readLocalHistory()[0];
+      writeLocal({ version, seed, responses: final, items: nums, finishedAt: at });
+      pushLocalHistory({ items: nums, pct: s.pct, at });
+      setShown({ score: s, savedAt: null, previous: undefined, harder: harderThan(nums, before?.items) });
       setPhase('result');
       window.scrollTo({ top: 0 });
       return;
     }
-    setShown({ score: s, savedAt: null, previous: history[0] });
+    const harder = harderThan(nums, history[0] && itemsOf(history[0].responses));
+    setShown({ score: s, savedAt: null, previous: history[0], harder });
     setPhase('result');
     window.scrollTo({ top: 0 });
     if (!userId) return;
@@ -144,13 +223,13 @@ export default function StoicWeek({ mode }: { mode: Mode }) {
       const row = await saveResult(userId, final, s);
       clearLocal();
       setHistory((h) => [row, ...h]);
-      setShown({ score: s, savedAt: row.created_at, previous: history[0] });
+      setShown({ score: s, savedAt: row.created_at, previous: history[0], harder });
       setSaveState('saved');
     } catch (e) {
       setSaveError(e instanceof Error ? e.message : 'Unknown error');
       setSaveState('failed');
     }
-  }, [version, seed, history, userId]);
+  }, [version, seed, set, history, userId]);
   useEffect(() => { finishRef.current = finish; }, [finish]);
 
   const answer = useCallback((q: Question, id: Responses[number]) => {
@@ -158,12 +237,12 @@ export default function StoicWeek({ mode }: { mode: Mode }) {
     setPicked(`${q.n}:${id}`);
     const next = { ...responses, [q.n]: id };
     setResponses(next);
-    writeLocal({ version, seed, responses: next });
+    writeLocal({ version, seed, responses: next, items: set.map((x) => x.n) });
     window.setTimeout(() => {
       setPicked(null);
       if (index + 1 < pending.length) {
         setIndex(index + 1);
-      } else if (isComplete(version, next)) {
+      } else if (isComplete(version, next, set)) {
         finish(next);
       } else {
         // Shouldn't happen: go to the first question still unanswered.
@@ -171,7 +250,7 @@ export default function StoicWeek({ mode }: { mode: Mode }) {
         setIndex(gap >= 0 ? gap : 0);
       }
     }, 220);
-  }, [picked, responses, version, seed, index, pending, finish]);
+  }, [picked, responses, version, seed, set, index, pending, finish]);
 
   // ── Screens ─────────────────────────────────────────────────────────────
   if (phase === 'loading') {
@@ -179,8 +258,9 @@ export default function StoicWeek({ mode }: { mode: Mode }) {
   }
 
   if (phase === 'intro') {
-    const answered = Object.keys(responses).length;
-    const left = all.length - answered;
+    const answered = set.filter((q) => q.n in responses).length;
+    const left = set.length - answered;
+    const rotated = set.some((q) => !classicSet(version).includes(q));
     const resuming = answered > 0 && left > 0;
     const last = history[0];
     return (
@@ -194,6 +274,11 @@ export default function StoicWeek({ mode }: { mode: Mode }) {
           likely do, not what you think you should. The result shows where you stand in Epictetus&apos;s three
           disciplines, desire, action and assent, and what to practice this week.
         </p>
+        {rotated && !resuming && (
+          <p className="text-academy-text/90 leading-relaxed mb-4">
+            Some scenes are new this time, and where you did well last time they are harder.
+          </p>
+        )}
         {version === 'full' && carried > 0 && left > 0 && (
           <p className="text-academy-text/90 leading-relaxed mb-4">
             You answered {carried} already. {left === 1 ? 'One more scene' : `${left} more scenes`} and your full result is ready.
@@ -227,7 +312,7 @@ export default function StoicWeek({ mode }: { mode: Mode }) {
   if (phase === 'quiz') {
     const q = pending[index];
     if (!q) return null;
-    const total = all.length;
+    const total = set.length;
     const done = total - pending.length + index;
     const chosen = responses[q.n];
     return (
@@ -283,6 +368,7 @@ export default function StoicWeek({ mode }: { mode: Mode }) {
     return (
       <FreeResult
         score={shown.score}
+        harder={shown.harder}
         onFull={() => { window.location.href = `/signup?redirectTo=${encodeURIComponent(MEMBER_PATH)}`; }}
         onRestart={() => { clearLocal(); start(true); }}
         share={<ShareQuiz score={shown.score} className="mt-8" />}
@@ -302,6 +388,7 @@ export default function StoicWeek({ mode }: { mode: Mode }) {
   return (
     <FullResult
       score={shown.score}
+      harder={shown.harder}
       previous={previousOf(shown.previous)}
       previousOverall={shown.previous?.overall ?? null}
       retakeOn={shown.savedAt ? retakeDate(shown.savedAt) : null}

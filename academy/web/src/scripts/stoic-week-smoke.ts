@@ -6,6 +6,8 @@ import { score, isComplete, showOrder, answerOrder, questionsFor, type Responses
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { PROFILES, TAG_LINES, COLD_NOTE, practicesFor, freePractice } from '../lib/stoic-week/results'
+import { ALL_SCENES, ACTIVE } from '../lib/stoic-week/bank'
+import { planTake, drawTake, extendTake, nextStages, stageOf, stagesOf, harderThan, itemsOf, MIX, type PastTake } from '../lib/stoic-week/draw'
 
 let pass = 0
 let fail = 0
@@ -184,6 +186,94 @@ check('S2 extends the evening review', practicesFor('assent', 'S2')[2].text.incl
   check('no three in a row from one discipline', runs === 0, order.map(q => q.discipline[0]).join(''))
   const shown = answerOrder(QUESTIONS[0], 42)
   check('answers all shown', shown.length === 4 && new Set(shown.map(a => a.id)).size === 4)
+}
+
+// 6. The scenario bank (scenes 28 to 63).
+const BANK = ALL_SCENES.filter(q => q.n > 27)
+check('36 bank scenes', BANK.length === 36)
+check('numbered 1 to 63 with no gaps', ALL_SCENES.every((q, i) => q.n === i + 1))
+check('classic levels: 7, 11, 17, 26 are level 2', QUESTIONS.filter(q => q.level !== 1).map(q => `${q.n}:${q.level}`).join() === '7:2,11:2,17:2,26:2')
+for (const d of DISCIPLINES) {
+  for (const level of [1, 2, 3]) {
+    check(`bank ${d} level ${level}: 4 scenes`, BANK.filter(q => q.discipline === d && q.level === level).length === 4)
+  }
+}
+check('bank scenes are not in the free 18', BANK.every(q => !q.free))
+check('bank can skip 39, 46, 48', BANK.filter(q => q.canSkip).map(q => q.n).join() === '39,46,48')
+for (const q of BANK) {
+  check(`q${q.n} has 3,2,1,0`, q.answers.map(a => a.points).join('') === '3210')
+  check(`q${q.n} tags below 3`, q.answers.every(a => (a.points === 3) === !a.tag))
+  check(`q${q.n} has a source`, q.source.length > 0)
+  for (const a of q.answers) check(`q${q.n} no giveaway words`, !/\b(stoic|virtue|indifferent)/i.test(a.text), a.text)
+  for (const t of [q.title, q.scene, ...q.answers.map(a => a.text)]) check(`q${q.n} no dashes`, !/[–—-]/.test(t), t)
+}
+{
+  // The best answer should not give itself away by length.
+  const longest = BANK.filter(q => q.answers[0].text.length === Math.max(...q.answers.map(a => a.text.length))).length
+  check('best answer is not always the longest', longest < BANK.length * 0.75, `${longest} of ${BANK.length}`)
+  // Every level 3 scene has a tempting wrong answer: C, or one that sounds principled, worth 1 or 2.
+  check('every bank discipline has hard cases with a C answer', DISCIPLINES.every(d => BANK.some(q => q.discipline === d && q.level === 3 && q.answers.some(a => a.tag === 'C'))))
+}
+
+// 7. Drawing takes.
+const take = (qs: { n: number }[]) => qs.map(q => q.n)
+const pastOf = (items: number[], pct: number): PastTake => ({ items, pct: { desire: pct, action: pct, assent: pct } })
+check('first free take is the classic 18', take(planTake('free', [], 1)).join() === take(FREE_QUESTIONS).join())
+check('first full take is the classic 27', take(planTake('full', [], 1)).join() === take(QUESTIONS).join())
+check('classic sets read as stage 1', DISCIPLINES.every(d => stageOf(take(QUESTIONS), d) === 1 && stageOf(take(FREE_QUESTIONS), d) === 1))
+for (const version of ['free', 'full'] as const) {
+  for (const stage of [1, 2, 3] as const) {
+    for (const seed of [1, 7, 99]) {
+      const stages = { desire: stage, action: stage, assent: stage }
+      const t = drawTake(version, stages, [], seed)
+      const per = version === 'free' ? 6 : 9
+      check(`${version} stage ${stage}: ${per * 3} scenes, no repeats`, t.length === per * 3 && new Set(take(t)).size === per * 3)
+      for (const d of DISCIPLINES) {
+        const qs = t.filter(q => q.discipline === d)
+        const mix = [1, 2, 3].map(l => qs.filter(q => q.level === l).length).join()
+        check(`${version} stage ${stage} ${d}: mix ${MIX[version][stage].join()}`, mix === MIX[version][stage].join(), mix)
+        check(`${version} stage ${stage} ${d}: reads back as stage ${stage}`, stageOf(take(t), d) === stage)
+      }
+      if (version === 'free') check('free draws never need a skip', t.every(q => !q.canSkip))
+      check('draws use active scenes', t.every(q => ACTIVE.includes(q)))
+      check('a draw is stable for its seed', take(drawTake(version, stages, [], seed)).join() === take(t).join())
+      const r: Responses = {}
+      for (const q of t) r[q.n] = byPoints(q, 3)
+      check(`${version} stage ${stage}: complete and scores 100`, isComplete(version, r, t) && score(version, r, t).overall === 100)
+    }
+  }
+}
+{
+  // Stages move up at 65, down under 40, and stay put between.
+  const classic = take(QUESTIONS)
+  check('65 moves up a stage', nextStages(pastOf(classic, 65)).desire === 2)
+  check('64 stays', nextStages(pastOf(classic, 64)).desire === 1)
+  check('stage 3 stays at 3', nextStages(pastOf(take(drawTake('full', { desire: 3, action: 3, assent: 3 }, [], 3)), 90)).assent === 3)
+  check('under 40 moves down', nextStages(pastOf(take(drawTake('full', { desire: 2, action: 2, assent: 2 }, [], 3)), 39)).action === 1)
+  check('stage 1 stays at 1', nextStages(pastOf(classic, 10)).desire === 1)
+  const mixed = nextStages({ items: classic, pct: { desire: 90, action: 50, assent: 20 } })
+  check('each discipline moves on its own score', mixed.desire === 2 && mixed.action === 1 && mixed.assent === 1)
+
+  // A retake rotates scenes: after the classic 27, a good score draws mostly new ones.
+  const second = planTake('full', [pastOf(classic, 70)], 5)
+  const repeats = take(second).filter(n => classic.includes(n)).length
+  check('a retake at stage 2 shows new scenes first', repeats <= 27 - 18, repeats)
+  check('a retake after a good score is harder', harderThan(take(second), classic).length === 3)
+  const third = planTake('full', [pastOf(take(second), 70), pastOf(classic, 70)], 6)
+  check('the third take reaches stage 3', DISCIPLINES.every(d => stageOf(take(third), d) === 3))
+  check('least recently seen first: the third take reuses the classic before the second', take(third).filter(n => take(second).includes(n)).length <= take(third).filter(n => classic.includes(n)).length)
+
+  // A member carrying a drawn free take over gets it topped up at the same stages.
+  const free = drawTake('free', { desire: 2, action: 3, assent: 1 }, [], 8)
+  const full = extendTake(free, 'full', stagesOf(take(free)), [take(free)], 8)
+  check('extend keeps the free scenes', take(free).every(n => take(full).includes(n)))
+  check('extend fills to 27', full.length === 27 && new Set(take(full)).size === 27)
+  check('extend keeps each discipline at its stage', stageOf(take(full), 'desire') === 2 && stageOf(take(full), 'action') === 3 && stageOf(take(full), 'assent') === 1)
+
+  // Old saved results (the classic 27) score the same from their responses alone.
+  const r = all('full', q => (q.discipline === 'assent' ? 1 : 3))
+  const fromItems = score('full', r, itemsOf(r).map(n => ALL_SCENES.find(q => q.n === n)!))
+  check('scoring from response keys matches the classic score', JSON.stringify(fromItems) === JSON.stringify(score('full', r)))
 }
 
 console.log(`${pass} passed, ${fail} failed`)
