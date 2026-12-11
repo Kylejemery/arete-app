@@ -103,7 +103,7 @@ export const PHIL_705_SESSIONS_SOURCE: Phil705Session[] = [
     id: 1,
     title: 'What is Logic? The Stoic Answer',
     block: 'Introduction',
-    primarySources: 'DL VII.42–44; L&S 31A',
+    primarySources: 'Diogenes Laërtius VII.39–48, 180 (L&S 31A); Seneca, Letters 45, 48, 49, 89; Epictetus, Discourses 1.7, 1.17, 2.25',
     keyConcepts: 'Logic as a part of philosophy, not just a tool; logos as rational speech and reason',
     preSeminarBriefing: {
       problem:
@@ -227,7 +227,7 @@ export const PHIL_705_SESSIONS_SOURCE: Phil705Session[] = [
         options: [
           'A) All dogs bark. Rex barks. Therefore Rex is a dog.',
           'B) If it rains, the ground is wet. The ground is wet. Therefore it rained.',
-          'C) If I am virtuous, I act from reason. I am not virtuous. Therefore I do not act from reason.',
+          'C) If I am virtuous, I act from reason. I do not act from reason. Therefore I am not virtuous.',
           'D) All Sages are wise. Socrates is not a Sage. Therefore Socrates is not wise.',
         ],
         correct: 'C',
