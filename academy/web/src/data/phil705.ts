@@ -2309,8 +2309,8 @@ export const PHIL_705_SESSIONS_SOURCE: Phil705Session[] = [
   "id": 13,
   "title": "The Liar Paradox and the Limits of Logic",
   "block": "Block E",
-  "primarySources": "L&S 37H; Cicero, Academica II.95–96; DL VII.82; Sextus AM 7.44–45",
-  "keyConcepts": "The Liar (pseudomenos); self-reference; semantic paradoxes; Chrysippus's response; the Sorites",
+  "primarySources": "Diogenes Laërtius VII.42–44, VII.82, VII.186–187 and the catalogue of Chrysippus's logical works (VII.195–198); Cicero, Academica II.49 and II.91–98; Epictetus, Discourses 2.17 and 3.9; Seneca, Letters 48, 49 and 111 (Sextus Empiricus on the Sorites and L&S 37 are reached here only through Arnold, Mates and Bobzien)",
+  "keyConcepts": "The Liar (pseudomenos, mentiens); insoluble arguments; the Sorites, or argument from small increments; equivocation in the Nobody and the Horned; bivalence for propositions rather than for every sentence; Chrysippus's resting (hēsuchazein) as a response to the Sorites, not the Liar; epistemic and non-epistemic readings of that response",
   "preSeminarBriefing": {
     "problem": "We have built a rigorous propositional logic — lekta, propositions, connectives, five indemonstrables, analysis. Now we hit the wall. The Liar Paradox is a proposition that, if true, is false, and if false, is true: 'This statement is false.' The Stoics were aware of it, Chrysippus wrote at least six books on it (according to Diogenes Laertius), and no one — ancient or modern — has fully resolved it. This session studies why the paradox matters, what Chrysippus tried, and what it tells us about the limits of formal logic.",
     "whyItMatters": "The Liar is not a curiosity — it is a structural problem at the heart of any formal system that can refer to its own statements. In the twentieth century, Kurt Godel used a version of the Liar construction to prove that any sufficiently powerful formal system contains true statements it cannot prove (Godel's incompleteness theorems). The Stoics were grappling with the same family of problems 2,200 years earlier.",
@@ -2361,124 +2361,124 @@ export const PHIL_705_SESSIONS_SOURCE: Phil705Session[] = [
   ],
   "exercises": [
     {
-      "title": "Exercise 13.1 — Reconstruction",
-      "body": "State the Liar Paradox as a valid Stoic propositional argument. Identify:\na) The major premise\nb) The minor premise\nc) The conclusion\nd) Which indemonstrable the argument uses\nThen explain why the conclusion is paradoxical — why it undermines the premises.",
-      "answer": "a) Major premise: If you say truly that you are lying, you are lying. [Conditional]\n\nb) Minor premise: You do say truly that you are lying. [Assertion]\n\nc) Conclusion: Therefore you are lying. [By 1st indemonstrable, modus ponens]\n\nd) 1st indemonstrable (modus ponens): If P then Q; P; therefore Q.\n\nWhy paradoxical: if the conclusion ('you are lying') is true, then what you said ('I am lying') was true — which means you were NOT lying when you said it. So the conclusion's truth implies its own falsity. If the conclusion is false ('you are not lying'), then 'I am lying' was a false statement — which means you were lying after all. The conclusion's falsity implies its truth. The argument is formally valid — the paradox is not in the inference form but in the content of the premises, which are self-undermining."
+      "title": "Exercise 13.1: The Academic's Trap",
+      "body": "Cicero's Academic offers this argument: \"If you say that you are a liar, and speak the truth, then you are a liar. But you do say that you are a liar, and you do speak the truth, therefore you are a liar.\"\na) Which indemonstrable does it instantiate? Name the antecedent and the consequent.\nb) Why does the Academic say the Stoics must accept it?\nc) Which premise would a Stoic who follows the reading in Part 3 refuse, and on what ground?",
+      "answer": "a) The first indemonstrable: if the first, the second; the first; therefore the second. The antecedent is the conjunction 'you say that you are a liar and you speak the truth'; the consequent is 'you are a liar'.\n\nb) Because the Stoics teach the first indemonstrable as valid, and the Academic insists that whoever approves one instance of a form must approve every instance, or 'that art of yours is good for nothing'. He adds the self-connected conditional 'If you lie, you lie', which the Stoic theory of the conditional counts as true.\n\nc) On the reconstruction in Part 3 (Bobzien's reading, not a surviving Chrysippean text), the Stoic would deny that the Liar sentence expresses a proposition at all. The minor premise, which asserts that the Liar speaks truly, then fails: there is no proposition there to be true. The form stays valid and bivalence stays in force for propositions; what fails is the assumption that every assertoric sentence says something true or false. A good answer should flag that this is a reconstruction."
     },
     {
-      "title": "Exercise 13.2 — Chrysippus's Response",
-      "body": "Chrysippus reportedly said the wise person remains silent when confronted with the Liar. Evaluate this response:\na) What is the philosophical basis for the silence strategy? (What is Chrysippus claiming about the Liar?)\nb) Is silence a satisfying response? What does it fail to explain?\nc) How does Tarski's hierarchy of languages formalize Chrysippus's intuition?\nd) Does the formalization fully solve the paradox?",
-      "answer": "a) Chrysippus is implicitly claiming the Liar is not a genuine axioma — it is defective because it is not about the world but about its own truth value. A proposition that refers to itself does not meet the condition for being a well-formed axioma. b) Silence is unsatisfying because it does not explain WHY the Liar fails to be a genuine proposition. It identifies the problem but does not analyze it. What specifically goes wrong? c) Tarski: truth predicates belong to a metalanguage one level above the object language. 'Snow is white' is in the object language; 'snow is white is true' is in the metalanguage. Self-referential truth claims — 'this statement is false' — try to be in both levels simultaneously, violating the hierarchy. This formalizes Chrysippus's intuition. d) Not fully: Tarski's hierarchy works for formal languages but does not apply cleanly to natural language, where we routinely make self-referential claims. The strengthened Liar ('This sentence is not true') defeats many proposed solutions, including Tarski's, in natural language settings."
+      "title": "Exercise 13.2: Silence and the Heap",
+      "body": "Read Cicero, Academica II.92–94, as given in Part 4.\na) To which puzzle does Chrysippus's practice of resting (hēsuchazein) belong?\nb) State Carneades's two objections to it.\nc) Give the epistemic reading of the silence and Bobzien's alternative. Which better fits the driver image, and why?",
+      "answer": "a) The Sorites: when asked step by step whether a number is few or many, Chrysippus stops 'a little before he comes to the' point where many would be forced on him. The surviving evidence ties silence to the Heap, not to the Liar.\n\nb) First, stopping does not end the game: 'you may even snore, for all I care', since the next questioner starts again from where you stopped. Second, if you stop while the answers are still clear, you refuse assent to what is evident; and 'If then all you do is to hold your tongue, you gain nothing by that.'\n\nc) The epistemic reading (associated with Williamson) says each step has a truth value and there is a sharp but unknowable cut-off, so the wise person stops out of ignorance. Bobzien reads the driver who reins in before precipitous ground as avoiding being forced to assent to an evident absurdity, and treats silence as a standard dialectical response to fallacious arguments. Either can be defended; a strong answer notes that the driver stops before he reaches the edge, which suits a policy of not assenting where things are unclear, and notes Bobzien's point that the Academics record no attack on a hidden cut-off."
     },
     {
-      "title": "Exercise 13.3 — The Sorites",
-      "body": "The Sorites uses the 1st indemonstrable (modus ponens) to derive a false conclusion from apparently true premises. Reconstruct the first four steps of the heap argument:\nStep 1: 1 grain is not a heap. Adding 1 grain to a non-heap gives a non-heap. Therefore 2 grains is not a heap.\nContinue through step 4.\nThen identify: which premise of the Sorites is false — or is neither premise clearly false? What does this tell us about the relationship between logic and vagueness?",
-      "answer": "Step 1: 1 grain is not a heap. [P1] Adding 1 grain to a non-heap = non-heap. [P2] Therefore 2 grains is not a heap. [1st indemonstrable]\n\nStep 2: 2 grains is not a heap. Adding 1 grain to a non-heap = non-heap. Therefore 3 grains is not a heap.\n\nStep 3: 3 grains is not a heap. Adding 1 grain... Therefore 4 grains is not a heap.\n\nStep 4: 4 grains is not a heap. Therefore 5 grains is not a heap.\n\nWhich premise is false? P2 — 'adding 1 grain to a non-heap is always a non-heap' — must be false at some point, since we know a large pile is a heap. But there is no single step where it is clearly false. The premise is vague — not straightforwardly true or false throughout its range of application. This is what makes the Sorites different from the Liar: the Liar is paradoxical at every step; the Sorites is paradoxical because a premise changes truth value gradually and we cannot say when. Formal logic with bivalent truth values cannot handle this gracefully — it requires either a fuzzy truth value, a supervaluation, or an epistemic limit."
+      "title": "Exercise 13.3: Sorting the Insolubles",
+      "body": "Take three arguments reported in Diogenes Laërtius:\n1) If anyone is here, he is not in Rhodes; but there is some one here, therefore there is not anyone in Rhodes.\n2) If you never lost something, you have it still; but you never lost horns, ergo you have horns.\n3) The Liar.\nFor each, say where the trouble lies. Then say why Mates singles out the third.",
+      "answer": "1) The Nobody turns on 'anyone', which is indefinite in the first premise but is read in the conclusion as if it named a person. Once the shift is seen, the conclusion does not follow.\n\n2) The Horned trades on what 'never lost' presupposes: it is true only of things you once had. 'You never lost horns' is true only in a sense that does not support 'you have it still'.\n\n3) The Liar has no shifting word and ordinary grammar; the trouble comes from a sentence that speaks about its own truth.\n\nMates calls the Horned, the Wagon and the Nobody trivial and the Liar the only Stoic paradox of lasting logical interest, because the first two are equivocations that dissolve once noticed, while the Liar survives careful statement. Sorting the first two as equivocation is this course's reading, not an ancient classification."
     },
     {
-      "title": "Exercise 13.4 — Godel Connection",
-      "body": "Kurt Godel's first incompleteness theorem (1931) proved that any consistent formal system powerful enough to express arithmetic contains true statements that cannot be proved within the system. The proof uses a 'Godel sentence' that says of itself 'I am not provable.'\na) What structural feature does the Godel sentence share with the Liar?\nb) The Stoics were not thinking about formal arithmetic — but does their concern with the Liar show they were aware of the same underlying problem?\nc) What does the Godel theorem imply about the Stoic claim that all valid arguments reduce to the five indemonstrables?",
-      "answer": "a) Both use self-reference: the Liar refers to its own truth value; the Godel sentence refers to its own provability. The key structure is a proposition that makes a claim about a property (truth, provability) of itself. b) Yes — Chrysippus's six books on the Liar suggest he understood that self-reference generated structural problems for formal systems, even if he lacked the vocabulary of metalanguages and formal arithmetic. The awareness that the paradox was not solvable by ordinary means — hence the silence strategy — reflects an implicit recognition of the problem's depth. c) The Godel theorem does not directly apply to Stoic propositional logic (which does not express arithmetic), but the spirit applies: even the Stoic system, if fully formalized, would face Godel-like limits at the boundaries of self-reference. The completeness claim ('all valid arguments reduce to the five indemonstrables') holds for propositional logic, but propositional logic is not powerful enough to generate Godel sentences. The limits appear when the system is extended to express more."
+      "title": "Exercise 13.4: Three Rejected Solutions",
+      "body": "The catalogue lists Chrysippus's replies to three treatments of the Liar.\na) Name the three positions he wrote against.\nb) For each, say in a sentence what it would cost the Stoic system.\nc) What position seems to remain, and how sure can we be that Chrysippus held it?",
+      "answer": "a) That propositions may be at once false and true; that the Liar should be solved by dissecting it; that the premises of the Liar are false.\n\nb) Allowing propositions to be both true and false gives up the definition of a proposition as either true or false. Dissecting the argument looks like a cut made only where the paradox appears, which the Academic could turn into a new puzzle (this is the course's guess, not a reported argument). Calling the premises simply false sits badly with the Academic's point that the premises are instances of forms the Stoics accept.\n\nc) That the Liar sentence fails to express a proposition, so bivalence holds for propositions but not for every sentence with assertoric grammar. Bobzien argues Chrysippus was prepared to bypass bivalence for insoluble sophisms, most likely including the Liar. Mates stresses that no reconstruction of Chrysippus's own solution survives, so this is a reasoned reconstruction, not a report."
     }
   ],
   "quiz": [
     {
-      "question": "The ancient term 'pseudomenos' refers to:",
+      "question": "In Diogenes Laërtius's list, which arguments did the Stoics call insoluble?",
       "options": [
-        "A) A false premise in an argument",
-        "B) A fallacious argument form",
-        "C) A philosopher who argues in bad faith",
-        "D) The Liar Paradox — the proposition 'I am lying'"
-      ],
-      "correct": "D"
-    },
-    {
-      "question": "The Liar Paradox threatens Stoic logic specifically because:",
-      "options": [
-        "A) It is a valid argument that cannot be reduced to the indemonstrables",
-        "B) It shows that conditionals can be false even when antecedent and consequent are true",
-        "C) It proves that the five indemonstrables are inconsistent",
-        "D) It produces a well-formed proposition that appears to be neither determinately true nor determinately false — threatening LEM and LNC"
-      ],
-      "correct": "D"
-    },
-    {
-      "question": "Chrysippus reportedly wrote how many books on the Liar Paradox?",
-      "options": [
-        "A) Six",
-        "B) One",
-        "C) Three",
-        "D) Twelve"
-      ],
-      "correct": "A"
-    },
-    {
-      "question": "Chrysippus's recommended response to the Liar was:",
-      "options": [
-        "A) Remain silent — neither assert it true nor false, recognizing it as defective",
-        "B) Assert that it is true and accept the consequence",
-        "C) Assert that it is false and accept the consequence",
-        "D) Dismiss it as a verbal trick with no logical content"
-      ],
-      "correct": "A"
-    },
-    {
-      "question": "The Sorites paradox ('heap paradox') challenges Stoic logic through:",
-      "options": [
-        "A) Self-reference",
-        "B) Invalid use of the exclusive disjunction",
-        "C) Denial of the principle of non-contradiction",
-        "D) Vagueness — predicates without sharp boundaries that produce indeterminate truth values"
-      ],
-      "correct": "D"
-    },
-    {
-      "question": "Chrysippus's response to the Sorites was to:",
-      "options": [
-        "A) Define 'heap' precisely with a specific grain count",
-        "B) Stop answering as the questioner approaches the borderline — refusing to commit to a vague boundary",
-        "C) Deny that 'heap' is a meaningful predicate",
-        "D) Apply the 4th indemonstrable to derive a precise boundary"
+        "A) The five indemonstrables",
+        "B) The Veiled, the Concealed, the Sorites, the Horned and the Nobodies",
+        "C) Every argument with a false premise",
+        "D) Every argument in the second or third figure"
       ],
       "correct": "B"
     },
     {
-      "question": "Tarski's solution to the Liar Paradox works by:",
+      "question": "According to the catalogue of Chrysippus's works, how many books made up Of the mentiens Argument, addressed to Aristocreon?",
       "options": [
-        "A) Separating truth predicate from object language — truth claims belong to a metalanguage above the level where the proposition is stated",
-        "B) Assigning a probability rather than a truth value to the Liar",
-        "C) Denying that self-referential sentences have any content",
-        "D) Extending the five indemonstrables to cover self-referential arguments"
+        "A) One",
+        "B) Two",
+        "C) Three",
+        "D) Six"
+      ],
+      "correct": "D"
+    },
+    {
+      "question": "How does Cicero's Academic use the Liar against the Stoics?",
+      "options": [
+        "A) He builds an instance of the first indemonstrable whose conclusion the Stoics can call neither simply true nor simply false",
+        "B) He shows that the Stoics never studied the Liar",
+        "C) He argues that the Liar is a disjunction with a missing member",
+        "D) He claims that Epictetus refuted Chrysippus on it"
       ],
       "correct": "A"
     },
     {
-      "question": "The 'strengthened Liar' ('This sentence is not true') is philosophically important because:",
+      "question": "Which of these positions is NOT the target of any title in the catalogue quoted in this session?",
       "options": [
-        "A) It defeats many proposed solutions including Tarski's hierarchy, since 'not true' can apply even when 'false' is avoided",
-        "B) It uses a different indemonstrable than the original Liar",
-        "C) It was solved by Chrysippus in his sixth book on the topic",
-        "D) It involves vagueness as well as self-reference"
+        "A) That propositions may be at once false and true",
+        "B) That the Liar should be solved by dissecting it",
+        "C) That the Liar sentence fails to express a proposition",
+        "D) That the premises of the Liar are false"
+      ],
+      "correct": "C"
+    },
+    {
+      "question": "In Cicero's report, Chrysippus's practice of resting (hēsuchazein) is his response to:",
+      "options": [
+        "A) The Liar",
+        "B) The Sorites",
+        "C) The Horned",
+        "D) The Nobody"
+      ],
+      "correct": "B"
+    },
+    {
+      "question": "What is Carneades's reply to Chrysippus's resting, as Cicero reports it?",
+      "options": [
+        "A) You may even snore; the questioner will simply start again from where you stopped",
+        "B) Resting is fine, since the wise person never answers questions",
+        "C) Resting proves that a heap has a sharp boundary",
+        "D) Resting is the correct solution to the Liar"
       ],
       "correct": "A"
     },
     {
-      "question": "What structural feature do the Liar Paradox and Godel's incompleteness sentence share?",
+      "question": "How does Bobzien read the image of the skilful driver who reins in before precipitous ground?",
       "options": [
-        "A) Both employ self-reference — a sentence that makes a claim about a property of itself",
-        "B) Both use the 1st indemonstrable in their derivation",
-        "C) Both involve exclusive disjunction",
-        "D) Both were discovered by ancient Greek logicians"
+        "A) As proof of a sharp, unknowable line between true and false",
+        "B) As a joke Cicero invented against the Stoics",
+        "C) As evidence that Chrysippus accepted propositions both true and false",
+        "D) As a warning against being forced to assent to an evident absurdity"
+      ],
+      "correct": "D"
+    },
+    {
+      "question": "What is Mates's verdict on the Horned, the Wagon and the Nobody?",
+      "options": [
+        "A) They are the deepest Stoic paradoxes",
+        "B) They were invented by Seneca",
+        "C) They are trivial, and the Liar is the one Stoic paradox of lasting interest",
+        "D) They show that the Stoics rejected bivalence"
+      ],
+      "correct": "C"
+    },
+    {
+      "question": "Why does Seneca dismiss arguments like the mouse that eats cheese?",
+      "options": [
+        "A) A philosopher is counsel for unhappy mankind and has no time for such games",
+        "B) He thinks they are unanswerable and therefore dangerous",
+        "C) He holds that dialectic should be avoided entirely, not even glanced at",
+        "D) He believes Chrysippus wrote them"
       ],
       "correct": "A"
     },
     {
-      "question": "Modern responses to vagueness (fuzzy logic, supervaluationism, epistemicism) were foreshadowed by the ancient debate because:",
+      "question": "What is Epictetus's complaint about the student who wants to read Chrysippus on the Liar (Discourses 2.17)?",
       "options": [
-        "A) Chrysippus invented all three in his lost works",
-        "B) The Stoic discussion of the Sorites identified the core issue — that vague predicates resist bivalent truth values — and explored responses that anticipate each modern approach",
-        "C) Vagueness was not recognized as distinct from the Liar until the twentieth century",
-        "D) The Stoics rejected vagueness as a logical problem entirely"
+        "A) The treatise is lost, so the student cannot read it",
+        "B) The student reaches for the hardest logic before his own life is in order, and will read it with sorrow",
+        "C) The Liar is a trivial puzzle",
+        "D) Only Seneca understood the Liar"
       ],
       "correct": "B"
     }
