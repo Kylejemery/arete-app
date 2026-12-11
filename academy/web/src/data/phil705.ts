@@ -290,7 +290,7 @@ export const PHIL_705_SESSIONS_SOURCE: Phil705Session[] = [
     id: 2,
     title: 'The Lekton: What Language Is About',
     block: 'Block A',
-    primarySources: 'L&S 33A–C; Sextus Empiricus AM 8.11–12',
+    primarySources: 'Diogenes Laërtius VII.53–66; Seneca, Letters 58, 89, 117 (L&S 33A–C; Sextus Empiricus AM 8.11–12)',
     keyConcepts: 'Lekton (sayable); incorporeal; signifier / signified / thing',
     preSeminarBriefing: {
       problem:
