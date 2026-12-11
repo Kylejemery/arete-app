@@ -152,4 +152,181 @@ export const PHIL704_DEEPENED: Record<number, DeepenedSession> = {
     "model": "claude",
     "generatedAt": "2026-12-11T16:01:46.261Z"
   },
+  2: {
+    "briefing": "The sixth letter begins with a claim most teachers would never risk: \"I feel, my dear Lucilius, that I am being not only reformed, but transformed.\" Seneca, an old and famous man, says he is still changing, and he offers a test for knowing that it is real: the spirit \"can see its own faults, of which it was previously ignorant.\" This session reads letters six through twelve, the stretch where the correspondence stops being an introduction and becomes a course of treatment.\n\nThree themes run through the week. The first is company. The seventh letter warns against crowds, with Seneca confessing that \"I never bring back home the same character that I took abroad with me,\" and the ninth argues against Epicurus about why a self-sufficient sage still wants friends. The second is the witness: the tenth and eleventh letters give Lucilius an imagined observer, God or a Cato, before whom to live. The third is time again, now seen from old age. In the twelfth letter Seneca finds the plane trees he planted himself gnarled and leafless, and turns the discovery into a rule: \"every day ought to be regulated as if it closed the series.\"\n\nWatch how often the teaching depends on persons rather than precepts. Seneca says that \"the way is long if one follows precepts, but short and helpful, if one follows patterns,\" and Arnold explains why the Stoics thought precepts needed a relationship to carry them. As you read, keep a list of every person Seneca holds up as a pattern, and ask whom you would choose as your own witness.\n\nOne more thread is worth following. Seneca keeps closing his letters with sayings from Epicurus, and Lucilius keeps teasing him for it. By the twelfth letter Seneca has an answer ready: \"Any truth, I maintain, is my own property.\" Decide before the seminar whether you think that answer is generous or evasive.",
+    "parts": [
+      {
+        "title": "Not Reformed but Transformed: The Sixth Letter",
+        "content": [
+          "The sixth letter is short, but it changes the footing of the correspondence. \"I feel, my dear Lucilius, that I am being not only reformed, but transformed.\" The distinction is between repairs and a new shape. Seneca immediately guards the claim against pride: \"I do not yet, however, assure myself, or indulge the hope, that there are no elements left in me which need to be changed.\" The evidence of transformation is not that the faults are gone. It is that he can finally see them. \"And indeed this very fact is proof that my spirit is altered into something better,\" because it \"can see its own faults, of which it was previously ignorant.\" The medical image follows: \"In certain cases sick men are congratulated because they themselves have perceived that they are sick.\"",
+          "This is a useful diagnostic for anyone in the course. Progress in Seneca's sense will often feel like getting worse, because the first effect of attention is to show you more of what is wrong. The student who reports after a month of practice that he is angrier, vainer and more anxious than he thought may be reporting exactly the progress the sixth letter describes. The fault was there before. What is new is the eye that sees it.",
+          "The letter then turns to the reason for writing at all. Seneca wants to share the change, because \"I am glad to learn in order that I may teach,\" and because knowledge kept private would be worthless to him. \"And if wisdom were given me under the express condition that it must be kept hidden and not uttered, I should refuse it. No good thing is pleasant to possess, without friends to share it.\" The friendship he has in mind is \"the true friendship which hope and fear and self-interest cannot sever, the friendship in which and for the sake of which men meet death.\" He notes that many people \"have lacked, not a friend, but a friendship,\" which is to say that they had companions without the bond.",
+          "Then comes the methodological heart of the week. Seneca will send books with passages marked, but \"the living voice and the intimacy of a common life will help you more than the written word.\" He gives two reasons: \"men put more faith in their eyes than in their ears,\" and \"the way is long if one follows precepts, but short and helpful, if one follows patterns.\" The examples are the great successions of ancient philosophy. \"Cleanthes could not have been the express image of Zeno, if he had merely heard his lectures; he shared in his life, saw into his hidden purposes, and watched him to see whether he lived according to his own rules.\" And in the rival school: \"It was not the class-room of Epicurus, but living together under the same roof, that made great men of Metrodorus, Hermarchus, and Polyaenus.\"",
+          "There is an irony here that the course should not hide. A letter is exactly the written word that Seneca says matters less than a shared life. He knows this, and he summons Lucilius to come and live with him. The letters are what is possible at a distance: the voice put on paper as nearly as it can be, with the writer's own habits, failures and daily routines shown so that the reader can watch him as Cleanthes watched Zeno. Arnold's point that precepts \"presuppose some relationship between teacher and hearer\" explains the strategy. The relationship is built so that the precepts will have somewhere to land.",
+          "The gift that closes the letter is from Hecato: \"What progress, you ask, have I made? I have begun to be a friend to myself.\" Seneca adds that \"such a person can never be alone\" and that \"such a man is a friend to all mankind.\" Friendship with others and friendship with oneself are not rivals. The person who can bear his own company is the one fit to be someone else's friend."
+        ]
+      },
+      {
+        "title": "The Crowd and the Arena: The Seventh Letter",
+        "content": [
+          "The seventh letter answers a question Lucilius has asked: what should he especially avoid? \"I say, crowds; for as yet you cannot trust yourself to them with safety.\" The words \"as yet\" matter. Seneca is speaking to someone in recovery, and he includes himself among the patients. \"I shall admit my own weakness, at any rate; for I never bring back home the same character that I took abroad with me. Something of that which I have forced to be calm within me is disturbed; some of the foes that I have routed return again.\"",
+          "The mechanism is contagion. \"To consort with the crowd is harmful; there is no person who does not make some vice attractive to us, or stamp it upon us, or taint us unconsciously therewith.\" And the most dangerous crowd is the one gathered for pleasure, because \"then it is that vice steals subtly upon one through the avenue of pleasure.\" Seneca's example is the midday show at the games, where condemned men fought without armour. \"In the morning they throw men to the lions and the bears; at noon, they throw them to the spectators.\" The phrase lands on the audience. The spectators are the beasts.",
+          "Seneca anticipates the defence a Roman would give: the man was a robber, a murderer, he deserved it. The reply does not dispute the verdict. It turns to the person watching: \"Granted that, as a murderer, he deserved this punishment, what crime have you committed, poor fellow, that you should deserve to sit and see this show?\" And the principle beneath it: \"do you not understand even this truth, that a bad example reacts on the agent?\" The question is no longer whether the condemned man deserves his fate. It is what the watching is doing to the watcher. Seneca reports the effect on himself: he comes home \"more greedy, more ambitious, more voluptuous, and even more cruel and inhuman,\" for the simple reason that he has been among human beings.",
+          "No one is strong enough to be exempt. \"Even Socrates, Cato, and Laelius might have been shaken in their moral strength by a crowd that was unlike them.\" And the effect does not need a mob. A single friend who is luxurious, a rich neighbour, a slanderous companion will rub \"some of his rust upon us, even though we be spotless and sincere.\" The letter puts the choice starkly: \"You must either imitate or loathe the world.\" Neither option is good, and the point of withdrawal is to escape the choice, so that one can neither copy the crowd nor learn to hate it.",
+          "The gifts at the end of the seventh letter are about audience. Democritus: \"One man means as much to me as a multitude, and a multitude only as much as one man.\" Epicurus to a fellow student: \"I write this not for the many, but for you; each of us is enough of an audience for the other.\" Seneca draws the moral for an ambitious official: \"Lay these words to heart, Lucilius, that you may scorn the pleasure which comes from the applause of the majority.\" His last question cuts deeper than it first appears: \"have you any reason for being pleased with yourself, if you are a person whom the many can understand? Your good qualities should face inwards.\"",
+          "The eighth letter immediately defends Seneca against the obvious charge. Lucilius objects that the school orders a man \"to die in the midst of active work,\" and here is its teacher locking his door. Seneca answers that \"my object in shutting myself up and locking the door is to be able to help a greater number.\" He is \"working for later generations, writing down some ideas that may be of assistance to them,\" prescriptions \"helpful in ministering to my own sores, which, if not wholly cured, have at any rate ceased to spread.\" And he makes a claim about what counts as work: \"those who seem to be busied with nothing are busied with the greater tasks.\" The letters you are reading are that work, and you are among the later generations he had in mind."
+        ]
+      },
+      {
+        "title": "Why the Sage Wants Friends: The Ninth Letter",
+        "content": [
+          "The ninth letter takes up a technical dispute and turns it into a lesson about love. Epicurus had attacked philosophers who held that the wise man is self-sufficient and therefore needs no friends. Seneca agrees with part of the attack and corrects the rest. First he marks the difference between the schools: \"our ideal wise man feels his troubles, but overcomes them; their wise man does not even feel them.\" The Stoic sage is not numb. He is unconquered. And though self-sufficient, \"he desires friends, neighbours, and associates, no matter how much he is sufficient unto himself.\"",
+          "The key distinction is between being able to do without something and wanting to do without it. \"In this sense the wise man is self-sufficient, that he can do without friends, not that he desires to do without them.\" Seneca compares him to a sculptor: \"Just as Phidias, if he lose a statue, can straightway carve another, even so our master in the art of making friendships can fill the place of a friend he has lost.\" The image is bracing, and the course should be honest that some readers find it cold. But Seneca's point is about where the capacity lies. The art of friendship belongs to the friend, not to the particular person befriended, and so a loss cannot strip him of the good itself.",
+          "How does one make a friend quickly? The gift is a recipe from Hecato: a love potion \"compounded without drugs, herbs, or any witch's incantation.\" The recipe is four words long: if you would be loved, love. Then Seneca states the purpose of friendship for the sage: he \"desires friends if only for the purpose of practising friendship, in order that his noble qualities may not lie dormant.\" This reverses the Epicurean reason Seneca has just quoted, that there may be someone to sit by him when he is sick. The sage wants a friend \"by whose sick-bed he himself may sit, someone a prisoner in hostile hands whom he himself may set free.\"",
+          "The argument against friendship for profit is close and hard. \"He who regards himself only, and enters upon friendships for this reason, reckons wrongly.\" Such friends desert \"at the first rattle of the chain.\" The rule is symmetrical: \"He who begins to be your friend because it pays will also cease because it pays.\" And the positive answer is the most extreme sentence of the week. \"For what purpose, then, do I make a man my friend? In order to have someone for whom I may die, whom I may follow into exile, against whose death I may stake my own life, and pay the pledge, too.\" Anything less \"is a bargain and not a friendship; it regards convenience only, and looks to the results.\"",
+          "Seneca then clarifies what self-sufficiency means, with a distinction worth memorizing. \"The wise man is sufficient unto himself for a happy existence, but not for mere existence.\" Mere existence needs hands, eyes, food, shelter and other people. A happy existence \"needs only a sound and upright soul, one that despises Fortune.\" And yet the sage is drawn to friends by something deeper than need. \"Natural promptings, and not his own selfish needs, draw him into friendships.\" The reason is in human nature itself: \"As we hate solitude and crave society, as nature draws men to each other, so in this matter also there is an attraction which makes us desirous of friendship.\" The story of Stilbo, who lost city, wife and children and told the conqueror that he had all his goods with him, shows the limit. He \"deemed nothing that might be taken from him to be a good.\" Friendship is chosen and cherished, but it is not where the sage keeps his happiness."
+        ]
+      },
+      {
+        "title": "The Witness and the Last Day: Letters Ten to Twelve",
+        "content": [
+          "The tenth letter seems to contradict everything just said about friends. \"Avoid the many, avoid the few, avoid even the individual.\" The point is not misanthropy but trust. Seneca explains: \"see what an opinion of you I have; for I dare to trust you with your own self.\" Solitude is dangerous for a fool, and Seneca tells the story of Crates, who saw a young man walking alone and asked what he was doing. \"I am communing with myself,\" the youth said. \"Pray be careful, then,\" said Crates, \"and take good heed; you are communing with a bad man!\" Lucilius has earned a different verdict: \"I do not know any person with whom I should prefer you to associate rather than yourself.\"",
+          "The letter ends with prayer. Lucilius should drop his old prayers and \"pray for a sound mind and for good health, first of soul and then of body.\" The gift is from Athenodorus: \"Know that thou art freed from all desires when thou hast reached such a point that thou prayest to God for nothing except what thou canst pray for openly.\" Seneca's comment exposes a strange habit: people \"whisper the basest of prayers to heaven; but if anyone listens, they are silent at once. That which they are unwilling for men to know, they communicate to God.\" His counter is the sentence Davidson calls Seneca's rule of life for Lucilius: \"Live among men as if God beheld you; speak with God as if men were listening.\" Davidson notes how, for the later Stoics, God becomes \"a living actuating presence.\"",
+          "The eleventh letter supplies a human version of the same witness. It begins with a young man who blushes, and Seneca uses him to mark a limit of philosophy. \"Wisdom can never remove this habit; for if she could rub out all our faults, she would be mistress of the universe.\" What belongs to our constitution \"will stick with us, no matter how hard or how long the soul may have tried to master itself.\" Even actors cannot fake a blush, \"for the blush cannot be prevented or acquired.\" The Stoic project is not to remake the body. Then the gift, from Epicurus once more: \"Cherish some man of high character, and keep him ever before your eyes, living as if he were watching you, and ordering all your actions as if he beheld them.\" Seneca adds the reason: \"We can get rid of most sins, if we have a witness who stands near us when we are likely to go wrong.\" The choice is personal: \"Choose therefore a Cato; or, if Cato seems too severe a model, choose some Laelius, a gentler spirit.\" For \"you can never straighten that which is crooked unless you use a ruler.\"",
+          "The twelfth letter is the most charming of the early letters, and it is a comedy before it is a lesson. Seneca visits his country house, complains about the crumbling building, scolds the bailiff over the leafless plane trees, and then has to admit, \"Between you and me, I had planted those trees myself, I had seen them in their first leaf.\" He sees a broken-down old man at the door and asks who brought this corpse in, only to hear: \"Don't you know me, sir? I am Felicio; you used to bring me little images.\" Everywhere he looks, he sees his own age. Seneca does not lament. \"Let us cherish and love old age; for it is full of pleasure if one knows how to use it.\" Even the loss of appetite is a gain: \"How comforting it is to have tired out one's appetites, and to have done with them!\"",
+          "Then the lesson. \"Death, however, should be looked in the face by young and old alike. We are not summoned according to our rating on the censor's list.\" Life is a set of nested circles, and \"the smallest circle of all is the day; but even a day has its beginning and its ending, its sunrise and its sunset.\" So \"every day ought to be regulated as if it closed the series, as if it rounded out and completed our existence.\" Seneca borrows a grotesque example, a provincial governor who staged his own funeral every evening, and redeems it: \"let us go to our sleep with joy and gladness.\" Whoever can say at night that he has lived \"can await the morrow without apprehension,\" and \"every morning he arises he receives a bonus.\" The final gift raises a theme the course will return to in session 4: \"It is wrong to live under constraint; but no man is constrained to live under constraint.\" And Seneca defends his habit of quoting Epicurus one last time: \"Any truth, I maintain, is my own property.\""
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Seneca, Letters 5–6 (tr. Richard Mott Gummere)",
+        "author": "Seneca",
+        "work": "Letters",
+        "chunk": "0319357a-0db8-4e7e-a2d2-b9abf077089f"
+      },
+      {
+        "label": "Seneca, Letters 6–7 (tr. Richard Mott Gummere)",
+        "author": "Seneca",
+        "work": "Letters",
+        "chunk": "5a0672c1-3ff7-408d-9d9d-61309e1c0c5a"
+      },
+      {
+        "label": "Seneca, Letters 10–11 (tr. Richard Mott Gummere)",
+        "author": "Seneca",
+        "work": "Letters",
+        "chunk": "34b03b53-2122-45cc-8135-6464ab344272"
+      },
+      {
+        "label": "Seneca, Letters 11–12 (tr. Richard Mott Gummere)",
+        "author": "Seneca",
+        "work": "Letters",
+        "chunk": "be81cd15-d5b7-4196-92fd-7fbf11ebd7fa"
+      },
+      {
+        "label": "Seneca, Letters 12 (tr. Richard Mott Gummere)",
+        "author": "Seneca",
+        "work": "Letters",
+        "chunk": "68afe251-bf02-4501-a36a-8d09383ee696"
+      },
+      {
+        "label": "Seneca, Letters 6–7 (tr. Richard Mott Gummere)",
+        "author": "Seneca",
+        "work": "Letters",
+        "chunk": "f8205b46-c7d4-40f1-a89c-e8e0f926dfb3"
+      },
+      {
+        "label": "E. Vernon Arnold, Roman Stoicism",
+        "author": "E. Vernon Arnold",
+        "work": "Roman Stoicism",
+        "chunk": "d1549103-1c24-4904-abe0-8bdd32cce6dd"
+      },
+      {
+        "label": "Seneca, Letters 12–13 (tr. Richard Mott Gummere)",
+        "author": "Seneca",
+        "work": "Letters",
+        "chunk": "aea8a188-3b75-4e11-a039-ee47ecc6d8b5"
+      },
+      {
+        "label": "Seneca, Letters 7 (tr. Richard Mott Gummere)",
+        "author": "Seneca",
+        "work": "Letters",
+        "chunk": "8c0a07b7-1ea8-408b-80dd-3c06979ade35"
+      },
+      {
+        "label": "Seneca, Letters 7–8 (tr. Richard Mott Gummere)",
+        "author": "Seneca",
+        "work": "Letters",
+        "chunk": "99916747-3874-4972-b459-fe0a836d495d"
+      },
+      {
+        "label": "Seneca, Letters 8 (tr. Richard Mott Gummere)",
+        "author": "Seneca",
+        "work": "Letters",
+        "chunk": "ed44c269-1de3-438f-9e4f-f24e724c375c"
+      },
+      {
+        "label": "Seneca, Letters 9 (tr. Richard Mott Gummere)",
+        "author": "Seneca",
+        "work": "Letters",
+        "chunk": "4bacc94f-6f45-404a-8ef9-62751c4308b3"
+      },
+      {
+        "label": "Seneca, Letters 9 (tr. Richard Mott Gummere)",
+        "author": "Seneca",
+        "work": "Letters",
+        "chunk": "6d3c4b37-d48d-4da6-8a41-b88fc5aaf54f"
+      },
+      {
+        "label": "Seneca, Letters 9 (tr. Richard Mott Gummere)",
+        "author": "Seneca",
+        "work": "Letters",
+        "chunk": "020079c2-3c9b-4f56-8ba8-f84219b62d2b"
+      },
+      {
+        "label": "Seneca, Letters 9 (tr. Richard Mott Gummere)",
+        "author": "Seneca",
+        "work": "Letters",
+        "chunk": "1270199c-2fa8-4f46-8c5a-7bf2d0630bda"
+      },
+      {
+        "label": "Seneca, Letters 9 (tr. Richard Mott Gummere)",
+        "author": "Seneca",
+        "work": "Letters",
+        "chunk": "ae2131db-c432-4afa-9897-fc31228ab542"
+      },
+      {
+        "label": "Seneca, Letters 9–10 (tr. Richard Mott Gummere)",
+        "author": "Seneca",
+        "work": "Letters",
+        "chunk": "78b8fb85-aaf0-4038-b88b-ebd5c1499e42"
+      },
+      {
+        "label": "Seneca, Letters 10 (tr. Richard Mott Gummere)",
+        "author": "Seneca",
+        "work": "Letters",
+        "chunk": "8eebf1fb-3b14-4bae-aa85-eb7ce050262a"
+      },
+      {
+        "label": "W.L. Davidson, The Stoic Creed",
+        "author": "W.L. Davidson",
+        "work": "The Stoic Creed",
+        "chunk": "e8cb1cd7-21ed-4e2d-a813-2b9f7eca6a4e"
+      },
+      {
+        "label": "Seneca, Letters 11 (tr. Richard Mott Gummere)",
+        "author": "Seneca",
+        "work": "Letters",
+        "chunk": "a3b17a8b-6f79-4817-85d8-f0cd427eff4f"
+      },
+      {
+        "label": "Seneca, Letters 12 (tr. Richard Mott Gummere)",
+        "author": "Seneca",
+        "work": "Letters",
+        "chunk": "bf63d618-f65c-44b7-86cb-9ffd3e26787a"
+      }
+    ],
+    "model": "claude",
+    "generatedAt": "2026-12-11T16:04:43.573Z"
+  },
 };
