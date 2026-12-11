@@ -156,6 +156,70 @@ export async function getExhibit(slug: string): Promise<Exhibit | null> {
   return assertNoUserContent(rest);
 }
 
+// ── the way in, and the next steps ──────────────────────────────────────
+//
+// The Garden is the room of exhibits inside the Stoic playground, and the
+// playground's way in is the quiz: a visitor finds where they stand first,
+// then plays. It is not an exhibit (it belongs to no one branch), so it is
+// not a row; it heads the index on its own. Mirrored on the Academy's
+// public Playground index (academy/web/src/app/playground/page.tsx).
+export const ACADEMY_ORIGIN = 'https://academy.pursuearete.com';
+
+export const WAY_IN = {
+  kicker: 'Start here',
+  title: 'How Stoic is your week?',
+  summary: 'Eighteen everyday scenes. Find your strongest and weakest discipline, then come back here to play with the ideas behind them.',
+  /** The public quiz on the Academy. */
+  publicPath: '/stoic-week',
+  /** The member version, saved to the account, for a signed-in visitor. */
+  memberPath: '/dashboard/stoic-week',
+} as const;
+
+/**
+ * Where an exhibit hands a visitor on: the Academy session that teaches the
+ * idea, and one question for the Cabinet. Editorial, written by hand, kept
+ * in its own table (exhibit_next_steps) so the exhibits row the installed
+ * builds read stays exactly as it was. See the migration
+ * 20261211210000_playground_front_door.sql.
+ */
+export interface NextStep {
+  course_id: string | null;
+  session_id: number | null;
+  session_title: string | null;
+  cabinet_question: string;
+  cabinet_counselor: string;
+}
+
+/**
+ * The next steps for one exhibit, whatever its status, or null. Never
+ * throws: an exhibit page must still draw if this table is missing or
+ * unreachable, so a failure here only leaves the ways out off the page.
+ */
+export async function getNextStep(slug: string): Promise<NextStep | null> {
+  try {
+    const { data, error } = await supabase.rpc('exhibit_next_step_by_slug', { p_slug: slug });
+    if (error) return null;
+    const row = (data ?? [])[0] as Record<string, unknown> | undefined;
+    if (!row || typeof row.cabinet_question !== 'string') return null;
+    // Only the known fields, picked by name.
+    return {
+      course_id: typeof row.course_id === 'string' ? row.course_id : null,
+      session_id: typeof row.session_id === 'number' ? row.session_id : null,
+      session_title: typeof row.session_title === 'string' ? row.session_title : null,
+      cabinet_question: row.cabinet_question,
+      cabinet_counselor: typeof row.cabinet_counselor === 'string' ? row.cabinet_counselor : 'marcus',
+    };
+  } catch {
+    return null;
+  }
+}
+
+/** "PHIL 701, session 8", for a next step that names a session. */
+export function sessionLabel(step: NextStep): string | null {
+  if (!step.course_id || step.session_id == null) return null;
+  return `${step.course_id.replace('-', ' ').toUpperCase()}, session ${step.session_id}`;
+}
+
 // ── shaping for the index ────────────────────────────────────────────────
 
 /** The exhibits of one branch, preserving the incoming order. */

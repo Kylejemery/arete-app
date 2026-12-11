@@ -4,7 +4,7 @@ import { useRouter } from 'next/navigation';
 import type { ReactNode } from 'react';
 import { ag, GoldRule, Kicker } from '@/components/agora';
 import { renderNative } from '@/exhibits/registry';
-import { BRANCH_LABEL, type Exhibit } from '@/lib/exhibits';
+import { ACADEMY_ORIGIN, BRANCH_LABEL, sessionLabel, type Exhibit, type NextStep } from '@/lib/exhibits';
 
 /**
  * The exhibit frame. Every exhibit in the Garden is drawn by this
@@ -22,9 +22,12 @@ import { BRANCH_LABEL, type Exhibit } from '@/lib/exhibits';
  */
 export default function ExhibitTemplate({
   exhibit,
+  nextStep,
   discussion,
 }: {
   exhibit: Exhibit;
+  /** Where this exhibit hands the visitor on, from exhibit_next_steps. */
+  nextStep?: NextStep | null;
   discussion?: ReactNode;
 }) {
   const router = useRouter();
@@ -92,14 +95,7 @@ export default function ExhibitTemplate({
       ) : null}
 
       {/* 6 and 7: the ways out. */}
-      {exhibit.academy_path ? (
-        <section style={{ marginTop: 38 }}>
-          <Kicker>Go deeper</Kicker>
-          <p style={{ fontFamily: ag.ui, fontSize: 14, fontStyle: 'italic', color: ag.muted, margin: '10px 0 0' }}>
-            A session in the Academy takes this further. The Academy is forthcoming.
-          </p>
-        </section>
-      ) : null}
+      {nextStep ? <NextSteps step={nextStep} /> : null}
 
       {exhibit.agora_prompt ? (
         <button
@@ -186,5 +182,56 @@ function Missing({ children }: { children: ReactNode }) {
     >
       {children}
     </p>
+  );
+}
+
+/**
+ * The ways on from an exhibit: the Academy session that teaches the idea
+ * (on the Academy site, which handles sign in and locked sessions), and one
+ * question for the Cabinet, asked through /cabinet?q= as the quiz result
+ * does.
+ */
+function NextSteps({ step }: { step: NextStep }) {
+  const router = useRouter();
+  const label = sessionLabel(step);
+  return (
+    <>
+      {label ? (
+        <section style={{ marginTop: 38 }}>
+          <Kicker>Learn it</Kicker>
+          <a
+            href={`${ACADEMY_ORIGIN}/dashboard/courses/${step.course_id}?session=${step.session_id}`}
+            style={{
+              display: 'block', marginTop: 10, background: ag.card, border: `1px solid ${ag.gold27}`,
+              borderRadius: 2, padding: '16px 18px', textDecoration: 'none',
+            }}
+          >
+            <span style={{ display: 'block', fontFamily: ag.ui, fontSize: 11, letterSpacing: '2px', textTransform: 'uppercase', fontWeight: 600, color: ag.gold }}>
+              {label}
+            </span>
+            <span style={{ display: 'block', fontFamily: ag.serif, fontSize: 20, color: ag.text, marginTop: 6, lineHeight: 1.3 }}>
+              {step.session_title}
+            </span>
+          </a>
+        </section>
+      ) : null}
+
+      <section style={{ marginTop: 38 }}>
+        <Kicker>For your Cabinet</Kicker>
+        <p style={{ fontFamily: ag.serif, fontStyle: 'italic', fontSize: 19, lineHeight: 1.55, color: ag.quote, margin: '10px 0 16px' }}>
+          {step.cabinet_question}
+        </p>
+        <button
+          onClick={() => router.push(`/cabinet?q=${encodeURIComponent(step.cabinet_question)}&counselor=${encodeURIComponent(step.cabinet_counselor)}`)}
+          style={{
+            width: '100%', fontFamily: ag.ui, fontSize: 14, fontWeight: 600,
+            color: ag.gold, background: 'rgba(201,168,76,0.05)', border: `1px solid ${ag.gold53}`,
+            borderRadius: 2, padding: '14px 18px', cursor: 'pointer',
+          }}
+        >
+          Ask your Cabinet
+        </button>
+      </section>
+    </>
   );
 }

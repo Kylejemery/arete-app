@@ -35,9 +35,10 @@ const PUBLIC_PREFIXES = ['/api/library/', '/api/observatory/', '/observatory/', 
 
 // The Playground opens one piece at a time. Only the slugs in
 // RELEASED_PLAYGROUND (lib/playground-share.ts) are reachable; every other
-// /playground path — the index included — 404s, so an unreleased piece cannot
+// /playground path 404s, so an unreleased piece cannot
 // be reached by guessing a URL or by a stray link. Releasing a piece is adding
-// its slug to that list, and nothing else.
+// its slug to that list, and nothing else. The index itself is public: it is
+// the front door, and it lists only released pieces.
 //
 // The owner is the exception. Gating the index locked the author out of their
 // own workshop, which is not the point: what is gated is users reaching it,
@@ -77,11 +78,12 @@ export async function middleware(request: NextRequest) {
 
   // Playground gating comes first: /playground is no longer a public prefix,
   // and this decides both halves of it — a released piece is public, anything
-  // else is not found. '/playground' and '/playground/' both slice to '',
-  // which is never in the list, so the index is gated with the rest.
+  // else is not found. '/playground' and '/playground/' both slice to '': the
+  // index is the public front door (it lists only released pieces, and shows
+  // the owner's bench only to ADMIN_EMAIL, checked in the page itself).
   if (pathname === '/playground' || pathname.startsWith('/playground/')) {
     const piece = pathname.slice('/playground/'.length)
-    if (RELEASED_PLAYGROUND.includes(piece)) {
+    if (piece === '' || RELEASED_PLAYGROUND.includes(piece)) {
       return NextResponse.next()
     }
 
