@@ -1,0 +1,472 @@
+{
+  "course": "phil-705",
+  "session_id": 18,
+  "title": "Value Theory: Goods, Evils, and Indifferents",
+  "generated_at": "2026-12-11T22:46:37.376Z",
+  "model": "claude",
+  "models_used": [
+    "claude"
+  ],
+  "effort": null,
+  "method": "Written in a Claude thread from rag_corpus searches, no API run. Every quotation was checked against the stored passage by SQL.",
+  "sql_checked_at": "2026-12-11: 75 quotes, 25 cites, 0 failed against rag_corpus",
+  "status": "accepted",
+  "problems": [],
+  "stats": {
+    "briefingWords": 498,
+    "sessionWords": 3366,
+    "parts": 4,
+    "distinctCites": 25
+  },
+  "usage": {},
+  "cost_usd": 0,
+  "briefing": [
+    {
+      "text": "Session 17 showed that every passion contains a judgement that something is good or evil. Whether those judgements are false depends on a theory of value, and this session supplies it. The Stoics divided all things into three classes. Diogenes Laërtius reports: \"Of things that are, some, they say, are good, some are evil, and some neither good nor evil (that is, morally indifferent).\" Into the third class they put almost everything people spend their lives pursuing or fleeing: life, health, wealth, reputation, pleasure and their opposites.",
+      "cites": [
+        "f796fb00-33da-4e38-96ff-084da75b85d7"
+      ]
+    },
+    {
+      "text": "Yet they did not say these things do not matter. Some are preferred and some rejected, and the preferred have value. The problem of this session is whether that position holds together. If health is not a good, why take care of it? If it is worth taking care of, what is gained by refusing to call it good? Cicero, the theory's sharpest ancient critic, put the question this way: \"what difference does it make whether you call riches, and power, and health goods, or only things preferred\"?",
+      "cites": [
+        "e725b6cd-768b-49bb-ae62-a20c7078478b",
+        "634b5d2d-4a5d-40cd-ac2e-97e02fef31ce"
+      ]
+    },
+    {
+      "text": "The value theory is where Stoic logic and Stoic ethics meet. The arguments that only virtue is good are short syllogisms, and Cicero attacked one of them as a syllogism, asking \"for who will grant you your first premises?\" The theory also decides the therapy of Session 17. If health were a good, a sick person's judgement that something evil is present would sometimes be true, and Cleanthes's way of consoling would fail. And it shapes ordinary life, because a Stoic who calls nothing but virtue good must still decide every day what to eat, what work to take and whom to trust.",
+      "cites": [
+        "d7be2079-1c3c-421e-9702-6d8a0e4caf86",
+        "e2eb8abd-f2b0-4e36-89a7-2d99b3823d36"
+      ]
+    },
+    {
+      "text": "Watch for two kinds of worth and keep them apart. The good has a worth that does not come in degrees; Cicero's Cato says its \"valuation depends on kind and not on magnitude.\" Preferred things have a worth that can be weighed and even priced. Watch the word indifferent, which the Stoics used in two senses, only one of which means that something leaves us unmoved. Watch the form of the arguments, several of which you can test with the tools of Sessions 8 to 12. And watch the critics in Book IV of De Finibus, who say the whole doctrine changes words and leaves the facts as they were.",
+      "cites": [
+        "8e7649cd-24b9-46d2-939a-163841f572b4",
+        "e725b6cd-768b-49bb-ae62-a20c7078478b",
+        "634b5d2d-4a5d-40cd-ac2e-97e02fef31ce"
+      ]
+    },
+    {
+      "text": "Before the session, pick one thing you would be most upset to lose that is not a trait of your character: your health, a job, someone's good opinion of you. Write two short paragraphs about it. In the first, describe it as you usually think of it. In the second, describe it as a Stoic would, using the words preferred and value but not the word good. Then note any difference between the two descriptions in how you would act, not only in how you would feel. Exercise 18.1 builds on these notes, and Seneca's test at the end of the session asks a harder version of the same question.",
+      "cites": [
+        "e2eb8abd-f2b0-4e36-89a7-2d99b3823d36",
+        "631240be-7183-4ea7-8699-71521455d156"
+      ]
+    }
+  ],
+  "briefing_fields": [
+    "problem",
+    "problem",
+    "whyItMatters",
+    "whatToWatchFor",
+    "yourTask"
+  ],
+  "parts": [
+    {
+      "title": "Part 1: Three Classes of Things",
+      "paragraphs": [
+        {
+          "text": "Diogenes Laërtius sets out the division plainly. The goods \"comprise the virtues of prudence, justice, courage, temperance, and the rest; while the opposites of these are evils, namely, folly, injustice, and the rest.\" Everything else falls in the third class, and his list of what falls there is long and meant to be uncomfortable: \"life, health, pleasure, beauty, strength, wealth, fair fame and noble birth, and their opposites, death, disease, pain, ugliness, weakness, poverty, ignominy, low birth, and the like.\" Life and death are on the list. So is pain. The Stoics did not overlook what most people care about most. They classified it, and the classification was the point of the doctrine.",
+          "cites": [
+            "f796fb00-33da-4e38-96ff-084da75b85d7"
+          ]
+        },
+        {
+          "text": "The division rests on a definition of the good. \"Good in general is that from which some advantage comes, and more particularly what is either identical with or not distinct from benefit.\" Diogenes adds a second definition that points to the argument of this whole session: the good is \"the natural perfection of a rational being qua rational.\" Notice the qualifier. A rational being has a body, and the body has its own perfections, but the good is the perfection of the being as rational. Health and strength perfect what we share with animals, so the definition already leaves them out. The evils mirror the goods: vices, and \"things which partake of vice, including vicious acts and wicked persons.\" Even the definitions of the virtues use the division. Wisdom is \"the knowledge of things good and evil and of what is neither good nor evil.\" The value theory is not an appendix to virtue. It is part of what virtue is.",
+          "cites": [
+            "b7638063-3a3c-40cc-b242-c10292e7c5cc",
+            "afd6aea1-693c-4f84-a42e-08d5eceeb226"
+          ]
+        },
+        {
+          "text": "Why does health not belong among the goods? Diogenes preserves two short arguments, and both deserve to be tested as arguments. The first: \"as the property of hot is to warm, not to cool, so the property of good is to benefit, not to injure; but wealth and health do no more benefit than injury, therefore neither wealth nor health is good.\" The second: \"that is not good of which both good and bad use can be made; but of wealth and health both good and bad use can be made; therefore wealth and health are not goods.\" The second can be rewritten in the form of Session 11's second indemonstrable, and the course offers this version as its own: if wealth is good, no bad use can be made of it; a bad use can be made of wealth; therefore wealth is not good. The argument is valid. Its whole weight falls on the first premise, that a good cannot be misused. Decide whether you accept that premise before you decide whether you accept the conclusion.",
+          "cites": [
+            "f796fb00-33da-4e38-96ff-084da75b85d7"
+          ]
+        },
+        {
+          "text": "The school did not speak with one voice. Diogenes notes at once that \"Posidonius maintains that these things too are among goods,\" and he reports that Chrysippus and Hecato \"deny that pleasure is a good either; for some pleasures are disgraceful, and nothing disgraceful is good.\" He records the same split over whether virtue is enough for happiness: \"Panaetius, however, and Posidonius deny that virtue is self-sufficing: on the contrary, health is necessary, and some means of living and strength.\" The doctrine taught in this session is that of Zeno and Chrysippus. Panaetius, whom Cicero praises as a noble and dignified man, and Posidonius softened it. Keep that in mind when Part 4 turns to the critics: some of the pressure on the theory came from inside the school.",
+          "cites": [
+            "e725b6cd-768b-49bb-ae62-a20c7078478b",
+            "6083215c-915a-49e8-a23d-00a5b088d610",
+            "634b5d2d-4a5d-40cd-ac2e-97e02fef31ce"
+          ]
+        },
+        {
+          "text": "Seneca gives the most persuasive form of the main argument, because it starts not from a definition but from what is peculiar to a human being. \"Man has body; so also have trees. Man has the power to act and to move at will; so have beasts and worms.\" Then: \"What then is peculiar to man? Reason. When this is right and has reached perfection, man’s felicity is complete.\" The good of each kind of thing is the perfection of what is peculiar to it, and so \"that in man is alone a good which alone belongs to man.\" Seneca adds an appeal to judgements we already make. A man who has \"health, riches, pedigree, a crowded reception-hall, but is confessedly bad\" earns our disapproval, and a man who lacks all of these but is good earns our approval. We already measure people by their reason and not by their possessions; the Stoic asks only that we be consistent about it. In the same letter he puts the conclusion in one line: \"that alone is good which will make the soul better.\"",
+          "cites": [
+            "6f71f289-0850-4764-88bf-3abe071537d3",
+            "2fe10b0d-bb7a-433d-aff2-48e10f669432"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Part 2: Preferred and Rejected",
+      "paragraphs": [
+        {
+          "text": "If the third class were simply things that do not matter, Stoic ethics would have nothing to say about most of life. Diogenes heads off that reading by separating two senses of the word indifferent. In the first it \"denotes the things which do not contribute either to happiness or to misery, as wealth, fame, health, strength, and the like.\" In the second, things are called indifferent \"which are without the power of stirring inclination or aversion,\" and his example is whether \"the number of hairs on one’s head is odd or even.\" Health is indifferent only in the first sense. Things like it are \"quite capable of exciting inclination or aversion,\" and so of them \"some are taken by preference, others are rejected.\" The confusion of these two senses is behind most popular pictures of the Stoic as someone who cares about nothing.",
+          "cites": [
+            "e725b6cd-768b-49bb-ae62-a20c7078478b"
+          ]
+        },
+        {
+          "text": "What makes a preferred thing preferred is value, and Diogenes gives three senses of that word. Value is, first, \"any contribution to harmonious living, such as attaches to every good\"; second, \"some faculty or use which indirectly contributes to the life according to nature,\" as when health or wealth helps toward a natural life; third, the price an expert would set, \"as when it is said that wheat exchanges for so much barley with a mule thrown in.\" The third sense is the most revealing. Value in the second and third senses can be compared, added and exchanged. You can have more of it or less. That is what makes choice among preferred things a matter of weighing, and it is why the Stoic sage has plenty to think about at the market and the doctor's. The good, as Part 3 will show, does not work that way.",
+          "cites": [
+            "e725b6cd-768b-49bb-ae62-a20c7078478b",
+            "e2eb8abd-f2b0-4e36-89a7-2d99b3823d36"
+          ]
+        },
+        {
+          "text": "The lists of preferred and rejected things run across mind, body and circumstance. In the mind, preferred things include \"natural ability, skill, moral improvement, and the like\"; in the body, \"life, health, strength, good condition, soundness of organs, beauty\"; outside, \"wealth, fame, noble birth.\" Two details deserve attention. Moral improvement is preferred, not good: progress toward virtue that has not reached it is still on the far side of the line, a point Part 3 will make sharper. And preferred things differ in why they are preferred. Some are preferred \"for their own sake,\" some for the sake of something else, some for both; \"Things are preferred for their own sake because they accord with nature.\" Natural ability is preferred for itself, wealth for what it secures, health and strength for both.",
+          "cites": [
+            "e2eb8abd-f2b0-4e36-89a7-2d99b3823d36"
+          ]
+        },
+        {
+          "text": "In Book III of Cicero's De Finibus, the Stoic spokesman Cato explains why Zeno needed this vocabulary. Without it \"all life would be thrown into confusion, as it is by Aristo,\" who held, in Cicero's report, \"that one thing does not differ from another, and that there is nothing except virtue and vice in which there was any difference whatever.\" Then \"Nor could any office or work be found for wisdom, if there were actually no difference between one thing and another.\" Zeno's word for the preferred came from court life: no one says the king is led forward to his rank, only those next below him. \"So in life too, it is not those things which are in the first rank, but those which are in the second\" that are called preferred. Since the good alone holds the first rank, what is preferred \"must be neither good nor bad,\" and Cato defines it \"as something indifferent, attended with a moderate esteem.\"",
+          "cites": [
+            "cba75980-dbe4-4907-9d18-968bc13237cb",
+            "4f974431-ceb0-47d3-b4e0-4ef648d04e49",
+            "d7be2079-1c3c-421e-9702-6d8a0e4caf86"
+          ]
+        },
+        {
+          "text": "Cato adds a simile that has puzzled readers. Suppose the end were to throw a die so that it stands upright. The die that lands upright has something preferred as its aim, yet \"those things which have been preferred are referred indeed to the end, but have no reference at all to its force or nature.\" The course offers this reading as its own: the throw is the agent's act of choosing well, and the way the die lands is the result in the world. The upright die is worth aiming at, but the end lies in the throwing. The same part of the book records a quarrel over reputation. Chrysippus and Diogenes (here the Stoic, not the biographer) denied that a good name had any use, saying that \"one ought not even to put forth a finger for the sake of it.\" Their successors, \"being unable to withstand the arguments of Carneades,\" moved good reputation among the things preferred for their own sake.",
+          "cites": [
+            "4f974431-ceb0-47d3-b4e0-4ef648d04e49",
+            "df7cc0f8-eaf5-44bb-bd69-d7fc1a5078a2"
+          ]
+        },
+        {
+          "text": "Epictetus turns the theory into a rule for action. Things themselves, he says, are indifferent, \"but the use of them is not indifferent.\" His image is a game of dice. \"The counters are indifferent; the dice are indifferent. How do I know what the cast will be? But to use carefully and dexterously the cast of the dice, this is my business.\" The image answers the most obvious worry about the value theory, that a person who thinks health indifferent will be careless of it. Epictetus's player is not careless. He cares a great deal how he plays the cast he gets, and that care is where his virtue shows. Cicero's die and Epictetus's dice are different images, but they point the same way: the good is in the playing, not in how the dice fall.",
+          "cites": [
+            "ced053fa-78b2-4846-bf9c-8bedcabb6e38"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Part 3: A Good That Has No Degrees",
+      "paragraphs": [
+        {
+          "text": "How does anyone come to see a good of this kind? Cato tells a story of development. \"For the first attraction of man is to those things which are according to nature.\" A child reaches for food, warmth and safety, and learns to select among such things. Then something changes in kind. Once a person \"has seen the order and, if I may so say, the harmony in which things are to be done, he then estimates it at a higher value than all the things which he loved at first.\" The good is discovered through the preferred things, by way of the practice of choosing among them, but it is not one of them. It is the order in the choosing.",
+          "cites": [
+            "4dbe152d-46f5-47bd-b792-99a2a3f2bb9a"
+          ]
+        },
+        {
+          "text": "Preferred things have value that comes in amounts. The good does not, and Cato makes the contrast with an image from taste. \"For as honey, although it is very sweet, is still perceived to be sweet by its own peculiar kind of taste, and not by comparison with other things; so this good, which we are now treating of, is indeed to be esteemed of great value; but that valuation depends on kind and not on magnitude.\" The good is not a very large amount of what health has a little of. It is a different kind of thing, as sweetness is a different kind of thing from weight. That is why no quantity of preferred things adds up to a good, and no quantity of rejected things adds up to an evil.",
+          "cites": [
+            "8e7649cd-24b9-46d2-939a-163841f572b4"
+          ]
+        },
+        {
+          "text": "Two consequences follow, and the first is that all goods are equal. Diogenes reports that the Stoics \"hold that all goods are equal and that all good is desirable in the highest degree and admits of no lowering or heightening of intensity.\" Seneca makes the point with a carpenter's tool. Wisdom teaches that the one good is the honourable, and \"that this can neither be shortened nor extended, any more than a carpenter’s rule, with which straight lines are tested, can be bent.\" A rule that bent would no longer measure straightness. If virtue came in more and less, it could not be the standard by which acts are judged. \"Such is virtue, which passes judgment on everything, but nothing passes judgment on virtue.\"",
+          "cites": [
+            "f796fb00-33da-4e38-96ff-084da75b85d7",
+            "c2bb9d74-be8a-4d43-929c-30cc188cfd8d"
+          ]
+        },
+        {
+          "text": "Seneca does not avoid the hardest case. He says \"that reclining at a banquet is an evil, while reclining on the rack is a good, if the former act is done in a shameful, and the latter in an honourable manner.\" Then: \"It is not the material that makes these actions good or bad; it is the virtue.\" In Letter 66 he answers the natural objection that the rack is contrary to nature. Being wounded or burned is contrary to nature, \"but it is in accordance with nature for a man to preserve an indomitable soul amid such distresses.\" His formula is exact: \"the material with which a good is concerned is sometimes contrary to nature, but a good itself never is contrary.\" This is Epictetus's distinction again. The materials are indifferent; the use is not.",
+          "cites": [
+            "c2bb9d74-be8a-4d43-929c-30cc188cfd8d",
+            "e8f1ffef-6ed0-4440-acbe-c8b13aeace22"
+          ]
+        },
+        {
+          "text": "Letter 66 also shows Seneca working at the edges of the doctrine. Some goods are of the first order, such as the welfare of one's country. Others \"are of the second order, moulded in an unhappy material, such as the endurance of suffering, and self-control during severe illness.\" And \"We shall pray outright for the goods of the first class; for the second class we shall pray only if the need shall arise.\" That looks like a ranking of goods, which the doctrine forbids. Seneca's answer is that the ranking is in the material, not in the good: things that come by chance are rated by their usefulness, but \"with regard to goods, the only point to be considered is that they are in agreement with nature; and this is equal in the case of all goods.\" Whether that answer fully works is a fair question for the seminar.",
+          "cites": [
+            "6998985d-9aa1-49d3-9384-b286b98e28b7",
+            "e8f1ffef-6ed0-4440-acbe-c8b13aeace22"
+          ]
+        },
+        {
+          "text": "The second consequence is that there is nothing between virtue and vice. \"It is a tenet of theirs that between virtue and vice there is nothing intermediate, whereas according to the Peripatetics there is, namely, the state of moral improvement.\" The image is geometric: \"just as a stick must be either straight or crooked, so a man must be either just or unjust.\" The claim has the shape of the principle of bivalence met in Session 16, applied to persons: every proposition is true or false, every person wise or foolish. The same tenet supports the unity of the virtues. The Stoics \"hold that the virtues involve one another, and that the possessor of one is the possessor of all, inasmuch as they have common principles.\" A person with virtue \"is at once able to discover and to put into practice what he ought to do,\" and acting by choice, with fortitude, by just distribution and steadily, \"he is at once wise, courageous, just, and temperate.\"",
+          "cites": [
+            "07ea3394-72b5-4a59-9444-0fb113ed9579",
+            "6c741f68-4cff-4810-9fe8-15e1d729026c"
+          ]
+        },
+        {
+          "text": "The sufficiency of virtue follows. Diogenes cites Zeno, Chrysippus and Hecato for it, and quotes an argument from Hecato's treatise On Goods: \"For if magnanimity by itself alone can raise us far above everything, and if magnanimity is but a part of virtue, then too virtue as a whole will be sufficient in itself for well-being.\" The argument has an unstated premise: whatever a part of virtue can do, the whole can do. With that premise it is valid. The first premise carries the weight, since it says that greatness of soul can lift a person above everything, pain and loss included. That is a claim about human beings, not about logic. Much of Seneca's writing is an attempt to show by examples that it is true.",
+          "cites": [
+            "07ea3394-72b5-4a59-9444-0fb113ed9579",
+            "6083215c-915a-49e8-a23d-00a5b088d610"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Part 4: Words or Things?",
+      "paragraphs": [
+        {
+          "text": "The sharpest ancient criticism is that the value theory changes words and leaves the world as it was. In Book IV of De Finibus Cicero, speaking for himself, says that under the Stoics' new names \"none of the things themselves are changed, but they remain exactly the same.\" His challenge is direct: \"For what difference does it make whether you call riches, and power, and health goods, or only things preferred, as long as the man who calls them goods attributes no more to them than you do who call them things preferred?\" He adds that Panaetius, writing on how to bear pain, \"never once asserted, what ought to have been his main argument, if it could have been proved, that pain was not an evil.\" Cicero takes that silence as a sign that a sensible Stoic did not believe the doctrine.",
+          "cites": [
+            "634b5d2d-4a5d-40cd-ac2e-97e02fef31ce"
+          ]
+        },
+        {
+          "text": "Cicero reports a witty friend who made the same point as a joke: \"You deny that riches are a good, but call them something to be preferred. What good do you do by that? do you diminish avarice?\" The friend then turned the objection around. He argued \"that more consequence was attributed to riches by Zeno, who placed them among things preferred, than by Aristotle, who admitted that they were a good,\" since Aristotle at least ranked wealth as a small good far below virtue, while preferred sounds like a promotion. The jest has a serious edge. If the Stoic vocabulary does not change how people treat wealth, it is not clear what it is for.",
+          "cites": [
+            "7274d04f-a660-42e9-af40-583c9c298cf5"
+          ]
+        },
+        {
+          "text": "Cicero presses from both sides at once. Against Aristo the Stoics insisted that health and sickness differ; against the Peripatetics they insisted that health is not a good. Cicero imagines asking Zeno whether it makes no difference to us whether we are well or sick. Zeno \"says that all these ideas are monstrous, and that it is totally impossible for any one to live on these principles,\" and yet also that between such things \"there is no difference at all.\" To Cicero this is a contradiction. To a Stoic it is the two kinds of worth from Part 2: no difference in goodness, a real difference in value. Cicero also attacks the school's logic. Of Cato's chain \"everything good is praiseworthy; but everything praiseworthy is honourable; therefore everything good is honourable,\" he asks \"for who will grant you your first premises?\" The syllogism is valid. Cicero's complaint is that the first premise assumes what it is meant to prove, since Aristotle's school would \"call health, strength, riches, glory, and many other things good, but not praiseworthy.\"",
+          "cites": [
+            "34e081a1-dfaf-4d8c-ad09-6a495e12538a",
+            "d7be2079-1c3c-421e-9702-6d8a0e4caf86"
+          ]
+        },
+        {
+          "text": "Is the difference only one of words? The course's own view is that it is not, and the reason comes from Session 17. If health were a good, its loss would be a present evil, and the first opinion in grief would be true. Cleanthes's way of consoling would be gone, and Chrysippus's would be weaker, since if something evil really is present it is harder to argue that shrinking is unfitting. The Stoics drew the consequence themselves. Cato says that it is \"a sin to be afraid, to grieve, to be under the dominion of lust, even if no overt act follows these feelings.\" That claim makes sense only if the things feared and grieved over are not evils. So the labels do more than rename. They settle which feelings are fitting, and so how a person will feel and act when a preferred thing is lost. On this view, Panaetius writing on pain was choosing a teaching strategy, as Chrysippus did with the grieving, not giving up the doctrine.",
+          "cites": [
+            "cc3a16f8-0dcc-466f-86cf-668d518df3e2",
+            "634b5d2d-4a5d-40cd-ac2e-97e02fef31ce"
+          ]
+        },
+        {
+          "text": "Seneca's test is a fair place to end, because it does not appeal to a definition but to what you would do. \"One must endure all things in defence of that which is honourable; but this would not be necessary if there existed any other good besides that which is honourable.\" So he asks his reader \"whether, at the call of duty, you would be willing to die for your country, and buy the safety of all your fellow-citizens at the price of your own.\" \"If you would do this, there is no other good in your eyes.\" The argument is not that everyone would. It is that a person who would has already shown, by what they are willing to give up, which thing they hold good. Whether the Stoic is right that this is the only good is the question the seminar in Session 19 will put to the school's logic as a whole.",
+          "cites": [
+            "631240be-7183-4ea7-8699-71521455d156",
+            "2fe10b0d-bb7a-433d-aff2-48e10f669432"
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "f796fb00-33da-4e38-96ff-084da75b85d7",
+      "author": "Diogenes Laërtius",
+      "work": "Lives of Eminent Philosophers, Book VII",
+      "locator": "7.100–103",
+      "translator": "R.D. Hicks",
+      "text_type": "primary"
+    },
+    {
+      "id": "e725b6cd-768b-49bb-ae62-a20c7078478b",
+      "author": "Diogenes Laërtius",
+      "work": "Lives of Eminent Philosophers, Book VII",
+      "locator": "7.103–106",
+      "translator": "R.D. Hicks",
+      "text_type": "primary"
+    },
+    {
+      "id": "634b5d2d-4a5d-40cd-ac2e-97e02fef31ce",
+      "author": "Cicero",
+      "work": "De Finibus",
+      "locator": "Book IV, ch. IX–X (Yonge)",
+      "translator": "C.D. Yonge",
+      "text_type": "primary"
+    },
+    {
+      "id": "d7be2079-1c3c-421e-9702-6d8a0e4caf86",
+      "author": "Cicero",
+      "work": "De Finibus",
+      "locator": "Book IV, ch. XVII–XVIII (Yonge)",
+      "translator": "C.D. Yonge",
+      "text_type": "primary"
+    },
+    {
+      "id": "e2eb8abd-f2b0-4e36-89a7-2d99b3823d36",
+      "author": "Diogenes Laërtius",
+      "work": "Lives of Eminent Philosophers, Book VII",
+      "locator": "7.105–108",
+      "translator": "R.D. Hicks",
+      "text_type": "primary"
+    },
+    {
+      "id": "8e7649cd-24b9-46d2-939a-163841f572b4",
+      "author": "Cicero",
+      "work": "De Finibus",
+      "locator": "Book III, ch. X (Yonge)",
+      "translator": "C.D. Yonge",
+      "text_type": "primary"
+    },
+    {
+      "id": "631240be-7183-4ea7-8699-71521455d156",
+      "author": "Seneca",
+      "work": "Letters",
+      "locator": "76.24–28",
+      "translator": "Richard Mott Gummere",
+      "text_type": "primary"
+    },
+    {
+      "id": "b7638063-3a3c-40cc-b242-c10292e7c5cc",
+      "author": "Diogenes Laërtius",
+      "work": "Lives of Eminent Philosophers, Book VII",
+      "locator": "7.92–95",
+      "translator": "R.D. Hicks",
+      "text_type": "primary"
+    },
+    {
+      "id": "afd6aea1-693c-4f84-a42e-08d5eceeb226",
+      "author": "Diogenes Laërtius",
+      "work": "Lives of Eminent Philosophers, Book VII",
+      "locator": "7.94–98",
+      "translator": "R.D. Hicks",
+      "text_type": "primary"
+    },
+    {
+      "id": "6083215c-915a-49e8-a23d-00a5b088d610",
+      "author": "Diogenes Laërtius",
+      "work": "Lives of Eminent Philosophers, Book VII",
+      "locator": "7.127–130",
+      "translator": "R.D. Hicks",
+      "text_type": "primary"
+    },
+    {
+      "id": "6f71f289-0850-4764-88bf-3abe071537d3",
+      "author": "Seneca",
+      "work": "Letters",
+      "locator": "76.9–13",
+      "translator": "Richard Mott Gummere",
+      "text_type": "primary"
+    },
+    {
+      "id": "2fe10b0d-bb7a-433d-aff2-48e10f669432",
+      "author": "Seneca",
+      "work": "Letters",
+      "locator": "76.16–20",
+      "translator": "Richard Mott Gummere",
+      "text_type": "primary"
+    },
+    {
+      "id": "cba75980-dbe4-4907-9d18-968bc13237cb",
+      "author": "Cicero",
+      "work": "De Finibus",
+      "locator": "Book III, ch. XV–XVI (Yonge)",
+      "translator": "C.D. Yonge",
+      "text_type": "primary"
+    },
+    {
+      "id": "4f974431-ceb0-47d3-b4e0-4ef648d04e49",
+      "author": "Cicero",
+      "work": "De Finibus",
+      "locator": "Book III, ch. XVI (Yonge)",
+      "translator": "C.D. Yonge",
+      "text_type": "primary"
+    },
+    {
+      "id": "df7cc0f8-eaf5-44bb-bd69-d7fc1a5078a2",
+      "author": "Cicero",
+      "work": "De Finibus",
+      "locator": "Book III, ch. XVI–XVII (Yonge)",
+      "translator": "C.D. Yonge",
+      "text_type": "primary"
+    },
+    {
+      "id": "ced053fa-78b2-4846-bf9c-8bedcabb6e38",
+      "author": "Epictetus",
+      "work": "Discourses",
+      "locator": "2.5",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "4dbe152d-46f5-47bd-b792-99a2a3f2bb9a",
+      "author": "Cicero",
+      "work": "De Finibus",
+      "locator": "Book III, ch. VI (Yonge)",
+      "translator": "C.D. Yonge",
+      "text_type": "primary"
+    },
+    {
+      "id": "c2bb9d74-be8a-4d43-929c-30cc188cfd8d",
+      "author": "Seneca",
+      "work": "Letters",
+      "locator": "71.18–22",
+      "translator": "Richard Mott Gummere",
+      "text_type": "primary"
+    },
+    {
+      "id": "e8f1ffef-6ed0-4440-acbe-c8b13aeace22",
+      "author": "Seneca",
+      "work": "Letters",
+      "locator": "66.37–42",
+      "translator": "Richard Mott Gummere",
+      "text_type": "primary"
+    },
+    {
+      "id": "6998985d-9aa1-49d3-9384-b286b98e28b7",
+      "author": "Seneca",
+      "work": "Letters",
+      "locator": "66.5–8",
+      "translator": "Richard Mott Gummere",
+      "text_type": "primary"
+    },
+    {
+      "id": "07ea3394-72b5-4a59-9444-0fb113ed9579",
+      "author": "Diogenes Laërtius",
+      "work": "Lives of Eminent Philosophers, Book VII",
+      "locator": "7.125–128",
+      "translator": "R.D. Hicks",
+      "text_type": "primary"
+    },
+    {
+      "id": "6c741f68-4cff-4810-9fe8-15e1d729026c",
+      "author": "Diogenes Laërtius",
+      "work": "Lives of Eminent Philosophers, Book VII",
+      "locator": "7.123–126",
+      "translator": "R.D. Hicks",
+      "text_type": "primary"
+    },
+    {
+      "id": "7274d04f-a660-42e9-af40-583c9c298cf5",
+      "author": "Cicero",
+      "work": "De Finibus",
+      "locator": "Book IV, ch. XXVI–XXVII (Yonge)",
+      "translator": "C.D. Yonge",
+      "text_type": "primary"
+    },
+    {
+      "id": "34e081a1-dfaf-4d8c-ad09-6a495e12538a",
+      "author": "Cicero",
+      "work": "De Finibus",
+      "locator": "Book IV, ch. XXV–XXVI (Yonge)",
+      "translator": "C.D. Yonge",
+      "text_type": "primary"
+    },
+    {
+      "id": "cc3a16f8-0dcc-466f-86cf-668d518df3e2",
+      "author": "Cicero",
+      "work": "De Finibus",
+      "locator": "Book III, ch. IX–X (Yonge)",
+      "translator": "C.D. Yonge",
+      "text_type": "primary"
+    }
+  ],
+  "passages": {
+    "f796fb00-33da-4e38-96ff-084da75b85d7": "They hold that all goods are equal and that all good is desirable in the highest degree and admits of no lowering or heightening of intensity. Of things that are, some, they say, are good, some are evil, and some neither good nor evil (that is, morally indifferent). SECTION 102. . Goods comprise the virtues of prudence, justice, courage, temperance, and the rest; while the opposites of these are evils, namely, folly, injustice, and the rest. Neutral (neither good nor evil, that is) are all those things which neither benefit nor harm a man: such as life, health, pleasure, beauty, strength, wealth, fair fame and noble birth, and their opposites, death, disease, pain, ugliness, weakness, poverty, ignominy, low birth, and the like. ... SECTION 103. . For as the property of hot is to warm, not to cool, so the property of good is to benefit, not to injure; but wealth and health do no more benefit than injury, therefore neither wealth nor health is good. Further, they say that that is not good of which both good and bad use can be made; but of wealth and health both good and bad use can be made; therefore wealth and health are not goods.",
+    "e725b6cd-768b-49bb-ae62-a20c7078478b": "On the other hand, Posidonius maintains that these things too are among goods. Hecato in the ninth book of his treatise On Goods , and Chrysippus in his work On Pleasure , deny that pleasure is a good either; for some pleasures are disgraceful, and nothing disgraceful is good. ... The term “indifferent” has two meanings: in the first it denotes the things which do not contribute either to happiness or to misery, as wealth, fame, health, strength, and the like; ... In quite another sense those things are said to be indifferent which are without the power of stirring inclination or aversion; e.g. the fact that the number of hairs on one’s head is odd or even ... they being quite capable of exciting inclination or aversion. Hence of these latter some are taken by preference, others are rejected ... Value they define as, first, any contribution to harmonious living, such as attaches to every good; secondly, some faculty or use which indirectly contributes to the life according to nature ... as when it is said that wheat exchanges for so much barley with a mule thrown in.",
+    "634b5d2d-4a5d-40cd-ac2e-97e02fef31ce": "none of the things themselves are changed, but they remain exactly the same, though in another manner. For what difference does it make whether you call riches, and power, and health goods, or only things preferred, as long as the man who calls them goods attributes no more to them than you do who call them things preferred? Therefore, Panætius ... when he was writing to Quintus Tubero on the subject of bearing pain, never once asserted, what ought to have been his main argument, if it could have been proved, that pain was not an evil",
+    "d7be2079-1c3c-421e-9702-6d8a0e4caf86": "as the opinion of Aristo is exploded, when he says that one thing does not differ from another, and that there is nothing except virtue and vice in which there was any difference whatever ... that \"everything good is praiseworthy; but everything praiseworthy is honourable; therefore everything good is honourable.\" Oh, what a leaden dagger!—for who will grant you your first premises? ... Aristotle, Xenocrates, and all that school, will not grant it; inasmuch as they call health, strength, riches, glory, and many other things good, but not praiseworthy",
+    "e2eb8abd-f2b0-4e36-89a7-2d99b3823d36": "Thus things of the preferred class are those which have positive value, e.g. amongst mental qualities, natural ability, skill, moral improvement, and the like; among bodily qualities, life, health, strength, good condition, soundness of organs, beauty, and so forth; and in the sphere of external things, wealth, fame, noble birth, and the like. ... Again, of things preferred some are preferred for their own sake, some for the sake of something else, and others again both for their own sake and for the sake of something else. ... Things are preferred for their own sake because they accord with nature; not for their own sake, but for the sake of something else, because they secure not a few utilities.",
+    "8e7649cd-24b9-46d2-939a-163841f572b4": "For as honey, although it is very sweet, is still perceived to be sweet by its own peculiar kind of taste, and not by comparison with other things; so this good, which we are now treating of, is indeed to be esteemed of great value; but that valuation depends on kind and not on magnitude.",
+    "631240be-7183-4ea7-8699-71521455d156": "One must endure all things in defence of that which is honourable; but this would not be necessary if there existed any other good besides that which is honourable. ... whether, at the call of duty, you would be willing to die for your country, and buy the safety of all your fellow-citizens at the price of your own ... If you would do this, there is no other good in your eyes.",
+    "b7638063-3a3c-40cc-b242-c10292e7c5cc": "And wisdom they define as the knowledge of things good and evil and of what is neither good nor evil; ... Good in general is that from which some advantage comes, and more particularly what is either identical with or not distinct from benefit. ... Another particular definition of good which they give is “the natural perfection of a rational being qua rational.”",
+    "afd6aea1-693c-4f84-a42e-08d5eceeb226": "So with evils: either they are vices, folly, cowardice, injustice, and the like; or things which partake of vice, including vicious acts and wicked persons as well as their accompaniments, despair, moroseness, and the like.",
+    "6083215c-915a-49e8-a23d-00a5b088d610": "For if magnanimity by itself alone can raise us far above everything, and if magnanimity is but a part of virtue, then too virtue as a whole will be sufficient in itself for well-being ... Panaetius, however, and Posidonius deny that virtue is self-sufficing: on the contrary, health is necessary, and some means of living and strength.",
+    "6f71f289-0850-4764-88bf-3abe071537d3": "Man has body; so also have trees. Man has the power to act and to move at will; so have beasts and worms. ... What then is peculiar to man? Reason. When this is right and has reached perfection, man’s felicity is complete. ... Hence that in man is alone a good which alone belongs to man. ... If a man possess all other things, such as health, riches, pedigree, a crowded reception-hall, but is confessedly bad, you will disapprove of him.",
+    "2fe10b0d-bb7a-433d-aff2-48e10f669432": "Therefore, that alone is good which will make the soul better. ... A good man will do what he thinks it will be honourable for him to do, even if it involves toil; he will do it even if it involves harm to him; he will do it even if it involves peril",
+    "cba75980-dbe4-4907-9d18-968bc13237cb": "And if we were to say that there is none, then all life would be thrown into confusion, as it is by Aristo. Nor could any office or work be found for wisdom, if there were actually no difference between one thing and another, and if there were no power of selection at all requisite to be exerted. ... so in life too, it is not those things which are in the first rank,",
+    "4f974431-ceb0-47d3-b4e0-4ef648d04e49": "so in life too, it is not those things which are in the first rank, but those which are in the second which are called ... But since we say that everything which is good holds the first rank, it follows inevitably that this which we call præcipuum or præpositum, must be neither good nor bad. And therefore we define it as something indifferent, attended with a moderate esteem. ... For as, say they, if we were to suppose this to be, as it were, the end and greatest of goods, to throw a die in such a manner that it should stand upright, then the die which is thrown in such a manner as to fall upright, will have some particular thing preferred as its end ... So those things which have been preferred are referred indeed to the end, but have no reference at all to its force or nature.",
+    "df7cc0f8-eaf5-44bb-bd69-d7fc1a5078a2": "But respecting good reputation ... Chrysippus and Diogenes denied its whole utility, and used to say that one ought not even to put forth a finger for the sake of it, with whom I entirely and heartily agree. But those who came after them, being unable to withstand the arguments of Carneades, said that this good reputation, as I call it, was preferred for its own sake",
+    "ced053fa-78b2-4846-bf9c-8bedcabb6e38": "Things themselves (materials) are indifferent; but the use of them is not indifferent. ... The counters are indifferent; the dice are indifferent. How do I know what the cast will be? But to use carefully and dexterously the cast of the dice, this is my business.",
+    "4dbe152d-46f5-47bd-b792-99a2a3f2bb9a": "For the first attraction of man is to those things which are according to nature. But as soon as he has received that intelligence, or perhaps I should say, notion ... and has seen the order and, if I may so say, the harmony in which things are to be done, he then estimates it at a higher value than all the things which he loved at first",
+    "c2bb9d74-be8a-4d43-929c-30cc188cfd8d": "that this can neither be shortened nor extended, any more than a carpenter’s rule, with which straight lines are tested, can be bent. Any change in the rule means spoiling the straight line. ... Such is virtue, which passes judgment on everything, but nothing passes judgment on virtue. ... that reclining at a banquet is an evil, while reclining on the rack is a good, if the former act is done in a shameful, and the latter in an honourable manner. It is not the material that makes these actions good or bad; it is the virtue.",
+    "e8f1ffef-6ed0-4440-acbe-c8b13aeace22": "For being wounded, wasting away over a fire, being afflicted with bad health,—such things are contrary to nature; but it is in accordance with nature for a man to preserve an indomitable soul amid such distresses. 39. To explain my thought briefly, the material with which a good is concerned is sometimes contrary to nature, but a good itself never is contrary, since no good is without reason, and reason is in accordance with nature. ... with regard to goods, the only point to be considered is that they are in agreement with nature; and this is equal in the case of all goods.",
+    "6998985d-9aa1-49d3-9384-b286b98e28b7": "and the welfare of one’s country. Others are of the second order, moulded in an unhappy material, such as the endurance of suffering, and self-control during severe illness. We shall pray outright for the goods of the first class; for the second class we shall pray only if the need shall arise.",
+    "07ea3394-72b5-4a59-9444-0fb113ed9579": "For if a man be possessed of virtue, he is at once able to discover and to put into practice what he ought to do. Now such rules of conduct comprise rules for choosing, enduring, staying, and distributing; so that if a man does some things by intelligent choice, some things with fortitude, some things by way of just distribution, and some steadily, he is at once wise, courageous, just, and temperate. ... It is a tenet of theirs that between virtue and vice there is nothing intermediate, whereas according to the Peripatetics there is, namely, the state of moral improvement. For, say the Stoics, just as a stick must be either straight or crooked, so a man must be either just or unjust. Nor again are there degrees of justice and injustice ... Moreover, they hold that it is in itself sufficient to ensure well-being: thus Zeno, and Chrysippus in the first book of his treatise On Virtues , and Hecato in the second book of his treatise On Goods",
+    "6c741f68-4cff-4810-9fe8-15e1d729026c": "They hold that the virtues involve one another, and that the possessor of one is the possessor of all, inasmuch as they have common principles, as Chrysippus says in the first book of his work On Virtues",
+    "7274d04f-a660-42e9-af40-583c9c298cf5": "used to ridicule the Stoics for their language on this topic: for what was he used to say? “You deny that riches are a good, but call them something to be preferred. What good do you do by that? do you diminish avarice?” ... Therefore, he insisted upon it, that more consequence was attributed to riches by Zeno, who placed them among things preferred, than by Aristotle, who admitted that they were a good.",
+    "34e081a1-dfaf-4d8c-ad09-6a495e12538a": "What will Zeno say? He says that all these ideas are monstrous, and that it is totally impossible for any one to live on these principles; but that there is some extravagant, some immense difference between what is honourable and what is base; that between other things, indeed, there is no difference at all.",
+    "cc3a16f8-0dcc-466f-86cf-668d518df3e2": "For as it is a sin to betray one’s country, to injure one’s parents, to plunder temples, which are all sins of commission; so it is likewise a sin to be afraid, to grieve, to be under the dominion of lust, even if no overt act follows these feelings."
+  }
+}

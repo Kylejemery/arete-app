@@ -3261,8 +3261,8 @@ export const PHIL_705_SESSIONS_SOURCE: Phil705Session[] = [
   "id": 18,
   "title": "Value Theory: Goods, Evils, and Indifferents",
   "block": "Block G",
-  "primarySources": "L&S 58A–C, 60A–B; DL VII.94–107; Cicero, De Finibus III.16–21; Seneca, Letters 71, 76",
-  "keyConcepts": "Agatha (goods); kaka (evils); adiaphora (indifferents); preferred and dispreferred indifferents; the unity of virtue; eudaimonia",
+  "primarySources": "Diogenes Laërtius VII.92–108 and 123–130; Cicero, De Finibus III (Yonge's chapters 6, 9–10 and 15–17) and IV (chapters 9–10, 17–18 and 25–27); Seneca, Letters 66, 71 and 76; Epictetus, Discourses 2.5 (the Long and Sedley passages are not in the course corpus and are not used here)",
+  "keyConcepts": "The three classes of things: good, evil and indifferent; the good as benefit and as the natural perfection of a rational being qua rational; the arguments that health and wealth are not goods (benefit, and good and bad use); two senses of indifferent; preferred and rejected indifferents; three senses of value (axia); things preferred for their own sake and for something else; Zeno against Aristo; the good valued by kind and not by magnitude; the equality of all goods; nothing intermediate between virtue and vice; the unity of the virtues; the sufficiency of virtue for happiness; Panaetius and Posidonius as dissenters; Cicero's charge that the Stoics changed words and not things",
   "preSeminarBriefing": {
     "problem": "The Stoic theory of passions rests on a value theory: passions are false because they assign genuine good or evil status to things that are merely preferred or dispreferred indifferents. But what exactly IS genuinely good or evil? And why? This session completes the Stoic value theory — the account of what has intrinsic value, what has instrumental value, and what has no value at all in the ethical sense.",
     "whyItMatters": "The value theory is the foundation of Stoic ethics. Every claim about what to pursue, what to avoid, how to respond to loss and gain — all of it rests on the tripartite division: genuine goods (virtue), genuine evils (vice), and indifferents (everything else). If you do not understand this division precisely, you cannot understand Stoic ethics precisely.",
@@ -3317,126 +3317,126 @@ export const PHIL_705_SESSIONS_SOURCE: Phil705Session[] = [
   ],
   "exercises": [
     {
-      "title": "Exercise 18.1 — Reconstruction",
-      "body": "Classify each of the following using the Stoic tripartite value system. For indifferents, specify whether preferred or dispreferred:\na) The wisdom to distinguish genuine goods from indifferents\nb) A comfortable income\nc) Courage in the face of criticism\nd) Chronic illness\ne) An excellent reputation among colleagues\nf) Injustice committed under pressure",
-      "answer": "a) Genuine good (agathon) — wisdom (phronēsis) is one of the four cardinal virtues. b) Preferred indifferent — has axia (worth pursuing) but not agathotēs (does not constitute eudaimonia). c) Genuine good — courage (andreia) is one of the four cardinal virtues. d) Dispreferred indifferent — worth avoiding when possible, but not a genuine evil. Does not harm eudaimonia. e) Preferred indifferent — reputation has axia but not agathotēs. The Sage pursues honest reputation but is not dependent on it. f) Genuine evil (kakon) — injustice is a vice. Whether committed under pressure or freely, it damages the soul's rational character."
+      "title": "Exercise 18.1: Describing a Loss Two Ways",
+      "body": "Use the two paragraphs you wrote for the pre-session task.\na) Classify the thing you chose: is it good, evil or indifferent on the Stoic view? If indifferent, is it preferred, and is it preferred for its own sake, for the sake of something else, or both?\nb) Which of Diogenes's three senses of value does it have?\nc) Name one thing you would do differently in practice if you held the Stoic description, and one thing you would still do in exactly the same way.",
+      "answer": "[Open response. A model answer for health: a) Health is indifferent in the first sense, since it does not by itself make anyone happy or miserable, but it is preferred. Diogenes lists it among preferred bodily qualities, and it is preferred both for its own sake, because it accords with nature, and for what it secures. b) The second sense, 'some faculty or use which indirectly contributes to the life according to nature', and the third, since one can set a price on medical care. c) Same: I would still see a doctor, exercise and take medicine, because selecting preferred things is what wisdom works with; Cato says that without such differences no 'office or work be found for wisdom.' Different: if my health failed I would not judge that something evil was present to me, so on the Session 17 theory I would not grieve over it, and I would not do something shameful to keep it. A strong answer notices that the difference shows most clearly at the point where health and honour conflict, which is Seneca's test in Letter 76.]"
     },
     {
-      "title": "Exercise 18.2 — Analysis",
-      "body": "The Stoic claim 'virtue is sufficient for eudaimonia' is one of the most contested claims in ancient ethics. Aristotle disagreed, holding that external goods (health, moderate wealth, good birth) are necessary conditions for eudaimonia.\na) What is Aristotle's best argument?\nb) What is the Stoic's best reply?\nc) Is this a purely theoretical disagreement, or does it have practical consequences for how one lives?",
-      "answer": "a) Aristotle: eudaimonia is the full flourishing of a human being — which includes the body and social existence, not just the rational soul. A person who is severely ill, friendless, or in extreme poverty cannot fully flourish — their capacities for activity and virtue cannot be fully expressed. Virtue is necessary but not sufficient. b) Stoic reply: Aristotle conflates two senses of flourishing. In the Stoic sense, eudaimonia is the excellence of the rational soul — which is fully expressed in virtue regardless of external conditions. The Sage on the rack exercises virtues (courage, justice toward their captors, rational acceptance of fate) fully and excellently. Their capacity is not diminished. c) Immense practical consequences: if Aristotle is right, pursuit of external goods (wealth, health) is genuinely required for the good life, and their loss is a genuine setback to flourishing. If the Stoics are right, such pursuit is reasonable (axia) but not required, and their loss is genuinely tolerable."
+      "title": "Exercise 18.2: Testing the Arguments Against Health",
+      "body": "Diogenes preserves two arguments that health and wealth are not goods.\na) Put the good-and-bad-use argument in the form of the second indemonstrable, with each premise numbered.\nb) Put the hot-and-benefit argument in standard form. Which premise is supported by an analogy, and how strong is the analogy?\nc) Posidonius held that health and wealth are goods. Which premise of each argument would he most likely reject, and why?",
+      "answer": "a) 1. If wealth is good, then no bad use can be made of wealth. 2. A bad use can be made of wealth. 3. Therefore wealth is not good. If the first, the second; not the second; therefore not the first. The form is valid. (This version is the course's own; Diogenes gives it as 'that is not good of which both good and bad use can be made.')\n\nb) 1. The property of the good is to benefit and not to injure. 2. Wealth and health do no more benefit than injury. 3. Therefore neither wealth nor health is good. Premise 1 is supported by the analogy with heat, whose property is to warm and not to cool. The analogy shows only that some things have a property they never fail to display; it does not show that goodness is one of them. That is exactly what is in dispute.\n\nc) Most likely the first premise in each: that a good cannot be misused, and that a good always benefits. Posidonius could say that health is a lesser good which a fool can misuse, just as a sharp knife is a good tool though it can wound. The second premises, that wealth can be misused and can harm, are hard for anyone to deny."
     },
     {
-      "title": "Exercise 18.3 — Socratic Proctor Warm-Up",
-      "body": "The Stoics said the unity of virtue means you cannot have one virtue without all the others. A critic objects: 'People are clearly courageous but unjust — soldiers who fight bravely for a corrupt cause; or wise but cowardly — philosophers who see what is right but refuse to act on it.' Write 150–200 words defending the Stoic unity thesis against these counterexamples.",
-      "answer": "[Open response. Strong Stoic answer: what we call 'courage' in the brave but unjust soldier is not genuine courage in the Stoic sense — it is a natural disposition (what the Stoics called a 'common notion' of courage) that resembles virtue without being it. Genuine courage requires acting on a correct assessment of what is genuinely worth risking for — and that requires wisdom. Fighting bravely for a corrupt cause is not courage but recklessness in service of error. Similarly, 'wisdom' that does not issue in just action is not genuine wisdom — it is cleverness (deinotēs) unconnected to correct values. The unity thesis is partly definitional: the virtues are defined as aspects of a unified correct rational disposition, and partial expressions of them are only virtue-like, not virtue proper.]"
+      "title": "Exercise 18.3: Words or Things?",
+      "body": "In De Finibus IV Cicero asks 'what difference does it make whether you call riches, and power, and health goods, or only things preferred'.\na) State Cicero's charge in your own words, and give the jest he reports about avarice.\nb) Cato's syllogism runs: everything good is praiseworthy; everything praiseworthy is honourable; therefore everything good is honourable. Is it valid? What is Cicero's complaint about it?\nc) Give the strongest Stoic reply you can to the charge in (a), using the theory of the passions from Session 17.",
+      "answer": "a) Cicero says the Stoics renamed things without changing them: the sensible person who calls health a good and the Stoic who calls it preferred value it the same and act the same, so 'none of the things themselves are changed.' The jest: 'You deny that riches are a good, but call them something to be preferred. What good do you do by that? do you diminish avarice?' The jester added that Zeno, by placing riches among things preferred, gave them more weight than Aristotle did by calling them a small good.\n\nb) Valid: if every good is praiseworthy and every praiseworthy thing is honourable, every good is honourable. Cicero's complaint is not about the form but about the first premise: 'for who will grant you your first premises?' Aristotle's school calls health, strength and riches good 'but not praiseworthy', so the premise assumes the Stoic position it is meant to prove.\n\nc) The labels decide which feelings are fitting. If health were a good, its loss would be a present evil, and the grieving person's first opinion would be true. Cato draws the consequence: it is 'a sin to be afraid, to grieve, to be under the dominion of lust', which makes sense only if the things feared and lost are not evils. So the Stoic and the Peripatetic who agree about choosing health still differ about how a person should feel, and so about how they will act, when health is lost or when keeping it requires something shameful. (The course offers this reply as its own reading.)"
     },
     {
-      "title": "Exercise 18.4 — Formal Logic",
-      "body": "Construct the formal argument for 'virtue is sufficient for eudaimonia' using premises from the value theory and the indemonstrables:\nP1: Eudaimonia consists in the possession of all genuine goods.\nP2: Only virtues are genuine goods.\nP3: The Sage possesses all virtues.\nC: The Sage possesses eudaimonia.\nLabel the indemonstrable used. Then construct the contrapositive: if someone lacks eudaimonia, what can we infer about their virtues?",
-      "answer": "From P2 and P1 — 1st indemonstrable: If eudaimonia consists in possessing all genuine goods AND only virtues are genuine goods, then eudaimonia consists in possessing all virtues. [Intermediate conclusion C1]\n\nFrom C1 and P3 — 1st indemonstrable: If eudaimonia consists in possessing all virtues AND the Sage possesses all virtues, then the Sage possesses eudaimonia. [Final conclusion C]\n\nTwo applications of the 1st indemonstrable. Valid.\n\nContrapositive (2nd indemonstrable): If the Sage has eudaimonia only if they possess all virtues, then if someone lacks eudaimonia, they lack at least one virtue. Since the virtues are unified, lacking one means lacking all in their full form — someone lacking eudaimonia lacks the fully rational soul that constitutes virtue. This is the Stoic diagnosis of all human suffering: not bad luck, but incomplete virtue."
+      "title": "Exercise 18.4: Unity and Sufficiency of Virtue",
+      "body": "a) State the Stoic claim about the unity of the virtues and the reason Diogenes gives for it.\nb) Hecato argued that virtue suffices for happiness from the power of magnanimity. Reconstruct the argument and supply its unstated premise.\nc) Is the argument valid once the premise is supplied? Which premise would Panaetius and Posidonius reject?",
+      "answer": "a) The virtues 'involve one another, and that the possessor of one is the possessor of all, inasmuch as they have common principles.' A person with virtue 'is at once able to discover and to put into practice what he ought to do', and so acting by choice, with endurance, by just distribution and steadily, 'he is at once wise, courageous, just, and temperate.'\n\nb) 1. Magnanimity by itself can raise us far above everything. 2. Magnanimity is a part of virtue. 3. (Unstated) Whatever a part of virtue can do, virtue as a whole can do. 4. Therefore virtue as a whole can raise us far above everything. 5. What raises us above everything is sufficient for well-being. 6. Therefore virtue is sufficient for well-being.\n\nc) Yes, with premises 3 and 5 supplied the argument is valid. Panaetius and Posidonius would reject premise 1, and with it the conclusion: they held that 'health is necessary, and some means of living and strength', so no state of soul by itself lifts a person above illness and poverty. Premise 1 is a claim about human beings, not about logic, which is why Seneca argues for it with examples rather than proofs."
     }
   ],
   "quiz": [
     {
-      "question": "In the Stoic tripartite value theory, 'genuine goods' (agatha) are:",
+      "question": "In which of the three Stoic classes did health, wealth and good reputation belong?",
       "options": [
-        "A) The virtues only — wisdom, justice, courage, temperance, and virtuous actions",
-        "B) Things worth pursuing, including health and wealth",
-        "C) Things preferred by nature, including life and good reputation",
-        "D) Whatever the Sage chooses to pursue"
+        "A) Goods of the body and of fortune",
+        "B) Lesser goods, below the virtues",
+        "C) Neither good nor evil, that is, indifferent",
+        "D) Evils, whenever they are misused"
+      ],
+      "correct": "C"
+    },
+    {
+      "question": "Which particular definition of the good does Diogenes Laërtius report?",
+      "options": [
+        "A) The natural perfection of a rational being qua rational",
+        "B) Whatever produces pleasure without pain",
+        "C) Whatever the majority of wise people choose",
+        "D) Whatever is according to nature in the body"
       ],
       "correct": "A"
     },
     {
-      "question": "The Stoic term 'adiaphora' refers to:",
+      "question": "In the argument that wealth is not good because both good and bad use can be made of it, which premise carries the weight?",
       "options": [
-        "A) The four cardinal virtues",
-        "B) Things that are morally indifferent — neither genuine goods nor genuine evils",
-        "C) Passions that have been overcome by reason",
-        "D) Arguments that cannot be resolved by the indemonstrables"
+        "A) That wealth exists",
+        "B) That wise people own wealth",
+        "C) That pleasure is not a good",
+        "D) That nothing of which bad use can be made is good"
+      ],
+      "correct": "D"
+    },
+    {
+      "question": "What is the second sense of indifferent in Diogenes?",
+      "options": [
+        "A) Things that make no contribution to happiness or misery",
+        "B) Things without the power of stirring inclination or aversion, such as whether the number of hairs on one's head is odd or even",
+        "C) Things that are evil only for fools",
+        "D) Things that only the sage can judge"
       ],
       "correct": "B"
     },
     {
-      "question": "A 'preferred indifferent' (proēgmenon) is:",
+      "question": "Where does Diogenes place moral improvement?",
       "options": [
-        "A) Something worth rationally selecting — it has axia — but does not contribute to eudaimonia in the way virtue does",
-        "B) A virtue that is more important than the others",
-        "C) A Stoic term for pleasure",
-        "D) Any external good that the Sage pursues"
+        "A) Among the goods",
+        "B) Among the preferred mental qualities",
+        "C) Among the evils",
+        "D) Among the things indifferent in the second sense"
+      ],
+      "correct": "B"
+    },
+    {
+      "question": "According to Cato in De Finibus III, why could no office or work be found for wisdom on Aristo's view?",
+      "options": [
+        "A) Because Aristo denied that wisdom exists",
+        "B) Because Aristo held that pleasure is the end",
+        "C) Because Aristo held that virtue can be lost",
+        "D) Because there would be no difference between one thing and another to select among"
+      ],
+      "correct": "D"
+    },
+    {
+      "question": "What does Cato's honey image show about the good?",
+      "options": [
+        "A) Its valuation depends on kind and not on magnitude",
+        "B) It is sweet and therefore pleasant",
+        "C) It grows larger as more preferred things are added",
+        "D) It is perceived by comparison with other things"
       ],
       "correct": "A"
     },
     {
-      "question": "The distinction between axia (value) and agathotēs (goodness) is that:",
+      "question": "What is Seneca's point with the carpenter's rule in Letter 71?",
       "options": [
-        "A) Only goods have value; evils have no value",
-        "B) Axia applies to bodies; agathotēs to incorporeals",
-        "C) Both terms mean the same thing in Chrysippus's usage",
-        "D) Axia is rational selectibility; agathotēs is unconditional benefit to the soul — preferred indifferents have axia but not agathotēs"
+        "A) Virtue must be learned like a trade",
+        "B) The wise man should work with his hands",
+        "C) Virtue can neither be shortened nor extended, so goods do not come in degrees",
+        "D) Straight lines are the best image of nature"
+      ],
+      "correct": "C"
+    },
+    {
+      "question": "On what point did the Stoics differ from the Peripatetics about virtue and vice, according to Diogenes?",
+      "options": [
+        "A) The Stoics held that virtue can be taught",
+        "B) The Stoics held that vice is involuntary",
+        "C) The Stoics held that virtue needs external goods",
+        "D) The Stoics held that there is nothing intermediate between virtue and vice"
       ],
       "correct": "D"
     },
     {
-      "question": "The claim 'virtue is sufficient for eudaimonia' means:",
+      "question": "What is Cicero's complaint about Cato's syllogism that everything good is honourable?",
       "options": [
-        "A) A person who is fully virtuous is fully flourishing regardless of external circumstances — virtue alone constitutes eudaimonia",
-        "B) Virtue is a necessary but not sufficient condition for flourishing",
-        "C) The Sage needs only moderate external goods in addition to virtue",
-        "D) Eudaimonia is only achievable after death"
-      ],
-      "correct": "A"
-    },
-    {
-      "question": "The Stoic doctrine of the 'unity of virtue' holds that:",
-      "options": [
-        "A) All four virtues are identical — wisdom, justice, courage, and temperance are one virtue with four names",
-        "B) The four virtues are aspects of a single correct rational disposition — you cannot possess one without all the others",
-        "C) Virtue is unified with vice in the cosmic order",
-        "D) The Sage possesses one virtue perfectly, which implies the others"
+        "A) It commits a formal fallacy",
+        "B) Its first premise would not be granted, since Aristotle's school calls health good but not praiseworthy",
+        "C) Its conclusion contradicts Zeno",
+        "D) It is too long to be remembered"
       ],
       "correct": "B"
-    },
-    {
-      "question": "Aristotle's disagreement with the Stoics on eudaimonia was that:",
-      "options": [
-        "A) Aristotle thought virtue was harmful",
-        "B) Aristotle held that external goods (health, wealth, good fortune) are necessary conditions for full flourishing — virtue alone is insufficient",
-        "C) Aristotle did not believe in virtue",
-        "D) Aristotle thought eudaimonia was identical to pleasure"
-      ],
-      "correct": "B"
-    },
-    {
-      "question": "Why is death classified as a 'dispreferred indifferent' rather than a 'genuine evil'?",
-      "options": [
-        "A) Because the Stoics did not believe in death",
-        "B) Because death is natural and therefore good",
-        "C) Because the Sage never dies prematurely",
-        "D) Because death does not damage virtue or the rational soul's capacity for excellence — only vice is a genuine evil"
-      ],
-      "correct": "D"
-    },
-    {
-      "question": "The Stoic claim that a Sage on the rack is still happy is:",
-      "options": [
-        "A) Clearly false — the Stoics did not actually believe this",
-        "B) A consequence of the value theory: the rack is a dispreferred indifferent; the Sage's virtue and eudaimonia are unaffected by it",
-        "C) A metaphor for equanimity, not a literal claim",
-        "D) An argument against the existence of the Sage ideal"
-      ],
-      "correct": "B"
-    },
-    {
-      "question": "The practical consequence of distinguishing axia from agathotēs is:",
-      "options": [
-        "A) One should pursue external goods with the same urgency as virtue",
-        "B) External goods should be actively avoided",
-        "C) The prokopton should focus on external goods first, virtue second",
-        "D) External goods may be rationally pursued but their loss should not be experienced as damage to eudaimonia — they are worth choosing but not required for flourishing"
-      ],
-      "correct": "D"
     }
   ]
 },
