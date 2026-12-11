@@ -1,0 +1,582 @@
+{
+  "course": "phil-703",
+  "session_id": 8,
+  "title": "The Cynic Ideal and the Inviolable Self",
+  "generated_at": "2026-12-11T15:19:12.709Z",
+  "model": "claude",
+  "models_used": [
+    "claude"
+  ],
+  "effort": null,
+  "method": "Written in a Claude thread from rag_corpus searches, no API run. Every quotation was checked against the stored passage by SQL.",
+  "sql_checked_at": "2026-12-11: 98 quotations and 34 cited passages checked against rag_corpus, 0 failed",
+  "status": "accepted",
+  "problems": [],
+  "stats": {
+    "briefingWords": 344,
+    "sessionWords": 4027,
+    "parts": 5,
+    "distinctCites": 34
+  },
+  "usage": {},
+  "cost_usd": 0,
+  "briefing": [
+    {
+      "text": "This session reads three discourses from the end of Book 3 as one argument about the self that nothing outside can reach. In Discourses 3.22 a student who leans toward Cynicism asks what a Cynic should be, and Epictetus answers with the longest portrait in the collection: the Cynic as \"a messenger from Zeus to men about good and bad things,\" a spy sent ahead to report what is truly to be feared, who owns nothing that anyone can take. The portrait is meant to frighten the student before it inspires him. \"If you imagine the thing to be such as this, keep far away from it.\" The cloak and staff are costume. The office is a commission from God, and it has entrance requirements that almost nobody meets.",
+      "cites": [
+        "80fc1fd0-beb5-4508-8871-f31d64875ae1",
+        "0eee70de-2a84-4bbd-9a98-e14b324a053e"
+      ]
+    },
+    {
+      "text": "Discourses 3.23 turns to the opposite figure, the lecturer who reads in public to be praised, and gives the school its sharpest image of itself: \"The philosopher's school, ye men, is a surgery.\" Discourses 3.24 then brings the same teaching home, into friendship, family, and exile. Its practice is to love what you love as something given for a season, \"as a fig is given to you or a bunch of grapes at the appointed season of the year,\" and to say so to yourself even while you hold it. Read the Enchiridion's chapter 11 beside it, where the same thought becomes a single rule about the word \"lost.\"",
+      "cites": [
+        "4d7def64-2a2b-476f-a680-36fce4a40d5e",
+        "bfdf3f2e-0cd4-4a37-a96c-743dd09308f6",
+        "bfef679b-2aa9-4cf7-bd48-d44fb52f3a23"
+      ]
+    },
+    {
+      "text": "Before the session, read Discourses 3.22 to 3.24 in full. They are long, and 3.22 in particular rewards reading aloud. A. A. Long's chapter on volition and integrity is assigned with them; it supplies the theory of the self that these discourses dramatise. Then do the practice assignment once before we meet, so that you come with one honest note about what the rehearsal of loss did to an ordinary hour. Ask, as you read, a question the discourses keep putting to their own audience: what would have to be true of me for this teaching to be addressed to me rather than to the Cynic?",
+      "cites": [
+        "0eee70de-2a84-4bbd-9a98-e14b324a053e",
+        "2366a5c9-7b2d-4a25-b483-459657a6bc67"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "title": "The Question Behind the Cloak: Discourses 3.22",
+      "paragraphs": [
+        {
+          "text": "The discourse begins with a student who asks two things: \"what kind of person a Cynic ought to be and what was the notion\" of the thing. Epictetus promises to answer at leisure and then answers at once, with a warning. A man \"who without God attempts so great a matter, is hateful to God, and has no other purpose than to act indecently in public.\" The warning comes as a picture of a household. \"For in any well-managed house no man comes forward, and says to himself, I ought to be manager of the house.\" If he does, \"the master turns round, and seeing him insolently giving orders, drags him forth and flogs him.\" The cosmos is that house. The sun has its office, the bull has its office, Agamemnon and Achilles have theirs. To be a Cynic is an office in that sense, and nobody gives it to himself.",
+          "cites": [
+            "76f85de4-f2da-4e71-93b3-e9c73a61086d"
+          ]
+        },
+        {
+          "text": "The point is sharpened by what the student imagines the office to be. Epictetus puts the fantasy in his mouth: \"I wear a cloak now and I shall wear it then; I sleep hard now, and I shall sleep hard then,\" and then a bag, a staff, begging, and abuse of everyone who plucks his hair or wears purple. That, says Epictetus, is the costume, and anyone who thinks the costume is the thing should stay away: \"Do you also think about the matter carefully: it is not what it seems to you.\" Elsewhere in the discourse the popular picture is summed up as \"the little wallet, and staff, and great jaws.\" The student, like many people drawn to an ideal, is drawn to its outside. He wants the look of freedom before he has the freedom.",
+          "cites": [
+            "76f85de4-f2da-4e71-93b3-e9c73a61086d",
+            "04c8a7fc-b2ec-48d6-aa2b-80a3178aceb7"
+          ]
+        },
+        {
+          "text": "What the office actually requires is set out as a list of inner conditions, and it reads like the whole of this course compressed. \"You must not blame God or man; you must take away desire altogether,\" and turn aversion only toward what is in the power of the will. \"You must not feel anger nor resentment nor envy nor pity.\" Then comes one of the most striking images in the discourse. Other people \"throw walls around them and houses and darkness\" when they do what they are ashamed of. \"But the Cynic instead of all these things must use modesty as his protection.\" The Cynic lives under the open sky, so his only privacy is his character. \"This is his house, his door; this is the slave before his bedchamber; this is his darkness.\"",
+          "cites": [
+            "0eee70de-2a84-4bbd-9a98-e14b324a053e"
+          ]
+        },
+        {
+          "text": "Notice what follows from this. A man with nothing to hide needs no door, but a man who starts to hide something needs one at once, and the Cynic has none. If he slips, \"he has begun to fear some external thing, he has begun to have need of concealment,\" and he has lost the very thing that made him a Cynic. This is the logic of the whole portrait. Every external support the Cynic gives up is a support he must now supply from within. Poverty is not the qualification. It is the test that shows whether the qualification is there. So Epictetus begins where every earlier session began: \"In the first place then you must make your ruling faculty pure, and this mode of life also.\" The material, the Cynic says, \"is my understanding, as wood is to the carpenter, as hides to the shoemaker.\"",
+          "cites": [
+            "0eee70de-2a84-4bbd-9a98-e14b324a053e",
+            "80fc1fd0-beb5-4508-8871-f31d64875ae1"
+          ]
+        },
+        {
+          "text": "Epictetus closes the discourse as he opened it, by sending the student away to think. \"Therefore, if you please, I urge you in God's name, defer the matter, and first consider your preparation for it.\" Earlier he had told him to look in a mirror at his shoulders and thighs, as an athlete checks whether he is built for the contest he is about to enter: \"First take a mirror: look at your shoulders; observe your loins, your thighs.\" Discourses 3.21, which comes just before, makes the same point about teaching in general: a man needs \"God to advise him to occupy this office, as God advised Socrates to occupy the place of one who confutes error, Diogenes the office of royalty and reproof.\" The question behind the cloak is always the same. Who sent you?",
+          "cites": [
+            "2ba0fbb6-c07b-45fd-ab78-c3f21d940bb4",
+            "04c8a7fc-b2ec-48d6-aa2b-80a3178aceb7",
+            "31064731-97d6-4a8b-b679-95c7b819317c"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Messenger, Spy, Herald: The Commission and Its Credentials",
+      "paragraphs": [
+        {
+          "text": "Once the student's fantasy is cleared away, Epictetus states the commission. The true Cynic \"must know that he is sent a messenger from Zeus to men about good and bad things,\" sent \"to show them that they have wandered and are seeking the substance of good and evil where it is not, but where it is, they never think.\" He is also a spy, like Diogenes when he was dragged before Philip after Chaeroneia. The Greek word, kataskopos, means one sent ahead to look over the ground and come back: a scout. \"For in fact a Cynic is a spy of the things which are good for men and which are evil, and it is his duty to examine carefully and to come and report truly, and not to be struck with terror so as to point out as enemies those who are not enemies.\" A scout who panics reports the wrong enemy. That is exactly the mistake most people make about death, poverty, and disgrace.",
+          "cites": [
+            "80fc1fd0-beb5-4508-8871-f31d64875ae1"
+          ]
+        },
+        {
+          "text": "The report itself is delivered in the voice of Socrates on a tragic stage. \"Men, whither are you hurrying, what are you doing, wretches? like blind people you are wandering up and down.\" The good is not in the body, or in possessions, or in office. \"Is it in royal power? It is not: if it were, Nero would have been happy, and Sardanapalus.\" Epictetus then turns to Agamemnon tearing his hair over the Greeks and asks which of his affairs is going badly. Not his possessions, not his body. What has gone wrong is the part \"with which we desire, with which we avoid.\" The crowd then turns the question back on the speaker: \"Tell us, you who are lord, messenger, and spy.\" His answer is the answer of the school: the good is where they never look, \"in yourselves.\"",
+          "cites": [
+            "22d86f48-71e8-49dc-be1a-8059fe4d6ed7",
+            "c5d58362-dd6b-44e8-931a-64856eb4bb10"
+          ]
+        },
+        {
+          "text": "What are the scout's credentials? Not an argument but a life. \"See, God has sent you a man to show you that it is possible.\" Then the Cynic speaks for himself: \"Look at me, who am without a city, without a house, without possessions, without a slave; I sleep on the ground; I have no wife, no children, no praetorium, but only the earth and heavens, and one poor cloak.\" And then the questions that are his proof: \"And what do I want? Am I not without sorrow? am I not without fear? Am I not free?\" The life is the report. A man who is visibly content with nothing is a walking demonstration that what everyone else guards with locks and soldiers was never the good. This answers the first quiz question. The commission is to tell mankind where good and evil really are, and the credential is a life that cannot be explained any other way.",
+          "cites": [
+            "04c8a7fc-b2ec-48d6-aa2b-80a3178aceb7"
+          ]
+        },
+        {
+          "text": "This is also why the Cynic can speak frankly to anyone, kings included. Frank speech is normally paid for in externals. You can tell a powerful man the truth only if you can afford what he will take from you in return. The Cynic has nothing to take. So he can say, \"Who, when he sees me, does not think that he sees his king and master?\" When men try to frighten him with magistracies and honours, he answers as one answers children frightened of masks: \"Begone, look for children; masks are formidable to them; but I know that they are made of shell, and they have nothing inside.\" Kings, Epictetus adds, reprove others through guards and arms; \"but to a Cynic instead of arms and guards it is conscience\" that gives the power to speak.",
+          "cites": [
+            "04c8a7fc-b2ec-48d6-aa2b-80a3178aceb7",
+            "2ba0fbb6-c07b-45fd-ab78-c3f21d940bb4",
+            "ae7532a0-d7a0-4216-a2e7-e95edf3d5abe"
+          ]
+        },
+        {
+          "text": "That last line explains the third quiz question, the demand that the Cynic's ruling faculty be \"purer than the sun.\" Read the whole sentence. \"But before all the Cynic's ruling faculty must be purer than the sun; and if it is not, he must necessarily be a cunning knave and a fellow of no principle, since while he himself is entangled in some vice he will reprove others.\" A king can be a bad man and still punish, because his authority comes from his soldiers. The Cynic's authority comes only from his integrity, so a hidden vice does not weaken it. It abolishes it. Epictetus makes the same point with a joke: \"But if while you have a cake under your arm, you rebuke others,\" go off into a corner and eat what you stole. Only the man who has \"slept pure, and sleep has left him still purer\" can \"speak freely to his own brothers, to his children, in a word to his kinsmen.\"",
+          "cites": [
+            "ae7532a0-d7a0-4216-a2e7-e95edf3d5abe",
+            "db16e216-11b4-4d3e-9479-1a8da82d99d1"
+          ]
+        },
+        {
+          "text": "The commission includes being beaten. \"For this very amusing quality is conjoined to a Cynic: he must be flogged like an ass, and when he is flogged, he must love those who flog him, as if he were the father of all, and the brother of all.\" He does not call on the proconsul, for \"what is Caesar to a Cynic, or what is a proconsul or what is any other except him who sent the Cynic down hither, and whom he serves, namely Zeus?\" Whatever happens to him is training: \"Is he not convinced that whatever he suffers, it is Zeus who is exercising him?\" Diogenes in a fever calls out to the crowds hurrying to Olympia: \"will you not choose to see the combat between a fever and a man?\" The man who cannot be hurt by what is done to his body is free to love the people who do it.",
+          "cites": [
+            "49e6c08c-d388-462c-be79-fa1700a815ff"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Why Not Everyone: The Cynic as a Limit Case",
+      "paragraphs": [
+        {
+          "text": "If this is the ideal, why does Epictetus not tell his students to live it? He did not live it himself. He kept a school, and the discourses show him among pupils, visitors, and officials. The answer is built into the discourse itself, in the student's later question about marriage. In a city of wise men, Epictetus says, a Cynic could marry, because his wife and her family would be like him. \"But in the present state of things which is like that of an army placed in battle order, is it not fit that the Cynic should without any distraction be employed only on the ministration of God.\" A married Cynic would owe things to his father-in-law and his children, and if he keeps those duties \"he will lose the character of the messenger, and spy, and herald of God.\" The list of household needs is comically exact: \"he must have a vessel for heating water for the child that he may wash it in the bath.\"",
+          "cites": [
+            "929a057c-2a98-456c-867f-aa87f5f0c9a9"
+          ]
+        },
+        {
+          "text": "The Cynic gives up these duties not because they are bad but because he has a larger one. \"Man, the Cynic is the father of all men; the men are his sons, the women are his daughters: he so carefully visits all, so well does he care for all.\" His rebukes are not impertinence: \"He does it as a father, as a brother, and as the minister of the father of all, the minister of Zeus.\" Asked whether he will take part in politics, Epictetus replies that he already governs a larger state, speaking to everyone \"not about supplies, nor yet about revenues, nor about peace or war, but about happiness and unhappiness, about good fortune and bad fortune, about slavery and freedom.\" \"Fool, what greater government shall he exercise than that which he exercises now?\" Epaminondas died childless and did the Thebans more good than many fathers.",
+          "cites": [
+            "e784e6a1-0df1-42a7-8094-e94b62a75290",
+            "75cdd364-9d88-4c6f-9832-ab18ec8906bc"
+          ]
+        },
+        {
+          "text": "The scholars in the corpus agree on how to read this. R. D. Hicks calls the Cynic \"the ideal preacher or missionary, whom he calls the Cynic,\" who \"occupies an exceptional position. His extreme asceticism is not a pattern for general imitation, but is practised as an extraordinary means for the improvement of the masses.\" In the same place Hicks notes Epictetus's view that \"the moral life is just as possible amid external splendour as in poverty.\" On marriage specifically, Hicks says the Cynic \"will remain unmarried solely in order that he may be unimpeded in his arduous task.\" The exception is functional. It is a job description, not a moral ranking of single over married life.",
+          "cites": [
+            "1a3062ad-d238-4aeb-830a-01754fef6978",
+            "dfff5344-305e-473f-9ae9-bad062b1b87f"
+          ]
+        },
+        {
+          "text": "E. Vernon Arnold observes that the Cynic in Epictetus \"appears in his lectures not as the representative of a differing philosophical system, but as philanthropist, teacher, comforter, and missionary.\" W. L. Davidson adds that the Diogenes of the Discourses is an idealised figure: \"The asperities, bohemianism, and rudeness of that rugged character are passed by.\" For the Stoics, he says, the Cynic had become \"the technical name for the Ideal Sage.\" This is the key to the fourth quiz question. The Cynic is the limit case, the demonstration under maximum load of the claim that every session has made: that the good lies entirely in the will. If a man can be free with nothing, then nobody's freedom is waiting on the next acquisition.",
+          "cites": [
+            "0bcf5670-459f-4c19-bf56-d522db42cccb",
+            "404bb224-5cdf-420a-9c05-49628eb22458",
+            "02c8251a-0faa-4012-9fbe-58b2a51df16f"
+          ]
+        },
+        {
+          "text": "A limit case is not a recipe. An engineer tests a beam to breaking so that ordinary beams can be trusted at ordinary loads. Most of Epictetus's students were going home to estates, offices, and families, and Session 5 spent an hour on the roles they would carry there. The Cynic tells them what those roles can never be allowed to become: the place where their good is kept. That is why the discourse ends not with an invitation but with Hector sending Andromache back to her loom, \"conscious of his own qualification.\" The student should first ask whether he is built for this contest, and the honest answer, for nearly everyone, is to test the same truth in the life he already has. The third discourse of this session shows what that looks like.",
+          "cites": [
+            "2ba0fbb6-c07b-45fd-ab78-c3f21d940bb4",
+            "04c8a7fc-b2ec-48d6-aa2b-80a3178aceb7"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "The Surgery, Not the Show: Discourses 3.23",
+      "paragraphs": [
+        {
+          "text": "Discourses 3.23 is addressed to those who read and lecture in public for display, and it opens with the question of purpose. \"First say to yourself who you wish to be, then do accordingly what you are doing.\" An athlete fixes his event before his diet. A carpenter knows what he is making before he picks up a tool. \"For everything that we do, if we refer it to no end, we shall do it to no purpose.\" So the lecturer who says \"come and hear me read\" must first ask why. \"Do you wish to do good or to be praised?\" He will answer that he cares nothing for praise. Then let him show what good he has to give, since a man cannot do \"anything useful to others, who has not received something useful himself.\"",
+          "cites": [
+            "2ba0fbb6-c07b-45fd-ab78-c3f21d940bb4",
+            "09cd8fd4-b7cf-4336-9ca3-5eeec855c3ac"
+          ]
+        },
+        {
+          "text": "Epictetus then tests him, and the test is in the man's own moods. \"Lately when your hearers came together rather coldly, and did not give you applause, you went away humbled.\" After a warm reception he went round asking everyone, \"What did you think of me?\" His desire and aversion are fixed on the audience's reaction, which is not in his power. Has his favourite pupil, the senator's son he flattered, become any better? \"Has he become more modest? has he been turned to reflect on himself? has he perceived in what a bad state he is? has he cast away self-conceit?\" No. He admires the lecturer because he wants to learn \"how to talk.\" When a flattered youth hears praise of his talent, Epictetus says, what he really hears is \"This man has some need of me.\"",
+          "cites": [
+            "4dfb70b4-899f-4f51-8484-954925101ec0",
+            "3669fde6-7614-47eb-acda-511e2e4ea401"
+          ]
+        },
+        {
+          "text": "Here the quiz's fifth question finds its answer. Epictetus recognises three styles of philosophical speech: the hortatory, \"the style of refutation, and the didactic style.\" \"Who then ever reckoned a fourth style with these, the style of display?\" Display, what the rhetoricians called epideixis, aims at the hearer's pleasure in the speaker. The three real styles aim at the hearer's change. The two aims cannot be combined, because the change, at first, hurts. \"For my part I do not listen even to a lute-player without pleasure,\" Epictetus allows; pleasure is not forbidden. But a speaker who is \"gaping after applause and counting your auditors\" has made himself incapable of the one thing philosophy is for. A doctor who needs to be liked will not cut.",
+          "cites": [
+            "4d7def64-2a2b-476f-a680-36fce4a40d5e",
+            "75d93e0e-87a0-40c6-9b35-7397b81bf389",
+            "3669fde6-7614-47eb-acda-511e2e4ea401"
+          ]
+        },
+        {
+          "text": "Then the image the Academy borrows. \"The philosopher's school, ye men, is a surgery: you ought not to go out of it with pleasure, but with pain. For you are not in sound health when you enter: one has dislocated his shoulder, another has an abscess, a third a fistula, and a fourth a headache.\" Is the teacher going to sit and offer \"little thoughts and exclamations\" so that each patient leaves with the same shoulder and the same headache? The invitation of a real philosopher sounds like a diagnosis: \"I invite you to come and hear that things are in a bad way for you, and that you are taking care of everything except that of which you ought to take care, and that you are ignorant of the good and the bad and are unfortunate and unhappy.\" And if his words do not do this, \"he is dead, and so is the speaker.\"",
+          "cites": [
+            "4d7def64-2a2b-476f-a680-36fce4a40d5e",
+            "75d93e0e-87a0-40c6-9b35-7397b81bf389"
+          ]
+        },
+        {
+          "text": "The test that follows is a test of exits. How does a listener leave? If he says \"He spoke finely about Xerxes,\" he has been to a show. If he says \"The philosopher hit me well: I must no longer do these things,\" he has been to the surgery. Epictetus's own teacher, Musonius Rufus, set the standard: \"If you have leisure to praise me, I am speaking to no purpose.\" He spoke so that each student \"supposed that someone had accused him,\" for \"he so touched on what was doing, he so placed before the eyes every man's faults.\" Socrates is the model in the background: the line Epictetus would have his students remember is not a turn of phrase but \"Anytus and Melitus are able to kill me, but they cannot harm me.\"",
+          "cites": [
+            "f7d05ed1-1ab3-4cef-a3dc-5f8dafbb0f87",
+            "4d7def64-2a2b-476f-a680-36fce4a40d5e",
+            "3669fde6-7614-47eb-acda-511e2e4ea401"
+          ]
+        },
+        {
+          "text": "Apply the exit test widely, the course asks, and apply it here. It is a test for any voice you allow to address you regularly: a teacher, a book, a feed. A session of this Academy that left you saying \"how well put\" and nothing else has failed by the standard it quotes. A physician, Epictetus notes, does not advertise: \"What physician invites a man to be treated by him?\" The good teacher draws people the way the sun or food does, because they need what he has. And the student has a part in this. Coming to the surgery means agreeing to be examined, and it means accepting the discomfort of the exam as a sign that something is being treated.",
+          "cites": [
+            "75d93e0e-87a0-40c6-9b35-7397b81bf389",
+            "4d7def64-2a2b-476f-a680-36fce4a40d5e"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Figs in Winter: Discourses 3.24 and the Open Hand",
+      "paragraphs": [
+        {
+          "text": "Discourses 3.24 is titled, in George Long's translation, \"That We Ought Not to Be Moved by a Desire of Those Things Which Are Not in Our Power,\" and its subject is the grief of separation: a friend who leaves, a student far from home, a mother who weeps for an absent son. The first move is a question about ownership. Someone grieves at a parting. \"Why did he consider as his own that which belongs to another?\" The student who misses Athens is told that he is \"more wretched than crows and ravens who have the power of flying where they please,\" and asked whether reason was \"given to us by the gods for the purpose of unhappiness and misery.\" The faculty that lets us understand the world as one city should not make us cling like plants to one patch of ground.",
+          "cites": [
+            "a377ba40-b829-4647-b5a4-b15694761693",
+            "f7d05ed1-1ab3-4cef-a3dc-5f8dafbb0f87"
+          ]
+        },
+        {
+          "text": "The central teaching is this. What you love \"is nothing of your own: it has been given to you for the present, not that it should not be taken from you, nor has it been given to you for all time, but as a fig is given to you or a bunch of grapes at the appointed season of the year.\" Then the rule: \"But if you wish for these things in winter, you are a fool. So if you wish for your son or friend when it is not allowed to you, you must know that you are wishing for a fig in winter.\" The Enchiridion turns this into one sentence about language. \"Never say about any thing, I have lost it, but say I have restored it. Is your child dead? It has been restored.\" This is the eighth quiz question. The phrase is not a mood to cultivate but a correction to the records. What was lent has been taken back by the one who lent it.",
+          "cites": [
+            "bfdf3f2e-0cd4-4a37-a96c-743dd09308f6",
+            "bfef679b-2aa9-4cf7-bd48-d44fb52f3a23"
+          ]
+        },
+        {
+          "text": "Read carefully, the discourse does not counsel loving less. A student asks how he can become affectionate, and Epictetus answers: \"But if through this affection, as you name it, you are going to be a slave and wretched, there is no profit in being affectionate. And what prevents you from loving another as a person subject to mortality, as one who may go away from you?\" Socrates loved his children, \"but it was as a free man.\" Diogenes loved all mankind \"as became a minister of God, at the same time caring for men, and being also subject to God. For this reason all the earth was his country, and no particular place.\" The Enchiridion gives the right posture: \"take care of it as a thing which belongs to another, as travellers do with their inn.\" A traveller looks after his room well. He does not think he owns it.",
+          "cites": [
+            "a1d67d60-0eae-42ef-80aa-7f7cc18c6d84",
+            "bfef679b-2aa9-4cf7-bd48-d44fb52f3a23"
+          ]
+        },
+        {
+          "text": "Then the hardest instruction in the discourse, and the one the ninth quiz question asks about. \"If you kiss your own child, or your brother or friend, never give full license to the appearance,\" but check it \"as those who stand behind men in their triumphs and remind them that they are mortal.\" Epictetus gives the words: \"What harm is it while you are kissing your child to say with a lisping voice, Tomorrow you will die; and to a friend also, Tomorrow you will go away or I shall, and never shall we see one another again.\" His students protest that these are words of bad omen. He replies that ill omen belongs to words that signify evil, like cowardice and meanness, and that natural change is not evil: \"Say that the falling of the leaves also is of bad omen.\" Death is \"not a destruction, but a certain fixed economy and administration.\"",
+          "cites": [
+            "bfdf3f2e-0cd4-4a37-a96c-743dd09308f6",
+            "2366a5c9-7b2d-4a25-b483-459657a6bc67"
+          ]
+        },
+        {
+          "text": "Why is this not morbid? Because of what it does to the moment it interrupts. A parent who has never let the thought of loss form spends some part of every embrace defending against it, half turned toward a future he will not look at. A parent who has said the words is fully present, because nothing is being held off. When the blow comes, Epictetus says, the first relief is that it is not unexpected: \"I knew that I begot a son who is mortal.\" And the man who has learned this is also spared the slow torture of the anxious, \"trembling at every piece of news, and having my tranquillity depending on the letters of others.\" Rehearsal does not poison the present. It removes the lie that was hiding inside it.",
+          "cites": [
+            "2366a5c9-7b2d-4a25-b483-459657a6bc67",
+            "ea8dd80e-0928-44dc-a373-749b95c19a1b",
+            "d47f3c94-ef4f-4b94-9833-c6711770f047"
+          ]
+        },
+        {
+          "text": "Now the three discourses can be read as one teaching, which is the last quiz question. Discourses 3.22 shows the self that nothing can reach, stripped of everything that might be taken. Discourses 3.24 shows the same self in a full life, with friends, children, and a home, loving them completely and holding them as on loan. Diogenes is in both: in 3.24 he learns from Antisthenes that \"possessions are not my own, nor kinsmen, domestics, friends, nor reputation, nor places familiar, nor mode of life; all these belong to others.\" Eduard Zeller notes that the Cynics' citizenship of the world began \"in a negative sense, to imply the philosopher's independence of country and home.\" Epictetus gives it the positive sense. The teaching on attachment is not the removal of love. It is the removal of the clause inside love that says this is mine and must stay.",
+          "cites": [
+            "1b92c449-c5ee-4ba6-956f-ba137058cffe",
+            "a1d67d60-0eae-42ef-80aa-7f7cc18c6d84",
+            "7dad26e1-219d-44f5-93ad-5a43e91e7967",
+            "04c8a7fc-b2ec-48d6-aa2b-80a3178aceb7"
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "80fc1fd0-beb5-4508-8871-f31d64875ae1",
+      "author": "Epictetus",
+      "work": "Discourses",
+      "locator": "3.22",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "0eee70de-2a84-4bbd-9a98-e14b324a053e",
+      "author": "Epictetus",
+      "work": "Discourses",
+      "locator": "3.22",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "4d7def64-2a2b-476f-a680-36fce4a40d5e",
+      "author": "Epictetus",
+      "work": "Discourses",
+      "locator": "3.23",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "bfdf3f2e-0cd4-4a37-a96c-743dd09308f6",
+      "author": "Epictetus",
+      "work": "Discourses",
+      "locator": "3.24",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "bfef679b-2aa9-4cf7-bd48-d44fb52f3a23",
+      "author": "Epictetus",
+      "work": "Enchiridion (tr. Long)",
+      "locator": "11",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "2366a5c9-7b2d-4a25-b483-459657a6bc67",
+      "author": "Epictetus",
+      "work": "Discourses",
+      "locator": "3.24",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "76f85de4-f2da-4e71-93b3-e9c73a61086d",
+      "author": "Epictetus",
+      "work": "Discourses",
+      "locator": "3.21–3.22",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "04c8a7fc-b2ec-48d6-aa2b-80a3178aceb7",
+      "author": "Epictetus",
+      "work": "Discourses",
+      "locator": "3.22",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "2ba0fbb6-c07b-45fd-ab78-c3f21d940bb4",
+      "author": "Epictetus",
+      "work": "Discourses",
+      "locator": "3.22–3.23",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "31064731-97d6-4a8b-b679-95c7b819317c",
+      "author": "Epictetus",
+      "work": "Discourses",
+      "locator": "3.21–3.22",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "22d86f48-71e8-49dc-be1a-8059fe4d6ed7",
+      "author": "Epictetus",
+      "work": "Discourses",
+      "locator": "3.22",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "c5d58362-dd6b-44e8-931a-64856eb4bb10",
+      "author": "Epictetus",
+      "work": "Discourses",
+      "locator": "3.22",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "ae7532a0-d7a0-4216-a2e7-e95edf3d5abe",
+      "author": "Epictetus",
+      "work": "Discourses",
+      "locator": "3.22",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "db16e216-11b4-4d3e-9479-1a8da82d99d1",
+      "author": "Epictetus",
+      "work": "Discourses",
+      "locator": "3.22",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "49e6c08c-d388-462c-be79-fa1700a815ff",
+      "author": "Epictetus",
+      "work": "Discourses",
+      "locator": "3.22",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "929a057c-2a98-456c-867f-aa87f5f0c9a9",
+      "author": "Epictetus",
+      "work": "Discourses",
+      "locator": "3.22",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "e784e6a1-0df1-42a7-8094-e94b62a75290",
+      "author": "Epictetus",
+      "work": "Discourses",
+      "locator": "3.22",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "75cdd364-9d88-4c6f-9832-ab18ec8906bc",
+      "author": "Epictetus",
+      "work": "Discourses",
+      "locator": "3.22",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "1a3062ad-d238-4aeb-830a-01754fef6978",
+      "author": "R.D. Hicks",
+      "work": "Stoic and Epicurean",
+      "locator": null,
+      "translator": null,
+      "text_type": "scholarship"
+    },
+    {
+      "id": "dfff5344-305e-473f-9ae9-bad062b1b87f",
+      "author": "R.D. Hicks",
+      "work": "Stoic and Epicurean",
+      "locator": null,
+      "translator": null,
+      "text_type": "scholarship"
+    },
+    {
+      "id": "0bcf5670-459f-4c19-bf56-d522db42cccb",
+      "author": "E. Vernon Arnold",
+      "work": "Roman Stoicism",
+      "locator": null,
+      "translator": null,
+      "text_type": "scholarship"
+    },
+    {
+      "id": "404bb224-5cdf-420a-9c05-49628eb22458",
+      "author": "W.L. Davidson",
+      "work": "The Stoic Creed",
+      "locator": null,
+      "translator": null,
+      "text_type": "scholarship"
+    },
+    {
+      "id": "02c8251a-0faa-4012-9fbe-58b2a51df16f",
+      "author": "W.L. Davidson",
+      "work": "The Stoic Creed",
+      "locator": null,
+      "translator": null,
+      "text_type": "scholarship"
+    },
+    {
+      "id": "09cd8fd4-b7cf-4336-9ca3-5eeec855c3ac",
+      "author": "Epictetus",
+      "work": "Discourses",
+      "locator": "3.23",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "4dfb70b4-899f-4f51-8484-954925101ec0",
+      "author": "Epictetus",
+      "work": "Discourses",
+      "locator": "3.23",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "3669fde6-7614-47eb-acda-511e2e4ea401",
+      "author": "Epictetus",
+      "work": "Discourses",
+      "locator": "3.23",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "75d93e0e-87a0-40c6-9b35-7397b81bf389",
+      "author": "Epictetus",
+      "work": "Discourses",
+      "locator": "3.23",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "f7d05ed1-1ab3-4cef-a3dc-5f8dafbb0f87",
+      "author": "Epictetus",
+      "work": "Discourses",
+      "locator": "3.23–3.24",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "a377ba40-b829-4647-b5a4-b15694761693",
+      "author": "Epictetus",
+      "work": "Discourses",
+      "locator": "3.24",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "a1d67d60-0eae-42ef-80aa-7f7cc18c6d84",
+      "author": "Epictetus",
+      "work": "Discourses",
+      "locator": "3.24",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "ea8dd80e-0928-44dc-a373-749b95c19a1b",
+      "author": "Epictetus",
+      "work": "Discourses",
+      "locator": "3.24",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "d47f3c94-ef4f-4b94-9833-c6711770f047",
+      "author": "Epictetus",
+      "work": "Discourses",
+      "locator": "3.24",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "1b92c449-c5ee-4ba6-956f-ba137058cffe",
+      "author": "Epictetus",
+      "work": "Discourses",
+      "locator": "3.24",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "7dad26e1-219d-44f5-93ad-5a43e91e7967",
+      "author": "Eduard Zeller",
+      "work": "The Stoics, Epicureans and Sceptics",
+      "locator": null,
+      "translator": null,
+      "text_type": "scholarship"
+    }
+  ],
+  "passages": {
+    "80fc1fd0-beb5-4508-8871-f31d64875ae1": "In the first place then you must make your ruling faculty pure, and this mode of life also; to me the matter to work on is my understanding, as wood is to the carpenter, as hides to the shoemaker; and my business is the right use of appearances; he must know that he is sent a messenger from Zeus to men about good and bad things; to show them that they have wandered and are seeking the substance of good and evil where it is not, but where it is, they never think; For in fact a Cynic is a spy of the things which are good for men and which are evil, and it is his duty to examine carefully and to come and report truly, and not to be struck with terror so as to point out as enemies those who are not enemies",
+    "0eee70de-2a84-4bbd-9a98-e14b324a053e": "If you imagine the thing to be such as this, keep far away from it; do not approach it; it is not at all for you; you must not blame God or man; you must take away desire altogether; you must not feel anger nor resentment nor envy nor pity; For you ought to know that the rest of men throw walls around them and houses and darkness when they do any such things, and they have many means of concealment. But the Cynic instead of all these things must use modesty as his protection; This is his house, his door; this is the slave before his bedchamber; this is his darkness. For he ought not to wish to hide anything that he does; he has begun to fear some external thing, he has begun to have need of concealment",
+    "4d7def64-2a2b-476f-a680-36fce4a40d5e": "and yet if the words of the philosopher do not produce this effect on you, he is dead, and so is the speaker. Rufus was used to say: If you have leisure to praise me, I am speaking to no purpose; every one of us who were sitting there supposed that someone had accused him before Rufus: he so touched on what was doing, he so placed before the eyes every man’s faults. The philosopher’s school, ye men, is a surgery: you ought not to go out of it with pleasure, but with pain. For you are not in sound health when you enter: one has dislocated his shoulder, another has an abscess, a third a fistula, and a fourth a headache; as there is the style of refutation, and the didactic style. Who then ever reckoned a fourth style with these, the style of display?",
+    "bfdf3f2e-0cd4-4a37-a96c-743dd09308f6": "be delighted as with a thing which is not one of those which cannot be taken away, but as with something of such a kind, as an earthen pot is, or a glass cup, that when it has been broken, you may remember what it was, and may not be troubled; if you kiss your own child, or your brother or friend, never give full license to the appearance; check it, and curb it as those who stand behind men in their triumphs and remind them that they are mortal; that he whom you love is mortal, and that what you love is nothing of your own; it has been given to you for the present, not that it should not be taken from you, nor has it been given to you for all time, but as a fig is given to you or a bunch of grapes at the appointed season of the year. But if you wish for these things in winter, you are a fool. So if you wish for your son or friend when it is not allowed to you, you must know that you are wishing for a fig in winter.",
+    "bfef679b-2aa9-4cf7-bd48-d44fb52f3a23": "Never say about any thing, I have lost it, but say I have restored it. Is your child dead? It has been restored; So long as he may allow you, take care of it as a thing which belongs to another, as travellers do with their inn.",
+    "2366a5c9-7b2d-4a25-b483-459657a6bc67": "What harm is it while you are kissing your child to say with a lisping voice, Tomorrow you will die; and to a friend also, Tomorrow you will go away or I shall, and never shall we see one another again; And some incantations also are of bad omen; but because they are useful, I don’t care for this; Say that the falling of the leaves also is of bad omen; not a destruction, but a certain fixed economy and administration.",
+    "76f85de4-f2da-4e71-93b3-e9c73a61086d": "what kind of person a Cynic ought to be and what was the notion; he who without God attempts so great a matter, is hateful to God, and has no other purpose than to act indecently in public. For in any well-managed house no man comes forward, and says to himself, I ought to be manager of the house. If he does so, the master turns round, and seeing him insolently giving orders, drags him forth and flogs him; Do you also think about the matter carefully: it is not what it seems to you. (You say) I wear a cloak now and I shall wear it then; I sleep hard now, and I shall sleep hard then; I will take in addition a little bag now and a staff, and I will go about and begin to beg and to abuse those whom I meet",
+    "04c8a7fc-b2ec-48d6-aa2b-80a3178aceb7": "See, God has sent you a man to show you that it is possible; Look at me, who am without a city, without a house, without possessions, without a slave; I sleep on the ground; I have no wife, no children, no praetorium, but only the earth and heavens, and one poor cloak. And what do I want? Am I not without sorrow? am I not without fear? Am I not free?; Who, when he sees me, does not think that he sees his king and master? This is the language of the Cynics, this their character, this is their purpose; their characteristic is the little wallet, and staff, and great jaws; First take a mirror: look at your shoulders; observe your loins, your thighs.",
+    "2ba0fbb6-c07b-45fd-ab78-c3f21d940bb4": "Begone, look for children; masks are formidable to them; but I know that they are made of shell, and they have nothing inside; Therefore, if you please, I urge you in God’s name, defer the matter, and first consider your preparation for it; First say to yourself who you wish to be, then do accordingly what you are doing",
+    "31064731-97d6-4a8b-b679-95c7b819317c": "But not even wisdom perhaps is enough to enable a man to take care of youths: a man must have also a certain readiness and fitness for this purpose, and a certain quality of body, and above all things he must have God to advise him to occupy this office, as God advised Socrates to occupy the place of one who confutes error, Diogenes the office of royalty and reproof, and the office of teaching precepts.",
+    "22d86f48-71e8-49dc-be1a-8059fe4d6ed7": "Men, whither are you hurrying, what are you doing, wretches? like blind people you are wandering up and down; you seek for prosperity and happiness where they are not, and if another shows you where they are, you do not believe him; Is it in royal power? It is not: if it were, Nero would have been happy, and Sardanapalus; the part with which we desire, with which we avoid",
+    "c5d58362-dd6b-44e8-931a-64856eb4bb10": "Tell us, you who are lord, messenger, and spy. Where you do not think that it is, nor choose to seek it: for if you chose to seek it, you would have found it to be in yourselves",
+    "ae7532a0-d7a0-4216-a2e7-e95edf3d5abe": "his very roughness ought to be clean and attractive; But before all the Cynic’s ruling faculty must be purer than the sun; and if it is not, he must necessarily be a cunning knave and a fellow of no principle, since while he himself is entangled in some vice he will reprove others; to these kings and tyrants their guards and arms give the power of reproving some persons, and of being able even to punish those who do wrong though they are themselves bad; but to a Cynic instead of arms and guards it is conscience",
+    "db16e216-11b4-4d3e-9479-1a8da82d99d1": "When he knows that he has watched and labored for mankind, and has slept pure, and sleep has left him still purer; why should he not have confidence to speak freely to his own brothers, to his children, in a word to his kinsmen?; for he is not a meddler with the affairs of others when he is superintending human affairs, but he is looking after his own affairs; But if while you have a cake under your arm, you rebuke others; no man reviles him, no man strikes him, no man insults him",
+    "49e6c08c-d388-462c-be79-fa1700a815ff": "be assured that he intends you to become great or to receive many blows. For this very amusing quality is conjoined to a Cynic: he must be flogged like an ass, and when he is flogged, he must love those who flog him, as if he were the father of all, and the brother of all; But what is Caesar to a Cynic, or what is a proconsul or what is any other except him who sent the Cynic down hither, and whom he serves, namely Zeus?; Is he not convinced that whatever he suffers, it is Zeus who is exercising him?; will you not choose to see the combat between a fever and a man?",
+    "929a057c-2a98-456c-867f-aa87f5f0c9a9": "But in the present state of things which is like that of an army placed in battle order, is it not fit that the Cynic should without any distraction be employed only on the ministration of God; and if he observes them he will lose the character of the messenger, and spy, and herald of God; he must have a vessel for heating water for the child that he may wash it in the bath; going about as a physician does and feels pulses",
+    "e784e6a1-0df1-42a7-8094-e94b62a75290": "Man, the Cynic is the father of all men; the men are his sons, the women are his daughters: he so carefully visits all, so well does he care for all. Do you think that it is from idle impertinence that he rebukes those whom he meets? He does it as a father, as a brother, and as the minister of the father of all, the minister of Zeus; not about supplies, nor yet about revenues, nor about peace or war, but about happiness and unhappiness, about good fortune and bad fortune, about slavery and freedom; Fool, what greater government shall he exercise than that which he exercises now?",
+    "75cdd364-9d88-4c6f-9832-ab18ec8906bc": "You are speaking of a circumstance which arose from love and of a woman who was another Crates; Did they who left little children to the Thebans do them more good than Epaminondas who died childless?",
+    "1a3062ad-d238-4aeb-830a-01754fef6978": "the ideal preacher or missionary, whom he calls the Cynic, occupies an exceptional position. His extreme asceticism is not a pattern for general imitation, but is practised as an extraordinary means for the improvement of the masses; the moral life is just as possible amid external splendour as in poverty",
+    "dfff5344-305e-473f-9ae9-bad062b1b87f": "he will remain unmarried solely in order that he may be unimpeded in his arduous task",
+    "0bcf5670-459f-4c19-bf56-d522db42cccb": "He has a special respect for the Cynic, who appears in his lectures not as the representative of a differing philosophical system, but as philanthropist, teacher, comforter, and missionary.",
+    "404bb224-5cdf-420a-9c05-49628eb22458": "The asperities, bohemianism, and rudeness of that rugged character are passed by",
+    "02c8251a-0faa-4012-9fbe-58b2a51df16f": "the technical name for the Ideal Sage",
+    "09cd8fd4-b7cf-4336-9ca3-5eeec855c3ac": "For everything that we do, if we refer it to no end, we shall do it to no purpose; Do you wish to do good or to be praised?; Now can a man do anything useful to others, who has not received something useful himself?",
+    "4dfb70b4-899f-4f51-8484-954925101ec0": "Lately when your hearers came together rather coldly, and did not give you applause, you went away humbled; What did you think of me; This man has some need of me; has he become more modest? has he been turned to reflect on himself? has he perceived in what a bad state he is? has he cast away self-conceit?",
+    "3669fde6-7614-47eb-acda-511e2e4ea401": "No, fool, but how to talk; You then, who are in a wretched plight and gaping after applause and counting your auditors, do you intend to be useful to others?; Anytus and Melitus are able to kill me, but they cannot harm me",
+    "75d93e0e-87a0-40c6-9b35-7397b81bf389": "For my part I do not listen even to a lute-player without pleasure; What physician invites a man to be treated by him?; I invite you to come and hear that things are in a bad way for you, and that you are taking care of everything except that of which you ought to take care, and that you are ignorant of the good and the bad and are unfortunate and unhappy.",
+    "f7d05ed1-1ab3-4cef-a3dc-5f8dafbb0f87": "That We Ought Not to Be Moved by a Desire of Those Things Which Are Not in Our Power; The philosopher hit me well: I must no longer do these things; He spoke finely about Xerxes",
+    "a377ba40-b829-4647-b5a4-b15694761693": "Why did he consider as his own that which belongs to another?; more wretched than crows and ravens who have the power of flying where they please; Was reason then given to us by the gods for the purpose of unhappiness and misery",
+    "a1d67d60-0eae-42ef-80aa-7f7cc18c6d84": "But if through this affection, as you name it, you are going to be a slave and wretched, there is no profit in being affectionate. And what prevents you from loving another as a person subject to mortality, as one who may go away from you? Did not Socrates love his own children? He did; but it was as a free man, as one who remembered that he must first be a friend to the gods; He did love mankind, but how? As became a minister of God, at the same time caring for men, and being also subject to God. For this reason all the earth was his country, and no particular place",
+    "ea8dd80e-0928-44dc-a373-749b95c19a1b": "I knew that I begot a son who is mortal.",
+    "d47f3c94-ef4f-4b94-9833-c6711770f047": "And the sorrow of another is another’s sorrow: but my sorrow is my own; trembling at every piece of news, and having my tranquillity depending on the letters of others",
+    "1b92c449-c5ee-4ba6-956f-ba137058cffe": "Antisthenes taught me what is my own, and what is not my own; possessions are not my own, nor kinsmen, domestics, friends, nor reputation, nor places familiar, nor mode of life; all these belong to others.",
+    "7dad26e1-219d-44f5-93ad-5a43e91e7967": "nor was it used so much with a positive meaning, to express the essential oneness of all mankind, as, in a negative sense, to imply the philosopher’s independence of country and home"
+  }
+}
