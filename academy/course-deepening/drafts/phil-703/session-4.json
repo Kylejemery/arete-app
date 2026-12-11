@@ -1,0 +1,380 @@
+{
+  "course": "phil-703",
+  "session_id": 4,
+  "title": "Freedom and the Good: Confidence and Caution",
+  "generated_at": "2026-12-11T14:53:10.188Z",
+  "model": "claude",
+  "models_used": [
+    "claude"
+  ],
+  "effort": null,
+  "method": "Written in a Claude thread from rag_corpus searches, no API run. Every quotation was checked against the stored passage by SQL.",
+  "sql_checked_at": "2026-12-11: 62 quotations and 17 cited passages checked against rag_corpus, 0 failed",
+  "status": "accepted",
+  "problems": [],
+  "stats": {
+    "briefingWords": 328,
+    "sessionWords": 3002,
+    "parts": 4,
+    "distinctCites": 17
+  },
+  "usage": {},
+  "cost_usd": 0,
+  "briefing": [
+    {
+      "text": "Book 2 of the Discourses opens with something its own author admits sounds like a paradox. The philosophers say \"it is possible to do everything both with caution and with confidence.\" But caution and confidence look like opposites. Discourses 2.1 to 2.5 resolve the puzzle, and the resolution is the first lesson of the school, the line between what is up to us and what is not, turned into two postures. Caution belongs where real harm can happen; confidence belongs everywhere else.",
+      "cites": [
+        "a64596e9-fa82-49f0-be75-7a699d30dfd8",
+        "5524cc2f-b2e1-451c-8173-07166e8b0eb2"
+      ]
+    },
+    {
+      "text": "Epictetus's charge against ordinary life is that we have the postures exactly reversed. \"In what cases do we fear? In things which are independent of the will.\" And where are we careless? \"In things dependent on the will.\" We hedge and worry about money, health and other people's opinions, and we assent in an instant to whatever impression tells us something is terrible. His image for us is the frightened deer that runs from harmless feathers straight into the nets.",
+      "cites": [
+        "5524cc2f-b2e1-451c-8173-07166e8b0eb2"
+      ]
+    },
+    {
+      "text": "The next two discourses test the doctrine where it is hardest. In Discourses 2.2 a man is about to go into court, with property, exile or worse at stake, and Epictetus's first question is what he is trying to keep. Behind it stands Socrates, who said of his accusers that they \"can certainly kill me, but to harm me they are not able.\" Discourses 2.5 then gives the image this session is named for: skilled ball players, who care nothing about the ball and everything about the throwing and catching.",
+      "cites": [
+        "ad278928-4600-4248-8f3a-0fdff99d6b8e",
+        "50e1f924-1c89-4567-8727-a8cbe36f8993"
+      ]
+    },
+    {
+      "text": "As you read, notice that none of this counsels indifference to how things go. The man going to court is told to plead his case as well as he can. The ball player dives and sprints. What changes is where the player keeps his good, and Epictetus argues that this change makes him better at the game, not worse. The practice this week asks you to split one high-stakes event into the ball and the play.",
+      "cites": [
+        "ad278928-4600-4248-8f3a-0fdff99d6b8e",
+        "aafdbbda-f24e-4075-a12c-df688c58a149"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "title": "Two Postures, Correctly Assigned: Discourses 2.1",
+      "paragraphs": [
+        {
+          "text": "Discourses 2.1 is titled \"That Confidence (Courage) Is Not Inconsistent with Caution,\" and it begins by granting the objection. If the philosophers said that we should be cautious and confident about the same things, \"men might justly accuse us of bringing together things which cannot be united.\" But that is not what they say. The doctrine you met in session 1 already contains the answer: good and evil lie in the use of impressions, and things outside the will have neither the nature of good nor the nature of evil. So \"what paradox do the philosophers assert if they say that where things are not dependent on the will, there you should employ confidence, but where they are dependent on the will, there you should employ caution?\"",
+          "cites": [
+            "a64596e9-fa82-49f0-be75-7a699d30dfd8",
+            "5524cc2f-b2e1-451c-8173-07166e8b0eb2"
+          ]
+        },
+        {
+          "text": "Read that slowly, because it is the whole session in one sentence. Caution is a response to danger. The only real danger, for a Stoic, is a bad exercise of the will: a false assent, a misplaced desire, a cowardly or unjust choice. So caution belongs there and only there. Confidence is a response to the absence of danger. Everything outside the will, however dramatic it looks, cannot damage your good, so confidence belongs there. Epictetus then adds the line that turns a resolution into a program: \"and thus we shall both be cautious and confident, and indeed confident because of our caution.\" The more carefully you guard your judgments, the less there is anywhere else to fear.",
+          "cites": [
+            "5524cc2f-b2e1-451c-8173-07166e8b0eb2"
+          ]
+        },
+        {
+          "text": "Now he turns to how people actually live, and the picture is an inversion. \"In what cases do we fear? In things which are independent of the will. In what cases on the contrary do we behave with confidence, as if there were no danger? In things dependent on the will.\" We are careless about being deceived, about acting rashly or shamelessly, as long as the external result comes out right. But where there is death, exile, pain or disgrace, we panic. His image is the deer frightened by the feathers that huntsmen hang on lines to drive game. \"They turn to the nets, and thus they perish by confounding things which are objects of fear with things that they ought not to fear.\" The deer is cautious and confident, as we are, about the wrong things.",
+          "cites": [
+            "5524cc2f-b2e1-451c-8173-07166e8b0eb2"
+          ]
+        },
+        {
+          "text": "The inversion corrupts both virtues. Because we send our confidence toward what we should guard, \"we convert natural confidence (that is, according to nature) into audacity, desperation, rashness, shamelessness.\" Because we send our caution toward what we cannot control, we turn natural caution and modesty \"into cowardice and meanness, which are full of fear and confusion.\" The practical point is the one session 1 made about desire. Caution aimed at your own judgments can succeed, since by willing to be careful you are careful. Caution aimed at other people's actions, at the market or the weather, cannot succeed, and so it never rests. Whoever tries to avoid what is in the power of others, Epictetus says, will of necessity fear, will be unstable and will be disturbed.",
+          "cites": [
+            "2955f451-c283-406e-af36-a4c2b266ee86"
+          ]
+        },
+        {
+          "text": "Put in the terms of your own day, the inversion looks like this. We assent at once, on sight, to the impression that the email from the boss is a disaster, and we spend the evening anxiously rehearsing an outcome that is not ours. The vault, the ruling faculty where our good actually lives, stands open while we post guards at the warehouse. The whole of Stoic training, from this angle, is an exchange of postures: bring the caution home to where the danger is, and release the confidence outward to where there is none. Epictetus closes the discourse by restating it as a formula worth memorising: be \"courageous towards the things which do not depend on the will, and cautious in things which are within the power of the will.\"",
+          "cites": [
+            "b97a7967-cc99-4b8f-895f-cd29ca01f51e",
+            "733aaab5-6532-47fc-a960-9c58c30a7f38"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Turn the Mask Around: Death, Pain and Freedom",
+      "paragraphs": [
+        {
+          "text": "Death is the test case, because it is the strongest external. \"For death or pain is not formidable, but the fear of pain or death.\" So Epictetus assigns the two postures exactly: \"Confidence (courage) then ought to be employed against death, and caution against the fear of death.\" And again he finds us doing the opposite. \"But now we do the contrary, and employ against death the attempt to escape; and to our opinion about it we employ carelessness, rashness, and indifference.\" We try to outrun the one thing no one outruns, and we never examine the judgment that makes it terrifying.",
+          "cites": [
+            "2955f451-c283-406e-af36-a4c2b266ee86"
+          ]
+        },
+        {
+          "text": "The handbook compresses this teaching into chapter 5, one of the most quoted sentences in Stoicism. \"Men are disturbed not by the things which happen, but by the opinions about the things: for example, death is nothing terrible, for if it were, it would have seemed so to Socrates.\" The argument is short and exact. Socrates faced death with a rightly ordered judgment, and it did not appear terrible to him. If terror were in death itself, it would have appeared to him as to anyone. So the terror is in the judgment, \"for the opinion about death, that it is terrible, is the terrible thing.\" That relocation is the ground of Stoic confidence. A terror that lives in your judgment lives in your jurisdiction.",
+          "cites": [
+            "d55a3201-ab5b-4bd8-9c04-aa71b3dac66b"
+          ]
+        },
+        {
+          "text": "Discourses 2.1 gives the same argument a picture. Socrates, Epictetus says, called such things masks. Children are frightened by tragic masks because they do not know what they are, and we are frightened by events in just the same way. \"What is death? A tragic mask. Turn it and examine it. See, it does not bite.\" The body will be separated from the spirit now or later, as it was before. \"What is pain? A mask. Turn it and examine it.\" The instruction is practical. Do not argue with the fear in general; pick up the mask, turn it over, and look at what it is made of. The examination is the discipline of assent from session 3, applied to the impressions that frighten us most.",
+          "cites": [
+            "2955f451-c283-406e-af36-a4c2b266ee86",
+            "d311ddf5-8fa5-41a8-a2f4-76b0a3c8ccac"
+          ]
+        },
+        {
+          "text": "And the payoff has a name. \"What then is the fruit of these opinions? It is that which ought to be the most noble and the most becoming to those who are really educated: release from perturbation, release from fear, freedom.\" Epictetus then reverses a Roman commonplace. Lawmakers said that only the free should be educated; the philosophers say \"that the educated only are free.\" Is freedom anything else than the power of living as we choose? No one chooses to live in error, fear or sorrow, so \"No one then who lives in error is free.\" A master who frees his slave before the praetor has performed a ceremony. If he still trembles before money, a lover or a tyrant's friend, he has a master himself.",
+          "cites": [
+            "d311ddf5-8fa5-41a8-a2f4-76b0a3c8ccac",
+            "b97a7967-cc99-4b8f-895f-cd29ca01f51e"
+          ]
+        },
+        {
+          "text": "Epictetus is suspicious of students who can lecture on all this and have not done it. What he wants from a young man who has come out of the schools is not a fine dialogue but a demonstration. \"See how I am not disappointed of that which I desire; See how I do not fall into that which I would avoid. Set death before me, and you will see. Set before me pain, prison, disgrace, and condemnation.\" That, he says, is \"the proper display of a young man who is come out of the schools.\" Let others labour at lawsuits and syllogisms; the student's exercise is to think about death, chains, the rack and exile, with confidence. The book that precedes 2.1 ends with a scene of exactly this kind: a student going in to meet a powerful man, reminding himself that \"The things which are independent of the will are nothing to me,\" and walking in boldly.",
+          "cites": [
+            "733aaab5-6532-47fc-a960-9c58c30a7f38",
+            "a64596e9-fa82-49f0-be75-7a699d30dfd8"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "The Man Going into Court: Discourses 2.2",
+      "paragraphs": [
+        {
+          "text": "Discourses 2.2, \"Of Tranquillity (Freedom from Perturbation),\" is addressed to a man about to face a real Roman trial. Epictetus's advice begins with a question that scandalises every normal instinct: \"Consider, you who are going into court, what you wish to maintain and what you wish to succeed in.\" Decide first what you are protecting. \"For if you wish to maintain a will conformable to nature, you have every security, every facility, you have no troubles.\" No court has jurisdiction over that. \"If you choose to be modest and faithful, who shall not allow you to be so?\" The judge may decide against you something that looks terrible. \"But that you should also suffer in trying to avoid it, how can he do that?\"",
+          "cites": [
+            "733aaab5-6532-47fc-a960-9c58c30a7f38",
+            "f724ac5b-7624-439e-aca7-354d12406572"
+          ]
+        },
+        {
+          "text": "If instead you are protecting the verdict, you have already handed your good to the jury, and you must be ready to pay its price. Epictetus spells out that price with deliberate harshness. If you wish to keep \"your poor body, your little property and your little estimation,\" then prepare every argument, study the judge and your adversary, \"If it is necessary to embrace his knees, embrace his knees; if to weep, weep; if to groan, groan.\" Having subjected what is yours to externals, be a slave consistently, \"but with all your mind be one or the other, either free or a slave.\" The worst condition is the one most people choose: half free and half slave, taking many blows before giving in.",
+          "cites": [
+            "f724ac5b-7624-439e-aca7-354d12406572"
+          ]
+        },
+        {
+          "text": "Socrates is the precedent. When someone reminded him to prepare for his trial, he answered: \"Do you not think then that I have been preparing for it all my life?\" Prepared how? \"I have maintained that which was in my own power.\" And what does that mean? \"I have never done anything unjust either in my private or in my public life.\" The preparation for any crisis is the daily practice that came before it. The trial does not create the character that appears in court; it only shows it. This is one reason the practice assignments in this course are daily and small. Nobody acquires composure in the hallway outside the courtroom.",
+          "cites": [
+            "f724ac5b-7624-439e-aca7-354d12406572"
+          ]
+        },
+        {
+          "text": "If Socrates had wanted to keep his life and property, Epictetus asks, would he have said to the court that \"Anytus and Melitus can certainly kill me, but to harm me they are not able\"? He was not so foolish as to miss where that road led. The handbook keeps the line among its last maxims, in the form \"Anytus and Melitus are able indeed to kill me, but they cannot harm me.\" Everything in this session turns on the difference between the two verbs. Killing reaches the body, the life, the property, the things that were always on loan. Harm, in the strict sense, is damage to the good, and the good lives only in the ruling faculty. The Athenians controlled the first and had no jurisdiction over the second.",
+          "cites": [
+            "ad278928-4600-4248-8f3a-0fdff99d6b8e",
+            "aeb09656-7ab6-4d8d-b460-57d417142693"
+          ]
+        },
+        {
+          "text": "It is easy to misread 2.2 as advice to stop caring how the trial goes. Epictetus says the opposite. He criticises his friend Heraclitus, who won his case in Rhodes and then told the judges that he did not care what they decided and that they were the ones on trial. There was no need for that. If you have chosen to submit to the trial, \"to plead your cause as well as you can, you must do what is consistent with this object, provided you maintain what is your own (your proper character).\" Make the argument, call the witnesses, plead with full competence. The defence is your own action, and you can do it well. Only the verdict is not yours. The energy most people spend fearing the verdict, the student spends preparing the defence.",
+          "cites": [
+            "ad278928-4600-4248-8f3a-0fdff99d6b8e"
+          ]
+        },
+        {
+          "text": "The discourse ends with a refusal that tells you how this school teaches. A student asks Epictetus to give him a formula for the occasion: \"Well, form my mind so as to accommodate itself to any event.\" Epictetus compares him to someone who cannot read asking what to write whenever a name is proposed. Tell him Dion, and someone proposes Theon. \"But if you have practiced writing, you are also prepared to write (or to do) anything that is required.\" There is no script for the courtroom. There is only the general principle, practised until it is fluent. Without it, \"if you gape after externals, you must of necessity ramble up and down in obedience to the will of your master.\" And the master is \"He who has the power over the things which you seek to gain or try to avoid.\"",
+          "cites": [
+            "ad278928-4600-4248-8f3a-0fdff99d6b8e",
+            "d96c22ad-5004-4786-8207-e0f2d7bbdc2d"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Dice, Storms and the Ball: Discourses 2.5",
+      "paragraphs": [
+        {
+          "text": "Discourses 2.5 is titled \"How Magnanimity Is Consistent with Care,\" and it states the principle in two clauses: things themselves are indifferent, but the use of them is not. The question is how a person can keep firmness and tranquillity \"and at the same time be careful and neither rash nor negligent?\" The first answer is a dice game. \"The counters are indifferent; the dice are indifferent. How do I know what the cast will be?\" Using the cast carefully and skilfully is my business. In life, too, the chief work is to separate things and say: \"Externals are not in my power: will is in my power. Where shall I seek the good and the bad? Within, in the things which are my own.\"",
+          "cites": [
+            "ced053fa-78b2-4846-bf9c-8bedcabb6e38"
+          ]
+        },
+        {
+          "text": "Does that mean we may use externals carelessly? \"In no way: for this on the other hand is bad for the faculty of the will, and consequently against nature.\" The sentence that follows is the most exact statement of the session's doctrine: \"we should act carefully because the use is not indifferent, and we should also act with firmness and freedom from perturbations because the material is indifferent.\" Care and calm do not compete, because they attach to different things: care to the use, calm about the material. Epictetus admits the combination is hard. But it is not impossible, he says, \"and if it is, happiness is impossible.\"",
+          "cites": [
+            "aafdbbda-f24e-4075-a12c-df688c58a149"
+          ]
+        },
+        {
+          "text": "The second answer is a voyage. \"What can I do? I can choose the master of the ship, the sailors, the day, the opportunity. Then comes a storm. What more have I to care for? for my part is done.\" The storm and the ship now belong to others. If the ship is sinking, there is still one thing left to do well: to drown, if that is what happens, \"not to be drowned full of fear, nor screaming nor blaming God,\" but as a mortal who knows that what was produced must also perish. Notice the shape of the example. Epictetus does not tell you to skip choosing a good captain. Everything that was yours to do, you did with care. Only then does he speak of calm.",
+          "cites": [
+            "aafdbbda-f24e-4075-a12c-df688c58a149"
+          ]
+        },
+        {
+          "text": "The third answer is the image that gives the session its name. \"This is just what you will see those doing who play at ball skillfully.\" No one cares about the ball as good or bad, \"but about throwing and catching it. In this therefore is the skill, in this the art, the quickness, the judgment.\" Health, money, reputation and the body itself are the ball, the material the game happens to be played with. The throwing and catching, the justice and composure and skill of your dealings, is where the good lives, because only the play is yours. And the play suffers when the ball becomes precious. \"But if with perturbation and fear we receive or throw the ball, what kind of play is it then, and wherein shall a man be steady, and how shall a man see the order in the game?\"",
+          "cites": [
+            "aafdbbda-f24e-4075-a12c-df688c58a149",
+            "50e1f924-1c89-4567-8727-a8cbe36f8993"
+          ]
+        },
+        {
+          "text": "This image answers the caricature of the detached Stoic. The ball player is not passive; he runs, reaches and commits completely. His detachment from the ball is what frees him to commit to the play, while the player who clutches the ball in terror of losing it cannot play at all. Players who shout at each other about who should throw are not playing either: \"This is quarrelling, not play.\" The same holds far from the ball court. A negotiator who must win negotiates badly, a parent who cannot bear a child's stumble parents badly, and an anxious speaker hears only her own heartbeat. Attachment to outcomes tends to degrade performance toward them, which is why the Stoic is more effective in a crisis, not less. Epictetus adds an image from work: the weaver does not make the wool, but exercises his art on whatever wool he is given. \"When then you have received the material, work on it.\"",
+          "cites": [
+            "50e1f924-1c89-4567-8727-a8cbe36f8993"
+          ]
+        },
+        {
+          "text": "Then the example Epictetus always returns to. \"Socrates then knew how to play at ball.\" At his trial he teased his accuser with an argument about mules and asses, as lightly as if he were throwing a ball. And what was the ball in that game? \"Life, chains, banishment, a draught of poison, separation from wife, and leaving children orphans. These were the things with which he was playing; but still he did play and threw the ball skillfully.\" The lesson for us: \"we must employ all the care of the players, but show the same indifference about the ball.\" Whoever knows how to look at such things will not congratulate you for escaping a trial unharmed. He will ask whether you behaved properly in it.",
+          "cites": [
+            "50e1f924-1c89-4567-8727-a8cbe36f8993",
+            "75b1d58e-2672-494f-9aeb-59e405547cc2"
+          ]
+        },
+        {
+          "text": "The game did not end at the verdict. Discourses 4.1 follows Socrates into prison, where he had the chance to escape and Crito urged him, \"Escape for the sake of your children.\" He refused. \"For he did not choose, he said, to save his poor body, but to save that which is increased and saved by doing what is just, and is impaired and destroyed by doing what is unjust.\" That is the ball player's question in its final form. When the trial is lost, the fortune gone or the diagnosis final, one question remains: did I play well? Socrates kept playing beautifully with the worst ball a person can be handed. The game was never about keeping the ball, which every player gives back in the end. Hicks notes that Epictetus speaks of faculties given to every person, \"such faculties as magnanimity, courage, endurance,\" and this week's practice is a small exercise of exactly those, on whatever ball your calendar hands you.",
+          "cites": [
+            "3bfd1d75-e868-487b-921c-2d80b285c58f",
+            "3d4f1906-e7ea-4624-a264-287f97452a18"
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "a64596e9-fa82-49f0-be75-7a699d30dfd8",
+      "author": "Epictetus",
+      "work": "Discourses",
+      "locator": "1.30",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "5524cc2f-b2e1-451c-8173-07166e8b0eb2",
+      "author": "Epictetus",
+      "work": "Discourses",
+      "locator": "2.1",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "ad278928-4600-4248-8f3a-0fdff99d6b8e",
+      "author": "Epictetus",
+      "work": "Discourses",
+      "locator": "2.2",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "50e1f924-1c89-4567-8727-a8cbe36f8993",
+      "author": "Epictetus",
+      "work": "Discourses",
+      "locator": "2.5",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "aafdbbda-f24e-4075-a12c-df688c58a149",
+      "author": "Epictetus",
+      "work": "Discourses",
+      "locator": "2.5",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "2955f451-c283-406e-af36-a4c2b266ee86",
+      "author": "Epictetus",
+      "work": "Discourses",
+      "locator": "2.1",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "b97a7967-cc99-4b8f-895f-cd29ca01f51e",
+      "author": "Epictetus",
+      "work": "Discourses",
+      "locator": "2.1",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "733aaab5-6532-47fc-a960-9c58c30a7f38",
+      "author": "Epictetus",
+      "work": "Discourses",
+      "locator": "2.1",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "d55a3201-ab5b-4bd8-9c04-aa71b3dac66b",
+      "author": "Epictetus",
+      "work": "Enchiridion (tr. Long)",
+      "locator": "5",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "d311ddf5-8fa5-41a8-a2f4-76b0a3c8ccac",
+      "author": "Epictetus",
+      "work": "Discourses",
+      "locator": "2.1",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "f724ac5b-7624-439e-aca7-354d12406572",
+      "author": "Epictetus",
+      "work": "Discourses",
+      "locator": "2.2",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "aeb09656-7ab6-4d8d-b460-57d417142693",
+      "author": "Epictetus",
+      "work": "Enchiridion (tr. Long)",
+      "locator": "53",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "d96c22ad-5004-4786-8207-e0f2d7bbdc2d",
+      "author": "Epictetus",
+      "work": "Discourses",
+      "locator": "2.2",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "ced053fa-78b2-4846-bf9c-8bedcabb6e38",
+      "author": "Epictetus",
+      "work": "Discourses",
+      "locator": "2.5",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "75b1d58e-2672-494f-9aeb-59e405547cc2",
+      "author": "Epictetus",
+      "work": "Discourses",
+      "locator": "2.5",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "3bfd1d75-e868-487b-921c-2d80b285c58f",
+      "author": "Epictetus",
+      "work": "Discourses",
+      "locator": "4.1",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "3d4f1906-e7ea-4624-a264-287f97452a18",
+      "author": "R.D. Hicks",
+      "work": "Stoic and Epicurean",
+      "locator": null,
+      "translator": null,
+      "text_type": "scholarship"
+    }
+  ],
+  "passages": {
+    "a64596e9-fa82-49f0-be75-7a699d30dfd8": "When you are going in to any great personage, remember that another also from above sees what is going on, and that you ought to please him rather than the other. The things which are independent of the will are nothing to me. Then go in to the great personage boldly and remember these things; All this is nothing: but I have been preparing myself as for something great. That Confidence (Courage) Is Not Inconsistent with Caution",
+    "5524cc2f-b2e1-451c-8173-07166e8b0eb2": "if it is true that it is possible to do everything both with caution and with confidence. if we asserted that we ought to employ caution and confidence in the same things, men might justly accuse us of bringing together things which cannot be united. what paradox do the philosophers assert if they say that where things are not dependent on the will, there you should employ confidence, but where they are dependent on the will, there you should employ caution? and thus we shall both be cautious and confident, and indeed confident because of our caution. They turn to the nets, and thus they perish by confounding things which are objects of fear with things that they ought not to fear. In what cases do we fear? In things which are independent of the will. In what cases on the contrary do we behave with confidence, as if there were no danger? In things dependent on the will.",
+    "ad278928-4600-4248-8f3a-0fdff99d6b8e": "Anytus and Melitus can certainly kill me, but to harm me they are not able? Was he so foolish as not to see that this way leads not to the preservation of life and fortune, but to another end? I will neither entreat you nor do I care what judgment you will give, and it is you rather than I who are on your trial. but if you choose to submit and to plead your cause as well as you can, you must do what is consistent with this object, provided you maintain what is your own (your proper character). Well, form my mind so as to accommodate itself to any event.",
+    "50e1f924-1c89-4567-8727-a8cbe36f8993": "as being good or bad, but about throwing and catching it. In this therefore is the skill, in this the art, the quickness, the judgment, But if with perturbation and fear we receive or throw the ball, what kind of play is it then, and wherein shall a man be steady, and how shall a man see the order in the game? This is quarrelling, not play. Socrates then knew how to play at ball. By using pleasantry in the court where he was tried. Life, chains, banishment, a draught of poison, separation from wife, and leaving children orphans. These were the things with which he was playing; but still he did play and threw the ball skillfully. we must employ all the care of the players, but show the same indifference about the ball. Thus too the weaver does not make wool, but exercises his art upon such as he receives. When then you have received the material, work on it.",
+    "aafdbbda-f24e-4075-a12c-df688c58a149": "Should we use such things carelessly? In no way: for this on the other hand is bad for the faculty of the will, and consequently against nature; but we should act carefully because the use is not indifferent, and we should also act with firmness and freedom from perturbations because the material is indifferent. But it is difficult to mingle and to bring together these two things: but it is not impossible: and if it is, happiness is impossible. What can I do? I can choose the master of the ship, the sailors, the day, the opportunity. Then comes a storm. What more have I to care for? for my part is done. I do the only thing that I can, not to be drowned full of fear, nor screaming nor blaming God, This is just what you will see those doing who play at ball skillfully.",
+    "2955f451-c283-406e-af36-a4c2b266ee86": "we convert natural confidence (that is, according to nature) into audacity, desperation, rashness, shamelessness; and we convert natural caution and modesty into cowardice and meanness, which are full of fear and confusion. For death or pain is not formidable, but the fear of pain or death. Confidence (courage) then ought to be employed against death, and caution against the fear of death. But now we do the contrary, and employ against death the attempt to escape; and to our opinion about it we employ carelessness, rashness, and indifference. What is death? A tragic mask. Turn it and examine it. See, it does not bite.",
+    "b97a7967-cc99-4b8f-895f-cd29ca01f51e": "Have you who are able to turn round (free) others no master? is not money your master, or a girl or a boy, or some tyrant, or some friend of the tyrant? why do you tremble then when you are going off to any trial (danger) of this kind? courageous in that which does not depend on your will; cautious in that which does depend on it. Show me how you are with respect to desire and aversion",
+    "733aaab5-6532-47fc-a960-9c58c30a7f38": "See how I am not disappointed of that which I desire; See how I do not fall into that which I would avoid. Set death before me, and you will see. Set before me pain, prison, disgrace, and condemnation. This is the proper display of a young man who is come out of the schools. Let others labor at forensic causes, problems and syllogisms: courageous towards the things which do not depend on the will, and cautious in things which are within the power of the will. Of Tranquillity (Freedom from Perturbation) Consider, you who are going into court, what you wish to maintain and what you wish to succeed in. For if you wish to maintain a will conformable to nature, you have every security, every facility, you have no troubles.",
+    "d55a3201-ab5b-4bd8-9c04-aa71b3dac66b": "Men are disturbed not by the things which happen, but by the opinions about the things: for example, death is nothing terrible, for if it were, it would have seemed so to Socrates; for the opinion about death, that it is terrible, is the terrible thing.",
+    "d311ddf5-8fa5-41a8-a2f4-76b0a3c8ccac": "What is pain? A mask. Turn it and examine it. What then is the fruit of these opinions? It is that which ought to be the most noble and the most becoming to those who are really educated: release from perturbation, release from fear, freedom. we should rather believe the philosophers, who say that the educated only are free. Is freedom anything else than the power of living as we choose? No one then who lives in error is free. whoever is delivered from sorrows and fears and perturbations, he is at the same time also delivered from servitude.",
+    "f724ac5b-7624-439e-aca7-354d12406572": "If you choose to be modest and faithful, who shall not allow you to be so? The judge will determine against you something that appears formidable; but that you should also suffer in trying to avoid it, how can he do that? Do you not think then that I have been preparing for it all my life? I have maintained that which was in my own power. I have never done anything unjust either in my private or in my public life. your poor body, your little property and your little estimation If it is necessary to embrace his knees, embrace his knees; if to weep, weep; if to groan, groan. but with all your mind be one or the other, either free or a slave,",
+    "aeb09656-7ab6-4d8d-b460-57d417142693": "Anytus and Melitus are able indeed to kill me, but they cannot harm me.",
+    "d96c22ad-5004-4786-8207-e0f2d7bbdc2d": "But if you have practiced writing, you are also prepared to write (or to do) anything that is required. But if you gape after externals, you must of necessity ramble up and down in obedience to the will of your master. And who is the master? He who has the power over the things which you seek to gain or try to avoid.",
+    "ced053fa-78b2-4846-bf9c-8bedcabb6e38": "How Magnanimity Is Consistent with Care Things themselves (materials) are indifferent; How then shall a man preserve firmness and tranquillity, and at the same time be careful and neither rash nor negligent? If he imitates those who play at dice. The counters are indifferent; the dice are indifferent. How do I know what the cast will be? But to use carefully and dexterously the cast of the dice, Externals are not in my power: will is in my power. Where shall I seek the good and the bad? Within, in the things which are my own.",
+    "75b1d58e-2672-494f-9aeb-59e405547cc2": "but he who knows how to look at such things, if he shall see that you have behaved properly in the matter, will commend you and be pleased with you; and if he shall find that you owe your escape to any want of proper behavior, he will do the contrary.",
+    "3bfd1d75-e868-487b-921c-2d80b285c58f": "And what did he do when he was (ordered) to drink the poison, Escape for the sake of your children, For he did not choose, he said, to save his poor body, but to save that which is increased and saved by doing what is just, and is impaired and destroyed by doing what is unjust. Socrates will not save his life by a base act;",
+    "3d4f1906-e7ea-4624-a264-287f97452a18": "Haveyou not received, faculties by which you will be able to bear all that happens, such faculties as magnanimity, courage, endurance ?"
+  }
+}
