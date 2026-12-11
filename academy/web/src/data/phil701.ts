@@ -707,6 +707,11 @@ const PHIL_701_SESSIONS_SOURCE: Phil701Session[] = [
         "title": "Exercise 5.4 — Marcus Aurelius as Case Study",
         "body": "Marcus Aurelius was emperor — a role involving enormous power over others' lives. Using the discipline of action and the concept of kathēkon, analyze how the Stoic framework would guide an emperor's actions.",
         "answer": "The emperor's role generates enormous kathēkonta: justice in legislation, prudence in military affairs, care for the welfare of subjects, personal example of virtue. Marcus applies the Stoic framework throughout the Meditations: he treats imperial power not as a personal possession but as a role with obligations. The kathēkon of the emperor is the common good — not the emperor's personal advantage, popularity, or legacy. Applied practically: (1) Every imperial decision should be checked against: 'Is this what virtue requires of someone in this role?' (2) The reserve clause governs all outcomes: Marcus plans campaigns, pursues policies, and cares for subjects with full commitment — fate permitting. (3) The discipline of desire rules out attachment to legacy, popularity, or even the outcome of battles. His job is to act with justice and prudence; the results belong to fate. The Meditations are a daily practice of this reorientation — reminding himself of what the role demands and releasing attachment to how history will judge it."
+      },
+      {
+        "title": "Exercise 5.5 — The Bad Father",
+        "body": "Enchiridion 30: 'But he is a bad father. Is your natural tie, then, to a good father? No, but to a father.' Write out what Epictetus thinks a child still owes a father who fails at his own role, and what the child does not owe. Then test the view against a hard modern case of your choosing. Does Epictetus's reason, 'another cannot hurt you, unless you please', support the duty or merely make it bearable?",
+        "answer": "Epictetus's claim is that the relation, not the other person's performance of it, fixes the duty: 'Consider not what he does, but what you are to do.' What is owed is the child's own just conduct toward the father, care and no reproach, kept 'conformable to nature'. Strong answers notice two limits. First, Discourses 2.10 says a son should yield in 'the things which are independent of the will', such as property and seats at table; nothing there requires the son to give up his own honour or to do wrong. Second, Enchiridion 24 sets a general limit on every role: help 'with the preservation of my own honor and fidelity and self-respect'. A good answer therefore distinguishes keeping one's own conduct just toward a bad father from submitting to wrongdoing. Whether the claim that no one can hurt you without your consent is true of a child, or of physical harm, is a fair objection to press."
       }
     ],
     "quiz": [
@@ -719,7 +724,7 @@ const PHIL_701_SESSIONS_SOURCE: Phil701Session[] = [
       },
       {
         "question": "2. What is the difference between kathēkon and katorthōma?",
-        "answer": "Katorthōma is perfect virtuous action (only the Sage performs these). Kathēkon is appropriate but imperfect action available to those making progress."
+        "answer": "Katorthōma is perfect virtuous action (only the Sage performs these). Kathēkon is appropriate action, one for which 'a reasonable defence can be adduced' (DL 7.107), and it is open to anyone. Cicero's example: returning a deposit is a duty; returning it justly, from a just character, is a right action (De Finibus III)."
       },
       {
         "type": "mc",
@@ -729,8 +734,8 @@ const PHIL_701_SESSIONS_SOURCE: Phil701Session[] = [
         "explanation": "Oikeiōsis is the natural affiliation that begins with self-preservation and widens, as reason matures, to encompass all rational beings — the root of Stoic cosmopolitanism."
       },
       {
-        "question": "4. What does Epictetus mean: 'You are an actor in a play'?",
-        "answer": "Each person occupies roles (parent, citizen, friend, professional) that generate appropriate actions. The roles are given; how you play them is up to you."
+        "question": "4. What does Epictetus mean: 'Remember that you are an actor in a drama of such sort as the author chooses' (Ench. 17)?",
+        "answer": "Each person occupies roles (poor man or ruler, son, citizen, professional) that generate appropriate actions. The part is given; how you play it is up to you: 'For this is your business, to act well the given part; but to choose it, belongs to another.'"
       },
       {
         "question": "5. Name three roles and a kathēkon for each.",
@@ -745,8 +750,8 @@ const PHIL_701_SESSIONS_SOURCE: Phil701Session[] = [
         "answer": "No — it generates a concentric structure of obligation, stronger for closer relationships, but ruling out indifference or harm to those in the outer circles"
       },
       {
-        "question": "8. Marcus Aurelius: 'It is natural that I should do good to men, even as the sun gives light.' What Stoic principle does this express?",
-        "answer": "Benefit to others flows naturally from one's rational nature (oikeiōsis extended to all rational beings) — not from calculation or duty-following"
+        "question": "8. Marcus Aurelius says the good man is 'like a vine which has produced grapes, and seeks for nothing more after it has once produced its proper fruit' (Med. 5.6). What Stoic principle does this express?",
+        "answer": "Benefit to others flows naturally from one's rational and social nature (oikeiōsis extended to all rational beings), not from calculation or a wish for credit. The good man 'does not call out for others to come and see, but he goes on to another act.'"
       },
       {
         "question": "9. What does the discipline of action add to the discipline of desire?",

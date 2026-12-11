@@ -1,0 +1,399 @@
+{
+  "course": "phil-701",
+  "session_id": 5,
+  "title": "The Discipline of Action — Living Among Others",
+  "generated_at": "2026-12-11T23:21:18.882Z",
+  "model": "claude",
+  "models_used": [
+    "claude"
+  ],
+  "effort": null,
+  "method": "Written in a Claude thread from rag_corpus searches, no API run. Every quotation was checked against the stored passage by SQL.",
+  "sql_checked_at": "2026-12-11: 62 quotations and 17 cited passages checked against rag_corpus, 0 failed",
+  "status": "accepted",
+  "problems": [],
+  "stats": {
+    "briefingWords": 453,
+    "sessionWords": 2411,
+    "parts": 4,
+    "distinctCites": 17
+  },
+  "usage": {},
+  "cost_usd": 0,
+  "briefing": [
+    {
+      "text": "Sessions 3 and 4 dealt with the inner life: impressions, assent, desire. This session turns outward. Epictetus's second field of training concerns how we move toward and away from things, which in practice means how we act among other people. The Stoic name for an action that fits is kathēkon. Diogenes Laërtius reports that \"Zeno was the first to use this term\" of conduct, and defines it as that \"for which, when done, a reasonable defence can be adduced.\" The question for the session is where those reasons come from.",
+      "cites": [
+        "e2eb8abd-f2b0-4e36-89a7-2d99b3823d36"
+      ]
+    },
+    {
+      "text": "Epictetus's answer is surprising in its simplicity. Look at your names. \"For each of such names, if it comes to be examined, marks out the proper duties.\" Son, brother, senator, citizen of the world: each name carries a set of things it promises. Behind that answer lies a theory of how human beings come to care about others at all, which the Stoics called oikeiōsis.",
+      "cites": [
+        "9e3c02cd-a003-4e92-87e9-6e9d554d15ee"
+      ]
+    },
+    {
+      "text": "The Stoics were not hermits. Marcus Aurelius ruled an empire, and Epictetus told his students that a citizen should never \"deliberate about nothing as if he were detached from the community.\" Stoicism is often read as a private technique for staying calm. This session tests that reading. If the theory of appropriate action is right, calm is not the goal of Stoic ethics. It is the condition that lets a person do the work of a son, a friend or a citizen without being thrown off it by fear or anger.",
+      "cites": [
+        "39150d42-5a7b-467e-8f99-0a590c5710f3"
+      ]
+    },
+    {
+      "text": "Watch the line between an appropriate action and a right action. Cicero's Cato gives the example of returning a deposit. Returning it is a duty; returning it \"justly,\" from a just disposition, is a right action. A fool and a wise man can do the same outward deed, so that \"there is one duty in common both to wise men and to fools.\" What differs is the inner condition from which the deed comes.",
+      "cites": [
+        "0dbb3269-0b26-4319-80a1-2e05a879aaef"
+      ]
+    },
+    {
+      "text": "Watch too how the circle of concern widens. The Stoics begin with an animal's care for itself. Diogenes says \"nature from the outset endears it to itself.\" Cicero's Cato traces how that care moves to one's children and from there to the whole human race, so that \"one man ought never to appear unfriendly to another, for the simple reason that he is a man.\"",
+      "cites": [
+        "cb38aee8-3775-4638-96e0-1881d8d23f42",
+        "3d0cf524-709c-4c8f-92fa-2d93b6ab032c"
+      ]
+    },
+    {
+      "text": "Pick two roles you hold, such as child, parent, friend, employee or citizen. For each, write down what the name \"promises,\" in Epictetus's sense, and one action it calls for this week. Then read Enchiridion 30 and find the hardest case: a relation in which the other person does not do their part. Write what Epictetus says you still owe them. Come ready to say whether you agree.",
+      "cites": [
+        "4c008d6a-db9c-4e0a-b2ac-75a17d5a41a1",
+        "9e3c02cd-a003-4e92-87e9-6e9d554d15ee"
+      ]
+    }
+  ],
+  "briefing_fields": [
+    "problem",
+    "problem",
+    "whyItMatters",
+    "whatToWatchFor",
+    "whatToWatchFor",
+    "yourTask"
+  ],
+  "parts": [
+    {
+      "title": "Appropriate Action: Zeno's Term",
+      "paragraphs": [
+        {
+          "text": "The Greek word kathēkon was Zeno's coinage for ethics. Diogenes Laërtius reports that \"Zeno was the first to use this term καθῆκον of conduct,\" and gives the definition the school used: duty is that \"for which, when done, a reasonable defence can be adduced.\" He adds a striking detail. The Stoics thought fitness could be seen even below the human level: \"even in plants and animals, they hold, you may discern fitness of behaviour.\" A plant that turns to the light is doing what fits its nature. A human being who honours his parents is doing the same, only knowingly.",
+          "cites": [
+            "e2eb8abd-f2b0-4e36-89a7-2d99b3823d36"
+          ]
+        },
+        {
+          "text": "Diogenes then sorts actions into three groups. \"Befitting acts are all those which reason prevails with us to do; and this is the case with honouring one's parents, brothers and country, and intercourse with friends.\" Unbefitting acts are those \"that reason deprecates, e.g. to neglect one's parents, to be indifferent to one's brothers.\" A third class reason neither urges nor forbids, \"such as picking up a twig, holding a style or a scraper.\" Most of daily life falls into the first and third groups. The Stoics did not pretend that every gesture is a moral test.",
+          "cites": [
+            "9efd52c6-a4d0-405e-b36e-87d511212c4a"
+          ]
+        },
+        {
+          "text": "Some duties hold always and some depend on circumstance. \"Unconditional duties are the following: to take proper care of health and one's organs of sense, and things of that sort. Duties imposed by circumstances are such as maiming oneself and sacrifice of property.\" The second example is chosen to shock. Ordinarily one should care for one's body and property, but there are situations, such as a tyrant's demand, in which giving them up is what fits. Above all these, \"to live in accordance with virtue is always a duty.\"",
+          "cites": [
+            "9efd52c6-a4d0-405e-b36e-87d511212c4a"
+          ]
+        },
+        {
+          "text": "What separates a duty from a right action? Cicero's Cato gives the clearest example in the corpus. If \"to restore what has been justly deposited belongs to the class of right actions, then it must be classed among the duties to restore a deposit; and the addition of the word \"justly\" makes the duty to be rightly performed: but the mere fact of restoring is classed as a duty.\" The outward act is the same. The right action is the act done from a just character. The Greek term for it, katorthōma, does not appear in this passage, but the distinction does.",
+          "cites": [
+            "0dbb3269-0b26-4319-80a1-2e05a879aaef"
+          ]
+        },
+        {
+          "text": "This has a consequence that sounds odd at first. Because duty concerns the choice among indifferent things, \"a fool is as sure as a wise man to choose what is in accordance with nature,\" and so \"there is one duty in common both to wise men and to fools.\" The student who returns a borrowed book does the same appropriate act as the sage. What the student lacks is not the act but the settled wisdom from which the sage's act flows.",
+          "cites": [
+            "0dbb3269-0b26-4319-80a1-2e05a879aaef"
+          ]
+        },
+        {
+          "text": "Zeller notes that later Stoics called the two levels perfect and intermediate duties. \"In the wider sense of the term, every action is proper or in accordance with duty which consists in the choice of a thing to be preferred,\" that is, of a preferred indifferent, \"and in avoiding a thing to be eschewed. On the other hand, a perfect duty is only fulfilled by virtuous action.\" He also notes, a little sharply, that the Stoics were not always consistent about where they drew the line. For this course the practical point is enough. Almost all of a student's ethical life is lived among intermediate duties, and the question is how to find them.",
+          "cites": [
+            "898e881d-2bba-424f-8612-123feb2b4b0d"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Duties Discovered from Names",
+      "paragraphs": [
+        {
+          "text": "The tenth chapter of the second book of the Discourses has a title that states its method: how we may discover the duties of life from names. It opens with the most basic name. \"Consider who you are. In the first place, you are a man,\" and a man \"is one who has nothing superior to the faculty of the will, but all other things subjected to it.\" A human being is first of all a creature with a will that reason has made free. That is what separates him from \"wild beasts\" and from \"domestic animals.\"",
+          "cites": [
+            "39150d42-5a7b-467e-8f99-0a590c5710f3"
+          ]
+        },
+        {
+          "text": "The second name is wider. \"Further, you are a citizen of the world,\" he says, \"and a part of it, not one of the subservient (serving), but one of the principal (ruling) parts.\" Epictetus asks what that name promises. The answer is a picture: \"To hold nothing as profitable to himself; to deliberate about nothing as if he were detached from the community, but to act as the hand or foot would do, if they had reason and understood the constitution of nature.\" A hand does not work for its own sake. It works for the body, and a citizen of the world acts for the whole.",
+          "cites": [
+            "39150d42-5a7b-467e-8f99-0a590c5710f3"
+          ]
+        },
+        {
+          "text": "Epictetus pushes the image further than most readers would like. \"Therefore the philosophers say well, that if the good man had foreknowledge of what would happen, he would cooperate towards his own sickness and death and mutilation.\" A hand that understood the body would accept being risked to save it. But he immediately adds the practical rule for those of us who lack that foreknowledge: \"because we do not know the future, it is our duty to stick to the things which are in their nature more suitable for our choice, for we were made among other things for this.\" So the citizen of the world still seeks health, still guards his family, still prefers what nature prefers. My reading is that this one sentence holds the whole structure of the session. Appropriate action is the choice of preferred indifferents under uncertainty, made by someone who knows that none of them is his final good.",
+          "cites": [
+            "39150d42-5a7b-467e-8f99-0a590c5710f3",
+            "9e3c02cd-a003-4e92-87e9-6e9d554d15ee"
+          ]
+        },
+        {
+          "text": "Then the names become particular. \"After this remember that you are a son. What does this character promise? To consider that everything which is the son's belongs to the father, to obey him in all things, never to blame him to another.\" For a brother, \"it is due to make concessions; to be easily persuaded, to speak good of your brother.\" Epictetus is blunt about the stakes. If you give up a lettuce or a seat at dinner to your brother, you gain \"goodness of disposition,\" and that is the better bargain.",
+          "cites": [
+            "9e3c02cd-a003-4e92-87e9-6e9d554d15ee"
+          ]
+        },
+        {
+          "text": "The method extends to every station. \"If you are a senator of any state, remember that you are a senator; if a youth, that you are a youth; if an old man, that you are an old man. For each of such names, if it comes to be examined, marks out the proper duties.\" And failure is described as forgetting: \"But if you go and blame your brother, I say to you: You have forgotten who you are and what is your name.\" On this view, vice is a kind of self-forgetting. A man who betrays his brother has not merely broken a rule. He has stopped being, in that act, what his name says he is.",
+          "cites": [
+            "9e3c02cd-a003-4e92-87e9-6e9d554d15ee"
+          ]
+        },
+        {
+          "text": "The chapter ends by asking what is lost when a role is betrayed. Most people count only money. Epictetus asks what we would say if we lost \"the art of grammar or music,\" and then presses: if you lose modesty, moderation and gentleness, \"do you think the loss nothing?\" A man who becomes \"a mischievous wild beast, treacherous, and biting\" has lost the best thing he had. \"No man is bad without suffering some loss and damage.\" The things we are said to have by nature are listed at the end: \"fidelity? natural affection, a natural disposition to help others, a natural disposition to forbearance.\"",
+          "cites": [
+            "e39bce8b-f0fb-40a7-a22b-4f0119b8b1a6",
+            "7a0c9add-468e-47d2-9dd7-dfb4a0beb6ae"
+          ]
+        },
+        {
+          "text": "The Enchiridion compresses all this into a rule. \"Duties are universally measured by relations.\" Its hardest example is the bad father. \"But he is a bad father. Is your natural tie, then, to a good father? No, but to a father.\" The same holds for an unjust brother: \"preserve your own just relation towards him. Consider not what he does, but what you are to do.\" The duty does not lapse because the other person fails. My own reading is that this is where Stoic role ethics is most demanding and most open to objection, because it seems to ask a child to keep \"submitting\" to a father who may be abusive. The seminar should test whether Epictetus's reason, \"another cannot hurt you, unless you please,\" answers that worry or avoids it.",
+          "cites": [
+            "4c008d6a-db9c-4e0a-b2ac-75a17d5a41a1"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "The Actor and the Part",
+      "paragraphs": [
+        {
+          "text": "The most famous image of Stoic role ethics comes in the seventeenth chapter of the Enchiridion. \"Remember that you are an actor in a drama of such sort as the author chooses,\" Epictetus writes, and the play may be short or long as the author decides. The parts include \"a poor man,\" \"a cripple, or a ruler, or a private citizen.\" The chapter closes with the rule: \"For this is your business, to act well the given part; but to choose it, belongs to another.\"",
+          "cites": [
+            "43d449de-2c81-4cd8-93b8-317afbd5c9b2"
+          ]
+        },
+        {
+          "text": "Two features of the image matter. The first is that the actor does not write the play. Wealth, health, office and the length of one's life are given, which connects the image to the discipline of desire in the last session. The second is that acting well is a skill and is entirely the actor's own. A great actor can play a beggar as well as a king. What the audience judges is not the part but the performance.",
+          "cites": [
+            "43d449de-2c81-4cd8-93b8-317afbd5c9b2"
+          ]
+        },
+        {
+          "text": "The image can be misread as a counsel of passivity, as if one should accept whatever station one has and never try to change it. The twenty-fourth chapter shows that this is not Epictetus's meaning. A student worries that if he does not pursue power, his friends \"will be unassisted\" and his country will lack the public works he might have paid for. Epictetus does not tell him to stop helping. He tells him to help in the way that keeps his character whole: \"If I can get them with the preservation of my own honor and fidelity and self-respect, show me the way, and I will get them.\"",
+          "cites": [
+            "c9e9fc80-c64f-48fd-be48-16618cf8808e"
+          ]
+        },
+        {
+          "text": "The limit is the condition of the help. \"But if you require me to lose my own proper good, that you may gain what is no good, consider how unreasonable and foolish you are. Besides, which would you rather have, a sum of money, or a faithful and honorable friend?\" The same reasoning applies to public life. Asked what place he should hold in the state, the Stoic answers: \"Whatever you can hold with the preservation of your fidelity and honor.\" A corrupt official is no use to his country, since he has \"become faithless and shameless.\"",
+          "cites": [
+            "c9e9fc80-c64f-48fd-be48-16618cf8808e"
+          ]
+        },
+        {
+          "text": "Epictetus also defends the value of doing one's own work, however small. \"Why, neither does a smith provide it with shoes, nor a shoemaker with arms. It is enough if every one fully performs his own proper business.\" I take this to be the Stoic answer to the worry that a private person's virtue does nothing for the world. A city is made of people each doing their own part well, and a person who adds \"another faithful and honorable citizen\" to it has given it something real.",
+          "cites": [
+            "c9e9fc80-c64f-48fd-be48-16618cf8808e"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "From Self-Love to the Human Race",
+      "paragraphs": [
+        {
+          "text": "Why should a person care about his roles at all? The Stoics answered with a theory of development that begins with self-care. \"An animal's first impulse, say the Stoics, is to self-preservation, because nature from the outset endears it to itself.\" Chrysippus put it as a maxim: \"The dearest thing to every animal is its own constitution and its consciousness thereof.\" This attachment is what the Greek term oikeiōsis names, the process by which a creature comes to treat something as its own.",
+          "cites": [
+            "cb38aee8-3775-4638-96e0-1881d8d23f42"
+          ]
+        },
+        {
+          "text": "In rational beings the process changes character. \"But when reason by way of a more perfect leadership has been bestowed on the beings we call rational, for them life according to reason rightly becomes the natural life. For reason supervenes to shape impulse scientifically.\" A child begins by caring for its body. A grown person, reasoning well, comes to see that what is most truly his own is his rational nature, and that other people share it.",
+          "cites": [
+            "cb38aee8-3775-4638-96e0-1881d8d23f42"
+          ]
+        },
+        {
+          "text": "Cicero's Cato traces the outward path. It starts with parents' love for children: \"we are impelled by nature herself to love those whose existence we have caused.\" From there, \"it arises that there is such a recommendation by nature of one man to another, that one man ought never to appear unfriendly to another, for the simple reason that he is a man.\" So \"we are by nature adapted for companionship, for taking counsel together, for forming states.\" And at the widest reach, the world is \"as it were, a common city and state of men and gods.\"",
+          "cites": [
+            "3d0cf524-709c-4c8f-92fa-2d93b6ab032c"
+          ]
+        },
+        {
+          "text": "The conclusion Cato draws is strong: \"From which that appears to follow by nature, that we should prefer the general advantage to our own.\" It is worth being precise about what this does and does not claim. It does not erase special relationships; the whole argument starts from the bond between parent and child. It claims that those bonds, followed honestly, lead outward rather than inward. A modern image for this is a set of circles around the self, though that image comes from a later Stoic, Hierocles, whose text is not in our corpus.",
+          "cites": [
+            "3d0cf524-709c-4c8f-92fa-2d93b6ab032c"
+          ]
+        },
+        {
+          "text": "Marcus Aurelius turns the theory into a morning exercise. \"Begin the morning by saying to thyself, I shall meet with the busybody, the ungrateful, arrogant, deceitful, envious, unsocial.\" He does not deny that such people exist. He reminds himself that the wrongdoer is \"akin to me,\" and so \"nor can I be angry with my kinsman, nor hate him. For we are made for co-operation, like feet, like hands, like eyelids, like the rows of the upper and lower teeth.\" It is the same image of limbs that Epictetus used for the citizen of the world.",
+          "cites": [
+            "4b544a66-2eae-4c9d-b164-9b7c1cab7faa",
+            "39150d42-5a7b-467e-8f99-0a590c5710f3"
+          ]
+        },
+        {
+          "text": "Two more passages complete the picture. The first concerns motive. The best kind of person \"is like a vine which has produced grapes, and seeks for nothing more after it has once produced its proper fruit.\" He \"does not call out for others to come and see, but he goes on to another act.\" The second concerns sincerity. \"The men among whom thou hast received thy portion, love them, but do it truly.\" Marcus's own question to himself on a cold morning sums up the session: \"are the acts which concern society more vile in thy eyes and less worthy of thy labor?\" On Stoic theory, they are the work a human being exists to do.",
+          "cites": [
+            "abcdade9-0ada-49ff-b683-7143290e6595",
+            "f14c71f0-523c-48c6-9153-652dd9452de1",
+            "5ad3e2b0-c5b7-4dc7-96a9-31a5e36a460f"
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "e2eb8abd-f2b0-4e36-89a7-2d99b3823d36",
+      "author": "Diogenes Laërtius",
+      "work": "Lives of Eminent Philosophers, Book VII",
+      "locator": "7.105–7.108",
+      "translator": "R.D. Hicks",
+      "text_type": "primary"
+    },
+    {
+      "id": "9e3c02cd-a003-4e92-87e9-6e9d554d15ee",
+      "author": "Epictetus",
+      "work": "Discourses",
+      "locator": "2.10",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "39150d42-5a7b-467e-8f99-0a590c5710f3",
+      "author": "Epictetus",
+      "work": "Discourses",
+      "locator": "2.9–2.10",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "0dbb3269-0b26-4319-80a1-2e05a879aaef",
+      "author": "Cicero",
+      "work": "De Finibus",
+      "locator": "Book III",
+      "translator": "C.D. Yonge",
+      "text_type": "primary"
+    },
+    {
+      "id": "cb38aee8-3775-4638-96e0-1881d8d23f42",
+      "author": "Diogenes Laërtius",
+      "work": "Lives of Eminent Philosophers, Book VII",
+      "locator": "7.84–7.87",
+      "translator": "R.D. Hicks",
+      "text_type": "primary"
+    },
+    {
+      "id": "3d0cf524-709c-4c8f-92fa-2d93b6ab032c",
+      "author": "Cicero",
+      "work": "De Finibus",
+      "locator": "Book III, ch. XIX",
+      "translator": "C.D. Yonge",
+      "text_type": "primary"
+    },
+    {
+      "id": "4c008d6a-db9c-4e0a-b2ac-75a17d5a41a1",
+      "author": "Epictetus",
+      "work": "Enchiridion",
+      "locator": "30",
+      "translator": "Thomas Wentworth Higginson",
+      "text_type": "primary"
+    },
+    {
+      "id": "9efd52c6-a4d0-405e-b36e-87d511212c4a",
+      "author": "Diogenes Laërtius",
+      "work": "Lives of Eminent Philosophers, Book VII",
+      "locator": "7.108–7.110",
+      "translator": "R.D. Hicks",
+      "text_type": "primary"
+    },
+    {
+      "id": "898e881d-2bba-424f-8612-123feb2b4b0d",
+      "author": "Eduard Zeller",
+      "work": "The Stoics, Epicureans and Sceptics",
+      "locator": null,
+      "translator": "Oswald J. Reichel",
+      "text_type": "scholarship"
+    },
+    {
+      "id": "e39bce8b-f0fb-40a7-a22b-4f0119b8b1a6",
+      "author": "Epictetus",
+      "work": "Discourses",
+      "locator": "2.10",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "7a0c9add-468e-47d2-9dd7-dfb4a0beb6ae",
+      "author": "Epictetus",
+      "work": "Discourses",
+      "locator": "2.10–2.11",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "43d449de-2c81-4cd8-93b8-317afbd5c9b2",
+      "author": "Epictetus",
+      "work": "Enchiridion",
+      "locator": "17",
+      "translator": "Thomas Wentworth Higginson",
+      "text_type": "primary"
+    },
+    {
+      "id": "c9e9fc80-c64f-48fd-be48-16618cf8808e",
+      "author": "Epictetus",
+      "work": "Enchiridion",
+      "locator": "24",
+      "translator": "Thomas Wentworth Higginson",
+      "text_type": "primary"
+    },
+    {
+      "id": "4b544a66-2eae-4c9d-b164-9b7c1cab7faa",
+      "author": "Marcus Aurelius",
+      "work": "Meditations",
+      "locator": "2.1",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "abcdade9-0ada-49ff-b683-7143290e6595",
+      "author": "Marcus Aurelius",
+      "work": "Meditations",
+      "locator": "5.6",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "f14c71f0-523c-48c6-9153-652dd9452de1",
+      "author": "Marcus Aurelius",
+      "work": "Meditations",
+      "locator": "6.39",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "5ad3e2b0-c5b7-4dc7-96a9-31a5e36a460f",
+      "author": "Marcus Aurelius",
+      "work": "Meditations",
+      "locator": "5.1",
+      "translator": "George Long",
+      "text_type": "primary"
+    }
+  ],
+  "passages": {
+    "e2eb8abd-f2b0-4e36-89a7-2d99b3823d36": "Things are preferred for their own sake because they accord with nature; not for their own sake, but for the sake of something else, because they secure not a few utilities. And similarly with the class of things rejected under the contrary heads. Furthermore, the term Duty is applied to that for which, when done, a reasonable defence can be adduced, e.g. harmony in the tenor of life’s process, which indeed pervades the growth of plants and animals. For even in plants and animals, they hold, you may discern fitness of behaviour. SECTION 108. . Zeno was the first to use this term καθῆκον of conduct.",
+    "9e3c02cd-a003-4e92-87e9-6e9d554d15ee": "But now because we do not know the future, it is our duty to stick to the things which are in their nature more suitable for our choice, for we were made among other things for this. After this remember that you are a son. What does this character promise? To consider that everything which is the son’s belongs to the father, to obey him in all things, never to blame him to another, nor to say or do anything which does him injury, to yield to him in all things and give way, cooperating with him as far as you can. After this know that you are a brother also, and that to this character it is due to make concessions; to be easily persuaded, to speak good of your brother, never to claim in opposition to him any of the things which are independent of the will, but readily to give them up, that you may have the larger share in what is dependent on the will. For see what a thing it is, in place of a lettuce, if it should so happen, or a seat, to gain for yourself goodness of disposition. Next to this, if you are a senator of any state, remember that you are a senator; if a youth, that you are a youth; if an old man, that you are an old man. For each of such names, if it comes to be examined, marks out the proper duties. But if you go and blame your brother, I say to you: You have forgotten who you are and what is your name.",
+    "39150d42-5a7b-467e-8f99-0a590c5710f3": "X How We May Discover the Duties of Life from Names Consider who you are. In the first place, you are a man282 and this is one who has nothing superior to the faculty of the will, but all other things subjected to it; and the faculty itself he possesses unenslaved and free from subjection. Consider then from what things you have been separated by reason. You have been separated from wild beasts: you have been separated from domestic animals (προβάτων). Further, you are a citizen of the world,283 and a part of it, not one of the subservient (serving), but one of the principal (ruling) parts, for you are capable of comprehending the divine administration and of considering the connection of things. What then does the character of a citizen promise (profess)? To hold nothing as profitable to himself; to deliberate about nothing as if he were detached from the community, but to act as the hand or foot would do, if they had reason and understood the constitution of nature, for they would never put themselves in motion nor desire anything otherwise than with reference to the whole. Therefore the philosophers say well, that if the good man had foreknowledge of what would happen, he would cooperate towards his own sickness and death and mutilation,",
+    "0dbb3269-0b26-4319-80a1-2e05a879aaef": "something which we pronounce to have been rightly done (for that is duty when accomplished), there must also be something which is rightly begun: as, if to restore what has been justly deposited belongs to the class of right actions, then it must be classed among the duties to restore a deposit; and the addition of the word “justly” makes the duty to be rightly performed: but the mere fact of restoring is classed as a duty. And since it is not doubtful, that in those things which we call intermediate or neutral, some ought to be chosen and others rejected, whatever is done or said in this manner comes under the head of ordinary duty. And from this it is understood, since all men naturally love themselves, that a fool is as sure as a wise man to choose what is in accordance with nature, and to reject what is contrary to it; and so there is one duty in common both to wise men and to fools; from which it follows that duty is conversant about those things which we call neutral.",
+    "cb38aee8-3775-4638-96e0-1881d8d23f42": "An animal’s first impulse, say the Stoics, is to self-preservation, because nature from the outset endears it to itself, as Chrysippus affirms in the first book of his work On Ends : his words are, “The dearest thing to every animal is its own constitution and its consciousness thereof”; for it was not likely that nature should estrange the living thing from itself or that she should leave the creature she has made without either estrangement from or affection for its own constitution. We are forced then to conclude that nature in constituting the animal made it near and dear to itself; for so it comes to repel all that is injurious and give free access to all that is serviceable or akin to it. But when reason by way of a more perfect leadership has been bestowed on the beings we call rational, for them life according to reason rightly becomes the natural life. For reason supervenes to shape impulse scientifically.",
+    "3d0cf524-709c-4c8f-92fa-2d93b6ab032c": "Wherefore, as it is evident that we are by nature averse to pain; so also it is clear that we are impelled by nature herself to love those whose existence we have caused. And from this it arises that there is such a recommendation by nature of one man to another, that one man ought never to appear unfriendly to another, for the simple reason that he is a man. Much more is this the case with reference to the union of men. And therefore we are by nature adapted for companionship, for taking counsel together, for forming states. But they think that this world is regulated by the wisdom of the gods, and that it is, as it were, a common city and state of men and gods, and that every individual of us is a part of the world. From which that appears to follow by nature, that we should prefer the general advantage to our own.",
+    "4c008d6a-db9c-4e0a-b2ac-75a17d5a41a1": "Duties are universally measured by relations. Is a certain man your father? In this are implied, taking care of him; submitting to him in all things; patiently receiving his reproaches, his correction. But he is a bad father. Is your natural tie, then, to a good father? No, but to a father. Is a brother unjust? Well, preserve your own just relation towards him. Consider not what he does, but what you are to do, to keep your own will in a state conformable to nature. For another cannot hurt you, unless you please. You will then be hurt when you consent to be hurt. In this manner, therefore, if you accustom yourself to contemplate the relations of neighbor, citizen, commander, you can deduce from each the corresponding duties.",
+    "9efd52c6-a4d0-405e-b36e-87d511212c4a": "And it is an action in itself adapted to nature’s arrangements. For of the acts done at the prompting of impulse some, they observe, are fit and meet, others the reverse, while there is a third class which is neither the one nor the other. Befitting acts are all those which reason prevails with us to do; and this is the case with honouring one’s parents, brothers and country, and intercourse with friends. Unbefitting, or contrary to duty, are all acts that reason deprecates, e.g. to neglect one’s parents, to be indifferent to one’s brothers, not to agree with friends, to disregard the interests of one’s country, and so forth. SECTION 109. . Acts which fall under neither of the foregoing classes are those which reason neither urges us to do nor forbids, such as picking up a twig, holding a style or a scraper, and the like. Again, some duties are incumbent unconditionally, others in certain circumstances. Unconditional duties are the following: to take proper care of health and one’s organs of sense, and things of that sort. Duties imposed by circumstances are such as maiming oneself and sacrifice of property. To live in accordance with virtue is always a duty, whereas dialectic by question and answer or walking-exercise and the like are not at all times incumbent. SECTION 110. . And in things intermediate also there are duties; as that boys should obey the attendants who have charge of them.",
+    "898e881d-2bba-424f-8612-123feb2b4b0d": "always such and those which are only such under peculiar circumstances—the former being called perfect, the latter intermediate duties; [729] and it is stated, as a peculiarity of the latter, that, owing to circumstances, a course of conduct may become a duty which would not have been a duty without those peculiar circumstances. [730] In the wider sense of the term, every action is proper or in accordance with duty which consists in the choice of a thing to be preferred (προηγμένον) and in avoiding a thing to be eschewed. On the other hand, a perfect duty is only fulfilled by virtuous action. A virtuous life and a wish to do good constitute the only perfect duty. [731]",
+    "e39bce8b-f0fb-40a7-a22b-4f0119b8b1a6": "And if instead of a man, who is a tame animal and social, you are become a mischievous wild beast, treacherous, and biting, have you lost nothing? But, (I suppose) you must lose a bit of money that you may suffer damage? And does the loss of nothing else do a man damage? If you had lost the art of grammar or music, would you think the loss of it a damage? and if you shall lose modesty, moderation (καταστολήν), and gentleness, do you think the loss nothing? No man is bad without suffering some loss and damage.",
+    "7a0c9add-468e-47d2-9dd7-dfb4a0beb6ae": "Have we not naturally fidelity? natural affection, a natural disposition to help others, a natural disposition to forbearance? The man then who allows himself to be damaged in these matters, can he be free from harm and uninjured?287 “What then? shall I not hurt him, who has hurt me?”288 In the first place consider what hurt (βλάβη) is, and remember what you have heard from the philosophers.",
+    "43d449de-2c81-4cd8-93b8-317afbd5c9b2": "Remember that you are an actor in a drama of such sort as the author chooses,—if short, then in a short one; if long, then in a long one. If it be his pleasure that you should enact a poor man, see that you act it well; or a cripple, or a ruler, or a private citizen. For this is your business, to act well the given part; but to choose it, belongs to another.",
+    "c9e9fc80-c64f-48fd-be48-16618cf8808e": "Let not such considerations as these distress you: “I shall live in discredit, and be nobody anywhere”. “But my friends will be unassisted.” What do you mean by unassisted? They will not have money from you; nor will you make them Roman citizens. If I can get them with the preservation of my own honor and fidelity and self-respect, show me the way, and I will get them; but if you require me to lose my own proper good, that you may gain what is no good, consider how unreasonable and foolish you are. Besides, which would you rather have, a sum of money, or a faithful and honorable friend? Why, neither does a smith provide it with shoes, nor a shoemaker with arms. It is enough if every one fully performs his own proper business. “What place, then,” say you, “shall I hold in the state?” Whatever you can hold with the preservation of your fidelity and honor. But if, by desiring to be useful to that, you lose these, how can you serve your country, when you have become faithless and shameless?",
+    "4b544a66-2eae-4c9d-b164-9b7c1cab7faa": "Begin the morning by saying to thyself, I shall meet with the busybody, the ungrateful, arrogant, deceitful, envious, unsocial. All these things happen to them by reason of their ignorance of what is good and evil. But I who have seen the nature of the good that it is beautiful, and of the bad that it is ugly, and the nature of him who does wrong, that it is akin to me; I can neither be injured by any of them, for no one can fix on me what is ugly, nor can I be angry with my kinsman, nor hate him. For we are made for co-operation, like feet, like hands, like eyelids, like the rows of the upper and lower teeth. To act against one another, then, is contrary to nature; and it is acting against one another to be vexed and to turn away.",
+    "abcdade9-0ada-49ff-b683-7143290e6595": "A third in a manner does not even know what he has done, but he is like a vine which has produced grapes, and seeks for nothing more after it has once produced its proper fruit. As a horse when he has run, a dog when he has tackled the game, a bee when it has made the honey, so a man when he has done a good act does not call out for others to come and see, but he goes on to another act, as a vine goes on to produce again the grapes in season.",
+    "f14c71f0-523c-48c6-9153-652dd9452de1": "Adapt thyself to the things with which thy lot has been cast: and the men among whom thou hast received thy portion, love them, but do it truly [sincerely].",
+    "5ad3e2b0-c5b7-4dc7-96a9-31a5e36a460f": "In the morning when thou risest unwillingly, let this thought be present,--I am rising to the work of a human being. Why then am I dissatisfied if I am going to do the things for which I exist and for which I was brought into the world? But are the acts which concern society more vile in thy eyes and less worthy of thy labor?"
+  }
+}
