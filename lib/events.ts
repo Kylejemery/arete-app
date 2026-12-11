@@ -54,7 +54,15 @@ export type ProductEvent =
   | 'checkout_cancelled'
   | 'trial_started'
   | 'subscription_activated'
-  | 'subscription_cancelled';
+  | 'subscription_cancelled'
+  // App Store purchases (lib/appleIap.ios.ts): the server's answer to a
+  // purchase, and Restore Purchases. The server also writes trial_started /
+  // subscription_activated with platform 'apple'.
+  | 'apple_purchase_started'
+  | 'apple_purchase_verified'
+  | 'apple_purchase_unverified'
+  | 'apple_purchase_cancelled'
+  | 'apple_restore';
 
 export type EventProps = Record<string, string | number | boolean | null | undefined>;
 

@@ -78,8 +78,9 @@ function installGlobalListeners() {
 }
 
 // Entitlement is read-only on the client. It is written server-side only —
-// by the Stripe webhook today, and by the RevenueCat webhook once mobile
-// purchases land. The old version wrote the tier it had just read back to
+// by the Stripe webhook, and by /api/apple/verify and the App Store
+// notifications route for App Store purchases (lib/appleIap.ios.ts). The
+// old version wrote the tier it had just read back to
 // Supabase, which was both a wasted round-trip and a self-grant path.
 export function useSubscription(): SubscriptionState {
   const [tier, setTier] = useState<Tier>(currentTier);

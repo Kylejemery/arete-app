@@ -18,9 +18,13 @@ export async function middleware(request: NextRequest) {
   // a 307 to /login here hands the app an HTML page instead of JSON.
   // /api/auth/handoff is the mobile app trading its Bearer JWT for a one-time
   // web sign-in link, and /auth/handoff is where that link creates the cookie
-  // session — by definition neither has a session yet.
+  // session — by definition neither has a session yet. Apple posts App Store
+  // Server Notifications server-to-server (its signed payload is the
+  // authentication), and the app verifies purchases with its Bearer JWT.
   if (
     pathname === '/api/stripe-webhook' ||
+    pathname === '/api/apple/notifications' ||
+    pathname === '/api/apple/verify' ||
     pathname === '/api/delete-account' ||
     pathname === '/api/auth/handoff' ||
     pathname === '/auth/handoff'
