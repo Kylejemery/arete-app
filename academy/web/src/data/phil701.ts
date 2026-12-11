@@ -1307,7 +1307,7 @@ const PHIL_701_SESSIONS_SOURCE: Phil701Session[] = [
         "content": [
           "The Stoic Sage ({{sophos|sophos}}, or spoudaios — the serious person) is a person of complete and unshakeable virtue. The Sage possesses all four virtues perfectly and simultaneously — wisdom (phronēsis), justice (dikaiosynē), courage (andreia), and temperance (sōphrosynē). The Stoics held that the virtues are unified — you cannot have any one virtue without having all of them, because each implies the others. A person of genuine courage must also have wisdom (to know what is worth being courageous about), justice (to exercise courage in the right relationships), and temperance (to hold courage in proportion).",
           "The Sage's practical characteristics: the Sage never gives false assent; has only eupatheiai (no passions); performs only katorthōmata (perfect actions); is always happy; is always free; is king, priest, prophet, and poet even in chains. The Sage is described using these paradoxical extremes deliberately — the Stoics were making a philosophical point about the sufficiency of virtue, not reporting an empirical observation.",
-          "The Sage is almost impossibly rare — born 'like the phoenix, once every five hundred years' in Seneca's description (Ep. 42.1), possibly never having existed in pure form. Chrysippus himself may have been a prokopton. Marcus Aurelius certainly presents himself as one. The Sage is a regulative ideal — a direction of travel, not a destination most will reach."
+          "The Sage is almost impossibly rare — springing into existence 'like the phoenix, only once in five hundred years' in Seneca's description (Ep. 42.1, tr. Gummere), possibly never having existed in pure form. Seneca writes as one still on the way ('We hasten towards virtue while hampered by vices,' Ep. 75.16), and Marcus addresses his notebook to himself as a learner. The Sage is a regulative ideal — a direction of travel, not a destination most will reach."
         ]
       },
       {
@@ -1352,7 +1352,7 @@ const PHIL_701_SESSIONS_SOURCE: Phil701Session[] = [
         "tables": [
           [
             [
-              "Marcus Aurelius, Meditations 6.7: 'Do not allow the future to get in front of you; greet it when it arrives. For present things — meet them with the consideration: is this consistent with the character of a rational, just, and provident person?'"
+              "Marcus Aurelius, Meditations 7.8 (tr. George Long): 'Let not future things disturb thee, for thou wilt come to them, if it shall be necessary, having with thee the same reason which now thou usest for present things.'"
             ]
           ]
         ]
@@ -1361,36 +1361,41 @@ const PHIL_701_SESSIONS_SOURCE: Phil701Session[] = [
     "exercises": [
       {
         "title": "Exercise 9.1 — The Paradox of Moral Progress",
-        "body": "The Stoics say virtue is all-or-nothing (no degrees) but moral progress is real. Explain how these two claims are consistent. Use the drowning analogy in your answer.",
-        "answer": "The two claims operate at different levels. The logical claim (virtue is all-or-nothing) concerns the threshold at which the soul's disposition constitutes genuine virtue — a stable, unshakeable, reliably exercised condition. Like the surface of water in the drowning analogy: you are either above it (alive) or below it (drowning), regardless of how close you are. There are no degrees of being drowned or not drowned. The practical claim (progress is real) concerns movement toward that threshold. The person 99% of the way to the surface is not less drowned — but she is much closer to survival. The prokopton's progress is measured not by degrees of virtue possessed but by proximity to the threshold, rate of movement, and reliability of virtue-consistent behavior. Progress is real and matters enormously even though it doesn't change the binary moral status. The drowning analogy is ultimately imperfect because the Stoics are primarily interested in the practical question (how do you make progress?) not the logical one (who counts as virtuous?)."
+        "body": "The Stoics say virtue is all-or-nothing (no degrees) but moral progress is real. Explain how these two claims are consistent. Use the drowning analogy in your answer. Plutarch reports it (Against the Stoics on Common Conceptions 9–10): one 'who is not above a cubit under the superficies of the sea is no less drowned than he who is five hundred fathom deep.'",
+        "answer": "The two claims operate at different levels. The logical claim (virtue is all-or-nothing) concerns the threshold at which the soul's disposition constitutes genuine virtue — a stable, unshakeable, reliably exercised condition. Like the surface of water in the drowning analogy: you are either above it (alive) or below it (drowning), regardless of how close you are. There are no degrees of being drowned or not drowned. The practical claim (progress is real) concerns movement toward that threshold. The person 99% of the way to the surface is not less drowned — but she is much closer to survival. The prokopton's progress is measured not by degrees of virtue possessed but by proximity to the threshold, rate of movement, and reliability of virtue-consistent behavior. Progress is real and matters enormously even though it doesn't change the binary moral status. Seneca states the same two-level answer in Letter 75.8: 'For though he who makes progress is still numbered with the fools, yet he is separated from them by a long interval.' Plutarch, a hostile witness, objects that people on the way to virtue are really like 'those which swim, and that near the harbor.' The drowning analogy is ultimately imperfect because the Stoics are primarily interested in the practical question (how do you make progress?) not the logical one (who counts as virtuous?)."
       },
       {
         "title": "Exercise 9.2 — Spiritual Exercise Design",
         "body": "Design a daily practice schedule for a prokopton, incorporating at least three Stoic spiritual exercises. Specify the exercise, its timing, its duration, and what it targets.",
-        "answer": "Model schedule: (1) Morning — 5 minutes premeditatio malorum: vividly imagine three things that could go wrong today and mentally rehearse the Stoic response. Target: detachment from outcomes, discipline of desire. (2) Throughout the day — prosochē: pause before responding to strong impressions; run the three-step test. Target: discipline of assent. (3) Evening — 10 minutes review (following Seneca's evening examination in De Ira): What did I do well today? Where did I fail? What would I do differently? Not for self-flagellation but for learning. Target: integration of disciplines, identification of patterns. Additional: memorize one maxim per week and recall it in relevant situations. Target: readiness of Stoic tools under pressure."
+        "answer": "Model schedule: (1) Morning — 5 minutes rehearsing hardship in advance (Enchiridion 21: 'Let death and exile, and all other things which appear terrible, be daily before your eyes'): imagine three things that could go wrong today and rehearse the Stoic response. Target: detachment from outcomes, discipline of desire. Keep it short; Marcus warns 'Let not future things disturb thee' (Meditations 7.8), so the rehearsal prepares judgment rather than feeding worry. (2) Throughout the day — prosochē: pause before responding to strong impressions; run the three-step test. Target: discipline of assent. (3) Evening — 10 minutes review, using the questions Seneca took from the philosopher Sextius (On Anger 3.36): 'What bad habit of yours have you cured to-day? what vice have you checked? in what respect are you better?' Seneca says the review should end in calm sleep, so it is for learning, not self-flagellation. Target: integration of disciplines, identification of patterns. Additional: memorize one maxim per week and recall it in relevant situations. Target: readiness of Stoic tools under pressure."
       },
       {
         "title": "Exercise 9.3 — What Progress Looks Like",
-        "body": "Seneca writes: 'I know that what I have learned today will be better tomorrow, and better still the day after.' What markers of Stoic progress would you expect to see in a genuine prokopton over time?",
-        "answer": "Markers of genuine progress: (1) Response latency to impressions increases — there is more of a pause between impression and assent, even when the impression is strong. (2) The range of things that count as 'catastrophic' narrows — fewer indifferents are treated as genuine evils. (3) Recovery time after setbacks decreases — the prokopton still experiences the propatheia but returns to equanimity faster. (4) Role obligations are met more reliably and with less resentment. (5) Emotional range shifts from the four passions toward the eupatheiai — more joy, more caution, more directed wish; less disordered desire, less fear, less distress. (6) Consistency between stated values and actual behavior increases. (7) The evening review produces fewer self-reproaches — not because standards have lowered but because the practice is integrating."
+        "body": "Seneca writes (Letter 6.1–6.3, tr. Gummere): 'I feel, my dear Lucilius, that I am being not only reformed, but transformed,' and 'You cannot conceive what distinct progress I notice that each day brings to me.' He offers as evidence that his spirit 'can see its own faults.' What markers of Stoic progress would you expect to see in a genuine prokopton over time?",
+        "answer": "Markers of genuine progress: (1) Response latency to impressions increases — there is more of a pause between impression and assent, even when the impression is strong. (2) The range of things that count as 'catastrophic' narrows — fewer indifferents are treated as genuine evils. (3) Recovery time after setbacks decreases — the prokopton still experiences the propatheia but returns to equanimity faster. (4) Role obligations are met more reliably and with less resentment. (5) Emotional range shifts from the four passions toward the eupatheiai — more joy, more caution, more directed wish; less disordered desire, less fear, less distress. (6) Consistency between stated values and actual behavior increases. (7) The evening review produces fewer self-reproaches — not because standards have lowered but because the practice is integrating. (8) Epictetus's own list of marks (Enchiridion 48): 'he censures no one, praises no one, blames no one, accuses no one,' and 'he goes about with the caution of a convalescent.' Seneca's evidence points the same way: the beginner first gains the ability to see his own faults."
       },
       {
         "title": "Exercise 9.4 — Negative Visualization",
         "body": "Practice the premeditatio malorum (negative visualization) for one thing you value. Describe: (a) What you visualized; (b) What the Stoic purpose of the exercise is; (c) What you noticed during or after it.",
-        "answer": "Personal response. Strong answers engage honestly with both the discomfort of the exercise (which is real) and its purpose: not masochism but detachment from outcomes and cultivation of gratitude for what is present. The Stoic purpose: by vividly imagining loss, you interrupt the automatic assumption that what you have will remain. This prevents the complacency that takes things for granted and the catastrophizing that treats potential loss as unbearable. Post-exercise, most people find gratitude for the present moment easier to access."
+        "answer": "Personal response. Strong answers engage honestly with both the discomfort of the exercise (which is real) and its purpose: not masochism but detachment from outcomes and cultivation of gratitude for what is present. The Stoic purpose: by vividly imagining loss, you interrupt the automatic assumption that what you have will remain. This prevents the complacency that takes things for granted and the catastrophizing that treats potential loss as unbearable. Post-exercise, most people find gratitude for the present moment easier to access. Sources: Enchiridion 21 ('Let death and exile, and all other things which appear terrible, be daily before your eyes') and Seneca, Letter 91.3–91.4 ('it is the unexpected that puts the heaviest load upon us'). The Latin label premeditatio malorum is a later name; these passages do not use it."
+      },
+      {
+        "title": "Exercise 9.5 — Drowned at a Cubit",
+        "body": "Plutarch reports the Stoic claim that one 'who is not above a cubit under the superficies of the sea is no less drowned than he who is five hundred fathom deep,' and replies that people on the way to virtue are like 'those which swim, and that near the harbor' (Against the Stoics on Common Conceptions 9–10). Seneca, Letter 75.8–75.15, divides those making progress into three classes. Who has the better of the argument? Does Seneca's map answer Plutarch, or only describe the water?",
+        "answer": "Strong answers see that Plutarch's objection is aimed at the Stoics' status claim and that Seneca keeps that claim: 'though he who makes progress is still numbered with the fools, yet he is separated from them by a long interval' (75.8). Seneca concedes Plutarch's practical point, that distances are real and matter, while denying that any distance short of wisdom is virtue. His three classes (those near wisdom who 'cannot slip back,' those free of the great ills but able to slip back, and those who 'have escaped avarice, for example, but still feel anger') describe the swimming Plutarch says the Stoics ignore. Plutarch can still press that the Stoics' praise of some people over others assumes degrees of goodness their theory denies. A good answer takes a side and says what the drowning claim protects: the idea that virtue is knowledge and that knowledge is present or absent."
       }
     ],
     "quiz": [
       {
         "question": "1. What is the Stoic Sage?",
-        "answer": "A person of perfect, complete, and unshakeable virtue — possessing all four virtues fully and simultaneously"
+        "answer": "A person of perfect, complete, and unshakeable virtue — possessing all four virtues fully and simultaneously. Diogenes Laërtius 7.121–7.123 lists the traits: the wise man never assents to anything false, alone is free, is a king, and is infallible."
       },
       {
         "type": "mc",
         "question": "2. How often does a Sage appear?",
-        "options": ["In every generation of the school", "Extremely rarely — 'like the phoenix, once every five hundred years' — possibly never in pure form", "Whenever the disciplines are practiced for ten years", "The Stoics held that many Sages lived among them"],
+        "options": ["In every generation of the school", "Extremely rarely — 'like the phoenix, only once in five hundred years' — possibly never in pure form", "Whenever the disciplines are practiced for ten years", "The Stoics held that many Sages lived among them"],
         "correct": 1,
-        "explanation": "The Sage is the direction of progress, not an attainable rank — born, Seneca says, like the phoenix once every five hundred years (Ep. 42.1), perhaps never. Everyone else is a prokoptōn."
+        "explanation": "The Sage is the direction of progress, not an attainable rank — springing into existence, Seneca says, 'like the phoenix, only once in five hundred years' (Ep. 42.1, tr. Gummere), perhaps never. Everyone else is a prokoptōn."
       },
       {
         "question": "3. What is a prokopton?",
@@ -1398,34 +1403,34 @@ const PHIL_701_SESSIONS_SOURCE: Phil701Session[] = [
       },
       {
         "question": "4. What is the Stoic logical claim about virtue?",
-        "answer": "Virtue is all-or-nothing — you either have it (the Sage) or you lack it (everyone else). No degrees of virtue, like no degrees of being drowned."
+        "answer": "Virtue is all-or-nothing — you either have it (the Sage) or you lack it (everyone else). No degrees of virtue, like no degrees of being drowned. The drowning image is preserved by Plutarch, Against the Stoics on Common Conceptions 9–10."
       },
       {
         "question": "5. How do the Stoics reconcile 'virtue is all-or-nothing' with 'progress is real'?",
-        "answer": "The logical claim concerns possession of virtue (threshold); the practical claim concerns movement toward the threshold. Progress is real movement, even though it doesn't cross the binary threshold until full virtue is achieved."
+        "answer": "The logical claim concerns possession of virtue (threshold); the practical claim concerns movement toward the threshold. Progress is real movement, even though it doesn't cross the binary threshold until full virtue is achieved. Seneca, Letter 75.8: the one making progress 'is still numbered with the fools, yet he is separated from them by a long interval.'"
       },
       {
         "type": "mc",
         "question": "6. What is premeditatio malorum?",
         "options": ["Planning revenge against wrongdoers", "Negative visualization — imagining the loss of what you value to prevent attachment and prepare for adversity", "Morbid dwelling on death for its own sake", "Predicting the future through omens"],
         "correct": 1,
-        "explanation": "The premeditation of adversity rehearses loss in advance — reducing shock, loosening attachment, and sharpening gratitude for what is presently held on loan."
+        "explanation": "The premeditation of adversity rehearses loss in advance — reducing shock, loosening attachment, and sharpening gratitude for what is presently held on loan. Epictetus: 'Let death and exile, and all other things which appear terrible, be daily before your eyes' (Enchiridion 21). The Latin name itself is a later label, not used in these passages."
       },
       {
         "question": "7. What is the evening review?",
-        "answer": "A daily practice of examining the day's assents, desires, and actions against the Stoic standard — not for self-punishment but for learning and course correction"
+        "answer": "A daily practice of examining the day's assents, desires, and actions against the Stoic standard — not for self-punishment but for learning and course correction. Seneca describes it in On Anger 3.36, after the philosopher Sextius, who asked each night: 'What bad habit of yours have you cured to-day? what vice have you checked? in what respect are you better?'"
       },
       {
         "question": "8. What is the 'view from above'?",
-        "answer": "A spiritual exercise of expanding perspective imaginatively — seeing one's circumstances in the context of cosmic scale and time, to reduce their apparent importance"
+        "answer": "A spiritual exercise of expanding perspective imaginatively — seeing one's circumstances in the context of cosmic scale and time, to reduce their apparent importance. Marcus, Meditations 9.30: 'Look down from above on the countless herds of men and their countless solemnities'; 7.48 credits a version to Plato."
       },
       {
         "question": "9. Why does Epictetus insist on practice (meletē) as well as argument (logos)?",
-        "answer": "Argument shows the direction of progress; practice produces character change through repetition. The Stoic who has practiced for years is not the same person — the exercises restructure perception and automatic response."
+        "answer": "Argument shows the direction of progress; practice produces character change through repetition. In Discourses 1.4 he mocks the student praised for reading Chrysippus and asks instead for evidence in desire, aversion and assent: 'Show me your shoulders,' he would say to an athlete, not your training weights. 'Never then look for the matter itself in one place, and progress towards it in another.' (The Greek pairing meletē and logos is the course's summary, not a quotation from 1.4.)"
       },
       {
         "question": "10. What is the virtues unity thesis?",
-        "answer": "You cannot have any one virtue without having all of them — each implies the others. Genuine courage requires wisdom, justice, and temperance to be genuine courage rather than mere recklessness."
+        "answer": "You cannot have any one virtue without having all of them — each implies the others. Genuine courage requires wisdom, justice, and temperance to be genuine courage rather than mere recklessness. Diogenes Laërtius 7.125: 'the virtues involve one another, and that the possessor of one is the possessor of all, inasmuch as they have common principles.'"
       }
     ],
     "practiceAssignment": {
