@@ -49,14 +49,14 @@ function sqlCheck({ submission, seen }) {
   const cited = [...new Set(all.flatMap(p => p.cites))];
   const quoteValues = rows.map((r, i) => `(${i + 1}, '${esc(r.q)}', array[${r.ids.map(id => `'${id}'`).join(',')}]::text[])`).join(',\n  ');
   return `with q(n, qn, ids) as (values\n  ${quoteValues || "(0, '', array[]::text[])"}\n),
-c as (select id::text id, text_type, ${normSql('chunk_text')} t from rag_corpus where id::text = any(array[${cited.map(id => `'${id}'`).join(',')}]))
+c as (select id::text id, text_type, deprecated, ${normSql('chunk_text')} t from rag_corpus where id::text = any(array[${cited.map(id => `'${id}'`).join(',')}]))
 ,
 r as (select 'quote' kind, q.n, left(q.qn, 60) what,
   coalesce(bool_or(strpos(c.t, q.qn) > 0 and c.text_type in ('primary','scholarship')), false) ok,
   string_agg(case when strpos(c.t, q.qn) > 0 then c.text_type end, ',') found_in
 from q left join c on c.id = any(q.ids) where q.n > 0 group by q.n, q.qn
 union all
-select 'cite', null, u.id, c.id is not null and c.text_type not in ('synthesis','concordance','modern_primary','modern_summary','counterposition_summary'), c.text_type
+select 'cite', null, u.id, c.id is not null and not coalesce(c.deprecated, false) and c.text_type not in ('synthesis','concordance','modern_primary','modern_summary','counterposition_summary'), c.text_type
 from unnest(array[${cited.map(id => `'${id}'`).join(',')}]::text[]) u(id) left join c on c.id = u.id
 ),
 x as (select count(*) filter (where kind='quote') quotes, count(*) filter (where kind='cite') cites, count(*) filter (where not ok) failed from r)
