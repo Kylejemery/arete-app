@@ -2091,4 +2091,290 @@ export const PHIL702_DEEPENED: Record<number, DeepenedSession> = {
     "model": "claude",
     "generatedAt": "2026-12-11T01:52:26.463Z"
   },
+  9: {
+    "briefing": "Marcus wrote about other people more than about almost anything else. An emperor spends his days among senators who flatter him, generals who may betray him and petitioners who want what he cannot give, and the Meditations keep coming back to one practical question: how do you act toward people who behave badly without either excusing them or becoming like them? The morning exercise of Meditations 2.1 sets the terms. \"Begin the morning by saying to thyself, I shall meet with the busybody, the ungrateful, arrogant, deceitful, envious, unsocial.\" Marcus does not pretend the day will be pleasant. He diagnoses it instead: \"All these things happen to them by reason of their ignorance of what is good and evil.\"\n\nTwo ideas carry this session. The first is the Socratic principle that nobody does wrong willingly, which Epictetus repeats in Discourses 1.28 as \"every soul is unwillingly deprived of the truth, as Plato says.\" If that is true, the person who wrongs you is closer to a patient than to an enemy, and the fitting response is correction where you can manage it and patience where you cannot. The second is oikeiōsis, the Stoic account of how concern widens from the self to family, city and finally the whole human race. Together they turn anger from a natural reflex into a judgment, a mistaken one, that you can examine before you act on it.\n\nAs you read Book 11, slow down at its long entry on anger, Meditations 11.18, where Marcus sets out nine considerations and then adds a tenth as a gift from Apollo. Then read Book 12, which closes with a list of everything a troubled person has forgotten. Keep three questions in view. Does understanding why someone did wrong weaken your duty to resist the wrong? What did you want from the other person that made your anger possible? And who, concretely, counts as your kin?",
+    "parts": [
+      {
+        "title": "Nobody Does Wrong Willingly",
+        "content": [
+          "The principle has a long pedigree. Socrates argued that no one errs knowingly, and Plato preserved the claim in a form the Stoics repeated almost as a proverb. Epictetus gives it its sharpest statement in Discourses 1.28. Assent, he says, cannot be forced against what appears true: you cannot persuade yourself that it is night while it is plainly day. \"When then any man assents to that which is false, be assured that he did not intend to assent to it as false, for every soul is unwillingly deprived of the truth, as Plato says; but the falsity seemed to him to be true.\" The same holds in action. \"Can then a man think that a thing is useful to him and not choose it? He cannot.\"",
+          "His test case is the hardest one available. Medea kills her own children to punish the husband who abandoned her, and on the stage she says that she knows the evil she is about to do. Epictetus refuses the obvious reading, that she chose evil with open eyes. \"She thought that to indulge her passion and take vengeance on her husband was more profitable than to spare her children. It was so; but she was deceived.\" The error lies in her judgment of what is worth having, and the remedy is to show her the error: \"Show her plainly that she is deceived, and she will not do it.\" Then comes the question that drives this whole session: \"Why then are you angry with the unhappy woman that she has been bewildered about the most important things, and is become a viper instead of a human creature?\"",
+          "Marcus took the principle over directly. In Meditations 7.63 he cites it in nearly the same words: \"Every soul, the philosopher says, is involuntarily deprived of truth; consequently in the same way it is deprived of justice and temperance and benevolence and everything of the kind.\" Notice the extension. Epictetus speaks of truth, and Marcus draws out that injustice, intemperance and unkindness are the same deprivation showing up in conduct. He also says why the point matters: \"It is most necessary to bear this constantly in mind, for thus thou wilt be more gentle towards all.\" In Meditations 4.3, among the short principles he keeps ready for retreating into himself, he lists \"that rational animals exist for one another, and that to endure is a part of justice, and that men do wrong involuntarily.\" The doctrine is not a theory of legal responsibility. It is a tool for shaping how you meet the next person.",
+          "That is why the morning exercise of Meditations 2.1 is built the way it is. Marcus lists the people he will meet, gives the cause of their behavior, and then states his own position. He has seen \"the nature of the good that it is beautiful, and of the bad that it is ugly,\" and so he \"can neither be injured by any of them, for no one can fix on me what is ugly, nor can I be angry with my kinsman, nor hate him.\" The phrase about ignorance is easy to read as an excuse. It is a diagnosis. It says where the fault lives, in a false belief about good and evil, and that location matters, because a belief can be corrected. Meditations 8.14 turns the diagnosis into a habit of first contact: \"Whatever man thou meetest with, immediately say to thyself: What opinions has this man about good and bad?\" If he holds such and such opinions about pleasure, pain, fame and death, \"it will seem nothing wonderful or strange to me if he does such and such things; and I shall bear in mind that he is compelled to do so.\"",
+          "Epictetus supplies the image that earlier versions of this course put in modern terms, the wrongdoer as more like a sick person than an enemy. In Discourses 1.28 he asks why we do not \"rather pity, as we pity the blind and the lame, so those who are blinded and maimed in the faculties which are supreme.\" Marcus reaches for a sensory image of his own in Meditations 2.13. The failings of others sometimes move our pity \"by reason of men's ignorance of good and bad; this defect being not less than that which deprives us of the power of distinguishing things that are white and black.\" You do not hate a man for being color blind. You also do not hand him the job of sorting the wiring. Pity in this sense is not softness. It is an accurate perception of what is wrong with someone, and it leaves you free to decide what to do about it.",
+          "And there is something to do about it. The principle never tells Marcus to leave wrongdoing alone. Meditations 10.4 sets the order of operations: \"If a man is mistaken, instruct him kindly and show him his error. But if thou art not able, blame thyself, or blame not even thyself.\" Meditations 8.59 compresses the whole policy into two sentences: \"Men exist for the sake of one another. Teach them then, or bear with them.\" Meditations 9.11 adds that if you cannot correct by teaching, you should \"remember that indulgence is given to thee for this purpose.\" Teaching and bearing are the two branches, and neither one is contempt. Notice what the choice leaves out. It does not ask you to pretend the act was good, and it does not forbid you to protect yourself or others. A judge who understands why a man stole can still keep him from stealing again. What changes is the inner coloring of the response, which moves from hostility toward something closer to the stance of a physician.",
+          "Meditations 6.27 gives the principle one more turn, and it is the most surprising entry in the group. \"How cruel it is not to allow men to strive after the things which appear to them to be suitable to their nature and profitable!\" When you are vexed because someone does wrong, Marcus says, you are in a way refusing them that permission. Everyone pursues what seems good to them, and your anger amounts to a demand that they pursue what seems good to you, without your having shown them why. His conclusion is the same as before: \"Teach them then, and show them without being angry.\""
+        ]
+      },
+      {
+        "title": "Anger as a Judgment: The Heads Against It",
+        "content": [
+          "If wrongdoing is error, anger needs explaining, because it is a response to error that rarely helps correct it. The Stoics treat anger as a passion, and every passion in their system rests on an act of assent: a judgment that something good has been taken from you or something bad done to you, and that it is right to strike back. Christopher Gill's account of Stoic ethical theory puts the general point clearly. The Stoic theory of emotion separates misguided passions rooted in false value judgments from the good emotions that accompany real virtue. Anger belongs to the first class. It is not an alien force that seizes the mind from outside. It is the mind agreeing, too quickly, to an impression.",
+          "That is why anger is also a failure of the discipline of desire. You are angry because you wanted something from the other person, such as gratitude, honesty, competence or respect, and did not get it. Meditations 9.42 traces the anger back to that want. \"When thou art offended with any man's shameless conduct, immediately ask thyself, Is it possible, then, that shameless men should not be in the world? It is not possible. Do not, then, require what is impossible.\" The anger fastens onto a demand that the world contain no shameless people. Drop the demand and the anger has nothing to hold. Marcus goes further in the same entry. When you blame someone as faithless or ungrateful, \"turn to thyself. For the fault is manifestly thy own, whether thou didst trust that a man who had such a disposition would keep his promise, or when conferring thy kindness thou didst not confer it absolutely.\"",
+          "The same entry closes with an image that recalls the vine of Meditations 5.6. A person who does a kindness and then wants to be paid for it is acting \"just as if the eye demanded a recompense for seeing, or the feet for walking.\" The vine, by contrast, \"seeks for nothing more after it has once produced its proper fruit.\" Much of our anger at ingratitude is a bill sent for a service that was already complete when it was done. If you gave in order to be thanked, the missing thanks is a loss. If you gave because giving is what a social animal does, nothing has been lost.",
+          "Marcus is equally plain about harm. Meditations 7.22 reminds him that \"the wrong-doer has done thee no harm, for he has not made thy ruling faculty worse than it was before.\" Meditations 12.26 lists what a troubled person has forgotten, including \"that a man's wrongful act is nothing to thee.\" These lines can sound callous, as though injury did not matter. Read them inside the system. The claim is only that another person's act cannot damage your character, which is the one thing wholly yours. Your property, your reputation and your body can be harmed, and the discipline of action may require you to defend them. What another person cannot harm is your capacity to respond well, and anger is the thing most likely to put that capacity at risk.",
+          "Seneca wrote a whole treatise on this passion, and his diagnosis matches Marcus's. In On Anger he observes that \"A great part of mankind is not angry with sins, but with sinners,\" and he recommends the same turn toward the self: \"have we ever committed any crime of this sort? have we ever fallen into this kind of error?\" His most practical advice is about time. \"The greatest remedy for anger is delay: beg anger to grant you this at the first, not in order that it may pardon the offence, but that it may form a right judgment about it.\" Elsewhere in the treatise he puts the point in a line worth memorizing: \"Anger often comes to us, but we often go to it.\" Delay works because the passion depends on a judgment made in a hurry. Give the judgment an hour and it often changes.",
+          "None of this means Marcus was calm by temperament. The Meditations record a man working against the grain. In Meditations 1.7 he thanks Rusticus for teaching him, \"with respect to those who have offended me by words, or done me wrong, to be easily disposed to be pacified and reconciled, as soon as they have shown a readiness to be reconciled.\" In Meditations 1.9 he praises Sextus because \"he never showed anger or any other passion, but was entirely free from passion, and also most affectionate.\" People rarely thank their teachers for virtues that came naturally. Meditations 2.16 counts among the ways the soul does violence to itself the moment \"when it turns away from any man, or even moves towards him with the intention of injuring, such as are the souls of those who are angry.\" That is a self-diagnosis by someone who knew the movement from the inside.",
+          "His fullest answer is Meditations 11.18, the longest entry on anger in the book and the closest thing it has to a checklist. Marcus lists nine considerations, calls them \"nine rules, as if thou hadst received them as a gift from the Muses,\" and then adds a tenth as a present from Apollo. Taken together they work as a diagnostic you can run while the anger is still rising. The first concerns your relation to others, that \"we are made for one another.\" The second asks you to picture the offender at table and in bed, and to notice \"under what compulsions in respect of opinions they are.\" The third repeats the Socratic principle: if they do wrong, \"it is plain that they do so involuntarily and in ignorance.\" The fourth turns the light on you, reminding you that \"thou also doest many things wrong, and that thou art a man like others.\" The fifth admits that you may not even know whether they did wrong, since \"a man must learn a great deal to enable him to pass a correct judgment on another man's acts.\"",
+          "The sixth is the memory of death: \"man's life is only a moment, and after a short time we are all laid out dead.\" The seventh is the center of the whole list: \"it is not men's acts which disturb us, for those acts have their foundation in men's ruling principles, but it is our own opinions which disturb us.\" Dismiss the judgment that the act is something grievous \"and thy anger is gone.\" The eighth weighs costs: \"how much more pain is brought on us by the anger and vexation caused by such acts than by the acts themselves.\" The ninth is the hardest and the most moving. A good disposition, if it is genuine, cannot be defeated, and Marcus imagines speaking to the most violent man in the very act of trying to do harm: \"Not so, my child: we are constituted by nature for something else: I shall certainly not be injured, but thou art injuring thyself, my child.\" Then the tenth: \"to expect bad men not to do wrong is madness, for he who expects this desires an impossibility.\"",
+          "Two features of the list deserve attention. First, it mixes very different kinds of reason: kinship, compassion, humility, uncertainty, mortality, cost and realism. Marcus is not looking for one decisive argument. He wants enough handles that one of them will catch whatever the moment brings. Second, the list refuses to let gentleness pass for weakness. Mildness and gentleness, Marcus writes, \"as they are more agreeable to human nature, so also are they more manly; and he who possesses these qualities possesses strength, nerves, and courage.\" It is the angry man who is weak: \"as the sense of pain is a characteristic of weakness, so also is anger.\" And the tenth rule ends with a sentence that catches a quiet hypocrisy. To tolerate wrongs done to others while demanding exemption for yourself \"is irrational and tyrannical.\""
+        ]
+      },
+      {
+        "title": "Kinship, Not Contempt: Oikeiōsis and the Widening Circle",
+        "content": [
+          "The first of the heads in Meditations 11.18 points beyond anger to the deeper ground of this session. Marcus can refuse to be angry with the wrongdoer because he regards the wrongdoer as kin. Meditations 2.1 is exact about the basis of that kinship. The nature of the one who does wrong is \"akin to me; not [only] of the same blood or seed, but that it participates in [the same] intelligence and [the same] portion of the divinity.\" Then the famous image: \"For we are made for co-operation, like feet, like hands, like eyelids, like the rows of the upper and lower teeth. To act against one another, then, is contrary to nature; and it is acting against one another to be vexed and to turn away.\" Anger, on this view, is not only a private disturbance. It is a breach in a body.",
+          "The Stoic name for the process that makes this kinship felt is oikeiōsis, usually translated as appropriation or familiarization. Every animal begins attached to itself and its own constitution. In human beings that attachment grows as reason develops, until what counts as one's own includes others. Cicero's On Ends (De Finibus), speaking in a Stoic voice, traces the affection of the human race to \"that first feeling according to which the offspring is loved by the parent, and the whole house united by the bonds of wedlock and descent.\" From there it \"creeps gradually out of doors, first of all to one's relations, then to one's connexions, then to one's friends and neighbours, then to one's fellow-countrymen, and to the public friends and allies of one's country; then it embraces the whole human race.\" Cicero names the settled disposition that results justice. A later Stoic, Hierocles, drew the same growth as a set of circles around the self, and urged his readers to keep pulling the outer circles inward.",
+          "Modern scholars treat this as a serious theory of moral development, not a pleasant sentiment. Massimo Pigliucci, commenting on Lawrence Becker's revision of Stoicism, reads oikeiōsis as a developmental account of moral agency: concern starts with the self and is meant to widen as reason matures. Gill, in the survey already mentioned, lists oikeiōsis among the core ideas a modern practitioner needs in order to understand the system at all. On either reading the point is the same. The widening circle is not an ornament added on top of Stoic ethics. It is the path by which a self-concerned animal becomes a just one.",
+          "Marcus states the political conclusion as a chain of conditionals in Meditations 4.4. If the intellectual part is common, reason is common; if reason is common, so is the law that tells us what to do; \"if this is so, we are fellow-citizens; if this is so, we are members of some political community; if this is so, the world is in a manner a state.\" Meditations 6.44 draws the personal consequence in one of the most quoted lines in the book: \"my city and country, so far as I am Antoninus, is Rome, but so far as I am a man, it is the world.\" He does not stop being Roman. He holds two citizenships, and the larger one sets the terms for the smaller: \"The things then which are useful to these cities are alone useful to me.\"",
+          "If the world is a city, acting only for yourself is a kind of desertion. Meditations 5.16 states this as a principle about ends: \"the good for the reasonable animal is society; for that we are made for society has been shown above.\" Meditations 9.23 draws the practical rule: \"As thou thyself art a component part of a social system, so let every act of thine be a component part of social life.\" An act with no social end tears your life apart, and Marcus says it \"is of the nature of a mutiny.\" Meditations 11.9 applies the military image to anger directly. Being vexed at those who hinder you is as much a weakness as giving way to them through fear, \"for both are equally deserters from their post.\" The angry person has left his place in the line just as surely as the frightened one.",
+          "This is where the session's two threads meet. The Socratic principle tells you the wrongdoer is mistaken, and oikeiōsis tells you the wrongdoer is family. Take away the first and the second turns sentimental: you are asked to love people whose actions you can only read as malice. Take away the second and the first turns cold: you understand the mistake the way an engineer understands a fault in a machine, with no reason to care whether it is repaired. Held together they produce the stance Marcus names in Meditations 7.22: \"It is peculiar to man to love even those who do wrong.\" He gives the conditions at once. They are kinsmen, they do wrong through ignorance and without intending it, and soon both of you will die. Meditations 12.26 names what the kinship is made of: \"a community, not of a little blood or seed, but of intelligence.\""
+        ]
+      },
+      {
+        "title": "The Emperor Who Wanted to Pardon",
+        "content": [
+          "Marcus had the chance to test all of this on the largest scale available to a human being. In 175 one of his best generals, Avidius Cassius, rose in revolt in the East. John C. Joy's study of Marcus tells the story from the ancient sources. Years earlier Lucius Verus had written to warn Marcus that Cassius was gathering money and mocking him as \"a philosophising old woman.\" Marcus's reply, as Joy gives it, refused to act on suspicion: \"if Providence opposes him, then, without any cruelty on our part, he will fall spontaneously into some snare prepared for him by destiny.\" When Verus suggested that the children's safety required putting Cassius out of the way, Marcus answered: \"Perish, my children, if Avidius shall deserve more attachment than they, and if it shall prove salutary to the State that Cassius should triumph rather than that the children of Marcus should survive.\"",
+          "When the revolt came, it collapsed before Marcus reached Antioch, and an assassin brought him Cassius's head. Joy reports that Marcus put the man from him with loathing, and that \"His one regret was that he had been deprived of the pleasure of pardoning his enemy.\" He then turned to the family. Faustina had urged him to show no mercy, and many advisers agreed with her. Marcus spared Cassius's wife, children and son-in-law and commended them to the Senate. Of the other relatives he said, in the words Joy quotes, \"Why should I speak of pardon to them, who indeed have done no wrong, and are blameless even in purpose.\" The household was provided for at his own expense.",
+          "Joy admires this, and he also raises a fair worry. He suggests that forgiveness may come easily to a Stoic for a troubling reason: if nothing external really matters, injuries may simply feel too small to resent. Badly ordered, he warns, the Stoic will is \"a harsh grinding thing which sucks in and crushes the beautiful things of life as grist beneath its wheels.\" The worry deserves an answer, and Marcus's own text supplies one. His forgiveness does not rest on indifference to people. It rests on the claim that they are kin, which is the opposite of indifference. What he treats as indifferent is the injury to himself, not the person who caused it. The test of the difference is whether the forgiving person still teaches, protects and cares. Marcus provided for the family of the man who tried to take his throne, which is hard to call grinding indifference.",
+          "He had models close to hand. In Meditations 1.16 he remembers how his adoptive father \"behaved to the toll-collector at Tusculum who asked his pardon,\" and adds that there was in Antoninus \"nothing harsh, nor implacable, nor violent.\" Seneca, in On Anger, tells of Pisistratus, the tyrant of Athens, insulted by a drunken guest while his friends urged him to punish the man. He replied that \"he was no more angry with the man than he should be with one who ran against him blindfold.\" Marcus's own rule for revenge is a single line, Meditations 6.6: \"The best way of avenging thyself is not to become like [the wrong-doer].\" Meditations 7.65 makes the same point from the other side: \"Take care not to feel towards the inhuman as they feel towards men.\" The worst thing a wrongdoer can do to you is to recruit you into his own error.",
+          "Now the practice assignment. Choose one person whose behavior frustrates or angers you, and write a paragraph on the false belief that might be driving it. Use Meditations 8.14 as your opening question: what opinions does this person hold about good and bad, about pleasure and pain, about fame and disgrace? Be concrete. A colleague who takes credit for your work may believe that recognition is the real good and that there is not enough of it to share. A relative who criticizes constantly may believe that their worth depends on being right. You are not trying to excuse the behavior. You are trying to describe it accurately, the way a doctor describes a symptom.",
+          "Then turn the light on yourself, as Meditations 10.30 directs: \"When thou art offended at any man's fault, forthwith turn to thyself and reflect in what like manner thou dost err thyself; for example, in thinking that money is a good thing, or pleasure, or a bit of reputation, and the like.\" Ask what you wanted from this person that made the anger possible, and whether that thing was ever in your power. Finally, decide on the fitting action. Marcus offers two branches and only two, teach or bear. Meditations 5.28 shows the first in practice, with typical bluntness about a man with bad breath: \"by thy rational faculty stir up his rational faculty; show him his error, admonish him. For if he listens, thou wilt cure him, and there is no need of anger.\" If correction is not possible, or not your place, the second branch is patience, which is not the same thing as approval.",
+          "Two warnings as you work. First, give the exercise time. Seneca's remedy of delay is a real technique: write the paragraph after the anger has cooled rather than while it is hot, and notice whether the belief you attribute to the other person looks different an hour later. Second, watch for the counterfeit. Marcus insists in Meditations 11.13 that the mildness he seeks be offered \"not reproachfully, nor yet as making a display of my endurance, but nobly and honestly.\" Patience performed for an audience is only another way of keeping score. Epictetus, in Discourses 1.12, describes the goal in terms that fit this session exactly. When you are among many people you ought not to call it a crowd or a nuisance, \"but festival and assembly, and so accept all contentedly.\" The other people in your life are not obstacles to your practice. They are where your practice takes place."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Marcus Aurelius, Meditations 2.1 (tr. George Long)",
+        "author": "Marcus Aurelius",
+        "work": "Meditations",
+        "chunk": "4b544a66-2eae-4c9d-b164-9b7c1cab7faa"
+      },
+      {
+        "label": "Epictetus, Discourses 1.28 (tr. George Long)",
+        "author": "Epictetus",
+        "work": "Discourses",
+        "chunk": "dfecb012-a5f9-4b35-a128-1b8216ae761a"
+      },
+      {
+        "label": "Marcus Aurelius, Meditations 11.18 (tr. George Long)",
+        "author": "Marcus Aurelius",
+        "work": "Meditations",
+        "chunk": "922c3fbd-3575-4a11-9481-d5b70908d6f6"
+      },
+      {
+        "label": "Marcus Aurelius, Meditations 7.63 (tr. George Long)",
+        "author": "Marcus Aurelius",
+        "work": "Meditations",
+        "chunk": "6841042d-0396-4411-ba13-182d9d3ee01d"
+      },
+      {
+        "label": "Marcus Aurelius, Meditations 4.3 (tr. George Long)",
+        "author": "Marcus Aurelius",
+        "work": "Meditations",
+        "chunk": "81c52c23-cddc-4f67-8bf4-3cda1ab3760f"
+      },
+      {
+        "label": "Marcus Aurelius, Meditations 8.14 (tr. George Long)",
+        "author": "Marcus Aurelius",
+        "work": "Meditations",
+        "chunk": "fbae4112-ebf1-42db-b82b-03b6c005a402"
+      },
+      {
+        "label": "Marcus Aurelius, Meditations 2.13 (tr. George Long)",
+        "author": "Marcus Aurelius",
+        "work": "Meditations",
+        "chunk": "c49dbafb-51ef-4861-a805-2f48c172163c"
+      },
+      {
+        "label": "Marcus Aurelius, Meditations 10.4 (tr. George Long)",
+        "author": "Marcus Aurelius",
+        "work": "Meditations",
+        "chunk": "e940b1d3-1f56-4a33-b9a1-b6f44253236d"
+      },
+      {
+        "label": "Marcus Aurelius, Meditations 8.59 (tr. George Long)",
+        "author": "Marcus Aurelius",
+        "work": "Meditations",
+        "chunk": "99a25bd4-935b-441b-955d-e1d244f3f02e"
+      },
+      {
+        "label": "Marcus Aurelius, Meditations 9.11 (tr. George Long)",
+        "author": "Marcus Aurelius",
+        "work": "Meditations",
+        "chunk": "bc984fd1-c55d-4d6a-866e-2c235e92af3a"
+      },
+      {
+        "label": "Marcus Aurelius, Meditations 6.27 (tr. George Long)",
+        "author": "Marcus Aurelius",
+        "work": "Meditations",
+        "chunk": "6e1d7ec1-fe81-4e87-8d93-2bbfc2988af3"
+      },
+      {
+        "label": "Christopher Gill, Stoic Ethical Theory: How Much is Enough?",
+        "author": "Christopher Gill",
+        "work": "Stoic Ethical Theory: How Much is Enough?",
+        "chunk": "22655857-c4fe-4cb2-af15-05c45455dad4"
+      },
+      {
+        "label": "Marcus Aurelius, Meditations 9.42 (tr. George Long)",
+        "author": "Marcus Aurelius",
+        "work": "Meditations",
+        "chunk": "43e84460-5b16-4901-8e22-20fde953a495"
+      },
+      {
+        "label": "Marcus Aurelius, Meditations 5.6 (tr. George Long)",
+        "author": "Marcus Aurelius",
+        "work": "Meditations",
+        "chunk": "abcdade9-0ada-49ff-b683-7143290e6595"
+      },
+      {
+        "label": "Marcus Aurelius, Meditations 7.22 (tr. George Long)",
+        "author": "Marcus Aurelius",
+        "work": "Meditations",
+        "chunk": "659a3b9c-ebcd-4d47-b0d1-79242823208f"
+      },
+      {
+        "label": "Marcus Aurelius, Meditations 12.26 (tr. George Long)",
+        "author": "Marcus Aurelius",
+        "work": "Meditations",
+        "chunk": "54435f6c-2bfb-4f50-ae48-03d2829fcc0a"
+      },
+      {
+        "label": "Seneca, On Anger 2.10 (tr. Aubrey Stewart)",
+        "author": "Seneca",
+        "work": "On Anger",
+        "chunk": "4523a053-e418-4889-b936-fa6cffbbf013"
+      },
+      {
+        "label": "Seneca, On Anger 3.11–3.12 (tr. Aubrey Stewart)",
+        "author": "Seneca",
+        "work": "On Anger",
+        "chunk": "f0c39907-91f8-4fe2-b56b-6787d2b1abdc"
+      },
+      {
+        "label": "Marcus Aurelius, Meditations 1.7 (tr. George Long)",
+        "author": "Marcus Aurelius",
+        "work": "Meditations",
+        "chunk": "72b1afa1-fffe-425f-909b-8c36db2d5091"
+      },
+      {
+        "label": "Marcus Aurelius, Meditations 1.9 (tr. George Long)",
+        "author": "Marcus Aurelius",
+        "work": "Meditations",
+        "chunk": "881a85bb-57dc-44c9-89f3-df46196d9cb2"
+      },
+      {
+        "label": "Marcus Aurelius, Meditations 2.16 (tr. George Long)",
+        "author": "Marcus Aurelius",
+        "work": "Meditations",
+        "chunk": "6bb45691-adde-494d-a351-47e5994f9b19"
+      },
+      {
+        "label": "Cicero, De Finibus (tr. C.D. Yonge)",
+        "author": "Cicero",
+        "work": "De Finibus",
+        "chunk": "ed3fdb0e-4ea3-4a20-8495-5136ae72e378"
+      },
+      {
+        "label": "Massimo Pigliucci, Toward a New Stoicism",
+        "author": "Massimo Pigliucci",
+        "work": "Toward a New Stoicism",
+        "chunk": "f4230cf4-f44a-4126-aaf0-14cec7bb59cd"
+      },
+      {
+        "label": "Marcus Aurelius, Meditations 4.4 (tr. George Long)",
+        "author": "Marcus Aurelius",
+        "work": "Meditations",
+        "chunk": "a9ba6689-2967-4999-9d27-326758baba3d"
+      },
+      {
+        "label": "Marcus Aurelius, Meditations 6.44 (tr. George Long)",
+        "author": "Marcus Aurelius",
+        "work": "Meditations",
+        "chunk": "a2f50802-9242-4701-9404-1af928490070"
+      },
+      {
+        "label": "Marcus Aurelius, Meditations 5.16 (tr. George Long)",
+        "author": "Marcus Aurelius",
+        "work": "Meditations",
+        "chunk": "38b9dfcf-7cdf-430f-89c4-69ae7e08bdab"
+      },
+      {
+        "label": "Marcus Aurelius, Meditations 9.23 (tr. George Long)",
+        "author": "Marcus Aurelius",
+        "work": "Meditations",
+        "chunk": "c0f4d485-b554-4709-8c74-85c60ce81338"
+      },
+      {
+        "label": "Marcus Aurelius, Meditations 11.9 (tr. George Long)",
+        "author": "Marcus Aurelius",
+        "work": "Meditations",
+        "chunk": "c7afeb41-24cd-498d-9675-445d6601ee63"
+      },
+      {
+        "label": "John C. Joy, The Emperor Marcus Aurelius - A study in ideals",
+        "author": "John C. Joy",
+        "work": "The Emperor Marcus Aurelius - A study in ideals",
+        "chunk": "4b015be6-67c5-4fdd-824f-065437f9cf49"
+      },
+      {
+        "label": "John C. Joy, The Emperor Marcus Aurelius - A study in ideals",
+        "author": "John C. Joy",
+        "work": "The Emperor Marcus Aurelius - A study in ideals",
+        "chunk": "5d09e4c8-7bc6-407d-9b5e-39be225019bf"
+      },
+      {
+        "label": "John C. Joy, The Emperor Marcus Aurelius - A study in ideals",
+        "author": "John C. Joy",
+        "work": "The Emperor Marcus Aurelius - A study in ideals",
+        "chunk": "28cf678a-0495-402c-9e4e-4156a435d063"
+      },
+      {
+        "label": "Marcus Aurelius, Meditations 1.16 (tr. George Long)",
+        "author": "Marcus Aurelius",
+        "work": "Meditations",
+        "chunk": "f1866de5-64d7-4bcd-b845-c6e7a6fd80ed"
+      },
+      {
+        "label": "Marcus Aurelius, Meditations 6.6 (tr. George Long)",
+        "author": "Marcus Aurelius",
+        "work": "Meditations",
+        "chunk": "4b975cbc-fd1f-4f6b-a3b0-2d2c90d70f46"
+      },
+      {
+        "label": "Marcus Aurelius, Meditations 7.65 (tr. George Long)",
+        "author": "Marcus Aurelius",
+        "work": "Meditations",
+        "chunk": "f67a2d58-4bda-42f2-b5c2-c08a46ceddcf"
+      },
+      {
+        "label": "Marcus Aurelius, Meditations 10.30 (tr. George Long)",
+        "author": "Marcus Aurelius",
+        "work": "Meditations",
+        "chunk": "a5d6caf8-ab8a-4db1-8325-7c9655c0fad2"
+      },
+      {
+        "label": "Marcus Aurelius, Meditations 5.28 (tr. George Long)",
+        "author": "Marcus Aurelius",
+        "work": "Meditations",
+        "chunk": "302fd2e7-1b21-4133-b1ff-a26673310587"
+      },
+      {
+        "label": "Marcus Aurelius, Meditations 11.13 (tr. George Long)",
+        "author": "Marcus Aurelius",
+        "work": "Meditations",
+        "chunk": "7714d94f-b893-4e66-ab41-731aa2f06ad8"
+      },
+      {
+        "label": "Epictetus, Discourses 1.12 (tr. George Long)",
+        "author": "Epictetus",
+        "work": "Discourses",
+        "chunk": "ab0ee8cf-e868-4909-9c7e-3a1168bafaa9"
+      }
+    ],
+    "model": "claude",
+    "generatedAt": "2026-12-11T02:00:11.264Z"
+  },
 };
