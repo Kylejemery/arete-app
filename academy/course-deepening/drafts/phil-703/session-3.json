@@ -1,0 +1,378 @@
+{
+  "course": "phil-703",
+  "session_id": 3,
+  "title": "Logic in the Service of Life",
+  "generated_at": "2026-12-11T14:49:37.910Z",
+  "model": "claude",
+  "models_used": [
+    "claude"
+  ],
+  "effort": null,
+  "method": "Written in a Claude thread from rag_corpus searches, no API run. Every quotation was checked against the stored passage by SQL.",
+  "sql_checked_at": "2026-12-11: 54 quotations and 18 cited passages checked against rag_corpus, 0 failed",
+  "status": "accepted",
+  "problems": [],
+  "stats": {
+    "briefingWords": 316,
+    "sessionWords": 2525,
+    "parts": 4,
+    "distinctCites": 18
+  },
+  "usage": {},
+  "cost_usd": 0,
+  "briefing": [
+    {
+      "text": "Why should a person who wants to live well study logic? Epictetus's students asked it too, usually as a complaint: curing our opinions is more urgent, they said, than learning to analyse arguments. His answer runs through Discourses 1.17 to 1.20. Reason is the faculty that examines everything else, so it must be able to examine itself, and logic is that self-examination. A person who cannot test reasoning is at the mercy of whoever reasons at him.",
+      "cites": [
+        "6ac645b1-47db-48aa-9fd7-924e33c884c7",
+        "2830a322-365b-4af1-83a5-cfe432213179"
+      ]
+    },
+    {
+      "text": "The same chapters carry his sharpest warnings about logic studied for show. The handbook puts the trouble in one line: \"Therefore we lie; but the demonstration that we ought not to lie we have ready to hand.\" Arnold notes that the Roman Stoics were, apart from Epictetus himself, weak dialecticians, and that Epictetus complains that \"his hearers never get beyond the resolving of syllogisms.\" The point of this session is to hold both claims together: logic is necessary, and logic alone is worthless.",
+      "cites": [
+        "71872775-1d8a-4055-ae76-eaa5c44055dd",
+        "e9cc4772-d099-4600-beee-5fe404839bf3"
+      ]
+    },
+    {
+      "text": "Then the analysis of judgment meets its two hardest cases. The first is the person who wrongs you. If he acts on how things appear to him, he is \"mistaken about good and evil,\" and Epictetus asks whether we ought \"to be angry with them, or to pity them?\" The second is the tyrant, whose power reaches exactly as far as the things you still value and no further. Both cases are tests of assent: what do you agree to when someone takes your property or threatens your body?",
+      "cites": [
+        "82c3d223-fa9a-4039-a462-d78869df583c",
+        "6f1c56e5-c295-4357-b85f-76437d3acbc4"
+      ]
+    },
+    {
+      "text": "The session ends with an image you will use all week. For coins, Epictetus says, we have an art of testing, and the assayer tries a coin by sight, touch, smell and sound. For the appearances that govern our lives, \"yawning and sleeping, we carelessly admit every appearance, for the harm is not noticed.\" The practice asks you to be the assayer for one impression a day.",
+      "cites": [
+        "4dd2977f-7191-43e4-bd35-95b7a79083b8"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "title": "Why Logic Is Necessary: Discourses 1.17 and 2.25",
+      "paragraphs": [
+        {
+          "text": "Discourses 1.17 is titled \"That the Logical Art Is Necessary,\" and it opens with an argument rather than an exhortation. Reason is the faculty that analyses and completes the others, and \"it ought itself not to be unanalysed.\" What could analyse it? Either reason or something superior to reason, and nothing is superior to reason. If reason needs a second reason to examine it, that second one will need a third, and the series will run to infinity. So \"Reason therefore is analysed by itself.\" Logic, the discipline that examines reasoning as such, is therefore not one subject among many. It is the audit of the auditor. Skip it, and every other judgment you make comes from an instrument that has never been checked.",
+          "cites": [
+            "6ac645b1-47db-48aa-9fd7-924e33c884c7",
+            "2830a322-365b-4af1-83a5-cfe432213179"
+          ]
+        },
+        {
+          "text": "The students object that curing their opinions is more urgent. Epictetus agrees that it is urgent, and answers with an image from the grain market. This is why the Stoic teachers put logic first, \"as in the measuring of corn we place first the examination of the measure.\" If no one has checked what a modius is, or whether the balance is true, nothing weighed or measured with them can be trusted. \"In this case then if we have not fully learned and accurately examined the criterion of all other things, by which the other things are learned, shall we be able to examine accurately and to learn fully anything else?\" Someone protests that a modius is only wood and bears no fruit. Logic does not need to bear fruit, Epictetus replies: \"it is enough that logic has the power of distinguishing and examining other things, and, as we may say, of measuring and weighing them.\"",
+          "cites": [
+            "2830a322-365b-4af1-83a5-cfe432213179"
+          ]
+        },
+        {
+          "text": "A short discourse in Book 2 makes the same point as a trap. A listener says: persuade me that logic is necessary. Epictetus asks whether he wants it proved, and must therefore use a demonstration. The man agrees. \"How then will you know if I am cheating you by my argument?\" The man is silent. In Discourses 2.25 Epictetus closes the trap: \"you yourself are admitting that logic is necessary, if without it you cannot know so much as this, whether logic is necessary or not necessary.\" Davidson, who quotes the passage, describes the Stoic view of logic as above all a detector of error, \"as a prophylactic against the deceitfulness of arguments.\"",
+          "cites": [
+            "767598ce-8dab-4374-9dfe-b14b861a3027",
+            "6f815865-25ab-4e06-b73c-b52ed6a519dd"
+          ]
+        },
+        {
+          "text": "This is why the discipline of assent, the third of the school's three fields of training, depends on logical skill. Assent is saying yes to a proposition. If you cannot tell a valid inference from a merely plausible one, your yes is worthless, and you will be argued into and out of positions by whoever in the room sounds most confident. Epictetus states the stakes in a single conditional: \"For if it is true that all men err involuntarily, and you have learned the truth, of necessity you must act right.\" If error is a failure of judgment, then the tools for testing judgment are not academic. Every panic is an inference, and every resentment has premises.",
+          "cites": [
+            "2830a322-365b-4af1-83a5-cfe432213179",
+            "26fd6cad-02bc-4286-87b2-56f750ca2e87"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "The Signpost and the Road",
+      "paragraphs": [
+        {
+          "text": "Having defended logic, Epictetus fences it in at once. Is the great thing, he asks, to understand or interpret Chrysippus? No: the great thing is to understand the will of nature. Chrysippus matters only as its interpreter. \"For we have no need of Chrysippus for his own sake, but in order that we may understand nature.\" He compares the philosopher to a diviner. Nobody needs a diviner for his own sake, or the entrails of an animal for theirs; we consult them because through them we hope to learn something we need. The philosopher is a signpost. Whoever admires the signpost and never walks the road has understood nothing, and the more elaborate his admiration, the more complete his failure.",
+          "cites": [
+            "2830a322-365b-4af1-83a5-cfe432213179",
+            "26fd6cad-02bc-4286-87b2-56f750ca2e87"
+          ]
+        },
+        {
+          "text": "What, then, does the diviner read in the entrails? Epictetus's answer is the doctrine of session 1. \"Man, he says, you have a will free by nature from hindrance and compulsion; this is written here in the viscera.\" The first proof is assent itself. \"Can any man hinder you from assenting to the truth? No man can.\" Nor can anyone compel you to accept what is false. Someone objects that the threat of death compels. Epictetus answers that \"it is not what is placed before you that compels, but your opinion that it is better to do so-and-so than to die.\" In his compressed phrase, will compelled will.",
+          "cites": [
+            "26fd6cad-02bc-4286-87b2-56f750ca2e87",
+            "6f1c56e5-c295-4357-b85f-76437d3acbc4"
+          ]
+        },
+        {
+          "text": "The diviner's message ends in a promise: \"If you choose, you are free; if you choose, you will blame no one: you will charge no one.\" And Epictetus ends the discourse by saying why he goes to such a teacher at all: \"not admiring him for this interpretation, but admiring the things which he interprets.\" This is the same correction you met last session in Enchiridion 49. A student proud of analysing arguments who cannot analyse his own fear has become a connoisseur of signposts.",
+          "cites": [
+            "6f1c56e5-c295-4357-b85f-76437d3acbc4"
+          ]
+        },
+        {
+          "text": "The handbook gives the order of priorities in chapter 52. Philosophy has three parts: the use of precepts, such as that we must not lie; the demonstrations of those precepts; and the study of demonstration itself, of consequence, contradiction, truth and falsehood. \"The third part (topic) is necessary on account of the second, and the second on account of the first.\" The first is the one to rest on. \"But we do the contrary. For we spend our time on the third topic, and all our earnestness is about it: but we entirely neglect the first.\" And so: \"Therefore we lie; but the demonstration that we ought not to lie we have ready to hand.\"",
+          "cites": [
+            "71872775-1d8a-4055-ae76-eaa5c44055dd"
+          ]
+        },
+        {
+          "text": "Scholars have noticed the tension. Davidson observes that \"Epictetus often speaks disparagingly of the power of resolving syllogisms, and of dealing with hypothetical arguments, as compared with the power over oneself and the right use of appearances.\" Yet Hicks points out that he \"is always sound on the theoretical issue that without such an unswerving rectitude of judgment no one can reach the highest level of progress.\" The resolution is the order of training. Logic is the last field because it secures the first two, and Hicks puts its value exactly: it is \"only valuable as the necessary condition for moral certainty and infallibility.\" Logic is for the moment when the argument in your head is about whether to be afraid.",
+          "cites": [
+            "71fbda93-2a52-4ca0-ad43-d10df1b0a3c3",
+            "d94212d8-c85e-4c5a-9d1e-fe121d745b85"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "The Wrongdoer Acts as He Sees: Discourses 1.18 and 1.28",
+      "paragraphs": [
+        {
+          "text": "Discourses 1.18 is titled \"That We Ought Not to Be Angry with the Errors (Faults) of Others,\" and it applies the analysis of judgment to its hardest case. All people, Epictetus says, act on one principle. We assent to what seems true, and we move toward what seems to our advantage; it is impossible to think one thing advantageous and desire another. Why, then, are we angry with the many? Because they are thieves and robbers, you say. Epictetus asks what that means. \"They are mistaken about good and evil. Ought we then to be angry with them, or to pity them?\" And he adds a promise that is pure Socrates: \"But show them their error, and you will see how they desist from their errors.\"",
+          "cites": [
+            "6f1c56e5-c295-4357-b85f-76437d3acbc4",
+            "82c3d223-fa9a-4039-a462-d78869df583c"
+          ]
+        },
+        {
+          "text": "Should the robber then be destroyed? Epictetus asks you to say the same thing more accurately: should we destroy this man, who has been deceived about the most important things, \"blinded, not in the faculty of vision which distinguishes white and black, but in the faculty which distinguishes good and bad\"? Put that way, he says, you will see how inhuman the demand is. The wrongdoer has lost the greatest thing a person has, a will as it ought to be, and he pays for that loss continuously in his own corrupted judgment. \"Man, you ought not to be affected contrary to nature by the bad things of another.\"",
+          "cites": [
+            "82c3d223-fa9a-4039-a462-d78869df583c"
+          ]
+        },
+        {
+          "text": "Then Epictetus turns the analysis on the one who is angry. Why are we angry with the thief? Because we value what he takes. \"Do not admire your clothes, and then you will not be angry with the thief.\" The thief and the victim share a mistake: \"The thief does not know wherein man's good consists, but he thinks that it consists in having fine clothes, the very thing which you also think.\" And so the sentence that closes the circle: \"But so long as you value these things, be angry with yourself rather than with the thief and the adulterer.\" Anger at the wrongdoer is also an error about property. He took clothes or money or reputation, things that were never yours in the strict sense. The one thing in the scene that is truly yours, your judgment, he cannot touch, unless you now damage it yourself, on his behalf, with rage.",
+          "cites": [
+            "82c3d223-fa9a-4039-a462-d78869df583c",
+            "e2aef805-f65b-4c31-8803-685c4ae86984"
+          ]
+        },
+        {
+          "text": "Epictetus does not only preach this; he reports his own case. Someone stole the iron lamp that stood beside his household gods. He heard a noise, ran down, found it gone, and reflected that the thief had done nothing strange. \"Tomorrow, I said, you will find an earthen lamp: for a man only loses that which he has.\" The lesson is not that theft is fine. It is that he refused to add a second loss, the loss of his own composure, to the first. That is also the measure of the invincible person the discourse describes at its end. \"Who then is the invincible? It is he whom none of the things disturb which are independent of the will.\"",
+          "cites": [
+            "e2aef805-f65b-4c31-8803-685c4ae86984",
+            "9b56cfa4-38c7-4c81-8f74-911db65edc7b"
+          ]
+        },
+        {
+          "text": "Discourses 1.28 returns to the same doctrine through tragedy. When anyone assents to a falsehood, \"every soul is unwillingly deprived of the truth, as Plato says; but the falsity seemed to him to be true.\" Medea, about to kill her children, says that she knows what evil she will do, but \"passion overpowers the better counsel.\" Epictetus reads even this as a judgment: she thought vengeance on her husband more profitable than sparing her children, and she was deceived. \"Show her plainly that she is deceived, and she will not do it.\" Why be angry with her? \"And why not, if it is possible, rather pity, as we pity the blind and the lame, so those who are blinded and maimed in the faculties which are supreme?\"",
+          "cites": [
+            "dfecb012-a5f9-4b35-a128-1b8216ae761a"
+          ]
+        },
+        {
+          "text": "Two cautions keep this from turning into something Epictetus did not mean. First, pity here is not condescension, and it is not passivity. Nothing in these discourses says the thief keeps the money or the slanderer goes unanswered. Your roles, the subject of session 5, may require you to prosecute, correct or resist. The discourse governs the inner stance from which you do it: a doctor treating a disease, not a victim taking revenge, and the doctor's hand is steadier because it is not shaking with anger. Second, the payoff is real. Whoever keeps in mind that every act follows an appearance, Epictetus concludes, \"will not be angry with any man, will not be vexed at any man, will not revile or blame any man, nor hate nor quarrel with any man.\"",
+          "cites": [
+            "dfecb012-a5f9-4b35-a128-1b8216ae761a"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "The Tyrant and the Assayer: Discourses 1.19 and 1.20",
+      "paragraphs": [
+        {
+          "text": "Discourses 1.19 stages the scene the ancient world understood best, the philosopher before the tyrant. The tyrant says he is master of all. Epictetus asks what he can actually give. \"Can you give me desire which shall have no hindrance? How can you?\" Can he give an aversion that never fails, or an impulse that never errs? He cannot. So what disturbs and terrifies people? Not the tyrant and his guards. \"It is not possible that what is by nature free can be disturbed by anything else, or hindered by any other thing than by itself. But it is a man's own opinions which disturb him.\"",
+          "cites": [
+            "9b56cfa4-38c7-4c81-8f74-911db65edc7b",
+            "34d99eaa-186b-45f3-8173-d774c753c9e5"
+          ]
+        },
+        {
+          "text": "Then the dialogue every reader remembers. The tyrant says, I will chain your leg. The man who values his leg begs for pity. The man who values his own will answers: \"If it appears more advantageous to you, chain it.\" Does he not care? He does not. He reminds the tyrant that Zeus has set him free, and concedes what was never his to keep: \"But you are master of my carcass: take it.\" The tyrant's power is real, but it has an exact boundary. It reaches as far as the things you still desire and fear, the leg he can chain and the neck he can cut, and not an inch further. Every fear you keep is a handle he can hold. The person who has withdrawn desire from externals presents no handles, and the threat finds nothing to grip.",
+          "cites": [
+            "34d99eaa-186b-45f3-8173-d774c753c9e5"
+          ]
+        },
+        {
+          "text": "Epictetus is not romanticising defiance. His point is diagnostic. \"When absurd notions about things independent of our will, as if they were good and (or) bad, lie at the bottom of our opinions, we must of necessity pay regard to tyrants.\" If a powerful person's summons terrifies you, the problem was in place long before the summons came: you had already put your good in things he controls. The tyrant only presents the bill. Fear of the powerful is a symptom, and the treatment is never a better way of managing the powerful. It is moving your desire.",
+          "cites": [
+            "a324fb11-7a46-4232-a8e2-26119b68bf4a"
+          ]
+        },
+        {
+          "text": "He illustrates with a story from his own years as a slave. Epaphroditus once sold a shoemaker as good for nothing. The man was bought by one of the emperor's household and became the emperor's shoemaker, and suddenly Epaphroditus was asking after \"the good Felicion\" with great respect and consulting him on business. \"Had he not sold the man as good for nothing? Who then made him wise all at once?\" Nothing about Felicion had changed but his nearness to power. \"This is an instance of valuing something else than the things which depend on the will.\" The same error drives the man who spends a fortune on a priesthood so that his name will be written on contracts.",
+          "cites": [
+            "a324fb11-7a46-4232-a8e2-26119b68bf4a",
+            "0c66b933-f305-43fe-9d6d-9ebfc14f00fd"
+          ]
+        },
+        {
+          "text": "Discourses 1.20 returns to the foundation. Every art studies some material, and most arts cannot study themselves: the shoemaker's art works on leather but is not leather. Reason is different. \"Now reason, for what purpose has it been given by nature? For the right use of appearances.\" And reason itself is a system of appearances, \"So by its nature it has the faculty of contemplating itself also.\" This is why \"it is the chief and the first work of a philosopher to examine appearances, and to distinguish them, and to admit none without examination.\"",
+          "cites": [
+            "0c66b933-f305-43fe-9d6d-9ebfc14f00fd",
+            "4dd2977f-7191-43e4-bd35-95b7a79083b8"
+          ]
+        },
+        {
+          "text": "Then the image that gives this week's practice its shape. Where money is concerned, we have invented a whole art of testing, and Epictetus describes \"how many means the assayer uses to try the value of coin, the sight, the touch, the smell, and lastly the hearing.\" The assayer throws the coin down and listens, \"and he is not content with its sounding once, but through his great attention he becomes a musician.\" That is how carefully we treat a coin. \"But in the matter of our miserable ruling faculty, yawning and sleeping, we carelessly admit every appearance, for the harm is not noticed.\" Logic in the service of life is the assayer's art turned on our own impressions. It takes work, and Epictetus anticipates the complaint: \"Well then do you expect to acquire the greatest of arts with small labor?\"",
+          "cites": [
+            "4dd2977f-7191-43e4-bd35-95b7a79083b8"
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "6ac645b1-47db-48aa-9fd7-924e33c884c7",
+      "author": "Epictetus",
+      "work": "Discourses",
+      "locator": "1.17",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "2830a322-365b-4af1-83a5-cfe432213179",
+      "author": "Epictetus",
+      "work": "Discourses",
+      "locator": "1.17",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "71872775-1d8a-4055-ae76-eaa5c44055dd",
+      "author": "Epictetus",
+      "work": "Enchiridion (tr. Long)",
+      "locator": "52",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "e9cc4772-d099-4600-beee-5fe404839bf3",
+      "author": "E. Vernon Arnold",
+      "work": "Roman Stoicism",
+      "locator": null,
+      "translator": null,
+      "text_type": "scholarship"
+    },
+    {
+      "id": "82c3d223-fa9a-4039-a462-d78869df583c",
+      "author": "Epictetus",
+      "work": "Discourses",
+      "locator": "1.18",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "6f1c56e5-c295-4357-b85f-76437d3acbc4",
+      "author": "Epictetus",
+      "work": "Discourses",
+      "locator": "1.17",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "4dd2977f-7191-43e4-bd35-95b7a79083b8",
+      "author": "Epictetus",
+      "work": "Discourses",
+      "locator": "1.20",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "767598ce-8dab-4374-9dfe-b14b861a3027",
+      "author": "Epictetus",
+      "work": "Discourses",
+      "locator": "2.25",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "6f815865-25ab-4e06-b73c-b52ed6a519dd",
+      "author": "W.L. Davidson",
+      "work": "The Stoic Creed",
+      "locator": null,
+      "translator": null,
+      "text_type": "scholarship"
+    },
+    {
+      "id": "26fd6cad-02bc-4286-87b2-56f750ca2e87",
+      "author": "Epictetus",
+      "work": "Discourses",
+      "locator": "1.17",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "71fbda93-2a52-4ca0-ad43-d10df1b0a3c3",
+      "author": "W.L. Davidson",
+      "work": "The Stoic Creed",
+      "locator": null,
+      "translator": null,
+      "text_type": "scholarship"
+    },
+    {
+      "id": "d94212d8-c85e-4c5a-9d1e-fe121d745b85",
+      "author": "R.D. Hicks",
+      "work": "Stoic and Epicurean",
+      "locator": null,
+      "translator": null,
+      "text_type": "scholarship"
+    },
+    {
+      "id": "e2aef805-f65b-4c31-8803-685c4ae86984",
+      "author": "Epictetus",
+      "work": "Discourses",
+      "locator": "1.18",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "9b56cfa4-38c7-4c81-8f74-911db65edc7b",
+      "author": "Epictetus",
+      "work": "Discourses",
+      "locator": "1.18",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "dfecb012-a5f9-4b35-a128-1b8216ae761a",
+      "author": "Epictetus",
+      "work": "Discourses",
+      "locator": "1.28",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "34d99eaa-186b-45f3-8173-d774c753c9e5",
+      "author": "Epictetus",
+      "work": "Discourses",
+      "locator": "1.19",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "a324fb11-7a46-4232-a8e2-26119b68bf4a",
+      "author": "Epictetus",
+      "work": "Discourses",
+      "locator": "1.19",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "0c66b933-f305-43fe-9d6d-9ebfc14f00fd",
+      "author": "Epictetus",
+      "work": "Discourses",
+      "locator": "1.19",
+      "translator": "George Long",
+      "text_type": "primary"
+    }
+  ],
+  "passages": {
+    "6ac645b1-47db-48aa-9fd7-924e33c884c7": "XVII That the Logical Art Is Necessary Since reason is the faculty which analyses and perfects the rest, and it ought itself not to be unanalysed, by what should it be analysed? Reason therefore is analysed by itself.",
+    "2830a322-365b-4af1-83a5-cfe432213179": "Reason therefore is analysed by itself. This is the reason, I suppose, why they (the Stoic teachers) place the logical art first, as in the measuring of corn we place first the examination of the measure. In this case then if we have not fully learned and accurately examined the criterion of all other things, by which the other things are learned, shall we be able to examine accurately and to learn fully anything else? it is enough that logic has the power of distinguishing and examining other things, and, as we may say, of measuring and weighing them. For if it is true that all men err involuntarily, and you have learned the truth, of necessity you must act right.",
+    "71872775-1d8a-4055-ae76-eaa5c44055dd": "The third part (topic) is necessary on account of the second, and the second on account of the first; but the most necessary and that on which we ought to rest is the first. But we do the contrary. For we spend our time on the third topic, and all our earnestness is about it: but we entirely neglect the first. Therefore we lie; but the demonstration that we ought not to lie we have ready to hand.",
+    "e9cc4772-d099-4600-beee-5fe404839bf3": "those of the Roman period, themselves (with the exception of Epictetus) weak dialecticians, Epictetus complains that his hearers never get beyond the resolving of syllogisms",
+    "82c3d223-fa9a-4039-a462-d78869df583c": "They are mistaken about good and evil. Ought we then to be angry with them, or to pity them? But show them their error, and you will see how they desist from their errors. blinded, not in the faculty of vision which distinguishes white and black, but in the faculty which distinguishes good and bad, Man, you ought not to be affected contrary to nature by the bad things of another. Do not admire your clothes, and then you will not be angry with the thief. But so long as you value these things, be angry with yourself rather than with the thief and the adulterer.",
+    "6f1c56e5-c295-4357-b85f-76437d3acbc4": "XVIII That We Ought Not to Be Angry with the Errors (Faults) of Others. No; it is not what is placed before you that compels, but your opinion that it is better to do so-and-so than to die. In this matter then it is your opinion that compelled you: that is, will compelled will. If you choose, you are free; if you choose, you will blame no one: you will charge no one. For the sake of this divination I go to this diviner and to the philosopher, not admiring him for this interpretation, but admiring the things which he interprets. They are mistaken about good and evil. Ought we then to be angry with them, or to pity them? But show them their error, and you will see how they desist from their errors.",
+    "4dd2977f-7191-43e4-bd35-95b7a79083b8": "Now reason, for what purpose has it been given by nature? For the right use of appearances. So by its nature it has the faculty of contemplating itself also. For this reason it is the chief and the first work of a philosopher to examine appearances, and to distinguish them, and to admit none without examination. how many means the assayer uses to try the value of coin, the sight, the touch, the smell, and lastly the hearing. He throws the coin (denarius) down, and observes the sound, and he is not content with its sounding once, but through his great attention he becomes a musician. But in the matter of our miserable ruling faculty, yawning and sleeping, we carelessly admit every appearance, for the harm is not noticed. Well then do you expect to acquire the greatest of arts with small labor?",
+    "767598ce-8dab-4374-9dfe-b14b861a3027": "How then will you know if I am cheating you by my argument? The man was silent. Do you see, said Epictetus, that you yourself are admitting that logic is necessary, if without it you cannot know so much as this, whether logic is necessary or not necessary?",
+    "6f815865-25ab-4e06-b73c-b52ed6a519dd": "specially as a detector of error, as a prophylactic against the deceitfulness of arguments and the plausi bility of language.",
+    "26fd6cad-02bc-4286-87b2-56f750ca2e87": "For if it is true that all men err involuntarily, and you have learned the truth, of necessity you must act right. For we have no need of Chrysippus for his own sake, but in order that we may understand nature. Man, he says, you have a will free by nature from hindrance and compulsion; this is written here in the viscera. Can any man hinder you from assenting to the truth? No man can.",
+    "71fbda93-2a52-4ca0-ad43-d10df1b0a3c3": "Hence, Epictetus often speaks disparagingly of the power of resolving syllogisms, and of dealing with hypothetical arguments, as compared with the power over oneself and the right use of appearances ;",
+    "d94212d8-c85e-4c5a-9d1e-fe121d745b85": "and he is always sound on the theoretical issue that without such an unswerving rectitude of judgment no one can reach the highest level of progress, But the dialectical certainty which these higher logical studies promote is only valuable as the necessary condition for moral certainty and infallibility.",
+    "e2aef805-f65b-4c31-8803-685c4ae86984": "The thief does not know wherein man's good consists, but he thinks that it consists in having fine clothes, the very thing which you also think. Tomorrow, I said, you will find an earthen lamp: for a man only loses that which he has.",
+    "9b56cfa4-38c7-4c81-8f74-911db65edc7b": "Who then is the invincible? It is he whom none of the things disturb which are independent of the will. Can you give me desire which shall have no hindrance? How can you?",
+    "dfecb012-a5f9-4b35-a128-1b8216ae761a": "every soul is unwillingly deprived of the truth, as Plato says; but the falsity seemed to him to be true. I know what evil I shall do, But passion overpowers the better counsel. Show her plainly that she is deceived, and she will not do it; And why not, if it is possible, rather pity, as we pity the blind and the lame, so those who are blinded and maimed in the faculties which are supreme? whoever remembers this will not be angry with any man, will not be vexed at any man, will not revile or blame any man, nor hate nor quarrel with any man.",
+    "34d99eaa-186b-45f3-8173-d774c753c9e5": "It is not possible that what is by nature free can be disturbed by anything else, or hindered by any other thing than by itself. But it is a man's own opinions which disturb him: If it appears more advantageous to you, chain it. But you are master of my carcass: take it.",
+    "a324fb11-7a46-4232-a8e2-26119b68bf4a": "when absurd notions about things independent of our will, as if they were good and (or) bad, lie at the bottom of our opinions, we must of necessity pay regard to tyrants; Had he not sold the man as good for nothing? Who then made him wise all at once?",
+    "0c66b933-f305-43fe-9d6d-9ebfc14f00fd": "Had he not sold the man as good for nothing? Who then made him wise all at once? This is an instance of valuing something else than the things which depend on the will. Now reason, for what purpose has it been given by nature? For the right use of appearances."
+  }
+}
