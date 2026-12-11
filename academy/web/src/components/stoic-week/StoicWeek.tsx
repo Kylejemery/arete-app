@@ -15,9 +15,9 @@ import { QUESTIONS, FREE_QUESTIONS, type Question } from '@/lib/stoic-week/quest
 import { score as scoreOf, isComplete, showOrder, answerOrder, type Responses, type Score, type Version } from '@/lib/stoic-week/scoring';
 import { readLocal, writeLocal, clearLocal, loadResults, saveResult, retakeDate, type SavedResult } from '@/lib/stoic-week/storage';
 import { FreeResult, FullResult } from './StoicWeekResult';
+import ShareQuiz from './ShareQuiz';
 import type { Discipline } from '@/lib/stoic-week/questions';
 
-export const PUBLIC_URL = 'https://academy.pursuearete.com/stoic-week';
 const MEMBER_PATH = '/dashboard/stoic-week';
 
 type Mode = 'public' | 'member';
@@ -46,7 +46,6 @@ export default function StoicWeek({ mode }: { mode: Mode }) {
   const [shown, setShown] = useState<{ score: Score; savedAt: string | null; previous: SavedResult | undefined } | null>(null);
   const [saveState, setSaveState] = useState<'idle' | 'saving' | 'saved' | 'failed'>('idle');
   const [saveError, setSaveError] = useState<string | null>(null);
-  const [shareLabel, setShareLabel] = useState('Share the quiz');
   const [loadError, setLoadError] = useState<string | null>(null);
 
   // The questions of this run, in their mixed showing order: everything not
@@ -174,16 +173,6 @@ export default function StoicWeek({ mode }: { mode: Mode }) {
     }, 220);
   }, [picked, responses, version, seed, index, pending, finish]);
 
-  const share = useCallback(async () => {
-    const data = { title: 'How Stoic is your week?', url: PUBLIC_URL };
-    try {
-      if (navigator.share) { await navigator.share(data); return; }
-      await navigator.clipboard.writeText(PUBLIC_URL);
-      setShareLabel('Link copied');
-      window.setTimeout(() => setShareLabel('Share the quiz'), 2500);
-    } catch { /* closed the share sheet */ }
-  }, []);
-
   // ── Screens ─────────────────────────────────────────────────────────────
   if (phase === 'loading') {
     return <p className="text-academy-muted italic text-center py-24">Opening the quiz...</p>;
@@ -296,8 +285,7 @@ export default function StoicWeek({ mode }: { mode: Mode }) {
         score={shown.score}
         onFull={() => { window.location.href = `/signup?redirectTo=${encodeURIComponent(MEMBER_PATH)}`; }}
         onRestart={() => { clearLocal(); start(true); }}
-        onShare={share}
-        shareLabel={shareLabel}
+        share={<ShareQuiz score={shown.score} className="mt-8" />}
       />
     );
   }
@@ -319,6 +307,7 @@ export default function StoicWeek({ mode }: { mode: Mode }) {
       retakeOn={shown.savedAt ? retakeDate(shown.savedAt) : null}
       onRetake={() => start(true)}
       savedNote={savedNote}
+      share={<ShareQuiz score={shown.score} className="mb-10" />}
     />
   );
 }
