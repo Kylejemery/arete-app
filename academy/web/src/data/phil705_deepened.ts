@@ -2906,4 +2906,192 @@ export const PHIL705_DEEPENED: Record<number, DeepenedSession> = {
     "model": "claude",
     "generatedAt": "2026-12-11T22:31:18.149Z"
   },
+  17: {
+    "briefing": "Session 7 met the passions as impulses that have gone wrong. This session asks what they are made of. The Stoic answer is one of the most striking claims in ancient philosophy: a passion is a judgment. Diogenes Laërtius reports that the Stoics \"hold the emotions to be judgements, as is stated by Chrysippus in his treatise On the Passions,\" and gives an example: avarice is \"a supposition that money is a good.\" Grief, fear, craving and pleasure are not storms that blow through the soul from outside. They are things the mind affirms.\n\nCicero, who reports the theory at length in the Tusculan Disputations, puts the consequence plainly. The Stoics, he says, \"insist upon it that all perturbations depend on opinion and judgment,\" and define them strictly \"in order not only the better to show how blameable they are, but to discover how much they are in our power.\" If that is right, the passions belong on the side of Epictetus's division that is up to us.\n\nIf passions are judgments, they can be corrected by argument, and philosophy becomes a kind of medicine. Cicero draws exactly that conclusion: \"all perturbations are in our own power; that they are taken up upon opinion, and are voluntary.\" The same claim invites the sharpest objection to Stoicism. Can anyone really reason a grieving parent out of grief? And if they could, would that be a cure or a loss? The sources give the Stoics more to say here than their reputation suggests.\n\nWatch three things. First, Cicero's definition of grief contains two opinions, not one: that something evil is present, and that it is right for the mind to shrink. The two lead to two different kinds of consolation. Second, the Stoics named three good emotional states for the wise, and none of them answers to grief: \"there are four perturbations, and but three calm rational emotions; for grief has no exact opposite.\" Third, the first movements from Session 7 return. Seneca's involuntary first shock is \"a preparation for a passion,\" not yet a passion, and it is not a judgment at all.\n\nTake a person who says they are devastated because their reputation was damaged in public. Using Cicero's strict definition of grief in Part 1, write down the two opinions it contains. Then say which of them Cleanthes would attack as a comforter, and which Chrysippus would attack, using the report in Part 2. Bring both to the session.",
+    "briefingFields": {
+      "problem": "Session 7 met the passions as impulses that have gone wrong. This session asks what they are made of. The Stoic answer is one of the most striking claims in ancient philosophy: a passion is a judgment. Diogenes Laërtius reports that the Stoics \"hold the emotions to be judgements, as is stated by Chrysippus in his treatise On the Passions,\" and gives an example: avarice is \"a supposition that money is a good.\" Grief, fear, craving and pleasure are not storms that blow through the soul from outside. They are things the mind affirms.\n\nCicero, who reports the theory at length in the Tusculan Disputations, puts the consequence plainly. The Stoics, he says, \"insist upon it that all perturbations depend on opinion and judgment,\" and define them strictly \"in order not only the better to show how blameable they are, but to discover how much they are in our power.\" If that is right, the passions belong on the side of Epictetus's division that is up to us.",
+      "whyItMatters": "If passions are judgments, they can be corrected by argument, and philosophy becomes a kind of medicine. Cicero draws exactly that conclusion: \"all perturbations are in our own power; that they are taken up upon opinion, and are voluntary.\" The same claim invites the sharpest objection to Stoicism. Can anyone really reason a grieving parent out of grief? And if they could, would that be a cure or a loss? The sources give the Stoics more to say here than their reputation suggests.",
+      "whatToWatchFor": "Watch three things. First, Cicero's definition of grief contains two opinions, not one: that something evil is present, and that it is right for the mind to shrink. The two lead to two different kinds of consolation. Second, the Stoics named three good emotional states for the wise, and none of them answers to grief: \"there are four perturbations, and but three calm rational emotions; for grief has no exact opposite.\" Third, the first movements from Session 7 return. Seneca's involuntary first shock is \"a preparation for a passion,\" not yet a passion, and it is not a judgment at all.",
+      "yourTask": "Take a person who says they are devastated because their reputation was damaged in public. Using Cicero's strict definition of grief in Part 1, write down the two opinions it contains. Then say which of them Cleanthes would attack as a comforter, and which Chrysippus would attack, using the report in Part 2. Bring both to the session."
+    },
+    "parts": [
+      {
+        "title": "Part 1: What a Passion Is",
+        "content": [
+          "The Stoics inherited a word for the passions and gave it a sharp definition. Diogenes Laërtius reports that \"Passion, or emotion, is defined by Zeno as an irrational and unnatural movement in the soul, or again as impulse in excess.\" Both halves matter for this course. \"Impulse in excess\" connects the passions to the theory of impulse from Session 7: a passion is an impulse that has outrun the measure reason sets. \"Irrational and unnatural\" says what kind of excess it is. A rational animal's impulses are meant to follow reason, and a passion is one that does not.",
+          "Cicero gives the same definition in Latin dress. Following, as he says, \"the partitions and definitions of the Stoics,\" he calls a perturbation \"a commotion of the mind repugnant to reason, and against nature,\" and adds the shorter version: \"a perturbation is a somewhat too vehement appetite.\" The phrase \"too vehement\" is easy to misread as \"too strong,\" as if the Stoics objected to feeling only past a certain intensity. Cicero explains that by too vehement they mean \"an appetite that recedes further from the constancy of nature.\" The fault is a departure from reason, not a quantity of feeling.",
+          "There are four primary passions, and they fall out of a simple grid. In Diogenes, after Hecato and Zeno, the four great classes are \"grief, fear, desire or craving, pleasure.\" Cicero shows where the number comes from: the Stoics \"would have the divisions of perturbations to arise from two imagined goods, and from two imagined evils; and thus they become four.\" From the apparent good \"proceed lust and joy,\" with joy \"having reference to some present good, and lust to some future one.\" From the apparent evil come fear and grief, \"fear from something future,\" and \"grief from something present.\" Two values, good and evil, crossed with two times, present and future, give four passions.",
+          "The grid is already a logical claim. Every passion has a content: something is good or evil, and it is here or coming. That content is a proposition of the kind studied in Sessions 2 and 3, something that can be true or false. This is what lets Chrysippus say that the passions are judgments. Diogenes's example is exact: avarice is \"a supposition that money is a good.\" The avaricious man has assented to a proposition about value. On Stoic value theory, which the next session takes up, the proposition is false, because money is not a good. So avarice is a false judgment, and, Diogenes adds, \"the case is similar with drunkenness and profligacy and all the other emotions.\"",
+          "Cicero's strict definitions make the propositional content explicit. \"Grief, then is a recent opinion of some present evil, in which it seems to be right that the mind should shrink and be dejected.\" Joy is the matching opinion of a present good. Then the two passions about the future: \"Fear is an opinion of an impending evil, which we apprehend will be intolerable. Lust is an opinion of a good to come, which would be of advantage were it already come, and present with us.\" He then ties the whole theory back to the theory of assent: the opinion included in all these definitions consists \"in assenting without warrantable grounds.\" This is the weak assent of Session 14, the opinion that the wise man never holds. A passion is an opinion about good or evil, and an opinion is an assent that outruns its grounds.",
+          "Each primary passion has species, and the lists repay a slow reading. Under grief Diogenes places pity, envy, jealousy and rivalry, among others. \"Pity is grief felt at undeserved suffering; envy, grief at others’ prosperity.\" Under craving he places anger, \"a craving or desire to punish one who is thought to have done you an undeserved injury.\" Notice two things. Pity is classed as a passion, which means the Stoic wise man does not feel it, a claim that will need defending in Part 4. And anger is defined by a belief: the injury is one that is \"thought\" to be undeserved. Remove the belief and, on this account, the anger has nothing to stand on."
+        ]
+      },
+      {
+        "title": "Part 2: Two Opinions in Every Grief",
+        "content": [
+          "Read the definition of grief again, slowly. It is \"a recent opinion of some present evil, in which it seems to be right that the mind should shrink and be dejected.\" There are two opinions here, not one. The first is about the event: something evil is present. The second is about the response: it is right, fitting, called for, that the mind should shrink. Later in the Tusculans Cicero states the point directly: \"grief arises from an opinion of some present evil, which includes this belief, that it is incumbent on us to grieve.\" The grieving person believes the loss is bad, and also believes that grieving is what the loss requires.",
+          "The two opinions lead to two strategies of consolation, and Cicero names their authors. \"There are some who think with Cleanthes, that the only duty of a comforter is to prove, that what one is lamenting is by no means an evil.\" That attacks the first opinion. \"But Chrysippus thinks that the main thing in comforting is, to remove the opinion from the person who is grieving, that to grieve is his bounden duty.\" That attacks the second. Between them Cicero places the Peripatetics, who argue \"that the evil is not great,\" and he lists the methods of Epicurus and the Cyrenaics as well.",
+          "Why would Chrysippus, who held the full Stoic value theory as firmly as Cleanthes, prefer the second strategy? Cicero gives a clue in Book IV. Even when \"it be difficult to persuade any one that none of those things which disturb the mind are to be looked on as good or evil,\" a cure can still be applied, fitted to the feeling: \"the malevolent person is to be corrected by one way of reasoning, the lover by another, the anxious man by another, and the fearful by another.\" A newly bereaved person is in no state to accept a lecture on the indifference of death. But the person may be brought to see that the grief is not a duty owed to the dead, that tears are not a measure of love. That correction does not wait on the whole of Stoic ethics. This reading of Chrysippus's motive is mine; Cicero reports the strategy, not the reasons for it.",
+          "Zeno added one more word to the definition, and it matters. Cicero says that \"Zeno has added very justly, that the opinion of this present evil should be recent.\" Recent does not mean only that the loss was a short time ago. The Stoics explained that \"as long as there shall be any force or vigour or freshness in that imagined evil, so long it is entitled to the name of recent.\" Cicero's example is Artemisia, who built the tomb at Halicarnassus for her husband: \"whilst she lived she lived in grief, and died of it, being worn out by it, for that opinion was always recent with her.\" Freshness belongs to the opinion, not to the calendar.",
+          "The word \"recent\" also explains a fact that might seem to tell against the theory. Grief fades with time. If grief were a judgment, and the facts that the judgment is about have not changed, why should it fade? Cicero turns the fact into an argument for the theory: \"For if the cause continues the same, and the man be the same, how can there be any alteration in the grief, if there is no change in what occasioned the grief, nor in him who grieves?\" What changes is the mind's continued affirming of the evil. \"Therefore it is from daily reflecting that there is no real evil in the circumstance for which you grieve, and not from the length of time, that you procure a remedy for your grief.\"",
+          "The argument can be put in the form of Session 11's second indemonstrable, and the course offers this reconstruction as its own. If grief were a natural response caused by the loss alone, then while the loss and the person remained the same, the grief would remain the same. But the grief does not remain the same while the loss and the person do. Therefore grief is not a natural response caused by the loss alone. Cicero draws the same conclusion in Book III: \"all the evil which there is in affliction has nothing natural in it, but is contracted by our own voluntary judgment of it, and the error of opinion.\" Whether the first premise is true is the place to press, and the seminar may want to.",
+          "Cicero does not claim that subtracting the opinion leaves nothing. \"When then we have subtracted what is altogether voluntary, that mournful uneasiness will be removed; yet some little anxiety, some slight pricking will still remain.\" The remainder, he says, may be called natural, provided it is not given the name of grief. This is the same residue that Part 3 will meet as the first movement: something the mind suffers before it judges, and that judgment does not create."
+        ]
+      },
+      {
+        "title": "Part 3: The Good Emotions and the Gap Where Grief Should Be",
+        "content": [
+          "The Stoic sage is often pictured as a man without feeling. The sources say otherwise. Diogenes reports that \"there are three emotional states which are good, namely, joy, caution, and wishing.\" Each is the rational counterpart of a passion. \"Joy, the counterpart of pleasure, is rational elation; caution, the counterpart of fear, rational avoidance; for though the wise man will never feel fear, he will yet use caution.\" And wishing is the counterpart of craving, \"inasmuch as it is rational appetency.\" The difference between fear and caution is not that one moves the mind and the other does not. It is that one moves it in accordance with reason and the other against it. Cicero puts it in a line: \"Fear is, therefore, caution destitute of reason.\"",
+          "The grid from Part 1 had four cells, and the good emotions fill only three. Joy answers to pleasure, caution to fear, wishing to craving. Nothing answers to grief. Cicero says so directly: \"there are four perturbations, and but three calm rational emotions; for grief has no exact opposite.\" The reason follows from the grid itself. Grief is an opinion of a present evil. For the sage, the only true evil is vice, and the sage has none. A rational emotion about a present evil would need a present evil to be about, and in the sage's soul there is none to find. As Cicero puts it, \"a wise man is not affected by any present evil.\"",
+          "Arnold does not take the missing fourth state to mean the sage is cold. \"To the perturbation of Grief no good affection is named as bearing any resemblance; but we need not for that reason question but that the wise man may entertain some quiet form of sympathy for the troubles of others, and of regret for the blows which fortune deals to him in political disappointment or personal bereavement.\" He reads the whole doctrine as a reply to a charge. \"The whole doctrine of ‘good affections’ may be conceived as an answer to those who accuse the Stoic of lack of feeling,\" and so, he says, for the derided apathy of the school \"is substituted the doctrine of ‘eupathy.’\" His image is worth keeping: \"Wisdom is not to be compared to the surface of a frozen sea, but to that of a rippling river.\" Arnold's sympathy and regret are his reading; the ancient lists name no good counterpart to grief, and you should weigh how far his gloss goes beyond them.",
+          "Below the level of judgment, the passions have a prelude that no one controls. Session 7 met it in Seneca's On Anger, where \"the first emotion is involuntary, and is, as it were, a preparation for a passion, and a threatening of one.\" Seneca is careful about what this first stirring is not: \"the first confusion of a man’s mind when struck by what seems an injury is no more anger than the apparent injury itself.\" The anger proper is \"the subsequent mad rush, which not only receives the impression of the apparent injury, but acts upon it as true.\" In the terms of this session, the first movement comes before any opinion. The passion begins only when the mind assents to the opinion that the injury is real and that revenge is called for.",
+          "Gellius's Stoic in the storm, from Session 6, makes the same point for fear. Even the wise man's mind \"must necessarily be disturbed, must shrink and feel alarm,\" from \"certain swift and unexpected attacks which overthrow the power of the mind and of reason.\" What makes him wise is what happens next. After being affected \"for a short time and slightly in his colour and expression,\" he \"retains the steadfastness and strength of the opinion which he has always had about visions of this kind, namely that they are in no wise to be feared.\" The shrinking is not the judgment that something terrible is happening. The judgment is the step he declines.",
+          "Seneca's letter on the death of a friend shows how this works in grief, and it is more humane than the doctrine's reputation. He writes to Lucilius: \"I am grieved to hear that your friend Flaccus is dead, but I would not have you sorrow more than is fitting. That you should not mourn at all I shall hardly dare to insist; and yet I know that it is the better way.\" Even a man risen far above fortune \"will be stung by an event like this, but it will be only a sting.\" Then the rule: \"Let not the eyes be dry when we have lost a friend, nor let them overflow. We may weep, but we must not wail.\" Seneca's diagnosis of excess is Chrysippus's second opinion seen from outside: \"we seek the proofs of our bereavement in our tears, and do not give way to sorrow, but merely parade it.\" Tears offered as proof are tears that someone believes are owed."
+        ]
+      },
+      {
+        "title": "Part 4: Therapy and Its Critics",
+        "content": [
+          "If passions are judgments, the therapy is argument, and Epictetus gives its working form. Faced with someone weeping over a loss, \"take care that the appearance do not hurry you away with it, as if he were suffering in external things.\" Then make the distinction: \"it is not that which has happened that afflicts this man, for it does not afflict another, but it is the opinion about this thing which afflicts the man.\" The argument here has a recognisable shape. The same event leaves another person unmoved, so the event alone cannot be the cause; the difference lies in the opinion. It is the reasoning behind Chrysippus's two kinds of cause in Session 16, now applied to suffering.",
+          "What Epictetus says next is often left out. \"So far as words then do not be unwilling to show him sympathy, and even if it happens so, to lament with him. But take care that you do not lament internally also.\" The Stoic is not told to lecture the mourner or to stand apart. He may sit with him and even lament with him. What he must not do is assent inwardly to the mourner's opinion that something evil has happened. The line between outward sympathy and inward assent is exactly the line between impression and judgment that the course has drawn since Session 4.",
+          "Much of the therapy is preparation. Epictetus's third chapter is the hardest example: \"If you are kissing your child or wife, say that it is a human being whom you are kissing, for when the wife or child dies, you will not be disturbed.\" Cicero gives the ancient precedent. The Cyrenaics held that grief comes \"only by unexpected, unforeseen evil,\" and so \"this ruminating beforehand upon future evils which you see at a distance, makes their approach more tolerable.\" Anaxagoras, on hearing of his son's death, is reported to have said, \"I knew that my son was mortal.\" The point is not that he loved his son less. It is that the opinion that something terrible and unexpected had happened could not take hold of a mind that had already judged rightly about what a son is.",
+          "Not everyone accepted that preparation works. Cicero reports that Carneades \"used to blame Chrysippus for commending these verses of Euripides,\" which console by reminding us that all men must die. Carneades \"would not allow a speech of this kind to avail at all to the cure of our grief, for he said it was a lamentable case itself, that we were fallen into the hands of such a cruel fate.\" The objection is sharp. If mortality is itself a misfortune, being reminded of it adds a grief rather than removing one. The Stoic reply depends on the claim, which Cicero also reports, that reflection shows \"what was imagined to be the greatest evil, is by no means so great as to defeat the happiness of life.\" Whether that claim holds is the subject of the next session.",
+          "A second line of criticism came from the Peripatetics, who held that the passions should be moderated, not removed. Cicero gives the Stoic answer with an image. \"The man who attempts to set bounds to vice, acts like one who should throw himself headlong from Leucate, persuaded that he could stop himself whenever he pleased.\" A perturbed mind \"cannot restrain itself, and stop where it pleases.\" The logic is simple once passions are judgments. A moderate false judgment is still a false judgment, so \"it makes no difference whether you approve of moderate perturbations of mind, or of moderate injustice, moderate cowardice, and moderate intemperance.\" The Peripatetics replied that the passions \"are not only natural, but were given to men by nature for a good purpose,\" with anger, for instance, as a spur to courage. That is the real disagreement: whether the passions are natural equipment or errors of opinion.",
+          "A third objection goes to the root of the theory. Plutarch argued that the passions do not track our judgments as they should if they were judgments: \"For if passion and judgement were the same thing, love and hate would immediately follow the judging it right to love and hate, whereas the contrary happens, passion following some judgements, but declining to follow others.\" We judge that we should forgive and stay angry; we judge that the danger is past and still tremble. Plutarch adds that the Stoics, \"the facts compelling them to do so,\" came to say that not every judgment is a passion, \"but only that judgement that is provocative of violent and excessive impulse.\"",
+          "The Stoics had resources for an answer, and you have met them. The trembling after the danger is past is a first movement, not a judgment, so it is no counterexample. Staying angry after judging that one should forgive may show that the judgment was never fully made: one says the words while still assenting, more deeply, to the opinion that the injury was a real evil. Epictetus's Medea is the model. \"She thought that to indulge her passion and take vengeance on her husband was more profitable than to spare her children. It was so; but she was deceived. Show her plainly that she is deceived, and she will not do it.\" On this view there is no weakness of will, only a stronger false opinion winning over a weaker true one. Whether that is a discovery about the mind or a way of protecting the theory from every possible fact is a question the seminar should not let go of.",
+          "The deepest objection is the human one: that to love someone is to judge their loss an evil, so that a person who does not grieve did not love. Seneca's answer in another letter does not deny the love. \"Had you lost a friend (which is the greatest blow of all), you would have had to endeavour rather to rejoice because you had possessed him than to mourn because you had lost him.\" And then: \"a great part of those we have loved, though chance has removed their persons, still abides with us. The past is ours, and there is nothing more secure for us than that which has been.\" This turns the value of the friendship into a reason for joy, a good emotion, rather than for grief. Whether that is consolation or evasion depends on what you think a friend is worth, and so on the value theory of the next session. My own view, offered for discussion, is that the Stoics are strongest against the second opinion in grief, the belief that grief is owed, and weakest against the first."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Diogenes Laërtius, Lives of Eminent Philosophers, Book VII 7.110–113 (tr. R.D. Hicks)",
+        "author": "Diogenes Laërtius",
+        "work": "Lives of Eminent Philosophers, Book VII",
+        "chunk": "b5719c02-ab31-4275-944b-d8597e5b6c1b"
+      },
+      {
+        "label": "Cicero, Tusculan Disputations Book IV, ch. 6–7 (Yonge) (tr. C.D. Yonge)",
+        "author": "Cicero",
+        "work": "Tusculan Disputations",
+        "chunk": "fe496196-269a-48c6-8dcc-7170e2000ba4"
+      },
+      {
+        "label": "Cicero, Tusculan Disputations Book IV (Yonge) (tr. C.D. Yonge)",
+        "author": "Cicero",
+        "work": "Tusculan Disputations",
+        "chunk": "57f68d17-e508-4e8c-ac18-6e905a93904d"
+      },
+      {
+        "label": "Seneca, On Anger 2.3–2.4 (tr. Aubrey Stewart)",
+        "author": "Seneca",
+        "work": "On Anger",
+        "chunk": "b3e0a8c3-c364-4cda-afc8-7a3b4606e610"
+      },
+      {
+        "label": "Cicero, Tusculan Disputations Book III, ch. 31 (Yonge) (tr. C.D. Yonge)",
+        "author": "Cicero",
+        "work": "Tusculan Disputations",
+        "chunk": "c4fae32b-4e72-4e22-b54f-3db297b9560f"
+      },
+      {
+        "label": "Cicero, Tusculan Disputations Book IV, ch. 5–6 (Yonge) (tr. C.D. Yonge)",
+        "author": "Cicero",
+        "work": "Tusculan Disputations",
+        "chunk": "8d2ab274-ccba-4047-81e6-92e528f5416b"
+      },
+      {
+        "label": "Cicero, Tusculan Disputations Book IV, ch. 6 (Yonge) (tr. C.D. Yonge)",
+        "author": "Cicero",
+        "work": "Tusculan Disputations",
+        "chunk": "545205f9-d2df-45b0-989e-7aa9b95ad21d"
+      },
+      {
+        "label": "Diogenes Laërtius, Lives of Eminent Philosophers, Book VII 7.113–116 (tr. R.D. Hicks)",
+        "author": "Diogenes Laërtius",
+        "work": "Lives of Eminent Philosophers, Book VII",
+        "chunk": "1b7ddd6e-64ad-4c19-8393-bf150a7545e7"
+      },
+      {
+        "label": "Cicero, Tusculan Disputations Book III, ch. 30–31 (Yonge) (tr. C.D. Yonge)",
+        "author": "Cicero",
+        "work": "Tusculan Disputations",
+        "chunk": "16fb73e9-af59-4128-8d26-4fa0f880dc71"
+      },
+      {
+        "label": "Cicero, Tusculan Disputations Book III, ch. 33–34 (Yonge) (tr. C.D. Yonge)",
+        "author": "Cicero",
+        "work": "Tusculan Disputations",
+        "chunk": "62296063-1ff0-4a48-bb5f-382f53f7d0d5"
+      },
+      {
+        "label": "E. Vernon Arnold, Roman Stoicism",
+        "author": "E. Vernon Arnold",
+        "work": "Roman Stoicism",
+        "chunk": "1b1df25e-7a3e-4214-b9e2-5c628dea0f9c"
+      },
+      {
+        "label": "Aulus Gellius, Attic Nights, Book XIX, chapter 1 (tr. John C. Rolfe)",
+        "author": "Aulus Gellius",
+        "work": "Attic Nights, Book XIX, chapter 1",
+        "chunk": "53d751f4-a30b-4abe-be87-3841b90771a6"
+      },
+      {
+        "label": "Seneca, Letters 63.1–3 (tr. Richard Mott Gummere)",
+        "author": "Seneca",
+        "work": "Letters",
+        "chunk": "4c0badbb-689e-4a64-82a2-c15f21e6b567"
+      },
+      {
+        "label": "Epictetus, Enchiridion 16 (tr. George Long)",
+        "author": "Epictetus",
+        "work": "Enchiridion",
+        "chunk": "9f6c8337-12e7-4553-a44f-f90d9f733679"
+      },
+      {
+        "label": "Epictetus, Enchiridion 3 (tr. George Long)",
+        "author": "Epictetus",
+        "work": "Enchiridion",
+        "chunk": "0afed207-4cc1-44e7-826a-d2c252f9c49d"
+      },
+      {
+        "label": "Cicero, Tusculan Disputations Book III, ch. 13–14 (Yonge) (tr. C.D. Yonge)",
+        "author": "Cicero",
+        "work": "Tusculan Disputations",
+        "chunk": "6bd91a79-3ab2-4060-8c99-87e105751609"
+      },
+      {
+        "label": "Cicero, Tusculan Disputations Book III, ch. 24–25 (Yonge) (tr. C.D. Yonge)",
+        "author": "Cicero",
+        "work": "Tusculan Disputations",
+        "chunk": "36390216-0bfd-4222-b7e0-3f442f75c3aa"
+      },
+      {
+        "label": "Cicero, Tusculan Disputations Book IV, ch. 17–19 (Yonge) (tr. C.D. Yonge)",
+        "author": "Cicero",
+        "work": "Tusculan Disputations",
+        "chunk": "eab3e47a-e796-44c8-983c-9a9139ba880f"
+      },
+      {
+        "label": "Plutarch, Plutarch's Morals",
+        "author": "Plutarch",
+        "work": "Plutarch's Morals",
+        "chunk": "009f4ffb-6507-4ba1-99a3-cce2338949b8"
+      },
+      {
+        "label": "Epictetus, Discourses 1.28 (tr. George Long)",
+        "author": "Epictetus",
+        "work": "Discourses",
+        "chunk": "dfecb012-a5f9-4b35-a128-1b8216ae761a"
+      },
+      {
+        "label": "Seneca, Letters 99.1–5 (tr. Richard Mott Gummere)",
+        "author": "Seneca",
+        "work": "Letters",
+        "chunk": "99e54dff-e3b3-42f4-85b3-cf0e51c90f3e"
+      }
+    ],
+    "model": "claude",
+    "generatedAt": "2026-12-11T22:37:59.088Z"
+  },
 };

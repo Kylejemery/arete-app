@@ -3069,8 +3069,8 @@ export const PHIL_705_SESSIONS_SOURCE: Phil705Session[] = [
   "id": 17,
   "title": "Passions as False Judgments",
   "block": "Block G",
-  "primarySources": "L&S 65A–E; DL VII.110–115; Cicero, Tusculan Disputations III.24–25; Epictetus, Discourses 1.18",
-  "keyConcepts": "Pathos as false judgment; the four passions; eupatheiai (good emotions); propatheiai; apatheia",
+  "primarySources": "Diogenes Laërtius VII.110–116; Cicero, Tusculan Disputations III (Yonge's chapters 13–14, 24–25 and 30–34) and IV (chapters 5–7 and 17–19); Seneca, On Anger 2.3–4 and Letters 63 and 99; Epictetus, Enchiridion 3 and 16 and Discourses 1.28; Gellius, Attic Nights 19.1; Plutarch's essay against the Stoic view that passion is judgement; Arnold, Roman Stoicism, on the good emotions (the Long and Sedley passages are not in the course corpus and are not used here)",
+  "keyConcepts": "Passion (pathos) as irrational movement and impulse in excess; the four primary passions from two apparent goods and two apparent evils, present and future; passions as judgements (avarice as the supposition that money is a good); the two opinions in grief, about the event and about the fitting response; Cleanthes's and Chrysippus's strategies of consolation; the recentness of the opinion; the three good emotions (eupatheiai) and the absence of any good emotion answering to grief; first movements (propatheiai); freedom from passion (apatheia); the Peripatetic moderation view and the Stoic reply",
   "preSeminarBriefing": {
     "problem": "We have established that passions are excessive or misdirected impulses arising from assent to false practical propositions (Session 7). Now we go deeper. The Stoics offered one of antiquity's most radical accounts of the emotions: passions (pathē) are not feelings that happen to us but judgments we make — specifically, false judgments about value. They are cognitive errors, not mere disturbances. This means they are in principle fully within rational control.",
     "whyItMatters": "If passions are false judgments, the therapeutic program is clear: correct the judgment, and the passion dissolves. This is the philosophical basis of Stoic therapy — what Pierre Hadot calls 'spiritual exercises.' It also raises the sharpest objection to Stoicism: can you really argue yourself out of grief? Does removing passions produce a cold, inhuman life? The Stoics had precise answers.",
@@ -3134,126 +3134,126 @@ export const PHIL_705_SESSIONS_SOURCE: Phil705Session[] = [
   ],
   "exercises": [
     {
-      "title": "Exercise 17.1 — Reconstruction",
-      "body": "For each passion below, (a) identify the false proposition being assented to; (b) state the Stoic correction; (c) identify which indemonstrable you would use to derive the corrected conclusion from Stoic premises:\n1. Rage at being passed over for a promotion.\n2. Anxiety about an upcoming medical diagnosis.\n3. Elation at receiving unexpected praise.",
-      "answer": "1. Rage: False proposition: 'This is a genuine injustice that harms me — a real evil.' Correction: being passed over for promotion is a dispreferred indifferent. It may frustrate preferred goals but cannot harm virtue. Indemonstrable: 2nd (modus tollens): If this were a genuine evil, it would damage my rational capacity. It does not damage my rational capacity. Therefore it is not a genuine evil. 2. Anxiety (fear): False proposition: 'The diagnosis may reveal a genuine evil threatening me.' Correction: illness and death are dispreferred indifferents. The Sage may prefer health but does not require it for eudaimonia. Same 2nd indemonstrable. 3. Elation (pathological pleasure): False proposition: 'This praise confirms I possess a genuine good.' Correction: reputation and others' approval are preferred indifferents. True joy comes from virtue, not external validation. 2nd indemonstrable again: if praise were a genuine good, my well-being would depend on others' opinions — which it does not (Session 6)."
+      "title": "Exercise 17.1: The Two Opinions in Grief",
+      "body": "A colleague is passed over for a promotion she was promised. Two days later she says she is crushed, and adds that anyone in her place ought to be crushed.\na) Using Cicero's definition of grief, name the two opinions she holds.\nb) How would a comforter following Cleanthes proceed, and how would one following Chrysippus proceed?\nc) Which strategy is more likely to help her this week, and why might a Stoic who accepts the full value theory still choose it?",
+      "answer": "a) First, an opinion about the event: something evil is present to her, namely the lost promotion. Second, an opinion about the response: it seems right that her mind should shrink and be dejected; this is her remark that anyone in her place ought to be crushed. Cicero's definition of grief contains both: 'a recent opinion of some present evil, in which it seems to be right that the mind should shrink and be dejected.'\n\nb) The Cleanthean comforter argues that the lost promotion is not an evil at all, since on the Stoic view only vice is evil. The Chrysippean comforter leaves that question aside and works on the second opinion, persuading her that being crushed is not her duty and does nothing for her or for anyone.\n\nc) Usually the Chrysippean strategy. It does not require her to accept, in the middle of her distress, the whole Stoic theory of value. Cicero notes that a cure can be applied even when 'it be difficult to persuade any one' that the things which disturb the mind are neither good nor evil. A Stoic may hold that the promotion is indifferent and still judge that this is not the moment to argue it. The course offers that reading of Chrysippus's motive as its own."
     },
     {
-      "title": "Exercise 17.2 — Analysis",
-      "body": "The sharpest objection to the Stoic theory of passions: 'If grief at a genuine loss — the death of a child, for instance — is a cognitive error to be corrected, the Stoic therapy is not liberation but mutilation. It destroys what is most human.'\na) State the Stoic response with precision, distinguishing propatheia from passion.\nb) Does the Stoic response satisfy the objection?\nc) What would the Stoic say about the value of deep human attachments — are they themselves cognitive errors?",
-      "answer": "a) Stoic response: the first pain at a child's death is a propatheia — a natural, involuntary response. The Stoics do not ask you to eliminate it. What they ask you to eliminate is the added judgment: 'this is a genuine evil that destroys my good.' The distinction: feeling the pang (propatheia) vs. developing it into 'I am destroyed, my life is ruined, this is the worst thing that could happen' (pathos based on false judgment). b) Whether it satisfies depends on whether the added judgment is really separable from the grief. Critics (like Martha Nussbaum) argue grief and the evaluative judgment are inseparable — to love deeply is to judge the beloved's loss as a genuine evil. Stoics deny this: you can love deeply and still not require the beloved for your eudaimonia. c) Human attachments themselves are not errors — the Stoics valued friendship, family, civic engagement. The error is treating attachments as sources of unconditional happiness or viewing their loss as genuine evil. Preferred indifferents can be genuinely preferred without being required."
+      "title": "Exercise 17.2: Grief and Time",
+      "body": "a) State Cicero's argument that the fading of grief over time is evidence that grief is an opinion.\nb) Put the argument in the form of the second indemonstrable.\nc) Cicero says that some slight pricking remains when the voluntary part is subtracted. How does this remainder fit the Stoic theory, and which idea from Seneca's On Anger does it anticipate?",
+      "answer": "a) If the cause of grief and the person both stay the same, there should be no change in the grief; yet grief fades. So it is not the loss alone that causes grief, but the opinion about it, which loses its freshness. Cicero concludes that the remedy comes 'from daily reflecting that there is no real evil in the circumstance' and not from the length of time.\n\nb) If grief were a natural response caused by the loss alone, then while the loss and the person remained the same, the grief would remain the same. The grief does not remain the same while the loss and the person do. Therefore grief is not a natural response caused by the loss alone. (Session 11: if the first, the second; not the second; therefore not the first. This reconstruction is the course's own, not Cicero's wording.)\n\nc) The remainder is not grief, because it involves no assent to the opinion that something evil is present and that shrinking is right. Cicero allows it to be called natural, provided it is not called grief. It anticipates Seneca's first movements: 'the first emotion is involuntary', a stirring that comes before any judgement and is not yet a passion."
     },
     {
-      "title": "Exercise 17.3 — Socratic Proctor Warm-Up",
-      "body": "A student says: 'The Stoics say joy (chara) is a eupatheia — a rational good emotion. But joy seems to be a feeling, not a judgment. How can a feeling be rational or irrational?' Write 150–200 words on the Stoic account of how an emotional state can have a rational or irrational character.",
-      "answer": "[Open response. Strong answer: for the Stoics, all emotional states in rational beings involve propositional content — they are not bare feelings but felt assessments. Joy involves the felt endorsement of 'this present thing is genuinely good.' Fear involves 'this upcoming thing is a genuine evil.' The feeling and the judgment are one event seen from two angles — like assent and impulse (Session 7). Therefore, a feeling can be rational (based on a true judgment about genuine goods) or irrational (based on a false judgment about apparent goods). Chara is rational because it is felt endorsement of the presence of genuine goods — virtue, wisdom, philosophical progress — which really are goods. Pathological hēdonē is irrational because it is felt endorsement of 'externals are genuine goods,' which is false.]"
+      "title": "Exercise 17.3: No Good Emotion Answers to Grief",
+      "body": "Diogenes lists three good emotions; Cicero says that grief has no exact opposite.\na) Name the three good emotions and the passion each answers to.\nb) Write a valid argument, with numbered premises, for the conclusion that the sage has no rational counterpart of grief.\nc) Does it follow that the sage feels nothing when a friend dies? Use Arnold, Seneca's Letter 63 and the first movements, and say where Arnold goes beyond the ancient lists.",
+      "answer": "a) Joy answers to pleasure, caution to fear, wishing to craving. Nothing answers to grief.\n\nb) 1. Grief is the judgement that something evil is present. 2. A good emotion is the rational counterpart of a passion, resting on a true judgement of the same kind. 3. So a rational counterpart of grief would rest on the true judgement that something evil is present to the sage. 4. The only true evil is vice. 5. No vice is present in the sage. 6. So there is no true judgement that something evil is present to the sage. 7. So the sage has no rational counterpart of grief. Cicero's phrase states the result: 'a wise man is not affected by any present evil.'\n\nc) No. The first movements still occur: a stab of distress, a change of colour, tears that come before judgement. Seneca allows that even the wise man 'will be stung by an event like this, but it will be only a sting', and tells Lucilius 'we may weep, but we must not wail.' Arnold goes further and says the sage may feel a quiet sympathy and regret. That gloss is his, not a fourth entry in the ancient lists, and a careful answer says so."
     },
     {
-      "title": "Exercise 17.4 — Formal Logic",
-      "body": "Construct the Stoic argument for why there is no eupatheia corresponding to distress. The argument should use premises from the value theory and an indemonstrable:\nPremise 1: A eupatheia is a rational emotional response to something genuinely harmful.\nPremise 2: Only vice (moral error) is genuinely harmful to the rational soul.\nPremise 3: The Sage does not commit vice.\nConclusion: The Sage has nothing that is genuinely harmful to respond to with distress.\nIdentify the indemonstrable(s) used and state whether the argument is valid.",
-      "answer": "Step 1 — 1st indemonstrable: If only vice is genuinely harmful AND the Sage does not commit vice, then the Sage has no genuine harm to experience. [Premises 2 and 3 → intermediate conclusion: the Sage has no genuine harm.]\n\nStep 2 — 2nd indemonstrable (modus tollens): A eupatheia of distress would require a genuine harm present to the Sage. The Sage has no genuine harm. Therefore the Sage has no eupatheia of distress. [Contrapositive: if there were a eupatheia of distress, there would be genuine harm. There is no genuine harm. Therefore no eupatheia of distress.]\n\nThe argument is valid. The chain uses the 1st and 2nd indemonstrables. Whether it is sound depends on whether the Stoic value theory (only virtue is a genuine good; only vice is a genuine evil) is true — which is the central contested claim of Stoic ethics."
+      "title": "Exercise 17.4: Plutarch's Objection and the Stoic Reply",
+      "body": "a) State Plutarch's objection to the view that passions are judgements.\nb) Give two replies a Stoic can make from material in this course.\nc) Which reply is stronger, and what would Plutarch say back?",
+      "answer": "a) If passion and judgement were the same thing, the passion would follow the judgement at once. But it does not: we judge that we should stop fearing, or stop being angry, and the feeling goes on. As Plutarch puts it, passion follows some judgements 'but declining to follow others.'\n\nb) First, some of what goes on after the judgement is a first movement, which is not a passion and needs no assent: the trembling after danger, the flush after an insult. Second, the judgement may never have been fully made. The person says that the injury does not matter while still assenting, more deeply, to the opinion that it is a real evil. Epictetus's Medea shows this: she judged that vengeance was more profitable than sparing her children, and was deceived. On his view, show her plainly that she is deceived and she will not do it.\n\nc) [Open response. A good answer notes that the second reply risks being unfalsifiable: any lingering feeling can be explained by a hidden judgement. Plutarch might reply that this saves the theory by making it empty. A Stoic might answer that the hidden judgement shows itself in what the person does and says next, and that the therapy of Part 4 works by bringing it to light.]"
     }
   ],
   "quiz": [
     {
-      "question": "The Stoic definition of a 'passion' (pathos) is:",
+      "question": "According to Diogenes Laërtius, how did Zeno define passion?",
       "options": [
-        "A) Any strong feeling or emotional response",
-        "B) A physical sensation that bypasses the rational soul",
-        "C) Any emotion that the prokopton experiences but the Sage does not",
-        "D) An excessive impulse arising from assent to a false proposition about value"
-      ],
-      "correct": "D"
-    },
-    {
-      "question": "The four primary pathological passions in Stoic theory are:",
-      "options": [
-        "A) Fear, desire, distress, pathological pleasure",
-        "B) Anger, envy, pride, lust",
-        "C) Grief, anxiety, rage, depression",
-        "D) Cowardice, recklessness, intemperance, injustice"
-      ],
-      "correct": "A"
-    },
-    {
-      "question": "What false proposition does 'fear' (phobos) involve, on the Stoic account?",
-      "options": [
-        "A) 'This present thing is destroying me'",
-        "B) 'I am inferior to others who have more'",
-        "C) 'This upcoming external event is a genuine evil'",
-        "D) 'My virtue is insufficient to face this challenge'"
-      ],
-      "correct": "C"
-    },
-    {
-      "question": "The Greek term 'apatheia' in Stoic usage means:",
-      "options": [
-        "A) Freedom from passion — an emotional life that is transformed, not extinguished",
-        "B) Indifference and emotional numbness",
-        "C) The absence of all feeling including propatheiai",
-        "D) The state of one who has given up philosophical progress"
-      ],
-      "correct": "A"
-    },
-    {
-      "question": "The three eupatheiai (good emotions) of the Sage are:",
-      "options": [
-        "A) Courage, temperance, justice",
-        "B) Grief, love, hope",
-        "C) Fear, desire, pleasure — refined by philosophy",
-        "D) Caution (eulabeia), wishing (boulēsis), joy (chara)"
-      ],
-      "correct": "D"
-    },
-    {
-      "question": "There is no eupatheia corresponding to distress because:",
-      "options": [
-        "A) Nothing can be genuinely harmful to the Sage's rational soul — only vice is a genuine evil, and the Sage does not commit vice",
-        "B) Distress is always physiological and cannot be rational",
-        "C) The Sage never encounters anything painful",
-        "D) Distress was redefined by Chrysippus as a preferred indifferent"
-      ],
-      "correct": "A"
-    },
-    {
-      "question": "Propatheiai (pre-passions) are:",
-      "options": [
-        "A) The four pathological passions before philosophical training",
-        "B) The eupatheiai in their undeveloped form",
-        "C) Passions that have been successfully overcome",
-        "D) Involuntary first movements — automatic responses that precede rational assent and do not involve false judgments"
-      ],
-      "correct": "D"
-    },
-    {
-      "question": "What distinguishes the Sage from the non-Sage in their response to propatheiai?",
-      "options": [
-        "A) The Sage has no propatheiai; the non-Sage has many",
-        "B) The Sage allows the first movement to pass without adding assent to a false evaluative proposition; the non-Sage adds the assent and develops a full passion",
-        "C) The Sage's propatheiai are physically weaker",
-        "D) The Sage immediately argues themselves out of propatheiai using indemonstrables"
+        "A) A judgement that something is good",
+        "B) An irrational and unnatural movement in the soul, or impulse in excess",
+        "C) Any movement of the soul toward an object",
+        "D) A weakness of the body that affects the mind"
       ],
       "correct": "B"
     },
     {
-      "question": "Joy (chara) as a Stoic eupatheia is rational because:",
+      "question": "According to Cicero, why are there exactly four primary passions?",
       "options": [
-        "A) It is a mild and socially acceptable form of pleasure",
-        "B) The Sage controls its intensity through philosophical training",
-        "C) It does not involve any propositional content",
-        "D) It is felt endorsement of the presence of genuine goods — virtue and wisdom — which really are good"
+        "A) Because there are four elements",
+        "B) Because Zeno counted four parts of the soul",
+        "C) Because there are four cardinal virtues",
+        "D) Because they arise from two imagined goods and two imagined evils"
       ],
       "correct": "D"
     },
     {
-      "question": "The Stoic therapeutic claim that 'correcting the judgment corrects the passion' implies:",
+      "question": "Diogenes gives avarice as an example of a passion that is a judgement. What judgement?",
       "options": [
-        "A) Passions can only be managed, never eliminated",
-        "B) Therapy requires physical exercise as well as philosophical argument",
-        "C) Only the Sage can undergo Stoic therapy successfully",
-        "D) Passions are cognitive errors at their root — since they involve false evaluative propositions, philosophical reasoning can in principle dissolve them"
+        "A) The supposition that money is a good",
+        "B) The fear that one will become poor",
+        "C) The belief that others have more money",
+        "D) The wish to give money away"
+      ],
+      "correct": "A"
+    },
+    {
+      "question": "Besides the opinion that something evil is present, what second opinion does Cicero's definition of grief contain?",
+      "options": [
+        "A) That the evil will soon pass",
+        "B) That someone else is to blame",
+        "C) That it seems right that the mind should shrink and be dejected",
+        "D) That the evil could have been avoided"
+      ],
+      "correct": "C"
+    },
+    {
+      "question": "What did Chrysippus think was the main thing in comforting someone who grieves?",
+      "options": [
+        "A) Proving that what is lamented is no evil",
+        "B) Removing the opinion that to grieve is his bounden duty",
+        "C) Waiting for time to heal",
+        "D) Distracting him with pleasure"
+      ],
+      "correct": "B"
+    },
+    {
+      "question": "In what sense must the opinion of present evil be recent for it to count as grief?",
+      "options": [
+        "A) As long as the imagined evil keeps its force, vigour or freshness",
+        "B) Only within a few days of the loss",
+        "C) Only before the funeral",
+        "D) Only if the person learned of the loss suddenly"
+      ],
+      "correct": "A"
+    },
+    {
+      "question": "Which are the three good emotions that Diogenes lists?",
+      "options": [
+        "A) Courage, justice and wisdom",
+        "B) Pity, envy and rivalry",
+        "C) Love, hope and friendship",
+        "D) Joy, caution and wishing"
       ],
       "correct": "D"
+    },
+    {
+      "question": "Why does no good emotion answer to grief?",
+      "options": [
+        "A) Because grief is always irrational and so has no counterpart",
+        "B) Because the Stoics forgot to name one",
+        "C) Because a wise man is not affected by any present evil",
+        "D) Because grief is a species of fear"
+      ],
+      "correct": "C"
+    },
+    {
+      "question": "In Cicero's image, the man who tries to set bounds to the passions is like one who:",
+      "options": [
+        "A) Throws himself from Leucate believing he can stop whenever he pleases",
+        "B) Tries to hold back the sea with his hands",
+        "C) Pushes a cylinder down a slope",
+        "D) Builds a house without foundations"
+      ],
+      "correct": "A"
+    },
+    {
+      "question": "What is Plutarch's objection to the view that passions are judgements?",
+      "options": [
+        "A) That animals have no judgements but have passions",
+        "B) That passion follows some judgements but declines to follow others",
+        "C) That judgements are always true",
+        "D) That the passions are located in the heart"
+      ],
+      "correct": "B"
     }
   ]
 },
