@@ -1347,7 +1347,7 @@ export const PHIL_705_SESSIONS_SOURCE: Phil705Session[] = [
     id: 8,
     title: 'Propositions: Axiōmata',
     block: 'Block C',
-    primarySources: 'L&S 34A–E; DL VII.65–76; L&S 35A–C',
+    primarySources: 'Diogenes Laërtius VII.65–76; Cicero, Academica (Lucullus) and On Fate 6–8; Epictetus, Discourses 1.7, 1.26; Enchiridion 52 (L&S 34, 35, 38)',
     keyConcepts: 'Simple vs. complex axiōmata; negation; conjunction; disjunction; the conditional (sunēmmenon)',
     preSeminarBriefing: {
       problem:
@@ -1404,9 +1404,9 @@ export const PHIL_705_SESSIONS_SOURCE: Phil705Session[] = [
       {
         title: 'Exercise 8.1 — Reconstruction',
         body:
-          "Classify each of the following as: simple definite, simple indefinite, conjunction, exclusive disjunction, or conditional. Then state the truth conditions — under what circumstances is it true?\na) 'If virtue is sufficient for happiness, the Sage is always happy.'\nb) 'It is day and Socrates is walking.'\nc) 'Either Cato is a Sage or Cato is a fool.' (Stoic context: there is no middle ground)\nd) 'Someone is making progress toward virtue.'\ne) 'Epictetus is enslaved.'",
+          "Classify each of the following as: simple affirmative (a name with a predicate), simple definite (a demonstrative with a predicate), simple indefinite, conjunction, exclusive disjunction, or conditional. Then state the truth conditions — under what circumstances is it true?\na) 'If virtue is sufficient for happiness, the Sage is always happy.'\nb) 'It is day and Socrates is walking.'\nc) 'Either Cato is a Sage or Cato is a fool.' (Stoic context: there is no middle ground)\nd) 'Someone is making progress toward virtue.'\ne) 'Epictetus is enslaved.'",
         answer:
-          "a) Conditional (sunēmmenon) — true if 'virtue sufficient for happiness and Sage not always happy' is impossible; i.e., true if virtue-happiness entails Sage-happiness. b) Conjunction — true if both 'it is day' AND 'Socrates is walking' are true. c) Exclusive disjunction — true if exactly one of the two disjuncts is true (and the Stoics would say this exclusive structure is correct: there is no intermediate state). d) Simple indefinite — true if at least one person is making progress. e) Simple definite — true if the historical fact holds.",
+          "a) Conditional (sunēmmenon) — true if 'virtue sufficient for happiness and Sage not always happy' is impossible; i.e., true if virtue-happiness entails Sage-happiness. b) Conjunction — true if both 'it is day' AND 'Socrates is walking' are true. c) Exclusive disjunction — true if exactly one of the two disjuncts is true (and the Stoics would say this exclusive structure is correct: there is no intermediate state). d) Simple indefinite: true if at least one person is making progress. e) Simple affirmative in Diogenes\'s terms, a name in the nominative with a predicate, like Dion is walking; it is true if the man named is in that state. A definite proposition, in his terms, needs a demonstrative, as in This man is enslaved, said while pointing.",
       },
       {
         title: 'Exercise 8.2 — Analysis',
@@ -1418,9 +1418,9 @@ export const PHIL_705_SESSIONS_SOURCE: Phil705Session[] = [
       {
         title: 'Exercise 8.3 — Socratic Proctor Warm-Up',
         body:
-          "The Stoics used exclusive disjunction ('either P or Q, but not both'). Modern logic typically uses inclusive disjunction by default ('P or Q, or both'). Write 150–200 words arguing for the Stoic preference for exclusive disjunction. What does exclusive 'or' capture that inclusive 'or' misses? Are there contexts where inclusive 'or' is better?",
+          "Cicero reports that Diodorus admits as possible only what is or will be true, while Chrysippus holds that a precious stone which will never be broken can still be broken. Diogenes defines the possible as what 'admits of being true, there being nothing in external circumstances to prevent it being true.' Write 150–200 words: which of the two views does Diogenes\'s definition express, and why did Chrysippus, who believed that everything happens by fate, need the possible to reach beyond what actually happens?",
         answer:
-          "[Open response. Strong answer for exclusive: exclusive 'or' captures genuine alternatives — situations where the two options genuinely exclude each other. 'Either you are a Sage or you are a fool' (Stoic doctrine: no intermediate) is a genuine exclusive disjunction. Exclusive 'or' is more informative: it tells you not just that at least one option holds but that exactly one does. For inclusive: 'Either it will rain or I will bring an umbrella' — you might do both, and that's fine. Legal and everyday language often uses inclusive 'or.' The Stoics may have preferred exclusive because their logical system emphasized strict, necessary connections rather than weak sufficient conditions.]",
+          "[Open response. A strong answer: Diogenes\'s definition is the Chrysippean, intrinsic one. A proposition is possible if it is fit to be true and nothing outside stops it, whether or not it ever comes true, so the unbroken stone may be broken. Diodorus ties possibility to actual history: only what is or will be true is possible, so whatever never happens was impossible. Chrysippus needed the gap because on Diodorus\'s definitions every true prediction becomes a necessity and every false one an impossibility, as Cicero argues with the example of Fabius and the dog star. Fate would then leave no room for anything to be possible except what happens. A good answer may add Zeller\'s suspicion that the Stoics valued the theory chiefly as an escape from that difficulty, and note that Chrysippus treated true propositions about the past as necessary, since the past cannot change from true to false.]",
       },
       {
         title: 'Exercise 8.4 — Formal Logic',
@@ -1479,7 +1479,7 @@ export const PHIL_705_SESSIONS_SOURCE: Phil705Session[] = [
       {
         question: "Chrysippus's 'conflict criterion' for the conditional requires that:",
         options: [
-          'A) The negation of the consequent be incompatible with the antecedent — a necessary connection holds',
+          'A) The negation of the consequent be incompatible with the antecedent, so that a genuine connection holds',
           'B) The antecedent and consequent both be true',
           'C) The conditional be assented to by a rational being',
           'D) The antecedent be a simple proposition',
@@ -1487,8 +1487,13 @@ export const PHIL_705_SESSIONS_SOURCE: Phil705Session[] = [
         correct: 'A',
       },
       {
-        question: 'The philosopher who rediscovered the Chrysippan strict conditional in the early twentieth century was:',
-        options: ['A) Bertrand Russell', 'B) C.I. Lewis', 'C) Gottlob Frege', 'D) Ludwig Wittgenstein'],
+        question: "According to the Stoic doctrine Zeller reports, the conditional 'If Dion is alive now, he will continue to live' is:",
+        options: [
+          'A) Always true, because a true proposition cannot change its truth value',
+          "B) True at present, but it ceases to be true at the last moment of Dion\'s life",
+          'C) Never true, because it concerns the future',
+          'D) Neither true nor false, because it is a question in disguise',
+        ],
         correct: 'B',
       },
       {
@@ -1507,14 +1512,14 @@ export const PHIL_705_SESSIONS_SOURCE: Phil705Session[] = [
         correct: 'A',
       },
       {
-        question: 'The distinction between material implication and strict implication matters for Stoic logic because:',
+        question: "Cicero\'s example of a precious stone that will never be broken illustrates which disagreement?",
         options: [
-          'A) Material implication is always false; strict implication is always true',
-          'B) The Stoics used material implication; Chrysippus used strict implication for the conditional',
-          'C) Only strict implication can appear in a conjunction',
-          'D) The Stoic argument forms (the indemonstrables) require genuine necessary connections, not just factual co-occurrence',
+          'A) Chrysippus holds the stone can be broken though it never will be; Diodorus admits as possible only what is or will be true',
+          'B) Philo holds the stone is necessarily unbroken; Chrysippus holds that its being broken is impossible',
+          'C) Diodorus holds the stone can be broken; Chrysippus holds that only what happens is possible',
+          'D) Zeno and Cleanthes disagree over whether stones are bodies',
         ],
-        correct: 'D',
+        correct: 'A',
       },
     ],
   },

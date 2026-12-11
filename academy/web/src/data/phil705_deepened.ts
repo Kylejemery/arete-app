@@ -1250,4 +1250,191 @@ export const PHIL705_DEEPENED: Record<number, DeepenedSession> = {
     "model": "claude",
     "generatedAt": "2026-12-11T21:35:28.437Z"
   },
+  8: {
+    "briefing": "Session 3 laid out the Stoic map of sayings: the finished and the unfinished, and among the finished the one kind that is true or false, the axioma. This session goes back to that kind and asks what sort of thing it is. Chrysippus, in his Dialectical Definitions, called it \"that which in and by itself can be denied or affirmed,\" and gave It is day and Dion is walking as examples. Both examples are tensed. It is day is true now and will be false tonight, and the Stoics did not treat that as a defect to be removed. Their proposition is said at a time, is true at a time, and can change its truth value while remaining the same proposition.\n\nThat one feature runs through the whole session. It shapes the Stoic definitions of the possible and the necessary, which Diogenes reports as properties of propositions. It sharpens the quarrel between Chrysippus and Diodorus Cronus over whether something that will never happen could have happened. And it lies under the famous dispute over the conditional, where Cicero, answering Lucullus, says that on a sentence as plain as If it is day, it shines, \"Diodorus has one opinion, Philo another, Chrysippus a third.\"\n\nEarlier versions of this course said that Chrysippus built a complete propositional calculus centuries before Frege. The truth is more interesting and harder to state. The Stoics did claim, as Benson Mates reports, that every valid argument could be reduced to five basic forms, but the rules that would let us test that claim are lost, and so are all of Chrysippus's logical books. Eduard Zeller, in the nineteenth century, dismissed the whole enterprise as trifling with forms. Mates, writing after modern logic had made the Stoic connectives familiar again, treated the debate over the conditional as philosophically serious and long mischaracterized. By the end of this session you should be able to say why both verdicts were possible.\n\nThere is also a practical reason, and Epictetus gives it. A student of philosophy, he says, must learn \"how one thing is a consequence of other things, and when one thing follows from one thing, and when it follows from several collectively.\" He wants this for use, not display. A premise granted in the morning may be false by evening, and someone who does not notice will be led by his own concessions to a conclusion he no longer has any reason to accept.\n\nWatch the verbs Diogenes uses for the connectives. The conditional promises; the inferential and the disjunctive conjunctions guarantee. Each compound proposition is a commitment of a definite shape, and its truth condition says exactly when the commitment is kept. Watch also where the Stoics put time and modality. They attach both to the proposition itself, where much modern logic, following Frege, attaches them to a sentence's use at a time and keeps the thing that is true or false timeless. That comparison is mine, not the ancient sources', and Mates's reading of Diodorus is the place to test it.\n\nCome with three short answers. First, give one proposition that changes its truth value during a day and one that the Stoics would call necessary, and say what Diogenes's definitions make of each. Second, explain in two sentences why Diodorus says that a stone which will never be broken cannot be broken, while Chrysippus says it can. Third, state the Stoic truth condition for If it is day, Dion is walking, and say why the conditional is false even on a day when Dion happens to be out walking.",
+    "briefingFields": {
+      "problem": "Session 3 laid out the Stoic map of sayings: the finished and the unfinished, and among the finished the one kind that is true or false, the axioma. This session goes back to that kind and asks what sort of thing it is. Chrysippus, in his Dialectical Definitions, called it \"that which in and by itself can be denied or affirmed,\" and gave It is day and Dion is walking as examples. Both examples are tensed. It is day is true now and will be false tonight, and the Stoics did not treat that as a defect to be removed. Their proposition is said at a time, is true at a time, and can change its truth value while remaining the same proposition.\n\nThat one feature runs through the whole session. It shapes the Stoic definitions of the possible and the necessary, which Diogenes reports as properties of propositions. It sharpens the quarrel between Chrysippus and Diodorus Cronus over whether something that will never happen could have happened. And it lies under the famous dispute over the conditional, where Cicero, answering Lucullus, says that on a sentence as plain as If it is day, it shines, \"Diodorus has one opinion, Philo another, Chrysippus a third.\"",
+      "whyItMatters": "Earlier versions of this course said that Chrysippus built a complete propositional calculus centuries before Frege. The truth is more interesting and harder to state. The Stoics did claim, as Benson Mates reports, that every valid argument could be reduced to five basic forms, but the rules that would let us test that claim are lost, and so are all of Chrysippus's logical books. Eduard Zeller, in the nineteenth century, dismissed the whole enterprise as trifling with forms. Mates, writing after modern logic had made the Stoic connectives familiar again, treated the debate over the conditional as philosophically serious and long mischaracterized. By the end of this session you should be able to say why both verdicts were possible.\n\nThere is also a practical reason, and Epictetus gives it. A student of philosophy, he says, must learn \"how one thing is a consequence of other things, and when one thing follows from one thing, and when it follows from several collectively.\" He wants this for use, not display. A premise granted in the morning may be false by evening, and someone who does not notice will be led by his own concessions to a conclusion he no longer has any reason to accept.",
+      "whatToWatchFor": "Watch the verbs Diogenes uses for the connectives. The conditional promises; the inferential and the disjunctive conjunctions guarantee. Each compound proposition is a commitment of a definite shape, and its truth condition says exactly when the commitment is kept. Watch also where the Stoics put time and modality. They attach both to the proposition itself, where much modern logic, following Frege, attaches them to a sentence's use at a time and keeps the thing that is true or false timeless. That comparison is mine, not the ancient sources', and Mates's reading of Diodorus is the place to test it.",
+      "yourTask": "Come with three short answers. First, give one proposition that changes its truth value during a day and one that the Stoics would call necessary, and say what Diogenes's definitions make of each. Second, explain in two sentences why Diodorus says that a stone which will never be broken cannot be broken, while Chrysippus says it can. Third, state the Stoic truth condition for If it is day, Dion is walking, and say why the conditional is false even on a day when Dion happens to be out walking."
+    },
+    "parts": [
+      {
+        "title": "Said Now, True Now",
+        "content": [
+          "Begin with the definition Diogenes preserves from Chrysippus's Dialectical Definitions. A judgement is what \"in and by itself can be denied or affirmed,\" and the examples are It is day and Dion is walking. Diogenes then states the truth condition as plainly as it can be stated: \"Now, if it really is day, the judgement before us is true, but if not, it is false.\" Nothing in that sentence fixes a date. The same axioma, It is day, is true at noon and false at midnight. Session 3 called the axioma a complete lekton that asserts. This session adds that what it asserts is asserted of the present, so its truth is a matter of when.",
+          "The Stoics had a name for propositions whose truth value changes. Zeller gathers the evidence in a note: \"a true conditional sentence may become false in time. The sentence, If Dion is alive now, he will continue to live, is true at the present moment; but in the last moment of Dion's life it will cease to be true.\" Such propositions were called metapiptonta, the ones that change over. Chrysippus is said to have written about them, though Zeller notes that Diogenes's catalogue lists two treatises on the subject as spurious. The point reaches beyond conditionals. Any proposition about the present can change over, and the Stoics built that fact into their logic instead of defining it away.",
+          "Much modern logic takes the other road. In the tradition that runs from Frege, what is true or false is fixed once for all, and a sentence like It is day expresses different thoughts at different times, each of them true or false forever. Mates draws on this contrast when he explains Diodorus Cronus: the parts of a Diodorean conditional are best read as propositional functions with a hidden variable for time, not as propositions with fixed values, and he notes that Frege made a structurally similar point about conditionals indexed to times. The Stoics, by contrast, let the axioma itself carry its time. Neither choice is forced, and each has costs that will show in Session 9, on the paradoxes of the conditional, and Session 13, on the Liar.",
+          "Epictetus saw the practical side of this. In his discourse on changing premises he compares a granted premise to a loan. Having borrowed once does not make a man a debtor now; the debt must still be outstanding. In the same way, granting the premises does not by itself bind you to the conclusion: \"you must abide by what you have granted,\" and the premises must still be what they were. When they have changed, he says, we must withdraw, and then \"the inference is now not our inference, nor does it result with our assent, since we have withdrawn from the premises which we granted.\" A proposition that has changed over releases the person who accepted it. This is the doctrine of metapiptonta turned into a rule of conduct in argument.",
+          "Epictetus then asks whether a hypothesis, once allowed, must always be kept, and he imagines an opponent who says, \"If you admit the hypothesis of a possibility, I will draw you to an impossibility.\" He thinks a sensible person should not run from such a challenge, but should meet it carefully. Meeting it requires knowing what the Stoics meant by possible, and that is the subject of the next part."
+        ]
+      },
+      {
+        "title": "Possible, Necessary, Probable",
+        "content": [
+          "Diogenes gives the modal vocabulary straight after the compound propositions, and he gives it as a classification of propositions. \"A proposition is possible which admits of being true, there being nothing in external circumstances to prevent it being true,\" and his example is Diocles is alive. \"Impossible is one which does not admit of being true,\" as The earth flies. Necessity has two clauses: \"That is necessary which besides being true does not admit of being false or, while it may admit of being false, is prevented from being false by circumstances external to itself,\" and the example is Virtue is beneficial. The not necessary is what is true but could be false if nothing outside prevents it, as Dion is walking.",
+          "Two features of these definitions deserve attention. The first is that possibility depends on the proposition's own fitness for truth together with the absence of any hindrance. Mates calls this an intrinsic view of possibility and sets it against the actualist view of Diodorus, on which only what is or will be true is possible. The second is the odd second clause of necessity. A proposition may in itself admit of being false and still be necessary, because something outside it prevents it from being false. That clause makes room for the Stoic cosmos, where the chain of causes can close off alternatives that the proposition, taken by itself, leaves open. Mates tentatively reads this passage of Diogenes as Chrysippus's mature view.",
+          "The disagreement with Diodorus was famous, and Cicero's treatise on fate puts it at the centre. Diodorus \"only admits that to be possible which is either true or will be true; and what ever will be true, that he says is unavoidable; and whatever will not be true, that he says is impossible.\" Chrysippus refused this. Cicero, addressing the Stoics directly, says that they \"regard as possible that which will never happen, as, for instance, that this precious stone may be broken, though it never will be.\" He adds that they deny that Cypselus was bound to rule Corinth, even though an oracle had foretold it long before.",
+          "Why should a logician care whether an unbroken stone could have been broken? Because the Stoics also held that everything happens by fate, and Diodorus's definitions would turn every true prediction into a necessity and every false one into an impossibility. Cicero presses exactly this. Suppose it is true that if anyone is born at the rising of the dog star, he will not die at sea, and suppose Fabius was born then. It follows that the statement \"Fabius will die in the sea, is of that kind which is impossible,\" and from there Cicero draws the general moral: \"Every proposition, then, relative to the future, which is false, in fact must be regarded as impossible.\" Chrysippus needed possibility to reach further than actuality, or fate would collapse into the Diodorean view that only what happens can happen.",
+          "Cicero adds a detail that complicates the picture. Chrysippus held that \"in past propositions all statements which are true are necessary, according to Chrysippus, who disagrees with his master\" Cleanthes, because what is past cannot change from true to false. So a proposition about the present can change over, but one about the past cannot. Zeller is unimpressed by the whole theory. He says the Stoics valued it \"in the hope of escaping thereby the difficulties which necessarily result from their views on freedom and necessity,\" and he calls it in itself of no great value. Keep that charge for Session 16, where fate is the topic. For now, notice what the dispute shows about propositions: Chrysippus needs a proposition to have a capacity for truth of its own, one that does not reduce to whether events will in fact make it true.",
+          "Diogenes adds two softer categories that matter more for life than for proof. \"A probable judgement is one which induces to assent,\" and his example is that whoever gave birth to anything is that thing's mother, which is not necessarily true, \"for the hen is not mother of an egg.\" A reasonable proposition \"is one which has to start with more chances of being true than not,\" as I shall be alive tomorrow. These are not modal terms in the strict sense. They describe how a proposition stands toward a mind that has to decide. Session 14 will return to them, because the sage must often act when the reasonable is all that is on offer."
+        ]
+      },
+      {
+        "title": "What the Connectives Promise",
+        "content": [
+          "Session 3 introduced the compound propositions. Here the task is to read their truth conditions as exactly as Diogenes states them. The disjunction is built with either, as in Either it is day or it is night, and \"This conjunction guarantees that one or other of the alternatives is false.\" Read alone, Hicks's sentence would allow both parts to be false. The Stoic disjunction was stricter: as Mates reports the evidence, it was exclusive, true when exactly one part is true, and the Stoics defined it with the help of negation and equivalence. Zeller warns that \"next to no information has reached us\" about the disjunctive judgement, so the exclusive reading rests on a handful of reports and on the forms of argument built from it, which Session 11 will examine.",
+          "The inferential proposition, built with since, says more than the conditional. Its conjunction \"guarantees both that the second thing follows from the first and that the first is really a fact.\" So Since it is day, the sun is above the horizon is true by day and false at night. The causal proposition adds an asymmetry. Because it is day, it is light is true because its conclusion \"really follows from a premiss itself true, though the premiss does not follow conversely from the conclusion.\" Light follows from day, but day does not follow from light, since a lamp gives light at night.",
+          "Diogenes completes the list with propositions that compare, built on rather and than, as It is rather day than night, and their counterpart, which \"declares what is less the fact.\" The list is not a random inventory. Zeller says the Stoics enumerated the kinds of proposition \"with the greatest precision,\" deriving them from the forms of syntax, and his summary of the compound kinds runs: \"hypothetical, corroborative, copulative, disjunctive, comparative, and causal.\" Each name corresponds to a Greek particle: if, since, and, either, rather, because. Stoic logic is in this sense a grammar of commitments, and each particle names a different commitment.",
+          "The conditional is where this precision became controversy. Cicero, replying to Lucullus in the Academica, uses it to show how far the dogmatists are from agreeing among themselves. On a sentence \"connected in this manner, If it is day, it shines, how great a contest there is; Diodorus has one opinion, Philo another, Chrysippus a third.\" Zeller explains the background from Sextus Empiricus. All the dialecticians agreed that a conditional is sound when its consequent follows from its antecedent. They quarrelled over when, and how, it follows.",
+          "Philo, a pupil of Diodorus, gave the weakest test. Zeller reports that he \"declared all conditional sentences to be right in which a false inferential clause is not drawn from a true leading clause.\" On that view a conditional is true when both parts are true, when both are false, or when the first is false and the second true. Mates, following Peirce, identifies this with the material conditional of modern logic. He also points out that the ancient sources list the four combinations of truth values in a fixed order and mark only one of them false, which is very close to a truth table.",
+          "Diodorus asked for more. On Mates's reconstruction, a Diodorean conditional is true only if it neither is nor ever was possible for its antecedent to be true and its consequent false, which comes to Philo's condition holding at every moment of time. If it is day, I am conversing may pass Philo's test now, while I am talking in daylight, but it fails Diodorus's, because there will be a day when I am silent. Here the tensed proposition of Part 1 does real work. Diodorus judges a conditional by running it through every moment at which its parts change their values.",
+          "The third test is the one Diogenes gives as the Stoic rule. \"A hypothetical proposition is therefore true, if the contradictory of its conclusion is incompatible with its premiss,\" so If it is day, it is light is true, while If it is day, Dion is walking is false, \"For the statement Dion is not walking does not conflict with the premiss It is day.\" Zeller credits this criterion to Chrysippus. Mates is more careful: he calls the attribution tentative and says he can find little direct evidence for it. The safe claim is that conflict was the school's criterion by the time of Diogenes's source.",
+          "Notice what the conflict test does to If it is day, Dion is walking. On a day when Dion is in fact out walking, both parts are true, and Philo would accept the conditional. The Stoic would not, because nothing in its being day rules out Dion sitting still. The conditional claims a connection, and the connection is missing. Sextus, as Zeller reports him, also knew a fourth and stricter view, on which the consequent must be potentially contained in the antecedent. And when the leading clause of a sound conditional reveals the concluding one, Zeller notes, \"it is also called an indication or suggestive sign.\" That is how the Stoic theory of the conditional became a theory of evidence, of the kind If there is smoke, there is fire."
+        ]
+      },
+      {
+        "title": "A Calculus Before Frege?",
+        "content": [
+          "It has become common to say that the Stoics invented the logic of propositions, and the claim has a solid core. Mates, following Łukasiewicz, argues that Stoic logic takes whole sentences as the values of its variables, where Aristotle's takes class terms, and that the two systems cannot be merged without distortion. The Stoic schemata confirm this. Diogenes's example of a mood, If the first, then the second; but the first is, therefore the second is, uses ordinal numbers to stand for propositions, not for terms such as man or mortal.",
+          "The Stoics also claimed more. Mates reports that they held their system to be complete, with every valid argument reducible to combinations of five basic undemonstrated forms, and that they stated exact rules for that reduction, of which two, perhaps three, survive. Whether the system really was complete cannot be settled, because the missing rules are missing. So the honest form of the claim is this: the Stoics built a logic of propositions, gave its connectives truth conditions, and claimed completeness for it, but the claim cannot now be checked and should not be repeated as a result. Calling it a calculus three centuries before Frege, as an earlier version of this course did, gets both the evidence and the date wrong, since more than two thousand years separate Chrysippus from Frege.",
+          "Zeller's verdict ran the other way. \"No very high estimate can therefore be formed of the formal logic of the Stoics,\" he writes, and he charges them with \"the most useless trifling with forms.\" He even says: \"Assuredly it was no improvement for Chrysippus to regard the hypothetical rather than the categorical as the original form of inference.\" From where Zeller stood, with Aristotle's syllogistic as the measure of logic, the Stoic preference for the conditional looked like a step backward. From where Mates stood, after Frege and Russell had rebuilt logic on the connectives, the same preference looked like foresight. The texts did not change between the two scholars. The standard did.",
+          "Both verdicts rest on thin evidence, and Mates is frank about why. The writings of Zeno, Cleanthes and Chrysippus, and of the Megarians Diodorus and Philo, are entirely lost. What we know comes through sources that were hostile or indifferent: Sextus Empiricus and Diogenes are the most reliable, with fragments from Cicero, Galen, Boethius, Alexander of Aphrodisias and others. Epictetus and Seneca were friendly but kept to ethics. When a source is arguing against Chrysippus, as Cicero is in the treatise on fate, where he mocks Chrysippus for teaching the astrologers how to phrase their predictions and calls Diodorus the rational one, we should read the report as an opponent's.",
+          "The Roman Stoics themselves were wary of the field. Arnold observes that the Stoics of the Roman period, Epictetus excepted, were weak dialecticians who \"never cease to warn their hearers against its fascinations.\" Seneca thought many logical questions had nothing to do with real life, and Marcus Aurelius thanked the gods that he had not wasted his time on syllogisms. Epictetus, the exception, complained that his students never got beyond resolving syllogisms.",
+          "Epictetus's position is the most useful one for this course, because he avoids both enthusiasm and contempt. He rebukes a student for reading hypothetical arguments to impress a dinner party, yet he asks how a man who cannot follow a complex syllogism can be trusted to praise or blame anyone, \"when in such small matters as a hypothetical syllogism he who praises cannot see what is consequent on the hypothesis.\" Near the end of the Enchiridion he ranks the three topics of philosophy. The first is the use of precepts, such as that we must not lie. The second is their demonstration. The third asks \"How is this a demonstration? For what is demonstration, what is consequence, what is contradiction, what is truth, what is falsehood?\"",
+          "Everything in this session belongs to that third topic: what a proposition is, when it is true, and what follows from what. Epictetus insists that \"the most necessary and that on which we ought to rest is the first,\" and he names what happens when the order is reversed: \"Therefore we lie; but the demonstration that we ought not to lie we have ready to hand.\" Mates records a Stoic distinction that fits here. Lying belongs to character and motive, so anyone may utter a false proposition, but only a defective character lies. The logic of axiomata tells you when a sentence is false. It cannot make you unwilling to say it. That is why the Stoics placed logic inside philosophy as a whole and not above it."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Diogenes Laërtius, Lives of Eminent Philosophers, Book VII 7.63–7.66 (tr. R.D. Hicks)",
+        "author": "Diogenes Laërtius",
+        "work": "Lives of Eminent Philosophers, Book VII",
+        "chunk": "c572fc1b-0fbb-4c1e-8f46-37b5ac420b62"
+      },
+      {
+        "label": "Diogenes Laërtius, Lives of Eminent Philosophers, Book VII 7.74–7.77 (tr. R.D. Hicks)",
+        "author": "Diogenes Laërtius",
+        "work": "Lives of Eminent Philosophers, Book VII",
+        "chunk": "0b12119b-5019-4600-98b9-20bc2cc1139a"
+      },
+      {
+        "label": "Cicero, Academica (tr. C.D. Yonge)",
+        "author": "Cicero",
+        "work": "Academica",
+        "chunk": "4efe45f7-9f29-4a94-94c1-6c2cbc23bc22"
+      },
+      {
+        "label": "Benson Mates, Stoic Logic",
+        "author": "Benson Mates",
+        "work": "Stoic Logic",
+        "chunk": "bb329ba6-71a0-4bd3-8178-77231d997169"
+      },
+      {
+        "label": "Eduard Zeller, The Stoics, Epicureans and Sceptics (tr. Oswald J. Reichel)",
+        "author": "Eduard Zeller",
+        "work": "The Stoics, Epicureans and Sceptics",
+        "chunk": "ef102252-9e87-4f45-9ce9-417bb572e8fa"
+      },
+      {
+        "label": "Epictetus, Discourses 1.7 (tr. George Long)",
+        "author": "Epictetus",
+        "work": "Discourses",
+        "chunk": "9284eb0a-c323-4b0d-8c3c-fbd5d1c04159"
+      },
+      {
+        "label": "Diogenes Laërtius, Lives of Eminent Philosophers, Book VII 7.69–7.72 (tr. R.D. Hicks)",
+        "author": "Diogenes Laërtius",
+        "work": "Lives of Eminent Philosophers, Book VII",
+        "chunk": "0188bfdf-30f2-4517-8244-1fa27d5ae588"
+      },
+      {
+        "label": "Diogenes Laërtius, Lives of Eminent Philosophers, Book VII 7.72–7.74 (tr. R.D. Hicks)",
+        "author": "Diogenes Laërtius",
+        "work": "Lives of Eminent Philosophers, Book VII",
+        "chunk": "14f8f3d9-bf33-4ed6-a6ed-ae36b9bfdc6b"
+      },
+      {
+        "label": "Benson Mates, Stoic Logic",
+        "author": "Benson Mates",
+        "work": "Stoic Logic",
+        "chunk": "3e60374c-f5db-4e1b-8d8e-407c7bc2a2f8"
+      },
+      {
+        "label": "Cicero, De Fato (tr. C.D. Yonge)",
+        "author": "Cicero",
+        "work": "De Fato",
+        "chunk": "549c888b-0585-43eb-80ed-1e959d7eb678"
+      },
+      {
+        "label": "Eduard Zeller, The Stoics, Epicureans and Sceptics (tr. Oswald J. Reichel)",
+        "author": "Eduard Zeller",
+        "work": "The Stoics, Epicureans and Sceptics",
+        "chunk": "05958d2e-5680-46e2-a7aa-bb5c95a250b7"
+      },
+      {
+        "label": "Epictetus, Discourses 1.7 (tr. George Long)",
+        "author": "Epictetus",
+        "work": "Discourses",
+        "chunk": "9cd234b8-a6ac-43ad-9f6b-620d1ab02c06"
+      },
+      {
+        "label": "Benson Mates, Stoic Logic",
+        "author": "Benson Mates",
+        "work": "Stoic Logic",
+        "chunk": "37ac733f-948a-4d2e-8996-19799e3d2f0b"
+      },
+      {
+        "label": "Cicero, De Fato (tr. C.D. Yonge)",
+        "author": "Cicero",
+        "work": "De Fato",
+        "chunk": "dfd1d864-021a-4b4a-b9b6-71223d8d16fb"
+      },
+      {
+        "label": "Eduard Zeller, The Stoics, Epicureans and Sceptics (tr. Oswald J. Reichel)",
+        "author": "Eduard Zeller",
+        "work": "The Stoics, Epicureans and Sceptics",
+        "chunk": "f690b358-9c5c-4a53-9a11-21837ed38aec"
+      },
+      {
+        "label": "Benson Mates, Stoic Logic",
+        "author": "Benson Mates",
+        "work": "Stoic Logic",
+        "chunk": "521a835c-6f21-4aec-b84d-7567c47f4902"
+      },
+      {
+        "label": "Eduard Zeller, The Stoics, Epicureans and Sceptics (tr. Oswald J. Reichel)",
+        "author": "Eduard Zeller",
+        "work": "The Stoics, Epicureans and Sceptics",
+        "chunk": "273f302f-1f2e-455e-a516-09032262b788"
+      },
+      {
+        "label": "Eduard Zeller, The Stoics, Epicureans and Sceptics (tr. Oswald J. Reichel)",
+        "author": "Eduard Zeller",
+        "work": "The Stoics, Epicureans and Sceptics",
+        "chunk": "524a0d82-8e4b-4147-a8ef-0cfa6cb6d760"
+      },
+      {
+        "label": "E. Vernon Arnold, Roman Stoicism",
+        "author": "E. Vernon Arnold",
+        "work": "Roman Stoicism",
+        "chunk": "e9cc4772-d099-4600-beee-5fe404839bf3"
+      },
+      {
+        "label": "Epictetus, Discourses 1.26 (tr. George Long)",
+        "author": "Epictetus",
+        "work": "Discourses",
+        "chunk": "5686ae94-ba94-4b55-b9f9-ce124b697b04"
+      },
+      {
+        "label": "Epictetus, Enchiridion 52 (tr. George Long)",
+        "author": "Epictetus",
+        "work": "Enchiridion",
+        "chunk": "71872775-1d8a-4055-ae76-eaa5c44055dd"
+      }
+    ],
+    "model": "claude",
+    "generatedAt": "2026-12-11T21:42:44.798Z"
+  },
 };
