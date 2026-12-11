@@ -631,7 +631,7 @@ export const PHIL_705_SESSIONS_SOURCE: Phil705Session[] = [
     id: 4,
     title: 'Impressions I: Phantasia',
     block: 'Block B',
-    primarySources: 'L&S 39A–C; Diogenes Laertius VII.45–46',
+    primarySources: 'Diogenes Laërtius VII.45–53, 157–159; Epictetus, Discourses 1.1, 1.6, 1.20; Seneca, Letter 113 (L&S 39A–C)',
     keyConcepts: 'Phantasia (impression); hēgemonikon (ruling faculty); alteration; rational vs. non-rational impressions',
     preSeminarBriefing: {
       problem:
@@ -682,14 +682,14 @@ export const PHIL_705_SESSIONS_SOURCE: Phil705Session[] = [
         body:
           "The Stoics held two different metaphors for impressions: Zeno's seal-in-wax model and Chrysippus's alteration model. a) What is the philosophical problem with the seal-in-wax model that led Chrysippus to revise it? b) Does the alteration model avoid that problem? What new questions does it raise? c) Can you think of a modern analogy (from neuroscience, computing, or everyday life) that better captures what the Stoics were trying to describe?",
         answer:
-          'a) The seal model implies spatial impressions — a different location for each impression, which would be physically impossible. b) The alteration model avoids this by treating impressions as state-changes rather than spatial marks — but raises the question of how a state-change can carry specific representational content. c) Open-ended; strong modern analogies include neural firing patterns (state changes that carry representational content), software states, or holographic encoding.',
+          'a) Chrysippus, as Diogenes Laërtius reports, objected that if impressions were literal stamps, many of them could not be in one and the same spot at one and the same time, so each new impression would spoil the last. b) The alteration model avoids this by treating impressions as state-changes rather than spatial marks — but raises the question of how a state-change can carry specific representational content. c) Open-ended; strong modern analogies include neural firing patterns (state changes that carry representational content), software states, or holographic encoding.',
       },
       {
         title: 'Exercise 4.2 — Analysis',
         body:
-          'The Stoics located the hēgemonikon in the heart rather than the brain. Aristotle also placed the seat of reason in the heart. Plato placed it in the head. a) What philosophical considerations might lead a Stoic to favor the heart? b) Does the physical location actually matter for the philosophical claims the Stoics are making? c) If the location doesn\'t matter, what does the identification of the hēgemonikon actually mean?',
+          'The Stoics located the hēgemonikon in the heart rather than the brain. Plato placed reason in the head. a) What philosophical considerations might lead a Stoic to favor the heart? b) Does the physical location actually matter for the philosophical claims the Stoics are making? c) If the location doesn\'t matter, what does the identification of the hēgemonikon actually mean?',
         answer:
-          "a) The heart was considered the center of life and warmth — connected to the pneuma that is the Stoic soul. It also reflects the phenomenology of strong emotion and decision (we feel decisions 'in the chest'). b) Not obviously — the philosophical claims are about the function of the ruling faculty, not its anatomy. c) It means: whatever part of the organism serves as the unified center of rational agency — the part that receives impressions and acts on them — that is the hēgemonikon. The claim is functional, not neurological.",
+          "a) The heart was considered the center of life and warmth, connected to the warm breath that is the Stoic soul; and, as Zeller explains, the voice, the immediate expression of thought, comes from the breast. It also reflects the phenomenology of strong emotion and decision (we feel decisions 'in the chest'). b) Not obviously — the philosophical claims are about the function of the ruling faculty, not its anatomy. c) It means: whatever part of the organism serves as the unified center of rational agency — the part that receives impressions and acts on them — that is the hēgemonikon. The claim is functional, not neurological.",
       },
       {
         title: 'Exercise 4.3 — Socratic Proctor Warm-Up',
@@ -713,14 +713,14 @@ export const PHIL_705_SESSIONS_SOURCE: Phil705Session[] = [
         correct: 'A',
       },
       {
-        question: "Zeno's original definition compared an impression to:",
+        question: "The handbook definition in Diogenes Laërtius says the word 'impression' was borrowed from:",
         options: ['A) An echo in a chamber', 'B) A light through a lens', 'C) A seal stamped in wax', 'D) A river wearing down rock'],
         correct: 'C',
       },
       {
         question: "Why did Chrysippus revise Zeno's seal-in-wax model?",
         options: [
-          'A) Because the metaphor implied spatial displacement that is physically impossible',
+          'A) Because many impressions could not sit in one and the same spot at one and the same time',
           'B) Because impressions are not physical at all',
           'C) Because wax is too unstable to represent long-lasting beliefs',
           "D) Because Zeno's model was borrowed from Plato and therefore suspect",
@@ -758,7 +758,7 @@ export const PHIL_705_SESSIONS_SOURCE: Phil705Session[] = [
           'A) A Stoic Sage',
           'B) A dog responding to a stimulus',
           'C) A human being in a state of passion',
-          'D) A human child learning to walk',
+          'D) A student of Epictetus',
         ],
         correct: 'B',
       },
