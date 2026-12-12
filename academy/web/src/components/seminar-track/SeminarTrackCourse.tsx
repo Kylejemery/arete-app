@@ -36,6 +36,8 @@ import { toRoman } from '@/lib/roman';
 import { MobilePaneTabs, paneClass, type MobilePane } from '@/components/MobilePanes';
 import type { SeminarMessage, SeminarSession } from '@/types';
 import { backendHeaders } from '@/lib/backend-auth';
+import { seminarReadingKey, useReadingCheckoffs } from '@/lib/readingCheckoffs';
+import { ReadCheck } from '@/components/PreSeminarBriefing';
 
 const API_BASE = process.env.NEXT_PUBLIC_API_BASE_URL || '';
 
@@ -170,7 +172,7 @@ export default function SeminarTrackCourse({ courseId }: { courseId: string }) {
                 </button>
               ))}
             </div>
-            {tab === 'reading' && <ReadingPane readings={detail.readings} admin={detail.admin} />}
+            {tab === 'reading' && <ReadingPane key={`${courseId}-${active.unit_number}`} courseId={courseId} unit={active.unit_number} readings={detail.readings} admin={detail.admin} />}
             {tab === 'transcript' && <TranscriptView transcript={detail.transcript} />}
             {tab === 'quiz' && (
               detail.questions.length === 0
@@ -200,13 +202,29 @@ export default function SeminarTrackCourse({ courseId }: { courseId: string }) {
 
 // ── Reading pane ────────────────────────────────────────────────────────────
 
-function ReadingPane({ readings, admin }: { readings: Reading[]; admin: boolean }) {
+// Each reading can be ticked off as read (reading_checkoffs, course sem-NNN,
+// session = unit number), the same ticks the PHIL briefings and the phone keep.
+function ReadingPane({ courseId, unit, readings, admin }: { courseId: string; unit: number; readings: Reading[]; admin: boolean }) {
+  const checkoffs = useReadingCheckoffs(courseId, unit);
   if (!readings.length) return <p className="text-academy-muted italic text-sm">No readings are assigned to this unit.</p>;
+  const readCount = readings.filter(r => checkoffs.done.has(seminarReadingKey(r))).length;
   return (
     <div className="space-y-8">
+      <p className="text-xs text-academy-muted -mb-4">{readCount} of {readings.length} read</p>
       {readings.map(r => (
         <section key={r.id} className="bg-academy-card border border-academy-border rounded-lg p-5">
-          <p className="text-[10px] font-bold tracking-[0.2em] uppercase text-academy-gold mb-1">{ROLE_LABEL[r.role] ?? r.role}</p>
+          <div className="flex items-start justify-between gap-3">
+            <p className="text-[10px] font-bold tracking-[0.2em] uppercase text-academy-gold mb-1">{ROLE_LABEL[r.role] ?? r.role}</p>
+            <label className="flex items-center gap-2 text-xs text-academy-muted cursor-pointer select-none">
+              <ReadCheck
+                checked={checkoffs.done.has(seminarReadingKey(r))}
+                onToggle={() => checkoffs.toggle(seminarReadingKey(r))}
+                disabled={!checkoffs.ready}
+                label={`${r.author}, ${r.work}${r.locator ? `, ${r.locator}` : ''}`}
+              />
+              {checkoffs.done.has(seminarReadingKey(r)) ? 'Read' : 'Mark as read'}
+            </label>
+          </div>
           <h3 className="font-serif text-lg text-academy-text">{r.author}, <em>{r.work}</em></h3>
           <p className="text-academy-muted text-xs mb-3">
             {r.locator}

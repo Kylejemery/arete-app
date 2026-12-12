@@ -1,5 +1,6 @@
+import { Ionicons } from '@expo/vector-icons';
 import { useState } from 'react';
-import { StyleSheet, Text, type StyleProp, type TextStyle } from 'react-native';
+import { StyleSheet, Text, TouchableOpacity, type StyleProp, type TextStyle } from 'react-native';
 
 import { TermSheet } from './TermSheet';
 
@@ -14,6 +15,25 @@ export const CARD = '#16213e';
 export const WARM = '#e0d5b5';
 export const BODY = '#e0e0e0';
 export const MUTED = '#888';
+
+// "Mark as read" on an assigned reading: an empty gold-ringed box, ticked
+// once the member has read it (hooks/useReadingCheckoffs.ts keeps the ticks).
+export function ReadCheck({ checked, onToggle, disabled, label }: { checked: boolean; onToggle: () => void; disabled?: boolean; label: string }) {
+  return (
+    <TouchableOpacity
+      onPress={onToggle}
+      disabled={disabled}
+      hitSlop={10}
+      accessibilityRole="checkbox"
+      accessibilityState={{ checked, disabled: !!disabled }}
+      accessibilityLabel={`Mark as read: ${label}`}
+      style={{ flexDirection: 'row', alignItems: 'center', gap: 6, alignSelf: 'flex-start', opacity: disabled ? 0.4 : 1 }}
+    >
+      <Ionicons name={checked ? 'checkbox' : 'square-outline'} size={20} color={GOLD} />
+      <Text style={{ color: checked ? GOLD : MUTED, fontSize: 13, fontWeight: '600' }}>{checked ? 'Read' : 'Mark as read'}</Text>
+    </TouchableOpacity>
+  );
+}
 
 // The Academy marks a lexicon term as {{id|shown text}}. The text shows in
 // gold, and a tap opens its definition from the Lexicon (TermSheet).

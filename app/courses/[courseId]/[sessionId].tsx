@@ -8,7 +8,8 @@ import {
     AcademyError, getAcademyCatalog, getAcademyLesson, getCourseProgress, hasCompletedFast, libraryReaderRoute, lockReasonFor,
     NATIVE_PROCTOR_COURSES, saveLastLesson, type AcademyCourse, type AcademyLesson, type AcademyReadingLink, type AcademyTable, type LockReason,
 } from '@/lib/academyNative';
-import { GOLD, MUTED, Prose, WARM, academy as s } from '@/components/academy/AcademyUI';
+import { GOLD, MUTED, Prose, ReadCheck, WARM, academy as s } from '@/components/academy/AcademyUI';
+import { readingKey, useReadingCheckoffs } from '@/hooks/useReadingCheckoffs';
 
 /**
  * The lesson reader: one session's text, read natively from the Academy's
@@ -29,6 +30,7 @@ export default function LessonScreen() {
     const [passed, setPassed] = useState<{ score: number | null } | null>(null);
     const [error, setError] = useState<{ message: string; upgrade: boolean } | null>(null);
     const [shown, setShown] = useState<Record<number, boolean>>({});
+    const checkoffs = useReadingCheckoffs(courseId, sessionId);
 
     const load = useCallback(async () => {
         try {
@@ -230,14 +232,26 @@ export default function LessonScreen() {
 
                     {lesson.readings.length > 0 && (
                         <Section title="Readings">
-                            {lesson.readings.map((r, i) => (
-                                <View key={i} style={{ gap: 4 }}>
-                                    <Text style={{ color: '#fff', fontSize: 15, fontWeight: '600' }}>{r.source}</Text>
-                                    {r.passage ? <Text style={s.meta}>{r.passage}</Text> : null}
-                                    {r.note ? <Prose text={r.note} style={{ fontSize: 15 }} /> : null}
-                                    {r.link ? <ReadingLinkButton link={r.link} /> : null}
-                                </View>
-                            ))}
+                            <Text style={s.meta}>
+                                {lesson.readings.filter(r => checkoffs.done.has(readingKey(r.source, r.passage))).length} of {lesson.readings.length} read
+                            </Text>
+                            {lesson.readings.map((r, i) => {
+                                const key = readingKey(r.source, r.passage);
+                                return (
+                                    <View key={i} style={{ gap: 4 }}>
+                                        <Text style={{ color: '#fff', fontSize: 15, fontWeight: '600' }}>{r.source}</Text>
+                                        {r.passage ? <Text style={s.meta}>{r.passage}</Text> : null}
+                                        {r.note ? <Prose text={r.note} style={{ fontSize: 15 }} /> : null}
+                                        {r.link ? <ReadingLinkButton link={r.link} /> : null}
+                                        <ReadCheck
+                                            checked={checkoffs.done.has(key)}
+                                            onToggle={() => checkoffs.toggle(key)}
+                                            disabled={!checkoffs.ready}
+                                            label={[r.source, r.passage].filter(Boolean).join(', ')}
+                                        />
+                                    </View>
+                                );
+                            })}
                         </Section>
                     )}
 
