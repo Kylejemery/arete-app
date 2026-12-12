@@ -2557,7 +2557,7 @@ function Phil705CoursePage() {
                 title={activeSession.title}
                 problem={activeSession.preSeminarBriefing.problem}
                 whyItMatters={activeSession.preSeminarBriefing.whyItMatters}
-                watchFor={activeSession.preSeminarBriefing.whatToWatchFor ? [activeSession.preSeminarBriefing.whatToWatchFor] : []}
+                watchFor={(activeSession.preSeminarBriefing.whatToWatchFor ?? '').split('\n\n').filter(Boolean)}
                 yourTask={activeSession.preSeminarBriefing.yourTask}
               />
             )}
@@ -2566,11 +2566,14 @@ function Phil705CoursePage() {
             ) : activeSession.isFinalExam ? (
               <Phil705ExamContent session={activeSession} />
             ) : (
-              <LanguageLessonContent
-                session={phil705ToLesson(activeSession)}
-                courseId="phil-705"
-                onQuizRecorded={refreshProgress}
-              />
+              <>
+                <LanguageLessonContent
+                  session={phil705ToLesson(activeSession)}
+                  courseId="phil-705"
+                  onQuizRecorded={refreshProgress}
+                />
+                {activeSession.sources && activeSession.sources.length > 0 && <SessionSources sources={activeSession.sources} />}
+              </>
             )}
           </div>
         </div>

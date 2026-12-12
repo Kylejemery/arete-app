@@ -35,6 +35,18 @@ const COURSES = {
     outFile: 'phil704_deepened.ts',
     outExport: 'PHIL704_DEEPENED',
   },
+  // PHIL 705 keeps its four-part briefing (problem, why it matters, what to
+  // watch for, your task): hand-written sessions say which field each briefing
+  // paragraph belongs to, and apply.js writes them as briefingFields. It has
+  // no reading file, so deepen.js cannot run it; sessions are written by hand.
+  'phil-705': {
+    code: 'PHIL 705',
+    title: 'Stoic Logic & Epistemology',
+    file: 'phil705.ts',
+    sessionsExport: 'PHIL_705_SESSIONS_SOURCE',
+    outFile: 'phil705_deepened.ts',
+    outExport: 'PHIL705_DEEPENED',
+  },
 };
 
 module.exports = { COURSES };

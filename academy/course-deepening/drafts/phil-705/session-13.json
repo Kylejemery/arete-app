@@ -1,0 +1,472 @@
+{
+  "course": "phil-705",
+  "session_id": 13,
+  "title": "The Liar Paradox and the Limits of Logic",
+  "generated_at": "2026-12-11T22:11:50.363Z",
+  "model": "claude",
+  "models_used": [
+    "claude"
+  ],
+  "effort": null,
+  "method": "Written in a Claude thread from rag_corpus searches, no API run. Every quotation was checked against the stored passage by SQL.",
+  "sql_checked_at": "2026-12-11: 51 quotations and 22 cited passages checked against rag_corpus, 0 failed",
+  "status": "accepted",
+  "problems": [],
+  "stats": {
+    "briefingWords": 501,
+    "sessionWords": 2655,
+    "parts": 4,
+    "distinctCites": 22
+  },
+  "usage": {},
+  "cost_usd": 0,
+  "briefing": [
+    {
+      "text": "A logic that claims every proposition is either true or false has to face a sentence that seems to be neither. E. Vernon Arnold gives the ancient form: a man says that he is lying, and the question is whether he lies, for \"if he lies, he speaks the truth; if he speaks the truth, he lies.\" The Stoics called this argument the Liar. Chrysippus wrote more on it than on almost anything else in logic: the catalogue of his works in Diogenes Laërtius lists \"Of the mentiens Argument, addressed to Aristocreon, six books,\" alongside several shorter treatises answering other people's solutions.",
+      "cites": [
+        "b7b9c49e-5112-4c1d-b094-15d1ac63da3c",
+        "6a33f045-1c35-4799-92d3-04fe5330989d"
+      ]
+    },
+    {
+      "text": "The Liar was not alone. Diogenes lists a family of arguments the Stoics called insoluble, the Sorites or Heap among them, and our best report of how Chrysippus handled the Heap comes from an enemy, the Academic sceptic in Cicero's Academica. This session asks what the Stoics did with arguments their own logic could not dissolve, and what that tells us about the limits they put on logic itself.",
+      "cites": [
+        "e624f24d-83d0-4efd-98d3-19457ace3554",
+        "dc6299a6-98fb-450b-abd5-e19a5d96a49b"
+      ]
+    },
+    {
+      "text": "The Liar attacks the foundation of the system. Cicero's Academic presses exactly this point: it is the foundation of dialectic that whatever is enunciated is either true or false, and yet \"If you say that you are speaking falsely, and that that is true, you are speaking falsely and telling the truth at the same time.\" If the Stoics cannot answer, the sceptic says, their definition of a proposition collapses, and with it their claim that the wise person never assents to anything false.",
+      "cites": [
+        "cbdc328a-d0df-4b2d-9b3c-0f681343fbe5",
+        "df555ec8-e886-440d-9d99-b7376a22b63a"
+      ]
+    },
+    {
+      "text": "The Sorites matters in a different way. It does not threaten bivalence head on. It threatens the idea that every concept we use has edges we can find. Cicero's speaker puts it bluntly: \"The nature of things has not given us any knowledge of ends, so as to enable us, in any subject whatever, to say how far we can go.\" How Chrysippus responded to that charge is still argued over by scholars today.",
+      "cites": [
+        "dc6299a6-98fb-450b-abd5-e19a5d96a49b",
+        "a9d6943d-c376-454b-a30d-a571c4a4c8be"
+      ]
+    },
+    {
+      "text": "Keep the two puzzles apart. Older summaries of Stoic logic, including an earlier version of this course, say that Chrysippus told the wise person to fall silent before the Liar. The surviving report of silence is about the Sorites: Chrysippus rests \"a little before he comes to the\" many, as Cicero tells it. For the Liar what survives is a list of book titles and some hostile reports. Watch, too, for which claims come from ancient texts and which from modern reconstructions; Benson Mates is explicit that no reconstruction of Chrysippus's own solution to the Liar survives.",
+      "cites": [
+        "dc6299a6-98fb-450b-abd5-e19a5d96a49b",
+        "6dea256b-8bed-46db-9df4-e015a90e5636"
+      ]
+    },
+    {
+      "text": "Before the session, read the Sorites as Diogenes reports it: \"It cannot be that if two is few, three is not so likewise,\" and so on up to ten. Write it out as a chain of conditionals of the kind you analysed in Session 12. Then mark the step you would refuse, if any, and say why. Come ready to say whether refusing to answer is a solution or only a way of avoiding defeat.",
+      "cites": [
+        "e624f24d-83d0-4efd-98d3-19457ace3554"
+      ]
+    }
+  ],
+  "briefing_fields": [
+    "problem",
+    "problem",
+    "whyItMatters",
+    "whyItMatters",
+    "whatToWatchFor",
+    "yourTask"
+  ],
+  "parts": [
+    {
+      "title": "Part 1: The Stoic Catalogue of Insolubles",
+      "paragraphs": [
+        {
+          "text": "When Diogenes Laërtius lists the subjects that Stoic dialectic covers, he includes arguments of every quality: \"sorites and the like, whether defective, insoluble, or conclusive, and the fallacies known as the Veiled, or Horned, No man, and The Mowers.\" The word insoluble is a technical term, not a confession. The Stoics had a class of arguments that look valid, start from premises that look true, and end in something false or absurd, where no one had found the flaw. Collecting and naming them was part of the work, in the way a modern logician keeps a list of known paradoxes.",
+          "cites": [
+            "7b5b8c1e-e6ca-4515-a93d-5626c62d540c"
+          ]
+        },
+        {
+          "text": "Later in the same book Diogenes gives the list again: \"There are also certain insoluble arguments: the Veiled Men, the Concealed, Sorites, Horned Folk, the Nobodies.\" He then gives examples of only two. R.D. Hicks, his translator, notes the gap: \"Here Laertius, as the text stands, gives examples of the Sorites and the Nobody, but none of the other three fallacies, the Veiled, Concealed, Horned.\" So our main handbook source already reaches us damaged at exactly this point.",
+          "cites": [
+            "e624f24d-83d0-4efd-98d3-19457ace3554",
+            "ad566657-4d8b-44e2-bf04-090b774c576a"
+          ]
+        },
+        {
+          "text": "The examples that survive show how mixed the class was. The Nobody runs: \"If anyone is here, he is not in Rhodes; but there is some one here, therefore there is not anyone in Rhodes.\" The trick lies in the word anyone, which works as an indefinite in the first premise and seems to name a person in the conclusion. Diogenes also records that Chrysippus himself used to put arguments of this kind, such as \"If anyone is in Megara, he is not in Athens: now there is a man in Megara, therefore there is not a man in Athens,\" and the Horned argument: \"If you never lost something, you have it still; but you never lost horns, ergo you have horns.\" He adds, fairly, \"Others attribute this to Eubulides,\" the Megarian.",
+          "cites": [
+            "e624f24d-83d0-4efd-98d3-19457ace3554",
+            "d105f03c-736e-4b41-9996-e66565c01686"
+          ]
+        },
+        {
+          "text": "These puzzles are cheap to state and not all equally deep. My own reading, which I draw from the examples rather than from any ancient sorting, is that the Nobody and the Horned turn on a word changing its job between premises, the fault Session 12 called equivocation. Once you see the shift, the argument dissolves. Benson Mates, in the summary the corpus holds, takes the same view of the minor puzzles: he dismisses the Horned, the Wagon and the Nobody as trivial, and singles out the Liar as the only Stoic paradox still of real logical interest.",
+          "cites": [
+            "d105f03c-736e-4b41-9996-e66565c01686",
+            "6dea256b-8bed-46db-9df4-e015a90e5636"
+          ]
+        },
+        {
+          "text": "Chrysippus did not think them trivial enough to ignore. The catalogue of his logical works gives whole series to them: a work on the Nobody puzzle in eight books, \"Of Sophisms, addressed to Heraclides and Pollis, two books,\" \"Of Dialectical Puzzles, addressed to Dioscurides, five books\"; and a work on the Veiled Person. A teacher who writes eight books on the Nobody is not merely cataloguing a joke. He is working out, case by case, what the rules of the system require when language misleads.",
+          "cites": [
+            "a0776b89-9bed-4664-850c-7e4db6102c59"
+          ]
+        },
+        {
+          "text": "The Roman Stoics were impatient with this whole department. Seneca quotes the mouse argument, \"Now a mouse eats cheese; therefore, a syllable eats cheese,\" and answers: \"What childish nonsense!\" A philosopher, he says, is \"retained as counsel for unhappy mankind,\" and has no time for games. In another letter he cites the Horned argument word for word, \"What you have not lost, you have. But you have not lost any horns. Therefore, you have horns,\" as the kind of thing he would be mad to sit puzzling over while death is on his trail. He does not say that such arguments cannot be answered. He says they are not worth his remaining time.",
+          "cites": [
+            "0b6776b9-c742-4ecc-a45e-1bba4a506890",
+            "37d4a320-2b3c-4220-9c7f-ea2a3bbf0ac2"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Part 2: The Liar",
+      "paragraphs": [
+        {
+          "text": "The Liar is different in kind from the Horned or the Nobody. Arnold gives it in the plainest form: a man says that he lies, and we ask whether he lies or not, since \"if he lies, he speaks the truth; if he speaks the truth, he lies.\" No word shifts its meaning. The sentence is short, the grammar is ordinary, and the trouble comes from the sentence talking about itself. Mates notes that the ancient version is stronger than the Epimenides version, which pins the contradiction on a whole class of speakers; the Stoic Liar needs only one assertion.",
+          "cites": [
+            "b7b9c49e-5112-4c1d-b094-15d1ac63da3c",
+            "6dea256b-8bed-46db-9df4-e015a90e5636"
+          ]
+        },
+        {
+          "text": "Why should a Stoic care so much? Diogenes reports that the Stoics defined dialectic as \"the science of statements true, false, and neither true nor false.\" The phrase neither true nor false appears in that definition, but the proposition proper, the axiōma, was defined by the school as what is either true or false. Cicero's Academic speaker presses this directly: it is \"the foundation of dialectics, that whatever is enunciated\" is either true or false, and the Liar is a statement that will not sit on either side.",
+          "cites": [
+            "7b5b8c1e-e6ca-4515-a93d-5626c62d540c",
+            "cbdc328a-d0df-4b2d-9b3c-0f681343fbe5"
+          ]
+        },
+        {
+          "text": "The Academic then turns the Stoics' own logic against them. You teach, he says, that the first indemonstrable is valid. Here is an instance of it: \"If you say that you are a liar, and speak the truth, then you are a liar. But you do say that you are a liar, and you do speak the truth, therefore you are a liar.\" Either you accept every argument of that form, or \"that art of yours is good for nothing.\" He adds a second instance: \"If you lie, you lie; but you do lie, therefore you do lie.\" The Stoics accept that every conditional connected with itself is true, so they must accept this one.",
+          "cites": [
+            "df555ec8-e886-440d-9d99-b7376a22b63a"
+          ]
+        },
+        {
+          "text": "The speaker pushes the point home in the next section. He finds no reason to judge one self-connected conditional true, \"because I have learnt that everything which is connected with itself is true,\" and yet refuse the same verdict to the conditional about lying. The argument is clever. It uses the Stoic theory of the conditional from Session 9 and the first indemonstrable from Session 11 to show that the Liar is not an outside threat. If the Stoics cannot say what is wrong with it, the trouble is inside their own system.",
+          "cites": [
+            "672741d5-aa12-4a07-8785-43f7acc5fe52"
+          ]
+        },
+        {
+          "text": "Cicero's speaker then makes a strong historical claim: \"These are the arguments of Chrysippus, which even he himself did not refute.\" We should read this as a sceptic's charge, made in a debate he means to win, not as neutral reporting. It tells us that Chrysippus himself set out these forms of the Liar, which fits the catalogue. Whether Chrysippus failed to answer them is exactly what the Academic asserts and the Stoic would deny. The speaker then drops the subject, saying he will \"pass over all those prickles, and all that tortuous kind of discussion,\" which is a sign of how technical the Stoic answers had become.",
+          "cites": [
+            "df555ec8-e886-440d-9d99-b7376a22b63a",
+            "672741d5-aa12-4a07-8785-43f7acc5fe52"
+          ]
+        },
+        {
+          "text": "Epictetus gives a teacher's view of the same literature. A student who has finished the practical work of philosophy still wants more, and says he wishes to understand Chrysippus's treatise on the Liar. Epictetus replies: \"Will you not hang yourself, wretch, with such your intention?\" and warns, \"You will read the whole with sorrow, and you will speak to others trembling.\" The complaint is not that the Liar is silly. It is that a student who reaches for the hardest problem before mastering the easy ones will understand nothing and teach worse.",
+          "cites": [
+            "7a68ae25-3151-4dfe-8884-9c9af9222b8e"
+          ]
+        },
+        {
+          "text": "Yet in another discourse Epictetus claims the Liar as his own proper study. He contrasts himself with a rich visitor: \"I employ myself about the syllogism named the lying,\" while the visitor busies himself with fine vessels. The reason he gives is leisure: \"for I have leisure: my mind is not distracted,\" and \"Why should not the philosopher labor to improve his reason?\" Read together, the two passages give a consistent rule. Hard logic belongs to a mind already in order, not to one using logic to avoid putting itself in order.",
+          "cites": [
+            "187ac553-e65a-4601-9cb6-cd2ca23f7fed",
+            "e26db602-0ea6-4e4a-aa4f-2186d30d8663"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Part 3: What Chrysippus Did With the Liar",
+      "paragraphs": [
+        {
+          "text": "We know more about the shape of Chrysippus's work on the Liar than about its content. The catalogue lists \"Introduction to the Mentiens Argument, addressed to Aristocreon, one book,\" then \"Of the mentiens Argument, addressed to Aristocreon, six books,\" then \"On the Solution of the Mentiens, addressed to Aristocreon, three books.\" Aristocreon was his nephew, whom Diogenes says he educated. The sheer size of this output, more than a dozen books in all on one sentence, tells us he treated the Liar as a central problem and not as a curiosity.",
+          "cites": [
+            "6a33f045-1c35-4799-92d3-04fe5330989d",
+            "d105f03c-736e-4b41-9996-e66565c01686"
+          ]
+        },
+        {
+          "text": "The titles also tell us which solutions he rejected. There is a \"Reply to those who hold that Propositions may be at once False and True.\" There is a work \"To those who solve the Mentiens by dissecting it,\" and another \"To those who maintain that the Premisses of the Mentiens are false.\" Mates records the same three targets and adds that Chrysippus's own solution is not reconstructed, since none survives. So three escape routes were on the table in antiquity, and Chrysippus argued against all three.",
+          "cites": [
+            "6a33f045-1c35-4799-92d3-04fe5330989d",
+            "6dea256b-8bed-46db-9df4-e015a90e5636"
+          ]
+        },
+        {
+          "text": "What could remain? Here we pass from evidence to reconstruction, and I flag it as such. If the Liar sentence is not both true and false, and its premises are not simply false, and it cannot be dissected into harmless parts, one option is that the sentence does not express a proposition at all. Susanne Bobzien, in the summary the corpus holds, argues that Chrysippus admitted declarative sentences with no corresponding proposition, most clearly demonstrative sentences whose subject has ceased to exist, and that he was prepared to bypass bivalence when dealing with insoluble sophisms, most likely including the Liar.",
+          "cites": [
+            "a9d6943d-c376-454b-a30d-a571c4a4c8be"
+          ]
+        },
+        {
+          "text": "On that reading the Stoic definition survives. Bivalence holds for propositions, and the Liar shows only that not every sentence with the grammar of an assertion succeeds in saying something true or false. This is my gloss on Bobzien's position, not a quotation of Chrysippus, and it rests on her reading of scattered evidence. But it has one virtue the Academic's attack lacks: it explains why Chrysippus would write a whole book against people who let propositions be true and false at once. He wanted to keep the law intact and limit the class of things it applies to.",
+          "cites": [
+            "a9d6943d-c376-454b-a30d-a571c4a4c8be",
+            "6a33f045-1c35-4799-92d3-04fe5330989d"
+          ]
+        },
+        {
+          "text": "The Academic's own demand also shows why the dissecting solution was tempting and why Chrysippus resisted it. The sceptic insists that if you accept one instance of a form you must accept them all: \"How can you avoid approving of this conclusion, when you approved of the previous one of the same kind?\" To dissect the Liar would be to say that its premises are fine in one part and fail in another. Chrysippus wrote against that in two books, and in the same series a book of \"Proofs showing that Indefinite Arguments ought not to be dissected.\" My guess, and it is only that, is that he saw dissection as ad hoc: a cut made only where the paradox appears, with no general rule behind it, is exactly the kind of answer the Academic could turn into a new puzzle.",
+          "cites": [
+            "df555ec8-e886-440d-9d99-b7376a22b63a",
+            "6a33f045-1c35-4799-92d3-04fe5330989d"
+          ]
+        },
+        {
+          "text": "A comparison may help, and it is mine, not the sources'. Twentieth century logicians met the same sentence and also refused to give up classical logic. Some answered by restricting which sentences may speak about the truth of which, others by allowing gaps where a sentence fails to say anything. None of this is in the Stoic texts, and the corpus gives me no warrant to say Chrysippus anticipated any modern theory. What the comparison shows is only that the three routes Chrysippus rejected, and the one he seems to have taken, are still the main routes on the modern map. Mates's verdict that the Liar is the one Stoic paradox of lasting interest rests on that continuity.",
+          "cites": [
+            "6dea256b-8bed-46db-9df4-e015a90e5636"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Part 4: The Sorites and the Wise Person Who Rests",
+      "paragraphs": [
+        {
+          "text": "The Sorites, or Heap, is the second great insoluble, and here we have a little more of Chrysippus's practice. Diogenes gives it as a chain about the word few: \"It cannot be that if two is few, three is not so likewise, nor that if two or three are few, four is not so; and so on up to ten. But two is few, therefore so also is ten.\" Each step looks safe. The conclusion is false. And the catalogue lists \"Of the Argument from Small Increments, addressed to Stesagoras, two books,\" which is the Sorites under a descriptive name.",
+          "cites": [
+            "e624f24d-83d0-4efd-98d3-19457ace3554",
+            "6a33f045-1c35-4799-92d3-04fe5330989d"
+          ]
+        },
+        {
+          "text": "The Academics loved the Sorites because it seemed to defeat the Stoic theory of knowledge. In the Academica, Lucullus reports the Stoic complaint that the sceptics use it to slide from dreams to true impressions: \"the system of adding or taking away, step by step, minute items from a proposition, is a kind of argument very little to be approved of in philosophy.\" He calls it \"a very vicious and captious style of arguing.\" Calling an argument vicious, however, does not say where it goes wrong.",
+          "cites": [
+            "ff6d185e-c226-4f53-94b4-2fbd2adef7ca"
+          ]
+        },
+        {
+          "text": "Cicero's own speaker, answering Lucullus, gives the report that matters. \"For Chrysippus’s plan is, when he is interrogated step by step\" whether a number is few or many, to stop and answer no further \"a little before he comes to the\" point where many would be forced on him. The Greek word, Cicero says, is hēsuchazein, to keep quiet. Arnold cites the Latin of the same passage and Persius's line calling Chrysippus the one who set bounds to the heap. This is the passage behind the familiar claim about Stoic silence, and it concerns the Heap, not the Liar.",
+          "cites": [
+            "dc6299a6-98fb-450b-abd5-e19a5d96a49b",
+            "b7b9c49e-5112-4c1d-b094-15d1ac63da3c"
+          ]
+        },
+        {
+          "text": "Chrysippus gives an image for his practice. He will act \"like a skilful driver,\" and \"will rein in my horses before I come to the end, and all the more if the ground which the horses are approaching is precipitous.\" The Academic is not impressed: \"Rest and welcome, says Carneades; you may even snore, for all I care.\" The next questioner will simply begin from where you stopped. Worse, if you stop while the answers are still clear, you are refusing assent to what is evident, and \"If then all you do is to hold your tongue, you gain nothing by that.\"",
+          "cites": [
+            "cbdc328a-d0df-4b2d-9b3c-0f681343fbe5",
+            "dc6299a6-98fb-450b-abd5-e19a5d96a49b"
+          ]
+        },
+        {
+          "text": "What was Chrysippus's silence for? One modern reading, associated with Timothy Williamson, takes it as ignorance: there is a sharp line between few and many, every step has a truth value, and the wise person stops because he cannot know where the line falls. Bobzien argues against this. She reads the driver image as a warning against being forced to assent to an evident absurdity, not as a picture of an unseen cliff edge between truth and falsehood. She also takes silence to be a standard dialectical move for handling fallacious arguments, not a sign of a hidden truth value.",
+          "cites": [
+            "a9d6943d-c376-454b-a30d-a571c4a4c8be",
+            "4b804424-670c-4e18-a8b9-b423f1e588bb"
+          ]
+        },
+        {
+          "text": "Bobzien adds an argument from silence of her own. The Academics watched the Stoics closely; had Chrysippus claimed a sharp but unknowable cut-off, they would have attacked it, and no ancient text records such an attack. She concedes that the evidence is too fragmentary to show which positive view Chrysippus held, and stresses that antiquity classed the Sorites as insoluble, so the task was to manage it rather than to reveal a hidden fact. One catalogue title fits this: a work \"on those who are Inactive or Silent,\" placed beside the books on small increments. What that work said, the title alone cannot tell us.",
+          "cites": [
+            "f8e65256-39f7-449f-8314-84fd139ee594",
+            "a0776b89-9bed-4664-850c-7e4db6102c59"
+          ]
+        },
+        {
+          "text": "So the limits of logic, for the Stoics, were real but bounded. Some arguments resist solution, and the honest response is to name them, study them, and refuse to be dragged to an absurd conclusion. That refusal is itself governed by the Stoic rule about assent: do not assent where an impression is not clear. Arnold's judgement is that the study of fallacies \"promises at first sight to be a guide to truth and a way of escape from error,\" and that its value was in practice more modest. Seneca's verdict is sharper: a person given over to such puzzles \"weaves many a tricky subtlety, but makes no progress toward real living.\" The Stoic position, as I read these texts together, is that the puzzles are worth solving and not worth living for.",
+          "cites": [
+            "b7b9c49e-5112-4c1d-b094-15d1ac63da3c",
+            "c168b1b1-c248-40ae-affe-8d15508b4659"
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "b7b9c49e-5112-4c1d-b094-15d1ac63da3c",
+      "author": "E. Vernon Arnold",
+      "work": "Roman Stoicism",
+      "locator": null,
+      "translator": null,
+      "text_type": "scholarship"
+    },
+    {
+      "id": "6a33f045-1c35-4799-92d3-04fe5330989d",
+      "author": "Diogenes Laërtius",
+      "work": "Lives of Eminent Philosophers, Book VII",
+      "locator": "7.195–7.198",
+      "translator": "R.D. Hicks",
+      "text_type": "primary"
+    },
+    {
+      "id": "e624f24d-83d0-4efd-98d3-19457ace3554",
+      "author": "Diogenes Laërtius",
+      "work": "Lives of Eminent Philosophers, Book VII",
+      "locator": "7.81–7.83",
+      "translator": "R.D. Hicks",
+      "text_type": "primary"
+    },
+    {
+      "id": "dc6299a6-98fb-450b-abd5-e19a5d96a49b",
+      "author": "Cicero",
+      "work": "Academica",
+      "locator": "2.91–2.93",
+      "translator": "C.D. Yonge",
+      "text_type": "primary"
+    },
+    {
+      "id": "cbdc328a-d0df-4b2d-9b3c-0f681343fbe5",
+      "author": "Cicero",
+      "work": "Academica",
+      "locator": "2.93–2.95",
+      "translator": "C.D. Yonge",
+      "text_type": "primary"
+    },
+    {
+      "id": "df555ec8-e886-440d-9d99-b7376a22b63a",
+      "author": "Cicero",
+      "work": "Academica",
+      "locator": "2.95–2.96",
+      "translator": "C.D. Yonge",
+      "text_type": "primary"
+    },
+    {
+      "id": "a9d6943d-c376-454b-a30d-a571c4a4c8be",
+      "author": "Susanne Bobzien",
+      "work": "Chrysippus and the Epistemic Theory of Vagueness",
+      "locator": null,
+      "translator": null,
+      "text_type": "paper_summary"
+    },
+    {
+      "id": "6dea256b-8bed-46db-9df4-e015a90e5636",
+      "author": "Benson Mates",
+      "work": "Stoic Logic",
+      "locator": null,
+      "translator": null,
+      "text_type": "paper_summary"
+    },
+    {
+      "id": "7b5b8c1e-e6ca-4515-a93d-5626c62d540c",
+      "author": "Diogenes Laërtius",
+      "work": "Lives of Eminent Philosophers, Book VII",
+      "locator": "7.42–7.45",
+      "translator": "R.D. Hicks",
+      "text_type": "primary"
+    },
+    {
+      "id": "ad566657-4d8b-44e2-bf04-090b774c576a",
+      "author": "Diogenes Laërtius",
+      "work": "Lives of Eminent Philosophers, Book VII",
+      "locator": "translator's notes",
+      "translator": "R.D. Hicks",
+      "text_type": "primary"
+    },
+    {
+      "id": "d105f03c-736e-4b41-9996-e66565c01686",
+      "author": "Diogenes Laërtius",
+      "work": "Lives of Eminent Philosophers, Book VII",
+      "locator": "7.185–7.188",
+      "translator": "R.D. Hicks",
+      "text_type": "primary"
+    },
+    {
+      "id": "a0776b89-9bed-4664-850c-7e4db6102c59",
+      "author": "Diogenes Laërtius",
+      "work": "Lives of Eminent Philosophers, Book VII",
+      "locator": "7.197–7.199",
+      "translator": "R.D. Hicks",
+      "text_type": "primary"
+    },
+    {
+      "id": "0b6776b9-c742-4ecc-a45e-1bba4a506890",
+      "author": "Seneca",
+      "work": "Letters",
+      "locator": "48.5–48.9",
+      "translator": "Richard Mott Gummere",
+      "text_type": "primary"
+    },
+    {
+      "id": "37d4a320-2b3c-4220-9c7f-ea2a3bbf0ac2",
+      "author": "Seneca",
+      "work": "Letters",
+      "locator": "49.5–49.10",
+      "translator": "Richard Mott Gummere",
+      "text_type": "primary"
+    },
+    {
+      "id": "672741d5-aa12-4a07-8785-43f7acc5fe52",
+      "author": "Cicero",
+      "work": "Academica",
+      "locator": "2.98",
+      "translator": "C.D. Yonge",
+      "text_type": "primary"
+    },
+    {
+      "id": "7a68ae25-3151-4dfe-8884-9c9af9222b8e",
+      "author": "Epictetus",
+      "work": "Discourses",
+      "locator": "2.17",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "187ac553-e65a-4601-9cb6-cd2ca23f7fed",
+      "author": "Epictetus",
+      "work": "Discourses",
+      "locator": "3.9",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "e26db602-0ea6-4e4a-aa4f-2186d30d8663",
+      "author": "Epictetus",
+      "work": "Discourses",
+      "locator": "3.9",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "ff6d185e-c226-4f53-94b4-2fbd2adef7ca",
+      "author": "Cicero",
+      "work": "Academica",
+      "locator": "2.49",
+      "translator": "C.D. Yonge",
+      "text_type": "primary"
+    },
+    {
+      "id": "4b804424-670c-4e18-a8b9-b423f1e588bb",
+      "author": "Susanne Bobzien",
+      "work": "Chrysippus and the Epistemic Theory of Vagueness",
+      "locator": null,
+      "translator": null,
+      "text_type": "paper_summary"
+    },
+    {
+      "id": "f8e65256-39f7-449f-8314-84fd139ee594",
+      "author": "Susanne Bobzien",
+      "work": "Chrysippus and the Epistemic Theory of Vagueness",
+      "locator": null,
+      "translator": null,
+      "text_type": "paper_summary"
+    },
+    {
+      "id": "c168b1b1-c248-40ae-affe-8d15508b4659",
+      "author": "Seneca",
+      "work": "Letters",
+      "locator": "111.1–111.5",
+      "translator": "Richard Mott Gummere",
+      "text_type": "primary"
+    }
+  ],
+  "passages": {
+    "b7b9c49e-5112-4c1d-b094-15d1ac63da3c": "when a man says “I lie,” does he lie or not? if he lies, he speaks the truth; if he speaks the truth, he lies ... ‘inventus, Chrysippe, tui finitor acervi’ Pers. ... The scientific study of syllogisms and fallacies promises at first sight to be a guide to truth and a way of escape from error",
+    "6a33f045-1c35-4799-92d3-04fe5330989d": "Fifth series: Introduction to the Mentiens Argument, addressed to Aristocreon, one book. Arguments of the Mentiens Type, to serve as Introduction, one book. Of the mentiens Argument, addressed to Aristocreon, six books. Sixth series: Reply to those who hold that Propositions may be at once False and True, one book. To those who solve the Mentiens by dissecting it, addressed to Aristocreon, two books. Proofs showing that Indefinite Arguments ought not to be dissected, one book. ... On the Solution of the Mentiens, addressed to Aristocreon, three books. ... Seventh series: To those who maintain that the Premisses of the Mentiens are false, one book. ... Of the Argument from Small Increments, addressed to Stesagoras, two books.",
+    "e624f24d-83d0-4efd-98d3-19457ace3554": "There are also certain insoluble arguments: the Veiled Men, the Concealed, Sorites, Horned Folk, the Nobodies. ... “It cannot be that if two is few, three is not so likewise, nor that if two or three are few, four is not so; and so on up to ten. But two is few, therefore so also is ten.” … The Nobody argument is an argument whose major premiss consists of an indefinite and a definite clause, followed by a minor premiss and conclusion; for example, “If anyone is here, he is not in Rhodes; but there is some one here, therefore there is not anyone in Rhodes.”",
+    "dc6299a6-98fb-450b-abd5-e19a5d96a49b": "then, after a few more things, it comes to the sorites, a very slippery and hazardous topic ... The nature of things has not given us any knowledge of ends, so as to enable us, in any subject whatever, to say how far we can go. ... For Chrysippus’s plan is, when he is interrogated step by step (by way of giving an instance), whether there are three, or few, or many, to rest a little before he comes to the “many;” ... Rest and welcome, says Carneades; you may even snore, for all I care.",
+    "cbdc328a-d0df-4b2d-9b3c-0f681343fbe5": "Nothing hurts me, says he; for I, like a skilful driver, will rein in my horses before I come to the end, and all the more if the ground which the horses are approaching is precipitous. And thus, too, says he, I will check myself, and not reply any more to one who addresses me with captious questions. ... If then all you do is to hold your tongue, you gain nothing by that. ... In truth, it is the foundation of dialectics, that whatever is enunciated ... is either true or false.",
+    "df555ec8-e886-440d-9d99-b7376a22b63a": "If you say that you are speaking falsely, and that that is true, you are speaking falsely and telling the truth at the same time. This, forsooth, you say is inexplicable ... “If you say that you are a liar, and speak the truth, then you are a liar. But you do say that you are a liar, and you do speak the truth, therefore you are a liar.” How can you avoid approving of this conclusion, when you approved of the previous one of the same kind? ... Either, therefore, you will approve of every other conclusion in the same mood, or that art of yours is good for nothing. ... These are the arguments of Chrysippus, which even he himself did not refute. ... “If you lie, you lie; but you do lie, therefore you do lie?”",
+    "a9d6943d-c376-454b-a30d-a571c4a4c8be": "",
+    "6dea256b-8bed-46db-9df4-e015a90e5636": "",
+    "7b5b8c1e-e6ca-4515-a93d-5626c62d540c": "hence their alternative definition of it as the science of statements true, false, and neither true nor false. ... these including both false and true and negative arguments, sorites and the like, whether defective, insoluble, or conclusive, and the fallacies known as the Veiled, or Horned, No man, and The Mowers.",
+    "ad566657-4d8b-44e2-bf04-090b774c576a": "Here Laertius, as the text stands, gives examples of the Sorites and the Nobody, but none of the other three fallacies, the Veiled, Concealed, Horned.",
+    "d105f03c-736e-4b41-9996-e66565c01686": "he sent for his sister’s sons, Aristocreon and Philocrates, and educated them. ... He used to propound arguments such as the following ... “There is a certain head, and that head you have not. Now this being so, there is a head which you have not, therefore you are without a head.” Again: “If anyone is in Megara, he is not in Athens: now there is a man in Megara, therefore there is not a man in Athens.” ... “If you never lost something, you have it still; but you never lost horns, ergo you have horns.” Others attribute this to Eubulides.",
+    "a0776b89-9bed-4664-850c-7e4db6102c59": "Of the Arguments affecting Ordinary Suppositions and on those who are Inactive or Silent, addressed to Onetor, two books. ... Eighth series: Of the “Nobody” Puzzle, addressed to Menecrates, eight books. ... Ninth series: Of Sophisms, addressed to Heraclides and Pollis, two books. Of Dialectical Puzzles, addressed to Dioscurides, five books.",
+    "0b6776b9-c742-4ecc-a45e-1bba4a506890": "Now a mouse eats cheese; therefore, a syllable eats cheese. ... What childish nonsense! ... It is no occasion for jest; you are retained as counsel for unhappy mankind.",
+    "37d4a320-2b3c-4220-9c7f-ea2a3bbf0ac2": "I do not deny that one must cast a glance at dialectic; but it ought to be a mere glance, a sort of greeting from the threshold, merely that one may not be deceived ... “What you have not lost, you have. But you have not lost any horns. Therefore, you have horns,”",
+    "672741d5-aa12-4a07-8785-43f7acc5fe52": "I find no reason why I should judge “If it does shine, it does shine” to be true, because I have learnt that everything which is connected with itself is true; and yet not judge “If you lie, you lie,” to be connected with itself in the same manner. ... However, to pass over all those prickles, and all that tortuous kind of discussion",
+    "7a68ae25-3151-4dfe-8884-9c9af9222b8e": "Man, you are a god, you have great designs. No: “but I wish to understand what Chrysippus says in his treatise of the Pseudomenos (the Liar).” Will you not hang yourself, wretch, with such your intention? And what good will it do you? You will read the whole with sorrow, and you will speak to others trembling.",
+    "187ac553-e65a-4601-9cb6-cd2ca23f7fed": "I employ myself about the syllogism named the lying; you about myrrhine vessels; I employ myself about the syllogism named the denying. To you everything appears small that you possess; to me all that I have appears great.",
+    "e26db602-0ea6-4e4a-aa4f-2186d30d8663": "But when I have these things conformable to nature, why should I not employ my studies also upon reason? for I have leisure: my mind is not distracted. ... Why should not the philosopher labor to improve his reason?",
+    "ff6d185e-c226-4f53-94b4-2fbd2adef7ca": "And the system of adding or taking away, step by step, minute items from a proposition, is a kind of argument very little to be approved of in philosophy. They call it sorites, when they make up a heap by adding grain after grain; a very vicious and captious style of arguing.",
+    "4b804424-670c-4e18-a8b9-b423f1e588bb": "",
+    "f8e65256-39f7-449f-8314-84fd139ee594": "",
+    "c168b1b1-c248-40ae-affe-8d15508b4659": "But the word which Cicero used seems to me most suitable: he calls them cavillationes . 2. If a man has surrendered himself to them, he weaves many a tricky subtlety, but makes no progress toward real living"
+  }
+}

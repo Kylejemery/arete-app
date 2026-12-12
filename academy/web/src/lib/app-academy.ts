@@ -300,10 +300,14 @@ export function appLesson(courseId: string, sessionId: number): AppLesson | null
     lesson.briefing = {
       problem: s.preSeminarBriefing.problem,
       whyItMatters: s.preSeminarBriefing.whyItMatters,
-      watchFor: s.preSeminarBriefing.whatToWatchFor ? [s.preSeminarBriefing.whatToWatchFor] : [],
+      watchFor: (s.preSeminarBriefing.whatToWatchFor ?? '').split('\n\n').filter(Boolean),
       yourTask: s.preSeminarBriefing.yourTask,
     };
     lesson.parts = fromLessonParts(l.parts);
+    lesson.sources = (s.sources ?? []).map(src => ({
+      label: src.label,
+      link: { kind: 'library' as const, author: src.author, work: src.work, chunk: src.chunk, quote: null },
+    }));
     lesson.exercises = l.exercises.map(e => ({ label: e.number, prompt: e.prompt, answer: e.answer ?? null }));
     // PHIL 705 quizzes are multiple choice (A to D).
     lesson.quiz = { count: s.quiz.length, kinds: s.quiz.length > 0 ? ['mc'] : [] };

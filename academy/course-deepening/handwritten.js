@@ -27,8 +27,13 @@ function load(file) {
     return src.refs[k].id;
   };
   const para = ([text, keys = []]) => ({ text, cites: keys.map(ids), keys });
+  // A session may give its briefing as fields (PHIL 705's problem, why it
+  // matters, what to watch for, your task), each a list of paragraphs.
+  const fields = src.briefingFields ? Object.entries(src.briefingFields).flatMap(([f, ps]) => ps.map(() => f)) : null;
+  const briefing = src.briefingFields ? Object.values(src.briefingFields).flat() : src.briefing;
   const submission = {
-    briefing: src.briefing.map(para),
+    fields,
+    briefing: briefing.map(para),
     parts: src.parts.map(p => ({ title: p.title, paragraphs: p.paragraphs.map(para) })),
   };
   const seen = new Map(Object.entries(src.refs).map(([k, r]) => [r.id, { ...r, key: k, chunk_text: src.excerpts?.[k] ?? '' }]));
@@ -103,7 +108,7 @@ function main() {
     method: 'Written in a Claude thread from rag_corpus searches, no API run. Every quotation was checked against the stored passage by SQL.',
     sql_checked_at: src.sqlChecked,
     status: 'accepted', problems: [], stats, usage: {}, cost_usd: 0,
-    briefing: s.briefing, parts: s.parts, sources,
+    briefing: s.briefing, ...(submission.fields ? { briefing_fields: submission.fields } : {}), parts: s.parts, sources,
     passages: Object.fromEntries(sources.map(x => [x.id, seen.get(x.id).chunk_text])),
   };
   const dir = path.join(__dirname, 'drafts', src.course);

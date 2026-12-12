@@ -1,0 +1,432 @@
+{
+  "course": "phil-705",
+  "session_id": 4,
+  "title": "Impressions I: Phantasia",
+  "generated_at": "2026-12-11T21:20:08.536Z",
+  "model": "claude",
+  "models_used": [
+    "claude"
+  ],
+  "effort": null,
+  "method": "Written in a Claude thread from rag_corpus searches, no API run. Every quotation was checked against the stored passage by SQL.",
+  "sql_checked_at": "2026-12-11: 50 quotations and 22 cited passages checked against rag_corpus, 0 failed",
+  "status": "accepted",
+  "problems": [],
+  "stats": {
+    "briefingWords": 478,
+    "sessionWords": 2540,
+    "parts": 4,
+    "distinctCites": 22
+  },
+  "usage": {},
+  "cost_usd": 0,
+  "briefing": [
+    {
+      "text": "Sessions 2 and 3 studied what is said: the lekton, and the complete lekton that is true or false. This session steps back one stage and asks where a saying begins. The Stoic handbook that Diogenes Laërtius copies from Diocles gives the order in one sentence: \"For presentation comes first; then thought, which is capable of expressing itself, puts into the form of a proposition that which the subject receives from a presentation.\" Before there is any proposition to assert or deny, something has to show up in the mind. The Greek name for that showing is phantasia.",
+      "cites": [
+        "fde949db-460a-4fb1-8e58-1fa63deb7f8d"
+      ]
+    },
+    {
+      "text": "Three translations meet in this course and they are the same word. Hicks, translating Diogenes, writes presentation. George Long, translating Epictetus, writes appearance. Modern scholars mostly write impression. When Epictetus speaks of the right use of appearances and Diogenes of the theory of presentation, both are talking about phantasia. Keep the three English words linked in your notes, or the readings will seem to be about three different things.",
+      "cites": [
+        "7b5b8c1e-e6ca-4515-a93d-5626c62d540c",
+        "aee6a314-b33b-4adb-97eb-97a31706210d"
+      ]
+    },
+    {
+      "text": "This is where Stoic logic and Stoic ethics touch. Epictetus opens his Discourses by naming the one faculty that judges all the others, \"the faculty which is capable of judging of appearances,\" and he says the gods put in our power only \"the right use of appearances; but all other things they have not placed in our power.\" Everything later in the course about assent, impulse and the passions rests on getting this session right. If you think of an impression as a mere picture, the Stoic claim that we are answerable for how we use it will look like a slogan. If you see it as a change in a body that carries a content ready to be put into words, the claim becomes an argument.",
+      "cites": [
+        "aee6a314-b33b-4adb-97eb-97a31706210d"
+      ]
+    },
+    {
+      "text": "Watch three things. First, the seal and the wax: the Stoics began with a literal imprint and Chrysippus corrected it, and the reason for the correction is a small piece of physics worth understanding. Second, the soul is a body for the Stoics, so an impression is a physical event; yet what it presents can be said, and what is said is incorporeal (Session 2). Notice how the school keeps both claims. Third, the split between rational and irrational impressions, which decides who can be held to account for what they believe.",
+      "cites": [
+        "fde949db-460a-4fb1-8e58-1fa63deb7f8d",
+        "fbd2359e-2d8b-4327-aac5-7f4288681f33",
+        "2cd281a0-6e6b-454d-a3eb-c87ad8d3108e"
+      ]
+    },
+    {
+      "text": "Bring one impression from your own day, something that struck you before you had time to think about it, and write it down as a sentence. Then answer this: if that impression was a change in your body, what made it an impression of that thing rather than of something else? Zeller passes on an old Stoic image for the answer, that an impression shows its cause \"in the same way, it is added, that light shows other things as well as itself.\" Come ready to say whether the image explains anything.",
+      "cites": [
+        "4c7f0627-ead2-43e7-b18a-b74cf7459f30"
+      ]
+    }
+  ],
+  "briefing_fields": [
+    "problem",
+    "problem",
+    "whyItMatters",
+    "whatToWatchFor",
+    "yourTask"
+  ],
+  "parts": [
+    {
+      "title": "Seal and Wax",
+      "paragraphs": [
+        {
+          "text": "The handbook definition is short. \"A presentation (or mental impression) is an imprint on the soul: the name having been appropriately borrowed from the imprint made by the seal upon the wax.\" Diogenes places it inside dialectic, not physics, and that placement matters. When the Stoics list the subjects of dialectic, the very first heading is \"presentations and the various products to which they give rise,\" ahead of propositions, arguments and fallacies. Logic for them did not start with symbols on a page. It started with the mind receiving the world.",
+          "cites": [
+            "7b5b8c1e-e6ca-4515-a93d-5626c62d540c"
+          ]
+        },
+        {
+          "text": "Zeller sorts out who said what. Zeno defined the impression as an imprint on the soul, and \"Cleanthes took this definition so literally as to compare the impression on the soul to the impression made by a seal on wax.\" Zeller adds that Cleanthes was a faithful pupil and probably rendered Zeno's view correctly. So the earliest Stoic picture really was a picture of pressure and shape: the object presses, the soul gives way, and the shape of the object is left behind. On this view the soul begins life empty, \"the soul at birth resembling a blank page, and only receiving definite features by experience from without.\"",
+          "cites": [
+            "f9164285-165e-4f5d-8d8d-e425696331b6"
+          ]
+        },
+        {
+          "text": "Why would anyone hold so crude a view? Because the Stoics held that the soul is a body. Diogenes reports that they call the soul the breath of life, \"from which they infer first that it is a body and secondly that it survives death.\" The reason goes deeper than anatomy. Zeller states the principle the school worked from: \"a real thing is what either acts on us, or is acted upon by us.\" Only bodies act and are acted upon. If the world is to affect the soul, and the soul is to answer by moving the body, then the soul must be the sort of thing that can be pushed and can push. An impression is the soul being pushed.",
+          "cites": [
+            "fbd2359e-2d8b-4327-aac5-7f4288681f33",
+            "46bd275a-a50e-4ac8-b928-8bfc12b4e334"
+          ]
+        },
+        {
+          "text": "Arnold reconstructs the physical story in some detail. Sensation is a meeting of two motions. Waves come from the object and strike the sense organ; at the same time a current goes out from the mind toward the object, so that sensation is also \"the process by which the mind reaches out towards an external object.\" Where the two meet, \"there is produced in the soul an effect like the imprint of a seal\", and that imprint is the phantasia. Diogenes confirms the outgoing current: one of the three things the Stoics call sense is \"the current passing from the principal part of the soul to the senses.\" The soul is not a passive tablet even here. Arnold warns that the blank-sheet image is easy to misread: \"It must not be thought that this metaphor implies passivity on the part of the soul\", because as the Stoics use it, the soul is from the beginning working to get its impressions.",
+          "cites": [
+            "bb0eeeed-6a9d-4d9a-a0f6-ca78d95a2cde",
+            "2cd281a0-6e6b-454d-a3eb-c87ad8d3108e",
+            "c4e4025f-7d71-4250-a157-e2f91e58c1cf"
+          ]
+        },
+        {
+          "text": "Arnold also lists the conditions for a sound impression, and they read like a checklist a careful observer still uses: \"That the process may be sound, it is necessary that the intellect be in a healthy state, and further that the organ of sense be healthy, the object really there, and the place and the manner in accord\". Fail any one, and the impression may mislead. That is why, on his account, the Stoics agreed with their Academic opponents on one point: \"of the mind-pictures some are true, some are false\". The whole next session turns on how to tell which.",
+          "cites": [
+            "bb0eeeed-6a9d-4d9a-a0f6-ca78d95a2cde"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Chrysippus's Correction",
+      "paragraphs": [
+        {
+          "text": "Chrysippus saw the problem with the wax at once. Diogenes reports his argument from the second book of his work On the Soul: we must not take impression \"in the literal sense of the stamp of a seal, because it is impossible to suppose that a number of such impressions should be in one and the same spot at one and the same time.\" Think of looking at a triangle while remembering a circle. If both were shapes pressed into the same piece of wax, the second would spoil the first. Yet we hold many impressions at once, and keep old ones while new ones arrive. Zeller's note gives the same point in his own words: on the literal view \"it would be necessary for the soul to receive at once many different forms, if it had to retain different notions at the same time\".",
+          "cites": [
+            "fde949db-460a-4fb1-8e58-1fa63deb7f8d",
+            "4c7f0627-ead2-43e7-b18a-b74cf7459f30"
+          ]
+        },
+        {
+          "text": "So Chrysippus kept the word and changed the meaning. An impression, he said, is an alteration, a change of state in the soul. Diogenes calls the act of presenting \"a process of change.\" Zeller is more exact: Chrysippus \"defined a perception to be the change\" produced in the soul by an object, \"or, more accurately, the change produced thereby in the ruling part of the soul\". A change of state, unlike a dent, can coexist with other changes of state. A single body of breath can be in many conditions at once, the way one sound can carry many notes.",
+          "cites": [
+            "fde949db-460a-4fb1-8e58-1fa63deb7f8d",
+            "f9164285-165e-4f5d-8d8d-e425696331b6"
+          ]
+        },
+        {
+          "text": "The new definition raised a new difficulty, and the school worked at it. Zeller reports that \"Objection had, however, been raised to this definition, on the ground that not every change of the soul gives rise to a perception\". Anger is a change in the soul; so is a pang of hunger. Neither is an impression in the sense meant. So the definition was narrowed to a change in the ruling part, and then to a change undergone, a being affected. Even that, Zeller notes, was still found too wide, \"for a perception is not the only feeling of change in the soul.\" The history shows a school doing what philosophers do: offering a definition, finding a counterexample, and tightening the terms.",
+          "cites": [
+            "cdc33c1a-501d-4a4d-b7d8-706024d328af"
+          ]
+        },
+        {
+          "text": "Two further features of the Chrysippean account matter for this course. First, Chrysippus widened the range of things that can cause impressions: \"he included among objects conditions and activities of the mind.\" We can have impressions of our own fear, our own reasoning, our own assent. Diogenes makes the same point when he divides impressions into those that come through the senses and those \"received through the mind itself, as is the case with incorporeal things and all the other presentations which are received by reason.\" Second, Diogenes separates the act from its product: \"There is a difference between the process and the outcome of presentation.\" The product, a picture in the mind with no object behind it, \"is a semblance in the mind such as may occur in sleep\". The Stoics had names for these empty cases. Zeller lists them: impressions \"wholly unfounded, which give the impression of being actual perceptions\", and Diogenes has the handbook's phrase for them, \"presentations that are appearances and no more, purporting, as it were, to come from real objects.\"",
+          "cites": [
+            "f9164285-165e-4f5d-8d8d-e425696331b6",
+            "fde949db-460a-4fb1-8e58-1fa63deb7f8d",
+            "4c7f0627-ead2-43e7-b18a-b74cf7459f30"
+          ]
+        },
+        {
+          "text": "Zeller frankly admits a gap here: \"The mode, however, in which the change was produced in the soul did not further engage his attention.\" Chrysippus explained why the wax model fails, but he did not explain how a change in breath comes to be about a triangle rather than a circle. The light image in this session's task is the closest the school came. An impression, the report runs, shows itself and also shows what made it, in the way light shows both itself and the things it falls on. Whether that is an explanation or only a comparison is a fair question for the seminar.",
+          "cites": [
+            "f9164285-165e-4f5d-8d8d-e425696331b6",
+            "4c7f0627-ead2-43e7-b18a-b74cf7459f30"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "The Ruling Part",
+      "paragraphs": [
+        {
+          "text": "Where does the change happen? The Stoics divided the soul by function, not by substance. \"They count eight parts of the soul: the five senses, the generative power in us, our power of speech, and that of reasoning.\" The eighth, the reasoning part, they called the hēgemonikon, the ruling or commanding part. Diogenes gives its job description: \"By ruling part of the soul is meant that which is most truly soul proper, in which arise presentations and impulses and from which issues rational speech. And it has its seat in the heart.\"",
+          "cites": [
+            "fbd2359e-2d8b-4327-aac5-7f4288681f33",
+            "b4850a55-88b9-432a-843f-a0f80365f640"
+          ]
+        },
+        {
+          "text": "Read that sentence slowly, because it names in one place the three things this block of the course studies. Impressions arise in the ruling part (this session and the next). Impulses arise there (Session 7). Rational speech issues from it, which is the faculty that turns an impression into a lekton (Sessions 2 and 3). The same part also assents, which Session 6 will treat. One centre receives, judges, says and moves. Zeller stresses this unity: \"the Stoics upheld the oneness of the substance of the soul with greater vigour than either Plato or Aristotle had done.\" There is no separate irrational part of the soul to blame when an impression runs away with us. If the ruling part gives way, it is reason itself that gave way.",
+          "cites": [
+            "b4850a55-88b9-432a-843f-a0f80365f640",
+            "cddce8cd-d7c0-4550-9cb3-090c9c111890"
+          ]
+        },
+        {
+          "text": "Why the heart? It is easy to laugh at the Stoics for putting the mind in the chest, but their reason ties straight back to Session 2. Zeller explains that, since the soul was taken to be warm breath connected with the blood, it seemed that \"the seat of the soul must be in the breast, not in the brain; since not only breath and warm blood, but also the voice, the immediate expression of thought, comes from the breast.\" Voice is a body, struck air, and it comes from the chest. If thought and speech are as closely bound as the Stoics believed, it was natural to look for thought where speech begins. The anatomy was wrong; the argument from the link between thinking and saying was not foolish.",
+          "cites": [
+            "cddce8cd-d7c0-4550-9cb3-090c9c111890"
+          ]
+        },
+        {
+          "text": "The location also matters less than the function. What the Stoics needed was one place where all the incoming changes meet and are judged, and from which the outgoing currents start: to the senses, to the voice, to the limbs. Zeller's image for the whole arrangement is a writer and a page: \"the soul is a blank leaf, sensation is the hand which fills it with writing.\" The image is apt for a course in logic. What gets written on that page is not yet knowledge. It is material, waiting to be read, put into words and either accepted or refused.",
+          "cites": [
+            "f9164285-165e-4f5d-8d8d-e425696331b6"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Rational Impressions and the Use of Appearances",
+      "paragraphs": [
+        {
+          "text": "Animals have impressions too. A dog sees the bone. Diogenes records the division: \"Another division of presentations is into rational and irrational, the former being those of rational creatures, the latter those of the irrational. Those which are rational are processes of thought, while those which are irrational have no name.\" The last clause is easy to pass over, and it is telling. Hicks's phrase \"processes of thought\" renders a Greek word that in other contexts means thinking or the act of thought. A rational impression is already a thought. An irrational one has no name because there is nothing in it that could be named, no content shaped for saying.",
+          "cites": [
+            "2cd281a0-6e6b-454d-a3eb-c87ad8d3108e"
+          ]
+        },
+        {
+          "text": "Arnold puts the difference in a vivid case. A hunting dog follows a scent, and in a way it recognises that the scent is a sign of the animal it hunts; \"still he is incapable of expressing this belief in the form of a correct syllogism.\" The Stoics granted animals a rough ruling part that lets them tell the healthful from the harmful and move toward one and away from the other. But \"for in every point the animals are like men, but inferior.\" The gap is not in sharpness of sense, where a dog beats us. It is in the form the impression takes. A human impression comes already able to be laid out as this is so, and therefore able to be questioned.",
+          "cites": [
+            "a41808ae-03c3-4a3a-9ddf-ce4c99c28e0e",
+            "2c380bbc-091d-44a1-9bc3-378920b13ae2"
+          ]
+        },
+        {
+          "text": "Training changes what a rational impression contains. Diogenes notes that some impressions are expert and some not: \"a statue is viewed in a totally different way by the trained eye of a sculptor and by an ordinary man.\" The light striking the two eyes is the same. What differs is what each mind can find there. Epictetus makes the same point about all of us: when we meet sensible things \"we do not simply receive impressions from them, but we also select\" from them, subtract, add and combine. Arnold accordingly calls our general conceptions \"rational mind-pictures\", and says that, quite as much as sense pictures, they need the mind's assent before they count as knowledge.",
+          "cites": [
+            "2cd281a0-6e6b-454d-a3eb-c87ad8d3108e",
+            "61555103-6c68-421a-b031-b0e58216b27a",
+            "c4e4025f-7d71-4250-a157-e2f91e58c1cf"
+          ]
+        },
+        {
+          "text": "This is the root of Epictetus's ethics. \"For use is one thing, and understanding is another: God had need of irrational animals to make use of appearances, but of us to understand the use of appearances.\" In Book II he spells out what follows. \"Now plants have not even the power of using appearances, and for this reason you do not apply the term good to them.\" Animals have that power, yet \"if they possess even in the highest degree the use of appearances, yet they have not the faculty of understanding the use of appearances\". Good and evil, for Epictetus, live only where a being can stand back from its own impressions and ask what they are worth.",
+          "cites": [
+            "3b98edd1-9077-4508-9dfd-804b510b033d",
+            "65346293-1a0a-4b9b-b059-aca00ebd2961"
+          ]
+        },
+        {
+          "text": "Hence his demand that we treat impressions the way a money changer treats coins. \"it is the chief and the first work of a philosopher to examine appearances, and to distinguish them, and to admit none without examination.\" The assayer rings the coin and listens; we, he complains, do the opposite: \"But in the matter of our miserable ruling faculty, yawning and sleeping, we carelessly admit every appearance, for the harm is not noticed.\" Diogenes names the matching virtue in the handbook: \"Freedom from precipitancy is a knowledge when to give or withhold the mind’s assent to impressions.\" Epictetus can say, without much exaggeration, that \"The Iliad is nothing else than appearance and the use of appearances.\" It appeared to Alexander, Paris, that he should carry off Helen. The war followed from an impression accepted.",
+          "cites": [
+            "4dd2977f-7191-43e4-bd35-95b7a79083b8",
+            "a8d4fb15-aace-473a-b02c-ed1f8385a33e",
+            "77284b8b-3304-4ffe-9225-559fa15c3586"
+          ]
+        },
+        {
+          "text": "The same handbook passage lists other habits that belong to this skill, and they show how practical the Stoic theory of impressions was meant to be. One of them is a kind of seriousness: \"Earnestness (or absence of frivolity) is a habit of referring presentations to right reason.\" The frivolous person is not someone who laughs too much. It is someone who lets impressions pass straight into belief and action without holding them up against reason first. On this account carelessness about impressions is not a small fault of temperament. It is a failure in logic, and because logic and ethics share one ruling part, it is a moral failure as well.",
+          "cites": [
+            "a8d4fb15-aace-473a-b02c-ed1f8385a33e"
+          ]
+        },
+        {
+          "text": "Seneca gives the whole sequence in one sentence, and it will serve as a map for the next three sessions: \"Every living thing possessed of reason is inactive if it is not first stirred by some external impression; then the impulse comes, and finally assent confirms the impulse.\" His example is ordinary on purpose. When he ought to take a walk, he says, \"I do walk, but only after uttering the command to myself and approving this opinion of mine.\" The impression comes first and is not up to us. What we do with it is. Session 5 asks which impressions deserve our trust; the handbook already marks the line, saying that \"There are two species of presentation, the one apprehending a real object, the other not.\" Session 6 asks what assent is, and Session 7 how it moves the body.",
+          "cites": [
+            "9e4f3e59-98b0-4d84-bed8-deb5a504d1e0",
+            "a8d4fb15-aace-473a-b02c-ed1f8385a33e"
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "fde949db-460a-4fb1-8e58-1fa63deb7f8d",
+      "author": "Diogenes Laërtius",
+      "work": "Lives of Eminent Philosophers, Book VII",
+      "locator": "7.48–7.51",
+      "translator": "R.D. Hicks",
+      "text_type": "primary"
+    },
+    {
+      "id": "7b5b8c1e-e6ca-4515-a93d-5626c62d540c",
+      "author": "Diogenes Laërtius",
+      "work": "Lives of Eminent Philosophers, Book VII",
+      "locator": "7.42–7.46",
+      "translator": "R.D. Hicks",
+      "text_type": "primary"
+    },
+    {
+      "id": "aee6a314-b33b-4adb-97eb-97a31706210d",
+      "author": "Epictetus",
+      "work": "Discourses",
+      "locator": "1.1",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "fbd2359e-2d8b-4327-aac5-7f4288681f33",
+      "author": "Diogenes Laërtius",
+      "work": "Lives of Eminent Philosophers, Book VII",
+      "locator": "7.155–7.158",
+      "translator": "R.D. Hicks",
+      "text_type": "primary"
+    },
+    {
+      "id": "2cd281a0-6e6b-454d-a3eb-c87ad8d3108e",
+      "author": "Diogenes Laërtius",
+      "work": "Lives of Eminent Philosophers, Book VII",
+      "locator": "7.51–7.54",
+      "translator": "R.D. Hicks",
+      "text_type": "primary"
+    },
+    {
+      "id": "4c7f0627-ead2-43e7-b18a-b74cf7459f30",
+      "author": "Eduard Zeller",
+      "work": "The Stoics, Epicureans and Sceptics",
+      "locator": null,
+      "translator": "Oswald J. Reichel",
+      "text_type": "scholarship"
+    },
+    {
+      "id": "f9164285-165e-4f5d-8d8d-e425696331b6",
+      "author": "Eduard Zeller",
+      "work": "The Stoics, Epicureans and Sceptics",
+      "locator": null,
+      "translator": "Oswald J. Reichel",
+      "text_type": "scholarship"
+    },
+    {
+      "id": "46bd275a-a50e-4ac8-b928-8bfc12b4e334",
+      "author": "Eduard Zeller",
+      "work": "The Stoics, Epicureans and Sceptics",
+      "locator": null,
+      "translator": "Oswald J. Reichel",
+      "text_type": "scholarship"
+    },
+    {
+      "id": "bb0eeeed-6a9d-4d9a-a0f6-ca78d95a2cde",
+      "author": "E. Vernon Arnold",
+      "work": "Roman Stoicism",
+      "locator": null,
+      "translator": null,
+      "text_type": "scholarship"
+    },
+    {
+      "id": "c4e4025f-7d71-4250-a157-e2f91e58c1cf",
+      "author": "E. Vernon Arnold",
+      "work": "Roman Stoicism",
+      "locator": null,
+      "translator": null,
+      "text_type": "scholarship"
+    },
+    {
+      "id": "cdc33c1a-501d-4a4d-b7d8-706024d328af",
+      "author": "Eduard Zeller",
+      "work": "The Stoics, Epicureans and Sceptics",
+      "locator": null,
+      "translator": "Oswald J. Reichel",
+      "text_type": "scholarship"
+    },
+    {
+      "id": "b4850a55-88b9-432a-843f-a0f80365f640",
+      "author": "Diogenes Laërtius",
+      "work": "Lives of Eminent Philosophers, Book VII",
+      "locator": "7.158–7.160",
+      "translator": "R.D. Hicks",
+      "text_type": "primary"
+    },
+    {
+      "id": "cddce8cd-d7c0-4550-9cb3-090c9c111890",
+      "author": "Eduard Zeller",
+      "work": "The Stoics, Epicureans and Sceptics",
+      "locator": null,
+      "translator": "Oswald J. Reichel",
+      "text_type": "scholarship"
+    },
+    {
+      "id": "a41808ae-03c3-4a3a-9ddf-ce4c99c28e0e",
+      "author": "E. Vernon Arnold",
+      "work": "Roman Stoicism",
+      "locator": null,
+      "translator": null,
+      "text_type": "scholarship"
+    },
+    {
+      "id": "2c380bbc-091d-44a1-9bc3-378920b13ae2",
+      "author": "E. Vernon Arnold",
+      "work": "Roman Stoicism",
+      "locator": null,
+      "translator": null,
+      "text_type": "scholarship"
+    },
+    {
+      "id": "61555103-6c68-421a-b031-b0e58216b27a",
+      "author": "Epictetus",
+      "work": "Discourses",
+      "locator": "1.6",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "3b98edd1-9077-4508-9dfd-804b510b033d",
+      "author": "Epictetus",
+      "work": "Discourses",
+      "locator": "1.6",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "65346293-1a0a-4b9b-b059-aca00ebd2961",
+      "author": "Epictetus",
+      "work": "Discourses",
+      "locator": "2.7–2.8",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "4dd2977f-7191-43e4-bd35-95b7a79083b8",
+      "author": "Epictetus",
+      "work": "Discourses",
+      "locator": "1.20",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "a8d4fb15-aace-473a-b02c-ed1f8385a33e",
+      "author": "Diogenes Laërtius",
+      "work": "Lives of Eminent Philosophers, Book VII",
+      "locator": "7.46–7.49",
+      "translator": "R.D. Hicks",
+      "text_type": "primary"
+    },
+    {
+      "id": "77284b8b-3304-4ffe-9225-559fa15c3586",
+      "author": "Epictetus",
+      "work": "Discourses",
+      "locator": "1.28",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "9e4f3e59-98b0-4d84-bed8-deb5a504d1e0",
+      "author": "Seneca",
+      "work": "Letters",
+      "locator": "113",
+      "translator": "Richard Mott Gummere",
+      "text_type": "primary"
+    }
+  ],
+  "passages": {
+    "fde949db-460a-4fb1-8e58-1fa63deb7f8d": "For presentation comes first; then thought, which is capable of expressing itself, puts into the form of a proposition that which the subject receives from a presentation. There is a difference between the process and the outcome of presentation. The latter is a semblance in the mind such as may occur in sleep, while the former is the act of imprinting something on the soul, that is a process of change, in the literal sense of the stamp of a seal, because it is impossible to suppose that a number of such impressions should be in one and the same spot at one and the same time. presentations that are appearances and no more, purporting, as it were, to come from real objects. the latter, which are not data of sense, are those received through the mind itself, as is the case with incorporeal things and all the other presentations which are received by reason.",
+    "7b5b8c1e-e6ca-4515-a93d-5626c62d540c": "A presentation (or mental impression) is an imprint on the soul: the name having been appropriately borrowed from the imprint made by the seal upon the wax. Dialectic (they hold) falls under two heads: subjects of discourse and language. And the subjects fall under the following headings: presentations and the various products to which they give rise,",
+    "aee6a314-b33b-4adb-97eb-97a31706210d": "Evidently it is the faculty which is capable of judging of appearances. the right use of appearances; but all other things they have not placed in our power.",
+    "fbd2359e-2d8b-4327-aac5-7f4288681f33": "And the soul is a nature capable of perception. And they regard it as the breath of life, congenital with us; from which they infer first that it is a body and secondly that it survives death. They count eight parts of the soul: the five senses, the generative power in us, our power of speech, and that of reasoning.",
+    "2cd281a0-6e6b-454d-a3eb-c87ad8d3108e": "Another division of presentations is into rational and irrational, the former being those of rational creatures, the latter those of the irrational. Those which are rational are processes of thought, while those which are irrational have no name. a statue is viewed in a totally different way by the trained eye of a sculptor and by an ordinary man. the current passing from the principal part of the soul to the senses,",
+    "4c7f0627-ead2-43e7-b18a-b74cf7459f30": "in the same way, it is added, that light shows other things as well as itself according to this view, it would be necessary for the soul to receive at once many different forms, if it had to retain different notions at the same time Impressions wholly unfounded, which give the impression of being actual perceptions,",
+    "f9164285-165e-4f5d-8d8d-e425696331b6": "the soul at birth resembling a blank page, and only receiving definite features by experience from without. Cleanthes took this definition so literally as to compare the impression on the soul to the impression made by a seal on wax. defined a perception to be the change or, more accurately, the change produced thereby in the ruling part of the soul; he included among objects conditions and activities of the mind. The mode, however, in which the change was produced in the soul did not further engage his attention. the soul is a blank leaf, sensation is the hand which fills it with writing.",
+    "46bd275a-a50e-4ac8-b928-8bfc12b4e334": "a real thing is what either acts on us, or is acted upon by us.",
+    "bb0eeeed-6a9d-4d9a-a0f6-ca78d95a2cde": "the process by which the mind reaches out towards an external object there is produced in the soul an effect like the imprint of a seal That the process may be sound, it is necessary that the intellect be in a healthy state, and further that the organ of sense be healthy, the object really there, and the place and the manner in accord of the mind-pictures some are true, some are false",
+    "c4e4025f-7d71-4250-a157-e2f91e58c1cf": "It must not be thought that this metaphor implies passivity on the part of the soul as the Stoics use it, the soul is from the beginning actively cooperating in obtaining impressions.",
+    "cdc33c1a-501d-4a4d-b7d8-706024d328af": "Objection had, however, been raised to this definition, on the ground that not every change of the soul gives rise to a perception, for a perception is not the only feeling of change in the soul.",
+    "b4850a55-88b9-432a-843f-a0f80365f640": "By ruling part of the soul is meant that which is most truly soul proper, in which arise presentations and impulses and from which issues rational speech. And it has its seat in the heart.",
+    "cddce8cd-d7c0-4550-9cb3-090c9c111890": "the seat of the soul must be in the breast, not in the brain; since not only breath and warm blood, but also the voice, the immediate expression of thought, comes from the breast. the Stoics upheld the oneness of the substance of the soul with greater vigour than either Plato or Aristotle had done.",
+    "a41808ae-03c3-4a3a-9ddf-ce4c99c28e0e": "still he is incapable of expressing this belief in the form of a correct syllogism. for in every point the animals are like men, but inferior.",
+    "2c380bbc-091d-44a1-9bc3-378920b13ae2": "(cited, not quoted: Arnold on the rough ruling part of animals, which lets them tell the healthful from the injurious)",
+    "61555103-6c68-421a-b031-b0e58216b27a": "we do not simply receive impressions from them, but we also select",
+    "3b98edd1-9077-4508-9dfd-804b510b033d": "For use is one thing, and understanding is another: God had need of irrational animals to make use of appearances, but of us to understand the use of appearances.",
+    "65346293-1a0a-4b9b-b059-aca00ebd2961": "Now plants have not even the power of using appearances, and for this reason you do not apply the term good to them. if they possess even in the highest degree the use of appearances, yet they have not the faculty of understanding the use of appearances;",
+    "4dd2977f-7191-43e4-bd35-95b7a79083b8": "it is the chief and the first work of a philosopher to examine appearances, and to distinguish them, and to admit none without examination. But in the matter of our miserable ruling faculty, yawning and sleeping, we carelessly admit every appearance, for the harm is not noticed.",
+    "a8d4fb15-aace-473a-b02c-ed1f8385a33e": "There are two species of presentation, the one apprehending a real object, the other not. Freedom from precipitancy is a knowledge when to give or withhold the mind’s assent to impressions. Earnestness (or absence of frivolity) is a habit of referring presentations to right reason.",
+    "77284b8b-3304-4ffe-9225-559fa15c3586": "The Iliad is nothing else than appearance and the use of appearances.",
+    "9e4f3e59-98b0-4d84-bed8-deb5a504d1e0": "Every living thing possessed of reason is inactive if it is not first stirred by some external impression; then the impulse comes, and finally assent confirms the impulse. I do walk, but only after uttering the command to myself and approving this opinion of mine."
+  }
+}

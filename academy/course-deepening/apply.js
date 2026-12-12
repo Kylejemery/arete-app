@@ -38,8 +38,12 @@ function sourceLabel(s) {
 
 function render(course, drafts) {
   const entries = drafts.map(d => {
+    const fields = d.briefing_fields
+      ? Object.fromEntries([...new Set(d.briefing_fields)].map(f => [f, d.briefing.filter((_, i) => d.briefing_fields[i] === f).map(p => p.text).join('\n\n')]))
+      : null;
     const body = {
       briefing: d.briefing.map(p => p.text).join('\n\n'),
+      ...(fields ? { briefingFields: fields } : {}),
       parts: d.parts.map(p => ({ title: p.title, content: p.paragraphs.map(x => x.text) })),
       sources: d.sources.map(s => ({ label: sourceLabel(s), author: s.author, work: s.work, chunk: s.id })),
       model: d.models_used?.length ? d.models_used.join(', ') : d.model,
