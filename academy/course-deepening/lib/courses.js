@@ -5,6 +5,17 @@
 // approved; the others are added here once he says to run them.
 
 const COURSES = {
+  // PHIL 701 keeps its four-part briefing and its required reading table:
+  // hand-written sessions say which field each briefing paragraph belongs
+  // to, and apply.js writes them as briefingFields. Written by hand only.
+  'phil-701': {
+    code: 'PHIL 701',
+    title: 'Foundations of Stoic Ethics',
+    file: 'phil701.ts',
+    sessionsExport: 'PHIL_701_SESSIONS_SOURCE',
+    outFile: 'phil701_deepened.ts',
+    outExport: 'PHIL701_DEEPENED',
+  },
   'phil-702': {
     code: 'PHIL 702',
     title: 'Living the Practice: Marcus Aurelius',

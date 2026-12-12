@@ -881,6 +881,7 @@ function Phil701SessionContent({ session, courseId, onQuizClick }: { session: Ph
   return (
     <>
       <LanguageLessonContent session={phil701ToLesson(session)} />
+      {session.sources && session.sources.length > 0 && <SessionSources sources={session.sources} />}
       {interactive?.()}
       {session.practiceAssignment && (
         <PracticeAssignmentBlock pa={session.practiceAssignment} courseId={courseId} sessionId={session.id} />

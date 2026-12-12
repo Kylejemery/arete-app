@@ -172,6 +172,23 @@ export const LIBRARY_ITEMS: LibraryItem[] = [
     tags: ['frege', 'chrysippus', 'lekton', 'sinn', 'plagiarism', 'history of logic', 'prantl'],
   },
 
+  // ── PHIL 701 — Qualifying conversation ────────────────────────
+  {
+    id: 'sellars-stoicism-review',
+    title: 'Stoicism',
+    author: 'Sellars, J.',
+    year: 2006,
+    type: 'book',
+    accessType: 'library-access',
+    url: 'https://doi.org/10.1017/upo9781844653720',
+    urlLabel: 'Cambridge Core',
+    description: 'The course spine, for review before the qualifying conversation. No single chapter matches this session, so it is listed here for review rather than as required reading.',
+    courses: ['phil-701'],
+    sessions: [14],
+    difficulty: 'introductory',
+    tags: ['stoicism', 'overview', 'review'],
+  },
+
   // ── PHIL 701–704 — General Stoicism ─────────────────────────
   {
     id: 'sep-stoicism',
