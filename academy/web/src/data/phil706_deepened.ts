@@ -584,4 +584,159 @@ export const PHIL706_DEEPENED: Record<number, DeepenedSession> = {
     "model": "claude",
     "generatedAt": "2026-12-12T14:32:50.404Z"
   },
+  5: {
+    "briefing": "Four sessions have built the parts, and this one puts them together. Session 1 gave the Socratic premise that no one does wrong willingly. Session 2 located the error in assent: the wrongdoer follows what appears good to him, and the deceived one is the one harmed. Session 3 showed that anger is not a storm that overruns judgment but a judgment the mind consents to, and Session 4 took apart the claims that anger is useful. One position is left to the defender: some acts simply deserve anger. This session answers it with an argument, then tests the argument on the hardest cases the tradition knows.\n\nRead Marcus Aurelius first. The entries assigned from the Meditations are short, and they show the argument used as a daily tool by a man who governed an empire. Meditations 2.1 opens with a forecast: \"Begin the morning by saying to thyself, I shall meet with the busybody, the ungrateful, arrogant, deceitful, envious, unsocial.\" The diagnosis follows at once: \"All these things happen to them by reason of their ignorance of what is good and evil.\" As you read 7.22, 7.26, 8.14 and 11.18, mark each place where Marcus asks what opinion the offender holds, and each place where he turns the same question on himself.\n\nThen reread Discourses 1.28 with one question in mind: does Medea's famous sentence report knowledge of evil, or a judgment about what is good for her? Epictetus answers in one line: \"She thought that to indulge her passion and take vengeance on her husband was more profitable than to spare her children.\" The session also draws on Seneca, On Anger 2.5 to 2.10, which takes up cruelty and the anger of the wise man at a world full of wrongdoing; skim those chapters if you can.\n\nBring your practicum log. Choose the entry where your anger felt most deserved, the one you would still defend today, and write the offender's act in one plain sentence. That entry is your test case for this session, because a doctrine that works only on easy cases has not yet earned the name.",
+    "parts": [
+      {
+        "title": "The Syllogism, and Marcus at Daybreak",
+        "content": [
+          "State the argument plainly, because you will need to defend it under pressure. The first premise comes from Session 3: anger is assent to a judgment that I have been wronged and that the wrong should be paid back. \"Wronged\" here means more than \"damaged.\" A falling roof tile damages you; only an agent who chooses evil wrongs you in the sense anger requires, because anger wants the offender to suffer for what he chose. The second premise comes from Sessions 1 and 2: no one chooses evil seen as evil. Epictetus puts it in the language of assent: \"When then any man assents to that which is false, be assured that he did not intend to assent to it as false.\" The conclusion follows. The judgment that makes up anger always contains a false belief about the offender's mind, the belief that he saw the evil and chose it. On this argument anger is not sometimes excessive and sometimes fitting. It is always mistaken about its object, the way a wrong sum is mistaken.",
+          "Marcus Aurelius shows what the argument looks like when it is used rather than admired. Meditations 2.1 has three movements. First comes the forecast: \"Begin the morning by saying to thyself, I shall meet with the busybody, the ungrateful, arrogant, deceitful, envious, unsocial.\" The offenses are named before they happen, so none of them arrives as a surprise. Then the diagnosis, applied in advance to everyone he will meet: \"All these things happen to them by reason of their ignorance of what is good and evil.\" Then the consequence. He has seen \"the nature of him who does wrong, that it is akin to me,\" and so \"I can neither be injured by any of them, for no one can fix on me what is ugly, nor can I be angry with my kinsman, nor hate him.\" The ground is shared work: \"For we are made for co-operation, like feet, like hands, like eyelids, like the rows of the upper and lower teeth.\" Read the entry as a proof run each morning, not as a comfort. By the time the deceitful colleague appears at noon, the conclusion is already in place: this is the ignorance named at dawn.",
+          "The shorter entries compress the same argument for use in the moment. Meditations 7.22 begins: \"It is peculiar to man to love even those who do wrong.\" The condition follows. It happens if it occurs to you \"that they do wrong through ignorance and unintentionally,\" and above all that \"the wrong-doer has done thee no harm, for he has not made thy ruling faculty worse than it was before.\" Unintentionally is the Socratic premise itself, written in an emperor's notebook. In 7.26 the method becomes a question: \"When a man has done thee any wrong, immediately consider with what opinion about good or evil he has done wrong. For when thou hast seen this, thou wilt pity him, and wilt neither wonder nor be angry.\" Meditations 8.14 widens the question from offenses to every meeting: \"Whatever man thou meetest with, immediately say to thyself: What opinions has this man about good and bad?\" Given those opinions, nothing he does will seem strange, \"and I shall bear in mind that he is compelled to do so.\" The offender acts under the pressure of his own beliefs about the good, as you act under yours.",
+          "Notice the second half of 7.26, which readers often skip. Marcus does not stop at pity. He asks what the offender's opinion says about you: \"For either thou thyself thinkest the same thing to be good that he does, or another thing of the same kind. It is thy duty then to pardon him.\" If you value what he values, his act is a version of something you might do, and condemning him condemns yourself. If you have truly freed yourself from that value, \"thou wilt more readily be well disposed to him who is in error.\" Either way anger loses its footing. It is the same move Epictetus made in 1.18 when he told the student to stop admiring his clothes if he wanted to stop being angry with the thief. It also gives the course its test of honesty: any account of the offender's mind that you would reject as too harsh for your own worst act is wrong for his."
+        ]
+      },
+      {
+        "title": "Hard Cases: The Planner, the Cruel Man, and Medea",
+        "content": [
+          "Test the argument on the cases built to break it, starting with the planner. A man spends months on a fraud: forged accounts, rehearsed sincerity, a story ready for every question. Surely planning shows that he saw clearly what he was doing? Ask what he saw. He knew the accounts were false, and he knew discovery would ruin him, which is why he hid it. What he did not see was the act itself as bad for him. The whole enterprise ran on the impression that this money was his good and could be had this way, and each night of planning was another act of assent to that impression. Epictetus' question applies: \"Can then a man think that a thing is useful to him and not choose it? He cannot.\" Premeditation does not thin the error. It thickens it, because each round of planning adds another coat of paint to a false good. When the fraud later insists he knew exactly what he was doing, he reports the facts he knew, never the value he saw.",
+          "The cruel man is harder, because for him the suffering seems to be the prize itself. Seneca takes up exactly this case in On Anger 2.5, naming Apollodorus and Phalaris, men who killed people who had done them no injury. His first verdict surprises: \"This is not anger, it is ferocity: for it does not do hurt because it has received injury: but is even willing to receive injury, provided it may do hurt.\" Cruelty has no grievance and needs none. Yet Seneca does not treat it as a species that comes from nowhere. \"This evil takes its rise from anger; for anger, after it has by long use and indulgence made a man forget mercy, and driven all feelings of human fellowship from his mind, passes finally into cruelty.\" The proconsul Volesus walks among three hundred corpses and calls it a kingly action, and Seneca's diagnosis is clinical: \"This was not anger, but a greater and an incurable disease.\"",
+          "Read this with the course's machinery. Their pain is my pleasure is itself a judgment about the good: that power over a suffering thing is worth having, that another's humiliation repairs one's own smallness. Seneca's account of how cruelty forms matters as much as his label for it. Cruelty is what assent to anger becomes after long use, a habit of judgment hardened until mercy is forgotten. It is the largest error about value a soul can make, the mistaking of its disease for its food, and Epictetus' phrase for where it ends fits: a person who \"is become a viper instead of a human creature.\" None of this softens the response owed to cruelty. The viper is restrained whatever the diagnosis. What the diagnosis removes is only the belief that rage at the viper is fitting, as though it had seen the good clearly and turned its back on it.",
+          "Then Medea, the case Epictetus chose because she speaks the forbidden sentence herself. In Discourses 1.28 she says: \"’Tis true I know what evil I shall do, But passion overpowers the better counsel.\" Here, apparently, is knowing wrongdoing in the first person. Look at what her \"I know\" contains. She knows what the act is, that it is called evil, that it cannot be undone, that it destroys what she loves. But her second line reports a comparison, and the comparison has been settled in favor of vengeance. Epictetus reads it so: \"She thought that to indulge her passion and take vengeance on her husband was more profitable than to spare her children. It was so; but she was deceived.\" Session 3 prepared you for this. Passion here is not a wind that overpowers the sail of judgment. It is itself a judgment, that leaving Jason unpunished is worse than the death of her children, and that judgment has taken over the work of deciding.",
+          "So Medea is not the exception that breaks the doctrine. She is its hardest confirmation. Even at the extreme, where the agent describes her own wrongdoing, what we find is assent to a monstrous good, not the clear choice of evil as evil. Epictetus draws two practical conclusions. The first is that her error can in principle be corrected: \"Show her plainly that she is deceived, and she will not do it.\" The second is the response he asks of us: \"Why then are you angry with the unhappy woman that she has been bewildered about the most important things,\" and why not \"rather pity, as we pity the blind and the lame, so those who are blinded and maimed in the faculties which are supreme\"? The pity is not a judgment that the act is small. It is a judgment about where the worst damage lies, which is in her."
+        ]
+      },
+      {
+        "title": "The Whole Human Race: Seneca's Argument from Numbers",
+        "content": [
+          "Seneca gives the synthesis a second proof, one that does not depend on the theory of assent. Suppose the defender is right that virtue should be angry at what is base. Then, Seneca argues in On Anger 2.6, \"if it be the part of the wise man to be angry with sins, he will be more angry the greater they are, and will often be angry.\" Anger that tracks wrongdoing must be proportioned to it, and that sets a trap: \"he will either be unjust if he is equally angry at unequal crimes, or he will be the most irascible of men, if he blazes into wrath as often as crimes deserve his anger.\" There is a further cost. \"What, too, can be more unworthy of the wise man, than that his passions should depend upon the wickedness of others?\" If they did, \"the great Socrates will no longer be able to return home with the same expression of countenance with which he set out.\"",
+          "Then Seneca makes the reader look at a crowd. \"All these thousands who are hurrying to the law courts at break of day, how base are their causes, and how much baser their advocates?\" In the Forum, the voting enclosure and the great Circus, \"there are as many vices as there are men.\" If the wise man's anger has to answer to what he sees, the result is absurd: \"The wise man will never cease to be angry, if he once begins, so full is every place of vices and crimes.\" Seneca lists civil war, poisoned wells, broken treaties and frauds too many for the courts, and concludes: \"If you want the wise man to be as angry as the atrocity of men’s crimes requires, he must not merely be angry, but must go mad with rage.\" The defender who says some things deserve anger has to say how much, and the honest answer is more than any sane person could carry.",
+          "So Seneca turns in On Anger 2.10 to the response that remains. He asks what we would say of a man \"who is angry with those who stumble in the dark, or with deaf people who cannot hear his orders.\" The comparison is the Socratic premise in Roman dress, and he states it bluntly: \"Among the other misfortunes of humanity is this, that men’s intellects are confused, and they not only cannot help going wrong, but love to go wrong.\" Notice that last clause. Seneca is not sentimental about human beings, and the doctrine does not need him to be. His conclusion is a general pardon: \"To avoid being angry with individuals, you must pardon the whole mass, you must grant forgiveness to the entire human race.\" Children are forgiven because they do not yet understand, and \"to be a human being is a greater and a better excuse than to be a child.\" What finally stops the wise man's anger, he says, is the number of sinners.",
+          "Seneca's wise man, then, is \"not an enemy to but an improver of sinners,\" and he leaves the house each day with a sentence that could stand in Marcus' notebook: \"Many men will meet me who are drunkards, lustful, ungrateful, greedy, and excited by the frenzy of ambition.\" Set it beside Meditations 2.1 and the shape is the same, a forecast followed by the attitude that the diagnosis supports. \"He will view all these as benignly as a physician does his patients.\" Seneca's image for the work is a leaking ship: \"When a man’s ship leaks freely through its opened seams, does he become angry with the sailors or the ship itself?\" He bails, closes the holes he can see, and keeps at it. \"We need a long-breathed struggle against permanent and prolific evils; not, indeed, to quell them, but merely to prevent their overpowering us.\" The doctrine does not promise a world without wrongdoing. It promises a person who can keep working in the world there is."
+        ]
+      },
+      {
+        "title": "Explaining Is Not Excusing",
+        "content": [
+          "Now the objection that guards the courtroom. If no one does wrong willingly, no one is responsible; if Medea deserves pity, the doctrine has excused her; and a society that believed this could not punish, protect or condemn. The answer turns on one distinction. To excuse an act is to judge that it needs no response. To explain an act is to find what produced it, so that the response can be aimed. The Stoics explain everything and excuse nothing. Seneca says plainly that the wrongdoer \"ought, therefore, to be corrected both by warning and by force, both by gentle and harsh means,\" and denies only that anger has any part in it. In Book 2 he goes further and claims that anger gets in the way of justice: \"Without it we can more easily and more justly put an end to crime, punish bad men, and amend their lives.\"",
+          "What the explanation takes away is one item only: retribution, suffering inflicted not to protect, correct or deter, but because it is owed by someone who saw evil and chose it. That item depended on the willing wrongdoer, and the willing wrongdoer is what the argument removed. Everything else survives, and is better aimed for being aimed by a judge whose view is not distorted: restraint of the dangerous, correction of those who can be corrected, consequences firm enough to deter, protection of the injured. Marcus states the rule for what remains in Meditations 8.17. If you can, correct the cause; if not, correct the thing itself; \"but if thou canst not do even this, of what use is it to thee to find fault? for nothing should be done without a purpose.\" Blame that serves no correction is, on this view, simply waste.",
+          "Responsibility survives too, in a different form. The offender is not responsible in the avenger's sense, as the author of a chosen evil who owes suffering. He is fully responsible in the teacher's sense: the error is his, seated in his own assent, and correction rightly addresses his judgments and habits. Marcus makes the point from the other side, about himself: \"Remember that to change thy opinion and to follow him who corrects thy error is as consistent with freedom as it is to persist in thy error.\" The activity is his own, exerted \"according to thy own movement and judgment.\" That is why correction is possible at all: the error lives in a faculty the offender owns and can use differently. It is also the responsibility you took for your own past wrongs in the Session 1 assignment, when you located the false good behind them. You did not excuse yourself. You found the error, and finding it was the start of correcting it.",
+          "Meditations 11.18 gathers the whole session into a kit to be counted on the fingers when anger arrives, nine rules received \"as a gift from the Muses\" and a tenth from Apollo. Every session of this course is in it. The second rule asks \"under what compulsions in respect of opinions they are.\" The third gives the Socratic premise: if they do wrong, \"it is plain that they do so involuntarily and in ignorance.\" The fourth is the mirror: \"consider that thou also doest many things wrong, and that thou art a man like others.\" The fifth is humility about the facts: \"thou dost not even understand whether men are doing wrong or not, for many things are done with a certain reference to circumstances.\" The eighth is Seneca's ledger from Session 4: \"consider how much more pain is brought on us by the anger and vexation caused by such acts than by the acts themselves.\" And the tenth is the forecast of 2.1 turned into a principle: \"to expect bad men not to do wrong is madness, for he who expects this desires an impossibility.\"",
+          "The ninth rule says what the course has not yet said aloud: \"consider that a good disposition is invincible if it be genuine, and not an affected smile and acting a part.\" Marcus asks, \"For what will the most violent man do to thee, if thou continuest to be of a kind disposition towards him,\" and he even writes the words to use while the man is trying to harm you: \"Not so, my child: we are constituted by nature for something else: I shall certainly not be injured, but thou art injuring thyself, my child.\" It is to be done \"neither with any double meaning nor in the way of reproach, but affectionately and without any rancor in thy soul.\" This is where the synthesis ends. The doctrine is not a defensive crouch against provocation. It gives back every resource that anger's false verdict was spending on retaliation: firmness, correction, wit, and a genuine kindness that has the best chance of changing the offender's judgment. Session 6 turns all of this into a daily practice, and your practicum log has been gathering its material for four weeks."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Epictetus, Discourses 1.28 (tr. George Long)",
+        "author": "Epictetus",
+        "work": "Discourses",
+        "chunk": "dfecb012-a5f9-4b35-a128-1b8216ae761a"
+      },
+      {
+        "label": "Seneca, On Anger 2.12–2.14 (tr. Aubrey Stewart)",
+        "author": "Seneca",
+        "work": "On Anger",
+        "chunk": "a4d70450-3d7d-43ed-9b0d-b4ad12e84841"
+      },
+      {
+        "label": "Marcus Aurelius, Meditations 2.1 (tr. George Long)",
+        "author": "Marcus Aurelius",
+        "work": "Meditations",
+        "chunk": "4b544a66-2eae-4c9d-b164-9b7c1cab7faa"
+      },
+      {
+        "label": "Marcus Aurelius, Meditations 7.26 (tr. George Long)",
+        "author": "Marcus Aurelius",
+        "work": "Meditations",
+        "chunk": "26f4366e-dc0c-4574-b1f1-eaaa80457d11"
+      },
+      {
+        "label": "Marcus Aurelius, Meditations 8.14 (tr. George Long)",
+        "author": "Marcus Aurelius",
+        "work": "Meditations",
+        "chunk": "fbae4112-ebf1-42db-b82b-03b6c005a402"
+      },
+      {
+        "label": "Marcus Aurelius, Meditations 11.18 (tr. George Long)",
+        "author": "Marcus Aurelius",
+        "work": "Meditations",
+        "chunk": "922c3fbd-3575-4a11-9481-d5b70908d6f6"
+      },
+      {
+        "label": "Seneca, On Anger 2.5–2.7 (tr. Aubrey Stewart)",
+        "author": "Seneca",
+        "work": "On Anger",
+        "chunk": "19bd5b34-488a-4e3d-87f9-f5dfaf6e7055"
+      },
+      {
+        "label": "Seneca, On Anger 2.10 (tr. Aubrey Stewart)",
+        "author": "Seneca",
+        "work": "On Anger",
+        "chunk": "67fd2716-ff39-4593-9365-b6cd20f4abfe"
+      },
+      {
+        "label": "Marcus Aurelius, Meditations 7.22 (tr. George Long)",
+        "author": "Marcus Aurelius",
+        "work": "Meditations",
+        "chunk": "659a3b9c-ebcd-4d47-b0d1-79242823208f"
+      },
+      {
+        "label": "Epictetus, Discourses 1.18 (tr. George Long)",
+        "author": "Epictetus",
+        "work": "Discourses",
+        "chunk": "82c3d223-fa9a-4039-a462-d78869df583c"
+      },
+      {
+        "label": "Seneca, On Anger 2.4–2.5 (tr. Aubrey Stewart)",
+        "author": "Seneca",
+        "work": "On Anger",
+        "chunk": "f4855b39-03ba-46dd-9a50-9d7d5fb5861a"
+      },
+      {
+        "label": "Seneca, On Anger 2.6–2.8 (tr. Aubrey Stewart)",
+        "author": "Seneca",
+        "work": "On Anger",
+        "chunk": "b9e4aba9-19af-4d15-b548-14b44e627b27"
+      },
+      {
+        "label": "Seneca, On Anger 2.8–2.9 (tr. Aubrey Stewart)",
+        "author": "Seneca",
+        "work": "On Anger",
+        "chunk": "253a70b8-89bc-45ef-98c6-49e000e77f23"
+      },
+      {
+        "label": "Seneca, On Anger 2.9–2.10 (tr. Aubrey Stewart)",
+        "author": "Seneca",
+        "work": "On Anger",
+        "chunk": "dcfb85f5-6215-4cd4-843f-ab417c2d4679"
+      },
+      {
+        "label": "Seneca, On Anger 2.10–2.11 (tr. Aubrey Stewart)",
+        "author": "Seneca",
+        "work": "On Anger",
+        "chunk": "1cdcd90e-f166-4d96-b12a-b56ffd3b2f2b"
+      },
+      {
+        "label": "Seneca, On Anger 1.14–1.15 (tr. Aubrey Stewart)",
+        "author": "Seneca",
+        "work": "On Anger",
+        "chunk": "fad8fb56-bd47-4188-96f8-d877b0a2f22a"
+      },
+      {
+        "label": "Marcus Aurelius, Meditations 8.17 (tr. George Long)",
+        "author": "Marcus Aurelius",
+        "work": "Meditations",
+        "chunk": "0907a051-64e0-48f2-8066-1066c727a308"
+      },
+      {
+        "label": "Marcus Aurelius, Meditations 8.16 (tr. George Long)",
+        "author": "Marcus Aurelius",
+        "work": "Meditations",
+        "chunk": "cf376000-08b9-488f-b2bf-4512034ce70e"
+      }
+    ],
+    "model": "claude",
+    "generatedAt": "2026-12-12T14:39:02.385Z"
+  },
 };
