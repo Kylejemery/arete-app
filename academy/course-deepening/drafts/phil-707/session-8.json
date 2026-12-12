@@ -1,0 +1,341 @@
+{
+  "course": "phil-707",
+  "session_id": 8,
+  "title": "The Digital Askesis: Assembling the Rule of Life",
+  "generated_at": "2026-12-12T15:26:50.164Z",
+  "model": "claude",
+  "models_used": [
+    "claude"
+  ],
+  "effort": null,
+  "method": "Written in a Claude thread from rag_corpus searches, no API run. Every quotation was checked against the stored passage by SQL.",
+  "sql_checked_at": "2026-12-12: 55 quotations and 14 cited passages checked against rag_corpus, 0 failed",
+  "status": "accepted",
+  "problems": [],
+  "stats": {
+    "briefingWords": 419,
+    "sessionWords": 2898,
+    "parts": 3,
+    "distinctCites": 14
+  },
+  "usage": {},
+  "cost_usd": 0,
+  "briefing": [
+    {
+      "text": "This session turns six protocols into one document, and then puts the document to a test that only lived days can pass. Seneca writes Letter 18 from Rome in December, with the whole city given over to the Saturnalia, and he quotes a man who complained, \"Once December was a month; now it is a year.\" That is the condition of anyone whose feed never closes: the festival has swallowed the calendar. Seneca refuses both easy answers. He will not do everything the crowd does, and he will not make a show of refusing it. He says instead that \"it shows greater self-control to refuse to withdraw oneself and to do what the crowd does, but in a different way.\"",
+      "cites": [
+        "efac5c6b-866b-4f8e-bc5a-4c4e99cb9630",
+        "06ad2197-d334-4d61-b7a7-54986a424eb6"
+      ]
+    },
+    {
+      "text": "Then he gives the exercise this session builds on. \"Set aside a certain number of days, during which you shall be content with the scantiest and cheapest fare, with coarse and rough dress, saying to yourself the while,\" and the line he wants said during those days is a question: \"Is this the condition that I feared?\" The fast you will schedule here is that exercise moved to the screen. The days are chosen in advance, the deprivation is real, and the days themselves answer the question. Seneca also says why the time is now and not later: \"If you would not have a man flinch when the crisis comes, train him before it comes.\"",
+      "cites": [
+        "06ad2197-d334-4d61-b7a7-54986a424eb6"
+      ]
+    },
+    {
+      "text": "Musonius Rufus supplies the frame. \"Virtue, he said, is not simply theoretical knowledge, but it is practical application as well, just like the arts of medicine and music.\" Seven sessions of analysis remain theory until something in your week is arranged differently because of them. Epictetus supplies the discipline that keeps the practice honest. In Discourses 3.12 he rejects any exercise \"adapted to cause admiration,\" and his model of private training is a student who is thirsty in the heat and is told to \"take in a mouthful of cold water, and spit it out and tell nobody.\"",
+      "cites": [
+        "3aaf59c8-a027-47d3-ae5c-034bcb3d6420",
+        "e4d25187-99ba-430c-9eb9-40c5c408e3ba",
+        "e66c6876-db37-463d-ab01-4a6b53e79440"
+      ]
+    },
+    {
+      "text": "Come prepared with your course log and the protocols you built in Sessions 2 through 7, violations included, and with a short list of the reaches your log records most often. You will leave with a written Rule of Life in six articles and a fast on the calendar that ends before the capstone convenes. Seneca's instruction to Lucilius is the assignment in a sentence: \"set apart certain days on which you shall withdraw from your business and make yourself at home with the scantiest fare.\"",
+      "cites": [
+        "bbdafda8-c05e-4804-b4f7-155a1a0cebef"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "title": "Set Apart Certain Days: Letter 18 and the Design of the Fast",
+      "paragraphs": [
+        {
+          "text": "Begin with the problem Seneca names, because it is older than the phone. The city is \"in a sweat\" of preparation, he says, \"as if the Saturnalia differed at all from the usual business day,\" and the joke he repeats is that the holiday has become a year long. The digital version is exact. The feed has no closing time, the stream of novelty is built never to end, and the only festival left is the permanent one. Seneca's first move is not retreat. Withdrawing from the city would be easy and would prove little. The harder thing is to stay in the city and keep a different practice inside it, which he calls \"the surest proof which a man can get of his own constancy, if he neither seeks the things which are seductive and allure him to luxury, nor is led into them.\"",
+          "cites": [
+            "efac5c6b-866b-4f8e-bc5a-4c4e99cb9630",
+            "06ad2197-d334-4d61-b7a7-54986a424eb6"
+          ]
+        },
+        {
+          "text": "Then read the instruction clause by clause, because each clause carries over. \"Set aside a certain number of days\" means the practice is scheduled, bounded, and chosen. It is not the abstinence of disgust, the app deleted at midnight in self-reproach and reinstalled by Thursday. It is an appointed exercise, entered calmly, with a start and an end written down before it starts. The deprivation is also real. Seneca specifies it: \"Let the pallet be a real one, and the coarse cloak; let the bread be hard and grimy.\" He is scornful of the themed version, the rich man's imitation of poverty that is really \"any other device which luxurious millionaires use to beguile the tedium of their lives.\" The digital equivalent of that device is the detox weekend at a retreat with a phone locker and a gift shop.",
+          "cites": [
+            "06ad2197-d334-4d61-b7a7-54986a424eb6",
+            "d4797230-646a-4e20-9ff9-6487578d6215"
+          ]
+        },
+        {
+          "text": "Duration matters too. \"Endure all this for three or four days at a time, sometimes for more, so that it may be a test of yourself instead of a mere hobby.\" A test and a hobby differ in what they remove. A hobby removes something you could take or leave. A test removes the thing your log shows you reach for, at the hours you reach for it, for long enough that the reaching has to declare itself. Most of the course's logs show that the first day of a fast is easy and the second and third are not, which is why Seneca's three or four days is a useful minimum rather than an antique figure.",
+          "cites": [
+            "d4797230-646a-4e20-9ff9-6487578d6215"
+          ]
+        },
+        {
+          "text": "The question is the heart of the exercise. \"Is this the condition that I feared?\" turns the fast into an experiment with a hypothesis. The fears are usually specific and can be written down beforehand: that you will miss something that matters, that people will think you rude, that the evening will be unbearable without the feed. The days then report on each one. Seneca states the result he expects: \"We shall be rich with all the more comfort, if we once learn how far poverty is from being a burden.\" The aim is not a life without the device. It is a life that holds the device without fear of losing it, as Seneca says of money: \"Of course I do not forbid you to possess it, but I would have you reach the point at which you possess it dauntlessly.\"",
+          "cites": [
+            "06ad2197-d334-4d61-b7a7-54986a424eb6",
+            "d4797230-646a-4e20-9ff9-6487578d6215",
+            "bbdafda8-c05e-4804-b4f7-155a1a0cebef"
+          ]
+        },
+        {
+          "text": "The timing follows from the purpose. \"It is precisely in times of immunity from care that the soul should toughen itself beforehand for occasions of greater stress, and it is while Fortune is kind that it should fortify itself against her violence.\" Seneca praises those who practiced want so often \"that they might never recoil from what they had so often rehearsed.\" A fast scheduled in an ordinary fortnight is a rehearsal for the days that will come unscheduled: the hospital corridor with no signal, the broken phone during a move, the job where the screen is not yours to check, the grief that needs your full attention and finds your attention already spent.",
+          "cites": [
+            "06ad2197-d334-4d61-b7a7-54986a424eb6",
+            "d4797230-646a-4e20-9ff9-6487578d6215"
+          ]
+        },
+        {
+          "text": "Choose the form from your log's evidence. The smallest serious form is a weekly sabbath, one day with every screen dark except the tools a role requires, repeated so that the capacity builds the way any weekly training builds. The middle form is an austerity week: the engineered layer removed for seven days (feeds, short video, autoplay, games, refreshing for new items) while tools that serve persons stay, such as messages from people, maps, and work software. The strongest form is a full media fast with narrow exceptions written in advance. Write the exceptions before the first day, because an exception invented on day two is the fast failing. Write a substitution schedule too, because vacated hours refill by default with the nearest impression. Seneca's instruction to \"set apart certain days on which you shall withdraw from your business and make yourself at home with the scantiest fare\" includes the second clause on purpose: you make yourself at home there, which takes planning.",
+          "cites": [
+            "bbdafda8-c05e-4804-b4f7-155a1a0cebef"
+          ]
+        },
+        {
+          "text": "Keep three records during the fast. The first is the reaching record, every phantom reach logged with its trigger: the elevator, the pause in conversation, the first minute of boredom. The second is the weather record: mood, sleep, attention, and how long the days feel. The third is the collision record, what arose in the unfilled intervals that the old pace had been outrunning. Keep the exercise in proportion while you do it. Seneca warns, \"There is no reason, however, why you should think that you are doing anything great; for you will merely be doing what many thousands of slaves and many thousands of poor men are doing every day.\" Many people live without a smartphone by necessity. Your only distinction, he says, is that \"you will not be doing it under compulsion.\" What he promises in return is modest and durable, \"not that shifty and fleeting pleasure which needs a fillip now and then, but a pleasure that is steadfast and sure.\"",
+          "cites": [
+            "d4797230-646a-4e20-9ff9-6487578d6215",
+            "bbdafda8-c05e-4804-b4f7-155a1a0cebef"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Training Without Display: Musonius and Discourses 3.12",
+      "paragraphs": [
+        {
+          "text": "Musonius gives the fast its positive reason. Virtue is a practical art, like medicine, and a physician who has only read the textbook has not trained. \"How, indeed, could a person immediately become temperate if he only knew that one must not be overcome by pleasures, but was quite unpracticed in withstanding pleasures?\" Everyone in this course can now describe a variable reward schedule, an infinite scroll, and an engagement metric, and everyone can still be found refreshing a feed at eleven at night. Knowledge of the mechanism was the first half. Musonius states the second half without softening it: \"practical training must follow invariably, if indeed from the lessons we have learned we hope to derive any benefit.\"",
+          "cites": [
+            "3aaf59c8-a027-47d3-ae5c-034bcb3d6420"
+          ]
+        },
+        {
+          "text": "He also explains why the training has to be longer than we would like. Students of other arts arrive untaught, he says, but students of philosophy \"have been born and reared in an environment filled with corruption and evil, and therefore turn to virtue in such a state that they need a longer and more thorough training.\" Read that as diagnosis rather than reproach. Many of us learned to hold a phone before we learned to hold a conversation, and the habits were formed by people paid to form them. Musonius adds that \"the human being is not soul alone, nor body alone, but a kind of synthesis of the two,\" so the training has to reach both. The reach lives in the thumb and the posture as much as in the opinion behind it. His list of training common to body and soul is concrete: \"We use the training common to both when we discipline ourselves to cold, heat, thirst, hunger, meagre rations, hard beds, avoidance of pleasures, and patience under suffering.\"",
+          "cites": [
+            "67fc6091-3221-4094-abda-598862e9e157"
+          ]
+        },
+        {
+          "text": "The training proper to the soul is the other half, and it is what turns a fast from endurance into learning. It \"consists first of all in seeing that the proofs pertaining to apparent goods as not being real goods are always ready at hand,\" and then in \"practice in not avoiding any of the things which only seem evil, and in not pursuing any of the things which only seem good.\" The fast does both at once. The body learns that the hand can rest. The mind keeps a sentence ready for the moment of the reach, a sentence you wrote in an earlier session and now get to use under load. Musonius explains why both are needed: knowing the doctrine, \"we do not meet circumstances in accordance with right principles, but rather we follow wretched habit.\"",
+          "cites": [
+            "066e4ecc-9aa8-4ba8-b69c-c2b05e3cde69",
+            "f7c58538-f076-430b-a923-54cfd2b85d38"
+          ]
+        },
+        {
+          "text": "His seventh lecture adds an argument from comparison that lands hard in a digital culture. \"It is useful to recall what hardships people will endure for unworthy ends,\" he says, and he lists them, including \"how much suffering those who are pursuing fame endure.\" Picture the creator posting four times a day for an algorithm that can demote them overnight, or the player grinding for a rank that resets each season. Musonius points to acrobats walking ropes at great heights, \"all of which they do for a miserably small recompense, shall we not be ready to endure hardship for the sake of complete happiness?\" Then he offers a set of exchanges, one of which could stand as this course's summary: \"instead of giving oneself trouble about getting notoriety, to give oneself trouble how not to thirst for notoriety.\"",
+          "cites": [
+            "3452fd94-a0ee-4b2d-a97d-30d37b576908",
+            "80fab745-e2be-4e82-99a0-f56ce0f632b6"
+          ]
+        },
+        {
+          "text": "Epictetus then guards the practice against its first corruption, which is display. Discourses 3.12 opens bluntly: \"We ought not to make our exercises consist in means contrary to nature and adapted to cause admiration, for if we do so, we who call ourselves philosophers shall not differ at all from jugglers.\" Training aimed at spectators, he says later, is the mark of \"one who has turned himself towards something external and who is hunting for something else and who looks for spectators.\" The digital translation is almost too easy: the detox announced on the platform you are detoxing from, the farewell post, the screenshot of the screen-time report. Each one gathers approval from the audience whose hold the fast was meant to loosen. His remedy is the cold water spat out in private, and the rule for this course follows from it. Tell only the people who need to know for practical reasons, and keep the results in your log, not your feed.",
+          "cites": [
+            "e4d25187-99ba-430c-9eb9-40c5c408e3ba",
+            "e66c6876-db37-463d-ab01-4a6b53e79440"
+          ]
+        },
+        {
+          "text": "The second guard concerns aim. \"Everything which is difficult and dangerous is not suitable for practice; but that is suitable which conduces to the working out of that which is proposed to us.\" What is proposed is freedom of desire and aversion: \"Neither to be disappointed in that which you desire, nor to fall into anything which you would avoid.\" So the fast is not a contest in how much can be given up. It is aimed at a named weakness, and Epictetus insists that weaknesses differ: \"For this reason one man must practice himself more against one thing and another against another thing.\" Your log names yours. The method is to set one habit against another: \"we ought to oppose to this habit a contrary habit, and where there is great slipperiness in the appearances, there to oppose the habit of exercise.\" The person whose log shows the evening scroll trains against the evening scroll, not against the weather app.",
+          "cites": [
+            "e4d25187-99ba-430c-9eb9-40c5c408e3ba",
+            "c8924223-604e-4ede-b1d5-cf0fcc205e65"
+          ]
+        },
+        {
+          "text": "He also gives the sequence. \"But at first fly far from that which is stronger than yourself,\" he says, and only later, \"for the purpose of trying yourself at a proper time you will descend into the arena to know if appearances overpower you as they did formerly.\" The fast is the first stage, distance from what is stronger than you. The return after it is the arena, the same feed met with a trained faculty and a written Rule. A third corruption sits between the two. Difficulty can become an identity: the austerity worn as a badge, the sentence that begins \"I am someone who never.\" Once that happens the training has become a possession, and possessions are what Session 5 taught you to audit.",
+          "cites": [
+            "c8924223-604e-4ede-b1d5-cf0fcc205e65",
+            "e66c6876-db37-463d-ab01-4a6b53e79440"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "The Rule of Life: Assembly, Justification, Review",
+      "paragraphs": [
+        {
+          "text": "Epictetus offers the right picture of what the Rule is for, and it is in Discourses 1.20, not in 3.12 where it is sometimes placed. He describes \"how many means the assayer uses to try the value of coin, the sight, the touch, the smell, and lastly the hearing,\" an expert who throws the coin down and listens, until \"through his great attention he becomes a musician.\" We take that much care where we think money is at stake. \"But in the matter of our miserable ruling faculty, yawning and sleeping, we carelessly admit every appearance, for the harm is not noticed.\" The Rule of Life is the assayer's kit for the impressions this course has studied. It does not keep you out of the market. It lets you stay in it and tell good coin from bad.",
+          "cites": [
+            "4dd2977f-7191-43e4-bd35-95b7a79083b8"
+          ]
+        },
+        {
+          "text": "Assemble it in six articles, one from each session's protocol. The article on opinion comes from Session 2: the metrics you have hidden, the comparison you no longer feed, the rule for the pile-on. The article on attention comes from Session 3: notification defaults, where the phone sleeps, the hours of single tasks. The article on appetite comes from Session 4: the graduated regimen you designed and the products it names. Each article states provisions and gives each one a reason in a sentence. Musonius gives the form of such reasons when he says the person in training \"must strive to habituate himself not to love pleasure, not to avoid hardship,\" and when he asks that the proofs about false goods be \"always ready at hand.\" A provision you can justify that briefly is one you can use at the moment of the reach.",
+          "cites": [
+            "f7c58538-f076-430b-a923-54cfd2b85d38",
+            "066e4ecc-9aa8-4ba8-b69c-c2b05e3cde69"
+          ]
+        },
+        {
+          "text": "The article on externals comes from Session 5: the audit of money and career, and the limit on speculation. Seneca's line gives its justification, that wealth is held well only \"by persuading yourself that you can live happily without it as well as with it, and by regarding riches always as likely to elude you.\" Musonius gives the corresponding exercise: \"in place of enduring hardships for the sake of money, to train oneself to want little.\" The article on fear comes from Session 6: the news protocol, the rule for health searches, the practice for the political other. The article on connection comes from Session 7: the thick bond fed with reclaimed hours, and the boundary drawn around any companion that cannot be a person.",
+          "cites": [
+            "bbdafda8-c05e-4804-b4f7-155a1a0cebef",
+            "3452fd94-a0ee-4b2d-a97d-30d37b576908"
+          ]
+        },
+        {
+          "text": "Three properties make the document a rule rather than a wish. The first is specificity. \"Less phone\" is a mood; no device in the bedroom and the charger in the kitchen is a rule, and the difference is whether an evening review can return a verdict on it. The second is justification. Every provision carries its reason, because a rule whose reason you cannot state will be surrendered in the first awkward conversation. The third is review. The Rule is itself an impression about how to live, and Epictetus says \"we ought not to accept an appearance without examination.\" Write a weekly question into it (which provision did I break, and what did the break teach) and a quarterly reading against the log, because the products will change and a rule that cannot learn will go out of date.",
+          "cites": [
+            "e66c6876-db37-463d-ab01-4a6b53e79440"
+          ]
+        },
+        {
+          "text": "Expect two failures and prepare for both. The first is surrender, the provision dropped at the first social cost: the dinner where the absent phone reads as rudeness, the workplace that treats delayed replies as unavailability. Musonius has a sentence for that moment: \"the man who is unwilling to exert himself almost always convicts himself as unworthy of good, since we gain every good by toil.\" The second is rigidity, the rule kept past its reason until it becomes the display Discourses 3.12 forbids, an austerity performed for others or for your own self-image. The passing performance between them is the flexible hold, in which the letter of a provision bends where a role truly requires it and the reason does not bend at all. The capstone will ask you to draw that line out loud.",
+          "cites": [
+            "80fab745-e2be-4e82-99a0-f56ce0f632b6",
+            "e4d25187-99ba-430c-9eb9-40c5c408e3ba"
+          ]
+        },
+        {
+          "text": "Last, discharge the scheduling obligation. Choose the fast's form from your log. Set its dates to begin within two weeks and to end before your capstone convenes, because the capstone's report draws on the completed records and will not run without them. Write the exceptions narrowly, attach the substitution schedule, and fix the review for the day after the fast ends. Seneca's reason for doing this in an ordinary fortnight is the one this course has given all along: \"If you would not have a man flinch when the crisis comes, train him before it comes.\" His instruction on length still holds, three or four days at the least, \"so that it may be a test of yourself instead of a mere hobby.\"",
+          "cites": [
+            "06ad2197-d334-4d61-b7a7-54986a424eb6",
+            "d4797230-646a-4e20-9ff9-6487578d6215"
+          ]
+        },
+        {
+          "text": "Close where Letter 18 began, with Seneca's double refusal. He wants Lucilius to keep the festival \"thus neither making oneself conspicuous nor becoming one of the crowd,\" and that is the shape of the life the Rule describes: in the world of devices, using them, and not owned by them. Epictetus asks the question that keeps the effort honest: \"Well then do you expect to acquire the greatest of arts with small labor?\" The fast is the labor this course asks for. The Rule is what the labor leaves behind.",
+          "cites": [
+            "06ad2197-d334-4d61-b7a7-54986a424eb6",
+            "4dd2977f-7191-43e4-bd35-95b7a79083b8"
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "efac5c6b-866b-4f8e-bc5a-4c4e99cb9630",
+      "author": "Seneca",
+      "work": "Letters",
+      "locator": "18",
+      "translator": "Richard Mott Gummere",
+      "text_type": "primary"
+    },
+    {
+      "id": "06ad2197-d334-4d61-b7a7-54986a424eb6",
+      "author": "Seneca",
+      "work": "Letters",
+      "locator": "18",
+      "translator": "Richard Mott Gummere",
+      "text_type": "primary"
+    },
+    {
+      "id": "3aaf59c8-a027-47d3-ae5c-034bcb3d6420",
+      "author": "Musonius Rufus",
+      "work": "Lectures",
+      "locator": "VI, p. 53",
+      "translator": "Cora E. Lutz",
+      "text_type": "primary"
+    },
+    {
+      "id": "e4d25187-99ba-430c-9eb9-40c5c408e3ba",
+      "author": "Epictetus",
+      "work": "Discourses",
+      "locator": "3.12",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "e66c6876-db37-463d-ab01-4a6b53e79440",
+      "author": "Epictetus",
+      "work": "Discourses",
+      "locator": "3.12",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "bbdafda8-c05e-4804-b4f7-155a1a0cebef",
+      "author": "Seneca",
+      "work": "Letters",
+      "locator": "18",
+      "translator": "Richard Mott Gummere",
+      "text_type": "primary"
+    },
+    {
+      "id": "d4797230-646a-4e20-9ff9-6487578d6215",
+      "author": "Seneca",
+      "work": "Letters",
+      "locator": "18",
+      "translator": "Richard Mott Gummere",
+      "text_type": "primary"
+    },
+    {
+      "id": "67fc6091-3221-4094-abda-598862e9e157",
+      "author": "Musonius Rufus",
+      "work": "Lectures",
+      "locator": "VI, pp. 53–55",
+      "translator": "Cora E. Lutz",
+      "text_type": "primary"
+    },
+    {
+      "id": "066e4ecc-9aa8-4ba8-b69c-c2b05e3cde69",
+      "author": "Musonius Rufus",
+      "work": "Lectures",
+      "locator": "VI, p. 55",
+      "translator": "Cora E. Lutz",
+      "text_type": "primary"
+    },
+    {
+      "id": "f7c58538-f076-430b-a923-54cfd2b85d38",
+      "author": "Musonius Rufus",
+      "work": "Lectures",
+      "locator": "VI, pp. 55–57",
+      "translator": "Cora E. Lutz",
+      "text_type": "primary"
+    },
+    {
+      "id": "3452fd94-a0ee-4b2d-a97d-30d37b576908",
+      "author": "Musonius Rufus",
+      "work": "Lectures",
+      "locator": "VII, pp. 57–59",
+      "translator": "Cora E. Lutz",
+      "text_type": "primary"
+    },
+    {
+      "id": "80fab745-e2be-4e82-99a0-f56ce0f632b6",
+      "author": "Musonius Rufus",
+      "work": "Lectures",
+      "locator": "VII, p. 59",
+      "translator": "Cora E. Lutz",
+      "text_type": "primary"
+    },
+    {
+      "id": "c8924223-604e-4ede-b1d5-cf0fcc205e65",
+      "author": "Epictetus",
+      "work": "Discourses",
+      "locator": "3.12",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "4dd2977f-7191-43e4-bd35-95b7a79083b8",
+      "author": "Epictetus",
+      "work": "Discourses",
+      "locator": "1.20",
+      "translator": "George Long",
+      "text_type": "primary"
+    }
+  ],
+  "passages": {
+    "efac5c6b-866b-4f8e-bc5a-4c4e99cb9630": "It is the month of December, and yet the city is at this very moment in a sweat. Licence is given to the general merrymaking. Everything resounds with mighty preparations,—as if the Saturnalia differed at all from the usual business day! So true it is that the difference is nil, that I regard as correct the remark of the man who said: “Once December was a month; now it is a year.”",
+    "06ad2197-d334-4d61-b7a7-54986a424eb6": "for this is the surest proof which a man can get of his own constancy, if he neither seeks the things which are seductive and allure him to luxury, nor is led into them. 4. It shows much more courage to remain dry and sober when the mob is drunk and vomiting; but it shows greater self-control to refuse to withdraw oneself and to do what the crowd does, but in a different way,—thus neither making oneself conspicuous nor becoming one of the crowd. For one may keep holiday without extravagance. 5. I am so firmly determined, however, to test the constancy of your mind that, drawing from the teachings of great men, I shall give you also a lesson: Set aside a certain number of days, during which you shall be content with the scantiest and cheapest fare, with coarse and rough dress, saying to yourself the while: “Is this the condition that I feared?” 6. It is precisely in times of immunity from care that the soul should toughen itself beforehand for occasions of greater stress, and it is while Fortune is kind that it should fortify itself against her violence. ... If you would not have a man flinch when the crisis comes, train him before it comes.",
+    "3aaf59c8-a027-47d3-ae5c-034bcb3d6420": "Virtue, he said, is not simply theoretical knowledge, but it is practical application as well, just like the arts of medicine and music. ... How, indeed, could a person immediately become temperate if he only knew that one must not be overcome by pleasures, but was quite unpracticed in withstanding pleasures? ... Therefore upon the learning of the lessons appropriate to each and every excellence, practical training must follow invariably, if indeed from the lessons we have learned we hope to derive any benefit.",
+    "e4d25187-99ba-430c-9eb9-40c5c408e3ba": "We ought not to make our exercises consist in means contrary to nature and adapted to cause admiration, for if we do so, we who call ourselves philosophers shall not differ at all from jugglers. ... Everything which is difficult and dangerous is not suitable for practice; but that is suitable which conduces to the working out of that which is proposed to us. ... Neither to be disappointed in that which you desire, nor to fall into anything which you would avoid.",
+    "e66c6876-db37-463d-ab01-4a6b53e79440": "we ought not to accept an appearance without examination ... if they are for display, they are the indications of one who has turned himself towards something external and who is hunting for something else and who looks for spectators who will say, “Oh the great man.” For this reason Apollonius said well: When you intend to exercise yourself for your own advantage, and you are thirsty from heat, take in a mouthful of cold water, and spit it out and tell nobody.",
+    "bbdafda8-c05e-4804-b4f7-155a1a0cebef": "Yes, and there is pleasure also,—not that shifty and fleeting pleasure which needs a fillip now and then, but a pleasure that is steadfast and sure. ... 12. So begin, my dear Lucilius, to follow the custom of these men, and set apart certain days on which you shall withdraw from your business and make yourself at home with the scantiest fare. Establish business relations with poverty. ... Of course I do not forbid you to possess it, but I would have you reach the point at which you possess it dauntlessly; this can be accomplished only by persuading yourself that you can live happily without it as well as with it, and by regarding riches always as likely to elude you.",
+    "d4797230-646a-4e20-9ff9-6487578d6215": "that they might never recoil from what they had so often rehearsed. 7. You need not suppose that I mean meals like Timon’s, or “paupers’ huts,” or any other device which luxurious millionaires use to beguile the tedium of their lives. Let the pallet be a real one, and the coarse cloak; let the bread be hard and grimy. Endure all this for three or four days at a time, sometimes for more, so that it may be a test of yourself instead of a mere hobby. ... 8. There is no reason, however, why you should think that you are doing anything great; for you will merely be doing what many thousands of slaves and many thousands of poor men are doing every day. But you may credit yourself with this item,—that you will not be doing it under compulsion, and that it will be as easy for you to endure it permanently as to make the experiment from time to time. ... We shall be rich with all the more comfort, if we once learn how far poverty is from being a burden.",
+    "67fc6091-3221-4094-abda-598862e9e157": "the ones who start out to study philosophy have been born and reared in an environment filled with corruption and evil, and therefore turn to virtue in such a state that they need a longer and more thorough training. How, then, and in what manner should they receive such training? Since it so happens that the human being is not soul alone, nor body alone, but a kind of synthesis of the two, the person in training must take care of both ... We use the training common to both when we discipline ourselves to cold, heat, thirst, hunger, meagre rations, hard beds, avoidance of pleasures, and patience under suffering.",
+    "066e4ecc-9aa8-4ba8-b69c-c2b05e3cde69": "Training which is peculiar to the soul consists first of all in seeing that the proofs pertaining to apparent goods as not being real goods are always ready at hand and likewise those pertaining to apparent evils as not being real evils ... In the next place it consists of practice in not avoiding any of the things which only seem evil, and in not pursuing any of the things which only seem good",
+    "f7c58538-f076-430b-a923-54cfd2b85d38": "we do not meet circumstances in accordance with right principles, but rather we follow wretched habit. Since, then, I repeat, all this is the case, the person who is in training must strive to habituate himself not to love pleasure, not to avoid hardship",
+    "3452fd94-a0ee-4b2d-a97d-30d37b576908": "In order to support more easily and more cheerfully those hardships which we may expect to suffer in behalf of virtue and goodness, it is useful to recall what hardships people will endure for unworthy ends. Thus for example consider what intemperate lovers undergo for the sake of evil desires, and how much exertion others expend for the sake of making profit, and how much suffering those who are pursuing fame endure ... in place of enduring hardships for the sake of money, to train oneself to want little; instead of giving oneself trouble about getting notoriety, to give oneself trouble how not to thirst for notoriety",
+    "80fab745-e2be-4e82-99a0-f56ce0f632b6": "all of which they do for a miserably small recompense, shall we not be ready to endure hardship for the sake of complete happiness? ... the man who is unwilling to exert himself almost always convicts himself as unworthy of good, since we gain every good by toil.",
+    "c8924223-604e-4ede-b1d5-cf0fcc205e65": "we ought to oppose to this habit a contrary habit, and where there is great slipperiness in the appearances, there to oppose the habit of exercise. ... For this reason one man must practice himself more against one thing and another against another thing. ... Then at last, if occasion presents itself, for the purpose of trying yourself at a proper time you will descend into the arena to know if appearances overpower you as they did formerly. But at first fly far from that which is stronger than yourself",
+    "4dd2977f-7191-43e4-bd35-95b7a79083b8": "You see even in the matter of coin, in which our interest appears to be somewhat concerned, how we have invented an art, and how many means the assayer uses to try the value of coin, the sight, the touch, the smell, and lastly the hearing. He throws the coin (denarius) down, and observes the sound, and he is not content with its sounding once, but through his great attention he becomes a musician. ... But in the matter of our miserable ruling faculty, yawning and sleeping, we carelessly admit every appearance, for the harm is not noticed. ... Well then do you expect to acquire the greatest of arts with small labor?"
+  }
+}
