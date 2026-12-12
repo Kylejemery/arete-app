@@ -58,6 +58,18 @@ const COURSES = {
     outFile: 'phil705_deepened.ts',
     outExport: 'PHIL705_DEEPENED',
   },
+  // PHIL 706 shares the PHIL 702 shape (one briefing string, three parts).
+  // Written by hand only, from the corpus, with no model API calls.
+  'phil-706': {
+    code: 'PHIL 706',
+    title: 'The Impossibility of Willing Evil',
+    file: 'phil706.ts',
+    sessionsExport: 'PHIL_706_SESSIONS_SOURCE',
+    readingFile: 'phil706_reading.ts',
+    readingExport: 'PHIL706_READING',
+    outFile: 'phil706_deepened.ts',
+    outExport: 'PHIL706_DEEPENED',
+  },
 };
 
 module.exports = { COURSES };
