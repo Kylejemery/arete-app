@@ -1966,4 +1966,241 @@ export const PHIL701_DEEPENED: Record<number, DeepenedSession> = {
     "model": "claude",
     "generatedAt": "2026-12-12T00:05:49.333Z"
   },
+  13: {
+    "briefing": "Session 11 asked you to examine your life against the Stoic standard. This seminar examines the standard itself. You will first state the system as one argument, joint by joint, from the nature of the cosmos to the end of life. Then the Proctor changes sides. It argues in turn as the Peripatetic, the Academic, the Epicurean and the critic of apatheia, using objections the school actually faced, and your task is to hold the position or to say exactly where it gives.\n\nDiogenes Laertius reports that the Stoics compared philosophy to an animal, an egg and a fertile field, and he adds: \"No single part, some Stoics declare, is independent of any other part, but all blend together.\" A seminar on objections tests that claim. If one joint gives way, you need to know what else goes with it.\n\nA doctrine you have never seen attacked is a doctrine you have only been told. The Stoics knew this about their own masters. Diogenes reports that Chrysippus studied for a time under Arcesilaus and Lacydes in the Academy, which \"explains his arguing at one time against, and at another in support of, ordinary experience.\" The same chapter preserves the line said of him: \"But for Chrysippus, there had been no Porch.\" The man who held the school together had learned to argue the other side.\n\nThe objections in this session are not modern inventions. Plutarch reports that one of the tightest difficulties about the Stoic end was thought by some to touch only Antipater, who, \"being pressed by Carneades, fell into these fooleries.\" Every objection you will meet was put to the school in its own lifetime and answered, or left unanswered. You inherit the answers and the gaps together.\n\nWatch for two kinds of failure. The first is retreat: moving the claim from the person making progress to the Sage, where nobody can test it. The second is surrender by vagueness: agreeing that an objection \"has a point\" without saying which point and what it costs. Cicero gives the model of a fair opponent. He lets the Stoic similes stand for a moment and then says plainly, \"These cases are not alike, Cato.\" Say as plainly where an objection fails, or where it lands.\n\nBefore the seminar, write the system in ten sentences, one for each joint, each beginning \"Therefore\" except the first. Then choose the objection you find strongest and write its best form in four sentences, naming the passage it rests on. Bring both. Diogenes gives Chrysippus's starting point for the ethics, \"The dearest thing to every animal is its own constitution and its consciousness thereof.\" Decide before you arrive whether your first sentence begins there or with the cosmos, and be ready to say why.",
+    "briefingFields": {
+      "problem": "Session 11 asked you to examine your life against the Stoic standard. This seminar examines the standard itself. You will first state the system as one argument, joint by joint, from the nature of the cosmos to the end of life. Then the Proctor changes sides. It argues in turn as the Peripatetic, the Academic, the Epicurean and the critic of apatheia, using objections the school actually faced, and your task is to hold the position or to say exactly where it gives.\n\nDiogenes Laertius reports that the Stoics compared philosophy to an animal, an egg and a fertile field, and he adds: \"No single part, some Stoics declare, is independent of any other part, but all blend together.\" A seminar on objections tests that claim. If one joint gives way, you need to know what else goes with it.",
+      "whyItMatters": "A doctrine you have never seen attacked is a doctrine you have only been told. The Stoics knew this about their own masters. Diogenes reports that Chrysippus studied for a time under Arcesilaus and Lacydes in the Academy, which \"explains his arguing at one time against, and at another in support of, ordinary experience.\" The same chapter preserves the line said of him: \"But for Chrysippus, there had been no Porch.\" The man who held the school together had learned to argue the other side.\n\nThe objections in this session are not modern inventions. Plutarch reports that one of the tightest difficulties about the Stoic end was thought by some to touch only Antipater, who, \"being pressed by Carneades, fell into these fooleries.\" Every objection you will meet was put to the school in its own lifetime and answered, or left unanswered. You inherit the answers and the gaps together.",
+      "whatToWatchFor": "Watch for two kinds of failure. The first is retreat: moving the claim from the person making progress to the Sage, where nobody can test it. The second is surrender by vagueness: agreeing that an objection \"has a point\" without saying which point and what it costs. Cicero gives the model of a fair opponent. He lets the Stoic similes stand for a moment and then says plainly, \"These cases are not alike, Cato.\" Say as plainly where an objection fails, or where it lands.",
+      "yourTask": "Before the seminar, write the system in ten sentences, one for each joint, each beginning \"Therefore\" except the first. Then choose the objection you find strongest and write its best form in four sentences, naming the passage it rests on. Bring both. Diogenes gives Chrysippus's starting point for the ethics, \"The dearest thing to every animal is its own constitution and its consciousness thereof.\" Decide before you arrive whether your first sentence begins there or with the cosmos, and be ready to say why."
+    },
+    "parts": [
+      {
+        "title": "One Argument in Ten Joints",
+        "content": [
+          "Diogenes Laertius records three images the Stoics used for philosophy as a whole. The first is an animal, with logic as the bones and sinews, ethics as the flesh and physics as the soul. The second is an egg: \"the shell is Logic, next comes the white, Ethics, and the yolk in the centre is Physics.\" The third is a field, \"Logic being the encircling fence, Ethics the crop, Physics the soil or the trees.\" The images do not agree in every detail, and Diogenes also reports that the Stoics disagreed about the order in which the parts should be taught. They agree on one thing: the parts belong to a single body.",
+          "That is the claim this seminar puts under strain. Diogenes says that \"No single part, some Stoics declare, is independent of any other part, but all blend together,\" and that \"Nor was it usual to teach them separately.\" If that is right, then a Stoicism that keeps the ethics and drops the physics is not a lighter version of the same thing. It is a different doctrine, and it owes its own arguments for what it keeps. Several of the objections below are attempts to separate what the school said could not be separated.",
+          "The ethics begins in the cradle. Cato, speaking for the Stoics in De Finibus III, says that \"as soon as an animal is born, (for this is where we must begin,) he is instinctively induced and excited to preserve himself and his existing condition.\" The evidence offered is that the young animal, \"before either pleasure or pain has affected it, even while it is very little, it seeks what is salutary, and shuns the contrary.\" From this first attachment to one's own constitution, the account extends attachment outward to reason, to others and to the whole.",
+          "It ends in the cosmos. Diogenes reports that Zeno was the first to name the end \"life in agreement with nature,\" which he identified with a virtuous life, and that Chrysippus explained it this way: \"our individual natures are parts of the nature of the whole universe.\" The law that the good life obeys is \"the right reason which pervades all things, and is identical with this Zeus, lord and ruler of all that is.\" The beginning in the cradle and the end in the cosmos are two ends of the same argument.",
+          "Here is the course's own summary of that argument in ten joints, offered as a teaching device rather than a Stoic text. One: the cosmos is ordered by reason, which is also God, nature and fate. Two: human nature is rational. Three: the human good is perfected reason, which is virtue. Four: everything else is indifferent, though some indifferents are preferred. Five: what is up to us is the use of impressions. Six: a passion is a false judgment about an indifferent. Seven: the practice is the three disciplines of desire, action and assent. Eight: appropriate action follows from our roles and from the widening attachment that begins in the cradle. Nine: what happens is to be accepted and even welcomed, since it comes from reason. Ten: the Sage has perfected all this, the rest of us make progress, and the end is life in agreement with nature.",
+          "Use the ten joints as a map. When an objection is put to you, first say which joint it attacks and what depends on that joint. An objection to the first joint, if granted, takes the ninth with it. An objection to the fourth may leave the physics standing and still take most of the ethics. A defender who cannot say which premise is under attack cannot say what it would cost to lose it, and so cannot decide whether to fight or to concede. That is the skill the seminar is testing, more than any single answer."
+        ]
+      },
+      {
+        "title": "Externals: Aristotle, Cato and Cicero",
+        "content": [
+          "The Peripatetic objection is the oldest and the most natural. Aristotle grants that virtue is at the centre of a happy life and denies that it is the whole of it. A good life, he says, \"does require the addition of external goods,\" because without them it is hard to act nobly at all. Then comes the sentence the Stoics spent centuries answering: \"for he is not at all capable of Happiness who is very ugly, or is ill-born, or solitary and childless.\" Later in the same book Aristotle turns to the case of Priam, a good king whose ruin at the end of his life, he thinks, no one would call happiness. This attacks joints three and four directly.",
+          "Cato's reply in De Finibus III is that happiness does not come in degrees, because the good does not. \"But such an assertion is not allowable to us, who do not think the end of goods susceptible of growth.\" His images are deliberately hard. Men \"who have been submerged under the water, cannot breathe any more because they are at no great depth below the surface\" than if they lay at the bottom. In the same way \"the man who has made some progress towards the approach to virtue, is no less in a state of misery than he who has made no such advance at all.\" The image is about progress, but its logic is the logic of the reply to Aristotle: what is not good cannot make a good life better, and what falls short of virtue does not count as partly happy.",
+          "Cicero answers in Book IV, and he answers the image itself. He grants it for a moment: \"those would be nearer breathing who came close to the surface, but still would not be actually able to breathe any more than those who are at the bottom.\" Then he denies that it fits. \"These cases are not alike, Cato.\" A better comparison, he says, is with illness: \"One man's eyes are bad, another is weak in his body; these men are both gradually relieved by the daily application of remedies.\" Progress in virtue, on this picture, is real improvement, and a theory that cannot count it as improvement has misdescribed it.",
+          "Cicero's wider charge is that the Stoics changed the words and kept the substance. In Book IV he mocks \"how vague and unsubstantial are those speeches about the power of virtue!\" which claim it can by itself secure happiness. Plutarch presses the same point as a contradiction. \"When therefore, O my friend, they elsewhere say that no one good is greater or less than another, and that what is not the end is equal to the end, they contradict not only the common conceptions, but even their own words.\" If the Sage selects health, pursues it and acts rightly in doing so, why is health not a good under another name?",
+          "Plutarch's sharpest version is a charge of circularity. Asked what the end is, the Stoics say it is to reason well in selecting things according to nature; asked why those things are selected, they point back to the end. So, he says, \"the end is (it seems), according to them, to reason rightly in the choice of things which are of worth in causing us to reason rightly.\" Plutarch himself reports that some readers took this to be aimed at Antipater alone, under pressure from Carneades, and not at the whole school. You should decide whether it lands on Chrysippus too.",
+          "The usual Stoic reply is the archer of De Finibus III. The archer \"ought to do all in his power to aim straight at the target,\" and his effort \"must be furthered by careful selection, not by mere desire.\" The target is selected; the end is to shoot well. Yonge's wording leaves the distinction less sharp than the textbooks make it, so treat this as the usual reading. What the reply costs is plain. You must be willing to say that a virtuous Priam was happy on the day Troy fell. Seneca, asking whether the wise man needs friends, shows how hard that is to say: the wise man \"can do without friends, not that he desires to do without them.\" Decide whether that is a reply or a hesitation."
+        ]
+      },
+      {
+        "title": "The Criterion: Arcesilaus and the Eggs of Delos",
+        "content": [
+          "The Academic objection attacks joint five through the theory of knowledge in Session 3. In the Academica, Cicero imagines how the quarrel began. Arcesilaus, he supposes, \"asked of Zeno what would happen if a wise man could not possibly perceive anything, and if to form mere opinion was unworthy of a wise man?\" Zeno's answer was the cognitive impression, which he defined as one \"such as is impressed and stamped upon and figured in us, according to and conformably to something which exists.\" The Sage assents only to impressions of that kind.",
+          "Everything turned on a further clause. Under pressure the definition was extended: \"That nothing false could be perceived; nor anything true either, if it was of such a character as that which was false.\" Arcesilaus then set out \"to prove that no perception originated in what was true of such a kind that there might not be a similar one originating in what was false.\" Cicero adds that \"this is the one subject of controversy which has lasted to this day.\" If Arcesilaus is right, there is no impression the Sage may safely assent to.",
+          "The consequence is a dilemma. Either the Sage never assents, and then he cannot act, which is the charge the ancients called inaction; or he assents to what is not certain, and then he holds opinions, which the school said he never does. Carneades later argued that action needs only an impression that is persuasive, not one that is certain. That reply survives mainly in Sextus Empiricus, whose works are not in the course library, so treat it here as a report, not a quotation. What matters is its effect: it offers to keep the practice of careful assent without the Stoic criterion.",
+          "The Stoic answer, given by Lucullus in the same work, is that real things always differ, and that practice teaches us to see the difference. \"As a mother distinguishes between twins by the constant practice of her eyes, so you too will distinguish when you have become accustomed to it.\" His example has become famous: at Delos there were poultry keepers who, \"when they had looked upon an egg, could tell which hen had laid it.\" No two eggs are truly alike, and no true impression is truly indistinguishable from a false one.",
+          "What does the reply cost? It turns the criterion into a skill, which fits the Stoic stress on training but makes the Sage's certainty depend on a lifetime of practice that no one has completed. And the Carneadean alternative is uncomfortable in a different way. If careful, provisional assent is enough to live by, then the discipline of assent works without the Stoic theory of knowledge, and joint five can be held without the epistemology of Session 3. Remember that Chrysippus himself had studied in the Academy and argued both sides; the school knew how strong this objection was."
+        ]
+      },
+      {
+        "title": "The Cradle and the Grief",
+        "content": [
+          "The Epicurean objection goes back to the same cradle the Stoics began from. In De Finibus II Cicero restates the Epicurean case: \"As soon as an animal is born it rejoices in pleasure, and seeks it as a good; it shuns pain as an evil.\" If that is what nature first pursues, then the Stoic account of the first attachment is wrong, and the long extension from self-preservation to reason and to others loses its starting point. Cicero is no friend of the Epicurean version either, and asks \"by reference to which kind of pleasure will a puling infant judge of the chief good,\" the pleasure of rest or of motion.",
+          "The Stoic reply in Diogenes is that pleasure comes after, not first. \"For pleasure, if it is really felt, they declare to be a by-product, which never comes until nature by itself has sought and found the means suitable to the animal's existence or constitution.\" It is \"an aftermath comparable to the condition of animals thriving and plants in full bloom.\" Notice that both schools appeal to the same evidence and read it in opposite ways. Ask in the seminar whether the cradle can settle anything at all, and what the Stoic loses if it cannot.",
+          "The objection from grief is older than the Stoics' answer to it. In the Tusculans Cicero first grants the natural view, that \"we are not the offspring of flints: but we have by nature something soft and tender in our souls.\" Then he quotes Crantor of the Academy: \"I am by no means of their opinion who talk so much in praise of I know not what insensibility, which neither can exist, nor ought to exist.\" Crantor's own example is a sick body and an amputation, and his conclusion is that such insensibility \"cannot be but at the expense of some unnatural ferocity of mind, or stupor of body.\" Applied to grief, this attacks joint six.",
+          "The Stoic reply has three parts. The first is the good emotions. Diogenes reports \"that there are three emotional states which are good, namely, joy, caution, and wishing,\" and explains that \"though the wise man will never feel fear, he will yet use caution.\" The Sage, on this account, is not without feeling. Diogenes even reports a distinction that answers Crantor's word: the term apathy can also describe the bad man, \"when, that is, it means that he is callous and relentless.\" The school claimed to reject the very insensibility Crantor condemned.",
+          "The second part is the first movements. Seneca, in On Anger, separates the involuntary shock from the passion. \"The first confusion of a man's mind when struck by what seems an injury is no more anger than the apparent injury itself.\" And more generally, \"the first emotion is involuntary, and is, as it were, a preparation for a passion, and a threatening of one.\" The start, the pallor and the tears are not yet a passion, and are not what the Stoic asks you to remove.",
+          "The third part is Seneca's distinction between the Stoic ideal and that of a rival school. \"Our ideal wise man feels his troubles, but overcomes them; their wise man does not even feel them.\" That is the strongest form of the reply. What it costs is the person making progress. The good emotions are the Sage's. The rest of us have passions and are told they rest on false judgments. Ask whether telling a grieving friend that grief is a mistaken judgment is philosophy or cruelty, and whether the answer depends on when and how it is said."
+        ]
+      },
+      {
+        "title": "Attachment, Luck, and Providence or Atoms",
+        "content": [
+          "The modern objection from attachment, made most fully by Martha Nussbaum in the assigned reading, is Crantor's objection with the texts in hand. Its favourite exhibit is in Epictetus. \"What harm is it while you are kissing your child to say with a lisping voice,\" he asks, \"Tomorrow you will die.\" He knows the words sound ill omened and defends them: \"because they are useful, I don't care for this; only let them be useful.\" He compares the thought to saying \"that the falling of the leaves also is of bad omen,\" a natural change and nothing worse. The objection replies that a love trained to rehearse its own loss has been hollowed, not healed.",
+          "Cicero's Tusculans give a related example. He quotes Anaxagoras, who on hearing of his son's death said, \"I knew my son was mortal.\" Cicero uses the line in a discussion of forethought, and draws the lesson that reflection teaches us \"that what was imagined to be the greatest evil, is by no means so great as to defeat the happiness of life.\" Whether you hear that sentence as wisdom or as a refusal to grieve is close to the whole question of this part of the seminar. Most students privately hold some version of the objection, which is why the seminar spends longest here.",
+          "The objection from moral luck, pressed in the twentieth century by Bernard Williams and Thomas Nagel, makes a dilemma of this. Either Stoic invulnerability is false, because character itself depends on upbringing, temperament and temptations never met; or it is true, and bought by withdrawing value from everything that can be lost. Seneca describes the second horn without embarrassment. If the wise man loses a hand, \"or if some accident puts out one or both of his eyes, he will be satisfied with what is left.\" The critic asks whether a self that safe is a self worth being.",
+          "The last objection comes from inside the school. Marcus Aurelius returns again and again to an alternative he will not settle. \"Recall to thy recollection this alternative; either there is providence or atoms.\" In Book IX he spells it out: \"Either all things proceed from one intelligent source and come together as in one body, and the part ought not to find fault with what is done for the benefit of the whole; or there are only atoms, and nothing else than mixture and dispersion.\" And his conclusion is the same either way: \"Why, then, art thou disturbed?\"",
+          "There are two ways to read this, and you should be able to argue both. On the first, Marcus has discovered that the practice stands on its own: whether the world is ordered or a scatter of atoms, the disciplines of assent, desire and action still apply. On the second, he has quietly let go of joint one, and with it joint nine. Book VI shows the strain. If the universe is \"a confusion, and a mutual involution of things, and a dispersion,\" he asks why he would want to stay in it; but if it is providence, \"I venerate, and I am firm, and I trust in him who governs.\" The two branches do not lead to the same feeling, even if they lead to the same conduct.",
+          "The seminar ends when you have stated the system, met each objection with an answer or a concession, and said in one sentence which joint you now hold least securely. Define your terms before you defend them. Name the joint under attack. Concede what must be conceded and say what it costs. Do not retreat to the Sage. And keep the claim apart from its psychology: a doctrine that is hard to live is not shown false by that, and a doctrine that consoles is not shown true. The Stoics thought the parts of philosophy \"all blend together\"; your last sentence says where, for you, they come apart."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Diogenes Laërtius, Lives of Eminent Philosophers, Book VII 7.39–7.41 (tr. R. D. Hicks)",
+        "author": "Diogenes Laërtius",
+        "work": "Lives of Eminent Philosophers, Book VII",
+        "chunk": "df8e8464-c877-4468-819f-fbfd58495053"
+      },
+      {
+        "label": "Diogenes Laërtius, Lives of Eminent Philosophers, Book VII 7.183–7.184 (tr. R. D. Hicks)",
+        "author": "Diogenes Laërtius",
+        "work": "Lives of Eminent Philosophers, Book VII",
+        "chunk": "3e55ad46-025c-4403-9c96-bcbc2611a854"
+      },
+      {
+        "label": "Plutarch, Against the Stoics on Common Conceptions section 26 (Goodwin) (tr. W.W. Goodwin)",
+        "author": "Plutarch",
+        "work": "Against the Stoics on Common Conceptions",
+        "chunk": "053bcd1c-9849-47ff-bab0-417b592030ce"
+      },
+      {
+        "label": "Cicero, De Finibus IV.64–IV.66 (inferred from content) (tr. C.D. Yonge)",
+        "author": "Cicero",
+        "work": "De Finibus",
+        "chunk": "e50307af-ae82-4924-a4a2-b340725d5cf1"
+      },
+      {
+        "label": "Diogenes Laërtius, Lives of Eminent Philosophers, Book VII 7.85–7.86 (tr. R. D. Hicks)",
+        "author": "Diogenes Laërtius",
+        "work": "Lives of Eminent Philosophers, Book VII",
+        "chunk": "cb38aee8-3775-4638-96e0-1881d8d23f42"
+      },
+      {
+        "label": "Cicero, De Finibus III.15–III.16 (inferred from content) (tr. C.D. Yonge)",
+        "author": "Cicero",
+        "work": "De Finibus",
+        "chunk": "951ea011-b5d9-4989-9d6f-147029f59b62"
+      },
+      {
+        "label": "Diogenes Laërtius, Lives of Eminent Philosophers, Book VII 7.86–7.88 (tr. R. D. Hicks)",
+        "author": "Diogenes Laërtius",
+        "work": "Lives of Eminent Philosophers, Book VII",
+        "chunk": "6e055414-f702-41bf-b0f5-ac91cea2c35c"
+      },
+      {
+        "label": "Aristotle, Nicomachean Ethics I.8",
+        "author": "Aristotle",
+        "work": "Nicomachean Ethics",
+        "chunk": "8527eb82-8785-4605-83a5-24744575428b"
+      },
+      {
+        "label": "Cicero, De Finibus III.48 (inferred from content) (tr. C.D. Yonge)",
+        "author": "Cicero",
+        "work": "De Finibus",
+        "chunk": "161932cc-4a66-4e3a-9253-3d9a3a43c77d"
+      },
+      {
+        "label": "Cicero, De Finibus III.48–III.49 (inferred from content) (tr. C.D. Yonge)",
+        "author": "Cicero",
+        "work": "De Finibus",
+        "chunk": "84f971da-6887-4ae7-bed9-31e1e750b07f"
+      },
+      {
+        "label": "Cicero, De Finibus IV.64 (inferred from content) (tr. C.D. Yonge)",
+        "author": "Cicero",
+        "work": "De Finibus",
+        "chunk": "f4553f6d-7f36-49b2-ab00-bb79147c79eb"
+      },
+      {
+        "label": "Cicero, De Finibus IV.7–IV.8 (tr. C.D. Yonge)",
+        "author": "Cicero",
+        "work": "De Finibus",
+        "chunk": "463a3848-574b-4fa0-bdc1-320d0ae1e8bb"
+      },
+      {
+        "label": "Plutarch, Against the Stoics on Common Conceptions sections 24–25 (Goodwin) (tr. W.W. Goodwin)",
+        "author": "Plutarch",
+        "work": "Against the Stoics on Common Conceptions",
+        "chunk": "a89b05a1-08a7-4ab6-9025-8766f004f36e"
+      },
+      {
+        "label": "Cicero, De Finibus III.22–III.23 (tr. C.D. Yonge)",
+        "author": "Cicero",
+        "work": "De Finibus",
+        "chunk": "db07e7e6-f3f1-4416-afa3-1af900c90e94"
+      },
+      {
+        "label": "Seneca, Letters 9.2–9.5 (tr. Richard Mott Gummere)",
+        "author": "Seneca",
+        "work": "Letters",
+        "chunk": "4bacc94f-6f45-404a-8ef9-62751c4308b3"
+      },
+      {
+        "label": "Cicero, Academica II.76–II.78 (tr. C.D. Yonge)",
+        "author": "Cicero",
+        "work": "Academica",
+        "chunk": "8b29936f-f4b7-4529-a72d-d1e409d73004"
+      },
+      {
+        "label": "Cicero, Academica II.56–II.58 (inferred from content) (tr. C.D. Yonge)",
+        "author": "Cicero",
+        "work": "Academica",
+        "chunk": "9717195a-77c1-4f34-be7f-b847a458476c"
+      },
+      {
+        "label": "Cicero, De Finibus II.31–II.32 (inferred from content) (tr. C.D. Yonge)",
+        "author": "Cicero",
+        "work": "De Finibus",
+        "chunk": "44c173b1-74e8-4f6d-acdc-7dc719892173"
+      },
+      {
+        "label": "Cicero, Tusculan Disputations III.12 (tr. C.D. Yonge)",
+        "author": "Cicero",
+        "work": "Tusculan Disputations",
+        "chunk": "95e8973e-ebfd-4925-b527-441bc3944f13"
+      },
+      {
+        "label": "Cicero, Tusculan Disputations III.12–III.13 (tr. C.D. Yonge)",
+        "author": "Cicero",
+        "work": "Tusculan Disputations",
+        "chunk": "0b7fd43b-0c50-4517-bdab-2891b7afcb76"
+      },
+      {
+        "label": "Diogenes Laërtius, Lives of Eminent Philosophers, Book VII 7.114–7.116 (tr. R. D. Hicks)",
+        "author": "Diogenes Laërtius",
+        "work": "Lives of Eminent Philosophers, Book VII",
+        "chunk": "1b7ddd6e-64ad-4c19-8393-bf150a7545e7"
+      },
+      {
+        "label": "Diogenes Laërtius, Lives of Eminent Philosophers, Book VII 7.116–7.118 (tr. R. D. Hicks)",
+        "author": "Diogenes Laërtius",
+        "work": "Lives of Eminent Philosophers, Book VII",
+        "chunk": "a766991d-4141-4378-b921-d449d047cf50"
+      },
+      {
+        "label": "Seneca, On Anger II.3–II.4 (tr. Aubrey Stewart)",
+        "author": "Seneca",
+        "work": "On Anger",
+        "chunk": "b3e0a8c3-c364-4cda-afc8-7a3b4606e610"
+      },
+      {
+        "label": "Epictetus, Discourses 3.24 (tr. George Long)",
+        "author": "Epictetus",
+        "work": "Discourses",
+        "chunk": "2366a5c9-7b2d-4a25-b483-459657a6bc67"
+      },
+      {
+        "label": "Cicero, Tusculan Disputations III.30 (inferred from content) (tr. C.D. Yonge)",
+        "author": "Cicero",
+        "work": "Tusculan Disputations",
+        "chunk": "36390216-0bfd-4222-b7e0-3f442f75c3aa"
+      },
+      {
+        "label": "Marcus Aurelius, Meditations 4.3 (tr. George Long)",
+        "author": "Marcus Aurelius",
+        "work": "Meditations",
+        "chunk": "81c52c23-cddc-4f67-8bf4-3cda1ab3760f"
+      },
+      {
+        "label": "Marcus Aurelius, Meditations 9.39 (tr. George Long)",
+        "author": "Marcus Aurelius",
+        "work": "Meditations",
+        "chunk": "51c8ba4e-b5dc-438c-9527-85f66ec3bf96"
+      },
+      {
+        "label": "Marcus Aurelius, Meditations 6.10 (tr. George Long)",
+        "author": "Marcus Aurelius",
+        "work": "Meditations",
+        "chunk": "1ce2e914-d4b5-4eea-8b91-d3ca6c5c1fb9"
+      }
+    ],
+    "model": "claude",
+    "generatedAt": "2026-12-12T00:15:40.831Z"
+  },
 };
