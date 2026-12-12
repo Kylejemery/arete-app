@@ -1021,4 +1021,114 @@ export const PHIL707_DEEPENED: Record<number, DeepenedSession> = {
     "model": "claude",
     "generatedAt": "2026-12-12T15:26:50.164Z"
   },
+  9: {
+    "briefing": "The capstone convenes only after the fast has run: scheduled, carried out, logged, and reviewed. It is the first Academy examination that depends on lived time, and the requirement states the course's thesis in practice. Trained assent is shown in the field or not at all. Epictetus put the danger plainly in Enchiridion 52. We study the proofs and neglect the practice, and so \"we lie; but the demonstration that we ought not to lie we have ready to hand.\" A capstone that examined only the demonstrations would reward exactly that failure.\n\nThe dialogue has three movements. First, the novel analysis. The Proctor will present an engineered temptation this course never covered, a product or mechanic new to you, and you will analyze it cold: the impression it presents, the judgment error it invites, the doctrine that applies, and the training that would answer it. The model is the assayer of Discourses 1.20, who tests a coin by \"the sight, the touch, the smell, and lastly the hearing,\" because \"it is the chief and the first work of a philosopher to examine appearances, and to distinguish them, and to admit none without examination.\" The course taught six territories. The examination tests whether you learned the territories or the method that mapped them.\n\nSecond, the defense. The Proctor will press on your Rule of Life where it costs: the provision that is awkward at dinner, expensive at work, or contrary to your own strongest appetite. You must neither give the provision up nor hold it past its reason, and you must be able to say which is which. Third, the fast report: what the records showed, what arose in the empty intervals, and how you now answer Seneca's question, \"Is this the condition that I feared?\"\n\nRecitation earns nothing at this level. Epictetus asks for acts, not lectures: \"at a banquet do not say how a man ought to eat, but eat as you ought to eat.\" Bring the Rule in its final form, the fast log with its three records, the course log entire, and the trained faculty they document. The Evaluator scores the analysis you show and the evidence you bring, not the verdicts you announce.",
+    "parts": [
+      {
+        "title": "Preparing for the Dialogue: The Analysis Run Cold",
+        "content": [
+          "Come with three documents and one capacity. The first document is the Rule of Life in its amended form after the fast, because the Proctor will ask you to defend particular provisions and each defense is the one sentence of doctrine the provision carries. The second is the fast documentation: the form, the dates, the exceptions written beforehand, the daily log with its three records, and the review written the day after. The third is the course log entire, from the interface readings of Session 1 to the boundary analyses of Session 7. The Proctor has all of it and may quote your own entries back to you. Epictetus describes the stance to bring into the room: the person making progress \"says nothing about himself as if he were somebody or knew something,\" and when criticized \"he makes no defence.\" You are there to show a faculty, not to protect a reputation.",
+          "The capacity is the analysis run on new material without notes. Practice it until it is ready to hand. It has four steps, and the first is the one Epictetus gives at the start of the Enchiridion: meet the impression with \"You are an appearance, and in no manner what you appear to be,\" and then \"examine it by the rules which you possess, and by this first and chiefly, whether it relates to the things which are in our power or to things which are not in our power.\" State the impression as a sentence that promises a good. Name the judgment error the design is built to win. Name the doctrine that applies and say why. Then prescribe the training, with its dose and its review.",
+          "Discourses 3.12 gives the posture for the first step in a single image. We should not accept an appearance without examination, he says, \"but we should say, Wait, let me see what you are and whence you come.\" The question of origin matters more in this course than it did in Rome. Every engineered impression has an author and an interest. Ask who profits from your assent, what the interval between rewards is designed to do, and what the product needs you to believe about yourself for the sale to work. Then ask which of your faculties the product trains, and in which direction.",
+          "The assayer of Discourses 1.20 is the standard the Evaluator holds you to. He is \"not content with its sounding once, but through his great attention he becomes a musician.\" What makes him expert is not suspicion of every coin but a trained ear that does most of the work before he thinks about it. Epictetus contrasts this with our ordinary care for our own minds: \"But in the matter of our miserable ruling faculty, yawning and sleeping, we carelessly admit every appearance, for the harm is not noticed.\" The capstone asks whether nine sessions have moved you from the second condition toward the first, and the novel case is how it finds out.",
+          "Expect the case to be genuinely new: a mechanic from this year's products, a technology the course predates, or a hybrid of territories, such as a companion app that sells engineered appetite, a trading app with parasocial features, or a wellness product that profits from health fear. Do not reach for the nearest session's conclusions. Run the four steps. Then give the prescription in terms of your own Rule: which article already covers the case, what new provision it needs if any, and whether the line between using a tool and being used by a product can hold it or whether only a fast can. Show your reasons at each step, because the reasons are what is scored.",
+          "Here is the method run once on a case the course did not cover, so you can see its shape. Take a live shopping stream: a host demonstrates products in real time, a counter shows how many units remain, viewers' purchases scroll past as a running feed, and prices drop for a few minutes at a time. The impression, stated as a sentence, is roughly this: buy now, while it is still available, and you will have joined the people who got it. The judgment error invited is that scarcity and the crowd's choice are evidence of value, when both are produced by the stream itself. The doctrine that applies is the first distinction of the Enchiridion, applied to whether the thing \"relates to the things which are in our power or to things which are not in our power,\" together with Session 4's account of engineered appetite and Session 2's account of borrowed opinion. The training is a provision with a dose: no purchases from a live stream, items of interest written down and revisited after forty eight hours, and a weekly check on how many survived the wait. That is the whole form. The Evaluator will want each step, not just the last.",
+          "One warning about preparation itself. It is possible to prepare for this examination by memorizing the course, and Epictetus has already described what that produces. A man who prides himself on explaining Chrysippus has become, he says, \"a grammarian instead of a philosopher,\" and the honest response to being asked to read Chrysippus aloud is shame \"when I cannot show my acts like to and consistent with his words.\" What you want to understand is stated in Enchiridion 49 in nine words: \"But what is it that I wish? To understand Nature and to follow it.\" Prepare by running the method on two cases of your own choosing, in writing, rather than by rereading the readings."
+        ]
+      },
+      {
+        "title": "Defending the Rule: Surrender, Rigidity, and the Flexible Hold",
+        "content": [
+          "The defense will press where the Rule costs. Expect the dinner where your phone's absence reads as rudeness, the workplace that treats a default of no notifications as being unreachable, the relationship in which your hours of solitude are read as withdrawal, and the provision your own log shows you breaking most often. The Proctor chooses these because a rule that costs nothing proves nothing. Epictetus asks that rules for living be kept \"as if they were laws, as if you would be guilty of impiety if you transgressed any of them,\" and in the same breath he adds that \"whatever any man shall say about you, do not attend to it: for this is no affair of yours.\" The social cost of a provision is real, but it is not a reason.",
+          "The first failure mode is surrender, the provision dropped at the first social cost. It shows that no doctrine was holding it, only mood or novelty. A rule whose reason you cannot state will be given up in the first exchange where it is inconvenient. Epictetus names what surrender costs and how quickly it can happen: \"remember that now is the contest, now are the Olympic games, and they cannot be deferred; and that it depends on one defeat and one giving way that progress is either lost or maintained.\" One dinner does not decide a life. It does decide whether the provision was ever held.",
+          "The second failure mode is rigidity, the provision held past its reason until it becomes something to display. Here the danger is the one Enchiridion 47 names in a sentence: \"do it for yourself, and not for others: do not embrace statues.\" A rule kept because breaking it would embarrass the self-image, or because others now know you as the person who keeps it, has stopped serving the faculty and started serving an audience. Enchiridion 46 says the same about doctrine in company: \"On no occasion call yourself a philosopher.\" The Rule is a tool for a person who wants to be free, not an identity to protect.",
+          "Prepare the doctrinal sentence for each article before you walk in, and keep each to one line. For attention: the guard is mine to keep and no device keeps it for me. For opinion: a number is a fact about other people's clicks, not about my worth. For appetite: a desire I did not choose was installed by someone with an interest in it. For externals: money and position are preferred indifferents, held well only when I can lose them without losing myself. For fear: I suffer more in imagination than in reality, so I check what is in front of me before I feed what is not. For connection: a friend is someone who places their good where I place mine, and no product can do that. Enchiridion 49 says what such sentences are for. Once the lesson is understood, \"the thing that remains is to use the precepts,\" and that use is what the defense examines.",
+          "The passing performance lies between them, and it can be stated. The letter of a provision may bend where a role truly requires it: the parent who keeps the phone on during a child's school trip, the physician on call, the manager in a genuine crisis. The reason behind the provision does not bend at all. You must be able to say, for any adaptation, what the reason is, why this case meets it differently, and when the ordinary letter resumes. Epictetus describes the person making progress as one who \"watches himself as if he were an enemy and lying in ambush.\" That watchfulness is what tells adaptation from surrender, and the Proctor will ask you to draw the line out loud.",
+          "Expect, too, to be asked about the provision you break most. Answer from the log, specifically, without excuse and without theatre. Epictetus marks the start of real work at the moment criticism stops hurting: \"And when a man shall say to you, that you know nothing, and you are not vexed, then be sure that you have begun the work.\" A broken provision reported plainly, with its trigger and the amendment it forced, is evidence of a working faculty. A Rule that the log shows was never broken is more likely a Rule that was never tested. Bring the entry itself, with its date and the change you made afterward, and be ready to say whether the change has held since."
+        ]
+      },
+      {
+        "title": "The Fast Report and the Closing Question",
+        "content": [
+          "The fast report is the part of the examination the gate exists for. Report, do not perform. Give the reaches and their triggers from the log; the weather, honestly, including any way the fast was easier or harder than the course predicted; the collisions, meaning what arose in the empty intervals and what you did with it; and the amendments the records forced on the Rule. Then answer Seneca's question in your own words: \"Is this the condition that I feared?\" The answer may be no, or partly, or yes in one respect you did not expect. All three are acceptable if the log supports them.",
+          "The Evaluator listens for three marks of a real report. The first is specificity: reaches with triggers and times, not summarized impressions. The second is surprise, because a fast that confirmed every expectation was probably not fully run. The third is the changed provision, because records that changed nothing were not treated as records. Epictetus gives the image for the difference between a report and an essay. Sheep \"do not vomit up their grass and show to the shepherds how much they have eaten; but when they have internally digested the pasture, they produce externally wool and milk.\" The fast report is wool and milk: what the training produced, not what you read about training.",
+          "Resist the temptation to present a conversion. Some students arrive at the capstone with a story of transformation, polished and moving, in which the fast revealed everything and the Rule has held ever since. The Evaluator has heard that story and knows its usual source. Epictetus warns against speaking about doctrine before it has done its work, \"for there is great danger that you will immediately vomit up what you have not digested.\" A report that admits the third day was miserable, that the reaching faded more slowly than expected, and that one provision had to be rewritten twice is more persuasive than any story, because it reads like a log and not like a testimony.",
+          "Report the hard parts in particular. If the collision record shows that the feed was covering grief, loneliness, or dread about work, say so in whatever detail you choose, and say what you did. The point is not confession. Epictetus locates the philosopher's whole stance in one line: \"he expects all advantage and all harm from himself.\" The report shows whether you now look for the source of your peace in your own judgments, or still in the device, its absence, or the approval of the people who knew you were fasting.",
+          "Every version of this dialogue reaches the same closing question in some form: what, now, owns you? Name it honestly from the log, with its mechanism and its training plan, or make the case from evidence that nothing does. Either answer can pass, because the examination tests the honesty of the assay, not the perfection of the state. The assayer is not the person whose city holds no counterfeit coins. He is the person who can tell, which is what Discourses 1.20 means by \"how many means the assayer uses to try the value of coin.\" A named dependency with a plan shows the faculty working on true data. A false claim of freedom shows it captured.",
+          "Then the course ends, and the work does not. Epictetus addresses the reader who has finished the theory and keeps postponing the practice: \"How long will you then still defer thinking yourself worthy of the best things,\" and then, \"You are no longer a youth, but already a full-grown man.\" The products will keep changing after this course, and the Rule's review clause exists for that reason. What carries forward is the method and the habit of using it, the assayer's ear that you trained one reach at a time. Schedule the first quarterly review of the Rule before you leave the room, and put it on the calendar where the fast once sat, so that the habit of review begins while the course is still fresh.",
+          "Close where Enchiridion 51 closes, with an aim that is honest about distance: \"But you, though you are not yet a Socrates, ought to live as one who wishes to be a Socrates.\" Nobody leaves this course unowned by every impression. What a passing student leaves with is the ability to name what still has a hold, the plan to train against it, and the evidence of having done so once already. Epictetus reminds us that this is the part of philosophy that matters most: \"the most necessary and that on which we ought to rest is the first.\" The first part is use. The capstone is where you show it."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Epictetus, Enchiridion 52 (tr. George Long)",
+        "author": "Epictetus",
+        "work": "Enchiridion",
+        "chunk": "71872775-1d8a-4055-ae76-eaa5c44055dd"
+      },
+      {
+        "label": "Epictetus, Discourses 1.20 (tr. George Long)",
+        "author": "Epictetus",
+        "work": "Discourses",
+        "chunk": "4dd2977f-7191-43e4-bd35-95b7a79083b8"
+      },
+      {
+        "label": "Epictetus, Enchiridion 50 (tr. George Long)",
+        "author": "Epictetus",
+        "work": "Enchiridion",
+        "chunk": "f164c422-b1b5-48f9-ac58-a63805766f12"
+      },
+      {
+        "label": "Seneca, Letters 18 (tr. Richard Mott Gummere)",
+        "author": "Seneca",
+        "work": "Letters",
+        "chunk": "06ad2197-d334-4d61-b7a7-54986a424eb6"
+      },
+      {
+        "label": "Epictetus, Enchiridion 46 (tr. George Long)",
+        "author": "Epictetus",
+        "work": "Enchiridion",
+        "chunk": "dff4be18-81af-4b1c-a7ec-42c1fcb7d9eb"
+      },
+      {
+        "label": "Epictetus, Enchiridion 48 (tr. George Long)",
+        "author": "Epictetus",
+        "work": "Enchiridion",
+        "chunk": "93815ae5-727f-474c-b944-93fdf9f67c90"
+      },
+      {
+        "label": "Epictetus, Enchiridion 1 (tr. George Long)",
+        "author": "Epictetus",
+        "work": "Enchiridion",
+        "chunk": "e4d670f7-3eb1-4233-a37e-e48369c23cd2"
+      },
+      {
+        "label": "Epictetus, Discourses 3.12 (tr. George Long)",
+        "author": "Epictetus",
+        "work": "Discourses",
+        "chunk": "e66c6876-db37-463d-ab01-4a6b53e79440"
+      },
+      {
+        "label": "Epictetus, Enchiridion 49 (tr. George Long)",
+        "author": "Epictetus",
+        "work": "Enchiridion",
+        "chunk": "37d6935e-36c9-4674-8886-bfb2df2de91c"
+      },
+      {
+        "label": "Epictetus, Enchiridion 51 (tr. George Long)",
+        "author": "Epictetus",
+        "work": "Enchiridion",
+        "chunk": "81eac887-7b05-4822-8c73-2eb3fd7ff4b3"
+      },
+      {
+        "label": "Epictetus, Enchiridion 47 (tr. George Long)",
+        "author": "Epictetus",
+        "work": "Enchiridion",
+        "chunk": "6d156ea3-e24d-47e8-b334-d7db516c9345"
+      }
+    ],
+    "model": "claude",
+    "generatedAt": "2026-12-12T15:29:19.518Z"
+  },
 };
