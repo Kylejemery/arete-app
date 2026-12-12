@@ -427,4 +427,161 @@ export const PHIL706_DEEPENED: Record<number, DeepenedSession> = {
     "model": "claude",
     "generatedAt": "2026-12-12T14:28:58.329Z"
   },
+  4: {
+    "briefing": "Last week established what anger is: a judgment, assented to, that revenge is owed. This week takes up the strongest reply. Almost no one defends anger as pleasant. Its defenders say it is useful, and Seneca gives their case its best voice by quoting Aristotle: \"Anger,\" says Aristotle, \"is necessary, nor can any fight be won without it, unless it fills the mind, and kindles up the spirit.\" It is to be used, the quotation goes on, \"not as a general, but as a soldier.\" If that is right, removing anger would disarm the good along with the bad.\n\nThe reading runs through the rest of Book 1, where Seneca answers the defenders one after another: anger as the fuel of courage in war, anger as the proper response of a good man to harm done to those he loves, anger as the engine of punishment and justice, and anger as a sign of a great spirit. A short passage from Book 3 adds the reckoning of what anger costs the person who carries it, and gives the plan for the rest of the treatise.\n\nWatch for Seneca's master argument, which he states as a dilemma. If anger obeys reason, \"it is no longer anger, whose characteristic is obstinacy.\" If it does not obey, it is \"as useless an aid to the mind as a soldier who disregards the sounding of the retreat would be to a general.\" Hence \"either anger is not anger, or it is useless.\" Most of the book applies this dilemma case by case, and you should be able to run it yourself by the end of the week.\n\nThe reading also includes a modern foil: the first two chapters of Martha Nussbaum's Anger and Forgiveness (2016), which you read in your own copy. It is not quoted in the session text. Read it for its own argument and come ready to say where it agrees with Seneca and where it parts from him. One useful test is whether a modern account of anger can escape Seneca's dilemma, that anger is either obedient to reason and so \"no longer anger,\" or disobedient and so useless.\n\nThe question to carry: is there any work that anger does which a clear judgment, held firmly, could not do as well? Bring one case from your practicum log where you are sure anger helped, and test it against the arguments below. If the case survives, you will have found the defense that session 5 has to answer.",
+    "parts": [
+      {
+        "title": "The Soldier Who Will Not Hear the Retreat",
+        "content": [
+          "The Peripatetic defense, in Aristotle's image, puts anger in the ranks: \"It must, however, be made use of, not as a general, but as a soldier.\" Seneca accepts the image and turns it against its author. A soldier is useful only if he obeys. If anger \"listens to reason and follows whither reason leads, it is no longer anger, whose characteristic is obstinacy.\" If it is \"carried away by its own willful and headstrong spirit,\" it is like a soldier who ignores the call to retreat. The defender wants a passion that is both independent enough to add force and obedient enough to be safe. Seneca's point is that these two properties cannot belong to the same thing: \"either anger is not anger, or it is useless.\"",
+          "The same dilemma disposes of moderation. \"Then,\" says our adversary, \"passion is useful, provided it be moderate.\" Seneca replies that if a passion is disobedient by nature, \"all that we gain by its moderation is that the less there is of it, the less harm it does: wherefore a moderate passion is nothing but a moderate evil.\" He adds a deeper worry. Reason that depends on passion can only control one passion by raising another, \"as for example, fear against anger, anger against sloth, greed against timidity.\" A mind that is brave only because it is angry, and calm only because it is afraid, is not governed at all. \"Such is the despotism under which a man must live if he becomes the slave of a passion.\"",
+          "Then Seneca turns to the battlefield, where the defense seemed strongest. \"Gladiators, too, protect themselves by skill, but expose themselves to wounds when they are angry.\" He asks: \"Do you suppose that a hunter is angry with the beasts he kills?\" The huge armies of the Cimbri and Teutones perished, he says, because \"with them anger stood in the place of courage.\" His model general is Fabius, who saved Rome by delay, a skill \"which angry men know not how to do,\" and who \"conquered his anger before he conquered Hannibal.\" The conclusion follows: \"Anger, therefore, is not useful even in wars or battles: for it is prone to rashness.\"",
+          "Two shorter arguments close the military case. The first is a reductio. If anger is good because \"it makes men more ready to fight,\" then by the same reasoning \"drunkenness also is a good thing,\" since it too makes men daring. The second concerns quantity. Real goods are better in larger amounts; no one wants less justice or less courage. But no one wants anger increased, so \"that which grows bad by increase cannot be a good thing.\" Seneca sums up the whole section in a sentence worth memorizing: \"No man becomes braver through anger, except one who without anger would not have been brave at all: anger does not therefore come to assist courage, but to take its place.\""
+        ]
+      },
+      {
+        "title": "My Father Murdered: Love Without Anger",
+        "content": [
+          "The hardest case comes next, and Seneca states it himself: \"is a good man not to be angry if he sees his father murdered or his mother outraged?\" His answer is firm and easy to misread. \"No, he will not be angry, but will avenge them, or protect them.\" This is not pacifism. Seneca's good man defends his father and pursues the killer: \"My father will be murdered: then I will defend him: he has been slain, then I will avenge him.\" What he denies is that the action needs anger to drive it. \"Why do you fear that filial piety will not prove a sufficient spur to him even without anger?\" Love and duty supply the motive. Anger adds nothing they lack.",
+          "Theophrastus, Aristotle's successor, pushes back: \"Good men are made angry by injuries done to their friends.\" Seneca's reply is a test anyone can run. The same man who rages at a wrong to his family also rages \"if the hot water is not ready for his drink, if a glass be broken, or his shoe splashed with mud.\" If anger were a sign of love, it would track what we love. Instead it fires at anything that crosses us. \"It is not filial piety, but weakness of mind that produces this anger, as children weep when they lose their parents, just as they do when they lose their toys.\"",
+          "So Seneca separates the defender from the angry man. \"To feel anger on behalf of one’s friends does not show a loving, but a weak mind.\" The admirable person stands up for parents, children, friends and country \"at the call of duty itself, acting of one’s own free will, forming a deliberate judgment, and looking forward to the future, not in an impulsive, frenzied fashion.\" He then adds a sharp practical claim: \"No passion is more eager for revenge than anger, and for that very reason it is unapt to obtain it.\" Anger is too hasty to do well the very thing it most wants. Test this against your own log. When you stood up for someone while furious, did the fury make the defense better, or did it give the other side something to answer instead of your point?",
+          "Theophrastus has one more line: \"It is impossible, says Theophrastus, for a good man not to be angry with bad men.\" Here Seneca reaches back to the foundation of this course. The good man will be more tranquil, not less, \"and hating no one: indeed, what reason has he for hating sinners, since it is error that leads them into such crimes?\" This is the Socratic thesis of session 1 and the Epictetan diagnosis of session 2, now doing work inside Seneca's argument. And he turns it on the accuser: \"it does not become a sensible man to hate the erring, since if so he will hate himself,\" because \"no righteous judge pronounces a different judgment in his own case and in that of others.\" Then the line that ends the argument: \"No one, I affirm, will be found who can acquit himself.\""
+        ]
+      },
+      {
+        "title": "The Judge Without Anger",
+        "content": [
+          "If anger is not needed to fight or to defend, perhaps it is needed to punish. Seneca's answer begins with the image of a man lost in our fields: \"it is better to place him on the right path than to drive him away.\" Correction may use \"both gentle and harsh means,\" but never anger, \"for who is angry with the patient whose wounds he is tending?\" The principle is stated plainly: \"since anger is a crime of the mind, it is not right that sins should be punished by sin.\" To the objector who asks whether he may at least be angry with a robber or a poisoner, Seneca answers: \"No: for I am not angry with myself when I bleed myself. I apply all kinds of punishment as remedies.\"",
+          "Seneca's favorite illustration is a story about Socrates. Angry with a slave, Socrates said to him, \"I would strike you, were I not angry.\" He \"put off the correction of the slave to a calmer season; at the moment, he corrected himself.\" The story is easy to tell as a joke, but its logic is exact. Socrates does not say the slave deserves nothing. He says that the present state of his own mind disqualifies him from judging what the slave deserves. The correction is postponed, not cancelled. That is the whole pattern of this part of the treatise: the wrong is real, a response is owed, and anger is the one thing that makes the response worse.",
+          "The remedies are graded, and Seneca lists them like a physician's prescriptions, from private reprimand up to exile, prison and, for the incurable, death. \"Let us seek for the remedies proper for each disease.\" Even when passing the gravest sentence, the magistrate will \"walk to the seat of judgment not in a rage or in a hostile spirit, but with the countenance of a judge.\" His model is the law itself: \"Do you think that the law is angry with men whom it does not know, whom it has never seen, who it hopes will never exist?\" We should therefore \"adopt the law’s frame of mind, which does not become angry, but merely defines offences.\" In short, \"a good judge condemns wrongful acts, but does not hate them.\"",
+          "Seneca does not claim that the wise judge feels nothing. Asked whether the wise man's mind will be stirred by crime, he concedes that it will, and quotes Zeno: \"Even in the mind of the wise man, a scar remains after the wound is quite healed.\" The wise man \"will, therefore, feel certain hints and semblances of passions; but he will be free from the passions themselves.\" This is session 3's first movement, now placed in the courtroom. Against Aristotle's claim that passions can serve as arms, Seneca answers that these arms \"fight of their own accord, do not wait to be seized by the hand, and possess a man instead of being possessed by him.\" Reason, by contrast, is a weapon \"strong, imperishable, and obedient to our will.\"",
+          "Anger is also simply a bad executor. It is \"often overcome by pity,\" and \"merely swells like an empty bladder,\" starting violently and fading fast. Its sentences depend on timing rather than guilt: \"those who are equally guilty are not equally punished, and often he who has done less is punished more, because he fell in the way of anger when it was fresher.\" Reason works differently. \"Reason gives each side time to plead,\" and even asks for adjournment to find the truth, \"whereas anger is in a hurry.\" The contrast fits in one line: \"reason wishes to give a just decision; anger wishes its decision to be thought just.\"",
+          "Seneca's example is the governor Gnaeus Piso, \"one who mistook harshness for consistency.\" Piso ordered a soldier executed for returning from leave without his comrade, on the assumption that he had killed him. At the last moment the comrade appeared, and the centurion brought both men back to Piso, expecting a pardon. Piso \"ordered them both to be executed, both him who had not murdered and him who had not been slain,\" and then the centurion as well. \"Because one was proved to be innocent, two perished.\" Seneca's comment is the lesson for this course: \"O, how clever is anger at inventing reasons for its frenzy!\" Piso \"discovered the means of charging them with three crimes, because he could find no crime in them.\"",
+          "What does justice without anger do instead? It looks at the offender's whole condition. The calm judge \"often lets a man go after detecting his crime, if his penitence for what he has done gives good hope for the future,\" and weighs whether a crime came from \"momentary impulse, not of cruelty.\" He looks forward, following Plato: \"no wise man punishes any one because he has sinned, but that he may sin no more: for what is past cannot be recalled, but what is to come may be checked.\" Notice that this is not a plea for softness. Seneca's calm justice can be severe, and he pictures it carrying out the harshest Roman penalties without a raised voice. His claim is about the judge's state of mind, not the size of the sentence. \"The sword of justice is ill-placed in the hands of an angry man.\""
+        ]
+      },
+      {
+        "title": "Greatness of Soul and the Bill for Anger",
+        "content": [
+          "The last defense is that anger is at least large, the response of a spirit too proud to be trampled. Seneca denies it flatly: \"what it gives is not magnanimity but vain glory.\" Anger is swelling, not growth, \"not healthy growth, but bloated corpulence,\" and it stands \"as far removed from true magnanimity as fool-hardiness from courage.\" The person who is always irritated shows not strength but weakness, \"like folk with diseased bodies covered with sores, who cry out at the lightest touch.\" Anger, on this view, is evidence of how easily a person can be hurt.",
+          "Seneca takes as his specimen a saying he dates to the age of Sulla: \"Let them hate me, provided they fear me.\" Some hear in it a great spirit. Seneca calls it something else: \"this is not greatness, but monstrosity.\" And he warns against being impressed by the rhetoric of rage: \"You should not believe the words of angry men, whose speech is very loud and menacing, while their mind within them is as timid as possible.\" Loud anger and inner fear go together, because a person shouts at what he believes can harm him.",
+          "The passage from Book 3 turns from argument to accounting. Seneca sets out his plan: \"the first thing is not to be angry, the second to lay aside our anger, and the third to be able to heal the anger of others as well as our own.\" To avoid anger, its record \"must be prosecuted before us and convicted.\" The costs are concrete: slaves driven to flight, families broken, a master who loses far more \"than the value of what he originally became angry about.\" Anger is worse even than luxury, \"because luxury enjoys its own pleasure, while anger enjoys another’s pain.\" And it is self-punishing: \"anger pays a penalty at the same moment that it exacts one: it forswears human feelings.\"",
+          "Here Seneca completes the argument about greatness. Rage that seems high-spirited is in fact low, because to feel despised is to admit inferiority. \"The truly great mind, which takes a true estimate of its own value, does not revenge an insult because it does not feel it.\" Revenge itself is a confession: \"revenge is an admission that we have been hurt.\" He offers a rule of thumb that fits on an index card: \"If he be weaker, spare him: if he be stronger, spare yourself.\" And a test of character: \"There is no greater proof of magnanimity than that nothing which befalls you should be able to move you to anger.\"",
+          "End by noting carefully what this session has not shown. The arguments above aim to prove anger useless: whatever it claims to do, judgment does better. But uselessness is not falsity. A defender can retreat to a last position: my anger at the fraud or the cruelty helps nothing, but it is fitting, because some acts deserve it. Notice what that position must assume. It must assume that the offender chose evil knowing it to be evil, so that suffering is owed to him as a debt. Seneca has already rejected that picture in a single clause, when he asked why the good man should hate sinners, \"since it is error that leads them into such crimes.\" Session 5 builds that clause into a full argument and tests it against the hardest cases."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Seneca, On Anger 1.8–1.9 (tr. Aubrey Stewart)",
+        "author": "Seneca",
+        "work": "On Anger",
+        "chunk": "66e46435-c9c8-4356-86d1-fe4658548103"
+      },
+      {
+        "label": "Seneca, On Anger 1.9–1.10 (tr. Aubrey Stewart)",
+        "author": "Seneca",
+        "work": "On Anger",
+        "chunk": "22f71517-1683-4a8e-a352-2bba327d8017"
+      },
+      {
+        "label": "Seneca, On Anger 1.11–1.12 (tr. Aubrey Stewart)",
+        "author": "Seneca",
+        "work": "On Anger",
+        "chunk": "8409264a-939f-46dd-acc7-0b2434457da3"
+      },
+      {
+        "label": "Seneca, On Anger 1.16 (tr. Aubrey Stewart)",
+        "author": "Seneca",
+        "work": "On Anger",
+        "chunk": "336ac147-57b1-466d-93c5-669dd1300c9a"
+      },
+      {
+        "label": "Seneca, On Anger 1.20 (tr. Aubrey Stewart)",
+        "author": "Seneca",
+        "work": "On Anger",
+        "chunk": "42a85546-a4a2-4feb-bd29-65a008624bc0"
+      },
+      {
+        "label": "Seneca, On Anger 3.5 (tr. Aubrey Stewart)",
+        "author": "Seneca",
+        "work": "On Anger",
+        "chunk": "0900f89a-7ed8-4e04-9d38-91d79ad53a80"
+      },
+      {
+        "label": "Seneca, On Anger 1.16–1.17 (tr. Aubrey Stewart)",
+        "author": "Seneca",
+        "work": "On Anger",
+        "chunk": "34821268-0625-4c9f-8bda-16ba86ff38ec"
+      },
+      {
+        "label": "Seneca, On Anger 1.10–1.11 (tr. Aubrey Stewart)",
+        "author": "Seneca",
+        "work": "On Anger",
+        "chunk": "6c000772-e029-4529-94d9-39577871456a"
+      },
+      {
+        "label": "Seneca, On Anger 1.11 (tr. Aubrey Stewart)",
+        "author": "Seneca",
+        "work": "On Anger",
+        "chunk": "353386bd-058c-4e81-90a3-143491da8a8c"
+      },
+      {
+        "label": "Seneca, On Anger 1.12–1.13 (tr. Aubrey Stewart)",
+        "author": "Seneca",
+        "work": "On Anger",
+        "chunk": "f74cfae0-a50a-42ed-8359-a5c063b31865"
+      },
+      {
+        "label": "Seneca, On Anger 1.13–1.14 (tr. Aubrey Stewart)",
+        "author": "Seneca",
+        "work": "On Anger",
+        "chunk": "da30c62c-c404-44d2-a169-7e63787ae64a"
+      },
+      {
+        "label": "Seneca, On Anger 1.14–1.15 (tr. Aubrey Stewart)",
+        "author": "Seneca",
+        "work": "On Anger",
+        "chunk": "fad8fb56-bd47-4188-96f8-d877b0a2f22a"
+      },
+      {
+        "label": "Seneca, On Anger 1.15–1.16 (tr. Aubrey Stewart)",
+        "author": "Seneca",
+        "work": "On Anger",
+        "chunk": "62023340-cc4d-40ab-96b1-f64c98ccd09c"
+      },
+      {
+        "label": "Seneca, On Anger 1.17–1.18 (tr. Aubrey Stewart)",
+        "author": "Seneca",
+        "work": "On Anger",
+        "chunk": "d4f98a17-dfa4-444f-bb59-c7a32078f209"
+      },
+      {
+        "label": "Seneca, On Anger 1.18 (tr. Aubrey Stewart)",
+        "author": "Seneca",
+        "work": "On Anger",
+        "chunk": "6e752e9a-7744-43ab-aa1b-a9cec0801325"
+      },
+      {
+        "label": "Seneca, On Anger 1.18–1.19 (tr. Aubrey Stewart)",
+        "author": "Seneca",
+        "work": "On Anger",
+        "chunk": "1c2a6563-98bb-4a08-a89b-fff836ee2c14"
+      },
+      {
+        "label": "Seneca, On Anger 1.19–1.20 (tr. Aubrey Stewart)",
+        "author": "Seneca",
+        "work": "On Anger",
+        "chunk": "2e6e0b0b-af2e-423a-91f2-c08d7655587b"
+      },
+      {
+        "label": "Seneca, On Anger 3.5–3.6 (tr. Aubrey Stewart)",
+        "author": "Seneca",
+        "work": "On Anger",
+        "chunk": "edf45318-4537-4a0b-803a-cbe949a6ce3c"
+      }
+    ],
+    "model": "claude",
+    "generatedAt": "2026-12-12T14:32:50.404Z"
+  },
 };
