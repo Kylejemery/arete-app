@@ -12,11 +12,15 @@
 // weeks 2–6 (see /dashboard/practicum) and feeds Sessions 6–7.
 
 import type { Phil702Session } from '@/data/phil702';
+import { applyDeepened } from '@/data/deepened';
+import { PHIL706_DEEPENED } from '@/data/phil706_deepened';
 
 // Structurally identical to Phil702Session — one shape, one renderer.
 export type Phil706Session = Phil702Session;
 
-export const PHIL_706_SESSIONS: Phil706Session[] = [
+// The sessions as written by hand. PHIL_706_SESSIONS below lays the rewritten
+// prose from phil706_deepened.ts over them, session by session.
+export const PHIL_706_SESSIONS_SOURCE: Phil706Session[] = [
   // ── SESSION 1 ──────────────────────────────────────────────────────────────
   {
     id: 1,
@@ -717,3 +721,5 @@ export const PHIL_706_SESSIONS: Phil706Session[] = [
     },
   },
 ];
+
+export const PHIL_706_SESSIONS: Phil706Session[] = applyDeepened(PHIL_706_SESSIONS_SOURCE, PHIL706_DEEPENED);
