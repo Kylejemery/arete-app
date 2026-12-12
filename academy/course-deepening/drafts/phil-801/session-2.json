@@ -1,0 +1,342 @@
+{
+  "course": "phil-801",
+  "session_id": 2,
+  "title": "Assertibles",
+  "generated_at": "2026-12-12T16:13:47.656Z",
+  "model": "claude",
+  "models_used": [
+    "claude"
+  ],
+  "effort": null,
+  "method": "Written in a Claude thread from rag_corpus searches, no API run. Every quotation was checked against the stored passage by SQL.",
+  "sql_checked_at": "2026-12-12: 19 quotations and 16 cited passages checked against rag_corpus, 0 failed",
+  "status": "accepted",
+  "problems": [],
+  "stats": {
+    "briefingWords": 376,
+    "sessionWords": 2980,
+    "parts": 4,
+    "distinctCites": 16
+  },
+  "usage": {},
+  "cost_usd": 0,
+  "briefing": [
+    {
+      "text": "The Stoic syllogistic is a logic of assertibles (ἀξιώματα, axiōmata), not of sentences and not of propositions in the modern sense. An assertible is a complete sayable (λεκτόν, lekton) that can be stated, and it is true or false at a time: 'it is day' is true now and will be false tonight, and it is the same assertible on both occasions (DL 7.65 to 66). That single feature separates the Stoic theory from Frege's and from most of what the modern student has been taught to mean by 'proposition'. It also generates the hard cases that this session turns on: a definite assertible, 'this one is dead', is said to be destroyed when the person it points at dies (Alexander in An. Pr. 177.25 to 178.4), so there are assertibles that cannot be true, not because they are false but because they cannot be stated; and a negation is formed by prefixing a negative particle to a whole assertible, with the negation of a negation, the hyper-negation (ὑπεραποφατικόν), said to 'posit' the original (DL 7.69).",
+      "cites": [
+        "c572fc1b-0fbb-4c1e-8f46-37b5ac420b62",
+        "0188bfdf-30f2-4517-8244-1fa27d5ae588"
+      ]
+    },
+    {
+      "text": "The second claim is the one the Themata project found it could not do without: under any reading of the contradictory of 'not p' other than p, the Sorites chain (S018) is underivable. The session's difficulty is that the texts on assertibles are brief, that the example sentence for the hyper-negation at DL 7.69 rests on an editorial supplement, and that the two fullest witnesses, Diogenes and Sextus, do not divide simple assertibles in quite the same way. Bobzien's reconstruction of the classification draws on both and says so.",
+      "cites": [
+        "1157df3b-4255-45f7-b8f4-ed15912af861"
+      ]
+    },
+    {
+      "text": "The English the corpus holds adds two hazards of its own, and the session asks you to find them before you rely on it. Hicks renders ἀξίωμα throughout as \"judgement\" or \"proposition\", words that carry the very mentalism and timelessness the Stoic notion excludes; and at 7.68 he calls the parts of a non-simple assertible \"ambiguous\", where the example he gives (\"If it is day, it is day\") shows that the Greek means duplicated. Cicero, translating for Romans, chose effatum, 'what is spoken out', and Yonge keeps it. Read DL 7.63 to 74 in Hicks with these words flagged, and Bobzien's chapter in the Cambridge History (1999) pages 92 to 103.",
+      "cites": [
+        "c572fc1b-0fbb-4c1e-8f46-37b5ac420b62",
+        "75979fa4-711e-4168-971c-f4e8972e88fc",
+        "cbdc328a-d0df-4b2d-9b3c-0f681343fbe5",
+        "ec884da1-7609-4934-bacc-9ec06136f54e"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "title": "The definition and its consequences",
+      "paragraphs": [
+        {
+          "text": "Diogenes 7.65 gives two definitions. The first is the shortest: an assertible is what is true or false. The second is attributed to Chrysippus's Dialectical Definitions. Hicks runs them together in one sentence, \"A judgement is that which is either true or false, or a thing complete in itself, capable of being denied in and by itself, as Chrysippus says in his Dialectical Definitions\", and then gives Chrysippus's words: \"A judgement is that which in and by itself can be denied or affirmed\", with the examples 'It is day' and 'Dion is walking'. The Greek behind the second is πρᾶγμα αὐτοτελές (pragma autoteles), a complete thing, that can be asserted (ἀποφαντόν) so far as depends on itself. The qualification 'so far as depends on itself' (ὅσον ἐφ' ἑαυτῷ) matters: an assertible is assertible by its own nature, whether or not anyone asserts it. The name, Diogenes adds (7.65), comes from ἀξιοῦσθαι, being accepted or rejected: an assertible is what one can take a stand on. Sextus (M 8.73 to 74) gives the same definition in the same words and adds that an assertible is a lekton, a sayable, the incorporeal content that sits between the utterance and the thing; Bobzien (CHHP 1999, pp. 92 to 95) sets out the relation of assertibles to the other sayables (questions, commands, oaths), which are complete but not assertible. Diogenes draws the line in a sentence: \"Interrogations, inquiries and the like are neither true nor false, whereas judgements (or propositions) are always either true or false.\"",
+          "cites": [
+            "c572fc1b-0fbb-4c1e-8f46-37b5ac420b62",
+            "75979fa4-711e-4168-971c-f4e8972e88fc",
+            "ec884da1-7609-4934-bacc-9ec06136f54e"
+          ]
+        },
+        {
+          "text": "The first consequence is tense. Diogenes 7.65 to 66 ties truth to the state of affairs at the moment of stating: \"if it really is day, the judgement before us is true, but if not, it is false\"; Sextus M 8.103 says of 'it is day' that it is true now and will be false at a later time; Bobzien (CHHP pp. 94 to 95) states the general rule: an assertible is true or false at a time and can change its truth value. The Stoics did not conclude from this that 'it is day' is incomplete or elliptical. The present tense is part of the assertible, and the assertible is indexed to the time of its being stated. Nothing in the surviving texts speaks of a proposition that contains a date and is true timelessly; where modern reconstructions supply one, they are supplying it. Mates, who held the Fregean view discussed below, nonetheless reports the same evidence: on his account the Stoic proposition is true at some times and false at others, and necessity is defined over times rather than worlds.",
+          "cites": [
+            "c572fc1b-0fbb-4c1e-8f46-37b5ac420b62",
+            "ec884da1-7609-4934-bacc-9ec06136f54e",
+            "8492e30c-ecfc-4d58-a5d5-563307407d54"
+          ]
+        },
+        {
+          "text": "The second consequence is the destruction of assertibles. Alexander (in An. Pr. 177.25 to 178.4) reports a Chrysippean argument against the principle that nothing impossible follows from the possible, which uses the conditional 'If Dion is dead, this one is dead' with 'this one' said of Dion. While Dion is alive the conditional is true and its antecedent possible. When Dion dies the antecedent becomes true, but the consequent, 'this one is dead', cannot become true, because 'this one' can no longer be used to point at Dion; the assertible is destroyed (φθείρεται). Chrysippus's point in context is modal (session 4). The point for this session is the theory of assertibles it presupposes: a definite assertible contains a demonstrative whose reference is fixed by a pointing, and when the pointing fails the assertible does not become false but ceases to be available. Bobzien (CHHP pp. 97 to 98) draws the moral that for the Stoics truth-bearers are not eternal. This is also the ground on which Bobzien (2002, PAS 102, pp. 217 to 238) argues that bivalence holds for assertibles but not for every sentence: a sentence for which no assertible is available has no truth value, and that is not a gap in knowledge.",
+          "cites": [
+            "1157df3b-4255-45f7-b8f4-ed15912af861",
+            "a9d6943d-c376-454b-a30d-a571c4a4c8be"
+          ]
+        },
+        {
+          "text": "Bivalence was the Stoic commitment that their opponents attacked most often, and the Latin witnesses show how central it was. Cicero's Academic speaker calls it \"the foundation of dialectics, that whatever is enunciated\" is either true or false, and turns it against the Stoics with the Liar, asking \"what has become of that definition\" once some assertibles cannot be judged. In De Fato the same commitment is tied to physics: \"Chrysippus strains all his energies to prove that every\" assertible is true or false, because without bivalence he cannot hold that everything happens by fate; and the Epicurean resistance is pinned on future contingents, the Stoics having laid it down that \"every disjunctive proposition, such as “either yes or no” is not only true but necessary\", which Epicurus refused for 'Hermachus will either be alive tomorrow or he will not'. The destruction doctrine is the Stoic way of keeping bivalence for what can be said without extending it to what cannot.",
+          "cites": [
+            "cbdc328a-d0df-4b2d-9b3c-0f681343fbe5",
+            "df555ec8-e886-440d-9d99-b7376a22b63a",
+            "9ad45844-dcb8-44a4-8385-85ee92f6337a",
+            "2ba79887-49fa-4618-8a50-f5c70d5cb00c"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "The texts",
+      "paragraphs": [
+        {
+          "text": "DL 7.65 to 70 (Hicks 1925). 7.65: the two definitions and the etymology. 7.65 to 66: truth at a time, with 'it is day'. 7.66 to 68: the other complete sayables (question, inquiry, command, oath, address, hypothesis, and so on), which show by contrast what an assertible is not. 7.68 to 69: simple and non-simple assertibles, a division Diogenes credits to a group, \"The followers of Chrysippus, Archedemus, Athenodorus, Antipater and Crinis divide propositions into simple and not simple\"; among the simple, the negation (ἀποφατικόν, \"It is not day\"), the denial (ἀρνητικόν, \"No one is walking\"), the privation (στερητικόν, 'This man is unkind'), the affirmative or predicative ('Dion is walking'), the definitive (\"This man is walking\") and the indefinite ('Some one is walking'). 7.69: the negation and the hyper-negation (see the Greek below). Note what 7.70 does not contain: there is no 'middle' class here, and the example 'a man is sitting' belongs to Sextus's division, not Diogenes'. What the passage establishes: the Chrysippean definition, the time-relative truth value, the forms of simple assertible, and the existence of a doctrine of double negation. What it cannot: the exact wording of the double-negation example, which is supplemented; the logical relation that the hyper-negation bears to its base, since the verb used is τίθησι and not a word for equivalence; and whether Diogenes' classification of simple assertibles is Chrysippus's, since 7.68 to 70 is Diocles' epitome of several Stoic authorities.",
+          "cites": [
+            "75979fa4-711e-4168-971c-f4e8972e88fc",
+            "0188bfdf-30f2-4517-8244-1fa27d5ae588"
+          ]
+        },
+        {
+          "text": "A translator's word to watch at 7.68 to 69. Hicks writes that simple assertibles are those \"that consist of one or more propositions which are not ambiguous\", and that non-simple ones \"may, that is, consist either of a single ambiguous proposition, e.g. “If it is day, it is day,” or of more than one proposition\". Nothing is ambiguous about 'it is day'. The Greek word is διφορούμενον, 'duplicated', and the point is that a conditional whose two clauses are the same assertible is still non-simple: it is built from one assertible taken twice. The point is not pedantic. Duplicated conditionals and duplicated arguments ('if it is day, it is day; it is day; therefore it is day') reappear in session 5 as test cases for the validity criterion, and in Cicero's Academica the Academic uses exactly this form, \"If it shines, it shines: but it does shine, therefore it does shine\", as the respectable twin of the Liar. A student working from Hicks alone would not see that the two passages are about the same kind of assertible.",
+          "cites": [
+            "75979fa4-711e-4168-971c-f4e8972e88fc",
+            "df555ec8-e886-440d-9d99-b7376a22b63a"
+          ]
+        },
+        {
+          "text": "Sextus, M 8.89 to 103 (paraphrased from Bobzien's and Mates's reports; Bury 1935 is in copyright and Sextus is not in the corpus). 8.89 to 90: the Stoics hold that the negative particle must be prefixed to the whole assertible for the result to be a negation; 'it is not day' with the particle inside is not the negation of 'it is day' but a different simple assertible (the ledger's S008 depends on the related distinction between negating an assertible and asserting that it is false; see also DL 7.78). 8.93 to 95: simple against non-simple assertibles. 8.96 to 100: simple assertibles are definite ('this one is walking', said with a pointing), indefinite ('someone is walking'), and intermediate ('a man is sitting', 'Socrates is walking'); the indefinite is true when the corresponding definite is true (8.98); the definite with a pointing is the fundamental case. 8.103: 'it is day' true now, false later. What Sextus establishes: the prefixed negation, the trichotomy, the truth-dependence of the indefinite on the definite. What he cannot: he writes a century or more after Chrysippus from handbooks; his trichotomy uses 'intermediate' (μέσον) for both a proper name and a common noun subject, which Diogenes 7.70 does not do in the same way. Mates adds a gap that both witnesses share: the classification has no place for the universal affirmative, 'every man is mortal', which the Stoics treated as a conditional with an indefinite antecedent.",
+          "cites": [
+            "1157df3b-4255-45f7-b8f4-ed15912af861",
+            "eee9ee3b-7bbc-4cdc-970a-1065bb59aeec"
+          ]
+        },
+        {
+          "text": "Alexander, in An. Pr. 177.25 to 178.4 (Wallies, CAG II.1, 1883). Not in the corpus. The 'if Dion is dead, this one is dead' argument, reported in order to be refuted: Alexander's purpose is to defend the Aristotelian principle that the possible does not entail the impossible, and he gives the Chrysippean example as a sophism. What the passage establishes: that Chrysippus held a true conditional can have a possible antecedent and an impossible consequent, and that he grounded the impossibility of the consequent in the destruction of a definite assertible. What it cannot: the Stoic wording of the doctrine of destruction, which is reported in Alexander's paraphrase; whether the example is Chrysippus's own or a school example attributed to him.",
+          "cites": [
+            "1157df3b-4255-45f7-b8f4-ed15912af861"
+          ]
+        },
+        {
+          "text": "Also relevant and held in the ledger: DL 7.78 (S008), where 'It is both day and night is false; now it is day; therefore it is not night' is conclusive but not syllogistic; Hicks gives it with the first clause inside quotation marks, \"It is both day and night\" is false, which itself marks the difference between the assertible and the claim about it. The ledger's reading, confirmed by Kyle's review of 2026-10-05, is that 'the conjunction is false' is not the negated conjunction that the third indemonstrable needs; the Stoics distinguished the negation of an assertible from the assertion that it is false. This is the practical consequence of the prefixed-negation doctrine of M 8.89 to 90 and the point at which a formal encoding must give asserted falsity its own operator (Syntax.lean, saidFalse).",
+          "cites": [
+            "f9d254ff-01b0-4b37-b98d-9d71132839a9"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "The Greek",
+      "paragraphs": [
+        {
+          "text": "Diogenes Laertius 7.69, the negation and the hyper-negation (Hicks, Loeb 1925). The sentence as commonly printed: ὑπεραποφατικὸν δέ ἐστιν ἀποφατικὸν ἀποφατικοῦ, οἷον 'οὐχὶ ⟨οὐκ⟩ ἡμέρα ἐστίν'· τίθησι δὲ τὸ 'ἡμέρα ἐστίν'. The second negative in the example is an editorial supplement; the manuscripts transmit a sentence with one negative, which editors have corrected in more than one way. Quote the sentence with the supplement marked, and name the edition you are using.",
+          "cites": [
+            "0188bfdf-30f2-4517-8244-1fa27d5ae588"
+          ]
+        },
+        {
+          "text": "Transliteration: hyperapophatikon de estin apophatikon apophatikou, hoion 'ouchi ⟨ouk⟩ hēmera estin'; tithēsi de to 'hēmera estin'. Hicks, as the corpus holds him: \"Of the negative proposition one species is the double negative. By double negative is meant the negation of a negation, e.g. “It is not not-day.” Now this presupposes that it is day.\" (Earlier versions of this course gave the English as 'A super-negative is the negation of a negation'; that is a paraphrase, not Hicks.) Two features of the English deserve notice. Hicks's \"double negative\" makes the hyper-negation a species of negation, which the Greek does say (it is an ἀποφατικόν of an ἀποφατικόν); and his example writes 'not-day' with a hyphen, which makes the inner negative look like a privative term attached to 'day', exactly the construal that the prefixed-negation doctrine was designed to exclude.",
+          "cites": [
+            "0188bfdf-30f2-4517-8244-1fa27d5ae588"
+          ]
+        },
+        {
+          "text": "Gloss. ἀποφατικόν (apophatikon): the negation, a simple assertible formed with the particle οὐχί prefixed to a whole assertible (7.69, earlier in the same section: ἀποφατικὸν μὲν οἷον 'οὐχὶ ἡμέρα ἐστίν'). ὑπεραποφατικόν (hyperapophatikon): 'hyper-negation', 'super-negative', the negation of a negation; the term is Stoic and is glossed by its construction, ἀποφατικὸν ἀποφατικοῦ, a negation of a negation. οὐχί (ouchi): the negative particle, which the Stoics required at the head of the assertible (Sextus M 8.89 to 90). τίθησι (tithēsi): 'posits', 'puts', 'affirms'; Hicks 'presupposes'. The subject is the hyper-negation; the object is the affirmative 'it is day'.",
+          "cites": [
+            "0188bfdf-30f2-4517-8244-1fa27d5ae588"
+          ]
+        },
+        {
+          "text": "The construal that matters. τίθησι is the only word in the ancient evidence that says what a double negation does. Three readings are open. (i) Equivalence: the hyper-negation and the affirmative are the same assertible under two forms, or at least have the same truth conditions in both directions; then the contradictory of 'not p' is p, which is the Themata 'toggle' reading, and the Sorites links become plain third indemonstrables (S018). (ii) One-way implication: the hyper-negation entails or presupposes the affirmative, which licenses the step from 'not not p' to p but says nothing about the converse; this is enough for S018 but makes 'toggle' a half-truth. (iii) A remark about assertion, not logic: to say 'not: not day' is to commit oneself to 'it is day', a point about what the speaker posits, with no rule of inference stated. Hicks's 'presupposes' leans to (iii). The Stoic requirement that a negation be formed by prefixing a particle to the whole, together with the definition of contradictories as pairs \"of which the one is the negative of the other, as e.g. the propositions “It is day” and “It is not day.”\" (DL 7.73, where the Greek word is ἀντικείμενα; compare Sextus M 8.89), supports (i) for the contradictory relation specifically: if the contradictory of A is formed by prefixing οὐχί, then the contradictory of 'οὐχὶ A' is 'οὐχὶ οὐχὶ A', and whether that is A is exactly what τίθησι has to settle. The student should say which reading the Themata encoding has chosen and that the text underdetermines it.",
+          "cites": [
+            "0188bfdf-30f2-4517-8244-1fa27d5ae588",
+            "14f8f3d9-bf33-4ed6-a6ed-ae36b9bfdc6b"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Mates's Fregean lekton against Bobzien's time-relative assertible",
+      "paragraphs": [
+        {
+          "text": "Mates (1953, chapter 2 of Stoic Logic) proposed that the Stoic lekton is the ancestor of Frege's Sinn, the sense of an expression, and that the assertible in particular corresponds to Frege's thought, the sense of a declarative sentence, which is the bearer of truth and falsity and is neither a sentence nor a mental act. The comparison has real support: the Stoic triad of utterance (φωνή), sayable (λεκτόν) and thing (τυγχάνον) at Sextus M 8.11 to 12 is close in shape to Frege's expression, sense and reference; the lekton is incorporeal and shared between speakers, as the sense is; and the Stoics, like Frege, distinguished the content from the assent given to it. On Mates's reading the logic is a logic of propositions in the modern sense, and the indemonstrables are schemata over propositional variables.",
+          "cites": [
+            "8492e30c-ecfc-4d58-a5d5-563307407d54"
+          ]
+        },
+        {
+          "text": "Bobzien (CHHP 1999, pp. 92 to 98) accepts the triad and the incorporeality and rejects the inference to Fregean thoughts, on the ground that Fregean thoughts are eternal and have their truth value timelessly, whereas Stoic assertibles are true or false at a time and can change truth value (DL 7.65 to 66; M 8.103), and definite assertibles can go out of existence (Alexander in An. Pr. 177.25 to 178.4). A Fregean thought expressed by 'it is day' would contain the time of utterance and be true or false once for all; the Stoic assertible 'it is day' is one thing that is sometimes true and sometimes false. The evidence for the Stoic view is direct and repeated; the evidence for the Fregean construal is the shape of the triad, which is compatible with both. Bobzien marks this as one of the places where her synthesis departs from Mates by name.",
+          "cites": [
+            "ec884da1-7609-4934-bacc-9ec06136f54e",
+            "83cb9778-642e-4abb-921e-7fb5c0ac00dd",
+            "c572fc1b-0fbb-4c1e-8f46-37b5ac420b62"
+          ]
+        },
+        {
+          "text": "Stated fairly, Mates has a reply. Frege's own treatment of tensed sentences (in 'The Thought', 1918) holds that the time of utterance is part of the expression of the thought, so that 'it is day' said at noon and 'it is day' said at midnight express different thoughts; a Stoic who says the one assertible changes truth value and a Fregean who says two thoughts are expressed may be describing the same facts under different individuations. The Fregean reading is then not refuted by truth-at-a-time but only by the Stoic insistence that it is the same assertible, and that insistence is explicit in Sextus M 8.103 (the same 'it is day' true now and false later). The 'this one is dead' case is harder for Mates, because a Fregean thought cannot be destroyed, and Alexander's report says the assertible is. Mates can treat Alexander's report as a Peripatetic distortion; but that is the move the session has been training the student to notice, and it must be paid for: Alexander is then suspect at 177 to 178 and, by the same theory of his reliability, at 278.12 to 14 where Mates's reconstruction of the themata relies on him.",
+          "cites": [
+            "8492e30c-ecfc-4d58-a5d5-563307407d54",
+            "1157df3b-4255-45f7-b8f4-ed15912af861"
+          ]
+        },
+        {
+          "text": "The truth conditions of the non-simple assertibles show the same divide from another side. Diogenes reports that the conditional \"promises that the second of two things follows consequentially upon the first\", that the inferential 'since' \"guarantees both that the second thing follows from the first and that the first is really a fact\", and that the disjunctive 'either' \"guarantees that one or other of the alternatives is false\". Promising and guaranteeing are things a speaker does, and the verbs suggest that the Stoics thought of the connectives as fixing what one commits oneself to by asserting the compound. Bobzien reads the same passages as truth conditions for the compound assertible at a time, which is compatible with the speech-act verbs without requiring them; a Fregean reading must treat the verbs as idle.",
+          "cites": [
+            "0188bfdf-30f2-4517-8244-1fa27d5ae588",
+            "c2b4213b-ce17-40e8-91bf-3f05d77fc7d1"
+          ]
+        },
+        {
+          "text": "Frede (Die stoische Logik, 1974) sits between the two: he treats assertibles as time-relative, as Bobzien does, but his reconstruction of the syllogistic still runs forward from premisses to conclusion in a way that makes less of the destruction of assertibles. The course does not adjudicate. The student's task is to state what each reading must say about DL 7.65 to 66, M 8.103, and Alexander 177 to 178, and to show that the three cannot all be accommodated by the Fregean reading without discounting one witness.",
+          "cites": [
+            "c572fc1b-0fbb-4c1e-8f46-37b5ac420b62",
+            "83cb9778-642e-4abb-921e-7fb5c0ac00dd"
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "c572fc1b-0fbb-4c1e-8f46-37b5ac420b62",
+      "author": "Diogenes Laërtius",
+      "work": "Lives of Eminent Philosophers, Book VII",
+      "locator": "7.63–7.66",
+      "translator": "R.D. Hicks",
+      "text_type": "primary"
+    },
+    {
+      "id": "0188bfdf-30f2-4517-8244-1fa27d5ae588",
+      "author": "Diogenes Laërtius",
+      "work": "Lives of Eminent Philosophers, Book VII",
+      "locator": "7.69–7.72",
+      "translator": "R.D. Hicks",
+      "text_type": "primary"
+    },
+    {
+      "id": "1157df3b-4255-45f7-b8f4-ed15912af861",
+      "author": "Susanne Bobzien",
+      "work": "Logic (Cambridge History of Hellenistic Philosophy), part 1: assertibles and arguments",
+      "locator": null,
+      "translator": null,
+      "text_type": "paper_summary"
+    },
+    {
+      "id": "75979fa4-711e-4168-971c-f4e8972e88fc",
+      "author": "Diogenes Laërtius",
+      "work": "Lives of Eminent Philosophers, Book VII",
+      "locator": "7.66–7.69",
+      "translator": "R.D. Hicks",
+      "text_type": "primary"
+    },
+    {
+      "id": "cbdc328a-d0df-4b2d-9b3c-0f681343fbe5",
+      "author": "Cicero",
+      "work": "Academica",
+      "locator": null,
+      "translator": "C.D. Yonge",
+      "text_type": "primary"
+    },
+    {
+      "id": "ec884da1-7609-4934-bacc-9ec06136f54e",
+      "author": "Susanne Bobzien",
+      "work": "Logic (Cambridge History of Hellenistic Philosophy), part 1: assertibles and arguments",
+      "locator": null,
+      "translator": null,
+      "text_type": "paper_summary"
+    },
+    {
+      "id": "8492e30c-ecfc-4d58-a5d5-563307407d54",
+      "author": "Benson Mates",
+      "work": "Stoic Logic",
+      "locator": null,
+      "translator": null,
+      "text_type": "paper_summary"
+    },
+    {
+      "id": "a9d6943d-c376-454b-a30d-a571c4a4c8be",
+      "author": "Susanne Bobzien",
+      "work": "XII*-CHRYSIPPUS AND THE EPISTEMIC THEORY OF VAGUENESS",
+      "locator": null,
+      "translator": null,
+      "text_type": "paper_summary"
+    },
+    {
+      "id": "df555ec8-e886-440d-9d99-b7376a22b63a",
+      "author": "Cicero",
+      "work": "Academica",
+      "locator": null,
+      "translator": "C.D. Yonge",
+      "text_type": "primary"
+    },
+    {
+      "id": "9ad45844-dcb8-44a4-8385-85ee92f6337a",
+      "author": "Cicero",
+      "work": "De Fato",
+      "locator": null,
+      "translator": "C.D. Yonge",
+      "text_type": "primary"
+    },
+    {
+      "id": "2ba79887-49fa-4618-8a50-f5c70d5cb00c",
+      "author": "Cicero",
+      "work": "Academica",
+      "locator": null,
+      "translator": "C.D. Yonge",
+      "text_type": "primary"
+    },
+    {
+      "id": "eee9ee3b-7bbc-4cdc-970a-1065bb59aeec",
+      "author": "Benson Mates",
+      "work": "Stoic Logic",
+      "locator": null,
+      "translator": null,
+      "text_type": "paper_summary"
+    },
+    {
+      "id": "f9d254ff-01b0-4b37-b98d-9d71132839a9",
+      "author": "Diogenes Laërtius",
+      "work": "Lives of Eminent Philosophers, Book VII",
+      "locator": "7.76–7.79",
+      "translator": "R.D. Hicks",
+      "text_type": "primary"
+    },
+    {
+      "id": "14f8f3d9-bf33-4ed6-a6ed-ae36b9bfdc6b",
+      "author": "Diogenes Laërtius",
+      "work": "Lives of Eminent Philosophers, Book VII",
+      "locator": "7.72–7.74",
+      "translator": "R.D. Hicks",
+      "text_type": "primary"
+    },
+    {
+      "id": "83cb9778-642e-4abb-921e-7fb5c0ac00dd",
+      "author": "Susanne Bobzien",
+      "work": "Logic (Cambridge History of Hellenistic Philosophy), part 1: assertibles and arguments",
+      "locator": null,
+      "translator": null,
+      "text_type": "paper_summary"
+    },
+    {
+      "id": "c2b4213b-ce17-40e8-91bf-3f05d77fc7d1",
+      "author": "Susanne Bobzien",
+      "work": "Logic (Cambridge History of Hellenistic Philosophy), part 1: assertibles and arguments",
+      "locator": null,
+      "translator": null,
+      "text_type": "paper_summary"
+    }
+  ],
+  "passages": {
+    "c572fc1b-0fbb-4c1e-8f46-37b5ac420b62": "A judgement is that which is either true or false, or a thing complete in itself, capable of being denied in and by itself, as Chrysippus says in his Dialectical Definitions : “A judgement is that which in and by itself can be denied or affirmed, e.g. ‘It is day,’ ‘Dion is walking.’” The Greek word for judgement ( ἀξίωμα ) is derived from the verb ἀξιοῦν , as signifying acceptance or rejection; for when you say “It is day,” you seem to accept the fact that it is day. Now, if it really is day, the judgement before us is true, but if not, it is false. SECTION 66. . There is a difference between judgement, interrogation, and inquiry, as also between imperative, adjurative, optative, hypothetical, vocative, whether that to which these terms are applied be a thing or a judgement. For a judgement is that which, when we set it forth in speech, becomes an assertion, and is either false or true: an interrogation is a thing complete in itself like a judgement but demanding an answer,",
+    "0188bfdf-30f2-4517-8244-1fa27d5ae588": "An example of a negative proposition is “It is not day.” Of the negative proposition one species is the double negative. By double negative is meant the negation of a negation, e.g. “It is not not-day.” Now this presupposes that it is day. SECTION 70. . A denial contains a negative part or particle and a predication: such as this, “No one is walking.” ... A definitive proposition is one that consists of a demonstrative in the nominative case and a predicate, as “This man is walking.” An indefinitive proposition is one that consists of an indefinite word or words and a predicate, e.g. “Some one is walking,” or “There’s some one walking”; “He is in motion.” SECTION 71. . Of propositions that are not simple the hypothetical, according to Chrysippus in his Dialectics and Diogenes in his Art of Dialectic , is one that is formed by means of the conditional conjunction “If.” Now this conjunction promises that the second of two things follows consequentially upon the first, as, for instance, “If it is day, it is light.” An inferential proposition according to Crinis in his Art of Dialectic is one which is introduced by the conjunction “Since” and consists of an initial proposition and a conclusion; for example, “Since it is day-time, it is light.” This conjunction guarantees both that the second thing follows from the first and that the first is really a fact. SECTION 72. . A coupled proposition is one which is put together by certain coupling conjunctions, e.g. “It is day-time and it is light.” A disjunctive proposition is one which is constituted such by the disjunctive conjunction “Either,” as e.g. “Either it is day or it is night.” This conjunction guarantees that one or other of the alternatives is false.",
+    "1157df3b-4255-45f7-b8f4-ed15912af861": "",
+    "75979fa4-711e-4168-971c-f4e8972e88fc": "an interrogation is a thing complete in itself like a judgement but demanding an answer, e.g. “Is it day?” and this is so far neither true nor false. ... Interrogations, inquiries and the like are neither true nor false, whereas judgements (or propositions) are always either true or false. The followers of Chrysippus, Archedemus, Athenodorus, Antipater and Crinis divide propositions into simple and not simple. Simple are those that consist of one or more propositions which are not ambiguous, as “It is day.” Not simple are those that consist of one or more ambiguous propositions. SECTION 69. . They may, that is, consist either of a single ambiguous proposition, e.g. “If it is day, it is day,” or of more than one proposition, e.g. “If it is day, it is light.” With simple propositions are classed those of negation, denial, privation, affirmation, the definitive and the indefinitive; with those that are not simple the hypothetical, the inferential, the coupled or complex, the disjunctive, the causal, and that which indicates more or less.",
+    "cbdc328a-d0df-4b2d-9b3c-0f681343fbe5": "Nothing hurts me, says he; for I, like a skilful driver, will rein in my horses before I come to the end, and all the more if the ground which the horses are approaching is precipitous. And thus, too, says he, I will check myself, and not reply any more to one who addresses me with captious questions. If you have a clear answer to make, and refuse to make it, you are giving yourself airs; if you have not, even you yourself do not perceive it. If you stop, because the question is obscure, I admit that it is so; but you say that you do not proceed as far as what is obscure. You stop, then, where the case is still clear. ... Suppose, for instance, you were to say, without hesitation, that up to the number nine, is “few,” but were to pause at the tenth; then you would be refusing your assent to what is certain and evident, and yet you will not allow me to do the same with respect to subjects which are obscure. That art, therefore, does not help you against the sorites; inasmuch as it does not teach a man, who is using either the increasing or diminishing scale, what is the first point, or the last. ... In truth, it is the foundation of dialectics, that whatever is enunciated (and that is what they call ἀξίωμα, which answers to our word _effatum_,) is either true or false.",
+    "ec884da1-7609-4934-bacc-9ec06136f54e": "",
+    "8492e30c-ecfc-4d58-a5d5-563307407d54": "",
+    "a9d6943d-c376-454b-a30d-a571c4a4c8be": "",
+    "df555ec8-e886-440d-9d99-b7376a22b63a": "I ask, if those things cannot be explained, and if no means of judging of them is discovered, so that you can answer whether they are true or false, then what has become of that definition,—“That a proposition (_effatum_) is something which is either true or false?” ... What then do you think of this conclusion,—“If you say that the sun shines, and if you speak truth, therefore the sun does shine?” At all events you approve of the kind of argument, and you say that the conclusion has been most correctly inferred. Therefore, in teaching, you deliver that as the first mood in which to draw conclusions. Either, therefore, you will approve of every other conclusion in the same mood, or that art of yours is good for nothing. ... These are the arguments of Chrysippus, which even he himself did not refute. For what could he do with such a conclusion as this,—“If it shines, it shines: but it does shine, therefore it does shine?” He must give in; for the principle of the connexion compels you to grant the last proposition after you have once granted the first.",
+    "9ad45844-dcb8-44a4-8385-85ee92f6337a": "I would rather expose myself to criticism for this, than grant that fate governs all things. For this last opinion is entirely untenable, while the former is merely doubtful. Therefore Chrysippus strains all his energies to prove that every pro position must be true or false. For as Epicurus fears that by conceding this point, he may be obliged to admit that everything happens through fate,",
+    "2ba79887-49fa-4618-8a50-f5c70d5cb00c": "They demand that one should make an exception with regard to these points which are inexplicable. I give my vote for their going to some tribune of the people; for they shall never obtain this exception from me. In truth, when they cannot prevail on Epicurus, who despises and ridicules the whole science of dialectics, to grant this proposition to be true, which we may express thus—“Hermachus will either be alive to-morrow or he will not;” when the dialecticians lay it down that every disjunctive proposition, such as “either yes or no” is not only true but necessary; you may see how cautious he is, whom they think slow. ... I, therefore, follow that system which I learnt from Antiochus; and I find no reason why I should judge “If it does shine, it does shine” to be true, because I have learnt that everything which is connected with itself is true;",
+    "eee9ee3b-7bbc-4cdc-970a-1065bb59aeec": "",
+    "f9d254ff-01b0-4b37-b98d-9d71132839a9": "A mood is a sort of outline of an argument, like the following: “If the first, then the second; but the first is, therefore the second is.” SECTION 77. . Symbolical argument is a combination of full argument and mood; e.g. “If Plato is alive, he breathes; but the first is true, therefore the second is true.” This mode of argument was introduced in order that when dealing with long complex arguments we should not have to repeat the minor premiss, if it be long, and then state the conclusion, but may arrive at the conclusion as concisely as possible: if A, then B. Of arguments some are conclusive, others inconclusive. Inconclusive are such that the contradictory of the conclusion is not incompatible with combination of the premisses, as in the following: “If it is day, it is light; but it is day, therefore Dion walks.” SECTION 78. . Of conclusive some are denoted by the common name of the whole class, “conclusive proper,” others are called syllogistic. The syllogistic are such as either do not admit of, or are reducible to such as do not admit of, immediate proof in respect of one or more of the premisses; e.g. “If Dion walks, then Dion is in motion; but Dion is walking, therefore Dion is in motion.” Conclusive specifically are those which draw conclusions, but not by syllogism; e.g. the statement “It is both day and night” is false: “now it is day; therefore it is not night.” Arguments not syllogistic are those which plausibly resemble syllogistic arguments, but are not cogent proof; e.g. “If Dion is a horse, he is an animal; but Dion is not a horse, therefore he is not an animal.” SECTION 79. . Further, arguments may be divided into true and false. The former draw their conclusions by means of true premisses; e.g. “If virtue does good, vice does harm; but virtue does good, therefore vice does harm.” Those are false which have error in the premisses or are inconclusive; e.g. “If it is day, it is light; but it is day, therefore Dion is alive.” Arguments may also be divided into possible and impossible, necessary and not necessary. Further, there are statements which are indemonstrable because they do not need demonstration; they are employed in the construction of every argument. As to the number of these, authorities differ; Chrysippus makes",
+    "14f8f3d9-bf33-4ed6-a6ed-ae36b9bfdc6b": "This conjunction guarantees that one or other of the alternatives is false. A causal proposition is constructed by means of the conjunction “Because,” e.g. “Because it is day, it is light.” For the first clause is, as it were, the cause of the second. ... Further, among propositions there are some which in respect of truth and falsehood stand opposed to one another, of which the one is the negative of the other, as e.g. the propositions “It is day” and “It is not day.” A hypothetical proposition is therefore true, if the contradictory of its conclusion is incompatible with its premiss, e.g. “If it is day, it is light.” This is true. For the statement “It is not light,” contradicting the conclusion, is incompatible with the premiss “It is day.” On the other hand, a hypothetical proposition is false, if the contradictory of its conclusion does not conflict with the premiss, e.g. “If it is day, Dion is walking.” For the statement “Dion is not walking” does not conflict with the premiss “It is day.” SECTION 74. . An inferential proposition is true if starting from a true premiss it also has a consequent conclusion, as e.g. “Since it is day, the sun is above the horizon.” But it is false if it starts from a false premiss or has an inconsequent conclusion, as e.g. “Since it is night, Dion is walking,” if this be said in day-time.",
+    "83cb9778-642e-4abb-921e-7fb5c0ac00dd": "",
+    "c2b4213b-ce17-40e8-91bf-3f05d77fc7d1": ""
+  }
+}

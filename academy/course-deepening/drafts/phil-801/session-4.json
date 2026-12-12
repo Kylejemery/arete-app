@@ -1,0 +1,356 @@
+{
+  "course": "phil-801",
+  "session_id": 4,
+  "title": "Modal logic and the Master Argument",
+  "generated_at": "2026-12-12T16:18:49.774Z",
+  "model": "claude",
+  "models_used": [
+    "claude"
+  ],
+  "effort": null,
+  "method": "Written in a Claude thread from rag_corpus searches, no API run. Every quotation was checked against the stored passage by SQL.",
+  "sql_checked_at": "2026-12-12: 22 quotations and 16 cited passages checked against rag_corpus, 0 failed",
+  "status": "accepted",
+  "problems": [],
+  "stats": {
+    "briefingWords": 399,
+    "sessionWords": 3288,
+    "parts": 4,
+    "distinctCites": 16
+  },
+  "usage": {},
+  "cost_usd": 0,
+  "briefing": [
+    {
+      "text": "Three definitions of the possible compete in the Hellenistic sources. Philo: an assertible is possible if by its own nature it admits of being true, so that chaff at the bottom of the ocean can burn (Alexander in An. Pr. 184; Simplicius in Cat. 196.1 has a piece of wood). Diodorus: the possible is what either is or will be true; Cicero's Yonge has it that \"Diodorus asserts that nothing is possible, except what either is true or is going to be so\" (Fat. 13; Boethius in Int. 2nd ed. 234 to 235, Meiser), so that what never happens was never possible. Chrysippus: the possible is what admits of being true and is not prevented by external circumstances from being true at some time from now on; Hicks's Diogenes gives it as what \"admits of being true, there being nothing in external circumstances to prevent it being true\" (DL 7.75; Plutarch Stoic. Rep. 1055d to f; for the reach into the future, Alexander in An. Pr. 177 to 178).",
+      "cites": [
+        "7f047d3a-ebec-40a8-b0f4-93c6ee32aaf4",
+        "0b12119b-5019-4600-98b9-20bc2cc1139a",
+        "f24a0af6-e46c-4b46-97b3-19fc9e53c094"
+      ]
+    },
+    {
+      "text": "Diodorus defended his definition with the Master Argument (κυριεύων λόγος, Long's \"ruling argument\"), reported by Epictetus 2.19.1 to 5: three propositions, each plausible, cannot all be held: every past truth is necessary; the impossible does not follow from the possible; something is possible which neither is nor will be true. Diodorus kept the first two and denied the third; Cleanthes denied the first; Chrysippus kept the first and third and denied the second, with the conditional 'if Dion is dead, this one is dead' as his counterexample (Alexander in An. Pr. 177.25 to 178.4). The difficulty is that the Master Argument as reported is not valid as it stands, so every reconstruction supplies premisses Epictetus does not state, and the choice of premisses decides who was right.",
+      "cites": [
+        "e13b19db-e922-4d7e-a664-eb59f009979d",
+        "1157df3b-4255-45f7-b8f4-ed15912af861"
+      ]
+    },
+    {
+      "text": "A second difficulty is local to this course. Bobzien's 1993 paper on Chrysippus's modal logic and its relation to Philo and Diodorus gives the formal reconstruction of the three systems this session works with, but it does not reconstruct the Master Argument; and the CHHP pages on the Master Argument (pp. 86 to 92) are missing from the OCR. Where the session goes beyond what the paper or the texts support, it says so. Read DL 7.75 to 76 in Hicks, Epictetus 2.19 in Long, and Plutarch's section 45 of On Stoic Self-Contradictions in Goodwin, with Mates's chapter on the modalities beside them.",
+      "cites": [
+        "4d365fca-d9bf-49e4-baed-54915e934d13",
+        "91d105b0-0b90-4ace-8d7f-9d6b0b277860"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "title": "Three definitions, formalised",
+      "paragraphs": [
+        {
+          "text": "Fix a discrete sequence of times t0 < t1 < t2 ... with 'now' at some tn, and let an assertible A have a truth value at each time (session 2). Philo's possible: A is possible if A admits of truth by its own nature, which the formalisation can only render as: there is some admissible course of events in which A is true at some time; call the set of admissible courses H, so Poss_Ph(A) iff there is h in H and t with A true at t in h. Diodorus's possible: A is possible now if A is true now or at some later time in the actual course of events; Poss_D(A) iff A is true at some t ≥ tn in the actual h*. Chrysippus's possible (DL 7.75; Bobzien CHHP pp. 117 to 121 for the structure): A is possible now if A admits of truth (the Philonian clause) and the external circumstances do not prevent A from being true; Poss_C(A) iff Poss_Ph(A) and there is some t ≥ tn at which A is not externally hindered from being true. The hindrance clause is not further defined in any source, and the formalisation must leave it as a predicate Hind(A, t) on assertibles and times.",
+          "cites": [
+            "0b12119b-5019-4600-98b9-20bc2cc1139a",
+            "b2bacf6d-faae-4b7c-98ef-af56de4f4dad"
+          ]
+        },
+        {
+          "text": "Bobzien (1993, p. 80) writes the same definition as M_n[p] =df OK∃t T_t[p] ∧ ∃t(t ≥ n ∧ ¬H T_t[p]), with OK an uninterpreted consistency operator (p. 67) and H a primitive hindrance operator (p. 77). She reaches the 'some time from now on' reading by rejecting a 'Proto-Chrysippean' version tied to the present (pp. 77 to 78): that version would make 'what is necessary is always true' fail, and it contradicts Alexander's report that 'Dion is dead' is possible now because it can be true at some later time (in An. Pr. 177 to 178). Her Philonian clause (pp. 67 to 69) is deliberately left uninterpreted: Philo's 'by its own nature' gives no criterion of consistency beyond examples, and a formalisation that supplied one would be supplying Philo's logic for him.",
+          "cites": [
+            "c49a6722-fa10-4584-9eec-caf3e3a47960",
+            "34ad348a-a284-4ff8-8b52-2118f5b4ddbe"
+          ]
+        },
+        {
+          "text": "Inclusions. Diodorean possibility implies Chrysippean, on the assumption that what will in fact be true is not hindered: if A is true at some t ≥ tn in h*, then A admits of truth (h* is in H) and, by the assumption, Hind(A, t) is false; so Poss_D(A) implies Poss_C(A). The assumption is not trivial: it says that nothing actually hindered is actually true, which is what 'hindrance' ought to mean, but a source could have allowed a hindered assertible to be true by accident. Chrysippean implies Philonian by construction. So Poss_D is contained in Poss_C, which is contained in Poss_Ph. The converse inclusions fail. Against Poss_Ph implying Poss_D: the chaff at the bottom of the ocean is combustible by nature and will never burn; Poss_Ph true, Poss_D false. Against Poss_C implying Poss_D: Chrysippus's own commitment, defended against Diodorus, is that there are things possible that never happen (the third proposition of the Master Argument, which he kept); Plutarch reports the commitment in his own words, that on Chrysippus's view \"every thing which is capable of being, though it never shall be, is possible\". Against Poss_Ph implying Poss_C: the same chaff is hindered by the water from burning (Alexander in An. Pr. 185 is the only surviving example of an external hindrance, Bobzien 1993, p. 77); Poss_Ph true, Poss_C false.",
+          "cites": [
+            "09a3ccf2-bdcb-49d9-9571-d4fb59b34c87",
+            "a7e9615b-4edf-4fa9-bbc2-8632badbac43"
+          ]
+        },
+        {
+          "text": "Bobzien's Scheme 2 (1993, p. 83) lays the same inclusions out as eight columns of propositions, from 'true by nature' to 'false by nature', and shows Chrysippus 'somewhere in the middle': what is consistent but externally hindered from being false from now on is necessary for Chrysippus and Diodorus but not for Philo, and what is always true from now on but not so hindered is necessary only for Diodorus. Mates (1953, ch. 3) had already given the three definitions side by side and argued that the Diodorean modalities are definable from tense alone; Bobzien's contribution is to show that the Chrysippean ones need a second primitive, hindrance, and cannot be so defined.",
+          "cites": [
+            "a7e9615b-4edf-4fa9-bbc2-8632badbac43",
+            "91d105b0-0b90-4ace-8d7f-9d6b0b277860"
+          ]
+        },
+        {
+          "text": "The other three modalities follow the same pattern. Hicks's Diogenes: \"Impossible is one which does not admit of being true, as e.g. “The earth flies.”\" The necessary is what \"besides being true does not admit of being false or, while it may admit of being false, is prevented from being false by circumstances external to itself, as “Virtue is beneficial.”\" The non-necessary \"while true, yet is capable of being false if there are no external conditions to prevent, e.g. “Dion is walking.”\" Note the asymmetry in the transmitted text: the necessary has a disjunctive definition with the hindrance clause in its second disjunct, while the impossible has no hindrance clause at all. Frede (1974) and Bobzien (1993, p. 76 and n. 28) restore one, making the impossible a disjunction (not capable of being true, or capable but externally hindered), so that the four definitions are symmetrical; the restoration is an editorial supplement, not a reading of the manuscripts. Bobzien (CHHP pp. 118 to 119) draws the inference that the four are built from two independent parameters, internal admissibility and external hindrance; whether the four are then mutually exclusive and jointly exhaustive is a question the student should settle by case analysis over the two parameters, since no text does it.",
+          "cites": [
+            "0b12119b-5019-4600-98b9-20bc2cc1139a",
+            "c49a6722-fa10-4584-9eec-caf3e3a47960",
+            "b2bacf6d-faae-4b7c-98ef-af56de4f4dad"
+          ]
+        },
+        {
+          "text": "What this formalisation cannot capture. Chrysippus's modalities are indexed to the time of evaluation: an assertible can be possible now and impossible later (when the hindrance arrives), which the formalisation handles by relativising Hind to a time; whether the Philonian clause itself is time-relative for Chrysippus is not decidable from the texts. Bobzien (1993, p. 68 n. 11) says the sources do not show whether Philo's modalities were time-relative, but that time-relatedness must be assumed once they form part of Chrysippus's definitions; she formalises the Philonian clause over all times and restricts only the hindrance clause to the present and future. Her central claim (pp. 80 to 81, 84) is that Chrysippus's change to Diodorus was minimal: 'not hindered from being true at some time from now on' in place of 'true at some time from now on', with Philo's clause added to rule out propositions like 'this circle is square', which no external thing hinders either way (pp. 82 to 83). Two consequences she draws are worth testing: Chrysippean contingency does not require a single time at which neither truth nor falsehood is hindered (p. 80 n. 37); and contingency is a necessary, not a sufficient, condition for something's being up to us (pp. 81 to 82). She also marks the limits of her own reconstruction: the sources give no account of what makes a circumstance external.",
+          "cites": [
+            "c49a6722-fa10-4584-9eec-caf3e3a47960",
+            "2fef614f-46fb-4c08-be15-9064eadd23ed"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "The texts",
+      "paragraphs": [
+        {
+          "text": "Epictetus, Diss. 2.19.1 to 5 (Long 1877, public domain, held in the corpus; Oldfather's Loeb is in copyright). Long's version of the three propositions: \"that everything past must of necessity be true; that an impossibility does not follow a possibility; and that a thing is possible which neither is nor will be true.\" Diodorus, Long continues, \"employed the probative force of the first two for the demonstration of this proposition: That nothing is possible which is not true and never will be.\" Others keep the second and third and deny the first, \"as the followers of Cleanthes seem to think, and Antipater copiously defended them\"; others keep the first and third \"but then they will maintain that an impossibility can follow a possibility\". Epictetus then says he can recite who held what and has no idea which is true: \"Diodorus maintained one opinion, the followers of Panthoides, I think, and Cleanthes maintained another opinion, and those of Chrysippus a third.\" What the passage establishes: the three propositions, the fact of their joint inconsistency as the ancients saw it, and the three ways of escaping. What it cannot: the argument by which the three were shown inconsistent (Epictetus gives none); what 'follows' means in the second proposition; whether 'past truth' means a truth about the past or a truth that obtained in the past.",
+          "cites": [
+            "e13b19db-e922-4d7e-a664-eb59f009979d"
+          ]
+        },
+        {
+          "text": "A translator's word to watch. Long's \"everything past must of necessity be true\" turns the first proposition round. The Greek (πᾶν παρεληλυθὸς ἀληθὲς ἀναγκαῖον εἶναι) is most naturally read as 'every past truth is necessary', a claim about the modal status of true past-tensed assertibles; Long's English makes it a claim that whatever is past is true, which is not a modal thesis at all. Cicero's report of Chrysippus's position supports the modal reading: \"in past propositions all statements which are true are necessary, according to Chrysippus, who disagrees with his master\" Cleanthes (Fat. 14). Epictetus's own coda shows how the argument was used: \"And what further have I about the ruling argument? Nothing\", except the ability to impress a dinner party by listing those who wrote on it, beginning with Chrysippus \"in his first book about Possibilities\".",
+          "cites": [
+            "e13b19db-e922-4d7e-a664-eb59f009979d",
+            "dfd1d864-021a-4b4a-b9b6-71223d8d16fb",
+            "b3ab2320-281c-437b-ad2d-d36b38cb2129"
+          ]
+        },
+        {
+          "text": "DL 7.75 (Hicks 1925; the Greek below). The four modal definitions, followed at 7.76 by the 'reasonable' assertible (\"I shall be alive to-morrow\"). What it establishes: a Stoic, probably Chrysippean, account with the two-parameter structure. What it cannot: the attribution, since no name is given; the force of 'external' (τῶν ἐκτός), which could mean circumstances external to the assertible or to the thing the assertible is about.",
+          "cites": [
+            "0b12119b-5019-4600-98b9-20bc2cc1139a"
+          ]
+        },
+        {
+          "text": "Boethius, in De Interpretatione, 2nd edition, 234 to 235 (Meiser 1880; Latin; not in the corpus). Boethius reports Philo's possible (what by the nature of the assertion itself is capable of truth), Diodorus's (what either is or will be), and the Stoics' (what, the external circumstances permitting, can be true) in a single passage, for the sake of contrast with Aristotle. What it establishes: that by the 6th century the three definitions were a standard triad and that the Stoic one was known to carry the circumstances clause. What it cannot: the Greek wording; Boethius is Latin and late, working from Porphyry or a similar intermediary. Mates (1953, ch. 3) collects the Boethius passage with the others and notes that it is the only source to set all three side by side.",
+          "cites": [
+            "37ac733f-948a-4d2e-8996-19799e3d2f0b"
+          ]
+        },
+        {
+          "text": "Plutarch, De Stoicorum repugnantiis 1055d to f (section 45 in Goodwin's numbering, public domain and held in the corpus; Cherniss's Loeb is in copyright). Plutarch argues that Chrysippus's definition of the possible contradicts his doctrine of fate: \"Now, as for his doctrine of possibles, how can it but be repugnant to his doctrine of Fate?\" If many things are possible that never happen, then \"there will be many things possible which will never be according to invincible, inviolable, and all-conquering Fate\", and either fate loses its power or \"that which is susceptible of being will often fall out to be impossible\". The closing example: \"For how is it possible that he should be susceptible of dying on the land, who is destined to die at sea?\" What it establishes: that Chrysippus's definition contained the non-hindrance clause and that his successors saw a tension with fate. What it cannot: Chrysippus's reply, which Plutarch does not give; Plutarch is a hostile Platonist collecting contradictions.",
+          "cites": [
+            "09a3ccf2-bdcb-49d9-9571-d4fb59b34c87"
+          ]
+        },
+        {
+          "text": "Cicero, Fat. 12 to 15 (Yonge 1853, in the corpus): Diodorus's definition and its consequence that the Chaldean theorem is necessary if true; Chrysippus's resistance by the negated conjunction (session 3). Alexander, in An. Pr. 177.25 to 178.4 (not in the corpus): 'if Dion is dead, this one is dead' as Chrysippus's counterexample to the second proposition (session 2). Bobzien's 1993 paper (in K. Döring and Th. Ebert, eds., Dialektiker und Stoiker, Stuttgart, pp. 63 to 84) gives the four modalities and the requirements of a normal modal logic (pp. 63 to 64); Philo's definitions with an uninterpreted consistency operator (pp. 67 to 69); Diodorus's, with the 'Proto-Diodorean' collapse and the argument that Diodorus is no less deterministic about individual events (pp. 69 to 75); Chrysippus's definitions (pp. 76 to 80) and the comparison in Scheme 2 (p. 83). It does not give a reconstruction of the Master Argument, which it mentions once as the argument Chrysippus had to refute (p. 75). Her 1986 monograph Die stoische Modallogik is not held.",
+          "cites": [
+            "7f047d3a-ebec-40a8-b0f4-93c6ee32aaf4",
+            "4d365fca-d9bf-49e4-baed-54915e934d13",
+            "f24a0af6-e46c-4b46-97b3-19fc9e53c094"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "The Greek",
+      "paragraphs": [
+        {
+          "text": "Diogenes Laertius 7.75 (Hicks, Loeb 1925), the definition of the possible: δυνατὸν μὲν τὸ ἐπιδεκτικὸν τοῦ ἀληθὲς εἶναι, τῶν ἐκτὸς μὴ ἐναντιουμένων πρὸς τὸ ἀληθὲς εἶναι, οἷον 'ζῇ Διοκλῆς'· ἀδύνατον δὲ ὃ μή ἐστιν ἐπιδεκτικὸν τοῦ ἀληθὲς εἶναι, οἷον 'ἡ γῆ ἵπταται'.",
+          "cites": [
+            "0b12119b-5019-4600-98b9-20bc2cc1139a"
+          ]
+        },
+        {
+          "text": "Transliteration: dynaton men to epidektikon tou alēthes einai, tōn ektos mē enantioumenōn pros to alēthes einai, hoion 'zēi Dioklēs'; adynaton de ho mē estin epidektikon tou alēthes einai, hoion 'hē gē hiptatai'. Hicks, as the corpus holds him: \"A proposition is possible which admits of being true, there being nothing in external circumstances to prevent it being true, e.g. “Diocles is alive.” Impossible is one which does not admit of being true, as e.g. “The earth flies.”\" (Earlier versions of this course began the English 'Possible is that which admits'; that is a paraphrase, not Hicks.)",
+          "cites": [
+            "0b12119b-5019-4600-98b9-20bc2cc1139a"
+          ]
+        },
+        {
+          "text": "Gloss. δυνατόν (dynaton): the possible. ἐπιδεκτικόν (epidektikon): 'admitting of', 'receptive of', with the genitive τοῦ ἀληθὲς εἶναι, 'of being true'; this is the Philonian clause, an internal capacity of the assertible. τῶν ἐκτός (tōn ektos): 'the things outside', 'the external things'; a genitive absolute with μὴ ἐναντιουμένων, 'not opposing', 'not standing in the way'. πρὸς τὸ ἀληθὲς εἶναι (pros to alēthes einai): 'with respect to its being true', the object of the opposing. (Bobzien 1993, n. 28, prints πρός; check any other reading against the edition before citing it.) ἵπταται (hiptatai): 'flies'.",
+          "cites": [
+            "0b12119b-5019-4600-98b9-20bc2cc1139a",
+            "c49a6722-fa10-4584-9eec-caf3e3a47960"
+          ]
+        },
+        {
+          "text": "The construal that matters. The genitive absolute τῶν ἐκτὸς μὴ ἐναντιουμένων can be read as part of the definition (the possible is what admits of truth and is not externally prevented) or as a circumstantial qualification (the possible is what admits of truth, external things not preventing it, that is, when nothing prevents it). On the first reading the hindrance clause is a second necessary condition and the definition is Chrysippus's two-parameter one; on the second it is a gloss on when the internal capacity is exercised, and the definition is closer to Philo's with a rider. The second reading is supported by the absence of any hindrance clause in the definition of the impossible that immediately follows, as the manuscripts transmit it (Frede and Bobzien 1993, n. 28, supply one, so this argument depends on rejecting their supplement): if hindrance were a parameter of the possible, one would expect the impossible to be definable by hindrance too, and it is defined by internal incapacity alone. The first reading is supported by the definition of the necessary later in the same section, where 'admits of being false but external things oppose its being false' is explicitly a second disjunct, which shows the author treating hindrance as a definitional component. Plutarch's attack presupposes the first reading, since the contradiction with fate needs hindrance to be part of what possibility is. Bobzien (CHHP pp. 117 to 119) takes the first reading. The student should notice that the Greek of DL 7.75 permits the second, and that the asymmetry between the possible and the impossible is a fact about the text that a reconstruction must either explain or emend. A smaller point: Hicks's \"nothing in external circumstances\" adds 'circumstances'; the Greek says only 'the external things', and whether these are circumstances, causes or bodies is not said.",
+          "cites": [
+            "0b12119b-5019-4600-98b9-20bc2cc1139a",
+            "09a3ccf2-bdcb-49d9-9571-d4fb59b34c87",
+            "b2bacf6d-faae-4b7c-98ef-af56de4f4dad"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "The missing premisses: Prior's reconstruction against the ancient report",
+      "paragraphs": [
+        {
+          "text": "The Master Argument as Epictetus reports it is three propositions and a verdict. Long's sentence that \"There is in fact a common contradiction between one another in these three propositions, each two being in contradiction to the third\" states the inconsistency without the argument for it. Taken at face value the three are consistent: let the past be necessary, let the possible never entail the impossible, and let some things that never happen be possible; nothing contradicts. The ancients nonetheless treated them as jointly untenable, so an argument has been lost. Prior ('Diodoran Modalities', Philosophical Quarterly 5, 1955, and Past, Present and Future, 1967, ch. 2) reconstructed it in tense logic with two added premisses: that whatever is the case has always been going to be the case (if p, then it has always been the case that it would be p), and that if something is possible, then what follows from it is possible; the first is a principle about the fixity of the future's past, the second is the second proposition itself read as a rule. With those, Prior derived Diodorus's conclusion: if p is never the case, then it was always the case that p would never be, which by the first proposition is necessary, so 'not p' was always necessary and p was never possible. Prior's reconstruction has been the reference point since.",
+          "cites": [
+            "e13b19db-e922-4d7e-a664-eb59f009979d",
+            "37ac733f-948a-4d2e-8996-19799e3d2f0b"
+          ]
+        },
+        {
+          "text": "The objections to Prior come from the texts. First, the added premiss that the future was always going to be as it will be is a strong principle of determinism, and Epictetus gives no sign of it; a reconstruction that needs it makes the Master Argument question-begging against Cleanthes and Chrysippus, who would have denied the added premiss rather than one of the three. Second, 'every past truth is necessary' must be read as applying to past-tensed assertibles about what was the case, not to any truth that obtained in the past; if the latter, the first proposition says that whatever was once true is necessary, which is absurd on its face and no Stoic would have kept it, yet Chrysippus kept it, on Cicero's evidence as well as Epictetus's. Bobzien (CHHP, in the pages this course holds at 117 to 121 and in the missing 86 to 92, by report) and before her Frede (Die stoische Logik, 1974, in the treatment of the modalities) read the first proposition as about the past strictly, and look for a reconstruction in which Chrysippus's denial of the second proposition is a real logical option rather than a desperate one. The Dion conditional is that option: a true conditional with a possible antecedent and an impossible consequent exists if the consequent can be destroyed, so 'the impossible does not follow from the possible' is false, and the Master Argument is blocked at the second proposition without any premiss about the future.",
+          "cites": [
+            "dfd1d864-021a-4b4a-b9b6-71223d8d16fb",
+            "1157df3b-4255-45f7-b8f4-ed15912af861",
+            "b2bacf6d-faae-4b7c-98ef-af56de4f4dad"
+          ]
+        },
+        {
+          "text": "Stated fairly, Prior's side has a reply. The Dion example works only if 'follows' (ἀκολουθεῖν) in the second proposition means what the Stoic conditional expresses, so that a true conditional is a case of following; if 'follows' means logical consequence between assertibles that exist at the time, the destroyed consequent is not a counterexample but a change of subject, and Chrysippus has denied the second proposition only by equivocating. Alexander (in An. Pr. 177 to 178) makes exactly this objection on Aristotle's behalf. Whether Chrysippus equivocated depends on whether the Stoic notion of a conditional's truth (session 3) is the same relation as 'following' in the Master Argument, and the texts do not say. Long's English, \"an impossibility does not follow a possibility\", keeps the ambiguity of the Greek verb, which can mean logical following or following in time. The course holds no text in which Chrysippus answers Alexander's point.",
+          "cites": [
+            "e13b19db-e922-4d7e-a664-eb59f009979d",
+            "1157df3b-4255-45f7-b8f4-ed15912af861"
+          ]
+        },
+        {
+          "text": "What cannot be checked here. Bobzien's own reconstruction of the Master Argument, including which premisses she supplies and how she reads 'past truth', is in the CHHP pages missing from the OCR. Her 1993 paper does not supply one: it mentions the Master Argument once (p. 75), and it uses the Dion passage (Alexander in An. Pr. 177 to 178) for a different purpose, as evidence that Chrysippus's possibility reaches beyond the present (pp. 78 to 79), not as his reply to the second proposition. A student who cites 'Bobzien's reconstruction of the Master Argument' in this course must cite CHHP pp. 117 to 121 for what is there and mark the rest as unverified. The research track for session 13 includes obtaining the paper.",
+          "cites": [
+            "2fef614f-46fb-4c08-be15-9064eadd23ed",
+            "b2bacf6d-faae-4b7c-98ef-af56de4f4dad"
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "7f047d3a-ebec-40a8-b0f4-93c6ee32aaf4",
+      "author": "Cicero",
+      "work": "De Fato",
+      "locator": null,
+      "translator": "C.D. Yonge",
+      "text_type": "primary"
+    },
+    {
+      "id": "0b12119b-5019-4600-98b9-20bc2cc1139a",
+      "author": "Diogenes Laërtius",
+      "work": "Lives of Eminent Philosophers, Book VII",
+      "locator": "7.74–7.77",
+      "translator": "R.D. Hicks",
+      "text_type": "primary"
+    },
+    {
+      "id": "f24a0af6-e46c-4b46-97b3-19fc9e53c094",
+      "author": "Susanne Bobzien",
+      "work": "Chrysippus' Modal Logic and its Relation to Philo and Diodorus",
+      "locator": null,
+      "translator": null,
+      "text_type": "paper_summary"
+    },
+    {
+      "id": "e13b19db-e922-4d7e-a664-eb59f009979d",
+      "author": "Epictetus",
+      "work": "Discourses",
+      "locator": "2.18–2.19",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "1157df3b-4255-45f7-b8f4-ed15912af861",
+      "author": "Susanne Bobzien",
+      "work": "Logic (Cambridge History of Hellenistic Philosophy), part 1: assertibles and arguments",
+      "locator": null,
+      "translator": null,
+      "text_type": "paper_summary"
+    },
+    {
+      "id": "4d365fca-d9bf-49e4-baed-54915e934d13",
+      "author": "Susanne Bobzien",
+      "work": "Chrysippus' Modal Logic and its Relation to Philo and Diodorus",
+      "locator": null,
+      "translator": null,
+      "text_type": "paper_summary"
+    },
+    {
+      "id": "91d105b0-0b90-4ace-8d7f-9d6b0b277860",
+      "author": "Benson Mates",
+      "work": "Stoic Logic",
+      "locator": null,
+      "translator": null,
+      "text_type": "paper_summary"
+    },
+    {
+      "id": "b2bacf6d-faae-4b7c-98ef-af56de4f4dad",
+      "author": "Susanne Bobzien",
+      "work": "Logic (Cambridge History of Hellenistic Philosophy), part 1: assertibles and arguments",
+      "locator": null,
+      "translator": null,
+      "text_type": "paper_summary"
+    },
+    {
+      "id": "c49a6722-fa10-4584-9eec-caf3e3a47960",
+      "author": "Susanne Bobzien",
+      "work": "Chrysippus' Modal Logic and its Relation to Philo and Diodorus",
+      "locator": null,
+      "translator": null,
+      "text_type": "paper_summary"
+    },
+    {
+      "id": "34ad348a-a284-4ff8-8b52-2118f5b4ddbe",
+      "author": "Susanne Bobzien",
+      "work": "Chrysippus' Modal Logic and its Relation to Philo and Diodorus",
+      "locator": null,
+      "translator": null,
+      "text_type": "paper_summary"
+    },
+    {
+      "id": "09a3ccf2-bdcb-49d9-9571-d4fb59b34c87",
+      "author": "Plutarch",
+      "work": "On Stoic Self-Contradictions",
+      "locator": "43–46",
+      "translator": "W.W. Goodwin",
+      "text_type": "primary"
+    },
+    {
+      "id": "a7e9615b-4edf-4fa9-bbc2-8632badbac43",
+      "author": "Susanne Bobzien",
+      "work": "Chrysippus' Modal Logic and its Relation to Philo and Diodorus",
+      "locator": null,
+      "translator": null,
+      "text_type": "paper_summary"
+    },
+    {
+      "id": "2fef614f-46fb-4c08-be15-9064eadd23ed",
+      "author": "Susanne Bobzien",
+      "work": "Chrysippus' Modal Logic and its Relation to Philo and Diodorus",
+      "locator": null,
+      "translator": null,
+      "text_type": "paper_summary"
+    },
+    {
+      "id": "dfd1d864-021a-4b4a-b9b6-71223d8d16fb",
+      "author": "Cicero",
+      "work": "De Fato",
+      "locator": null,
+      "translator": "C.D. Yonge",
+      "text_type": "primary"
+    },
+    {
+      "id": "b3ab2320-281c-437b-ad2d-d36b38cb2129",
+      "author": "Epictetus",
+      "work": "Discourses",
+      "locator": "2.19",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "37ac733f-948a-4d2e-8996-19799e3d2f0b",
+      "author": "Benson Mates",
+      "work": "Stoic Logic",
+      "locator": null,
+      "translator": null,
+      "text_type": "paper_summary"
+    }
+  ],
+  "passages": {
+    "7f047d3a-ebec-40a8-b0f4-93c6ee32aaf4": "What proposition is there which, by the employment of such means, cannot be changed from a conditional affirmative into a negative conjunctive ? ... There are many ways of enunciating a proposition, but thei-e is no more distorted one than that which Chrysippus wishes the Chal deans to put up with in order to please. ... CHAPTER 9. But let us return to the question concerning possibility, so warmly contested by Diodorus, in which the question is examined, What is the signification of the term possible ? Diodorus asserts that nothing is possible, except what either is true or is going to be so. This statement comes to this, that nothing happens which is not unavoidable ; and that every thing which is possible either exists now, or will exist ; and that things future, being certain, can no more be changed from true to false than things past ;",
+    "0b12119b-5019-4600-98b9-20bc2cc1139a": "A probable judgement is one which induces to assent, e.g. “Whoever gave birth to anything, is that thing’s mother.” This, however, is not necessarily true; for the hen is not mother of an egg. Again, some things are possible, others impossible; and some things are necessary, others are not necessary. A proposition is possible which admits of being true, there being nothing in external circumstances to prevent it being true, e.g. “Diocles is alive.” Impossible is one which does not admit of being true, as e.g. “The earth flies.” That is necessary which besides being true does not admit of being false or, while it may admit of being false, is prevented from being false by circumstances external to itself, as “Virtue is beneficial.” Not necessary is that which, while true, yet is capable of being false if there are no external conditions to prevent, e.g. “Dion is walking.” SECTION 76. . A reasonable proposition is one which has to start with more chances of being true than not, e.g. “I shall be alive to-morrow.” ... An argument, according to the followers of Crinis, consists of a major premiss, a minor premiss, and a conclusion, such as for example this: “If it is day, it is light; but it is day, therefore it is light.” ... A mood is a sort of outline of an argument, like the following: “If the first, then the second; but the first is, therefore the second is.”",
+    "f24a0af6-e46c-4b46-97b3-19fc9e53c094": "",
+    "e13b19db-e922-4d7e-a664-eb59f009979d": "There is in fact a common contradiction between one another in these three propositions, each two being in contradiction to the third. The propositions are: that everything past must of necessity be true; that an impossibility does not follow a possibility; and that a thing is possible which neither is nor will be true. ... employed the probative force of the first two for the demonstration of this proposition: That nothing is possible which is not true and never will be. Now another will hold these two: That something is possible which is neither true nor ever will be, and, That an impossibility does not follow a possibility. But he will not allow that everything which is past is necessarily true, as the followers of Cleanthes seem to think, and Antipater copiously defended them. But others maintain the other two propositions: That a thing is possible which is neither true nor will be true, and, That everything which is past is necessarily true; but then they will maintain that an impossibility can follow a possibility. ... I will answer him that I do not know, but I have received this story: that Diodorus maintained one opinion, the followers of Panthoides, I think, and Cleanthes maintained another opinion, and those of Chrysippus a third.",
+    "1157df3b-4255-45f7-b8f4-ed15912af861": "",
+    "4d365fca-d9bf-49e4-baed-54915e934d13": "",
+    "91d105b0-0b90-4ace-8d7f-9d6b0b277860": "",
+    "b2bacf6d-faae-4b7c-98ef-af56de4f4dad": "",
+    "c49a6722-fa10-4584-9eec-caf3e3a47960": "",
+    "34ad348a-a284-4ff8-8b52-2118f5b4ddbe": "",
+    "09a3ccf2-bdcb-49d9-9571-d4fb59b34c87": "SECTION 45. Now, as for his doctrine of possibles, how can it but be repugnant to his doctrine of Fate ? For if that is not possible which either is true or shall be true, as Diodorus has it, but every thing which is capable of being, though it never shall be, is possible, there will be many things possible which will never be according to invincible, inviolable, and all-conquering Fate . And thus either Fate will lose its power; or if that, as Chrysippus thinks, has existence, that which is susceptible of being will often fall out to be impossible. ... For how is it possible that he should be susceptible of dying on the land, who is destined to die at sea?",
+    "a7e9615b-4edf-4fa9-bbc2-8632badbac43": "",
+    "2fef614f-46fb-4c08-be15-9064eadd23ed": "",
+    "dfd1d864-021a-4b4a-b9b6-71223d8d16fb": "But if that conditional proposition is true, If you are born at the rising of the dog-star, you can never be drowned in the sea ; and if the first clause of this proposition is necessary (for in past propositions all statements which are true are necessary, according to Chrysippus, who disagrees with his master 270 ON PATE. Cleanthes, because they are immutable, and because what is past cannot be changed from true to false) — if the first member of the conditional proposition be necessary, the consequent is also necessary : although Chrysippus denies the universal applicability of this principle. ... CHAPTER 8. On this topic Chrysippus exerts all his ingenuity. He pretends that the Chaldeans are deceived as much as other diviners ; and that they cannot avail themselves of conditional propositions like the foregoing ... He would rather have them announce the prognostic in this fashion, — \" It is not the case that if any one is born under the dog-star he will be drowned in the sea.\" What an excel lent joke ! Rather than agree with the rational Diodorus, he sets about instructing the Chaldeans how they should frame their responses. I ask, then, if the Chaldeans should allow themselves to change affirmative indefinites into negative indefinite conjunctives, why may not the professors of medicine and mathematics, and other sciences, do the same ?",
+    "b3ab2320-281c-437b-ad2d-d36b38cb2129": "And what further have I about the ruling argument? Nothing. But, if I am a vain man, especially at a banquet, I surprise the guests by enumerating those who have written on these matters. Both Chrysippus has written wonderfully in his first book about Possibilities, and Cleanthes has written specially on the subject, and Archedemus. Antipater also has written not only in his work about Possibilities, but also separately in his work on the ruling argument.",
+    "37ac733f-948a-4d2e-8996-19799e3d2f0b": ""
+  }
+}

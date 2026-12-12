@@ -1,0 +1,352 @@
+{
+  "course": "phil-801",
+  "session_id": 6,
+  "title": "The indemonstrables",
+  "generated_at": "2026-12-12T16:25:29.467Z",
+  "model": "claude",
+  "models_used": [
+    "claude"
+  ],
+  "effort": null,
+  "method": "Written in a Claude thread from rag_corpus searches, no API run. Every quotation was checked against the stored passage by SQL.",
+  "sql_checked_at": "2026-12-12: 18 quotations and 13 cited passages checked against rag_corpus, 0 failed",
+  "status": "accepted",
+  "problems": [],
+  "stats": {
+    "briefingWords": 342,
+    "sessionWords": 3814,
+    "parts": 5,
+    "distinctCites": 13
+  },
+  "usage": {},
+  "cost_usd": 0,
+  "briefing": [
+    {
+      "text": "Chrysippus fixed five argument types that need no proof. Diogenes puts it in one sentence: \"As to the number of these, authorities differ; Chrysippus makes them five\" (DL 7.79, Hicks). Everything else that is a syllogism must be reduced to them. The five are easy to list and hard to understand as a choice. Why these five, when the connectives available were the conditional, the conjunction and the exclusive disjunction, and when a sixth and seventh were later added in the sources of Cicero and Martianus? Why is the second indemonstrable not derived from the first by the first thema, which plainly yields it? Why does the fifth with several disjuncts, which Sextus illustrates with Chrysippus's dog (PH 1.69), not reduce to the two-disjunct form?",
+      "cites": [
+        "dbaf3427-c4d5-4f04-bd95-b5c332606b3a",
+        "8daecd03-7b9c-40e1-8a34-5c90020ad21a"
+      ]
+    },
+    {
+      "text": "And what exactly is an indemonstrable: an argument, a type of argument, a mode, or a rule? The sources use four terms (argument, mode, argument-mode, type), and modern reconstructions have read the indemonstrables as axioms, as inference schemata, and as argument types with their modes as schemata. Bobzien keeps four things apart that discussions run together: the indemonstrable arguments, their modes, their types, and their accounts, the general descriptions that do the work in analysis. The session works through Diogenes 7.79 to 81 and Sextus M 8.223 to 227 line by line, counts the subtypes, and asks what would have to be true of the connectives for exactly these five to be the ones that need no proof.",
+      "cites": [
+        "08112f65-b8f1-4393-9adc-0a235ee312f8",
+        "a4ae644b-a31b-4d6b-aa90-31b0695def28"
+      ]
+    },
+    {
+      "text": "The answer, as far as the evidence goes, is that each indemonstrable is the way one connective, in a premiss, can be used to move to a conclusion with a second premiss, and that the moves the system lacks (and-elimination, or-introduction, if-introduction) are the ones that would need a single premiss or would introduce a connective into the conclusion. Read Hicks's Diogenes 7.76 to 81 slowly before the session, with an eye on three places where his English and the Greek part company: the third indemonstrable, the example for the second, and the phrase he renders \"the whole argument\".",
+      "cites": [
+        "dbaf3427-c4d5-4f04-bd95-b5c332606b3a",
+        "85c9ae1b-d29f-4923-98b6-b90d25e9ebd0"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "title": "Accounts, modes, types",
+      "paragraphs": [
+        {
+          "text": "An indemonstrable (anapodeiktos) is, on Diogenes's account at 7.79, one of the \"statements which are indemonstrable because they do not need demonstration; they are employed in the construction of every argument\" (Hicks). Hicks's \"statements\" is loose: the Greek speaks of arguments, and the next sentence makes it plain that what is meant are arguments assumed in every piece of reasoning: \"These are assumed alike in reasoning specifically conclusive and in syllogisms both categorical and hypothetical.\" The vocabulary that surrounds the indemonstrable is precise and must be kept apart. An argument (logos) is a system of premisses and a conclusion with definite content ('if it is day, it is light; but it is day; therefore it is light').",
+          "cites": [
+            "dbaf3427-c4d5-4f04-bd95-b5c332606b3a",
+            "a4ae644b-a31b-4d6b-aa90-31b0695def28"
+          ]
+        },
+        {
+          "text": "A mode (tropos) is the schema of an argument written with ordinals in place of the assertibles. Hicks calls it a mood: \"A mood is a sort of outline of an argument, like the following: “If the first, then the second; but the first is, therefore the second is.”\" (DL 7.76). An argument-mode (logotropos) is a hybrid in which the first occurrence of each assertible is written out and later occurrences are replaced by ordinals. Hicks's word is \"symbolical argument\", and his example is exact: \"Symbolical argument is a combination of full argument and mood; e.g. “If Plato is alive, he breathes; but the first is true, therefore the second is true.”\" (7.77). Diogenes gives the reason too: it saves repeating a long co-assumption in long complex arguments. What Bobzien calls a type is the class of arguments sharing a mode. The five indemonstrables are types; Diogenes describes each by the kinds of premiss it is 'constructed from' (suntassetai ek), which is a description of a form. Bobzien's accounts (A1) to (A5) are these descriptions, and in her reconstruction it is the accounts, not the modes, that do the work when an argument is analysed.",
+          "cites": [
+            "f9d254ff-01b0-4b37-b98d-9d71132839a9",
+            "0b12119b-5019-4600-98b9-20bc2cc1139a",
+            "08112f65-b8f1-4393-9adc-0a235ee312f8",
+            "328eb47b-5998-4f85-a594-a783ddd4f1b4"
+          ]
+        },
+        {
+          "text": "The parts of an indemonstrable have names that the reconstructions rely on. One premiss is a non-simple assertible formed by a connective (a conditional, a negated conjunction, a disjunction); Bobzien calls it the leading or mode-forming premiss, following a later usage in which it is tropikon. Hicks calls it the \"major premiss\", a borrowing from Aristotelian terminology that the Stoic texts do not use. The other premiss, the co-assumption (proslēpsis), is a component of the leading premiss or the contradictory of one; Hicks's \"minor premiss\". The conclusion (epiphora) is the remaining component or its contradictory. Every indemonstrable has exactly two premisses. This is why the themata, which build longer syllogisms from these, always split off two-premiss pieces (session 8). Mates notes that lēmma itself was ambiguous in Stoic usage, meaning any premiss or, more narrowly, the leading premiss of a two-premiss argument.",
+          "cites": [
+            "dbaf3427-c4d5-4f04-bd95-b5c332606b3a",
+            "a4ae644b-a31b-4d6b-aa90-31b0695def28",
+            "8daecd03-7b9c-40e1-8a34-5c90020ad21a"
+          ]
+        },
+        {
+          "text": "The five, in Bobzien's labels and with the modes (DL 7.80 to 81; Sextus M 8.223 to 227). A1: if the first, the second; but the first; therefore the second. A2: if the first, the second; but not the second; therefore not the first. A3: not both the first and the second; but the first; therefore not the second. A4: either the first or the second; but the first; therefore not the second. A5: either the first or the second; but not the first; therefore the second. The disjunction is exclusive (Gellius 16.8.13 to 14; session 3), and Mates documents that the Stoic disjunction announces that exactly one disjunct is true; A4 is invalid under inclusive disjunction, which is one way to see that the Stoic disjunction is not the modern one. The conditional in A1 and A2 is whatever conditional the school took to be true in the leading premiss; the validity of A1 and A2 does not depend on which, since all three readings of session 3 validate modus ponens and modus tollens.",
+          "cites": [
+            "8daecd03-7b9c-40e1-8a34-5c90020ad21a",
+            "abad08b2-9df3-4113-aa12-c6872e3114b0",
+            "c2b4213b-ce17-40e8-91bf-3f05d77fc7d1"
+          ]
+        },
+        {
+          "text": "Subtypes. Each indemonstrable has subtypes because the components may themselves be negations and because the co-assumption may take either component. Writing p and q for assertibles that may or may not be negations: A1 has four subtypes by the sign of antecedent and consequent ('if p, q' with p, q each affirmative or negative; the co-assumption and conclusion follow). A2 likewise has four. A3 has four by signs and two by which conjunct is the co-assumption, eight. A4 and A5 similarly have eight each. That is thirty-two, the figure the syllabus gives for Bobzien 1996. Count it yourself under a stated rule; a different rule (for example counting A4 and A5 as one type with two co-assumption positions, or not counting negated components as new subtypes because the contradictory of 'not p' is p) gives a different number. What the subtypes do for the system is this: when a derivation produces, say, 'either p or q; not q; therefore p', it is an instance of A5 (fifth, second-disjunct subtype) and needs no further reduction. Keep the subtype label on every line of a derivation.",
+          "cites": [
+            "08112f65-b8f1-4393-9adc-0a235ee312f8"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "The texts",
+      "paragraphs": [
+        {
+          "text": "Diogenes Laertius 7.79 to 81 (Hicks, Loeb 1925; in the corpus). What it says: a definition of the indemonstrable (not needing demonstration); that authorities differ on the number and Chrysippus makes them five; then the five, each 'constructed from' named kinds of premiss. Only the first is given as a mode in ordinals (\"If the first, then the second; but the first is, therefore the second is.\"); the fourth uses letters (\"Either A or B; but A is, therefore B is not.\"); the second, third and fifth are illustrated with content. The ledger quotes 7.80 for S001 and the Dion example at 7.78. What it establishes: the number five for Chrysippus, the descriptions by kind of premiss, the modes. What is wrong with it: Diogenes is a compiler of the third century AD, the section is abridged from a handbook (probably Diocles of Magnesia), the descriptions of the third to fifth are compressed, and the text has been emended in places; the list of five has no example of a subtype with negated components, so the subtypes are reconstructed from the descriptions, not read off the page.",
+          "cites": [
+            "dbaf3427-c4d5-4f04-bd95-b5c332606b3a"
+          ]
+        },
+        {
+          "text": "Three details in Hicks need correcting before you rely on his English. First, the third indemonstrable \"employs a conjunction of negative propositions for major premiss and one of the conjoined propositions for minor premiss, concluding thence the contradictory of the remaining proposition\". \"A conjunction of negative propositions\" is a mistranslation: the leading premiss is a negated conjunction ('not both p and q'), not a conjunction of negations, as his own example shows: \"It is not the case that Plato is both dead and alive; but he is dead, therefore Plato is not alive.\" Second, the example for the second indemonstrable, \"If it is day, it is light; but it is night, therefore it is not day\", does not fit the description it illustrates (\"the contradictory of the consequent\"): 'it is night' is not the contradictory of 'it is light'. Either the example is loose or the text has suffered; the mode is unaffected, but a student who builds a subtype on this example builds on sand. Third, at 7.80 and 7.81 Hicks renders pas logos as \"the whole argument\"; see the Greek below.",
+          "cites": [
+            "dbaf3427-c4d5-4f04-bd95-b5c332606b3a",
+            "8daecd03-7b9c-40e1-8a34-5c90020ad21a"
+          ]
+        },
+        {
+          "text": "Sextus Empiricus, M 8.223 to 227 (Bury, Loeb 1935; not in the corpus, paraphrased). What it says: a fuller list of the five with examples, and the remark that the first and second are built on a conditional, the third on a negated conjunction, the fourth and fifth on a disjunction. What it establishes: the connective-by-connective organisation of the five and the examples; also, at 8.223, that Chrysippus held them to be five. What is wrong with it: Sextus's purpose in the book is to dismantle demonstration, and the chapter leads into the argument that indemonstrables are useless (8.228 onward); the examples are the stock day-and-light ones and do not vary the subtypes. Bobzien draws her accounts and subtypes from Diogenes 7.76 to 81 together with M 8.223 to 238 and PH 2.156 to 157.",
+          "cites": [
+            "08112f65-b8f1-4393-9adc-0a235ee312f8"
+          ]
+        },
+        {
+          "text": "Sextus, PH 1.69 (not in the corpus, paraphrased). What it says: Chrysippus's dog, tracking at a fork of three roads, sniffs two, does not sniff the third, and runs down it; Chrysippus said it reasons through the fifth indemonstrable with several disjuncts: either the animal went this way or that way or the other; not this way; not that way; therefore the other. What it establishes: that a form with a multi-disjunct leading premiss and more than one co-assumption was treated by Chrysippus himself (on Sextus's report) as a case of the fifth indemonstrable, not as a derived syllogism. What is wrong with it: the context is a Pyrrhonist argument about animal reason, the attribution is to Chrysippus through Sextus, and the form is described, not written out in a mode. The syllabus follows the fact sheet: this form does not reduce to the two-disjunct fifth (see below).",
+          "cites": [
+            "08112f65-b8f1-4393-9adc-0a235ee312f8"
+          ]
+        },
+        {
+          "text": "Cicero, Topica 53 to 57 (not in the corpus, paraphrased). What it says: seven modes of argument, the first five matching A1 to A5 in content though not in order, and a sixth and seventh built on the negated conjunction with the co-assumption denying a conjunct. What it establishes: that by the first century BC a seven-mode list was current in the Latin rhetorical tradition; Martianus Capella 4.414 to 421 has the same seven. What is wrong with it: Cicero is writing for a jurist, in a hurry, and his sixth and seventh are not valid for the Stoic negated conjunction ('not both p and q; not p; therefore q' fails when both are false), unless the leading premiss is read as something stronger. Frede (1974) treats the sixth and seventh as later additions or as a distinct tradition, and Bobzien 1996 does not discuss them (it cites Cic. Top. 54 to 57 only for the late use of 'mode', section 1); do not use Cicero as a witness to Chrysippus's five. Galen, Institutio Logica (chapters 3 and 6 on the indemonstrables and the Stoic connectives) is also not in the corpus (syllabus, Gaps), so no ledger item rests on him; Mates reports Galen's distinction between complete and partial incompatibility, which bears on why the fourth needs a genuine disjunction. Where you use Galen, use Kalbfleisch's text and say so.",
+          "cites": [
+            "abad08b2-9df3-4113-aa12-c6872e3114b0",
+            "9b9e26c8-317b-43b4-bf43-834337b0c922"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "The Greek",
+      "paragraphs": [
+        {
+          "text": "Diogenes Laertius 7.80 (the description of the first indemonstrable; text as in Hicks's Loeb and Long's OCT; the ledger quotes Hicks's English at S001): Πρῶτος δέ ἐστιν ἀναπόδεικτος ἐν ᾧ πᾶς λόγος συντάσσεται ἐκ συνημμένου καὶ τοῦ ἡγουμένου, ἀφ᾽ οὗ ἄρχεται τὸ συνημμένον, καὶ τὸ λῆγον ἐπιφέρει.",
+          "cites": [
+            "dbaf3427-c4d5-4f04-bd95-b5c332606b3a"
+          ]
+        },
+        {
+          "text": "Transliteration: prōtos de estin anapodeiktos en hōi pas logos suntassetai ek sunēmmenou kai tou hēgoumenou, aph' hou archetai to sunēmmenon, kai to lēgon epipherei. Hicks: \"The first kind of indemonstrable statement is that in which the whole argument is constructed of a hypothetical proposition and the clause with which the hypothetical proposition begins, while the final clause is the conclusion\".",
+          "cites": [
+            "dbaf3427-c4d5-4f04-bd95-b5c332606b3a"
+          ]
+        },
+        {
+          "text": "Gloss. anapodeiktos (ἀναπόδεικτος): not demonstrated, needing no demonstration; the word is used of the argument, not of a premiss. suntassetai ek (συντάσσεται ἐκ): is constructed from; the description is of a composition. sunēmmenon (συνημμένον): the conditional, literally 'the connected'; Hicks's \"hypothetical proposition\". to hēgoumenon (τὸ ἡγούμενον): the antecedent, literally 'the leading'; aph' hou archetai to sunēmmenon, 'from which the conditional begins', glosses it, and Hicks keeps the gloss as \"the clause with which the hypothetical proposition begins\". to lēgon (τὸ λῆγον): the consequent, 'the ending'; Hicks's \"the final clause\". epipherei (ἐπιφέρει): infers, brings on as conclusion; the noun is epiphora, the conclusion.",
+          "cites": [
+            "dbaf3427-c4d5-4f04-bd95-b5c332606b3a"
+          ]
+        },
+        {
+          "text": "The construal that matters. tou hēgoumenou could in principle be the premiss that leads (the conditional), but the relative clause aph' hou archetai to sunēmmenon fixes it as the antecedent of the conditional, and Hicks construes it so. This means that in Diogenes 'leading' names a component, not a premiss. Bobzien's 'leading premiss' for the conditional (or negated conjunction, or disjunction) in an indemonstrable is therefore her term, built on the later tropikon ('mode-forming'), not Diogenes's; a source note that writes 'the hēgoumenon, that is, the leading premiss' misreads the Greek. The second point is pas logos. Without the article, pas with a noun normally means 'every', and the description is then of a type: every argument constructed thus. Hicks's \"the whole argument\" reads it as 'the argument as a whole', which the anarthrous phrase does not naturally give and which turns a description of a class into a description of one argument's parts; he does the same at 7.81, where the fifth is \"that in which the argument as a whole is constructed of a disjunctive proposition and the contradictory of one of the alternatives in the disjunction, its conclusion being the other alternative\". The 'every argument' reading supports taking the indemonstrables as types of arguments rather than as five individual arguments or five rules. Note also that the fifth's conclusion is \"the other alternative\" (to loipon, 'the remaining one'), which already implies the two-disjunct case and leaves the dog's three-way disjunction outside the description.",
+          "cites": [
+            "dbaf3427-c4d5-4f04-bd95-b5c332606b3a",
+            "08112f65-b8f1-4393-9adc-0a235ee312f8"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Why five, and why these",
+      "paragraphs": [
+        {
+          "text": "Each indemonstrable is one way of using one connective in a premiss to pass, with a second premiss, to a conclusion that is a component of the first or its contradictory. From a conditional you can affirm the antecedent (A1) or deny the consequent (A2). From a negated conjunction you can affirm one conjunct (A3). From an exclusive disjunction you can affirm one disjunct (A4) or deny one (A5). These are all the moves of this shape there are, given three connectives and the rule that an argument has at least two premisses: the possible co-assumptions are a component or its contradictory, and the other options (deny the antecedent, affirm the consequent, deny a conjunct of a negated conjunction) are invalid. Diogenes' own example of a non-syllogistic argument is the first of these: \"If Dion is a horse, he is an animal; but Dion is not a horse, therefore he is not an animal\" (7.78). A conjunction as leading premiss would need no co-assumption to yield a conjunct, and the one-premiss argument is not an argument (session 5); a negated disjunction or negated conditional as leading premiss yields nothing with a single further premiss that is a component or its contradictory. So the connectives fix the five, once the plurality-of-premisses rule and the restriction of the co-assumption to components are in place. This is a reconstruction of the rationale, not a text; the sources give the list, not the reason.",
+          "cites": [
+            "f9d254ff-01b0-4b37-b98d-9d71132839a9",
+            "8daecd03-7b9c-40e1-8a34-5c90020ad21a"
+          ]
+        },
+        {
+          "text": "Bobzien's explanation of the choice (CHHP 1999, section 6) is of the same kind but puts the weight on understanding: anyone who understands the connective in the leading premiss can see that the conclusion follows, so the indemonstrables need no proof because grasping the connective is grasping the inference. That is an epistemic criterion, and it fits Diogenes's wording (\"because they do not need demonstration\") better than any claim about independence. Diogenes adds one more datum at 7.78 that bears on the choice. His 'conclusive specifically' arguments, \"those which draw conclusions, but not by syllogism\", are illustrated by an argument whose leading premiss says of a conjunction that it is false: \"the statement “It is both day and night” is false: “now it is day; therefore it is not night.”\" That is the third indemonstrable with its leading premiss stated about an assertible rather than as one; the Stoics counted it as valid but not a syllogism, because its form is not the form of A3. Session 11 returns to it.",
+          "cites": [
+            "8daecd03-7b9c-40e1-8a34-5c90020ad21a",
+            "63334b27-9c19-4d2e-8053-ce8cf89fb4be",
+            "f9d254ff-01b0-4b37-b98d-9d71132839a9"
+          ]
+        },
+        {
+          "text": "The five are not independent under the first thema. Apply T1 (session 7) to A1, 'if p, q; p ⊢ q': from the first premiss together with the contradictory of the conclusion follows the contradictory of the other premiss: 'if p, q; not q ⊢ not p', which is A2. Apply T1 to A3, 'not both p and q; p ⊢ not q', taking the second premiss and the contradictory of the conclusion: 'p; q ⊢ not (not both p and q)', and since the contradictory of 'not both p and q' is 'both p and q', this is 'p; q ⊢ both p and q': and-introduction, which the system therefore has (Bobzien 1996, section 5). Apply T1 to A4, 'either p or q; p ⊢ not q': 'either p or q; q ⊢ not p' (A4 with the other disjunct) and 'p; q ⊢ not (either p or q)'. Apply T1 to A5: 'either p or q; not q ⊢ p' (A5, other disjunct) and 'not p; not q ⊢ not (either p or q)'. So A2 is derivable from A1 and the themata, and the question why both are indemonstrable is real. The answer in the sources is epistemic, not proof-theoretic: an indemonstrable is one whose validity is evident without proof (DL 7.79), and modus tollens was evident. Nothing in the sources says the five were chosen to be independent.",
+          "cites": [
+            "85c9ae1b-d29f-4923-98b6-b90d25e9ebd0",
+            "dbaf3427-c4d5-4f04-bd95-b5c332606b3a"
+          ]
+        },
+        {
+          "text": "What the system does not have is as telling as what it has. There is no indemonstrable, and no theorem, of the form 'p and q; therefore p' (and-elimination), 'p; therefore either p or q' (or-introduction), or any argument whose conclusion is a conditional reached from premisses that are not conditionals (if-introduction); the first two would be one-premiss arguments, and the last would need a rule the Stoics never state. Bobzien lists the presences and absences in 1996, section 5: and-introduction (via T1 on A3), if-elimination (A1, A2), or-elimination (A5) are present; and-elimination, if-introduction, or-introduction are absent. The irreducibility exercise in session 8 ('if not (p and q), r; not p; therefore r') turns exactly on the absence of and-elimination. Diogenes' remarks on consequence at 7.81 point the same way. \"Also a truth may follow from a falsehood; e.g. from “The earth flies” will follow “The earth exists”; whereas from a truth no falsehood will follow\". These are claims about following, not about syllogisms: 'the earth flies; therefore the earth exists' is a one-premiss inference with no indemonstrable behind it.",
+          "cites": [
+            "85c9ae1b-d29f-4923-98b6-b90d25e9ebd0",
+            "e624f24d-83d0-4efd-98d3-19457ace3554"
+          ]
+        },
+        {
+          "text": "The fifth with several disjuncts. Sextus's dog argument has the form 'either p or q or r; not p; not q; therefore r'. It cannot be reduced to two-disjunct indemonstrables by the themata, for two reasons that the student should write out. First, no pair of its premisses forms an indemonstrable: the leading premiss is a three-way disjunction, not a two-way one, so A4 and A5 do not apply to it, and 'not p' with 'not q' forms nothing. Contraposition by T1 yields 'either p or q or r; not p; not r ⊢ q' (the same form) or 'not p; not q; not r ⊢ not (either p or q or r)' (whose premisses form no indemonstrable either); so no analysis begins. Second, the three-way disjunction is not a nesting of two-way ones. The Stoic disjunction holds when exactly one disjunct is true (Gellius 16.8.13 to 14). 'Either p or (either q or r)', with both disjunctions exclusive, is true when all three are true (the inner disjunction is false, the outer has one true disjunct), but 'exactly one of p, q, r' is false in that case. So the multi-disjunct fifth is a type of its own; the fact sheet records that it does not reduce, and Bobzien 1996 does not discuss PH 1.69, so do not cite the paper for it. It also shows that the Stoic connectives are not binary in the modern sense: a disjunction can have any number of disjuncts, and a conjunction likewise.",
+          "cites": [
+            "abad08b2-9df3-4113-aa12-c6872e3114b0",
+            "c2b4213b-ce17-40e8-91bf-3f05d77fc7d1"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "The dispute: what kind of thing an indemonstrable is",
+      "paragraphs": [
+        {
+          "text": "Mates (1953, ch. 5) presented the five as argument schemas, written with variables, self-evidently valid and serving as the base to which all other valid arguments are reducible; on his reading the ordinals in the modes are propositional variables and an indemonstrable licenses the step from premisses to conclusion. The Kneales (1962, ch. 3) presented them similarly as schemata, with the themata as rules for deriving further schemata, and compared the whole to a natural deduction system. Frede (1974) argued that the Stoics distinguished arguments (with content) from modes (with ordinals) and that the indemonstrables are types of arguments, picked out by modes, not rules; an indemonstrable in use is always a particular argument.",
+          "cites": [
+            "abad08b2-9df3-4113-aa12-c6872e3114b0",
+            "a4ae644b-a31b-4d6b-aa90-31b0695def28"
+          ]
+        },
+        {
+          "text": "Bobzien (1996, sections 1 and 2) follows Frede on the objects and refines him on the machinery: the system is argumental (its objects are arguments, not propositions), the five indemonstrables are five types of argument, each with subtypes, the modes are their schematic representations, and the ordinals are not variables but place-holders for assertibles (they cannot be quantified over, and the Stoics do not treat the mode as something true or false). But the accounts of the five work like basic rules, and the themata are applied backwards, breaking a given argument into two-premiss arguments until only indemonstrables remain. The difference from Mates is not verbal: on his reading the themata operate on schemata and completeness is a question about a calculus; on Bobzien's they operate on arguments and the completeness claim (session 9) is about every syllogistic argument being reducible, which is a claim about the class of arguments. The Themata project's Lean encoding takes arguments as objects with concrete formulas and rules as functions on them, which is closer to Frede and Bobzien than to Mates, and its 'Mates' candidate is a reading of Mates's rules, not his account of what the rules operate on.",
+          "cites": [
+            "328eb47b-5998-4f85-a594-a783ddd4f1b4",
+            "08112f65-b8f1-4393-9adc-0a235ee312f8"
+          ]
+        },
+        {
+          "text": "The count and the sixth and seventh. Mates and the Kneales took Cicero's and Martianus's seven as a late variant and said little. Frede argued the sixth and seventh are not Chrysippean and probably not Stoic in origin, since they are invalid for the Stoic negated conjunction. Bobzien 1996 does not treat the sixth and seventh, nor the multi-disjunct fifth of PH 1.69; the fact sheet supplies the latter. Ierodiakonou (in work on the Stoic indemonstrables and their later reception) has stressed how far the lists in Cicero, Martianus, Galen and Boethius diverge from Diogenes and Sextus and how little of the divergence can be traced. The fair statement: the number five is Chrysippus's (DL 7.79, M 8.223), the seven is a later Latin and rhetorical tradition, and nobody has a text that shows the sixth and seventh being added, by whom, or why.",
+          "cites": [
+            "dbaf3427-c4d5-4f04-bd95-b5c332606b3a",
+            "abad08b2-9df3-4113-aa12-c6872e3114b0"
+          ]
+        },
+        {
+          "text": "What the dispute does to a derivation. If an indemonstrable is a type of argument, a line in a derivation is an argument, with content, and its label (A5, second-disjunct subtype) records which type it instantiates. If it is a schema, a line is a schema and the derivation is of a schema. The practical consequence for this course: write derivations with content or with the schematic letters p, q, r, but label each line by type and subtype, and do not write a line that is not an argument (a single assertible, or a conditional standing alone, is not a line). This is what makes the irreducibility arguments of session 8 go through: a step that would need a one-premiss argument, or a conditional conclusion from non-conditional premisses, has no line it could be.",
+          "cites": [
+            "328eb47b-5998-4f85-a594-a783ddd4f1b4"
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "dbaf3427-c4d5-4f04-bd95-b5c332606b3a",
+      "author": "Diogenes Laërtius",
+      "work": "Lives of Eminent Philosophers, Book VII",
+      "locator": "7.79–7.81",
+      "translator": "R.D. Hicks",
+      "text_type": "primary"
+    },
+    {
+      "id": "8daecd03-7b9c-40e1-8a34-5c90020ad21a",
+      "author": "Susanne Bobzien",
+      "work": "Logic (Cambridge History of Hellenistic Philosophy), part 2: syllogistic",
+      "locator": null,
+      "translator": null,
+      "text_type": "paper_summary"
+    },
+    {
+      "id": "08112f65-b8f1-4393-9adc-0a235ee312f8",
+      "author": "Susanne Bobzien",
+      "work": "Stoic Syllogistic",
+      "locator": null,
+      "translator": null,
+      "text_type": "paper_summary"
+    },
+    {
+      "id": "a4ae644b-a31b-4d6b-aa90-31b0695def28",
+      "author": "Benson Mates",
+      "work": "Stoic Logic",
+      "locator": null,
+      "translator": null,
+      "text_type": "paper_summary"
+    },
+    {
+      "id": "85c9ae1b-d29f-4923-98b6-b90d25e9ebd0",
+      "author": "Susanne Bobzien",
+      "work": "Stoic Syllogistic",
+      "locator": null,
+      "translator": null,
+      "text_type": "paper_summary"
+    },
+    {
+      "id": "f9d254ff-01b0-4b37-b98d-9d71132839a9",
+      "author": "Diogenes Laërtius",
+      "work": "Lives of Eminent Philosophers, Book VII",
+      "locator": "7.76–7.79",
+      "translator": "R.D. Hicks",
+      "text_type": "primary"
+    },
+    {
+      "id": "0b12119b-5019-4600-98b9-20bc2cc1139a",
+      "author": "Diogenes Laërtius",
+      "work": "Lives of Eminent Philosophers, Book VII",
+      "locator": "7.74–7.77",
+      "translator": "R.D. Hicks",
+      "text_type": "primary"
+    },
+    {
+      "id": "328eb47b-5998-4f85-a594-a783ddd4f1b4",
+      "author": "Susanne Bobzien",
+      "work": "Stoic Syllogistic",
+      "locator": null,
+      "translator": null,
+      "text_type": "paper_summary"
+    },
+    {
+      "id": "abad08b2-9df3-4113-aa12-c6872e3114b0",
+      "author": "Benson Mates",
+      "work": "Stoic Logic",
+      "locator": null,
+      "translator": null,
+      "text_type": "paper_summary"
+    },
+    {
+      "id": "c2b4213b-ce17-40e8-91bf-3f05d77fc7d1",
+      "author": "Susanne Bobzien",
+      "work": "Logic (Cambridge History of Hellenistic Philosophy), part 1: assertibles and arguments",
+      "locator": null,
+      "translator": null,
+      "text_type": "paper_summary"
+    },
+    {
+      "id": "9b9e26c8-317b-43b4-bf43-834337b0c922",
+      "author": "Benson Mates",
+      "work": "Stoic Logic",
+      "locator": null,
+      "translator": null,
+      "text_type": "paper_summary"
+    },
+    {
+      "id": "63334b27-9c19-4d2e-8053-ce8cf89fb4be",
+      "author": "Susanne Bobzien",
+      "work": "Logic (Cambridge History of Hellenistic Philosophy), part 2: syllogistic",
+      "locator": null,
+      "translator": null,
+      "text_type": "paper_summary"
+    },
+    {
+      "id": "e624f24d-83d0-4efd-98d3-19457ace3554",
+      "author": "Diogenes Laërtius",
+      "work": "Lives of Eminent Philosophers, Book VII",
+      "locator": "7.81–7.84",
+      "translator": "R.D. Hicks",
+      "text_type": "primary"
+    }
+  ],
+  "passages": {
+    "dbaf3427-c4d5-4f04-bd95-b5c332606b3a": "Further, there are statements which are indemonstrable because they do not need demonstration; they are employed in the construction of every argument. As to the number of these, authorities differ; Chrysippus makes them five. These are assumed alike in reasoning specifically conclusive and in syllogisms both categorical and hypothetical. SECTION 80. . The first kind of indemonstrable statement is that in which the whole argument is constructed of a hypothetical proposition and the clause with which the hypothetical proposition begins, while the final clause is the conclusion; as e.g. “If the first, then the second; but the first is, therefore the second is.” The second is that which employs a hypothetical proposition and the contradictory of the consequent, while the conclusion is the contradictory of the antecedent; e.g. “If it is day, it is light; but it is night, therefore it is not day.” Here the minor premiss is the contradictory of the consequent; the conclusion the contradictory of the antecedent. The third kind of indemonstrable employs a conjunction of negative propositions for major premiss and one of the conjoined propositions for minor premiss, concluding thence the contradictory of the remaining proposition; e.g. “It is not the case that Plato is both dead and alive; but he is dead, therefore Plato is not alive.” SECTION 81. . The fourth kind employs a disjunctive proposition and one of the two alternatives in the disjunction as premisses, and its conclusion is the contradictory of the other alternative; e.g. “Either A or B; but A is, therefore B is not.” The fifth kind is that in which the argument as a whole is constructed of a disjunctive proposition and the contradictory of one of the alternatives in the disjunction, its conclusion being the other alternative; e.g. “Either it is day or it is night; but it is not night, therefore it is day.” From a truth a truth follows, according to the Stoics, as e.g. “It is light” from “It is day”; and from a falsehood a falsehood, as “It is dark” from “It is night,” if this latter be untrue. Also a truth may follow from a falsehood; e.g. from “The earth flies” will follow “The earth exists”; whereas from a truth no falsehood will follow,",
+    "8daecd03-7b9c-40e1-8a34-5c90020ad21a": "",
+    "08112f65-b8f1-4393-9adc-0a235ee312f8": "",
+    "a4ae644b-a31b-4d6b-aa90-31b0695def28": "",
+    "85c9ae1b-d29f-4923-98b6-b90d25e9ebd0": "",
+    "f9d254ff-01b0-4b37-b98d-9d71132839a9": "A mood is a sort of outline of an argument, like the following: “If the first, then the second; but the first is, therefore the second is.” SECTION 77. . Symbolical argument is a combination of full argument and mood; e.g. “If Plato is alive, he breathes; but the first is true, therefore the second is true.” This mode of argument was introduced in order that when dealing with long complex arguments we should not have to repeat the minor premiss, if it be long, and then state the conclusion, but may arrive at the conclusion as concisely as possible: if A, then B. Of arguments some are conclusive, others inconclusive. Inconclusive are such that the contradictory of the conclusion is not incompatible with combination of the premisses, as in the following: “If it is day, it is light; but it is day, therefore Dion walks.” SECTION 78. . Of conclusive some are denoted by the common name of the whole class, “conclusive proper,” others are called syllogistic. The syllogistic are such as either do not admit of, or are reducible to such as do not admit of, immediate proof in respect of one or more of the premisses; e.g. “If Dion walks, then Dion is in motion; but Dion is walking, therefore Dion is in motion.” Conclusive specifically are those which draw conclusions, but not by syllogism; e.g. the statement “It is both day and night” is false: “now it is day; therefore it is not night.” Arguments not syllogistic are those which plausibly resemble syllogistic arguments, but are not cogent proof; e.g. “If Dion is a horse, he is an animal; but Dion is not a horse, therefore he is not an animal.” SECTION 79. . Further, arguments may be divided into true and false. The former draw their conclusions by means of true premisses; e.g. “If virtue does good, vice does harm; but virtue does good, therefore vice does harm.” Those are false which have error in the premisses or are inconclusive; e.g. “If it is day, it is light; but it is day, therefore Dion is alive.” Arguments may also be divided into possible and impossible, necessary and not necessary. Further, there are statements which are indemonstrable because they do not need demonstration; they are employed in the construction of every argument. As to the number of these, authorities differ; Chrysippus makes",
+    "0b12119b-5019-4600-98b9-20bc2cc1139a": "A probable judgement is one which induces to assent, e.g. “Whoever gave birth to anything, is that thing’s mother.” This, however, is not necessarily true; for the hen is not mother of an egg. Again, some things are possible, others impossible; and some things are necessary, others are not necessary. A proposition is possible which admits of being true, there being nothing in external circumstances to prevent it being true, e.g. “Diocles is alive.” Impossible is one which does not admit of being true, as e.g. “The earth flies.” That is necessary which besides being true does not admit of being false or, while it may admit of being false, is prevented from being false by circumstances external to itself, as “Virtue is beneficial.” Not necessary is that which, while true, yet is capable of being false if there are no external conditions to prevent, e.g. “Dion is walking.” SECTION 76. . A reasonable proposition is one which has to start with more chances of being true than not, e.g. “I shall be alive to-morrow.” ... An argument, according to the followers of Crinis, consists of a major premiss, a minor premiss, and a conclusion, such as for example this: “If it is day, it is light; but it is day, therefore it is light.” ... A mood is a sort of outline of an argument, like the following: “If the first, then the second; but the first is, therefore the second is.”",
+    "328eb47b-5998-4f85-a594-a783ddd4f1b4": "",
+    "abad08b2-9df3-4113-aa12-c6872e3114b0": "",
+    "c2b4213b-ce17-40e8-91bf-3f05d77fc7d1": "",
+    "9b9e26c8-317b-43b4-bf43-834337b0c922": "",
+    "63334b27-9c19-4d2e-8053-ce8cf89fb4be": "",
+    "e624f24d-83d0-4efd-98d3-19457ace3554": "Also a truth may follow from a falsehood; e.g. from “The earth flies” will follow “The earth exists”; whereas from a truth no falsehood will follow, for from the existence of the earth it does not follow that the earth flies aloft. SECTION 82. . There are also certain insoluble arguments: the Veiled Men, the Concealed, Sorites, Horned Folk, the Nobodies. The Veiled is as follows: … “It cannot be that if two is few, three is not so likewise, nor that if two or three are few, four is not so; and so on up to ten. But two is few, therefore so also is ten.” … The Nobody argument is an argument whose major premiss consists of an indefinite and a definite clause, followed by a minor premiss and conclusion; for example, “If anyone is here, he is not in Rhodes; but there is some one here, therefore there is not anyone in Rhodes.” … SECTION 83. . Such, then, is the logic of the Stoics, by which they seek to establish their point that the wise man is the true dialectician. For all things, they say, are discerned by means of logical study, including whatever falls within the province of Physics, and again whatever belongs to that of Ethics."
+  }
+}
