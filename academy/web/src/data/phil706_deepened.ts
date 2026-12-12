@@ -280,4 +280,151 @@ export const PHIL706_DEEPENED: Record<number, DeepenedSession> = {
     "model": "claude",
     "generatedAt": "2026-12-12T14:22:34.352Z"
   },
+  3: {
+    "briefing": "Sessions 1 and 2 built the case from the side of the offender. The wrongdoer is mistaken about good and evil, and the fitting answer to a mistake is to show it or to pity it. This week the camera turns around. Seneca's On Anger, addressed to his brother Novatus, is the longest ancient treatment of this passion that survives, and it asks what is going on inside the person who is angry. His opening is deliberately ugly: anger is the passion \"above all others hideous and wild,\" and some of the wisest men have \"called anger a short madness.\"\n\nYou read three stretches of text. The first chapters of Book 1 give the portrait and a working definition: anger is a desire to punish someone who seems to have wronged you. Seneca notes that \"Aristotle’s definition differs little from mine: for he declares anger to be a desire to repay suffering.\" He also makes a claim that will matter all term. Anger belongs to rational creatures alone, because \"whilst anger is the foe of reason, it nevertheless does not arise in any place where reason cannot dwell.\"\n\nThe opening of Book 2 is the technical core of the course. Seneca asks \"whether anger arises from deliberate choice or from impulse,\" and answers for the Stoics that \"anger can venture upon nothing by itself, without the approval of mind.\" He then separates three movements: an involuntary first stir, a judgment that revenge is owed, and a runaway third stage that no longer listens. Learn these three well. Every later session leans on them, including the practicum.\n\nThe third reading is a single chapter of Aulus Gellius, who watched a Stoic philosopher turn \"frightened and ghastly pale\" in a storm at sea and asked him afterward what had happened. The answer, read aloud from a book of Epictetus, is the same two-step theory applied to fear: the first shock comes unbidden, and what follows depends on assent.\n\nThe question to carry into the seminar is simple to state and hard to answer. Where exactly does anger begin? If the first jolt is not yet anger, what is the step that turns it into anger, and is that step something you do or something done to you? Seneca's answer is that anger is the mind treating an appearance of injury as true and acting on it, and you should come ready to test that answer against your own last episode of anger.",
+    "parts": [
+      {
+        "title": "A Short Madness: The Portrait and the Definition",
+        "content": [
+          "Seneca opens with a picture, not an argument. He tells Novatus that anger \"consists wholly in action and the impulse of grief,\" that it is \"careless of itself provided it hurts another,\" and that it is \"greedy for revenge even when it drags the avenger to ruin with itself.\" The image he chooses is a falling rock that \"breaks itself to pieces upon the very thing which it crushes.\" The rhetorical point is that anger harms its owner first. The philosophical point, which the rest of the treatise develops, is that this self-harm is not an accident of excess. It belongs to what anger is: a commitment to making another suffer that does not count its own cost.",
+          "The catalogue of symptoms follows. Angry people look like madmen: \"their eyes blaze and sparkle,\" \"their lips quiver, their teeth are set,\" and they \"burst into scarcely intelligible talk.\" Seneca adds a contrast that seems small but carries weight. \"Other vices can be concealed and cherished in secret; anger shows itself openly and appears in the countenance.\" Lust and fear give signs too, he admits, but \"the other passions are visible, but that this is conspicuous.\" Keep this list of bodily signs in mind. In Book 2 Seneca will argue that almost every item on it can occur without anger at all. The face is evidence, but it is not the passion.",
+          "Then the scale widens from the face to history. \"No plague has cost the human race more dear,\" Seneca writes, and he lists the ruins. Of the great cities whose foundations can barely be traced, he says, \"they were ruined by anger\"; of the empty deserts, \"they have been desolated by anger.\" The repetition is a preacher's device, and Seneca does not pretend otherwise. But the argument underneath matters for this course. If anger were a private feeling that sometimes leaked into action, its record of damage would be beside the point. Seneca treats anger as a stance toward other people that aims at action, and so its record in the world tells us what it is.",
+          "The sentence in which Seneca states his formal definition is missing from the translation you read, but it can be rebuilt from the way he defends it. An objector says that weak people are often angry with the powerful, so anger cannot be a desire to punish, since \"men do not desire to punish him when they cannot hope to do so.\" Seneca replies: \"I spoke of a desire to inflict punishment, not a power to do so: now men desire even what they cannot obtain.\" The objector also says that we are angry with people who have not yet hurt us, and Seneca answers that \"one who is going to do an injury is already doing it.\" So anger, on his account, is a desire to punish someone for a wrong, done or intended. It is aimed at a person, and it carries a verdict about that person.",
+          "Seneca then sets his definition beside Aristotle's: \"Aristotle’s definition differs little from mine: for he declares anger to be a desire to repay suffering.\" Both definitions make anger a desire with a target and a reason. That is why Seneca refuses anger to animals. Wild beasts have impulses, fury and combativeness, but \"they have not anger any more than they have luxury,\" because anger requires the thought that one has been wronged and that someone should pay. Anger is \"the foe of reason,\" and yet \"it nevertheless does not arise in any place where reason cannot dwell.\" This is the paradox on which the session turns. Anger opposes reason, and it is built out of reason's own materials.",
+          "One more passage from the first book sets the moral frame. \"Mankind is born for mutual assistance, anger for mutual ruin: the former loves society, the latter estrangement.\" Correction of others is sometimes needed, Seneca grants, \"but with discretion, not with anger; for it does not injure, but heals under the guise of injury.\" Hold this beside session 2. Epictetus said the right response to a thief is to show him his error. Seneca says the right response to a wrongdoer is the physician's, not the avenger's. Both have already pulled apart two things that ordinary life fuses: the judgment that something was done badly, and the desire to make the doer suffer for it."
+        ]
+      },
+      {
+        "title": "Two Movements: What Happens Before You Are Angry",
+        "content": [
+          "Book 2 opens with Seneca warning Novatus that the subject has grown drier, and then stating the question in exact terms: \"The question before us is whether anger arises from deliberate choice or from impulse.\" Everyone agrees, he says, that \"anger is roused by the appearance of an injury being done.\" The dispute is about what happens next. Does anger follow the appearance automatically, or does the mind have to join in before there is anger at all?",
+          "The Stoic answer is that \"anger can venture upon nothing by itself, without the approval of mind.\" Seneca's reason is structural. Anger requires the mind \"to conceive the idea of a wrong having been done, to long to avenge it, and to join the two propositions, that we ought not to have been injured and that it is our duty to avenge our injuries.\" A bare reflex cannot do that much. \"That impulse is a simple act; this is a complex one, and composed of several parts.\" He then walks through the parts in order: \"The man understands something to have happened: he becomes indignant thereat: he condemns the deed; and he avenges it.\" Each stage is a step the mind takes, and his conclusion is that \"all these things cannot be done without his mind agreeing to those matters which touched him.\"",
+          "Why does the question matter? Because of what would follow if the Stoics were wrong. \"If it springs up against our will, it never will yield to reason,\" Seneca says, since motions outside our will are \"beyond our control and unavoidable, such as shivering when cold water is poured over us.\" Hair rising at bad news, a blush at an indecent word, dizziness at the edge of a cliff: no argument stops these. If anger were like them, a treatise on curing anger would be pointless, and so would this course. \"But anger can be put to flight by wise maxims; for it is a voluntary defect of the mind.\"",
+          "Seneca does not deny that something happens before anger. He gives it a careful place. Reading about Clodius banishing Cicero, watching a shipwreck on the stage, hearing a trumpet, we feel a stir. Such stirs, he says, \"are not passions, but rudiments which may grow into passions.\" In these moments the mind \"rather suffers passions to act upon itself than forms them.\" And he turns the point back on the symptoms of Book 1. Paleness, tears and sudden flashes of the eyes are taken by careless observers as signs of passion, but such an observer \"does not understand that these are merely impulses of the body.\" The example he picks is meant to be uncomfortable: \"the bravest of men often turns pale while he is putting on his armour.\"",
+          "Then comes the decisive passage. \"Anger must not merely move, but break out of bounds, being an impulse: now, no impulse can take place without the consent of the mind.\" A man may think himself injured and want revenge, and then calm down when reason intervenes. \"I do not call that anger,\" Seneca says; \"it is an emotion of the mind which is under the control of reason.\" Anger proper is \"the subsequent mad rush, which not only receives the impression of the apparent injury, but acts upon it as true.\" The phrase \"acts upon it as true\" holds the whole doctrine in five words. The impression of injury arrives on its own. Treating it as true, and moving on that basis, is the mind's own contribution.",
+          "Seneca closes the analysis with the scheme you should know by heart. \"The first emotion is involuntary, and is, as it were, a preparation for a passion, and a threatening of one.\" The second \"is combined with a wish, though not an obstinate one,\" and he gives its content as a sentence the angry person says inwardly: \"It is my duty to avenge myself, because I have been injured.\" The third \"is already beyond our control, because it overrides reason, and wishes to avenge itself, not if it be its duty, but whether or no.\" Notice where the voluntary step sits. It is the second movement, the judgment that revenge is owed, while it is still revisable. The first cannot be helped, any more than \"we cannot help winking when fingers are suddenly darted at our eyes.\" The third cannot be stopped once it is running. Philosophy does its work at the second."
+        ]
+      },
+      {
+        "title": "The Stoic in the Storm",
+        "content": [
+          "Aulus Gellius, a Roman writer of the second century, tells a story that tests this theory in the field. Sailing from Cassiopa to Brundisium through a storm, he looked for a Stoic philosopher he had known at Athens, \"desiring to know in what state of mind he was and whether he was unterrified and courageous.\" What he saw was \"the man frightened and ghastly pale, not indeed uttering any lamentations, as all the rest were doing,\" but \"in his loss of colour and distracted expression not differing much from the others.\" Attic Nights 19.1 is a short chapter, and it repays close reading.",
+          "When the sea calmed, a rich passenger mocked him: \"What does this mean, Sir philosopher, that when we were in danger you were afraid and turned pale, while I neither feared nor changed colour?\" The Stoic put him off with an old retort of Aristippus, who had told a similar questioner that he \"need not be very anxious about the life of a worthless coxcomb,\" while Aristippus feared for the life of an Aristippus. Gellius, who asked politely later, got a real answer. The philosopher took from his bag \"the fifth book of the Discourses of the philosopher Epictetus\" and had him read it for himself.",
+          "The passage, as Gellius reports it, sets out the two steps exactly. The mental visions, phantasiai, \"are neither voluntary nor controlled by the will, but through a certain power of their own they force their recognition upon men.\" The acts of assent, synkatatheseis, by contrast \"are voluntary and subject to man's will.\" So when a terrifying sound comes, \"even the mind of a wise man must necessarily be disturbed, must shrink and feel alarm.\" That is the first movement, and it reaches even the sage. The difference lies afterward. The fool takes the visions to be as dreadful as they look, and \"by his assent he approves of such ideas as if they were rightly to be feared.\" The wise man, \"after being affected for a short time and slightly in his colour and expression,\" does not assent.",
+          "Gellius draws the moral himself. We should not think that \"to fear for a time and, as it were, turn white is the mark of a foolish and weak man,\" for \"in that brief but natural impulse we yield rather to human weakness than because we believe that those things are what they seem.\" Put this beside Seneca's soldier who turns pale while arming. The pallor is real, and it is not a failure. The failure would be the next step, the one where the mind says yes to the appearance and treats the danger, or the insult, as what it seems to be.",
+          "Two cautions before moving on. First, the story is about fear, not anger, and we should not pretend otherwise. The Stoics held that the same structure underlies every passion, and Seneca's own examples in Book 2 mix fear and anger freely, from the soldier who \"starts at the sound of a trumpet\" to the reader angered by crimes committed long ago. Second, the passage invites a misreading: that the sage is simply someone with steadier nerves. That is not what it says. The wise man holds firm because he keeps \"the steadfastness and strength of the opinion which he has always had about visions of this kind.\" What protects him is a standing judgment, not a calmer body."
+        ]
+      },
+      {
+        "title": "Voluntary, and Therefore Removable",
+        "content": [
+          "If anger depends on assent, assent can be withheld. That conclusion puts Seneca in direct conflict with the Peripatetic view, which he states fairly in Book 1. Anger \"rouses the spirit and excites it,\" its defenders say, and \"courage does nothing grand in war without it.\" So \"some therefore consider it to be best to control anger, not to banish it utterly, but to cut off its extravagances.\" This is the doctrine of moderation, and it is the view most modern readers start from. Next week takes up its claim that anger is useful. This week the issue is whether anger can be held at a moderate level at all.",
+          "Seneca's first reply is practical. \"It is easier to banish dangerous passions than to rule them; it is easier not to admit them than to keep them in order when admitted.\" His second reply is about reason itself. Reason \"is only strong while she remains apart from the passions,\" because \"the mind, when once excited and shaken up, goes whither the passions drive it.\" He reaches for the image of a fall: those who have \"flung themselves over a precipice have no control over their movements.\" That is the third movement of Book 2, seen from outside. Once assent has been given, the measured anger the moderate promises is no longer on offer.",
+          "The deepest reply concerns the structure of the soul. The moderate pictures reason as a supervisor standing beside anger and letting it go only so far. Seneca denies that any such spectator exists. \"The mind does not stand apart and view its passions from without,\" he writes, \"but it is itself changed into a passion.\" On the Stoic view, \"passion and reason, as I said before, have not distinct and separate provinces, but consist of the changes of the mind itself for better or for worse.\" If anger is the mind's own judgment gone wrong, there is no healthy part left over to do the regulating. Hence his advice: \"The best plan is to reject straightway the first incentives to anger, to resist its very beginnings.\"",
+          "Notice the shape of the claim, because it is easy to overstate. Seneca does not say that the first jolt can be abolished. Book 2 says plainly that \"we are not able by means of reason to escape from that first impression on the mind.\" What can be refused is the judgment that comes next. So there is no guilt in the flash of heat when someone pushes past you in a doorway, and no virtue in pretending you did not feel it. The work begins with the sentence that forms almost at once behind the flash: I have been wronged, and he should pay. That sentence is yours, and it can be examined.",
+          "This brings back session 2 with a sharper edge. Epictetus said that the thief acts on a false judgment about what is good for him, and that the right response is instruction or pity. Seneca has now shown that the angry person stands in the same place. Anger is a judgment, assented to, that revenge is owed, a mind that takes an appearance of injury and \"acts upon it as true.\" If the offender deserves correction rather than punishment because his error is a mistake, then the angry victim's error is a mistake too, and calls for the same physician's treatment that Seneca prescribed for wrongdoers. The symmetry is uncomfortable, and it is meant to be. Next week tests it against the strongest case for anger: that it is sometimes useful, and that a world without it would leave wrongs unanswered."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Seneca, On Anger 1.1 (tr. Aubrey Stewart)",
+        "author": "Seneca",
+        "work": "On Anger",
+        "chunk": "11b2739c-41be-4e31-adcf-4e54219d6703"
+      },
+      {
+        "label": "Seneca, On Anger 1.2–1.3 (tr. Aubrey Stewart)",
+        "author": "Seneca",
+        "work": "On Anger",
+        "chunk": "81700b28-42d0-46a9-a89d-fddd25b7818c"
+      },
+      {
+        "label": "Seneca, On Anger 1.3 (tr. Aubrey Stewart)",
+        "author": "Seneca",
+        "work": "On Anger",
+        "chunk": "2c1d6f79-03b7-452e-baea-14018da8be98"
+      },
+      {
+        "label": "Seneca, On Anger 1.10–2.1 (tr. Aubrey Stewart)",
+        "author": "Seneca",
+        "work": "On Anger",
+        "chunk": "2935087f-84ca-45ce-b3af-28fa4c6f8582"
+      },
+      {
+        "label": "Seneca, On Anger 2.3–2.4 (tr. Aubrey Stewart)",
+        "author": "Seneca",
+        "work": "On Anger",
+        "chunk": "b3e0a8c3-c364-4cda-afc8-7a3b4606e610"
+      },
+      {
+        "label": "Aulus Gellius, Attic Nights 19.1 (tr. John C. Rolfe)",
+        "author": "Aulus Gellius",
+        "work": "Attic Nights",
+        "chunk": "fb4ed988-a2b5-4dd7-8da1-cee2782a3ca6"
+      },
+      {
+        "label": "Aulus Gellius, Attic Nights 19.1 (tr. John C. Rolfe)",
+        "author": "Aulus Gellius",
+        "work": "Attic Nights",
+        "chunk": "05423f4f-4736-4773-90b3-fae84433cfe8"
+      },
+      {
+        "label": "Seneca, On Anger 1.1–1.2 (tr. Aubrey Stewart)",
+        "author": "Seneca",
+        "work": "On Anger",
+        "chunk": "5d62a16f-a122-4fa2-b09f-f62627d88f29"
+      },
+      {
+        "label": "Seneca, On Anger 1.4–1.6 (tr. Aubrey Stewart)",
+        "author": "Seneca",
+        "work": "On Anger",
+        "chunk": "062a5f52-3319-4f23-a7f3-3429096f617e"
+      },
+      {
+        "label": "Seneca, On Anger 2.1–2.2 (tr. Aubrey Stewart)",
+        "author": "Seneca",
+        "work": "On Anger",
+        "chunk": "f8df1b13-9250-40ad-a36a-11610dc179b6"
+      },
+      {
+        "label": "Seneca, On Anger 2.2–2.3 (tr. Aubrey Stewart)",
+        "author": "Seneca",
+        "work": "On Anger",
+        "chunk": "ba0fbb24-29f2-4376-a947-9b431d026acd"
+      },
+      {
+        "label": "Seneca, On Anger 2.4–2.5 (tr. Aubrey Stewart)",
+        "author": "Seneca",
+        "work": "On Anger",
+        "chunk": "f4855b39-03ba-46dd-9a50-9d7d5fb5861a"
+      },
+      {
+        "label": "Aulus Gellius, Attic Nights 19.1 (tr. John C. Rolfe)",
+        "author": "Aulus Gellius",
+        "work": "Attic Nights",
+        "chunk": "53d751f4-a30b-4abe-be87-3841b90771a6"
+      },
+      {
+        "label": "Aulus Gellius, Attic Nights 19.1 (tr. John C. Rolfe)",
+        "author": "Aulus Gellius",
+        "work": "Attic Nights",
+        "chunk": "c9f4b281-bb72-4897-807b-573a2535495b"
+      },
+      {
+        "label": "Seneca, On Anger 1.6–1.7 (tr. Aubrey Stewart)",
+        "author": "Seneca",
+        "work": "On Anger",
+        "chunk": "8ce6097a-d1d5-499a-a6ee-45a8083b420d"
+      },
+      {
+        "label": "Seneca, On Anger 1.7–1.8 (tr. Aubrey Stewart)",
+        "author": "Seneca",
+        "work": "On Anger",
+        "chunk": "7736902e-9e81-409b-b774-10697a1c034f"
+      }
+    ],
+    "model": "claude",
+    "generatedAt": "2026-12-12T14:28:58.329Z"
+  },
 };
