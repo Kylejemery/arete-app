@@ -43,7 +43,7 @@ import SeminarTrackCourse from '@/components/seminar-track/SeminarTrackCourse';
 import { ReadingControls, useReadingView } from '@/components/ReadingView';
 import { Phil801PartFigures } from '@/components/phil801';
 import { getProfile } from '@/lib/db';
-import { COURSE_PAGE_HEIGHT, MobilePaneTabs, paneClass, paneWidth, type MobilePane } from '@/components/MobilePanes';
+import { COURSE_PAGE_FRAME, COURSE_PAGE_HEIGHT, MobilePaneTabs, paneClass, paneWidth, type MobilePane } from '@/components/MobilePanes';
 import type { AgentId, Enrollment, SeminarSession, SeminarMessage, Tier } from '@/types';
 
 const API_BASE = process.env.NEXT_PUBLIC_API_BASE_URL || '';
@@ -941,7 +941,7 @@ function DrillChatPanel({ courseId, width, paneClassName }: { courseId: string; 
   const [isLoading, setIsLoading] = useState(false);
   const endRef = useRef<HTMLDivElement>(null);
 
-  useEffect(() => { endRef.current?.scrollIntoView({ behavior: 'smooth' }); }, [messages]);
+  useEffect(() => { endRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }, [messages]);
 
   const send = async () => {
     if (!input.trim() || isLoading) return;
@@ -980,7 +980,7 @@ function DrillChatPanel({ courseId, width, paneClassName }: { courseId: string; 
 
   return (
     <div
-      className={`${paneClassName} flex-col flex-1 min-h-0 lg:flex-none lg:flex-shrink-0 lg:w-[var(--pane-w)]`}
+      className={`${paneClassName} flex-col flex-1 min-h-0 overflow-y-auto lg:flex-none lg:flex-shrink-0 lg:w-[var(--pane-w)]`}
       style={paneWidth(width)}
     >
       <div className="flex-shrink-0 px-5 py-4 border-b border-academy-border bg-academy-card">
@@ -991,7 +991,7 @@ function DrillChatPanel({ courseId, width, paneClassName }: { courseId: string; 
         <p className="text-academy-muted text-xs italic">Rigorous, patient. Attempt the exercise first.</p>
       </div>
 
-      <div className="flex-1 overflow-y-auto p-4 space-y-4">
+      <div className="flex-1 min-h-[8rem] overflow-y-auto p-4 space-y-4">
         {messages.length === 0 && !isLoading && (
           <div className="flex flex-col items-center justify-center h-full min-h-[200px] text-center px-6">
             <p className="text-4xl mb-4">⚱️</p>
@@ -1132,7 +1132,7 @@ function LanguageCoursePage({ courseId }: { courseId: string }) {
   }
 
   return (
-    <div className={`flex flex-col bg-navy ${COURSE_PAGE_HEIGHT}`}>
+    <div className={`flex flex-col bg-navy ${COURSE_PAGE_HEIGHT} ${COURSE_PAGE_FRAME}`}>
       <header className="flex-shrink-0 h-14 flex items-center justify-between px-4 sm:px-6 border-b border-academy-border bg-academy-card">
         <div className="flex items-center gap-4">
           <Link href="/dashboard/courses" className="text-academy-muted hover:text-academy-gold text-sm transition-colors">
@@ -1152,7 +1152,7 @@ function LanguageCoursePage({ courseId }: { courseId: string }) {
       </header>
       {!view.fullPage && <MobilePaneTabs active={pane} onChange={setMobilePane} agentLabel="Drill" />}
 
-      <div className="flex-1 flex flex-col lg:flex-row overflow-hidden">
+      <div className="flex-1 flex flex-col lg:flex-row overflow-hidden overflow-clip">
         <div className={view.fullPage ? 'hidden' : 'contents'}>
         {/* LEFT: Session list */}
         <aside
@@ -1235,7 +1235,7 @@ function LanguageCoursePage({ courseId }: { courseId: string }) {
         </div>
 
         {/* CENTER: Lesson */}
-        <div className={`${paneClass('lesson', pane, 'block')} flex-1 min-h-0 overflow-y-auto`}>
+        <div className={`${paneClass('lesson', pane, 'block')} relative flex-1 min-h-0 overflow-y-auto`}>
           <ReadingControls view={view} />
           <div className="max-w-2xl mx-auto px-6 py-10" style={view.contentStyle}>
             <LanguageLessonContent session={activeSession} mono={courseId === 'latn-101'} courseId={courseId} onQuizRecorded={refreshProgress} />
@@ -1493,7 +1493,7 @@ function SeminarPage() {
   }, [courseId, agentId, activeSessionId, router]);
 
   useEffect(() => {
-    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   }, [messages]);
 
   useEffect(() => {
@@ -1727,7 +1727,7 @@ function SeminarPage() {
   }
 
   return (
-    <div className={`flex flex-col bg-navy ${COURSE_PAGE_HEIGHT}`}>
+    <div className={`flex flex-col bg-navy ${COURSE_PAGE_HEIGHT} ${COURSE_PAGE_FRAME}`}>
 
       {/* ── HEADER ── */}
       <header className="flex-shrink-0 h-14 flex items-center justify-between px-4 sm:px-6 border-b border-academy-border bg-academy-card">
@@ -1750,7 +1750,7 @@ function SeminarPage() {
       {!view.fullPage && <MobilePaneTabs active={pane} onChange={setMobilePane} agentLabel="Dialogue" />}
 
       {/* ── THREE COLUMNS ── */}
-      <div className="flex-1 flex flex-col lg:flex-row overflow-hidden">
+      <div className="flex-1 flex flex-col lg:flex-row overflow-hidden overflow-clip">
 
         <div className={view.fullPage ? 'hidden' : 'contents'}>
         {/* LEFT: Course Navigation */}
@@ -1838,8 +1838,9 @@ function SeminarPage() {
                 </div>
               )}
 
-              {/* Scrollable content area */}
-              <div className="flex-1 overflow-y-auto">
+              {/* Scrollable content area. relative: absolutely positioned
+                  content inside the lesson scrolls and clips with it. */}
+              <div className="relative flex-1 overflow-y-auto">
                 <ReadingControls view={view} />
                 <div className="max-w-2xl mx-auto px-6 py-10" style={view.contentStyle}>
                   {isLocked ? (
@@ -2024,7 +2025,7 @@ function SeminarPage() {
 
         {/* RIGHT: Proctor Chat */}
         <div
-          className={`${paneClass('agent', pane, 'flex')} flex-col flex-1 min-h-0 lg:flex-none lg:flex-shrink-0 lg:w-[var(--pane-w)]`}
+          className={`${paneClass('agent', pane, 'flex')} flex-col flex-1 min-h-0 overflow-y-auto lg:flex-none lg:flex-shrink-0 lg:w-[var(--pane-w)]`}
           style={paneWidth(rightWidth)}
         >
 
@@ -2113,7 +2114,7 @@ function SeminarPage() {
           )}
 
           {/* Messages */}
-          <div className="flex-1 overflow-y-auto p-4 space-y-4">
+          <div className="flex-1 min-h-[8rem] overflow-y-auto p-4 space-y-4">
             {messages.length === 0 && !isLoading && (
               <div className="flex flex-col items-center justify-center h-full min-h-[200px] text-center px-6">
                 <p className="text-4xl mb-4">&#127981;</p>
@@ -2203,7 +2204,7 @@ function ProctorChatPanel({ session, width, paneClassName }: { session: Phil705S
   const [isLoading, setIsLoading] = useState(false);
   const endRef = useRef<HTMLDivElement>(null);
 
-  useEffect(() => { endRef.current?.scrollIntoView({ behavior: 'smooth' }); }, [messages]);
+  useEffect(() => { endRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }, [messages]);
 
   const send = async () => {
     if (!input.trim() || isLoading) return;
@@ -2246,7 +2247,7 @@ function ProctorChatPanel({ session, width, paneClassName }: { session: Phil705S
 
   return (
     <div
-      className={`${paneClassName} flex-col flex-1 min-h-0 lg:flex-none lg:flex-shrink-0 lg:w-[var(--pane-w)]`}
+      className={`${paneClassName} flex-col flex-1 min-h-0 overflow-y-auto lg:flex-none lg:flex-shrink-0 lg:w-[var(--pane-w)]`}
       style={paneWidth(width)}
     >
       <div className="flex-shrink-0 px-5 py-4 border-b border-academy-border bg-academy-card">
@@ -2257,7 +2258,7 @@ function ProctorChatPanel({ session, width, paneClassName }: { session: Phil705S
         <p className="text-academy-muted text-xs italic">I do not lecture. I question.</p>
       </div>
 
-      <div className="flex-1 overflow-y-auto p-4 space-y-4">
+      <div className="flex-1 min-h-[8rem] overflow-y-auto p-4 space-y-4">
         {messages.length === 0 && !isLoading && (
           <div className="flex flex-col items-center justify-center h-full min-h-[200px] text-center px-6">
             <p className="text-4xl mb-4">&#127981;</p>
@@ -2444,7 +2445,7 @@ function Phil705CoursePage() {
   }
 
   return (
-    <div className={`flex flex-col bg-navy ${COURSE_PAGE_HEIGHT}`}>
+    <div className={`flex flex-col bg-navy ${COURSE_PAGE_HEIGHT} ${COURSE_PAGE_FRAME}`}>
       <header className="flex-shrink-0 h-14 flex items-center justify-between px-4 sm:px-6 border-b border-academy-border bg-academy-card">
         <div className="flex items-center gap-4">
           <Link href="/dashboard/courses" className="text-academy-muted hover:text-academy-gold text-sm transition-colors">
@@ -2464,7 +2465,7 @@ function Phil705CoursePage() {
       </header>
       {!view.fullPage && <MobilePaneTabs active={pane} onChange={setMobilePane} agentLabel="Proctor" />}
 
-      <div className="flex-1 flex flex-col lg:flex-row overflow-hidden">
+      <div className="flex-1 flex flex-col lg:flex-row overflow-hidden overflow-clip">
         <div className={view.fullPage ? 'hidden' : 'contents'}>
         {/* LEFT: Block-grouped session list */}
         <aside
@@ -2545,7 +2546,7 @@ function Phil705CoursePage() {
         </div>
 
         {/* CENTER: Briefing + session content */}
-        <div className={`${paneClass('lesson', pane, 'block')} flex-1 min-h-0 overflow-y-auto`}>
+        <div className={`${paneClass('lesson', pane, 'block')} relative flex-1 min-h-0 overflow-y-auto`}>
           <ReadingControls view={view} />
           <div className="max-w-2xl mx-auto px-6 py-10" style={view.contentStyle}>
             <LectureVideoBlock sessionId={activeSession.id} />

@@ -26,6 +26,16 @@ export function paneWidth(width: number): CSSProperties {
 // fixed bottom nav (Sidebar.tsx), which the dashboard layout already pads for.
 export const COURSE_PAGE_HEIGHT = 'h-[calc(100dvh-4.5rem)] md:h-screen';
 
+// The frame every course page sits in. The page itself must never scroll:
+// only its columns do. `relative` makes the frame the containing block for
+// any absolutely positioned descendant (a Tailwind `sr-only` label, say) that
+// has no positioned ancestor inside its column, and `overflow-clip` keeps such
+// a descendant from adding height to the document. Without both, a hidden
+// label far down a long lesson made the window scrollable, and a scroll that
+// reached the window slid the whole page up over an empty navy screen.
+// `overflow-hidden` is the fallback where `clip` is unsupported.
+export const COURSE_PAGE_FRAME = 'relative overflow-hidden overflow-clip';
+
 export function MobilePaneTabs({
   active,
   onChange,

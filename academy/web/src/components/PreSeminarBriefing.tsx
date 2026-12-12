@@ -221,7 +221,7 @@ export default function PreSeminarBriefing({
               <table className="hidden md:table w-full border-collapse border-l-2 border-academy-gold">
                 <thead>
                   <tr>
-                    <th className="w-8 px-3 pb-2"><span className="sr-only">Read</span></th>
+                    <th className="relative w-8 px-3 pb-2"><span className="sr-only">Read</span></th>
                     <th className="font-mono text-academy-muted text-[10px] font-normal uppercase tracking-widest text-left px-3 pb-2">Source</th>
                     <th className="font-mono text-academy-muted text-[10px] font-normal uppercase tracking-widest text-left px-3 pb-2">Passage</th>
                     <th className="font-mono text-academy-muted text-[10px] font-normal uppercase tracking-widest text-left px-3 pb-2">Note</th>
