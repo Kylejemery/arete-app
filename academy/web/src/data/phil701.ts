@@ -2202,7 +2202,7 @@ const PHIL_701_SESSIONS_SOURCE: Phil701Session[] = [
         },
         {
           "source": "Musonius Rufus",
-          "passage": "Lecture 5, 'Which is more effective, theory or practice?'",
+          "passage": "Lecture 5, on whether theory or practice is more effective for virtue (Lutz translation)",
           "note": "The standard the Examination applies, stated by a teacher of Epictetus."
         }
       ]
@@ -2244,7 +2244,7 @@ const PHIL_701_SESSIONS_SOURCE: Phil701Session[] = [
             [
               "Desire",
               "Redirect desire to what is up to us; the reserve clause",
-              "orexis, ekklisis, hupexhairesis",
+              "orexis, ekklisis, hupexairesis",
               "4"
             ],
             [
@@ -2268,7 +2268,7 @@ const PHIL_701_SESSIONS_SOURCE: Phil701Session[] = [
             [
               "Fate",
               "Logos, fate, providence are one; the cylinder; loving what happens",
-              "logos, heimarmenē, amor fati",
+              "logos, heimarmenē; amor fati is Nietzsche's later Latin name for it, used by the course",
               "8"
             ],
             [
@@ -2302,7 +2302,7 @@ const PHIL_701_SESSIONS_SOURCE: Phil701Session[] = [
         "title": "Part 3 — The Shape of a Passing Answer",
         "content": [
           "Four moves, in order. State: the doctrine, precisely, once, in your own words. Ground: the passage it stands on, by book and section. Apply: to the case in the question, or to a case of your own if none was given, showing the doctrine doing work rather than being named. Concede: where the doctrine strains against the case, and what you hold anyway. An answer with all four moves passes even when the Examiner disagrees with the fourth. An answer with only the first is a recitation, and fails however accurate it is.",
-          "An example. The question: 'A colleague takes credit for your work in a meeting. What does the Stoic do, and why?' The failing answer: 'The Stoic remains calm, because externals are indifferent.' It is true, it is Stoic, and it is nothing. The passing answer walks the moves. State: the impression 'I have been wronged' arrives unbidden; the assent to it is mine (Ench. 1, 5). Ground: Ench. 5, 'people are disturbed not by things but by their judgments about things.' Apply: the credit is a preferred indifferent, selected with reservation, not a good; the kathēkon of the colleague and the professional includes honest correction, in the meeting or after it, done without anger, because the one who wronged me did so in error (Med. II.1); so the Stoic corrects the record and does not carry the wound. Concede: the first movement, the flush, the tightening, will come, and the prokoptōn will feel it; what I hold is that the judgment 'this harms me' is false, and I can decline to make it after the flush.",
+          "An example. The question: 'A colleague takes credit for your work in a meeting. What does the Stoic do, and why?' The failing answer: 'The Stoic remains calm, because externals are indifferent.' It is true, it is Stoic, and it is nothing. The passing answer walks the moves. State: the impression 'I have been wronged' arrives unbidden; the assent to it is mine (Ench. 1, 5). Ground: Ench. 5, in Long's translation, 'Men are disturbed not by the things which happen, but by the opinions about the things.' Apply: the credit is a preferred indifferent, selected with reservation, not a good; the kathēkon of the colleague and the professional includes honest correction, in the meeting or after it, done without anger, because the one who wronged me did so in error (Med. II.1); so the Stoic corrects the record and does not carry the wound. Concede: the first movement, the flush, the tightening, will come, and the prokoptōn will feel it; what I hold is that the judgment 'this harms me' is false, and I can decline to make it after the flush.",
           "The table below sets the four failures beside the four moves. The Examiner's assessment will name which failure it found, in these words."
         ],
         "tables": [
@@ -2368,7 +2368,7 @@ const PHIL_701_SESSIONS_SOURCE: Phil701Session[] = [
       {
         "title": "Exercise 14.1 — State and Ground",
         "body": "For each doctrine, write one sentence of your own stating it, and cite one passage by book and section that it stands on.\n1. The sufficiency of virtue.\n2. The reserve clause.\n3. The passion as false judgment.",
-        "answer": "Models, not the only answers. 1. 'Virtue alone completes the good, so that a virtuous life lacks nothing that could make it better, whatever it lacks otherwise.' DL VII.127; Cicero, De Finibus III.42. 2. 'Every intention toward an external is held as \"fate permitting\", so that the outcome's failure is not the intention's failure.' Ench. 2; Seneca, De Beneficiis IV.34. 3. 'A passion is not a feeling but an assent: the judgment that some indifferent is a good or a bad thing, present or coming.' DL VII.110–111; Ench. 5."
+        "answer": "Models, not the only answers. 1. 'Virtue alone completes the good, so that a virtuous life lacks nothing that could make it better, whatever it lacks otherwise.' DL VII.127; Cicero, De Finibus III (Cato's speech). 2. 'Every intention toward an external is held as \"fate permitting\", so that the outcome's failure is not the intention's failure.' Ench. 2, where moving toward and away from things is done 'with exceptions'; Seneca, On Benefits, the passage on the saving clause (IV.34; the section number is not checked). 3. 'A passion is not a feeling but an assent: the judgment that some indifferent is a good or a bad thing, present or coming.' DL VII.110–111; Ench. 5."
       },
       {
         "title": "Exercise 14.2 — Transfer",
@@ -2382,7 +2382,7 @@ const PHIL_701_SESSIONS_SOURCE: Phil701Session[] = [
       },
       {
         "title": "Exercise 14.4 — The Mock Examination",
-        "body": "Six questions. Answer each aloud, to the Proctor in the seminar panel, without notes. Do not ask the Proctor for help mid-answer; ask it, after all six, which move failed in each.\n1. State the chain impression, assent, impulse, action, and say where responsibility sits and why.\n2. A parent is told their adult child has chosen a life the parent thinks is a waste. Which discipline governs the parent's response, and what does it require?\n3. What is the difference between amor fati and resignation? Ground it.\n4. State the objection from moral luck and say what you concede to it.\n5. What is one exercise from Session 9 you have actually kept, and what has it changed?\n6. What has this course cost you?",
+        "body": "Six questions. Answer each aloud, to the Proctor in the seminar panel, without notes. Do not ask the Proctor for help mid-answer; ask it, after all six, which move failed in each.\n1. State the chain impression, assent, impulse, action, and say where responsibility sits and why.\n2. A parent is told their adult child has chosen a life the parent thinks is a waste. Which discipline governs the parent's response, and what does it require?\n3. What is the difference between loving what happens (the course's amor fati, Nietzsche's later term) and resignation? Ground it.\n4. State the objection from moral luck and say what you concede to it.\n5. What is one exercise from Session 9 you have actually kept, and what has it changed?\n6. What has this course cost you?",
         "answer": "What a pass looks like, question by question. 1. All four links named in Greek or English, responsibility located at assent with Ench. 1 or Disc. I.1 grounding it, and a case of your own. 2. The discipline of action, because the child's life is not up to the parent and the parent's role still generates kathēkonta: honesty, presence, no attempt to compel; grounded in Ench. 17 or Disc. II.10; a concession that the discipline of desire is also strained, and that this is what makes the case hard. 3. Amor fati wills what happens because what happens is reason; resignation endures it because it cannot be helped; grounded in Med. X.21 or Ench. 8; the concession that under atoms the distinction weakens. 4. The dilemma stated in both horns, the joint named, and a real concession, with its cost, rather than a reply. 5. One exercise, named, with a date you began it and a specific thing it changed, and the last time you skipped it. 6. Anything true. 'Nothing' fails."
       }
     ],
@@ -2391,9 +2391,9 @@ const PHIL_701_SESSIONS_SOURCE: Phil701Session[] = [
     "isViva": true,
     "practiceAssignment": {
       "coreIdea": "The examination is an external. Preparing for it is not.",
-      "assignment": "The night before: no reading. Write the six doctrines you are least sure of, one line each, and the passage each stands on. Sleep. Sit the Examination in the morning, in the hour Marcus wrote.",
+      "assignment": "The night before: no reading. Write the six doctrines you are least sure of, one line each, and the passage each stands on. Sleep. Sit the Examination in the morning, with Marcus's note for mornings in mind: 'I am rising to the work of a human being' (Med. V.1).",
       "duration": "20 min the night before",
-      "greekTerms": "dokimasia — the scrutiny of a candidate before taking office (Athens) / exetasis — examination, the testing of a life; ho anexetastos bios (Plato, Apology 38a), the unexamined life"
+      "greekTerms": "dokimasia — the scrutiny of a candidate before taking office (Athens) / exetasis — examination, the testing of a life; ho anexetastos bios (Plato, Apology 38a; the Arete library has only a summary of the Apology, not its text), the unexamined life"
     }
   }
 ];
