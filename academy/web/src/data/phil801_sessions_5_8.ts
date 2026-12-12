@@ -380,7 +380,7 @@ export const SESSIONS: Phil801Session[] = [
       "T2, T3 and T4 each take a two-premiss indemonstrable as their first argument. In a derivation written forward, the indemonstrable must be the first input; a three-premiss argument cannot be the first input of any chaining thema.",
       "Frede's second thema deletes a repeated premiss; Bobzien's reuses one inside a chain. They give the same results on some arguments and not on others. Find one of each.",
       "Irreducibility is not shown by failing to find a derivation. It needs an invariant that every indemonstrable and every thema preserves and the argument lacks.",
-      "The Themata project reports that the Bobzien summary in the corpus is inverted (syllabus, item 1). Do not cite 'Bobzien's monotonic profile' from rules.yaml R03; cite her paper.",
+      "An earlier corpus summary of Bobzien inverted her results, and the Themata ledger's rules.yaml R03 was written from it (syllabus, item 1). The corpus summary has since been corrected, but R03 still carries the old wording. Do not cite 'Bobzien's monotonic profile' from R03; cite her paper.",
     ],
     yourTask:
       "Bring the three exercises worked in full, with every line labelled by indemonstrable and subtype or by thema, and a position on whether Frede's contraction-type second thema or Bobzien's chaining one better fits Alexander 164 and 284.",

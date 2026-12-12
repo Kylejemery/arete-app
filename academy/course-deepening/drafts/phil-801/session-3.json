@@ -1,0 +1,343 @@
+{
+  "course": "phil-801",
+  "session_id": 3,
+  "title": "The conditional and the other connectives",
+  "generated_at": "2026-12-12T16:16:19.947Z",
+  "model": "claude",
+  "models_used": [
+    "claude"
+  ],
+  "effort": null,
+  "method": "Written in a Claude thread from rag_corpus searches, no API run. Every quotation was checked against the stored passage by SQL.",
+  "sql_checked_at": "2026-12-12: 17 quotations and 15 cited passages checked against rag_corpus, 0 failed",
+  "status": "accepted",
+  "problems": [],
+  "stats": {
+    "briefingWords": 347,
+    "sessionWords": 3027,
+    "parts": 4,
+    "distinctCites": 15
+  },
+  "usage": {},
+  "cost_usd": 0,
+  "briefing": [
+    {
+      "text": "Cicero reports that on the question how to judge a conditional such as 'if it is day, it shines', \"Diodorus has one opinion, Philo another, Chrysippus a third\" (Acad. 2.143), and he offers the quarrel as proof that the dialecticians cannot agree even on the elements of their art. Sextus (PH 2.110 to 112) gives four criteria: Philo's, on which a conditional is false only when its antecedent is true and its consequent false; Diodorus's, on which it is true when it neither could nor can begin with a truth and end in a falsehood; the criterion of connection (συνάρτησις, synartēsis), on which it is true when the contradictory of its consequent conflicts with its antecedent; and a criterion of 'emphasis', on which the consequent must be potentially contained in the antecedent. Diogenes 7.73 gives the connection criterion as the Stoic one.",
+      "cites": [
+        "4efe45f7-9f29-4a94-94c1-6c2cbc23bc22",
+        "14f8f3d9-bf33-4ed6-a6ed-ae36b9bfdc6b",
+        "acc6e721-4a81-421d-8660-5f5c496ddb95"
+      ]
+    },
+    {
+      "text": "The session's difficulty is threefold. First, the connection criterion uses 'conflict' (μάχη, machē), and no surviving text defines it. Second, the same relation reappears in the Stoic criterion of validity (PH 2.137; DL 7.77), so that validity is defined through the conditional and the conditional through conflict, and whether that is a circle or a single primitive is disputed. Third, the other connectives are not simply truth-functional either: the Stoic disjunction is exclusive, Diogenes saying that the connective \"guarantees that one or other of the alternatives is false\" (DL 7.72; compare Gellius 16.8.13 to 14), and Chrysippus advised the Chaldean astrologers to state their theorems as negated conjunctions rather than conditionals (Cicero, Fat. 12 to 15), which shows that the conditional was stronger than material implication and the negated conjunction weaker. The Themata project encodes the conditional reading as a parameter for exactly this reason.",
+      "cites": [
+        "0188bfdf-30f2-4517-8244-1fa27d5ae588",
+        "dfd1d864-021a-4b4a-b9b6-71223d8d16fb",
+        "c2b4213b-ce17-40e8-91bf-3f05d77fc7d1"
+      ]
+    },
+    {
+      "text": "Read DL 7.71 to 74 in Hicks, Bobzien's pages on the connectives (CHHP 1999, pp. 103 to 107), and Mates's chapter on the conditional (1953, ch. 4, in Stoic Logic). Hicks's English for 7.73 is worth reading slowly: he translates one Greek verb with two English words in the space of four lines, and the session asks why that matters.",
+      "cites": [
+        "14f8f3d9-bf33-4ed6-a6ed-ae36b9bfdc6b",
+        "c2b4213b-ce17-40e8-91bf-3f05d77fc7d1",
+        "3e60374c-f5db-4e1b-8d8e-407c7bc2a2f8"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "title": "Four criteria for one connective",
+      "paragraphs": [
+        {
+          "text": "Philo of Megara's criterion is the material conditional: a conditional is true in three of the four combinations of truth values and false only when the antecedent is true and the consequent false (PH 2.110; M 8.113 to 117 gives the four cases with examples). It is a criterion of truth at a time, since the Stoic assertible is true at a time: 'if it is day, it is light' is true by day and true by night, false only in a world where it is day and dark. Mates (1953, ch. 4) points out that the Philonian examples include 'if it is night, it is day', true by day because its antecedent is false, and that the ancients found such cases as paradoxical as the modern student does. Diodorus's criterion adds time explicitly: a conditional is true if it never was and is not possible for it to begin with a truth and end in a falsehood (PH 2.110 to 111; M 8.115 to 117). On Diodorus's view 'if it is day, I am conversing' is false even while I converse by day, because at some time it will be day and I will not be conversing. The Diodorean conditional is the Philonian one quantified over all times, and Mates's reconstruction says exactly this.",
+          "cites": [
+            "acc6e721-4a81-421d-8660-5f5c496ddb95",
+            "3e60374c-f5db-4e1b-8d8e-407c7bc2a2f8"
+          ]
+        },
+        {
+          "text": "The third criterion, connection (συνάρτησις), is the one Diogenes 7.73 states as the Stoic doctrine (see the Greek below): \"A hypothetical proposition is therefore true, if the contradictory of its conclusion is incompatible with its premiss, e.g. “If it is day, it is light.”\" Diogenes gives the negative case as well, and in the same breath: a conditional \"is false, if the contradictory of its conclusion does not conflict with the premiss, e.g. “If it is day, Dion is walking.”\" Sextus (PH 2.111) gives the same criterion with the same examples. The criterion is not truth-functional: the truth of the conditional depends not on the values of the parts but on a relation between them. Bobzien (CHHP 1999, pp. 104 to 107) sets out the consequences: the Chrysippean conditional is true only when there is a connection, so most true Philonian conditionals are false for Chrysippus; it validates 'if p, p', since 'not p' conflicts with p; and it makes the first two indemonstrables inferences that depend on the leading premiss expressing a real connection.",
+          "cites": [
+            "14f8f3d9-bf33-4ed6-a6ed-ae36b9bfdc6b",
+            "c2b4213b-ce17-40e8-91bf-3f05d77fc7d1"
+          ]
+        },
+        {
+          "text": "Diogenes reports the same strength in his first description of the connective, before any criterion: the 'if' \"promises that the second of two things follows consequentially upon the first\" (7.71), and the definition is credited to \"Chrysippus in his Dialectics and Diogenes in his Art of Dialectic\". The inferential 'since' is stronger again: it \"guarantees both that the second thing follows from the first and that the first is really a fact\", and Diogenes gives its truth rule at 7.74: it is true \"if starting from a true premiss it also has a consequent conclusion\". So the Stoic inventory has three graded conditionals in view: the Philonian one as a rival analysis, the Chrysippean conditional with its connection, and the inferential with connection plus a true antecedent.",
+          "cites": [
+            "0188bfdf-30f2-4517-8244-1fa27d5ae588",
+            "14f8f3d9-bf33-4ed6-a6ed-ae36b9bfdc6b"
+          ]
+        },
+        {
+          "text": "The fourth criterion, emphasis (ἔμφασις), holds a conditional true when its consequent is potentially contained in its antecedent (PH 2.112). Sextus observes that on this view the duplicated conditional 'if it is day, it is day' is false, since nothing is contained in itself. That consequence is enough to show the fourth criterion is not Chrysippus's, because the Stoics held the duplicated conditional true. Cicero's Academic speaker uses exactly this form against them: a conclusion that Chrysippus, he says, could not refute: \"“If it shines, it shines: but it does shine, therefore it does shine?” He must give in\" (Acad. 2.96; compare Sextus M 8.281, 466). Who held the containment criterion is unknown. The student should resist the temptation to assign the four criteria to four named philosophers; Sextus names two and leaves two anonymous, and DL 7.73 names the Stoic position without naming a rival.",
+          "cites": [
+            "df555ec8-e886-440d-9d99-b7376a22b63a",
+            "304a8e1a-bb38-4e85-9ab9-3c5e80b5f411"
+          ]
+        },
+        {
+          "text": "Cicero's evidence is earlier than any of this and partisan. At Acad. 2.143 he lists the three-way disagreement on the conditional as an example of how the dialecticians cannot agree. At Fat. 12 to 15 (the De Fato) he reports that Chrysippus, wishing to keep the Chaldeans' theorems (for instance, that whoever is born at the rising of the Dog Star will not die at sea) without conceding that the antecedent necessitates the consequent, advised restating them as negated conjunctions: 'not both: someone was born at the rising of the Dog Star and he will die at sea'. Cicero's own words make the logical shape clear, asking what proposition \"cannot be changed from a conditional affirmative into a negative conjunctive\", and treat the advice as evasion. The logical point is that for Chrysippus the conditional asserted a connection that a negated conjunction does not, and that he had the resources to say the weaker thing when the stronger was not warranted. Bobzien (CHHP p. 106) draws the moral that the Stoic negated conjunction is close to the Philonian conditional in strength, and Mates's chapter on the negated conjunction reaches the same verdict from the Sextus evidence.",
+          "cites": [
+            "4efe45f7-9f29-4a94-94c1-6c2cbc23bc22",
+            "7f047d3a-ebec-40a8-b0f4-93c6ee32aaf4",
+            "dfd1d864-021a-4b4a-b9b6-71223d8d16fb",
+            "fcdf4b9c-1f28-4d6b-89a3-936a405e584e"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "The texts",
+      "paragraphs": [
+        {
+          "text": "DL 7.71 to 74 (Hicks 1925). 7.71: the non-simple assertibles, with the conditional (συνημμένον) defined as what is formed by the connective 'if', citing Chrysippus's Dialectics and Diogenes of Babylon's Art of Dialectic; the example 'if it is day, it is light'; the inferential (παρασυνημμένον, with 'since'), credited to Crinis. 7.72: the conjunction (συμπεπλεγμένον, Hicks \"A coupled proposition\"), with the example \"It is day-time and it is light\"; the disjunction (διεζευγμένον), formed with 'either ... or'; the causal (\"Because it is day, it is light\"); the comparatives. 7.73: contradictories; the true and the false conditional, both defined by conflict. 7.74: the inferential true and false. What this establishes: the Stoic inventory of connectives, the exclusivity of disjunction, and the connection criterion for the conditional, with Chrysippus named as an authority for the definitions. What it cannot: a definition of conflict; the truth rule for 'either ... or' beyond what the connective 'guarantees' (whether it also requires that the disjuncts could not both be false, as Gellius implies); a separate truth rule for the conjunction, which Diogenes does not state at this point.",
+          "cites": [
+            "0188bfdf-30f2-4517-8244-1fa27d5ae588",
+            "14f8f3d9-bf33-4ed6-a6ed-ae36b9bfdc6b"
+          ]
+        },
+        {
+          "text": "A translator's problem at 7.72. Hicks's English for the disjunction, \"one or other of the alternatives is false\", says that at least one disjunct is false, that is, that not both are true. That is exclusivity without exhaustiveness. The Stoic disjunction as Gellius and Sextus report it also requires that one disjunct be true, so that exactly one is; and the fourth and fifth indemonstrables (session 6) need both halves, since the fourth infers 'not q' from 'p' and the fifth infers 'q' from 'not p'. Mates (1953, ch. 4) states the exclusive disjunction and its truth table; the student should check whether 'one or other of the alternatives is false' is a fair rendering of the Greek ἐπαγγέλλεται, 'announces', or a narrowing of it.",
+          "cites": [
+            "0188bfdf-30f2-4517-8244-1fa27d5ae588",
+            "abad08b2-9df3-4113-aa12-c6872e3114b0"
+          ]
+        },
+        {
+          "text": "Sextus, PH 2.104 to 112 (paraphrased; Bury 1933 in copyright and Sextus not in the corpus). 2.104 to 106: a sign is an antecedent in a sound conditional; hence the need for a criterion of the sound conditional. 2.110: Philo. 2.110 to 111: Diodorus. 2.111: connection, with 'if it is day, it is light' and 'if it is day, Dion is walking'. 2.112: emphasis, with the duplicated conditional false. M 8.113 to 117 gives Philo's four cases with examples and Diodorus's objection. What Sextus establishes: four criteria, two named, with test cases that discriminate them. What he cannot: which criterion the Stoic syllogistic used; he reports the dispute in order to argue that since the dialecticians disagree about the conditional, the sign is undecidable, and that purpose gives him a reason to present the criteria as rivals rather than as a development.",
+          "cites": [
+            "acc6e721-4a81-421d-8660-5f5c496ddb95",
+            "3e60374c-f5db-4e1b-8d8e-407c7bc2a2f8"
+          ]
+        },
+        {
+          "text": "Sextus, PH 2.137 and M 8.415 to 417 (paraphrased). The validity criterion: an argument is valid when the conditional whose antecedent is the conjunction of the premisses and whose consequent is the conclusion is sound. Sextus adds that the Stoics therefore judge arguments by the same criterion as conditionals. DL 7.77 states the criterion differently: an argument is inconclusive when the contradictory of the conclusion is not incompatible with the conjunction of the premisses. The two statements agree if 'conflict' in the conditional criterion and 'incompatibility' in the argument criterion are one relation. Mates (1953, ch. 5) takes them to agree and calls the result the Stoic counterpart of the deduction theorem; Bobzien (CHHP pp. 108 to 110) reads the same passages as a criterion stated twice, once for each level.",
+          "cites": [
+            "bb329ba6-71a0-4bd3-8178-77231d997169",
+            "0a067341-0d1f-4b6f-ba8b-56dd386eac24"
+          ]
+        },
+        {
+          "text": "Gellius, Noctes Atticae 16.8.9 to 14 (Latin; Beloe 1795 is public domain and poor; translate from the Latin; not in the corpus). 16.8.9 to 12: the axioma, the conditional (conexum), the conjunction (coniunctum); 16.8.13: the disjunction, with the example 'pleasure is either good or bad or neither good nor bad'; all the disjuncts must be in conflict (pugnantia) with one another and their contradictories (quae ἀντικείμενα Graeci dicunt) also in conflict; of all the disjuncts one must be true and the rest false; 16.8.14: a disjunction that lacks this is not a disjunction but a sub-disjunction (παραδιεζευγμένον). What it establishes: the exclusive, exhaustive disjunction with more than two disjuncts, which is why the fifth indemonstrable with several disjuncts (PH 1.69) does not reduce to the two-disjunct form (so the fact sheet; Bobzien 1996 does not discuss the passage). What it cannot: whether Chrysippus required exhaustiveness as well as exclusivity; Gellius is a 2nd-century Latin miscellanist reporting from a handbook, and his 'sub-disjunction' is not attributed to any Stoic by name.",
+          "cites": [
+            "abad08b2-9df3-4113-aa12-c6872e3114b0"
+          ]
+        },
+        {
+          "text": "Cicero, Acad. 2.143 and Fat. 12 to 15 (Yonge 1853 and 1856 are public domain). Acad. 2.143 (Yonge ch. XLVII): the three views named, Diodorus, Philo, Chrysippus, followed at once by \"In how many points does Chrysippus himself differ from Cleanthes, his own teacher?\" Fat. 12 to 15: Diodorus's definition of the possible (what is or will be true) and the Chaldeans' theorems; Chrysippus's recasting of the theorems as negated conjunctions. A warning about Yonge: he renders the recast theorem as \"It is not the case that if any one is born under the dog-star he will be drowned in the sea\", a negated conditional, which is the opposite of the point; the Latin and Cicero's own gloss a few lines later (\"negative conjunctive\") show that Chrysippus's form was a negated conjunction. What Cicero establishes: that by the 1st century BC the conditional dispute was a set piece and that Chrysippus distinguished the conditional from the negated conjunction in strength. What he cannot: the Chrysippean criterion itself, which he does not state; and whether the recasting was a doctrine or an ad hoc defence, since Cicero's purpose is to show Chrysippus wriggling.",
+          "cites": [
+            "4efe45f7-9f29-4a94-94c1-6c2cbc23bc22",
+            "dfd1d864-021a-4b4a-b9b6-71223d8d16fb",
+            "7f047d3a-ebec-40a8-b0f4-93c6ee32aaf4"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "The Greek",
+      "paragraphs": [
+        {
+          "text": "Diogenes Laertius 7.73 (Hicks, Loeb 1925): ἀληθὲς δ' ἐστὶ συνημμένον οὗ τὸ ἀντικείμενον τοῦ λήγοντος μάχεται τῷ ἡγουμένῳ, οἷον 'εἰ ἡμέρα ἐστί, φῶς ἐστι'. τοῦτ' ἀληθές ἐστι· τὸ γὰρ 'οὐχὶ φῶς', ἀντικείμενον τῷ λήγοντι, μάχεται τῷ 'ἡμέρα ἐστί'.",
+          "cites": [
+            "14f8f3d9-bf33-4ed6-a6ed-ae36b9bfdc6b"
+          ]
+        },
+        {
+          "text": "Transliteration: alēthes d' esti synēmmenon hou to antikeimenon tou lēgontos machetai tōi hēgoumenōi, hoion 'ei hēmera esti, phōs esti'. tout' alēthes esti; to gar 'ouchi phōs', antikeimenon tōi lēgonti, machetai tōi 'hēmera esti'. Hicks, as the corpus holds him: \"This is true. For the statement “It is not light,” contradicting the conclusion, is incompatible with the premiss “It is day.”\" (Earlier versions of this course gave Hicks as 'contradicts It is day'; that is not his wording. He uses 'contradicting' for ἀντικείμενον, the relation of 'not light' to 'light', and 'incompatible' for μάχεται.)",
+          "cites": [
+            "14f8f3d9-bf33-4ed6-a6ed-ae36b9bfdc6b"
+          ]
+        },
+        {
+          "text": "Gloss. συνημμένον (synēmmenon): the conditional, literally 'what has been joined together', from συνάπτω; the related noun συνάρτησις (synartēsis, 'connection') names the criterion at PH 2.111. ἡγούμενον (hēgoumenon): the antecedent, 'what leads'; the same word names the leading premiss of an indemonstrable (session 6); Hicks 'premiss'. λῆγον (lēgon): the consequent, 'what ends'; Hicks 'conclusion'. ἀντικείμενον (antikeimenon): the contradictory, formed by prefixing οὐχί (session 2); here τὸ 'οὐχὶ φῶς' is given as the contradictory of 'φῶς ἐστι', with the verb dropped. μάχεται (machetai): 'fights with', 'conflicts with'; a word from combat, not from the logical vocabulary.",
+          "cites": [
+            "14f8f3d9-bf33-4ed6-a6ed-ae36b9bfdc6b"
+          ]
+        },
+        {
+          "text": "The construal that matters. Hicks renders μάχεται as \"is incompatible with\" in the true case and as \"does not conflict with\" in the false case, two English words for one Greek verb in four lines. 'Incompatible' suggests a formal relation that holds or fails by the logic of the parts; 'conflict' suggests something weaker and less formal. What is asserted is that the two conflict, and the whole content of the criterion lies in what conflict is. Three options. (i) Logical incompatibility: the two cannot both be true as a matter of form; then almost no ordinary conditional is true, since 'it is day' and 'not: it is light' are formally compatible, and the Stoics' own example fails. (ii) Incompatibility given the natures of things, physical or conceptual: day and darkness cannot coexist because of what day is; then the criterion is modal and non-formal, and the truth of a conditional depends on knowledge of the world, which fits the Chaldeans' passage (Cicero, Fat. 12 to 15), where the connection between a birth under the Dog Star and death at sea is denied because no such nature links them. (iii) Incompatibility in the sense that the one excludes the other at every time, which collapses the criterion into Diodorus's. The texts support (ii): the examples are drawn from natures (day and light, walking and moving), and DL 7.73 rejects 'if it is day, Dion is walking' by appeal to the absence of conflict, not of co-occurrence. But (ii) is an interpretation, and the student who adopts it must say that the ancient texts give examples, not a definition. The Themata parameter 'conditional reading' (Philonian, Diodorean, Chrysippean, containment) encodes the alternatives and cannot encode (ii) without a model of natures; what it encodes as 'Chrysippean' should be stated by the student in a sentence.",
+          "cites": [
+            "14f8f3d9-bf33-4ed6-a6ed-ae36b9bfdc6b",
+            "dfd1d864-021a-4b4a-b9b6-71223d8d16fb",
+            "c2b4213b-ce17-40e8-91bf-3f05d77fc7d1"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "One relation or two: validity through the conditional",
+      "paragraphs": [
+        {
+          "text": "The dispute. Sextus PH 2.137 says an argument is valid when the conditional formed from the conjunction of its premisses and its conclusion is true. DL 7.73 says a conditional is true when the contradictory of its consequent conflicts with its antecedent. Put together: 'if p, q; p; therefore q' is valid when 'if (if p, q, and p), q' is true, that is, when 'not q' conflicts with the conjunction of 'if p, q' and p. The objection, which the syllabus assigns to this session, is that the Stoics thereby use one notion, conflict, for two jobs, the truth of a conditional and the validity of an argument, and that this either makes the logic circular (validity rests on a conditional whose truth rests on a relation the logic was supposed to explain) or trivialises it (if conflict is just logical incompatibility, the validity criterion is the classical one and the Stoic refusal of weakening, reflexivity and the rest is unmotivated). Mates's reconstruction is the target: by reading the validity criterion as a conditionalization principle he makes the Stoic logic look classical, and the redundancy verdicts become anomalies.",
+          "cites": [
+            "bb329ba6-71a0-4bd3-8178-77231d997169",
+            "14f8f3d9-bf33-4ed6-a6ed-ae36b9bfdc6b"
+          ]
+        },
+        {
+          "text": "Bobzien's position (CHHP 1999, pp. 121 to 125; 1996 section 5, pp. 181 to 188) is that the Stoics did use one relation for both and that this is a feature, not a defect. Conflict is primitive; the conditional expresses it at the level of assertibles; validity expresses it at the level of arguments; the indemonstrables are evident because, given the meanings of the connectives, the contradictory of each conclusion conflicts with its premisses. What makes the system non-classical is that conflict is not logical incompatibility in the classical sense: an argument with a redundant premiss is invalid (M 8.431; PH 2.146 to 150) although the contradictory of its conclusion is classically inconsistent with its premisses, so 'conflict' must be a relation that a redundant premiss can spoil. On her reading the nearest modern relatives are McCall's connexive implication and the relevance logics of Anderson and Belnap, and Barnes (1980, 'Proof Destroyed') was right to say that Chrysippus anticipated relevance logic. Bobzien marks her reading as departing from Mates on just this point.",
+          "cites": [
+            "0a067341-0d1f-4b6f-ba8b-56dd386eac24",
+            "83cb9778-642e-4abb-921e-7fb5c0ac00dd"
+          ]
+        },
+        {
+          "text": "Stated fairly, the objector has two further moves. First, the relevance reading explains the rejection of redundancy but strains against the Stoic acceptance of the duplicated argument 'if p, p; p; therefore p' (Cicero Acad. 2.96, where the Academic says that \"the principle of the connexion compels you to grant the last proposition after you have once granted the first\") and the indifferently concluding argument 'either p or q; p; therefore p' (Alexander in Top. 10.7 to 12, the ledger's S011), in which a premiss does no work and the argument is nonetheless accepted; the Themata finding F1 records that the ledger's verdicts on S011 and S016 conflict under the strict reading of redundancy, and that is the objector's point in formal dress. Second, if conflict is a relation among natures (reading (ii) above), then validity is not formal, and the Stoic claim that every syllogism reduces to five forms by four themata (DL 7.78; PH 2.156 to 157) is a claim about forms; the two halves of the logic would then be answering to different standards.",
+          "cites": [
+            "df555ec8-e886-440d-9d99-b7376a22b63a",
+            "bb329ba6-71a0-4bd3-8178-77231d997169"
+          ]
+        },
+        {
+          "text": "Bobzien's reply to the first is that redundancy is a defect of the argument's form, not of its relevance in the modern sense (1996 pp. 181 to 188: an argument whose premisses include one that does not figure in the reduction is not a syllogism), and that the indifferently concluding arguments are a named class the Stoics admitted on independent grounds; whether that reply holds depends on what παρέλκων meant, which is session 5's open problem. Her reply to the second is that the syllogistic is a formal procedure operating on arguments whose leading premisses are already true conditionals or disjunctions; the reduction does not test the conflict, it assumes it, and the connectives' meanings supply the evidence of the indemonstrables. The course does not settle the dispute. The student should decide whether 'one relation' is a reconstruction forced by the texts (PH 2.137 says the Stoics judge both by the same criterion) or a reconstruction the texts permit.",
+          "cites": [
+            "0a067341-0d1f-4b6f-ba8b-56dd386eac24",
+            "c2b4213b-ce17-40e8-91bf-3f05d77fc7d1"
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "4efe45f7-9f29-4a94-94c1-6c2cbc23bc22",
+      "author": "Cicero",
+      "work": "Academica",
+      "locator": null,
+      "translator": "C.D. Yonge",
+      "text_type": "primary"
+    },
+    {
+      "id": "14f8f3d9-bf33-4ed6-a6ed-ae36b9bfdc6b",
+      "author": "Diogenes Laërtius",
+      "work": "Lives of Eminent Philosophers, Book VII",
+      "locator": "7.72–7.74",
+      "translator": "R.D. Hicks",
+      "text_type": "primary"
+    },
+    {
+      "id": "acc6e721-4a81-421d-8660-5f5c496ddb95",
+      "author": "Benson Mates",
+      "work": "Stoic Logic",
+      "locator": null,
+      "translator": null,
+      "text_type": "paper_summary"
+    },
+    {
+      "id": "0188bfdf-30f2-4517-8244-1fa27d5ae588",
+      "author": "Diogenes Laërtius",
+      "work": "Lives of Eminent Philosophers, Book VII",
+      "locator": "7.69–7.72",
+      "translator": "R.D. Hicks",
+      "text_type": "primary"
+    },
+    {
+      "id": "dfd1d864-021a-4b4a-b9b6-71223d8d16fb",
+      "author": "Cicero",
+      "work": "De Fato",
+      "locator": null,
+      "translator": "C.D. Yonge",
+      "text_type": "primary"
+    },
+    {
+      "id": "c2b4213b-ce17-40e8-91bf-3f05d77fc7d1",
+      "author": "Susanne Bobzien",
+      "work": "Logic (Cambridge History of Hellenistic Philosophy), part 1: assertibles and arguments",
+      "locator": null,
+      "translator": null,
+      "text_type": "paper_summary"
+    },
+    {
+      "id": "3e60374c-f5db-4e1b-8d8e-407c7bc2a2f8",
+      "author": "Benson Mates",
+      "work": "Stoic Logic",
+      "locator": null,
+      "translator": null,
+      "text_type": "paper_summary"
+    },
+    {
+      "id": "df555ec8-e886-440d-9d99-b7376a22b63a",
+      "author": "Cicero",
+      "work": "Academica",
+      "locator": null,
+      "translator": "C.D. Yonge",
+      "text_type": "primary"
+    },
+    {
+      "id": "304a8e1a-bb38-4e85-9ab9-3c5e80b5f411",
+      "author": "Benson Mates",
+      "work": "Stoic Logic",
+      "locator": null,
+      "translator": null,
+      "text_type": "paper_summary"
+    },
+    {
+      "id": "7f047d3a-ebec-40a8-b0f4-93c6ee32aaf4",
+      "author": "Cicero",
+      "work": "De Fato",
+      "locator": null,
+      "translator": "C.D. Yonge",
+      "text_type": "primary"
+    },
+    {
+      "id": "fcdf4b9c-1f28-4d6b-89a3-936a405e584e",
+      "author": "Benson Mates",
+      "work": "Stoic Logic",
+      "locator": null,
+      "translator": null,
+      "text_type": "paper_summary"
+    },
+    {
+      "id": "abad08b2-9df3-4113-aa12-c6872e3114b0",
+      "author": "Benson Mates",
+      "work": "Stoic Logic",
+      "locator": null,
+      "translator": null,
+      "text_type": "paper_summary"
+    },
+    {
+      "id": "bb329ba6-71a0-4bd3-8178-77231d997169",
+      "author": "Benson Mates",
+      "work": "Stoic Logic",
+      "locator": null,
+      "translator": null,
+      "text_type": "paper_summary"
+    },
+    {
+      "id": "0a067341-0d1f-4b6f-ba8b-56dd386eac24",
+      "author": "Susanne Bobzien",
+      "work": "Logic (Cambridge History of Hellenistic Philosophy), part 1: assertibles and arguments",
+      "locator": null,
+      "translator": null,
+      "text_type": "paper_summary"
+    },
+    {
+      "id": "83cb9778-642e-4abb-921e-7fb5c0ac00dd",
+      "author": "Susanne Bobzien",
+      "work": "Logic (Cambridge History of Hellenistic Philosophy), part 1: assertibles and arguments",
+      "locator": null,
+      "translator": null,
+      "text_type": "paper_summary"
+    }
+  ],
+  "passages": {
+    "4efe45f7-9f29-4a94-94c1-6c2cbc23bc22": "is connected in this manner, “If it is day, it shines,” how great a contest there is;—Diodorus has one opinion, Philo another, Chrysippus a third. Need I say more? In how many points does Chrysippus himself differ from Cleanthes, his own teacher? Again, do not two of the very princes of the dialecticians, Antipater and Archidemus, men most devoted to hypothesis, disagree in numbers of things?",
+    "14f8f3d9-bf33-4ed6-a6ed-ae36b9bfdc6b": "This conjunction guarantees that one or other of the alternatives is false. A causal proposition is constructed by means of the conjunction “Because,” e.g. “Because it is day, it is light.” For the first clause is, as it were, the cause of the second. ... Further, among propositions there are some which in respect of truth and falsehood stand opposed to one another, of which the one is the negative of the other, as e.g. the propositions “It is day” and “It is not day.” A hypothetical proposition is therefore true, if the contradictory of its conclusion is incompatible with its premiss, e.g. “If it is day, it is light.” This is true. For the statement “It is not light,” contradicting the conclusion, is incompatible with the premiss “It is day.” On the other hand, a hypothetical proposition is false, if the contradictory of its conclusion does not conflict with the premiss, e.g. “If it is day, Dion is walking.” For the statement “Dion is not walking” does not conflict with the premiss “It is day.” SECTION 74. . An inferential proposition is true if starting from a true premiss it also has a consequent conclusion, as e.g. “Since it is day, the sun is above the horizon.” But it is false if it starts from a false premiss or has an inconsequent conclusion, as e.g. “Since it is night, Dion is walking,” if this be said in day-time.",
+    "acc6e721-4a81-421d-8660-5f5c496ddb95": "",
+    "0188bfdf-30f2-4517-8244-1fa27d5ae588": "An example of a negative proposition is “It is not day.” Of the negative proposition one species is the double negative. By double negative is meant the negation of a negation, e.g. “It is not not-day.” Now this presupposes that it is day. SECTION 70. . A denial contains a negative part or particle and a predication: such as this, “No one is walking.” ... A definitive proposition is one that consists of a demonstrative in the nominative case and a predicate, as “This man is walking.” An indefinitive proposition is one that consists of an indefinite word or words and a predicate, e.g. “Some one is walking,” or “There’s some one walking”; “He is in motion.” SECTION 71. . Of propositions that are not simple the hypothetical, according to Chrysippus in his Dialectics and Diogenes in his Art of Dialectic , is one that is formed by means of the conditional conjunction “If.” Now this conjunction promises that the second of two things follows consequentially upon the first, as, for instance, “If it is day, it is light.” An inferential proposition according to Crinis in his Art of Dialectic is one which is introduced by the conjunction “Since” and consists of an initial proposition and a conclusion; for example, “Since it is day-time, it is light.” This conjunction guarantees both that the second thing follows from the first and that the first is really a fact. SECTION 72. . A coupled proposition is one which is put together by certain coupling conjunctions, e.g. “It is day-time and it is light.” A disjunctive proposition is one which is constituted such by the disjunctive conjunction “Either,” as e.g. “Either it is day or it is night.” This conjunction guarantees that one or other of the alternatives is false.",
+    "dfd1d864-021a-4b4a-b9b6-71223d8d16fb": "But if that conditional proposition is true, If you are born at the rising of the dog-star, you can never be drowned in the sea ; and if the first clause of this proposition is necessary (for in past propositions all statements which are true are necessary, according to Chrysippus, who disagrees with his master 270 ON PATE. Cleanthes, because they are immutable, and because what is past cannot be changed from true to false) — if the first member of the conditional proposition be necessary, the consequent is also necessary : although Chrysippus denies the universal applicability of this principle. ... CHAPTER 8. On this topic Chrysippus exerts all his ingenuity. He pretends that the Chaldeans are deceived as much as other diviners ; and that they cannot avail themselves of conditional propositions like the foregoing ... He would rather have them announce the prognostic in this fashion, — \" It is not the case that if any one is born under the dog-star he will be drowned in the sea.\" What an excel lent joke ! Rather than agree with the rational Diodorus, he sets about instructing the Chaldeans how they should frame their responses. I ask, then, if the Chaldeans should allow themselves to change affirmative indefinites into negative indefinite conjunctives, why may not the professors of medicine and mathematics, and other sciences, do the same ?",
+    "c2b4213b-ce17-40e8-91bf-3f05d77fc7d1": "",
+    "3e60374c-f5db-4e1b-8d8e-407c7bc2a2f8": "",
+    "df555ec8-e886-440d-9d99-b7376a22b63a": "I ask, if those things cannot be explained, and if no means of judging of them is discovered, so that you can answer whether they are true or false, then what has become of that definition,—“That a proposition (_effatum_) is something which is either true or false?” ... What then do you think of this conclusion,—“If you say that the sun shines, and if you speak truth, therefore the sun does shine?” At all events you approve of the kind of argument, and you say that the conclusion has been most correctly inferred. Therefore, in teaching, you deliver that as the first mood in which to draw conclusions. Either, therefore, you will approve of every other conclusion in the same mood, or that art of yours is good for nothing. ... These are the arguments of Chrysippus, which even he himself did not refute. For what could he do with such a conclusion as this,—“If it shines, it shines: but it does shine, therefore it does shine?” He must give in; for the principle of the connexion compels you to grant the last proposition after you have once granted the first.",
+    "304a8e1a-bb38-4e85-9ab9-3c5e80b5f411": "",
+    "7f047d3a-ebec-40a8-b0f4-93c6ee32aaf4": "What proposition is there which, by the employment of such means, cannot be changed from a conditional affirmative into a negative conjunctive ? ... There are many ways of enunciating a proposition, but thei-e is no more distorted one than that which Chrysippus wishes the Chal deans to put up with in order to please. ... CHAPTER 9. But let us return to the question concerning possibility, so warmly contested by Diodorus, in which the question is examined, What is the signification of the term possible ? Diodorus asserts that nothing is possible, except what either is true or is going to be so. This statement comes to this, that nothing happens which is not unavoidable ; and that every thing which is possible either exists now, or will exist ; and that things future, being certain, can no more be changed from true to false than things past ;",
+    "fcdf4b9c-1f28-4d6b-89a3-936a405e584e": "",
+    "abad08b2-9df3-4113-aa12-c6872e3114b0": "",
+    "bb329ba6-71a0-4bd3-8178-77231d997169": "",
+    "0a067341-0d1f-4b6f-ba8b-56dd386eac24": "",
+    "83cb9778-642e-4abb-921e-7fb5c0ac00dd": ""
+  }
+}

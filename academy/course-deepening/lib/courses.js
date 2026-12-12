@@ -82,6 +82,16 @@ const COURSES = {
     outFile: 'phil707_deepened.ts',
     outExport: 'PHIL707_DEEPENED',
   },
+  'phil-801': {
+    code: 'PHIL 801',
+    title: "Chrysippus' Syllogistic: Reconstruction, Evidence, Proof",
+    file: 'phil801.ts',
+    sessionsExport: 'PHIL_801_SESSIONS_SOURCE',
+    readingFile: 'phil801_reading.ts',
+    readingExport: 'PHIL801_READING',
+    outFile: 'phil801_deepened.ts',
+    outExport: 'PHIL801_DEEPENED',
+  },
 };
 
 module.exports = { COURSES };
