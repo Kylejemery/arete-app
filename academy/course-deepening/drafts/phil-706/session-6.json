@@ -1,0 +1,324 @@
+{
+  "course": "phil-706",
+  "session_id": 6,
+  "title": "The Practice: Delay, the Evening Review, and the Morning Preparation",
+  "generated_at": "2026-12-12T14:44:00.780Z",
+  "model": "claude",
+  "models_used": [
+    "claude"
+  ],
+  "effort": null,
+  "method": "Written in a Claude thread from rag_corpus searches, no API run. Every quotation was checked against the stored passage by SQL.",
+  "sql_checked_at": "2026-12-12: 53 quotations and 16 cited passages checked against rag_corpus, 0 failed",
+  "status": "accepted",
+  "problems": [],
+  "stats": {
+    "briefingWords": 313,
+    "sessionWords": 2481,
+    "parts": 4,
+    "distinctCites": 16
+  },
+  "usage": {},
+  "cost_usd": 0,
+  "briefing": [
+    {
+      "text": "The argument is finished. What remains is training, because a doctrine that convicts anger of a false judgment has one honest consequence: the judgment has to be caught and refused where it happens, in traffic, in meetings, at the dinner table. Seneca wrote much of On Anger as a manual for exactly this, and the session draws out three practices from it. The first is delay, because anger's verdict is easiest to sign while the impression is fresh: \"No one will postpone his anger: yet delay is the best remedy for it.\" The second is the evening review, Seneca's nightly hearing on his own day. The third is the morning preparation, Marcus' 2.1, which you will now stop reading and start writing.",
+      "cites": [
+        "f0c39907-91f8-4fe2-b56b-6787d2b1abdc",
+        "587e27b8-7983-43b4-8600-7d8afaf026d0",
+        "4b544a66-2eae-4c9d-b164-9b7c1cab7faa"
+      ]
+    },
+    {
+      "text": "Read Book 2, chapters 22 to 36, and Book 3, chapters 10 to 13, with a pencil, marking every concrete instruction rather than every fine sentence. Seneca opens the practical part with the cause, and the cause tells you where to work: \"the cause of anger is the belief that we are injured; this belief, therefore, should not be lightly entertained.\" Then read On Anger 3.36 slowly, twice. It is a page long and holds the most personal sentence in the treatise: \"I make use of this privilege, and daily plead my cause before myself.\"",
+      "cites": [
+        "c274c456-9a9a-43b4-afea-9a85efd72c56",
+        "f0c39907-91f8-4fe2-b56b-6787d2b1abdc",
+        "587e27b8-7983-43b4-8600-7d8afaf026d0"
+      ]
+    },
+    {
+      "text": "This session also opens your practicum review. Five weeks of entries are now evidence. Before the session, read your log straight through and answer two questions in writing: which judgment turns up most often in your episodes, and what standing belief about the good does it rest on? Seneca's own diagnosis is a fair first guess: \"It is, I repeat, the setting a great value on trifles that is the cause of your anger and madness.\" The course ends not when you can state the argument but when the argument meets an ordinary Tuesday and holds.",
+      "cites": [
+        "209adddf-1fe4-4cc4-9985-29cf07e35d28"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "title": "Delay: The First Remedy",
+      "paragraphs": [
+        {
+          "text": "Seneca begins his practical advice where Session 3 ended, with the cause: \"the cause of anger is the belief that we are injured; this belief, therefore, should not be lightly entertained.\" Everything practical follows from that sentence. If anger exists only when the mind assents to an impression of injury, the first remedy is to hold back assent long enough for the impression to be examined. \"We ought not to fly into a rage even when the injury appears to be open and distinct: for some false things bear the semblance of truth.\" He also gives the reason delay is rational and not merely soothing: \"for a punishment which has been postponed may yet be inflicted, but when once inflicted cannot be recalled.\" Waiting costs almost nothing. A response that is right at the first second is still right ten minutes later, and one that is wrong can still be stopped.",
+          "cites": [
+            "c274c456-9a9a-43b4-afea-9a85efd72c56"
+          ]
+        },
+        {
+          "text": "In Book 2, chapter 29, Seneca names the remedy outright: \"The greatest remedy for anger is delay: beg anger to grant you this at the first, not in order that it may pardon the offence, but that it may form a right judgment about it.\" Notice what he asks for. Not forgiveness, which anger would refuse, but a hearing, which even anger can grant. He adds a promise and a caution: \"if it delays, it will come to an end,\" but \"Do not attempt to quell it all at once, for its first impulses are fierce.\" Book 3 returns to the point with a sharper image: \"No one will postpone his anger: yet delay is the best remedy for it, because it allows its first glow to subside, and gives time for the cloud which darkens the mind either to disperse or at any rate to become less dense.\" Then he offers an observation you can test this week: \"some will grow lighter after an interval, not of a day, but even of an hour: some will vanish altogether.\"",
+          "cites": [
+            "4523a053-e418-4889-b936-fa6cffbbf013",
+            "f0c39907-91f8-4fe2-b56b-6787d2b1abdc"
+          ]
+        },
+        {
+          "text": "Why should time help, if anger is a judgment and not a mood? Because the impression that anger assents to is at its largest in the first moments, when the injury fills the whole field of view and the offender seems to be nothing but malice. Delay does not argue with that impression. It outlasts the swelling, until the judgment that seemed obvious shows itself as a claim, and a claim can be examined. Seneca drew the contrast in Book 1 as two ways of running a court: \"Reason gives each side time to plead; moreover, she herself demands adjournment, that she may have sufficient scope for the discovery of the truth; whereas anger is in a hurry.\" Delay is reason's request for an adjournment. You are not calming yourself down. You are letting the evidence arrive before the verdict.",
+          "cites": [
+            "d4f98a17-dfa4-444f-bb59-c7a32078f209"
+          ]
+        },
+        {
+          "text": "Seneca is not embarrassed by small tactics, and you need not be either. \"Whenever a controversy seems likely to be longer or more keenly disputed than usual, let us check its first beginnings, before it gathers strength,\" because \"it is easier to stand aloof than to extricate oneself from a struggle.\" He reports a stranger device from Sextius: \"Some angry people, as Sextius remarks, have been benefited by looking at the glass,\" shocked by the change in their own faces. Seneca doubts the mirror cures anyone in the moment, \"because when he came to the mirror to change his mind, he had changed it already,\" but the point survives his doubt. The outward signs of anger are worth noticing, because noticing them opens a gap between the impression and the assent. Walk before replying. Write the message and keep it until morning. None of this is the cure. All of it keeps the judgment unsigned until the examining mind arrives, and when you sign anyway, the episode goes into the log whole, as evidence and not as failure.",
+          "cites": [
+            "6f0c7285-bbc7-4751-8731-6fd572875dd7",
+            "cff108cd-20ff-45c7-924a-b2ddf5a2d6c2"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "The Trial in the Interval",
+      "paragraphs": [
+        {
+          "text": "Delay is not empty waiting. Seneca fills the interval with a trial, and his questions line up with the fields of your practicum. Against the first clause of anger, I was wronged, he asks whether the charge is even true. \"Now, we ought to be slow to believe what is told us. Many tell lies in order to deceive us, and many because they are themselves deceived.\" He makes the reader feel the double standard: \"If you were about to give sentence in court about ever so small a sum of money, you would take nothing as proved without a witness.\" Yet with a friend the standard collapses: \"And do you condemn your friend offhand? Are you angry with him before you hear his story, before you have cross-examined him\"? His instruction reverses the usual roles. We ought \"to plead the cause of the absent against ourselves,\" acting as the offender's advocate before we act as his judge.",
+          "cites": [
+            "4523a053-e418-4889-b936-fa6cffbbf013",
+            "c274c456-9a9a-43b4-afea-9a85efd72c56"
+          ]
+        },
+        {
+          "text": "Against the hidden claim of culpability, the claim that he chose it, Seneca asks the question of Session 5. \"No one considers the intention of the doer, but merely the thing done,\" and yet we ought to ask \"whether he did it intentionally or accidentally, under compulsion or under a mistake.\" He also notes how much of the work we do ourselves: \"A large part of mankind manufacture their own grievances either by entertaining unfounded suspicions or by exaggerating trifles. Anger often comes to us, but we often go to it.\" In Book 3, chapter 24, he offers a set of answers that sound too neat to be serious until you try them: \"Is he a friend? then he did not intend to do it. Is he an enemy? then in doing it he did his duty. If he be a sensible man, let us believe his excuses; if a fool, let us grant him pardon.\"",
+          "cites": [
+            "f0c39907-91f8-4fe2-b56b-6787d2b1abdc",
+            "94766ff9-3c1f-4d5f-8eb3-336d70ef5b3b"
+          ]
+        },
+        {
+          "text": "Against the second clause, that payback is fitting, the trial calls one last witness, yourself. Seneca asks for the sentence no one says aloud: \"I myself have done or might have done this very thing which I am angry with another for doing.\" He asks us to \"put ourselves in the place of him with whom we are angry,\" and then widens the frame to the whole species: \"We all are hasty and careless, we all are untrustworthy, dissatisfied, and ambitious.\" The conclusion is the mirror of Session 5 in Seneca's plainest words: \"Every one of us therefore will find in his own breast the vice which he blames in another.\" And so \"we are bad men, living among bad men: there is only one thing which can afford us peace, and that is to agree to forgive one another.\" Seneca does not drop consequences from the picture. To the objection that the offender then goes unpunished, he answers that \"the greatest punishment for having done harm is the sense of having done it.\"",
+          "cites": [
+            "f0c39907-91f8-4fe2-b56b-6787d2b1abdc",
+            "2244b414-f375-4625-bcfc-5fbef17a6ebb"
+          ]
+        },
+        {
+          "text": "Read your practicum fields again with this in mind. The protocol was never a diary format. It was the record of a trial, and for five weeks you have been training as its judge. The field that asks what happened is Seneca's question about witnesses. The field that asks what the offender believed was good is his question about intention. The field that asks what you would have done in the offender's place is his question about your own breast. The delay is simply the time in which these questions get asked. Seneca's summary of the verdict they tend to reach is short: \"the plea of ignorance holds equally good in every case.\"",
+          "cites": [
+            "2244b414-f375-4625-bcfc-5fbef17a6ebb"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "The Evening Review: On Anger 3.36",
+      "paragraphs": [
+        {
+          "text": "The second practice is a nightly review, and Seneca credits it to the philosopher Sextius. In On Anger 3.36 he sets down the rule, \"The spirit ought to be brought up for examination daily,\" and the three questions Sextius asked himself each night once he had gone to bed: \"What bad habit of yours have you cured to-day? what vice have you checked? in what respect are you better?\" The reason is a claim about anger itself: \"Anger will cease, and become more gentle, if it knows that every day it will have to appear before the judgment seat.\" Seneca adds a reward that anyone who has tried the practice will recognize: \"how sweet is the sleep which follows this self-examination?\"",
+          "cites": [
+            "487ffe06-92a8-4680-9972-a969f09f245d",
+            "587e27b8-7983-43b4-8600-7d8afaf026d0"
+          ]
+        },
+        {
+          "text": "Then comes the most personal passage in the treatise. \"I make use of this privilege, and daily plead my cause before myself: when the lamp is taken out of my sight, and my wife, who knows my habit, has ceased to talk, I pass the whole day in review before myself, and repeat all that I have said and done.\" Nothing is skipped: \"I conceal nothing from myself, and omit nothing.\" The hearing carries no fear, because it hands down no sentence beyond one instruction: \"I pardon you this time: see that you never do that anymore.\" Read the design closely. It is daily and complete, because anger hides in episodes too small to seem worth reviewing. It is private and unafraid, because shame blurs the very record it needs. And it ends in pardon rather than punishment, which is the doctrine of Session 5 turned on oneself.",
+          "cites": [
+            "587e27b8-7983-43b4-8600-7d8afaf026d0"
+          ]
+        },
+        {
+          "text": "Seneca's recorded findings are almost comically concrete, and that is the lesson. One reads: \"In that dispute you spoke too contentiously: do not for the future argue with ignorant people: those who have never been taught are unwilling to learn.\" Another: \"You reprimanded that man with more freedom than you ought, and consequently you have offended him instead of amending his ways.\" The correction is not a vague resolution but a rule shaped for reuse: in such cases \"you should look carefully, not only to the truth of what you say, but also whether the person to whom you speak can bear to be told the truth.\" The next chapter reads like the rest of the same night's notes: \"At the dinner-table some jokes and sayings intended to give you pain have been directed against you: avoid feasting with low people.\" The product of the review is not guilt. It is a corrected set of instructions for tomorrow.",
+          "cites": [
+            "587e27b8-7983-43b4-8600-7d8afaf026d0"
+          ]
+        },
+        {
+          "text": "From tonight, your practicum's evening step takes this full form, every night, whether or not the day held an episode. The quiet days matter as much as the loud ones. Scan them for near misses, the impressions that arrived and were refused, and note what refused them, because that is your working technique and you should know its name. Scan them too for small angers that never reached the log because they looked like being right. For a logged episode, fill in what the moment could not: what the delay showed, what the offender's idea of the good was once you could ask calmly, and what the corrected response would have been. Close with Sextius' three questions as Seneca gives them, word for word. Seneca's own comment on the practice is the best encouragement for keeping it: \"A good man delights in receiving advice: all the worst men are the most impatient of guidance.\"",
+          "cites": [
+            "487ffe06-92a8-4680-9972-a969f09f245d",
+            "587e27b8-7983-43b4-8600-7d8afaf026d0"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "The Morning Preparation: Writing Your Own 2.1",
+      "paragraphs": [
+        {
+          "text": "The evening review corrects what is past. The morning preparation equips you for what is coming. Seneca states its principle in the chapter after the review: \"Be prepared to submit to much. Is anyone surprised at being cold in winter? at being sick at sea? or at being jostled in the street? The mind is strong enough to bear those evils for which it is prepared.\" Marcus gives the same principle a homely image in Meditations 8.15: \"Remember that as it is a shame to be surprised if the fig-tree produces figs, so it is to be surprised if the world produces such and such things of which it is productive.\" Surprise is the impression's best ally, because it makes the injury feel like an outrage against the order of things. Forecasting takes surprise away.",
+          "cites": [
+            "b2a0a982-5b3e-4ecf-86c7-3e4c511f9175",
+            "4cf8fa63-7230-47f2-aeef-46a159e3fe2b"
+          ]
+        },
+        {
+          "text": "You have read Meditations 2.1 in two courses. This week you write your own, because Marcus' busybody, ungrateful, arrogant, deceitful, envious and unsocial were his own daily company, and yours is different. Seneca's version of the exercise names the people he expects to meet: \"Many men will meet me who are drunkards, lustful, ungrateful, greedy, and excited by the frenzy of ambition.\" A forecast works only when it is specific enough to be recognized on contact: the colleague who takes credit in the morning meeting, the relative who criticizes sideways, the driver at the merge. Even Seneca's petty example belongs on the list: \"When you are not given a sufficiently distinguished place at table you have begun to be angry with your fellow-guests, with your host, and with him who is preferred above you.\" His answer is a single question: \"Can a cushion give you honour or take it away?\"",
+          "cites": [
+            "4b544a66-2eae-4c9d-b164-9b7c1cab7faa",
+            "1cdcd90e-f166-4d96-b12a-b56ffd3b2f2b",
+            "b2a0a982-5b3e-4ecf-86c7-3e4c511f9175"
+          ]
+        },
+        {
+          "text": "Follow Marcus' three movements, and give the second the most care. First comes the forecast: today I will meet, followed by your actual roster, named by behavior rather than by name. Then the diagnosis, where the whole course has to fit into one clause. Marcus wrote: \"All these things happen to them by reason of their ignorance of what is good and evil.\" Make it specific for each figure on your list. The credit taker believes standing is safety; the sideways critic believes control is love. When you write the mistaken good for each person at dawn, the analysis is already done at the moment of contact, and the impression arrives already answered. Then the consequence, in Marcus' words or your own: \"I can neither be injured by any of them, for no one can fix on me what is ugly, nor can I be angry with my kinsman, nor hate him.\" End, if you like, with the fig tree turned on yourself: to be surprised that the credit taker took credit is to be surprised that figs are figs.",
+          "cites": [
+            "4b544a66-2eae-4c9d-b164-9b7c1cab7faa",
+            "4cf8fa63-7230-47f2-aeef-46a159e3fe2b"
+          ]
+        },
+        {
+          "text": "The three practices fit together into one day. The morning preparation loads the diagnosis, the delay holds the gate at the moment of contact, and the evening review examines the record and corrects the instructions. Judgment is tended at dawn, defended at noon and examined at night. The aim is not grim suppression, since the doctrine has removed the thing suppression would be needed for. The aim is that the correct reading arrives faster than the false impression. Marcus says what the trained state looks like, and it is not gray detachment: \"to be moved by passion is not manly, but that mildness and gentleness, as they are more agreeable to human nature, so also are they more manly.\" And again: \"For in the same degree in which a man's mind is nearer to freedom from all passion, in the same degree also is it nearer to strength.\" You will come to the capstone with an argument, five weeks of evidence and a morning text in your own hand. The capstone will try to take all three away from you. Keeping them is the final exercise.",
+          "cites": [
+            "922c3fbd-3575-4a11-9481-d5b70908d6f6"
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "f0c39907-91f8-4fe2-b56b-6787d2b1abdc",
+      "author": "Seneca",
+      "work": "On Anger",
+      "locator": "3.11–3.12",
+      "translator": "Aubrey Stewart",
+      "text_type": "primary"
+    },
+    {
+      "id": "587e27b8-7983-43b4-8600-7d8afaf026d0",
+      "author": "Seneca",
+      "work": "On Anger",
+      "locator": "3.36–3.37",
+      "translator": "Aubrey Stewart",
+      "text_type": "primary"
+    },
+    {
+      "id": "4b544a66-2eae-4c9d-b164-9b7c1cab7faa",
+      "author": "Marcus Aurelius",
+      "work": "Meditations",
+      "locator": "2.1",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "c274c456-9a9a-43b4-afea-9a85efd72c56",
+      "author": "Seneca",
+      "work": "On Anger",
+      "locator": "2.21–2.23",
+      "translator": "Aubrey Stewart",
+      "text_type": "primary"
+    },
+    {
+      "id": "209adddf-1fe4-4cc4-9985-29cf07e35d28",
+      "author": "Seneca",
+      "work": "On Anger",
+      "locator": "3.34–3.35",
+      "translator": "Aubrey Stewart",
+      "text_type": "primary"
+    },
+    {
+      "id": "4523a053-e418-4889-b936-fa6cffbbf013",
+      "author": "Seneca",
+      "work": "On Anger",
+      "locator": "2.28–2.29",
+      "translator": "Aubrey Stewart",
+      "text_type": "primary"
+    },
+    {
+      "id": "d4f98a17-dfa4-444f-bb59-c7a32078f209",
+      "author": "Seneca",
+      "work": "On Anger",
+      "locator": "1.17–1.18",
+      "translator": "Aubrey Stewart",
+      "text_type": "primary"
+    },
+    {
+      "id": "6f0c7285-bbc7-4751-8731-6fd572875dd7",
+      "author": "Seneca",
+      "work": "On Anger",
+      "locator": "3.8–3.9",
+      "translator": "Aubrey Stewart",
+      "text_type": "primary"
+    },
+    {
+      "id": "cff108cd-20ff-45c7-924a-b2ddf5a2d6c2",
+      "author": "Seneca",
+      "work": "On Anger",
+      "locator": "2.35–2.36",
+      "translator": "Aubrey Stewart",
+      "text_type": "primary"
+    },
+    {
+      "id": "94766ff9-3c1f-4d5f-8eb3-336d70ef5b3b",
+      "author": "Seneca",
+      "work": "On Anger",
+      "locator": "3.23–3.25",
+      "translator": "Aubrey Stewart",
+      "text_type": "primary"
+    },
+    {
+      "id": "2244b414-f375-4625-bcfc-5fbef17a6ebb",
+      "author": "Seneca",
+      "work": "On Anger",
+      "locator": "3.26",
+      "translator": "Aubrey Stewart",
+      "text_type": "primary"
+    },
+    {
+      "id": "487ffe06-92a8-4680-9972-a969f09f245d",
+      "author": "Seneca",
+      "work": "On Anger",
+      "locator": "3.35–3.36",
+      "translator": "Aubrey Stewart",
+      "text_type": "primary"
+    },
+    {
+      "id": "b2a0a982-5b3e-4ecf-86c7-3e4c511f9175",
+      "author": "Seneca",
+      "work": "On Anger",
+      "locator": "3.37–3.39",
+      "translator": "Aubrey Stewart",
+      "text_type": "primary"
+    },
+    {
+      "id": "4cf8fa63-7230-47f2-aeef-46a159e3fe2b",
+      "author": "Marcus Aurelius",
+      "work": "Meditations",
+      "locator": "8.15",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "1cdcd90e-f166-4d96-b12a-b56ffd3b2f2b",
+      "author": "Seneca",
+      "work": "On Anger",
+      "locator": "2.10–2.11",
+      "translator": "Aubrey Stewart",
+      "text_type": "primary"
+    },
+    {
+      "id": "922c3fbd-3575-4a11-9481-d5b70908d6f6",
+      "author": "Marcus Aurelius",
+      "work": "Meditations",
+      "locator": "11.18",
+      "translator": "George Long",
+      "text_type": "primary"
+    }
+  ],
+  "passages": {
+    "f0c39907-91f8-4fe2-b56b-6787d2b1abdc": "12. A large part of mankind manufacture their own grievances either by entertaining unfounded suspicions or by exaggerating trifles. Anger often comes to us, but we often go to it. It ought never to be sent for: even when it falls in our way it ought to be flung aside. No one says to himself, “I myself have done or might have done this very thing which I am angry with another for doing.” No one considers the intention of the doer, but merely the thing done . yet we ought to think about him, and whether he did it intentionally or accidentally, under compulsion or under a mistake ... Let us put ourselves in the place of him with whom we are angry ... No one will postpone his anger: yet delay is the best remedy for it, because it allows its first glow to subside, and gives time for the cloud which darkens the mind either to disperse or at any rate to become less dense. Of these wrongs which drive you frantic, some will grow lighter after an interval, not of a day, but even of an hour: some will vanish altogether.",
+    "587e27b8-7983-43b4-8600-7d8afaf026d0": "I make use of this privilege, and daily plead my cause before myself: when the lamp is taken out of my sight, and my wife, who knows my habit, has ceased to talk, I pass the whole day in review before myself, and repeat all that I have said and done: I conceal nothing from myself, and omit nothing: for why should I be afraid of any of my shortcomings, when it is in my power to say, “I pardon you this time: see that you never do that anymore? In that dispute you spoke too contentiously: do not for the future argue with ignorant people: those who have never been taught are unwilling to learn. You reprimanded that man with more freedom than you ought, and consequently you have offended him instead of amending his ways: in dealing with other cases of the kind, you should look carefully, not only to the truth of what you say, but also whether the person to whom you speak can bear to be told the truth.” A good man delights in receiving advice: all the worst men are the most impatient of guidance. 37. At the dinner-table some jokes and sayings intended to give you pain have been directed against you: avoid feasting with low people.",
+    "4b544a66-2eae-4c9d-b164-9b7c1cab7faa": "Begin the morning by saying to thyself, I shall meet with the busybody, the ungrateful, arrogant, deceitful, envious, unsocial. All these things happen to them by reason of their ignorance of what is good and evil. But I who have seen the nature of the good that it is beautiful, and of the bad that it is ugly, and the nature of him who does wrong, that it is akin to me; not [only] of the same blood or seed, but that it participates in [the same] intelligence and [the same] portion of the divinity, I can neither be injured by any of them, for no one can fix on me what is ugly, nor can I be angry with my kinsman, nor hate him. For we are made for co-operation, like feet, like hands, like eyelids, like the rows of the upper and lower teeth. To act against one another, then, is contrary to nature; and it is acting against one another to be vexed and to turn away.",
+    "c274c456-9a9a-43b4-afea-9a85efd72c56": "22. These precepts, however, apply to our children: in ourselves the accident of birth and our education no longer admits of either mistakes or advice; we must deal with what follows. Now we ought to fight against the first causes of evil: the cause of anger is the belief that we are injured; this belief, therefore, should not be lightly entertained. We ought not to fly into a rage even when the injury appears to be open and distinct: for some false things bear the semblance of truth. ... We ought, therefore, to plead the cause of the absent against ourselves, and to keep Our anger in abeyance: for a punishment which has been postponed may yet be inflicted, but when once inflicted cannot be recalled.",
+    "209adddf-1fe4-4cc4-9985-29cf07e35d28": "Believe me, the things which cause us such great heat are trifles, the sort of things that children fight and squabble over: there is nothing serious, nothing important in all that we do with such gloomy faces. It is, I repeat, the setting a great value on trifles that is the cause of your anger and madness.",
+    "4523a053-e418-4889-b936-fa6cffbbf013": "29. The greatest remedy for anger is delay: beg anger to grant you this at the first, not in order that it may pardon the offence, but that it may form a right judgment about it :- if it delays, it will come to an end. Do not attempt to quell it all at once, for its first impulses are fierce; by plucking away its parts we shall remove the whole. We are made angry by some things which we learn at second-hand, and by some which we ourselves hear or see. Now, we ought to be slow to believe what is told us. Many tell lies in order to deceive us, and many because they are themselves deceived. ... If you were about to give sentence in court about ever so small a sum of money, you would take nothing as proved without a witness, and a witness would count for nothing except on his oath. ... And do you condemn your friend offhand? Are you angry with him before you hear his story, before you have cross-examined him, before he can know either who is his accuser or with what he is charged.",
+    "d4f98a17-dfa4-444f-bb59-c7a32078f209": "18. Reason gives each side time to plead; moreover, she herself demands adjournment, that she may have sufficient scope for the discovery of the truth; whereas anger is in a hurry: reason wishes to give a just decision; anger wishes its decision to be thought just",
+    "6f0c7285-bbc7-4751-8731-6fd572875dd7": "Whenever a controversy seems likely to be longer or more keenly disputed than usual, let us check its first beginnings, before it gathers strength. A dispute nourishes itself as it proceeds, and takes hold of those who plunge too deeply into it: it is easier to stand aloof than to extricate oneself from a struggle.",
+    "cff108cd-20ff-45c7-924a-b2ddf5a2d6c2": "36. Some angry people, as Sextius remarks, have been benefited by looking at the glass: they have been struck by so great an alteration in their own appearance ... You say, that you do not believe that any one was ever scared out of anger by a mirror: and why not? because when he came to the mirror to change his mind, he had changed it already",
+    "94766ff9-3c1f-4d5f-8eb3-336d70ef5b3b": "Is he a friend? then he did not intend to do it. Is he an enemy? then in doing it he did his duty. If he be a sensible man, let us believe his excuses; if a fool, let us grant him pardon; whatever he may be, let us say to ourselves on his behalf, that even the wisest of men are often in fault",
+    "2244b414-f375-4625-bcfc-5fbef17a6ebb": "Because, of course, they evidently do not know what they are doing: a man be not responsible for his actions, what does it matter by what malady he became so : the plea of ignorance holds equally good in every case. “What then?” say you, “shall he not be punished?” He will be, even supposing that you do not wish it: for the greatest punishment for having done harm is the sense of having done it ... We all are hasty and careless, we all are untrustworthy, dissatisfied, and ambitious: nay, why do I try to hide our common wickedness by a too partial description? we all are bad. Every one of us therefore will find in his own breast the vice which he blames in another. ... Let us therefore be more gentle one to another: we are bad men, living among bad men: there is only one thing which can afford us peace, and that is to agree to forgive one another.",
+    "487ffe06-92a8-4680-9972-a969f09f245d": "36. All our senses should be educated into strength: they are naturally able to endure much, provided that the spirit forbears to spoil them. The spirit ought to be brought up for examination daily. It was the custom of Sextius when the day was over, and he had betaken himself to rest, to inquire of his spirit: “What bad habit of yours have you cured to-day? what vice have you checked? in what respect are you better?” Anger will cease, and become more gentle, if it knows that every day it will have to appear before the judgment seat. What can be more admirable than this fashion of discussing the whole of the day’s events? how sweet is the sleep which follows this self-examination?",
+    "b2a0a982-5b3e-4ecf-86c7-3e4c511f9175": "Be prepared to submit to much. Is anyone surprised at being cold in winter? at being sick at sea? or at being jostled in the street? The mind is strong enough to bear those evils for which it is prepared. When you are not given a sufficiently distinguished place at table you have begun to be angry with your fellow-guests, with your host, and with him who is preferred above you. Idiot! What difference can it make what part of the couch you rest upon? Can a cushion give you honour or take it away?",
+    "4cf8fa63-7230-47f2-aeef-46a159e3fe2b": "Remember that as it is a shame to be surprised if the fig-tree produces figs, so it is to be surprised if the world produces such and such things of which it is productive; and for the physician and the helmsman it is a shame to be surprised if a man has a fever, or if the wind is unfavorable.",
+    "1cdcd90e-f166-4d96-b12a-b56ffd3b2f2b": "The wise man, therefore, being tranquil, and dealing candidly with mistakes, not an enemy to but an improver of sinners, will go abroad every day in the following frame of mind: — “Many men will meet me who are drunkards, lustful, ungrateful, greedy, and excited by the frenzy of ambition.” He will view all these as benignly as a physician does his patients. When a man’s ship leaks freely through its opened seams, does he become angry with the sailors or the ship itself? No; instead of that, he tries to remedy it: he shuts out some water, bales out some other, closes all the holes that he can see, and by ceaseless labour counteracts those which are out of sight and which let water into the hold; nor does he relax his efforts because as much water as he pumps out runs in again. We need a long-breathed struggle against permanent and prolific evils; not, indeed, to quell them, but merely to prevent their overpowering us.",
+    "922c3fbd-3575-4a11-9481-d5b70908d6f6": "And let this truth be present to thee in the excitement of anger, that to be moved by passion is not manly, but that mildness and gentleness, as they are more agreeable to human nature, so also are they more manly; and he who possesses these qualities possesses strength, nerves, and courage, and not the man who is subject to fits of passion and discontent. For in the same degree in which a man's mind is nearer to freedom from all passion, in the same degree also is it nearer to strength: and as the sense of pain is a characteristic of weakness, so also is anger."
+  }
+}
