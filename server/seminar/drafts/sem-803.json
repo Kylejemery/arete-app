@@ -1,0 +1,647 @@
+{
+  "objectives": [
+    "Present Diamond's account of why the histories of peoples differed so much, with his own examples and his own limits, before answering it.",
+    "Cross examine it from the Stoic texts on fortune, fate, providence and what is up to us: Epictetus, Seneca, Musonius Rufus, Marcus Aurelius and Cicero, with Plato, Montaigne and Augustine.",
+    "Keep apart the historian's question (why did this people win?) and the ethical one (how should a person meet what history deals out?), and say where they touch.",
+    "Defend, in a final paper, whether Stoic ethics survives an account of history in which geography decides almost everything."
+  ],
+  "units": [
+    {
+      "unit_number": 1,
+      "title": "Yali's question",
+      "objectives": [
+        "State Yali's question and Diamond's answer, that history went differently for different peoples because of their environments and not their biology, as strongly as he states it.",
+        "Use Diamond's distinction between proximate and ultimate causes, and his distinction between explaining an outcome and justifying it.",
+        "Explain the Stoic claims that reason is common to every human being, that all are citizens of one world city, and that fortune assigns stations but not worth.",
+        "Say where Diamond and the Stoics agree, and where the seminar's question begins: if geography deals out the fates of peoples, does it also deal out the chance to become good?"
+      ],
+      "key_concepts": [
+        "proximate and ultimate causes",
+        "explaining is not justifying",
+        "common reason (logos)",
+        "cosmopolis"
+      ],
+      "proctor_brief": "Begin with Yali's question in the student's own words, and ask why Diamond pushes it back from 1972 to 1500 and then to 11,000 BC. Have the student name the proximate causes and say why Diamond calls them only proximate. Then take his claim that explaining a conquest is not excusing it, and ask whether the Stoics make the same move when they separate a person's fortune from a person's worth. Press one point Diamond leaves open: he denies that peoples differ in ability, then guesses that New Guineans may be genetically superior. Is that consistent with his own thesis? Mastery: the student can state the thesis in one sentence, sort two causes into proximate and ultimate, and say what Epictetus or Seneca would add to Diamond's claim that peoples do not differ in worth.",
+      "readings": [
+        {
+          "source": "indexed",
+          "author": "Jared Diamond",
+          "work": "Guns, Germs, and Steel",
+          "section_key": "preface",
+          "role": "optional",
+          "reading_guide": "The paperback preface. Diamond calls the book a short history of everybody over 13,000 years. Mark his claim that the usual answers (capitalism, science, Confucian or Christian culture) are only proximate, and his image of history as an onion whose layers must be peeled back."
+        },
+        {
+          "source": "indexed",
+          "author": "Jared Diamond",
+          "work": "Guns, Germs, and Steel",
+          "section_key": "prologue",
+          "role": "assigned",
+          "reading_guide": "Yali's question of 1972 about the cargo, widened to the whole world. Note the three objections Diamond answers in advance: that explaining is justifying, that the book is Eurocentric, and that civilization means better or happier. Note the explanations he rejects (race, cold climates, river valleys) and his one sentence thesis about environments. He also promises that the Epilogue will weigh culture and individuals; keep that promise for Unit 10."
+        },
+        {
+          "source": "corpus",
+          "author": "Epictetus",
+          "work": "Discourses",
+          "role": "counter_reading",
+          "reading_guide": "On kinship with God: every human being shares in reason and so is a citizen of the world. Compare with Diamond's starting premise that peoples do not differ in ability.",
+          "section_labels": [
+            "1.8–1.9",
+            "1.9",
+            "1.9–1.10"
+          ]
+        },
+        {
+          "source": "corpus",
+          "author": "Marcus Aurelius",
+          "work": "Meditations",
+          "role": "counter_reading",
+          "reading_guide": "If reason is common, law is common, and we are fellow citizens of one city. Ask whether Marcus's world city has room for Diamond's very unequal world.",
+          "section_labels": [
+            "4.4"
+          ]
+        },
+        {
+          "source": "corpus",
+          "author": "Seneca",
+          "work": "Letters",
+          "role": "counter_reading",
+          "reading_guide": "Letter 47: the man you call a slave was born of the same seed. Fortune assigns stations; it does not assign worth. Set this beside Diamond's refusal to rank peoples by their outcomes.",
+          "section_labels": [
+            "46–47",
+            "47",
+            "47–48"
+          ]
+        }
+      ]
+    },
+    {
+      "unit_number": 2,
+      "title": "Same people, different islands",
+      "objectives": [
+        "Present Diamond's survey of the human past to 11,000 BC and his claim that no continent had a head start that explains what came later.",
+        "Present the Polynesian natural experiment: one ancestral people, different islands, societies that ranged from small bands to proto empires, and the Maori conquest of the Moriori in 1835.",
+        "Explain Musonius's claim that every human being is born with an inclination to virtue, and Seneca's claim that the exile carries his virtue with him wherever he is sent.",
+        "Distinguish what an environment shapes (food, numbers, tools, institutions, warfare) from what the Stoics say no place can touch."
+      ],
+      "key_concepts": [
+        "natural experiment",
+        "the six environmental variables",
+        "seeds of virtue",
+        "indifferents"
+      ],
+      "proctor_brief": "Have the student retell the Chatham Islands story from Chapter 2 and list the environmental variables Diamond uses to explain Polynesia. Then press the hard detail: the Moriori met in council and chose to offer peace rather than fight, and Diamond still calls the outcome predictable. Was their choice nothing, or was it the one thing that was theirs? Bring in Musonius: if the inclination to virtue is in everyone, what did a cold island take from the Moriori, and what could it not take? Ask also about the Maori leader's defence that the killing was their custom. Mastery: the student can name the variables, say what the Moriori chose and what was chosen for them, and give a Stoic verdict on both peoples that does not depend on who won.",
+      "readings": [
+        {
+          "source": "indexed",
+          "author": "Jared Diamond",
+          "work": "Guns, Germs, and Steel",
+          "section_key": "ch-1",
+          "role": "assigned",
+          "reading_guide": "Up to the starting line: from our split with the apes to 11,000 BC. Note how evenly Diamond spreads human ability, his view that hunters wiped out the big animals of Australia and the Americas, and his claim that an observer in 11,000 BC could not have predicted which continent would lead."
+        },
+        {
+          "source": "indexed",
+          "author": "Jared Diamond",
+          "work": "Guns, Germs, and Steel",
+          "section_key": "ch-2",
+          "role": "assigned",
+          "reading_guide": "A natural experiment of history: the Moriori and the Maori, from one Polynesian ancestry. Mark the Moriori council's choice not to fight, the Maori leader's defence of the killing as custom, and the six environmental variables that sort the islands from bands to proto empires. Diamond says Polynesia shows only that environment can do this, not yet that it did so on the continents."
+        },
+        {
+          "source": "corpus",
+          "author": "Musonius Rufus",
+          "work": "Lectures",
+          "role": "counter_reading",
+          "reading_guide": "Lecture II: human beings are born with an inclination toward virtue. If the seed is in everyone, what does a harsh island take away, and what does it leave?",
+          "section_labels": [
+            "II"
+          ]
+        },
+        {
+          "source": "corpus",
+          "author": "Seneca",
+          "work": "Consolation to Helvia",
+          "role": "counter_reading",
+          "reading_guide": "Peoples have wandered over the whole earth, and the exile carries his own virtue with him under the same sky. Read it beside Diamond's migrations and his castaway colonists on the Chathams.",
+          "section_labels": [
+            "Consolation to Helvia 6",
+            "Consolation to Helvia 6–Consolation to Helvia 7",
+            "Consolation to Helvia 7",
+            "Consolation to Helvia 7–Consolation to Helvia 8"
+          ]
+        }
+      ]
+    },
+    {
+      "unit_number": 3,
+      "title": "Collision at Cajamarca",
+      "objectives": [
+        "Lay out Diamond's proximate causes of Pizarro's victory at Cajamarca in 1532: steel, horses, germs, ships, a centralized state and writing.",
+        "Notice how the Spanish eyewitnesses explain the victory as the grace of God, and how Diamond explains it without God.",
+        "Read Montaigne's verdict on the conquest of Mexico and Peru, and Epictetus on what no captor can take.",
+        "Keep apart the historian's question (why did the Spanish win?) and the ethical one (how did each man in that square act?), and say whether either answer touches the other."
+      ],
+      "key_concepts": [
+        "proximate causes",
+        "what is up to us (prohairesis)",
+        "providence claimed by the victor",
+        "conquest and justice"
+      ],
+      "proctor_brief": "Ask the student to list every advantage Diamond gives the Spanish and to say which of them anyone in the square chose. Then read the eyewitness claims that God permitted the victory. A Stoic also believes in providence: does Stoic providence back the conquerors' claim, or rule it out? Use Epictetus 1.1 to ask what was in Atahuallpa's power after his capture, and Montaigne to ask how the conquerors' own conduct should be judged. Note that Diamond puts the word should in scare quotes when he asks whether Atahuallpa ought to have been more suspicious. Mastery: the student separates the causes of the outcome from the merit of the actors, and can say what a Stoic would praise or blame in Pizarro, in Valverde and in Atahuallpa.",
+      "readings": [
+        {
+          "source": "indexed",
+          "author": "Jared Diamond",
+          "work": "Guns, Germs, and Steel",
+          "section_key": "ch-3",
+          "role": "assigned",
+          "reading_guide": "Cajamarca, November 1532: 168 Spaniards capture Atahuallpa amid his army, take a room of gold as ransom, then kill him. Diamond tells it largely through the conquerors' own accounts. List his proximate causes: steel and horses (guns mattered less), the smallpox that set off the Inca civil war, ships, a centralized state, and writing, which let Pizarro copy Cortes while Atahuallpa knew nothing of Spain. Keep the eyewitnesses' talk of God's grace for the discussion."
+        },
+        {
+          "source": "corpus",
+          "author": "Michel de Montaigne",
+          "work": "Essays",
+          "role": "counter_reading",
+          "reading_guide": "From Of Coaches: Montaigne on the Spanish in Mexico and Peru and the fate of the king of Peru. He judges the conquerors by their conduct, not by their weapons, and asks what a gentler conquest might have made of both worlds.",
+          "chunk_ranges": [
+            [
+              1194,
+              1202
+            ]
+          ],
+          "locator": "Essays, Book 3, Of Coaches"
+        },
+        {
+          "source": "corpus",
+          "author": "Epictetus",
+          "work": "Discourses",
+          "role": "counter_reading",
+          "reading_guide": "Of what is in our power: you may chain my leg, but not even Zeus can overpower my choice. Ask what was in Atahuallpa's power in the square and in the months of his captivity.",
+          "section_labels": [
+            "1.1",
+            "1.1–1.2"
+          ]
+        }
+      ]
+    },
+    {
+      "unit_number": 4,
+      "title": "Farmer power",
+      "objectives": [
+        "Present Diamond's chain from food production to dense populations, stored surpluses, specialists, rulers, armies and epidemic germs.",
+        "Present where food production began, where it never began, and how it spread, either by local peoples taking it up or by farmers replacing them.",
+        "Present Diamond's admission that the first farmers were often worse off than hunter gatherers, and his claim that farming was not chosen but grew out of small decisions made without knowing their consequences.",
+        "Weigh Plato's healthy and fevered cities, and Musonius's praise of farming as a philosopher's livelihood, against Diamond's picture of farming as power."
+      ],
+      "key_concepts": [
+        "food surplus",
+        "haves and have nots",
+        "unintended consequences",
+        "the healthy and the fevered city"
+      ],
+      "proctor_brief": "Have the student draw Diamond's chain from Chapter 4 and then face Chapter 6: farmers were smaller, sicker and shorter lived, and won by outbreeding, not by living better. Ask whether that is the step from Plato's healthy city to the fevered one. Then press Chapter 6's claim that the first farmers made no conscious choice. If a way of life arises from many small choices, none of them aimed at it, is it up to the people who live it? Bring in Musonius: he praises farming for what it does to the farmer's character, not for the power it gives. Ask also about Chapter 4's remark that surpluses feed priests who justify wars of conquest. Mastery: the student can state the chain, give Diamond's case that farming was not a better life, and say whether a Stoic should count farmer power as a good at all.",
+      "readings": [
+        {
+          "source": "indexed",
+          "author": "Jared Diamond",
+          "work": "Guns, Germs, and Steel",
+          "section_key": "ch-4",
+          "role": "assigned",
+          "reading_guide": "Farmer power. The chapter opens with a Blackfoot farmhand's curse on the immigrant farmer who now held his people's land. Then comes Diamond's causal diagram: more food per acre, livestock, shorter spacing between births, stored surpluses that feed chiefs, soldiers, priests and scribes, horses for war, and germs from animals. Copy out the chain; every later unit hangs on it."
+        },
+        {
+          "source": "indexed",
+          "author": "Jared Diamond",
+          "work": "Guns, Germs, and Steel",
+          "section_key": "ch-5",
+          "role": "assigned",
+          "reading_guide": "History's haves and have nots. How domestication is detected and dated, the few places where food production arose on its own, and how it spread from them, sometimes by local people adopting crops and sometimes by farmers replacing them. Note the puzzle of fertile regions such as California and the Cape where it never began."
+        },
+        {
+          "source": "indexed",
+          "author": "Jared Diamond",
+          "work": "Guns, Germs, and Steel",
+          "section_key": "ch-6",
+          "role": "assigned",
+          "reading_guide": "To farm or not to farm. Diamond rejects the picture of hunter gatherers as miserable, admits that the first farmers were often worse fed and died younger, and argues that farming was not invented or chosen but emerged as a by product of decisions made without awareness of their consequences. Note the five factors that tipped the balance, and the end of the chapter: farmers simply outbred those who did not farm."
+        },
+        {
+          "source": "corpus",
+          "author": "Plato",
+          "work": "The Republic",
+          "role": "counter_reading",
+          "reading_guide": "Book II, the founding of the city: the simple city of few needs, the luxurious city that follows, and how the wish for a neighbour's land brings war.",
+          "chunk_ranges": [
+            [
+              330,
+              336
+            ]
+          ],
+          "locator": "Republic, Book II, the healthy and the fevered city"
+        },
+        {
+          "source": "corpus",
+          "author": "Musonius Rufus",
+          "work": "Lectures",
+          "role": "counter_reading",
+          "reading_guide": "Lecture XI: farming as a livelihood for a philosopher. Musonius praises the farm for what it does to the farmer, not for what it lets him conquer.",
+          "section_labels": [
+            "XI"
+          ]
+        }
+      ]
+    },
+    {
+      "unit_number": 5,
+      "title": "How to make an almond",
+      "objectives": [
+        "Explain Diamond's account of domestication as largely unconscious selection, his reasons why some regions had better wild plants, the Anna Karenina principle for large animals, and the east west axis.",
+        "State Balbus's Stoic argument in Cicero that the world, its plants and its animals are arranged for human use, and Epictetus on providence in what animals are given.",
+        "Say whether Diamond's account answers the Stoic design argument, sidesteps it, or can live inside it."
+      ],
+      "key_concepts": [
+        "unconscious selection",
+        "the Anna Karenina principle",
+        "east west axis",
+        "providence (pronoia)"
+      ],
+      "proctor_brief": "Start with the almond: one mutation made a poisonous seed edible, and hungry people spread it without meaning to breed anything. Then take Balbus, who sees in tamed animals and tilled fields a world made for human use. Ask whether Diamond's account, in which nobody designed wheat or cattle, refutes Balbus or only describes the means. Press the end of Chapter 9, where Diamond borrows the saying that many are called but few are chosen. Who does the choosing in his account? Then Chapter 10: Diamond insists that crops spread widely across Eurasia because of its axis, not because its farmers were cleverer. Ask whether a Stoic can accept that fortune was handed out by the shape of the continents and still call the order providential. Mastery: the student can explain unconscious selection with one plant and one animal, list the six reasons large animals resist domestication, and argue one side of the providence question.",
+      "readings": [
+        {
+          "source": "indexed",
+          "author": "Jared Diamond",
+          "work": "Guns, Germs, and Steel",
+          "section_key": "ch-7",
+          "role": "assigned",
+          "reading_guide": "How to make an almond. Early farmers changed plants without knowing it: through latrines and spat out seeds, through harvesting that favoured seeds that stayed on the stalk, and through mutations such as the almond's loss of its poison. Mark the contrast Diamond draws between this unconscious selection and the late, deliberate methods such as grafting, and his use of Darwin on breeders who worked almost unconsciously."
+        },
+        {
+          "source": "indexed",
+          "author": "Jared Diamond",
+          "work": "Guns, Germs, and Steel",
+          "section_key": "ch-8",
+          "role": "optional",
+          "reading_guide": "Apples or Indians. Why farming never began in rich lands like California, Europe or Australia: the problem lay with the wild plants available, not the people. Note his evidence that hunter gatherers know their plants intimately and took up better crops quickly when they arrived."
+        },
+        {
+          "source": "indexed",
+          "author": "Jared Diamond",
+          "work": "Guns, Germs, and Steel",
+          "section_key": "ch-9",
+          "role": "assigned",
+          "reading_guide": "Zebras, unhappy marriages, and the Anna Karenina principle. Of 148 candidate large mammals only 14 were domesticated, 13 of them Eurasian. Learn the six reasons a species fails (diet, growth rate, breeding in captivity, disposition, tendency to panic, social structure), and mark the closing line about the called and the chosen."
+        },
+        {
+          "source": "indexed",
+          "author": "Jared Diamond",
+          "work": "Guns, Germs, and Steel",
+          "section_key": "ch-10",
+          "role": "assigned",
+          "reading_guide": "Spacious skies and tilted axes. Crops and livestock spread quickly along Eurasia's east west axis and slowly along the north south axes of the Americas and Africa. Note that Diamond explicitly refuses to treat Eurasia's wide spread crops as proof of its farmers' ingenuity, and his closing claim that the fortunes of history turned on those axes."
+        },
+        {
+          "source": "corpus",
+          "author": "Cicero",
+          "work": "De Natura Deorum",
+          "role": "counter_reading",
+          "reading_guide": "Balbus on the human hand and the second nature we make: fields, rivers, tamed animals, iron dug from the earth, all for human use. Read it as the strongest Stoic case that the world Diamond describes was made for us.",
+          "section_labels": [
+            "2.150–2.153",
+            "2.150–2.157",
+            "2.154–2.159",
+            "2.158–2.161"
+          ]
+        },
+        {
+          "source": "corpus",
+          "author": "Epictetus",
+          "work": "Discourses",
+          "role": "counter_reading",
+          "reading_guide": "On providence: nature gives animals what they need so that they may serve us. Set this beside Diamond's zebra, which never would.",
+          "section_labels": [
+            "1.15–1.16",
+            "1.16",
+            "1.16–1.17"
+          ]
+        }
+      ]
+    },
+    {
+      "unit_number": 6,
+      "title": "Lethal gifts",
+      "objectives": [
+        "Present Diamond's account of crowd diseases: how they evolved from diseases of livestock, why they need dense populations, and why the exchange of germs between Eurasia and the Americas ran almost one way.",
+        "Explain Marcus's claim, written in a plague, that a corrupt mind is a worse plague than any in the air, and Seneca's letter on the city of Lyons burned in a single night.",
+        "Decide whether the Stoic view of disease as indifferent can be said honestly to a whole people, and not only to one person."
+      ],
+      "key_concepts": [
+        "crowd diseases",
+        "proximate and ultimate causes",
+        "indifferents",
+        "premeditation of evils"
+      ],
+      "proctor_brief": "Have the student explain why the Americas gave Europe so few epidemic diseases in return, and how that one fact shaped the conquest. Then put the Stoic claim directly: illness and death are not evils. Can that be said to a people who lost most of their number to smallpox before they ever saw a European? Diamond himself notes that diseases passed from mother to unborn child trouble anyone who believes in a just universe; ask the student what a Stoic answers there. Use Marcus 9.2 and Letter 91 to separate the evil Stoics recognise from the losses they call indifferent. Mastery: the student can state the four stages by which a disease becomes human, explain the one way exchange, and give a Stoic answer to mass death that is neither callous nor a retreat from Stoicism.",
+      "readings": [
+        {
+          "source": "indexed",
+          "author": "Jared Diamond",
+          "work": "Guns, Germs, and Steel",
+          "section_key": "ch-11",
+          "role": "assigned",
+          "reading_guide": "Lethal gift of livestock. This chapter begins Part 3, the step from ultimate to proximate causes. Note how Diamond reads symptoms from the microbe's side, why crowd diseases need farming and cities, the four stages by which an animal disease becomes human, and the epidemics that ran ahead of Cortes, Pizarro and De Soto. Mark his remark that diseases passed to the unborn trouble believers in a just universe, and his observation that wars were won by those with the worst germs rather than the best generals."
+        },
+        {
+          "source": "corpus",
+          "author": "Marcus Aurelius",
+          "work": "Meditations",
+          "role": "counter_reading",
+          "reading_guide": "9.2: the corruption of the mind is a far greater plague than any pestilence of the air. Ask what Marcus counts as the real plague, and whether that answer is enough.",
+          "section_labels": [
+            "9.2"
+          ]
+        },
+        {
+          "source": "corpus",
+          "author": "Seneca",
+          "work": "Letters",
+          "role": "counter_reading",
+          "reading_guide": "Letter 91: a whole city burned in a night. Seneca on expecting the worst for cities and peoples as well as for persons.",
+          "section_labels": [
+            "90–91",
+            "91",
+            "91–92"
+          ]
+        }
+      ]
+    },
+    {
+      "unit_number": 7,
+      "title": "Fire stolen, justice given",
+      "objectives": [
+        "Present Diamond's accounts of writing and technology: few independent inventions, much borrowing by blueprint copying and idea diffusion, invention as often the mother of necessity, and the long list of things that make a society take up or refuse new tools.",
+        "Read Protagoras's myth, in which Prometheus gives humans fire and the arts but Zeus must send justice and shame to all alike, and Seneca's quarrel with Posidonius over whether sages invented the arts.",
+        "Say whether Diamond's history of the arts is also a history of wisdom, or whether Seneca is right that the two have separate histories."
+      ],
+      "key_concepts": [
+        "blueprint copying and idea diffusion",
+        "receptivity to innovation",
+        "technē and aretē",
+        "Posidonius on the arts"
+      ],
+      "proctor_brief": "Begin with Protagoras: in the myth, the arts were handed out unevenly but justice was given to everyone. Ask which of these gifts Diamond's history follows. Chapter 13 gives the student a test case. Japan had more and better guns than anyone by 1600 and then chose to give them up, and Diamond says only an isolated island could afford that choice. Was it wise, and does its wisdom depend on its being affordable? Use Letter 90 to ask whether the inventor of the plough or the alphabet is thereby wiser. Diamond grants that famous inventors shaped the details but denies that any genius changed the broad pattern; ask whether Seneca would say the same of the sage. Mastery: the student can explain idea diffusion with one example, name the four factors that make a society accept an invention, and say whether progress in the arts is any evidence of progress in virtue.",
+      "readings": [
+        {
+          "source": "indexed",
+          "author": "Jared Diamond",
+          "work": "Guns, Germs, and Steel",
+          "section_key": "ch-12",
+          "role": "assigned",
+          "reading_guide": "Blueprints and borrowed letters. Writing was invented independently perhaps only twice; everyone else borrowed, either by copying a detailed model or by taking only the idea, as Sequoyah did for Cherokee. Note who early writing served (kings and temples, for accounts and propaganda) and the view Diamond reports that its first use was to help enslave people, against the Greek alphabet's early use for poetry."
+        },
+        {
+          "source": "indexed",
+          "author": "Jared Diamond",
+          "work": "Guns, Germs, and Steel",
+          "section_key": "ch-13",
+          "role": "assigned",
+          "reading_guide": "Necessity's mother. Diamond argues that invention is often the mother of necessity, rejects the heroic theory that a few geniuses explain the pattern, and lists the many factors that make a society receptive to new technology. Mark his claim that receptivity varies so much within a continent that it washes out across one, the case of Japan giving up guns, China turning inward, and his closing claim that the New Guineans he knows include potential Edisons."
+        },
+        {
+          "source": "corpus",
+          "author": "Plato",
+          "work": "Protagoras",
+          "role": "counter_reading",
+          "reading_guide": "Protagoras's great speech: Epimetheus hands out powers to the animals, Prometheus steals fire and the arts for humans, and Zeus sends justice and shame to everyone alike. Which of these gifts does Diamond's history follow?",
+          "section_labels": [
+            "At the house of Callias / Protagoras's great speech",
+            "Protagoras's great speech"
+          ]
+        },
+        {
+          "source": "corpus",
+          "author": "Seneca",
+          "work": "Letters",
+          "role": "counter_reading",
+          "reading_guide": "Letter 90: Posidonius says philosophers invented the arts; Seneca answers that the arts came from ingenuity and that wisdom came later and apart. Hold this against Chapters 12 and 13.",
+          "section_labels": [
+            "89–90",
+            "90",
+            "90–91"
+          ]
+        }
+      ]
+    },
+    {
+      "unit_number": 8,
+      "title": "From chief to kleptocrat",
+      "objectives": [
+        "Present Diamond's sequence of band, tribe, chiefdom and state, and why he thinks population size drives it.",
+        "State Diamond's claim that a kleptocrat and a statesman differ only in degree, and his four ways a ruling class keeps power, including ideology and religion.",
+        "Read Cicero on kings first chosen for their justice, Seneca on the ruler as the mind of the commonwealth, and Augustine's question whether kingdoms without justice are great robberies.",
+        "Judge whether Diamond's functional account of government leaves any room for the Stoic test of a just ruler."
+      ],
+      "key_concepts": [
+        "band, tribe, chiefdom, state",
+        "kleptocracy",
+        "justice as the ground of rule",
+        "clemency"
+      ],
+      "proctor_brief": "Have the student list Diamond's four methods: disarm the people and arm the elite, give back some of the take, keep the peace, and tell a story that justifies it. Then read Augustine's pirate and Alexander and ask what, on Diamond's account, separates them. Diamond says the difference between kleptocrat and statesman is one of degree, measured by how much the elite keeps and how the people feel about the rest. Cicero says kings were first chosen for justice. Is justice for Cicero one more method of keeping power, or a different kind of thing? Press Diamond's view of religion as the ideology that justifies rule and motivates soldiers, and ask whether Stoic piety is open to the same reading. Mastery: the student can place a society on Diamond's sequence, name the four methods, and defend a test for a just ruler that Diamond's account cannot reduce to function.",
+      "readings": [
+        {
+          "source": "indexed",
+          "author": "Jared Diamond",
+          "work": "Guns, Germs, and Steel",
+          "section_key": "ch-14",
+          "role": "assigned",
+          "reading_guide": "From egalitarianism to kleptocracy. The chapter opens with the Fayu, a band nearly destroyed by its own feuds, then sorts societies into bands, tribes, chiefdoms and states. Copy out the four ways a kleptocrat holds power, his claim that kleptocrat and statesman differ only in degree, and his argument that societies merge only under threat or by conquest, never by social contract. Note too that the Zulu under Dingiswayo won by government and ideology alone."
+        },
+        {
+          "source": "corpus",
+          "author": "Cicero",
+          "work": "De Officiis",
+          "role": "counter_reading",
+          "reading_guide": "2.41 to 42: kings were first chosen for their justice, and laws were made when just kings could not be found.",
+          "chunk_ranges": [
+            [
+              157,
+              157
+            ]
+          ],
+          "locator": "De Officiis, Book 2, sections 41 to 42"
+        },
+        {
+          "source": "corpus",
+          "author": "Seneca",
+          "work": "Clemency",
+          "role": "counter_reading",
+          "reading_guide": "Book 1: the ruler as the mind of the commonwealth, and why mercy keeps power better than fear. Compare with Diamond's four methods.",
+          "section_labels": [
+            "On Clemency 1.1",
+            "On Clemency 1.1–On Clemency 1.2",
+            "On Clemency 1.2–On Clemency 1.3",
+            "On Clemency 1.3",
+            "On Clemency 1.3–On Clemency 1.4"
+          ]
+        },
+        {
+          "source": "corpus",
+          "author": "Augustine",
+          "work": "The City of God",
+          "role": "counter_reading",
+          "reading_guide": "Book IV: justice removed, what are kingdoms but great robberies? Augustine's pirate answers Alexander. Augustine is not a Stoic, but he is arguing with the Roman tradition that Cicero and Seneca shaped.",
+          "section_labels": [
+            "How like kingdoms without justice are to robberies"
+          ]
+        }
+      ]
+    },
+    {
+      "unit_number": 9,
+      "title": "Around the world in five chapters",
+      "objectives": [
+        "Summarize Diamond's regional histories: Australia and New Guinea, China's early unity, the Austronesian expansion, the collision of the hemispheres and Africa.",
+        "Notice how often these chapters speak of luck and accident, and the one place Diamond rebuts a claim of right outright.",
+        "Read Augustine's survey of the old answers to why Rome grew: fortune, the stars, fate as a chain of causes, and Roman virtue.",
+        "Defend an answer to whether the virtues of a people can be a cause in history, or only a story told after geography has done its work."
+      ],
+      "key_concepts": [
+        "fortune (tychē)",
+        "fate as a chain of causes",
+        "civic virtue",
+        "natural experiments"
+      ],
+      "proctor_brief": "Let the student choose one regional chapter and retell it as Diamond's whole argument in small. Then read Augustine: the Romans credited their empire to fortune, to the stars, to fate, or to their own virtue. Which of these answers is Diamond's? Push on his language. He calls some peoples luckier and speaks of geographic accident, yet he also holds that the broad outcome was inevitable. Can it be both luck and inevitable? Ask whether Spanish skill at exploiting divisions in the Americas, or Dingiswayo's government in Unit 8, counts as a people's virtue in the Roman sense. Note his one outright moral verdict, on white claims to the Cape. Mastery: the student can say what Diamond means by luck, what the Stoics meant by fate as a connection of causes, and whether a people's virtue can ever be among the causes.",
+      "readings": [
+        {
+          "source": "indexed",
+          "author": "Jared Diamond",
+          "work": "Guns, Germs, and Steel",
+          "section_key": "ch-15",
+          "role": "optional",
+          "reading_guide": "Yali's people: Australia and New Guinea, once one landmass, with opposite fates. New Guinea farmed early but was held back by its crops, terrain and isolation; Australia had no domesticates and an unpredictable climate; Tasmania lost tools in isolation. Note how Diamond answers the racist argument from Australia: the colonists imported every element of their society from Eurasia."
+        },
+        {
+          "source": "indexed",
+          "author": "Jared Diamond",
+          "work": "Guns, Germs, and Steel",
+          "section_key": "ch-16",
+          "role": "assigned",
+          "reading_guide": "How China became Chinese. Language evidence shows an early, drastic spread of northern peoples and their languages south. Note the role of early farming, metals, writing and states, and Diamond's passing contrast between China's easy unification and Europe's lasting disunity, which the Epilogue takes up."
+        },
+        {
+          "source": "indexed",
+          "author": "Jared Diamond",
+          "work": "Guns, Germs, and Steel",
+          "section_key": "ch-17",
+          "role": "optional",
+          "reading_guide": "Speedboat to Polynesia. The Austronesian expansion from Taiwan across Island Southeast Asia and the Pacific, and why it stalled in New Guinea. Note the reversals: one people became hunter gatherers in one place and empire builders in another."
+        },
+        {
+          "source": "indexed",
+          "author": "Jared Diamond",
+          "work": "Guns, Germs, and Steel",
+          "section_key": "ch-18",
+          "role": "assigned",
+          "reading_guide": "Hemispheres colliding: the whole argument run on Eurasia and the Americas. Note the difference in domestic animals, the five handicaps of American farming, the counterfactual of an Aztec cavalry, and why the Norse failed where Spain succeeded."
+        },
+        {
+          "source": "indexed",
+          "author": "Jared Diamond",
+          "work": "Guns, Germs, and Steel",
+          "section_key": "ch-19",
+          "role": "assigned",
+          "reading_guide": "How Africa became black: the Bantu expansion, Madagascar settled from Borneo, and the Cape where Bantu crops could not grow. Mark how often Diamond speaks of luck and accident here, and his outright rejection of white claims to the Cape."
+        },
+        {
+          "source": "corpus",
+          "author": "Augustine",
+          "work": "The City of God",
+          "role": "counter_reading",
+          "reading_guide": "Book V: the cause of the Roman empire is neither chance nor the stars. Then Augustine on those who call fate a connection of causes, as the Stoics did, and his own answer.",
+          "section_labels": [
+            "That the cause of the Roman empire, and of all kingdoms, is neither fortuitous nor consists in the position of the stars",
+            "Concerning those who call by the name of fate, not the position of the stars, but the connection of causes which depends on the will of God (1/2)",
+            "Concerning those who call by the name of fate, not the position of the stars, but the connection of causes which depends on the will of God (2/2)"
+          ]
+        },
+        {
+          "source": "corpus",
+          "author": "Augustine",
+          "work": "The City of God",
+          "role": "counter_reading",
+          "reading_guide": "By what virtues the ancient Romans earned their empire: love of glory, and what it bought them. Ask whether Diamond leaves any room for such an answer.",
+          "section_labels": [
+            "By what virtues the ancient Romans merited that the true God, although they did not worship Him, should enlarge their empire (1/5)",
+            "By what virtues the ancient Romans merited that the true God, although they did not worship Him, should enlarge their empire (2/5)",
+            "By what virtues the ancient Romans merited that the true God, although they did not worship Him, should enlarge their empire (3/5)",
+            "By what virtues the ancient Romans merited that the true God, although they did not worship Him, should enlarge their empire (4/5)",
+            "By what virtues the ancient Romans merited that the true God, although they did not worship Him, should enlarge their empire (5/5)"
+          ]
+        }
+      ]
+    },
+    {
+      "unit_number": 10,
+      "title": "History as a science, and what is up to us",
+      "objectives": [
+        "Present Diamond's Epilogue: his four sets of factors, his reply to the charge of geographic determinism, his accounts of why the Fertile Crescent and China lost their lead, and the room he leaves for culture and individuals.",
+        "Explain Chrysippus's answer to fate in Cicero's De Fato, Cleanthes's prayer in Seneca's Letter 107, and the opening division of the Enchiridion.",
+        "Defend, in a final paper, a verdict on whether Stoic ethics survives an account of history in which fortune decides almost everything about peoples."
+      ],
+      "key_concepts": [
+        "determinism without predictability",
+        "history's wild cards",
+        "co-fated events",
+        "the dichotomy of control"
+      ],
+      "proctor_brief": "Final paper question: Grant Diamond that the fates of peoples were set by geography. Does the Stoic claim survive that virtue is the only good and is up to us, or has Diamond shown that even the chance to become good is dealt by fortune? Have the student list each place in the Epilogue where Diamond makes room for individuals and cultures (the Chinese treasure fleets, Hitler and the truck that braked in time, the QWERTY keyboard) and each place he takes the room back. Then put his own formula beside Chrysippus's cylinder: he says history is determined but not predictable. Is that the Stoic position, or something else? Ask whether the Fertile Crescent's ecological self destruction was a misfortune, as Diamond calls it, or a vice. Close with Enchiridion 1: sort Diamond's causes into what is up to us and what is not, then ask whether the sorting changes for a whole people. Mastery: a thesis that answers the paper question, uses one Diamond chapter and one Stoic text precisely, and meets the strongest objection from the other side.",
+      "readings": [
+        {
+          "source": "indexed",
+          "author": "Jared Diamond",
+          "work": "Guns, Germs, and Steel",
+          "section_key": "epilogue",
+          "role": "assigned",
+          "reading_guide": "The future of human history as a science. Note the four sets of factors and the claim that swapping peoples between continents would swap their fates. Mark his reply to the charge of geographic determinism, why he thinks the Fertile Crescent and China lost their early lead, and the room he leaves for cultural quirks and individuals, which he calls history's wild cards. Mark also his claim that history can be fully determined and still unpredictable."
+        },
+        {
+          "source": "corpus",
+          "author": "Cicero",
+          "work": "De Fato",
+          "role": "counter_reading",
+          "reading_guide": "Chrysippus's cylinder: the push comes from outside, the rolling from the cylinder's own nature. Apply it to a people and to a person.",
+          "section_labels": [
+            "ch. 17–ch. 18",
+            "ch. 18–ch. 19",
+            "ch. 19–ch. 20",
+            "ch. 20"
+          ]
+        },
+        {
+          "source": "corpus",
+          "author": "Seneca",
+          "work": "Letters",
+          "role": "counter_reading",
+          "reading_guide": "Letter 107: the fates lead the willing and drag the unwilling. What would it mean for a people, not only a person, to follow willingly?",
+          "section_labels": [
+            "106–107",
+            "107",
+            "107–108"
+          ]
+        },
+        {
+          "source": "corpus",
+          "author": "Epictetus",
+          "work": "Enchiridion",
+          "role": "counter_reading",
+          "reading_guide": "Some things are up to us and some are not. Sort Diamond's causes into the two lists.",
+          "section_labels": [
+            "Chapter 1"
+          ]
+        }
+      ]
+    }
+  ]
+}
