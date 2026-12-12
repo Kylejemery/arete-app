@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { supabase } from '@/lib/supabase';
 
 // A reading's identity for check-offs: the same "<source> || <passage>" key
@@ -15,12 +15,15 @@ export const seminarReadingKey = (r: { author: string; work: string; locator: st
 // The student's check-offs for one session's Required Reading
 // (reading_checkoffs). Toggling is optimistic; a failed write reverts it.
 export function useReadingCheckoffs(courseId: string, session: number) {
-  const [done, setDone] = useState<Set<string>>(new Set());
+  // Ticks are held with the session they were read for, so moving to another
+  // session shows none until its own have loaded.
+  const scope = `${courseId}#${session}`;
+  const [held, setHeld] = useState<{ scope: string; keys: Set<string> }>({ scope: '', keys: new Set() });
+  const done = useMemo(() => (held.scope === scope ? held.keys : new Set<string>()), [held, scope]);
   const [userId, setUserId] = useState<string | null>(null);
 
   useEffect(() => {
     let cancelled = false;
-    setDone(new Set());
     (async () => {
       const { data: { user } } = await supabase.auth.getUser();
       if (!user || cancelled) return;
@@ -32,7 +35,7 @@ export function useReadingCheckoffs(courseId: string, session: number) {
         .eq('course_id', courseId)
         .eq('session_id', session)
         .eq('done', true);
-      if (!cancelled) setDone(new Set((data ?? []).map(r => r.reading_key as string)));
+      if (!cancelled) setHeld({ scope: `${courseId}#${session}`, keys: new Set((data ?? []).map(r => r.reading_key as string)) });
     })();
     return () => { cancelled = true; };
   }, [courseId, session]);
@@ -40,10 +43,10 @@ export function useReadingCheckoffs(courseId: string, session: number) {
   const toggle = useCallback(async (key: string) => {
     if (!userId) return;
     const next = !done.has(key);
-    const apply = (on: boolean) => setDone(prev => {
-      const s = new Set(prev);
+    const apply = (on: boolean) => setHeld(prev => {
+      const s = new Set(prev.scope === scope ? prev.keys : []);
       if (on) s.add(key); else s.delete(key);
-      return s;
+      return { scope, keys: s };
     });
     apply(next);
     const { error } = await supabase
@@ -53,7 +56,7 @@ export function useReadingCheckoffs(courseId: string, session: number) {
         { onConflict: 'user_id,course_id,session_id,reading_key' },
       );
     if (error) apply(!next);
-  }, [userId, done, courseId, session]);
+  }, [userId, done, courseId, session, scope]);
 
   return { done, toggle, ready: userId !== null };
 }
