@@ -7,7 +7,8 @@ import {
     AcademyError, getAcademySeminar, getAcademySeminarUnit, getCourseProgress, libraryReaderRoute, seminarUnitLocked, toRoman,
     type AcademySeminar, type AcademySeminarReading, type AcademySeminarUnit, type SessionStanding,
 } from '@/lib/academyNative';
-import { BODY, CARD, GOLD, MUTED, Prose, WARM, academy as s } from '@/components/academy/AcademyUI';
+import { BODY, CARD, GOLD, MUTED, Prose, ReadCheck, WARM, academy as s } from '@/components/academy/AcademyUI';
+import { seminarReadingKey, useReadingCheckoffs } from '@/hooks/useReadingCheckoffs';
 
 type Tab = 'reading' | 'seminar';
 
@@ -26,6 +27,8 @@ export default function SeminarUnitScreen() {
     const [progress, setProgress] = useState<Record<number, SessionStanding>>({});
     const [error, setError] = useState<{ message: string; upgrade: boolean } | null>(null);
     const [tab, setTab] = useState<Tab>('reading');
+    // Ticks are kept per unit, as session_progress keeps the quiz: course sem-NNN, session = unit number.
+    const checkoffs = useReadingCheckoffs(courseId, n);
 
     const load = useCallback(async () => {
         setError(null);
@@ -128,7 +131,22 @@ export default function SeminarUnitScreen() {
                     {tab === 'reading' ? (
                         data.readings.length === 0 ? (
                             <Text style={[s.meta, { textAlign: 'center' }]}>No readings are assigned to this unit yet.</Text>
-                        ) : data.readings.map(r => <Reading key={r.id} reading={r} />)
+                        ) : (
+                            <>
+                                <Text style={[s.meta, { marginBottom: 10 }]}>
+                                    {data.readings.filter(r => checkoffs.done.has(seminarReadingKey(r))).length} of {data.readings.length} read
+                                </Text>
+                                {data.readings.map(r => (
+                                    <Reading
+                                        key={r.id}
+                                        reading={r}
+                                        read={checkoffs.done.has(seminarReadingKey(r))}
+                                        onToggleRead={() => checkoffs.toggle(seminarReadingKey(r))}
+                                        canTick={checkoffs.ready}
+                                    />
+                                ))}
+                            </>
+                        )
                     ) : !data.transcript ? (
                         <Text style={[s.meta, { textAlign: 'center' }]}>The seminar for this unit is being prepared.</Text>
                     ) : (
@@ -232,7 +250,7 @@ function readingOpening(passages: AcademySeminarReading['passages']): { text: st
     return { text: out.join('\n\n'), more: cut || out.length < paras.length || passages.length > 1 };
 }
 
-function Reading({ reading: r }: { reading: AcademySeminarReading }) {
+function Reading({ reading: r, read, onToggleRead, canTick }: { reading: AcademySeminarReading; read: boolean; onToggleRead: () => void; canTick: boolean }) {
     const router = useRouter();
     const [open, setOpen] = useState(false);
     const full = r.access === 'full';
@@ -298,6 +316,14 @@ function Reading({ reading: r }: { reading: AcademySeminarReading }) {
                     ) : null}
                 </>
             ) : null}
+            <View style={{ marginTop: 10 }}>
+                <ReadCheck
+                    checked={read}
+                    onToggle={onToggleRead}
+                    disabled={!canTick}
+                    label={`${r.author}, ${r.work}${r.locator ? `, ${r.locator}` : ''}`}
+                />
+            </View>
         </View>
     );
 }

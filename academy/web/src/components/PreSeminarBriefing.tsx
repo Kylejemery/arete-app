@@ -1,60 +1,11 @@
 'use client';
 
-import { useCallback, useEffect, useState } from 'react';
-import { supabase } from '@/lib/supabase';
+import { useEffect, useState } from 'react';
 import { getLibraryForSession } from '@/data/library';
 import { readingHref } from '@/data/reading-links';
+import { readingKey, useReadingCheckoffs } from '@/lib/readingCheckoffs';
 
-// A reading's identity for check-offs: the same "<source> || <passage>" key
-// reading-links.ts uses, so a reworded row starts unchecked.
-const readingKey = (r: { source: string; passage: string }) => `${r.source} || ${r.passage}`;
-
-// The student's check-offs for one session's Required Reading
-// (reading_checkoffs). Toggling is optimistic; a failed write reverts it.
-function useReadingCheckoffs(courseId: string, session: number) {
-  const [done, setDone] = useState<Set<string>>(new Set());
-  const [userId, setUserId] = useState<string | null>(null);
-
-  useEffect(() => {
-    let cancelled = false;
-    (async () => {
-      const { data: { user } } = await supabase.auth.getUser();
-      if (!user || cancelled) return;
-      setUserId(user.id);
-      const { data } = await supabase
-        .from('reading_checkoffs')
-        .select('reading_key')
-        .eq('user_id', user.id)
-        .eq('course_id', courseId)
-        .eq('session_id', session)
-        .eq('done', true);
-      if (!cancelled) setDone(new Set((data ?? []).map(r => r.reading_key as string)));
-    })();
-    return () => { cancelled = true; };
-  }, [courseId, session]);
-
-  const toggle = useCallback(async (key: string) => {
-    if (!userId) return;
-    const next = !done.has(key);
-    const apply = (on: boolean) => setDone(prev => {
-      const s = new Set(prev);
-      if (on) s.add(key); else s.delete(key);
-      return s;
-    });
-    apply(next);
-    const { error } = await supabase
-      .from('reading_checkoffs')
-      .upsert(
-        { user_id: userId, course_id: courseId, session_id: session, reading_key: key, done: next, updated_at: new Date().toISOString() },
-        { onConflict: 'user_id,course_id,session_id,reading_key' },
-      );
-    if (error) apply(!next);
-  }, [userId, done, courseId, session]);
-
-  return { done, toggle, ready: userId !== null };
-}
-
-function ReadCheck({ checked, onToggle, disabled, label }: { checked: boolean; onToggle: () => void; disabled: boolean; label: string }) {
+export function ReadCheck({ checked, onToggle, disabled, label }: { checked: boolean; onToggle: () => void; disabled: boolean; label: string }) {
   return (
     <input
       type="checkbox"
