@@ -1,0 +1,366 @@
+{
+  "course": "phil-707",
+  "session_id": 6,
+  "title": "Fear at Scale: News, Health Anxiety, and the Political Other",
+  "generated_at": "2026-12-12T15:18:32.736Z",
+  "model": "claude",
+  "models_used": [
+    "claude"
+  ],
+  "effort": null,
+  "method": "Written in a Claude thread from rag_corpus searches, no API run. Every quotation was checked against the stored passage by SQL.",
+  "sql_checked_at": "2026-12-12: 44 quotations and 19 cited passages checked against rag_corpus, 0 failed",
+  "status": "accepted",
+  "problems": [],
+  "stats": {
+    "briefingWords": 385,
+    "sessionWords": 2456,
+    "parts": 3,
+    "distinctCites": 19
+  },
+  "usage": {},
+  "cost_usd": 0,
+  "briefing": [
+    {
+      "text": "Seneca's thirteenth letter contains the sentence this session is built on: \"we suffer more often in imagination than in reality.\" He wrote it to one friend about one man's private dread. You live under its industrial form. The news cycle is a system for delivering fear, and its economics reward alarm: the frightening story holds attention, the feed delivers it without pause and from everywhere, and it arrives stripped of the numbers that would show how rare it is. Health anxiety has its own engine now, the symptom search, the wearable's alert, the risk article, delivering medical dread on demand. Political tribalism completes the set: the other side as a threat to everything, fear and anger fused, sold by an industry that profits from your alarm.",
+      "cites": [
+        "34690672-b819-459b-b457-f509fc2474d4"
+      ]
+    },
+    {
+      "text": "This session runs the Stoic discipline of fear against all three. Its tools are old. Seneca gives a triage for any feared thing: is it present or only possible, how probable is it, and does the fear counsel any action? Marcus gives the practice of saying nothing to yourself beyond what the first impression reports. Epictetus gives the analysis of the opponent as a person deceived about the good, which is the hardest lesson in this course to apply, because every tribal instinct resists it.",
+      "cites": [
+        "13d6a871-664f-4034-a473-69956d6fc245",
+        "34b1bcca-235c-4330-a9f1-daa4ea5b6469",
+        "598901a5-9e07-4335-b07d-4994a4a046db",
+        "dfecb012-a5f9-4b35-a128-1b8216ae761a"
+      ]
+    },
+    {
+      "text": "Read Seneca's Letter 13 closely; it is short, and its structure is a field manual. Read the opening of Letter 24 as a second method for the same problem, and Discourses 1.28 for Epictetus on why people do terrible things. Then read Meditations 2.1, the morning preparation, and 8.49, the instruction to add nothing to what you see. Finally reread Enchiridion 1 and 9 with your own body in mind. The body appears on the list of things not up to us, and this session asks you to take that classification seriously without becoming careless about your health.",
+      "cites": [
+        "1575fa27-9302-4929-aae3-5f993f54740f",
+        "77284b8b-3304-4ffe-9225-559fa15c3586",
+        "4b544a66-2eae-4c9d-b164-9b7c1cab7faa",
+        "dae34985-2b7a-4675-9df1-b2fb135d53c4",
+        "e4d670f7-3eb1-4233-a37e-e48369c23cd2"
+      ]
+    },
+    {
+      "text": "Bring two things. First, a rough log of your news and health searching over the past three days: when you looked, for how long, and whether anything you read led to an action. Second, the name of the political group or figure you find hardest to think about calmly. You will not be asked to agree with them. You will be asked to state, in terms they would accept, what good they believe they are pursuing.",
+      "cites": [
+        "08c69649-9f98-4a8f-87d4-7e4e49815def"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "title": "Suffering in Imagination: Letter 13 and the Doomscroll",
+      "paragraphs": [
+        {
+          "text": "Seneca's letter on groundless fears deserves close reading, because its structure is a method. The thesis comes first: \"There are more things, Lucilius, likely to frighten us than there are to crush us; we suffer more often in imagination than in reality.\" The advice follows directly: \"not to be unhappy before the crisis comes.\" He notes, with some dryness, that the dangers which made his friend turn pale \"certainly have not yet come.\" That observation is the whole letter in miniature. Most of what frightens us has not happened, and much of it never will, yet we pay for it now, in full, with the only time we actually have.",
+          "cites": [
+            "34690672-b819-459b-b457-f509fc2474d4"
+          ]
+        },
+        {
+          "text": "Then comes the mechanism, in a sentence worth memorizing: \"some things torment us more than they ought; some torment us before they ought; and some torment us when they ought not to torment us at all.\" Seneca names the three faults directly: \"We are in the habit of exaggerating, or imagining, or anticipating, sorrow.\" Exaggeration inflates a real evil past its size. Imagination invents an evil with no basis. Anticipation suffers a possible evil before it arrives, and suffers it every time it is rehearsed. He also gives the first sorting rule: \"We are tormented either by things present, or by things to come, or by both.\" Present things can be judged on the evidence in front of you. Things to come require a further test.",
+          "cites": [
+            "13d6a871-664f-4034-a473-69956d6fc245"
+          ]
+        },
+        {
+          "text": "The test is a courtroom examination of the fear. \"First of all, consider whether your proofs of future trouble are sure.\" Seneca thinks they rarely are, and his description of how fear spreads fits a news feed with uncomfortable precision: \"We do not put to the test those things which cause our fear; we do not examine into them.\" He compares us to soldiers who abandon their camp \"because of a dust-cloud raised by stampeding cattle.\" And he explains why rumour is worse than bad news: \"For truth has its own definite boundaries, but that which arises from uncertainty is delivered over to guesswork and the irresponsible license of a frightened mind.\" A confirmed fact has edges. A developing story has none, and a frightened mind fills the gap.",
+          "cites": [
+            "34b1bcca-235c-4330-a9f1-daa4ea5b6469"
+          ]
+        },
+        {
+          "text": "Now the industrial condition. A news business earns attention, and the most reliable way to earn attention is threat. That is not a conspiracy; it is an inherited bias, professionally exploited. The results for the stream of impressions are predictable. The alarming is selected over the ordinary: the plane that crashes, never the thousands that land. The base rate disappears: the crime is reported without the number that would show how rare it is. The source is the whole planet: your ancestors feared the dangers of their village, and you are offered every village's dangers at once. And the delivery never stops, so the triage Seneca prescribes is never run. Seneca saw the same failure in his own day: \"No one calls a halt on himself, when he begins to be urged ahead; nor does he regulate his alarm according to the truth.\"",
+          "cites": [
+            "08c69649-9f98-4a8f-87d4-7e4e49815def"
+          ]
+        },
+        {
+          "text": "Seneca's own summary of the result reads like a description of an evening spent scrolling: \"We let ourselves drift with every breeze; we are frightened at uncertainties, just as if they were certain.\" The cure he offers is time and a sense of proportion. \"How often has the unexpected happened! How often has the expected never come to pass!\" Even where the evil is certain, he asks \"what does it avail to run out to meet your suffering?\" His answer is blunt: \"You will suffer soon enough, when it arrives.\" Letter 24 makes the same point in a single line: \"It is indeed foolish to be unhappy now because you may be unhappy at some future time.\"",
+          "cites": [
+            "08c69649-9f98-4a8f-87d4-7e4e49815def",
+            "34b1bcca-235c-4330-a9f1-daa4ea5b6469",
+            "1575fa27-9302-4929-aae3-5f993f54740f"
+          ]
+        },
+        {
+          "text": "The distinction that cuts through the problem is between information adequate for action and the rehearsal of fear. Information adequate for action is what you need to know, in time to act, about matters within your roles: the storm approaching your town, the recall of your medicine, the vote you will cast, the policy that affects your dependents. Fear rehearsal is the fifth update on a distant catastrophe you cannot touch, the panel discussing yesterday's alarm, the live coverage of an unfolding horror. It changes no action and serves no duty. Its only effect is repeated assent to the impression that terrible things are happening and worse are coming. Enchiridion 1 already supplies the question to ask of each item: \"whether it relates to the things which are in our power or to things which are not in our power.\" Most honest audits of news reading find most of it in the second category.",
+          "cites": [
+            "e4d670f7-3eb1-4233-a37e-e48369c23cd2"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "The News Protocol and the Political Other",
+      "paragraphs": [
+        {
+          "text": "Design the protocol around a few questions. What should you know? Decide in advance which areas connect to your roles: your locality, your profession, your dependents, the duties of your citizenship. Admit distant material when it passes the action test. A distant famine passes if you will give or advocate; it fails as background dread. When should you look? At set times, once or twice a day, bounded, and never first thing in the morning or last thing at night. Marcus wrote his morning preparation before he met the day's impressions: \"Begin the morning by saying to thyself, I shall meet with the busybody, the ungrateful, arrogant, deceitful, envious, unsocial.\" A feed checked before that preparation sends you into the day unarmed. A feed checked in bed hands the night to rumination.",
+          "cites": [
+            "4b544a66-2eae-4c9d-b164-9b7c1cab7faa"
+          ]
+        },
+        {
+          "text": "How should you read? With Marcus's rule from Meditations 8.49: \"Say nothing more to thyself than what the first appearances report.\" He gives the example of an insult reported to him: \"This has been reported; but that thou hast been injured, that has not been reported.\" Apply it to a headline. A report says that a policy has passed. It does not say that your life is ruined, that the country is finished, or that the people who voted for it are monsters. Each of those is an addition you make from within, and each addition is an assent you could withhold. Epictetus states the same principle as a general law in Enchiridion 5: \"Men are disturbed not by the things which happen, but by the opinions about the things.\"",
+          "cites": [
+            "598901a5-9e07-4335-b07d-4994a4a046db",
+            "d55a3201-ab5b-4bd8-9c04-aa71b3dac66b"
+          ]
+        },
+        {
+          "text": "Now the political other, where fear and anger fuse. The tribal frame presents the opposing side not as mistaken about the good but as enemies of it, knowingly destroying what they know to be precious. Every mechanism of this course feeds that frame: the outrage engine of Session 3, which shows you the other side's worst specimen as its essence; the economics of fear described above, which present the other side's victory as the end of everything; and the reward of signaling loyalty to your own group. Against the frame, Epictetus offers his analysis of wrongdoing in Discourses 1.28. People assent to what seems true to them: \"every soul is unwillingly deprived of the truth, as Plato says; but the falsity seemed to him to be true.\" The same holds for action. A person cannot judge something useful and refuse to choose it.",
+          "cites": [
+            "dfecb012-a5f9-4b35-a128-1b8216ae761a"
+          ]
+        },
+        {
+          "text": "Epictetus applies this to Medea, the most extreme case available, a mother who kills her children for revenge. His verdict is not that she is evil in some special way but that she is deceived about what profits her: \"Show her plainly that she is deceived, and she will not do it.\" His conclusion is demanding. We should \"rather pity, as we pity the blind and the lame, so those who are blinded and maimed in the faculties which are supreme.\" Whoever truly grasps this, he says, \"will not be angry with any man, will not be vexed at any man, will not revile or blame any man, nor hate nor quarrel with any man.\" He even reads the Trojan War this way: \"The Iliad is nothing else than appearance and the use of appearances.\" The great harms of history begin as false judgments about what is good.",
+          "cites": [
+            "dfecb012-a5f9-4b35-a128-1b8216ae761a",
+            "77284b8b-3304-4ffe-9225-559fa15c3586"
+          ]
+        },
+        {
+          "text": "Apply this to your political opponent. They pursue goods, real ones, recognizable when stated in terms they would accept: security, fairness, liberty, the continuity of traditions, the protection of the vulnerable. Their error, where you are right that they err, lies in ranking those goods or in judging what serves them. It does not lie in loving evil. Marcus states the morning version: \"All these things happen to them by reason of their ignorance of what is good and evil.\" He adds the reason for refusing hatred: \"nor can I be angry with my kinsman, nor hate him. For we are made for co-operation, like feet, like hands, like eyelids, like the rows of the upper and lower teeth.\" A citizen who cannot describe the opposing side's good in terms that side would accept has not yet understood the disagreement.",
+          "cites": [
+            "4b544a66-2eae-4c9d-b164-9b7c1cab7faa"
+          ]
+        },
+        {
+          "text": "What does this change, and what does it leave alone? It does not change the stakes, your judgment, or your duty. The Stoic votes, argues, organizes, and serves; politics is work within your roles, and Marcus ran an empire inside this doctrine. It changes the description of the opponent, and everything that follows from it. If they are mistaken rather than evil, the right response is the physician's: persuasion where possible, firm opposition where persuasion fails, safeguards regardless, and never retribution, which corrects nothing and confirms the other side's identical picture of you. Epictetus names where the real damage lies: \"no man is damaged by an action which is not his own.\" The ruin he fears is internal: \"when right opinions are destroyed, when they are corrupted.\" An administration you oppose can damage many things. It cannot make you hate, unless you consent.",
+          "cites": [
+            "9217a865-cc73-4892-a191-beb5cc67727a"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "The Body Not Fully Ours: Health Anxiety and the Dichotomy at Its Limit",
+      "paragraphs": [
+        {
+          "text": "Health anxiety brings the dichotomy of control to its most personal test, and honesty requires stating that test at full difficulty. The body is yours in a way a portfolio is not; its pains are felt, and its failures can end your life. Yet Enchiridion 1 places it on the list of things not in our power, beside property and reputation: \"not in our power are the body, property, reputation, offices.\" Epictetus, who was lame, means this literally. Enchiridion 9 says it directly: \"Disease is an impediment to the body, but not to the will, unless the will itself chooses.\" The classification, stated precisely, is this. The body's states, the result, the diagnosis, the course of an illness, are not up to you. The care of the body is: the appointment made, the medicine taken, the sleep protected, the walk taken.",
+          "cites": [
+            "e4d670f7-3eb1-4233-a37e-e48369c23cd2",
+            "dae34985-2b7a-4675-9df1-b2fb135d53c4"
+          ]
+        },
+        {
+          "text": "This is not indifference to health. Seneca opens Letter 14 with the right balance: \"I confess that we all have an inborn affection for our body; I confess that we are entrusted with its guardianship.\" Guardianship is a duty, and the Stoic who skips the screening or ignores a symptom has failed at it. But Seneca adds the limit in the same breath: \"He will have many masters who makes his body his master, who is over-fearful in its behalf.\" The archer image from PHIL 702 applies at its highest stakes. Health is the target, care is the shooting, and the self is staked on the shooting alone, because a self staked on the target has staked itself on tissue, which time will eventually defeat.",
+          "cites": [
+            "2f0c846e-fdfa-446d-b830-64214767c27a"
+          ]
+        },
+        {
+          "text": "Consider what happens in a bout of symptom searching, read as a chain of assents. A sensation arrives; that is real and present. The search begins, and the mind runs a cascade: this twinge is the disease, the disease is the worst case, the worst case is the end. Each link is an assent to an imagined evil, none of it present, all of it suffered now. Marcus offers the corrective in a sentence that could have been written for this situation: \"I see that my child is sick. I do see; but that he is in danger, I do not see.\" Seneca's triage applies directly. The sensation is present; the diagnosis is possible; the grim outcome is a possibility built on a possibility. And the common causes of most symptoms are dull, which is exactly why a search engine tuned for attention will not lead with them.",
+          "cites": [
+            "598901a5-9e07-4335-b07d-4994a4a046db",
+            "13d6a871-664f-4034-a473-69956d6fc245"
+          ]
+        },
+        {
+          "text": "The triage ends in a single action: if the symptom warrants it, make the appointment, which is the care that is up to you. Then comes the hard part, the interval between the test and the result. This waiting is one of the best training grounds modern life offers. Marcus gives the method for it: \"Do not disturb thyself by thinking of the whole of thy life.\" Ask of this hour what is unbearable in it, and you will usually find nothing, because \"neither the future nor the past pains thee, but only the present.\" Letter 24 adds a second method, the reverse of comfort. Assume the feared thing happens, then \"measure it in your own mind, and estimate the amount of your fear.\" The fear, sized, is usually smaller than the fear left vague.",
+          "cites": [
+            "dd6fbc62-dbf0-457e-a2c7-378885d178c8",
+            "1575fa27-9302-4929-aae3-5f993f54740f"
+          ]
+        },
+        {
+          "text": "Seneca's image for this work is removing a mask. Children are terrified when familiar people put on masks, and adults are no different with things: \"We should strip the mask, not only from men, but from things, and restore to each object its own aspect.\" Strip the feared thing of its staging and see \"what each is at bottom; you will then comprehend that they contain nothing fearful except the actual fear.\" Seneca also reminds his friend that every body is fragile, and that this is a fact to hold calmly rather than a threat to monitor: \"Say to yourself that our petty bodies are mortal and frail.\" Holding that fact in mind once, deliberately, is premeditation. Holding it in mind all day through a search bar is something else.",
+          "cites": [
+            "aa1b79e4-8546-4345-a775-0ad44ea8f1c0",
+            "a4264bc4-cc3f-436c-8e7d-ef0ff90e50db"
+          ]
+        },
+        {
+          "text": "Close the session by joining its three fears at the root, because they are one error at three scales. The doomscroll, the tribal apocalypse, and the symptom cascade share a single structure: assent to imagined evils, rehearsed at a pace that prevents triage, delivered by systems that profit from the rehearsal. Epictetus names the condition of a person who follows every impression without weighing it: \"And what is the name of those who follow every appearance? They are called madmen. Do we then act at all differently?\" His remedy is the one used for every other measurement: \"When we intend to judge of weights, we do not judge by guess.\" Present evils get action. Possible evils get one deliberate visit, a planned response, and then a closed door. Marcus left the formula: \"Let not future things disturb thee, for thou wilt come to them, if it shall be necessary, having with thee the same reason which now thou usest for present things.\"",
+          "cites": [
+            "5e61bdb0-03ea-4f01-9641-0899f1ae8d63",
+            "9217a865-cc73-4892-a191-beb5cc67727a",
+            "b3121855-1321-4323-954d-38a9ad402135"
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "34690672-b819-459b-b457-f509fc2474d4",
+      "author": "Seneca",
+      "work": "Letters",
+      "locator": "13",
+      "translator": "Richard Mott Gummere",
+      "text_type": "primary"
+    },
+    {
+      "id": "13d6a871-664f-4034-a473-69956d6fc245",
+      "author": "Seneca",
+      "work": "Letters",
+      "locator": "13",
+      "translator": "Richard Mott Gummere",
+      "text_type": "primary"
+    },
+    {
+      "id": "34b1bcca-235c-4330-a9f1-daa4ea5b6469",
+      "author": "Seneca",
+      "work": "Letters",
+      "locator": "13",
+      "translator": "Richard Mott Gummere",
+      "text_type": "primary"
+    },
+    {
+      "id": "598901a5-9e07-4335-b07d-4994a4a046db",
+      "author": "Marcus Aurelius",
+      "work": "Meditations",
+      "locator": "8.49",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "dfecb012-a5f9-4b35-a128-1b8216ae761a",
+      "author": "Epictetus",
+      "work": "Discourses",
+      "locator": "1.28",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "1575fa27-9302-4929-aae3-5f993f54740f",
+      "author": "Seneca",
+      "work": "Letters",
+      "locator": "24",
+      "translator": "Richard Mott Gummere",
+      "text_type": "primary"
+    },
+    {
+      "id": "77284b8b-3304-4ffe-9225-559fa15c3586",
+      "author": "Epictetus",
+      "work": "Discourses",
+      "locator": "1.28",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "4b544a66-2eae-4c9d-b164-9b7c1cab7faa",
+      "author": "Marcus Aurelius",
+      "work": "Meditations",
+      "locator": "2.1",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "dae34985-2b7a-4675-9df1-b2fb135d53c4",
+      "author": "Epictetus",
+      "work": "Enchiridion",
+      "locator": "9",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "e4d670f7-3eb1-4233-a37e-e48369c23cd2",
+      "author": "Epictetus",
+      "work": "Enchiridion",
+      "locator": "1",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "08c69649-9f98-4a8f-87d4-7e4e49815def",
+      "author": "Seneca",
+      "work": "Letters",
+      "locator": "13",
+      "translator": "Richard Mott Gummere",
+      "text_type": "primary"
+    },
+    {
+      "id": "d55a3201-ab5b-4bd8-9c04-aa71b3dac66b",
+      "author": "Epictetus",
+      "work": "Enchiridion",
+      "locator": "5",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "9217a865-cc73-4892-a191-beb5cc67727a",
+      "author": "Epictetus",
+      "work": "Discourses",
+      "locator": "1.28",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "2f0c846e-fdfa-446d-b830-64214767c27a",
+      "author": "Seneca",
+      "work": "Letters",
+      "locator": "14",
+      "translator": "Richard Mott Gummere",
+      "text_type": "primary"
+    },
+    {
+      "id": "dd6fbc62-dbf0-457e-a2c7-378885d178c8",
+      "author": "Marcus Aurelius",
+      "work": "Meditations",
+      "locator": "8.36",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "aa1b79e4-8546-4345-a775-0ad44ea8f1c0",
+      "author": "Seneca",
+      "work": "Letters",
+      "locator": "24",
+      "translator": "Richard Mott Gummere",
+      "text_type": "primary"
+    },
+    {
+      "id": "a4264bc4-cc3f-436c-8e7d-ef0ff90e50db",
+      "author": "Seneca",
+      "work": "Letters",
+      "locator": "24",
+      "translator": "Richard Mott Gummere",
+      "text_type": "primary"
+    },
+    {
+      "id": "5e61bdb0-03ea-4f01-9641-0899f1ae8d63",
+      "author": "Epictetus",
+      "work": "Discourses",
+      "locator": "1.28",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "b3121855-1321-4323-954d-38a9ad402135",
+      "author": "Marcus Aurelius",
+      "work": "Meditations",
+      "locator": "7.8",
+      "translator": "George Long",
+      "text_type": "primary"
+    }
+  ],
+  "passages": {
+    "34690672-b819-459b-b457-f509fc2474d4": "There are more things, Lucilius, likely to frighten us than there are to crush us; we suffer more often in imagination than in reality. ... What I advise you to do is, not to be unhappy before the crisis comes; since it may be that the dangers before which you paled as if they were threatening you, will never come upon you; they certainly have not yet come.",
+    "13d6a871-664f-4034-a473-69956d6fc245": "Accordingly, some things torment us more than they ought; some torment us before they ought; and some torment us when they ought not to torment us at all. We are in the habit of exaggerating, or imagining, or anticipating, sorrow. ... Do me the favour, when men surround you and try to talk you into believing that you are unhappy, to consider not what you hear but what you yourself feel ... Here is the rule for such matters: We are tormented either by things present, or by things to come, or by both.",
+    "34b1bcca-235c-4330-a9f1-daa4ea5b6469": "First of all, consider whether your proofs of future trouble are sure. For it is more often the case that we are troubled by our apprehensions, and that we are mocked by that mocker, rumour ... We do not put to the test those things which cause our fear; we do not examine into them; we blench and retreat just like soldiers who are forced to abandon their camp because of a dust-cloud raised by stampeding cattle ... For truth has its own definite boundaries, but that which arises from uncertainty is delivered over to guesswork and the irresponsible license of a frightened mind. ... How often has the unexpected happened! How often has the expected never come to pass! And even though it is ordained to be, what does it avail to run out to meet your suffering? You will suffer soon enough, when it arrives",
+    "598901a5-9e07-4335-b07d-4994a4a046db": "Say nothing more to thyself than what the first appearances report. Suppose that it has been reported to thee that a certain person speaks ill of thee. This has been reported; but that thou hast been injured, that has not been reported. I see that my child is sick. I do see; but that he is in danger, I do not see. Thus then always abide by the first appearances, and add nothing thyself from within, and then nothing happens to thee.",
+    "dfecb012-a5f9-4b35-a128-1b8216ae761a": "When then any man assents to that which is false, be assured that he did not intend to assent to it as false, for every soul is unwillingly deprived of the truth, as Plato says; but the falsity seemed to him to be true. ... Show her plainly that she is deceived, and she will not do it; but so long as you do not show it, what can she follow except that which appears to herself (her opinion)? ... And why not, if it is possible, rather pity, as we pity the blind and the lame, so those who are blinded and maimed in the faculties which are supreme? ... whoever remembers this will not be angry with any man, will not be vexed at any man, will not revile or blame any man, nor hate nor quarrel with any man.",
+    "1575fa27-9302-4929-aae3-5f993f54740f": "Why, indeed, is it necessary to summon trouble,—which must be endured soon enough when it has once arrived,—or to anticipate trouble and ruin the present through fear of the future? It is indeed foolish to be unhappy now because you may be unhappy at some future time. 2. But I shall conduct you to peace of mind by another route: if you would put off all worry, assume that what you fear may happen will certainly happen in any event; whatever the trouble may be, measure it in your own mind, and estimate the amount of your fear. You will thus understand that what you fear is either insignificant or short-lived.",
+    "77284b8b-3304-4ffe-9225-559fa15c3586": "The Iliad is nothing else than appearance and the use of appearances. ... See whether it is not in a man the understanding of what he does, see if it is not in social community, in fidelity, in modesty, in steadfastness, in intelligence. Where then is the great good and evil in men? It is where the difference is.",
+    "4b544a66-2eae-4c9d-b164-9b7c1cab7faa": "Begin the morning by saying to thyself, I shall meet with the busybody, the ungrateful, arrogant, deceitful, envious, unsocial. All these things happen to them by reason of their ignorance of what is good and evil. ... I can neither be injured by any of them, for no one can fix on me what is ugly, nor can I be angry with my kinsman, nor hate him. For we are made for co-operation, like feet, like hands, like eyelids, like the rows of the upper and lower teeth.",
+    "dae34985-2b7a-4675-9df1-b2fb135d53c4": "Disease is an impediment to the body, but not to the will, unless the will itself chooses. Lameness is an impediment to the leg, but not to the will. And add this reflection on the occasion of every thing that happens; for you will find it an impediment to something else, but not to yourself.",
+    "e4d670f7-3eb1-4233-a37e-e48369c23cd2": "OF things some are in our power, and others are not. In our power are opinion (ὑπόληψις), movement towards a thing (ὁρμή), desire, aversion (ἔκκλισις, turning from a thing); and in a word, whatever are our own acts: not in our power are the body, property, reputation, offices (magisterial power), and in a word, whatever are not our own acts. ... If then you desire (aim at) such great things, remember that you must not (attempt to) lay hold of them with a small effort; but you must leave alone some things entirely, and postpone others for the present. ... Straightway then practise saying to every harsh appearance, You are an appearance, and in no manner what you appear to be. Then examine it by the rules which you possess, and by this first and chiefly, whether it relates to the things which are in our power or to things which are not in our power: and if it relates to any thing which is not in our power, be ready to say, that it does not concern you.",
+    "08c69649-9f98-4a8f-87d4-7e4e49815def": "The mind at times fashions for itself false shapes of evil when there are no signs that point to any evil; it twists into the worst construction some word of doubtful meaning; or it fancies some personal grudge to be more serious than it really is, considering not how angry the enemy is, but to what lengths he may go if he is angry. ... No one calls a halt on himself, when he begins to be urged ahead; nor does he regulate his alarm according to the truth. ... We let ourselves drift with every breeze; we are frightened at uncertainties, just as if they were certain.",
+    "d55a3201-ab5b-4bd8-9c04-aa71b3dac66b": "Men are disturbed not by the things which happen, but by the opinions about the things: for example, death is nothing terrible, for if it were, it would have seemed so to Socrates; for the opinion about death, that it is terrible, is the terrible thing.",
+    "9217a865-cc73-4892-a191-beb5cc67727a": "for no man is damaged by an action which is not his own ... These things are the ruin of men, this is being besieged, this is the destruction of cities, when right opinions are destroyed, when they are corrupted. ... When we intend to judge of weights, we do not judge by guess: where we intend to judge of straight and crooked, we do not judge by guess.",
+    "2f0c846e-fdfa-446d-b830-64214767c27a": "I confess that we all have an inborn affection for our body; I confess that we are entrusted with its guardianship. I do not maintain that the body is not to be indulged at all; but I maintain that we must not be slaves to it. He will have many masters who makes his body his master, who is over-fearful in its behalf",
+    "dd6fbc62-dbf0-457e-a2c7-378885d178c8": "Do not disturb thyself by thinking of the whole of thy life. Let not thy thoughts at once embrace all the various troubles which thou mayest expect to befall thee: but on every occasion ask thyself, What is there in this which is intolerable and past bearing? ... remember that neither the future nor the past pains thee, but only the present.",
+    "aa1b79e4-8546-4345-a775-0ad44ea8f1c0": "Remember, however, before all else, to strip things of all that disturbs and confuses, and to see what each is at bottom; you will then comprehend that they contain nothing fearful except the actual fear. 13. What you see happening to boys happens also to ourselves, who are only slightly bigger boys: when those whom they love, with whom they daily associate, with whom they play, appear with masks on, the boys are frightened out of their wits. We should strip the mask, not only from men, but from things, and restore to each object its own aspect.",
+    "a4264bc4-cc3f-436c-8e7d-ef0ff90e50db": "For there is a very disgraceful charge often brought against our school,—that we deal with the words, and not with the deeds, of philosophy. ... Remove the mind from this case of yours to the case of men in general. Say to yourself that our petty bodies are mortal and frail; pain can reach them from other sources than from wrong or the might of the stronger.",
+    "5e61bdb0-03ea-4f01-9641-0899f1ae8d63": "There is then nothing like scales (balance), nothing like a rule: but some appearance is presented, and straightway I act according to it. ... And what is the name of those who follow every appearance? They are called madmen. Do we then act at all differently?",
+    "b3121855-1321-4323-954d-38a9ad402135": "Let not future things disturb thee, for thou wilt come to them, if it shall be necessary, having with thee the same reason which now thou usest for present things."
+  }
+}

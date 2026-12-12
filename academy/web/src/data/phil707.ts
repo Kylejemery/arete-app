@@ -14,11 +14,15 @@
 // first course where completion requires lived time, not just dialogue.
 
 import type { Phil702Session } from '@/data/phil702';
+import { applyDeepened } from '@/data/deepened';
+import { PHIL707_DEEPENED } from '@/data/phil707_deepened';
 
 // Structurally identical to Phil702Session — one shape, one renderer.
 export type Phil707Session = Phil702Session;
 
-export const PHIL_707_SESSIONS: Phil707Session[] = [
+// The sessions as written by hand. PHIL_707_SESSIONS below lays the rewritten
+// prose from phil707_deepened.ts over them, session by session.
+export const PHIL_707_SESSIONS_SOURCE: Phil707Session[] = [
   // ── SESSION 1 ──────────────────────────────────────────────────────────────
   {
     id: 1,
@@ -112,7 +116,7 @@ export const PHIL_707_SESSIONS: Phil707Session[] = [
       },
       {
         question: '9. Name the three functions of the deliberate fast that no continuous practice reaches.',
-        answer: 'It reveals — the reaching hand shows hourly how deep the habit ran, data unavailable while the habit was serviced. It resets — unfed habits weaken by 2.18\'s arithmetic ("reckon the days..."). It proves — demonstrated capacity to go without converts "I could stop anytime" into a tested fact with a date.',
+        answer: 'It reveals — the reaching hand shows hourly how deep the habit ran, data unavailable while the habit was serviced. It resets — unfed habits weaken by 2.18\'s arithmetic ("count the days on which you have not been angry"). It proves — demonstrated capacity to go without converts "I could stop anytime" into a tested fact with a date.',
       },
       {
         question: '10. Why does this course\'s capstone require lived time rather than dialogue alone?',
@@ -170,7 +174,7 @@ export const PHIL_707_SESSIONS: Phil707Session[] = [
           'Deferral is acceptable if the interval is short',
         ],
         correct: 1,
-        explanation: "The habit-arithmetic of 2.18 applied to attention: a habit of not attending forms, then a habit of deferring attention. Because of today's fault, 'your condition must necessarily be worse for everything else.'",
+        explanation: "The habit-arithmetic of 2.18 applied to attention: a habit of not attending forms, then a habit of deferring attention. Because of the fault committed today, 'your affairs must be in a worse condition for all that follows.'",
       },
       {
         question: '2. Distinguish prosoche from concentration, and explain why the distinction rescues the doctrine from impossibility.',
@@ -190,7 +194,7 @@ export const PHIL_707_SESSIONS: Phil707Session[] = [
           'Studying more than one philosophical school',
         ],
         correct: 1,
-        explanation: "The scattered consumer gathers nothing: 'nothing is so useful that it can be of service in the mere passing.' The remedy is dosage with retention — few things, digested; one fortifying acquisition per day.",
+        explanation: "The scattered consumer gathers nothing: 'There is nothing so efficacious that it can be helpful while it is being shifted about.' The remedy is dosage with retention — few things, digested; one fortifying acquisition per day.",
       },
       {
         question: "5. State this session's hardest claim about short-form video precisely — what is and is not being claimed.",
@@ -370,7 +374,7 @@ export const PHIL_707_SESSIONS: Phil707Session[] = [
     quiz: [
       {
         question: '1. State the three simultaneous effects of each gratified appetite-assent per Discourses 2.18.',
-        answer: "It rewards the pursuit (reinforcement); it strengthens the impression's authority (the next arrival more self-evident and urgent); it recalibrates the baseline (yesterday's satisfaction under-delivers today — dose escalation). The counter-arithmetic: abstain today and tomorrow, and the habit is first weakened, then destroyed — reckon the days.",
+        answer: "It rewards the pursuit (reinforcement); it strengthens the impression's authority (the next arrival more self-evident and urgent); it recalibrates the baseline (yesterday's satisfaction under-delivers today — dose escalation). The counter-arithmetic: abstain today and tomorrow, and the habit is first weakened, then destroyed — count the days.",
       },
       {
         type: 'mc',
@@ -486,7 +490,7 @@ export const PHIL_707_SESSIONS: Phil707Session[] = [
       },
       {
         question: "3. Correct the inference of Enchiridion 44 and apply it to a modern encounter.",
-        answer: "'I am richer than you, therefore I am better' is invalid; the valid form: 'I am richer, therefore my possessions are greater' — a statement about inventories carrying no information about persons, since the self is neither possession nor speech. At the funding announcement or the colleague's new car: his inventory exceeds mine; nothing about either of us has been said.",
+        answer: "'I am richer than you, therefore I am better than you' does not cohere; what coheres is 'I am richer than you, therefore my possessions are greater than yours' — a statement about inventories carrying no information about persons, since the self is neither possession nor speech. At the funding announcement or the colleague's new car: his inventory exceeds mine; nothing about either of us has been said.",
       },
       {
         question: '4. Explain lifestyle inflation as 2.18 running on the definition of "enough," and the Stoic counter.',
@@ -520,7 +524,7 @@ export const PHIL_707_SESSIONS: Phil707Session[] = [
       },
       {
         question: '9. Give the premeditatio-as-position-sizing rule.',
-        answer: 'Imagine the loss fully, in advance, at its worst. If the imagined loss reaches the self — not merely the balance — the position is oversized by definition, whatever the math says. Assets held "as if lent," mentally pre-returned to Fortuna, generate no 3am checks: the checking self has already completed the transaction the market might execute.',
+        answer: 'Imagine the loss fully, in advance, at its worst. If the imagined loss reaches the self — not merely the balance — the position is oversized by definition, whatever the math says. Assets held as things lent (Discourses 4.1: keep them "so long as he who has lent them chooses"), mentally pre-returned to Fortuna, generate no 3am checks: the checking self has already completed the transaction the market might execute.',
       },
       {
         question: '10. Define the audit\'s three categories with their tests, and the fourth column that reveals its purpose.',
@@ -570,7 +574,7 @@ export const PHIL_707_SESSIONS: Phil707Session[] = [
     quiz: [
       {
         question: "1. State Letter 13's thesis, mechanism, and triage.",
-        answer: "Thesis: more things frighten than crush us — we suffer more often in imagination than reality. Mechanism: fear runs ahead of evidence — exaggerating, imagining, anticipating; the imagined evil is boundless where the real one has shape and duration. Triage: is it present or possible? How probable ('how often has the expected failed to arrive')? What does it counsel, and is the counsel actionable? Misery in advance is madness — suffering before it is necessary means suffering more than is necessary.",
+        answer: "Thesis: more things frighten than crush us — we suffer more often in imagination than reality. Mechanism: fear runs ahead of evidence — exaggerating, imagining, anticipating; the imagined evil is boundless where the real one has shape and duration. Triage: is it present or possible? How probable ('How often has the expected never come to pass!')? What does it counsel, and is the counsel actionable? Misery in advance is madness — suffering before it is necessary means suffering more than is necessary.",
       },
       {
         type: 'mc',
@@ -708,7 +712,7 @@ export const PHIL_707_SESSIONS: Phil707Session[] = [
           'The loss of a friend is survivable — a new one can be made as Phidias carves another statue',
         ],
         correct: [1, 2, 4, 5],
-        explanation: "The letter attacks both ends of the false dichotomy: the friend-against-misfortune is a plank, not a beloved ('sits by his own sick-bed' inverts Seneca's actual image — the sage desires someone at whose sick-bed HE may sit); and self-sufficiency means survivable loss, not pointless friendship.",
+        explanation: "The letter attacks both ends of the false dichotomy: the friend-against-misfortune is a plank, not a beloved (Seneca's own image: the sage wants 'someone by whose sick-bed he himself may sit,' not merely someone 'to sit by him when he is ill'); and self-sufficiency means survivable loss, not pointless friendship.",
       },
       {
         question: '7. Deploy the erēmia/solitude pair on hyperconnected loneliness and the fillable interval.',
@@ -770,7 +774,7 @@ export const PHIL_707_SESSIONS: Phil707Session[] = [
     quiz: [
       {
         question: "1. Read Letter 18's instruction structurally — what do its four clauses each contribute to the practice?",
-        answer: "'Set aside certain days': scheduled, bounded, chosen — appointed exercise, not reactive disgust-abstinence. 'Scantiest and cheapest fare': real deprivation, not symbolic theming. 'Saying: is this what I feared?': the fast carries a hypothesis; the data — the fear was a phantom, I remain myself — is the product. Strategic purpose: toughen in immunity for stress to come — premeditatio executed in the body, Fortuna rehearsed at chosen stakes.",
+        answer: "'Set aside a certain number of days': scheduled, bounded, chosen — appointed exercise, not reactive disgust-abstinence. 'The scantiest and cheapest fare': real deprivation, not symbolic theming. 'Is this the condition that I feared?': the fast carries a hypothesis; the data — the fear was a phantom, I remain myself — is the product. Strategic purpose: toughen in immunity for stress to come — premeditatio executed in the body, Fortuna rehearsed at chosen stakes.",
       },
       {
         type: 'mc',
@@ -801,12 +805,12 @@ export const PHIL_707_SESSIONS: Phil707Session[] = [
         question: "6. The detox announced on the platform being detoxed from is, per 3.12:",
         options: [
           'A helpful accountability mechanism',
-          'Training converted to display — the abstention performing for the metric-audience whose grip it was meant to break; embrace the statue where none can see',
+          'Training converted to display — the abstention performing for the metric-audience whose grip it was meant to break; take the mouthful of cold water, spit it out, and tell nobody',
           'Acceptable if engagement is disabled',
           'Required, so others can coordinate',
         ],
         correct: 1,
-        explanation: "Epictetus privatizes even Diogenes' statue-embrace: training is for yourself, not those outside. The announced fast harvests supportive comments from the exact audience whose opinion the fast was breaking — Session 3's machinery wearing sackcloth. Unannounced, except for practical coordination; results in the log, not the feed.",
+        explanation: "3.12 rejects showy feats like embracing statues and gives Apollonius's rule for training: take a mouthful of cold water when thirsty, 'spit it out and tell nobody.' The announced fast harvests supportive comments from the exact audience whose opinion the fast was breaking — Session 3's machinery wearing sackcloth. Unannounced, except for practical coordination; results in the log, not the feed.",
       },
       {
         question: "7. What are the two corruptions of askēsis, and what standard does 3.12 set against both?",
@@ -814,7 +818,7 @@ export const PHIL_707_SESSIONS: Phil707Session[] = [
       },
       {
         question: '8. Why is the goal trained assent in the world rather than withdrawal, and what is the assayer image?',
-        answer: "The hermit's serenity is the environment's property — the first borrowed phone reveals the training's worth; roles route through the channels, and the telos was an unowned life, not an unpinged one. The assayer (3.12): the trained person tests impressions as a money-changer tests coins — automatic, expert, undramatic — and does not flee the marketplace; he can tell gold at a touch, and stays in it, solvent.",
+        answer: "The hermit's serenity is the environment's property — the first borrowed phone reveals the training's worth; roles route through the channels, and the telos was an unowned life, not an unpinged one. The assayer (Discourses 1.20): he tries coin by 'the sight, the touch, the smell, and lastly the hearing,' and the trained person tests impressions with the same care — expert, undramatic — and does not flee the marketplace of coins; he stays in it, solvent.",
       },
       {
         question: '9. Name the three properties that make the Rule of Life a rule rather than a wish.',
@@ -886,3 +890,5 @@ export const PHIL_707_SESSIONS: Phil707Session[] = [
     },
   },
 ];
+
+export const PHIL_707_SESSIONS: Phil707Session[] = applyDeepened(PHIL_707_SESSIONS_SOURCE, PHIL707_DEEPENED);

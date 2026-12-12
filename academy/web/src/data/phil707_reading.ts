@@ -17,9 +17,9 @@ export const PHIL707_READING: Record<number, ReadingItem[]> = {
       note: 'Primary text — required reading.',
     },
     {
-      source: 'Attention-economy criticism (secondary)',
-      passage: 'excerpts on persuasive design, as assigned',
-      note: 'The modern foil — the industry described in its own terms.',
+      source: 'Epictetus',
+      passage: 'Discourses 3.12 (training aimed at desire and aversion, not at display)',
+      note: 'Primary text — required reading.',
     },
   ],
   2: [
@@ -37,7 +37,7 @@ export const PHIL707_READING: Record<number, ReadingItem[]> = {
   3: [
     {
       source: 'Epictetus',
-      passage: 'Enchiridion 33, 48',
+      passage: 'Enchiridion 13, 15, 20, 23, 33, 48',
       note: 'Primary text — required reading.',
     },
     {
@@ -46,9 +46,9 @@ export const PHIL707_READING: Record<number, ReadingItem[]> = {
       note: 'Primary text — required reading.',
     },
     {
-      source: 'PHIL 706 Session 5',
-      passage: 'the synthesis (cross-reference)',
-      note: 'The pile-on is scaled anger resting on the same false judgment.',
+      source: 'Seneca',
+      passage: 'Letter 7 (on crowds, and why the few are enough)',
+      note: 'Primary text — required reading.',
     },
   ],
   4: [
@@ -81,14 +81,14 @@ export const PHIL707_READING: Record<number, ReadingItem[]> = {
     },
     {
       source: 'Epictetus',
-      passage: 'Enchiridion 44 ("I am richer than you, therefore…")',
+      passage: 'Enchiridion 11, 44 ("I am richer than you, therefore…")',
       note: 'Primary text — required reading.',
     },
   ],
   6: [
     {
       source: 'Seneca',
-      passage: 'Letters 13 (we suffer more in imagination), 24',
+      passage: 'Letters 13, 14 (we suffer more in imagination), 24',
       note: 'Primary text — required reading.',
     },
     {
@@ -97,8 +97,13 @@ export const PHIL707_READING: Record<number, ReadingItem[]> = {
       note: 'The tragic scale of error — the tribal enemy as mistaken, not evil.',
     },
     {
+      source: 'Epictetus',
+      passage: 'Enchiridion 1, 5, 9 (what is ours, and what disturbs us)',
+      note: 'Primary text — required reading.',
+    },
+    {
       source: 'Marcus Aurelius',
-      passage: 'Meditations 2.1 applied to the political other',
+      passage: 'Meditations 2.1 applied to the political other; 7.8, 8.36, 8.49',
       note: 'Primary text — required reading.',
     },
   ],
@@ -115,7 +120,7 @@ export const PHIL707_READING: Record<number, ReadingItem[]> = {
     },
     {
       source: 'Musonius Rufus',
-      passage: 'Lecture 13A (companionship in marriage)',
+      passage: 'Lectures 13A–B (companionship in marriage; choosing a partner by character)',
       note: 'Primary text — required reading.',
     },
   ],
@@ -132,11 +137,16 @@ export const PHIL707_READING: Record<number, ReadingItem[]> = {
     },
     {
       source: 'Epictetus',
-      passage: 'Discourses 3.12 (askēsis rightly understood)',
+      passage: 'Discourses 3.12 (askēsis rightly understood); 1.20 (the assayer)',
       note: 'Primary text — required reading.',
     },
   ],
   9: [
+    {
+      source: 'Epictetus',
+      passage: 'Enchiridion 46–52 (progress shown in acts, not theorems)',
+      note: 'Primary text — required reading.',
+    },
     {
       source: 'Your Rule of Life, your completed fast log (three datasets), and your full course log',
       passage: 'see the capstone preparation',
