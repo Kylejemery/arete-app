@@ -81,12 +81,17 @@ export const PHIL706_READING: Record<number, ReadingItem[]> = {
   5: [
     {
       source: 'Marcus Aurelius',
-      passage: 'Meditations 2.1, 7.22, 7.26, 8.14, 11.18 (the daily rehearsal of the doctrine)',
+      passage: 'Meditations 2.1, 7.22, 7.26, 8.14, 8.16–8.17, 11.18 (the daily rehearsal of the doctrine)',
       note: 'Primary text — required reading.',
     },
     {
       source: 'Epictetus',
       passage: 'Discourses 1.28 revisited (Medea as the limit case)',
+      note: 'Primary text — required reading.',
+    },
+    {
+      source: 'Seneca',
+      passage: 'De Ira 2.5–2.10 (cruelty, and why the wise man forgives the whole human race)',
       note: 'Primary text — required reading.',
     },
   ],
@@ -98,12 +103,12 @@ export const PHIL706_READING: Record<number, ReadingItem[]> = {
     },
     {
       source: 'Seneca',
-      passage: 'De Ira 3.36 (the nightly review — "I sit in judgment on my day")',
+      passage: 'De Ira 3.36–3.38 (the nightly review — "I pass the whole day in review before myself" — and preparing for what is coming)',
       note: 'Primary text — required reading.',
     },
     {
       source: 'Marcus Aurelius',
-      passage: 'Meditations 2.1 (the morning rehearsal)',
+      passage: 'Meditations 2.1, 8.15 (the morning rehearsal; the fig tree)',
       note: 'Primary text — required reading.',
     },
   ],

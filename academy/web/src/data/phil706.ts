@@ -180,7 +180,7 @@ export const PHIL_706_SESSIONS_SOURCE: Phil706Session[] = [
       },
       {
         question: "3. What did the lamp thief pay for the lamp, and what doctrine of harm makes that the right description?",
-        answer: 'He lost his trustworthiness for a lamp — became a thief for a lamp. On Stoic axiology the only genuine harm is damage to one\'s own prohairesis; the victim lost an external, the thief corrupted his governing faculty. The wrongdoer is the injured party.',
+        answer: 'He lost his trustworthiness for a lamp. Epictetus tells the story twice: in Discourses 1.18 the theft is nothing strange, and in 1.29 the price is named: \'for a lamp he became a thief, a faithless fellow, and like a wild beast.\' On Stoic axiology the only genuine harm is damage to one\'s own prohairesis; the victim lost an external, the thief corrupted his governing faculty. The wrongdoer is the injured party.',
       },
       {
         type: 'mc',
@@ -195,7 +195,7 @@ export const PHIL_706_SESSIONS_SOURCE: Phil706Session[] = [
         explanation: "You cannot assent to what appears false (try believing it is night). The offender who assents to a false good is held by an appearance exactly as you are — the error is suffered, not elected.",
       },
       {
-        question: '5. How does Epictetus read Medea\'s "passion is stronger than my counsels" without abandoning intellectualism? (Preview — Session 5 completes this.)',
+        question: '5. How does Epictetus read Medea\'s "passion overpowers the better counsel" without abandoning intellectualism? (Preview — Session 5 completes this.)',
         answer: "She judges vengeance more profitable than saving her children — gratifying her anger appears as her good at the moment of action. Her 'I understand' is knowledge of what the acts are called and cost by her former measures, not clear present sight of them as bad chosen as bad. The deception is the error; the response owed is pity.",
       },
       {
@@ -203,7 +203,7 @@ export const PHIL_706_SESSIONS_SOURCE: Phil706Session[] = [
         answer: 'The wrongdoer wants to be in the right and to secure their own good — all pursuit proves it — and does what will not achieve it. The thief wants profit and buys self-corruption. He is not doing what he wishes; the error persists only while this contradiction is invisible to him.',
       },
       {
-        question: '7. What makes someone "powerful in argument" on Epictetus\'s definition, and why does that skill replace anger?',
+        question: '7. What makes someone "strong in argument" on Epictetus\'s definition (Discourses 2.26), and why does that skill replace anger?',
         answer: 'The ability to show each person the contradiction causing their error — how they fail to do what they wish and do what they do not wish. Made visible, the error is dropped like a mistaken sum. If you cannot show it, anger remains useless: the person does what seems right to them. What else can anyone do?',
       },
       {
@@ -283,12 +283,12 @@ export const PHIL_706_SESSIONS_SOURCE: Phil706Session[] = [
         explanation: "Cupiditas ulciscendae iniuriae. Every word is a judgment: injury judged to have occurred and been unjust, retaliation judged fitting. Anger is a conclusion with premises — and premises can be false.",
       },
       {
-        question: "2. Why does Seneca call anger 'brief madness,' and what is clinical rather than rhetorical in the comparison?",
+        question: "2. Why does Seneca report that the wisest men called anger 'a short madness,' and what is clinical rather than rhetorical in the comparison?",
         answer: 'Like the madman, the angry man has lost the capacity to receive correction — reason cannot get a hearing because the faculty that would hear is captured. Closed to counsel, blind to the true and just: the comparison describes a functional incapacity, not just ugly behavior.',
       },
       {
         question: '3. What are the propatheiai, and what is the strongest evidence that they are not passions?',
-        answer: "Involuntary first movements — the jolt, heat, pallor, tears — 'preparation for passion, not passion itself,' unpreventable by reason like a shiver or vertigo. Strongest evidence: we flush at staged insults and weep at fictions, where no one judges themselves wronged. The body rehearses passion without the mind's signature.",
+        answer: "Involuntary first movements — the jolt, heat, pallor, tears — 'as it were, a preparation for a passion, and a threatening of one' (On Anger 2.4), unpreventable by reason like a shiver or vertigo. Strongest evidence: we flush at staged insults and weep at fictions, where no one judges themselves wronged. The body rehearses passion without the mind's signature.",
       },
       {
         type: 'mc',
@@ -300,7 +300,7 @@ export const PHIL_706_SESSIONS_SOURCE: Phil706Session[] = [
           'The first movement is not discharged through expression',
         ],
         correct: 2,
-        explanation: "Anger 'never occurs without the mind's approval' — it is a movement of the mind proceeding to revenge by choice and judgment. No assent, no anger: only weather.",
+        explanation: "On the Stoic view in On Anger 2.1, 'anger can venture upon nothing by itself, without the approval of mind' — it is a movement of the mind proceeding to revenge by choice and judgment. No assent, no anger: only weather.",
       },
       {
         question: '5. Why does the composite (two-clause) structure of anger\'s judgment matter for practice?',
@@ -308,7 +308,7 @@ export const PHIL_706_SESSIONS_SOURCE: Phil706Session[] = [
       },
       {
         question: '6. Retell the Gellius storm episode and state what it proves.',
-        answer: 'A Stoic in a violent storm goes pale and trembles like everyone else; mocked afterward, he cites Epictetus: appearances strike sage and fool alike, but the sage withholds assent to "something terrible is happening to me" while the fool approves it. Pallor without passion — the two movements are separable in live experience.',
+        answer: 'A Stoic in a violent storm goes pale and trembles like everyone else; mocked afterward, he cites Epictetus: appearances strike sage and fool alike, but the sage, \'after being affected for a short time and slightly in his colour and expression,\' withholds assent to the thought that something terrible is happening to him, while the fool approves it. Pallor without passion — the two movements are separable in live experience.',
       },
       {
         question: '7. Why does no guilt attach to the first movement, and what practical consequence does this have for your practicum log?',
@@ -426,13 +426,13 @@ export const PHIL_706_SESSIONS_SOURCE: Phil706Session[] = [
         question: '8. Which of the following belong to Seneca\'s accounting of what anger costs the angry?',
         options: [
           'Anger is uniquely eager for revenge and uniquely unfit to take it',
-          'Anger returns upon itself, punishing the bearer',
+          'Anger pays a penalty at the same moment that it exacts one',
           'Anger improves memory for genuine wrongs',
-          'While it injures another it injures itself',
+          'An angry master often loses more by his anger than the thing he was angry about',
           'Anger hinders itself in attaining what it hastens toward',
         ],
         correct: [0, 1, 3, 4],
-        explanation: 'The frantic haste that defines anger makes it incompetent even at vengeance; the rehearsal, corroded ties, and self-injury complete the ledger that, on Seneca\'s wager, has never once balanced.',
+        explanation: 'The frantic haste that defines anger makes it incompetent even at vengeance (On Anger 1.12): it "hinders itself in the attainment of its own object." Book 3 adds the rest of the ledger: "anger pays a penalty at the same moment that it exacts one," and the angry master "loses more by his anger than the value of what he originally became angry about." Nothing in the treatise claims anger sharpens memory for real wrongs.',
       },
       {
         question: "9. State the concession hidden inside the 'anger management' frame, and the Stoic alternative to both venting and suppression.",
@@ -513,8 +513,8 @@ export const PHIL_706_SESSIONS_SOURCE: Phil706Session[] = [
         answer: "'Their pain is my satisfaction' is itself a value-judgment — domination as strength, another's humiliation as repair of one's own diminishment — and every clause is false, as the post-episode emptiness attests (which the cruel man misreads as a dosage problem). Cruelty is the soul's most catastrophic value-error, mistaking its disease for its food: enormous diagnosis, hence pity; real danger, hence restraint.",
       },
       {
-        question: "6. Give Epictetus's reading of Medea's 'thumos is stronger than my counsels.'",
-        answer: "Not force overriding judgment — Session 3 dismantled that picture. Her sentence reports a comparison of goods concluded for vengeance: Jason unpunished appears worse to her than her children dead. She thinks vengeance more advantageous than saving them. Even the self-narrating wrongdoer at the limit shows assent to a monstrous apparent good — the doctrine's deepest confirmation, and the ground of 'why not, if anything, pity her?'",
+        question: "6. Give Epictetus's reading of Medea's line, in Long's translation 'passion overpowers the better counsel.'",
+        answer: "Not force overriding judgment — Session 3 dismantled that picture. Her sentence reports a comparison of goods concluded for vengeance: Jason unpunished appears worse to her than her children dead. In Epictetus' words, 'She thought that to indulge her passion and take vengeance on her husband was more profitable than to spare her children.' Even the self-narrating wrongdoer at the limit shows assent to a monstrous apparent good — the doctrine's deepest confirmation, and the ground of 'why not, if it is possible, rather pity'",
       },
       {
         type: 'msq',
@@ -538,7 +538,7 @@ export const PHIL_706_SESSIONS_SOURCE: Phil706Session[] = [
         answer: 'Any account of the offender\'s mind you would reject as too harsh or too lenient for your own worst act is mis-calibrated for his. One machinery, all agents, no exemptions — neither the exemption rage demands for its target (pure willing evil) nor the exemption shame demands for you. Session 1\'s self-diagnosis assignment was this check installed in advance.',
       },
       {
-        question: '10. Why does Marcus call unfeigned kindness "invincible," and what does this reveal about the doctrine\'s endpoint?',
+        question: '10. Why does Marcus call a good disposition "invincible if it be genuine," and what does this reveal about the doctrine\'s endpoint?',
         answer: "Kindness aimed at the offender's judgment can do what rage pretends to and cannot: actually change the false conception driving the behavior. The endpoint is not a defensive crouch but recovery of every resource — firmness, correction, wit, kindness — that anger's false verdict was spending on retaliation.",
       },
     ],
@@ -593,23 +593,23 @@ export const PHIL_706_SESSIONS_SOURCE: Phil706Session[] = [
           'The offender usually apologizes if given time',
         ],
         correct: 1,
-        explanation: "Delay does not fight the impression; it outlasts the swelling. The judgment self-evident at second zero is visibly a claim at minute ten — 'ask of your anger not that it pardon, but that it judge.'",
+        explanation: "Delay does not fight the impression; it outlasts the swelling. The judgment self-evident at second zero is visibly a claim at minute ten. Seneca's instruction in On Anger 2.29: 'beg anger to grant you this at the first, not in order that it may pardon the offence, but that it may form a right judgment about it.'",
       },
       {
         question: '2. What cross-examination fills the delay interval? Map its questions onto the practicum fields.',
-        answer: "Against 'I was wronged': is it certain — mangled report, unseen context, supplied tone? ('Give even the accused a hearing.') Against culpability: what conception of good moved them — field three. Against 'retaliation is fitting': what will it purchase at what price — Session 4's ledger, consulted before signing. Underneath: the mirror — each finds in his own breast the fault he censures.",
+        answer: "Against 'I was wronged': is it certain — mangled report, unseen context, supplied tone? (In a lawsuit over a small sum, 'You would allow both sides to be heard.') Against culpability: what conception of good moved them — field three. Against 'retaliation is fitting': what will it purchase at what price — Session 4's ledger, consulted before signing. Underneath: the mirror — each finds in his own breast the fault he censures.",
       },
       {
         question: '3. Why does Seneca prescribe bodily tactics — slowed pace, composed face, lowered voice — for a judgment problem?',
-        answer: "Assent rides on the body's timetable: the passion's outer form feeds its inner one ('the mind is shaped by its bearing'). The tactics are not the cure but the tourniquet — they keep the judgment unsigned until the examining mind arrives.",
+        answer: "Assent rides on the body's timetable: the passion's outer form feeds its inner one ('Our inward thoughts gradually become influenced by our outward demeanour,' On Anger 3.13). The tactics are not the cure but the tourniquet — they keep the judgment unsigned until the examining mind arrives.",
       },
       {
         question: '4. What is the standard of progress for the prokoptōn, if not zero flashes?',
-        answer: 'A lengthening interval between flash and signature, and a shortening interval between signature and honest audit. The flash was never on offer for elimination; signed episodes are data points for the doctrine, not refutations of it — Seneca himself confesses nightly relapses in these very pages.',
+        answer: 'A lengthening interval between flash and signature, and a shortening interval between signature and honest audit. The flash was never on offer for elimination; signed episodes are data points for the doctrine, not refutations of it — Seneca\'s own nightly review in On Anger 3.36 records lapses of his own.',
       },
       {
         question: "5. Describe Sextius's tribunal as Seneca practices it, and name its three closing questions.",
-        answer: "Nightly, when the light is out: scan the whole day, retrace all deeds and words, hide nothing, fear nothing — findings without a sentencing phase, closing in 'see that you do not do it again; this time I pardon you.' The three questions: what bad habit have you cured today? What fault have you resisted? In what respect are you better?",
+        answer: "Nightly, when the light is out: scan the whole day, retrace all deeds and words, hide nothing, fear nothing — findings without a sentencing phase, closing in 'I pardon you this time: see that you never do that anymore.' The three questions: 'What bad habit of yours have you cured to-day? what vice have you checked? in what respect are you better?'",
       },
       {
         type: 'mc',
@@ -621,7 +621,7 @@ export const PHIL_706_SESSIONS_SOURCE: Phil706Session[] = [
           'Legal liability could attach to written findings',
         ],
         correct: 1,
-        explanation: "'Why should I fear any of my mistakes, when I can say: see that you do not do it again?' Findings without punishment keep the record honest; the product is a corrected instruction set, not guilt.",
+        explanation: "'Why should I be afraid of any of my shortcomings, when it is in my power to say, I pardon you this time: see that you never do that anymore?' Findings without punishment keep the record honest; the product is a corrected instruction set, not guilt.",
       },
       {
         question: '7. Why does the empty-day audit matter as much as the eventful one?',
@@ -694,7 +694,7 @@ export const PHIL_706_SESSIONS_SOURCE: Phil706Session[] = [
       },
       {
         question: "6. How does Medea confirm rather than refute the doctrine?",
-        answer: "Her 'I understand what evils I intend' contains the facts and former valuations — but her act reports a comparison of goods concluded for vengeance: Jason unpunished appeared worse than her children dead. Even the self-narrating wrongdoer at the limit shows assent to a monstrous apparent good, not clear-eyed election of evil. Hence Epictetus: why not, if anything, pity her?",
+        answer: "Her line, in Long's translation 'I know what evil I shall do,' contains the facts and former valuations — but her act reports a comparison of goods concluded for vengeance: Jason unpunished appeared worse than her children dead. Even the self-narrating wrongdoer at the limit shows assent to a monstrous apparent good, not clear-eyed election of evil. Hence Epictetus: 'why not, if it is possible, rather pity'?",
       },
       {
         question: '7. What exactly drops out of accountability when the willing wrongdoer goes, and what survives?',
