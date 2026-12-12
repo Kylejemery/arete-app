@@ -38,6 +38,7 @@ const { createClient } = require('@supabase/supabase-js');
 const pipeline = require('../seminar/pipeline');
 const syllabus = require('../seminar/syllabus');
 const questions = require('../seminar/questions');
+const { readablePassages } = require('../seminar/reading-pane');
 const { createJobStore, planGenerateAll } = require('../seminar/jobs');
 const { findDashes } = require('../seminar/verify');
 const { modernFenceParams } = require('../lib/corpus-fence');
@@ -393,8 +394,10 @@ router.get('/api/seminar/units/:unitId', handle(async (req, res) => {
 
   const pane = [];
   for (const r of visible) {
-    const passages = (r.rag_chunk_ids || []).map(id => byId.get(id)).filter(Boolean)
+    const raw = (r.rag_chunk_ids || []).map(id => byId.get(id)).filter(Boolean)
       .map(c => ({ chunk_id: c.id, section_label: c.section_label, text: c.chunk_text, text_type: c.text_type }));
+    // A printed text is joined and set in paragraphs; summaries stay as stored.
+    const passages = r.access === 'full_text_corpus' ? readablePassages(raw) : raw;
     let full_text = null;
     if (v.admin && r.research_source_id && r.research_section_key) {
       full_text = await must(db().rpc('research_source_section_text', { p_source: r.research_source_id, p_key: r.research_section_key }), 'full text');

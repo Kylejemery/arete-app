@@ -197,44 +197,105 @@ export default function SeminarUnitScreen() {
     );
 }
 
+// A printed reading opens on its first paragraphs and the rest waits for
+// "Keep reading": printed whole, a unit's Seneca readings ran to thousands of
+// words, an endless scroll on a phone. The web classroom does the same
+// (academy/web/src/components/seminar-track/SeminarTrackCourse.tsx).
+const OPENING_WORDS = 140;
+const countWords = (t: string) => t.match(/\S+/g)?.length ?? 0;
+const paragraphs = (t: string) => t.split(/\n\s*\n/).map(x => x.trim()).filter(Boolean);
+
+function readingOpening(passages: AcademySeminarReading['passages']): { text: string; more: boolean } {
+    if (!passages.length) return { text: '', more: false };
+    const paras = paragraphs(passages[0].text);
+    const out: string[] = [];
+    let used = 0;
+    for (const p of paras) {
+        const n = countWords(p);
+        if (out.length && used + n > OPENING_WORDS) break;
+        out.push(p);
+        used += n;
+    }
+    let cut = false;
+    if (used > OPENING_WORDS * 2) {
+        const sentences = out[0].split(/(?<=[.!?]["'\u201d\u2019]?)\s+/);
+        let kept = '';
+        let n = 0;
+        for (const sen of sentences) {
+            kept = kept ? `${kept} ${sen}` : sen;
+            n += countWords(sen);
+            if (n >= OPENING_WORDS) break;
+        }
+        cut = kept.length < out[0].length;
+        out[0] = kept;
+    }
+    return { text: out.join('\n\n'), more: cut || out.length < paras.length || passages.length > 1 };
+}
+
 function Reading({ reading: r }: { reading: AcademySeminarReading }) {
     const router = useRouter();
-    const [open, setOpen] = useState(r.access === 'full');
+    const [open, setOpen] = useState(false);
+    const full = r.access === 'full';
+    const minutes = useMemo(() => Math.max(1, Math.round(r.passages.reduce((n, p) => n + countWords(p.text), 0) / 220)), [r.passages]);
+    const opening = useMemo(() => readingOpening(r.passages), [r.passages]);
+    const libraryLink = (id: string) => (
+        <TouchableOpacity
+            onPress={() => router.push(libraryReaderRoute({ chunk: id }) as any)}
+            hitSlop={8}
+            style={{ flexDirection: 'row', alignItems: 'center', gap: 4, alignSelf: 'flex-start' }}
+        >
+            <Text style={s.link}>Read in the Library</Text>
+            <Ionicons name="book-outline" size={14} color={GOLD} />
+        </TouchableOpacity>
+    );
     return (
         <View style={[s.card, { marginBottom: 14 }]}>
             <Text style={s.kicker}>{r.role}</Text>
             <Text style={s.cardTitle}>{r.author}, {r.work}</Text>
-            {r.locator ? <Text style={s.meta}>{r.locator}</Text> : null}
+            {r.locator || (full && r.passages.length > 0) ? (
+                <Text style={s.meta}>
+                    {[r.locator, full && r.passages.length > 0 ? `about ${minutes} min` : ''].filter(Boolean).join(' · ')}
+                </Text>
+            ) : null}
             {r.guide ? <Prose text={r.guide} style={{ color: '#bbb', fontStyle: 'italic' }} /> : null}
             {r.access === 'own' ? (
                 <Text style={[s.body, { color: WARM }]}>
                     Read this in your own copy{r.locator ? `: ${r.locator}` : ''}.
                 </Text>
             ) : null}
-            {r.passages.length > 0 ? (
-                <>
-                    {r.access === 'own' ? (
-                        <TouchableOpacity onPress={() => setOpen(o => !o)} hitSlop={8} style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
-                            <Text style={s.link}>{open ? 'Hide the summary' : 'Show the Academy summary'}</Text>
-                            <Ionicons name={open ? 'chevron-up' : 'chevron-down'} size={14} color={GOLD} />
+            {r.passages.length > 0 && full && !open ? (
+                <View style={{ gap: 8, marginTop: 6 }}>
+                    <Prose text={opening.text} style={{ fontSize: 16, lineHeight: 25 }} />
+                    {opening.more ? (
+                        <TouchableOpacity onPress={() => setOpen(true)} hitSlop={8} style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
+                            <Text style={s.link}>Keep reading · about {minutes} min</Text>
+                            <Ionicons name="chevron-down" size={14} color={GOLD} />
                         </TouchableOpacity>
                     ) : null}
-                    {open ? r.passages.map(p => (
+                    {libraryLink(r.passages[0].id)}
+                </View>
+            ) : null}
+            {r.passages.length > 0 && !full ? (
+                <TouchableOpacity onPress={() => setOpen(o => !o)} hitSlop={8} style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
+                    <Text style={s.link}>{open ? 'Hide the summary' : 'Show the Academy summary'}</Text>
+                    <Ionicons name={open ? 'chevron-up' : 'chevron-down'} size={14} color={GOLD} />
+                </TouchableOpacity>
+            ) : null}
+            {r.passages.length > 0 && open ? (
+                <>
+                    {r.passages.map(p => (
                         <View key={p.id} style={{ gap: 4, marginTop: 6 }}>
                             {p.label ? <Text style={[s.meta, { color: GOLD }]}>{p.label}</Text> : null}
                             <Prose text={p.text} style={{ fontSize: 16, lineHeight: 25 }} />
-                            {r.access === 'full' ? (
-                                <TouchableOpacity
-                                    onPress={() => router.push(libraryReaderRoute({ chunk: p.id }) as any)}
-                                    hitSlop={8}
-                                    style={{ flexDirection: 'row', alignItems: 'center', gap: 4, alignSelf: 'flex-start' }}
-                                >
-                                    <Text style={s.link}>Read in the Library</Text>
-                                    <Ionicons name="book-outline" size={14} color={GOLD} />
-                                </TouchableOpacity>
-                            ) : null}
+                            {full ? libraryLink(p.id) : null}
                         </View>
-                    )) : null}
+                    ))}
+                    {full ? (
+                        <TouchableOpacity onPress={() => setOpen(false)} hitSlop={8} style={{ flexDirection: 'row', alignItems: 'center', gap: 6, marginTop: 6 }}>
+                            <Text style={s.link}>Show less</Text>
+                            <Ionicons name="chevron-up" size={14} color={GOLD} />
+                        </TouchableOpacity>
+                    ) : null}
                 </>
             ) : null}
         </View>
