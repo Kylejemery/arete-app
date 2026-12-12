@@ -1742,15 +1742,15 @@ const PHIL_701_SESSIONS_SOURCE: Phil701Session[] = [
     "title": "Paper Workshop — Thesis, Evidence, Objection",
     "subtitle": "How to write a philosophical paper on the Stoics: one contestable claim, the passage that carries it, and the objection answered before it is raised",
     "preSeminarBriefing": {
-      "problem": "Ten sessions of doctrine and one seminar have given you a working knowledge of the Stoic system. A working knowledge is not yet your own. Seneca's test is blunt: 'it is one thing to remember, another to know' (Ep. 33.9). Remembering is holding what Zeno said. Knowing is being able to say what you say, and to defend it. The paper is where that happens. This session is a workshop, not a lecture: it teaches the form of a philosophical argument and then makes you build one.",
-      "whyItMatters": "A paper is the discipline of assent applied to your own beliefs. To write a thesis you must first decide what you actually hold; to defend it you must test that judgment against the text and against the strongest person who disagrees. Writing that does not do this is transcription. Epictetus warns against the student whose whole achievement is that he can interpret Chrysippus (Ench. 49), and Seneca against the one who is forever a pupil and never an author (Ep. 33.7). The paper is where you stop quoting and start speaking.",
+      "problem": "Ten sessions of doctrine and one seminar have given you a working knowledge of the Stoic system. A working knowledge is not yet your own. Seneca's test is blunt: 'it is one thing to remember, another to know' (Ep. 33.8, Gummere). Remembering is holding what Zeno said. Knowing is being able to say what you say, and to defend it. The paper is where that happens. This session is a workshop, not a lecture: it teaches the form of a philosophical argument and then makes you build one.",
+      "whyItMatters": "A paper is the discipline of assent applied to your own beliefs. To write a thesis you must first decide what you actually hold; to defend it you must test that judgment against the text and against the strongest person who disagrees. Writing that does not do this is transcription. Epictetus warns against the student whose whole achievement is that he can interpret Chrysippus (Ench. 49), and Seneca against the one who is forever a pupil and never an author (Ep. 33.7–33.9). The paper is where you stop quoting and start speaking.",
       "whatToWatchFor": "Three parts, in order, and none may be skipped. A thesis: one sentence, specific enough to be wrong. Evidence: a primary passage, cited by book and section, read closely rather than paraphrased. An objection: the strongest case against your thesis, stated in its own terms, then answered or conceded. Most first papers fail at the first step. They describe a doctrine instead of claiming something about it.",
       "yourTask": "Bring one sentence: a claim about any doctrine from Sessions 2 through 10 that a careful reader of the same texts could dispute. The Proctor will cross-examine it in the seminar panel before you write a word of the paper.",
       "requiredReading": [
         {
           "source": "Seneca",
           "passage": "Epistulae Morales 33 (complete)",
-          "note": "On quoting the masters and the moment to stop: 'Zeno said this. And what do you say?' Primary text — required reading."
+          "note": "On quoting the masters and the moment to stop: 'This is what Zeno said.' But what have you yourself said? (33.7, Gummere). Primary text — required reading."
         },
         {
           "source": "Seneca",
@@ -1776,12 +1776,12 @@ const PHIL_701_SESSIONS_SOURCE: Phil701Session[] = [
           "It is not a summary. 'The Stoics held that only virtue is good' is a true sentence and not a thesis: nobody who has read Diogenes Laertius VII.101 disputes it. A paper that reports doctrine has done the work of Session 2 again, more slowly, with footnotes.",
           "It is not an appreciation. 'Marcus Aurelius offers timeless wisdom' is not a claim about Marcus. It is a claim about your mood while reading him, and no passage can be cited for or against it.",
           "It is not a confession. Your own practice may enter as evidence, in one paragraph, when the thesis is a thesis about practice. It is not the paper. The Daily Examination is where the confession belongs.",
-          "Seneca's image for what a paper is comes in Ep. 84. The bees gather from many flowers and then make something that is not any of the flowers. 'We should so blend those several flavours into one delicious compound that, even though it betrays its origin, it is nevertheless clearly a different thing from that whence it came' (Ep. 84.5). Reading collects. Writing digests. The paper is the digestion: what you have read, passed through a judgment that is yours, and returned as a claim you would stand behind under questioning."
+          "Seneca's image for what a paper is comes in Ep. 84. The bees gather from many flowers and then make something that is not any of the flowers. 'we should so blend those several flavours into one delicious compound that, even though it betrays its origin, yet it nevertheless is clearly a different thing from that whence it came' (Ep. 84.5, Gummere). Reading collects. Writing digests. The paper is the digestion: what you have read, passed through a judgment that is yours, and returned as a claim you would stand behind under questioning."
         ],
         "tables": [
           [
             [
-              "Seneca, Ep. 33.7: ''Zeno said this.' And what do you say? 'Cleanthes said this.' What do you say? How long will you march under another's orders? Take command, and say something that will be committed to memory.' — The whole workshop is the second sentence."
+              "Seneca, Ep. 33.7 (Gummere): 'This is what Zeno said.' But what have you yourself said? 'This is the opinion of Cleanthes.' But what is your own opinion? How long shall you march under another man's orders? Take command, and utter some word which posterity will remember. — The whole workshop is in the question: what have you yourself said?"
             ]
           ]
         ]
@@ -1805,11 +1805,11 @@ const PHIL_701_SESSIONS_SOURCE: Phil701Session[] = [
             ],
             [
               "Epictetus taught three disciplines.",
-              "The discipline of assent is not a third discipline but the condition of the other two, which is why Epictetus calls it the most urgent (Disc. III.2.5) and still treats it last."
+              "Epictetus calls the topic of desire and aversion the most urgent and treats assent last (Disc. III.2), yet desire cannot be corrected without correcting the judgments behind it, so his order of teaching is not the order of dependence."
             ],
             [
               "Marcus practised the view from above.",
-              "The view from above clarifies only if Stoic physics is true; strip out providence and it becomes the 'medley and dispersal' Marcus himself fears in Med. VI.10."
+              "The view from above clarifies only if Stoic physics is true; strip out providence and the universe becomes what Marcus calls 'a confusion, and a mutual involution of things, and a dispersion' (Med. VI.10, Long)."
             ]
           ]
         ]
@@ -1826,7 +1826,7 @@ const PHIL_701_SESSIONS_SOURCE: Phil701Session[] = [
         "tables": [
           [
             [
-              "Epictetus, Ench. 49: 'When someone gives himself airs because he can understand and explain the books of Chrysippus, say to yourself: if Chrysippus had not written obscurely, this man would have nothing to give himself airs about. What is it I want? To understand nature and to follow her.' — The passage is evidence; the interpretation is the paper; neither is the point."
+              "Epictetus, Ench. 49 (Long): 'When a man is proud because he can understand and explain the writings of Chrysippus, say to yourself, If Chrysippus had not written obscurely, this man would have had nothing to be proud of. But what is it that I wish? To understand Nature and to follow it.' — The passage is evidence; the interpretation is the paper; neither is the point."
             ]
           ]
         ]
@@ -1834,7 +1834,7 @@ const PHIL_701_SESSIONS_SOURCE: Phil701Session[] = [
       {
         "title": "Part 4 — The Objection",
         "content": [
-          "Every Stoic doctrine was attacked in antiquity by people who had read the same texts more carefully than you have. Use them. The Peripatetic: external goods are needed for a good life (Aristotle, NE I.8–10). The Academic: no impression certifies itself (Cicero, Academica II.77–78). The Epicurean: nature's first object is pleasure, not self-preservation (De Finibus I.30 against III.16). Plutarch: the preferred indifferents are goods under another name (On Common Conceptions 1060B–1063). Cicero himself: Zeno changed the words and kept the Peripatetic substance (De Finibus IV.20–23). Session 13 takes each of these in full. The paper needs one.",
+          "Every Stoic doctrine was attacked in antiquity by people who had read the same texts more carefully than you have. Use them. The Peripatetic: external goods are needed for a good life (Aristotle, NE I.8–10). The Academic: no impression certifies itself (Cicero, Academica II.77–78). The Epicurean: nature's first object is pleasure, not self-preservation (De Finibus I.30 against III.16). Plutarch: the Stoic end, 'to reason rightly in the election of things according to Nature', makes no sense if the things chosen are not goods (On Common Conceptions, sections 24–26 in Goodwin's translation). Cicero himself: the Stoics 'invent new words' for the old Academic and Peripatetic substance (De Finibus IV, the opening chapters), and his Piso says they 'seek for new terms to express the same ideas' (near the end of Book V). Session 13 takes each of these in full. The paper needs one.",
           "State the objection in its own strength. If it can be answered in a sentence, you have not found the objection; you have found a strawman with a famous name attached. Write it as its author would, so that a partisan of the other school would accept your statement as fair.",
           "Then answer, or concede. Both are respectable. 'The Stoic reply is X, and it succeeds because Y.' Or: 'The Stoic reply is X, and it fails, and what survives of my thesis is Z.' A paper that concedes honestly outranks one that wins by omission, and the Examiner reads for this above everything else. The one thing that is not respectable is to raise the objection and then change the subject."
         ]
@@ -1881,31 +1881,36 @@ const PHIL_701_SESSIONS_SOURCE: Phil701Session[] = [
     "exercises": [
       {
         "title": "Exercise 12.1 — Thesis Triage",
-        "body": "Classify each sentence as a report, a definition, or a thesis. Rewrite every report as a thesis.\n1. Kathēkon means appropriate action.\n2. Epictetus believed that impressions are not up to us.\n3. Seneca's consolations contradict the Stoic doctrine of the passions.\n4. The Stoics were determinists.\n5. Amor fati is not acceptance, and Marcus knew it, which is why Med. X.21 says the earth loves the rain rather than endures it.",
+        "body": "Classify each sentence as a report, a definition, or a thesis. Rewrite every report as a thesis.\n1. Kathēkon means appropriate action.\n2. Epictetus believed that impressions are not up to us.\n3. Seneca's consolations contradict the Stoic doctrine of the passions.\n4. The Stoics were determinists.\n5. Marcus's acceptance is not resignation, which is why in Med. X.21 he says to the universe 'I love as thou lovest' (Long) rather than that he endures what it does.",
         "answer": "1. Definition. 2. Report; thesis: 'Epictetus's claim that impressions are not up to us is in tension with his instruction to test them (Ench. 1.5), and the tension is resolved only by distinguishing the arrival of an impression from its use.' 3. Thesis, and a good one. 4. Report, and an imprecise one; thesis: 'The cylinder argument (De Fato 42–43) saves responsibility only if one's own nature is not itself fated, which Chrysippus denies, so the argument relocates the problem rather than solving it.' 5. Thesis, already grounded in a passage. Notice that the theses are longer than the reports. Precision costs words."
       },
       {
         "title": "Exercise 12.2 — The Four-Move Reading",
-        "body": "Take the opening of Ench. 1: 'Some things are up to us and some are not. Up to us are opinion, impulse, desire, aversion, and, in a word, whatever is our own doing. Not up to us are body, property, reputation, office, and, in a word, whatever is not our own doing.' Write the four moves: what it claims, what it presupposes, what follows, and what it does not support.",
-        "answer": "Claims: a two-way division of everything, by the criterion of whether it is 'our own doing'. Presupposes: that the operations of the ruling faculty are wholly ours and nothing else is, which is the psychology of Session 3, not argued for here. Follows: that any disturbance about body, property, reputation, or office is a disturbance about what is not ours. Does not support: that the things not up to us are worthless (the passage says nothing about value; that is Session 2), or that we should not act on them (that is Session 5). A paper that cites Ench. 1 for the indifference of externals has cited the wrong passage."
+        "body": "Take the opening of Ench. 1 in Long's translation, with his Greek and some glosses left out: 'Of things some are in our power, and others are not. In our power are opinion, movement towards a thing, desire, aversion, and in a word, whatever are our own acts: not in our power are the body, property, reputation, offices, and in a word, whatever are not our own acts.' Write the four moves: what it claims, what it presupposes, what follows, and what it does not support.",
+        "answer": "Claims: a two-way division of everything, by the criterion of whether a thing is among 'our own acts'. Presupposes: that the operations of the ruling faculty are wholly ours and nothing else is, which is the psychology of Session 3, not argued for here. Follows: that any disturbance about body, property, reputation, or office is a disturbance about what is not ours. Does not support: that the things not up to us are worthless (the passage says nothing about value; that is Session 2), or that we should not act on them (that is Session 5). A paper that cites Ench. 1 for the indifference of externals has cited the wrong passage."
       },
       {
         "title": "Exercise 12.3 — Steelman",
-        "body": "Write Plutarch's objection to the preferred indifferents (On Common Conceptions 1060B–1063) in four sentences, so fairly that a Stoic would accept your statement of it. Then write the Stoic reply in four sentences. Then say, in one, what the reply costs.",
-        "answer": "Objection: The Stoics say health is not good, yet the Sage selects it, pursues it, and is said to act rightly in doing so. If it is rational to pursue a thing, that thing has value for the one pursuing it. A value that governs choice and is called 'preferred' by nature is a good in everything but the name. The Stoics have therefore invented a word, not a category. Reply: selection (eklogē) is not desire (orexis); the Sage selects health as the archer selects the mark, but the end is to shoot well, not to hit (De Finibus III.22). What makes the action good is the selecting, not the thing selected. Health can be lost without the good being lost, which is not true of any good. The word 'preferred' marks exactly this: reason for selection without power over happiness. Cost: the reply requires you to say that hitting the mark adds nothing to the archer's end, which is the hardest thing in the system to believe and the easiest to state."
+        "body": "Write Plutarch's objection to the preferred indifferents (On Common Conceptions, sections 24–26 in Goodwin's translation) in four sentences, so fairly that a Stoic would accept your statement of it. Then write the Stoic reply in four sentences. Then say, in one, what the reply costs.",
+        "answer": "Objection: The Stoics say health is not good, yet the Sage selects it, pursues it, and is said to act rightly in doing so. If it is rational to pursue a thing, that thing has value for the one pursuing it. A value that governs choice and is called 'preferred' by nature is a good in everything but the name. The Stoics have therefore invented a word, not a category. Reply: selection (eklogē) is not desire (orexis); the Sage selects health as the archer selects the mark, and on the usual reading of De Finibus III.22 the end is to aim well, not to hit (Yonge's 1853 English blurs the point, so say which translation you rely on). What makes the action good is the selecting, not the thing selected. Health can be lost without the good being lost, which is not true of any good. The word 'preferred' marks exactly this: reason for selection without power over happiness. Cost: the reply requires you to say that hitting the mark adds nothing to the archer's end, which is the hardest thing in the system to believe and the easiest to state."
       },
       {
         "title": "Exercise 12.4 — The Draft",
         "body": "Write the paper. 1,200 to 2,000 words. Thesis in the first paragraph; one passage read in four moves; one objection stated fairly and answered or conceded. Before you submit it anywhere, read it against the rubric in Part 5 and mark, honestly, which line you would lose.",
         "answer": "There is no reference answer for a paper. The check is the rubric. Most first drafts lose the Objection line, by raising the objection in a paragraph and then not answering it. Most second drafts lose the Voice line, by hedging the thesis back into a report once the objection has been felt. The draft that survives both is the one to submit."
+      },
+      {
+        "title": "Exercise 12.5 — The Bees and the Interpreter",
+        "body": "Seneca tells Lucilius to copy the bees and 'sift whatever we have gathered from a varied course of reading, for such things are better preserved if they are kept separate' (Ep. 84.5, Gummere). Epictetus asks of the man who admires an exposition of Chrysippus, 'what else have I been made unless a grammarian instead of a philosopher?' (Ench. 49, Long). Take your thesis sentence and write two short lists: the passages you have gathered, kept separate, each with its book and section; and the one step of argument that is yours and appears in none of them. If the second list is empty, you have an exposition, not a paper.",
+        "answer": "The first list should be short and exact: two or three passages, each cited so that a reader with any edition could find it, and each doing a different job (a definition, an application, an objection). The second list is the test. It should hold one sentence that joins the passages, such as 'the archer image answers Plutarch only if the aiming, not the hitting, is the end'. If you cannot write that sentence without quoting someone, the bees have gathered but not yet made honey, and the next step is more thinking, not more reading."
       }
     ],
     "quiz": [],
     "practiceAssignment": {
-      "coreIdea": "Reading collects; writing digests (Seneca, Ep. 84). Until you have written, you have only read.",
+      "coreIdea": "Reading collects; writing digests (the course's summary of Seneca, Ep. 84). Until you have written, you have only read.",
       "assignment": "Write the paper this week, in the form Part 5 gives. Take the thesis to the Proctor before you draft and the objection to the Proctor after. If you are on Premium standing, submit it through Papers; if not, keep it, because the Qualifying Conversation will ask you what you argued and why.",
       "duration": "3 hours across the week",
-      "greekTerms": "aliud est meminisse, aliud scire — it is one thing to remember, another to know (Seneca, Ep. 33.9) / concoquere — to digest, of food and of reading (Ep. 84.7)"
+      "greekTerms": "aliud est meminisse, aliud scire — it is one thing to remember, another to know (Seneca, Ep. 33.8; the Latin is not in the course corpus, the English is Gummere's) / concoquere — to digest, of food and of reading (Ep. 84.7; Gummere: 'We must digest it')"
     }
   },
   {
