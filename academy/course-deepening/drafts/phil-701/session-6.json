@@ -1,0 +1,411 @@
+{
+  "course": "phil-701",
+  "session_id": 6,
+  "title": "The Discipline of Assent — Philosophy as Attention",
+  "generated_at": "2026-12-11T23:27:48.779Z",
+  "model": "claude",
+  "models_used": [
+    "claude"
+  ],
+  "effort": null,
+  "method": "Written in a Claude thread from rag_corpus searches, no API run. Every quotation was checked against the stored passage by SQL.",
+  "sql_checked_at": "2026-12-11: 63 quotations and 17 cited passages checked against rag_corpus, 0 failed",
+  "status": "accepted",
+  "problems": [],
+  "stats": {
+    "briefingWords": 418,
+    "sessionWords": 2414,
+    "parts": 4,
+    "distinctCites": 17
+  },
+  "usage": {},
+  "cost_usd": 0,
+  "briefing": [
+    {
+      "text": "Sessions 4 and 5 covered the first two fields of Epictetus's training, desire and action. This session takes up the third, assent, which Epictetus treats as the safeguard that keeps the other two secure. Session 3 explained what assent is. The question here is practical: how does a person actually catch an impression before agreeing to it, many times a day, for years? Epictetus's answer has a name. One chapter of the Discourses is titled \"On Attention,\" and the Greek word behind it, prosochē, names the habit this session is about.",
+      "cites": [
+        "6c97c9dc-2008-4982-9d76-1f314b42f8df"
+      ]
+    },
+    {
+      "text": "The habit is easier to describe than to keep. Epictetus warns that once attention lapses, \"do not imagine this: that you will recover it when you choose.\" Each lapse trains a second lapse: \"a habit of not attending is formed in you; then a habit of deferring your attention.\"",
+      "cites": [
+        "6c97c9dc-2008-4982-9d76-1f314b42f8df"
+      ]
+    },
+    {
+      "text": "Without attention the other disciplines fail. A person cannot redirect a desire he has not noticed, or act well on a situation he has misread. Epictetus makes the point with tradesmen: \"Does he who works in wood work better by not attending to it? Does the captain of a ship manage it better by not attending?\" No part of life, he says, is excepted. Pierre Hadot made prosochē central to his reading of ancient philosophy as a set of spiritual exercises; his book is assigned reading but is not in our corpus, so this session works from the ancient texts themselves.",
+      "cites": [
+        "62476708-7dd6-4238-85bb-fef7e3a17712"
+      ]
+    },
+    {
+      "text": "Watch for two practical techniques. The first is delay. Epictetus tells a student to say to an impression, \"Appearances, wait for me a little,\" and in the Enchiridion he says \"if you once gain time and respite, you will more easily command yourself.\" The second is description without addition. Marcus Aurelius writes, \"Say nothing more to thyself than what the first appearances report.\"",
+      "cites": [
+        "e2bb3346-e979-4736-a8f3-17560de15922",
+        "93ab731a-2298-4096-a5fb-8b73c7231812",
+        "598901a5-9e07-4335-b07d-4994a4a046db"
+      ]
+    },
+    {
+      "text": "Watch also how Epictetus treats failure. He does not expect perfection. Asked whether a person can be free from faults, he answers, \"It is not possible; but this is possible: to direct your efforts incessantly to being faultless.\"",
+      "cites": [
+        "d2544640-624d-4835-9e84-9b6b4669c25b"
+      ]
+    },
+    {
+      "text": "For a day before the seminar, practise Marcus's rule. Each time something upsets you, write down two sentences: first, only what the first appearance reported, and second, what you added. Use his example as a model: \"I see that my child is sick. I do see; but that he is in danger, I do not see.\" Bring the best pair you wrote, and be ready to say whether the added part was false or merely unproven.",
+      "cites": [
+        "598901a5-9e07-4335-b07d-4994a4a046db"
+      ]
+    }
+  ],
+  "briefing_fields": [
+    "problem",
+    "problem",
+    "whyItMatters",
+    "whatToWatchFor",
+    "whatToWatchFor",
+    "yourTask"
+  ],
+  "parts": [
+    {
+      "title": "On Attention",
+      "paragraphs": [
+        {
+          "text": "The twelfth chapter of the fourth book of the Discourses carries the plain title \"On Attention.\" It opens with a warning about lapses. \"When you have remitted your attention for a short time, do not imagine this: that you will recover it when you choose.\" The damage of one lapse does not stay in its own moment: \"in consequence of the fault committed today your affairs must be in a worse condition for all that follows.\"",
+          "cites": [
+            "6c97c9dc-2008-4982-9d76-1f314b42f8df"
+          ]
+        },
+        {
+          "text": "The reason is habit. \"For first, and what causes most trouble, a habit of not attending is formed in you; then a habit of deferring your attention.\" What is lost by deferring is not small. By putting attention off, a person drives away \"the happiness of life, proper behavior, the being and living conformably to nature.\" Epictetus then makes a dry argument. If putting off attention were good, giving it up altogether would be better, and nobody believes that.",
+          "cites": [
+            "6c97c9dc-2008-4982-9d76-1f314b42f8df"
+          ]
+        },
+        {
+          "text": "Attention is not reserved for serious moments. A student says he wants to play, or to sing. Epictetus answers, \"What then hinders you from doing so with attention? Is there any part of life excepted, to which attention does not extend?\" The carpenter and the ship's captain do not work better by not attending. And the mind that has been let go is hard to call back: \"when you have let your mind loose, it is no longer in your power to recall it, either to propriety, or to modesty, or to moderation.\"",
+          "cites": [
+            "62476708-7dd6-4238-85bb-fef7e3a17712"
+          ]
+        },
+        {
+          "text": "What, then, should one attend to? Epictetus names the core principles that must always be at hand, \"and without them not to sleep, not to rise, not to drink, not to eat, not to converse (associate) with men.\" The first of them is \"that no man is master of another man's will, but that in the will alone is the good and the bad.\" So attention is not a vague alertness. It is keeping one specific truth ready, so that each new impression is met by it.",
+          "cites": [
+            "62476708-7dd6-4238-85bb-fef7e3a17712"
+          ]
+        },
+        {
+          "text": "Notice the list of daily acts in that passage: sleeping, rising, drinking, eating, talking with others. Epictetus does not ask for attention only at moments of crisis. He asks that the principle be carried into the most ordinary hours, because those hours make up most of a life, and because a mind that is loose in small things will not tighten suddenly when something large arrives. \"No man then has the power either to procure for me any good or to involve me in any evil, but I alone myself over myself have power in these things.\" That is the sentence to have ready at breakfast as well as in a quarrel.",
+          "cites": [
+            "62476708-7dd6-4238-85bb-fef7e3a17712"
+          ]
+        },
+        {
+          "text": "Epictetus explains why he is still sometimes disturbed when people blame him. In logic he is not troubled by a bad argument, because he knows the rules. In life he sometimes is, and the reason is simple: \"What is the cause of this perturbation? Nothing else than because in this matter (topic) I am not disciplined.\" Attention is a skill like the shoemaker's, and a skilled person is not shaken by those who lack it.",
+          "cites": [
+            "d2544640-624d-4835-9e84-9b6b4669c25b"
+          ]
+        },
+        {
+          "text": "The chapter ends with the most familiar excuse, the promise to begin attending tomorrow. Epictetus translates that promise into what it really says: \"Today I will be shameless, disregardful of time and place, mean; it will be in the power of others to give me pain; today I will be passionate, and envious.\" The logic is hard to escape. \"If it is good to use attention tomorrow, how much better is it to do so today?\" Putting off attention is not a neutral delay. It is a choice to live today without it.",
+          "cites": [
+            "71cbed6b-8c76-4388-bb61-e8978942a8d9"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Appearances, Wait for Me",
+      "paragraphs": [
+        {
+          "text": "The eighteenth chapter of the second book is titled \"How We Should Struggle Against Appearances.\" It begins with habit. Every habit and faculty, he says, \"is maintained and increased by the corresponding actions: the habit of walking by walking, the habit of running by running.\" The rule applies to passions too. \"When you have been angry, you must know that not only has this evil befallen you, but that you have also increased the habit, and in a manner thrown fuel upon fire.\"",
+          "cites": [
+            "671526df-342d-4dcc-91b0-c357b6c0adf3",
+            "a94fa3df-51dd-41e2-b090-d798e616362c"
+          ]
+        },
+        {
+          "text": "Epictetus describes how a passion hardens into a disease. If reason is applied after a person first desires money, \"the desire is stopped, and the ruling faculty of our mind is restored to the original authority.\" But without a cure the mind, \"being again excited by the corresponding appearance, it is inflamed to desire quicker than before,\" until at last \"the disease of the mind confirms the love of money.\" Each unexamined assent makes the next one easier.",
+          "cites": [
+            "a94fa3df-51dd-41e2-b090-d798e616362c"
+          ]
+        },
+        {
+          "text": "His remedy is concrete and slightly comic. \"At first keep quiet, and count the days on which you have not been angry. I used to be in passion every day; now every second day; then every third, then every fourth. But if you have intermitted thirty days, make a sacrifice to God.\" The habit, he promises, \"at first begins to be weakened, and then is completely destroyed.\" My own reading is that this counting is the ancient ancestor of the habit tracker, with one difference: the aim is not to log behaviour but to weaken the judgments behind it.",
+          "cites": [
+            "a94fa3df-51dd-41e2-b090-d798e616362c",
+            "4d679650-4c0c-4589-b70f-5a922cdacb9c"
+          ]
+        },
+        {
+          "text": "The central technique comes near the end of the chapter. First, \"be not hurried away by the rapidity of the appearance.\" Then speak to it: \"Appearances, wait for me a little: let me see who you are, and what you are about.\" The words that follow in the text are \"let me put you to the test.\" The next instruction is just as important. \"And then do not allow the appearance to lead you on and draw lively pictures of the things which will follow; for if you do, it will carry you off wherever it pleases.\" The danger is not the first impression but the story the mind builds on it.",
+          "cites": [
+            "e2bb3346-e979-4736-a8f3-17560de15922"
+          ]
+        },
+        {
+          "text": "The Enchiridion repeats the method in two chapters. In the twentieth, an insult: \"it is not he who gives abuse or blows who affronts; but the view we take of these things as insulting.\" Therefore, \"Try, therefore, in the first place, not to be bewildered by appearances. For if you once gain time and respite, you will more easily command yourself.\" In the thirty-fourth, a tempting pleasure: \"let the affair wait your leisure, and procure yourself some delay.\" Delay is not the whole of the method, but it makes the rest possible.",
+          "cites": [
+            "93ab731a-2298-4096-a5fb-8b73c7231812",
+            "e1d1093b-bc36-4539-9a9f-61a85283b02f"
+          ]
+        },
+        {
+          "text": "After delay comes replacement. \"But rather bring in to oppose it some other beautiful and noble appearance and cast out this base appearance.\" Epictetus uses athletic language for this work: \"This is the true athlete, the man who exercises himself against such appearances.\" A moment later he adds, \"Great is the combat, divine is the work; it is for kingship, for freedom, for happiness, for freedom from perturbation.\" And he sees the storm itself as an impression: \"For the storm itself, what else is it but an appearance?\"",
+          "cites": [
+            "e2bb3346-e979-4736-a8f3-17560de15922"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Adding Nothing",
+      "paragraphs": [
+        {
+          "text": "If delay buys time, what should one do with it? The Stoic answer is to describe the impression accurately before judging it. The Enchiridion's first chapter gives the formula. The student should \"be able to say to every unpleasing semblance\" a short sentence: \"You are but a semblance and by no means the real thing.\" Then he should \"examine it by those rules which you have,\" and above all by one test: \"whether it concerns the things which are within our own power, or those which are not; and if it concerns anything beyond our power, be prepared to say that it is nothing to you.\"",
+          "cites": [
+            "152825bf-f1c4-493f-8aec-5b601aa4b43e"
+          ]
+        },
+        {
+          "text": "Marcus Aurelius turns this into a discipline of language. \"Say nothing more to thyself than what the first appearances report. Suppose that it has been reported to thee that a certain person speaks ill of thee. This has been reported; but that thou hast been injured, that has not been reported.\" His second example is harder: \"I see that my child is sick. I do see; but that he is in danger, I do not see.\" The rule follows: \"abide by the first appearances, and add nothing thyself from within, and then nothing happens to thee.\"",
+          "cites": [
+            "598901a5-9e07-4335-b07d-4994a4a046db"
+          ]
+        },
+        {
+          "text": "It helps to see what Marcus is doing in Stoic terms. An impression arrives and, in the language of Session 3, invites assent to a proposition. That a certain person speaks ill of him is one proposition. That he has been injured is another, and it is the second that carries the passion. Marcus keeps the two apart with care, writing that the slander \"has been reported; but that thou hast been injured, that has not been reported.\" Nothing in the first proposition forces the second. Marcus's rule is to assent to the first and withhold assent from the second. The report is accepted as a report. The verdict, that something bad has happened to him, is not given, because on Stoic terms only his own choices can harm him. My own summary is that the discipline of assent works by slowing the mind down at exactly the point where description turns into evaluation.",
+          "cites": [
+            "598901a5-9e07-4335-b07d-4994a4a046db"
+          ]
+        },
+        {
+          "text": "The example of the sick child shows what the method is and is not. Marcus does not tell himself the child is fine. He separates what he sees from the fear he would add. The fear may later prove right, and then he will act on it. What he refuses is the judgment that a disaster has already happened when he has only seen a fever. He also allows a further addition, but of a specific kind: \"Or rather add something like a man who knows everything that happens in the world.\" The only thing worth adding is the view of the whole.",
+          "cites": [
+            "598901a5-9e07-4335-b07d-4994a4a046db"
+          ]
+        },
+        {
+          "text": "Epictetus applies the same care to judging other people. \"Does any one bathe hastily? Do not say that he does it ill, but hastily. Does any one drink much wine? Do not say that he does ill, but that he drinks a great deal.\" The reason is that we rarely know enough: \"For unless you perfectly understand his motives, how should you know if he acts ill?\" Describing without condemning is the discipline of assent turned outward. It keeps us from yielding \"to any appearances but such as you fully comprehend.\"",
+          "cites": [
+            "766339c5-219e-4a63-81a5-ca7c64348d21"
+          ]
+        },
+        {
+          "text": "Marcus has a fuller version of the exercise. \"Make for thyself a definition or description of the thing which is presented to thee, so as to see distinctly what kind of a thing it is in its substance, in its nudity, in its complete entirety, and tell thyself its proper name.\" This, he says, is the source of \"elevation of mind,\" because it lets a person see each thing in its place in the whole and judge \"what value everything has with reference to the whole.\"",
+          "cites": [
+            "28d57d81-824c-416d-81f0-ddd99fc08a65"
+          ]
+        },
+        {
+          "text": "The most famous application in the Enchiridion is to loss. Epictetus tells the reader never to say of anything \"I have lost it,\" but rather \"I have restored it.\" He does not soften the examples: a child, a wife, an estate. What he changes is the description. A thing held \"as something not your own; as do travellers at an inn\" was never owned, and so cannot be lost. Whether this is wisdom or a refusal to grieve is a fair question for the seminar. On Stoic terms, the change in wording is a change in assent: it declines to affirm that something that was mine has been taken from me.",
+          "cites": [
+            "d5f18ed4-367b-4495-a108-d0075bf83682"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Habit, Progress and the Rare Sage",
+      "paragraphs": [
+        {
+          "text": "All of this is slow work, and the Stoics knew it. Marcus states the principle behind the slowness: \"Such as are thy habitual thoughts, such also will be the character of thy mind; for the soul is dyed by the thoughts.\" A single good assent does not change a person. A long series of them does, the way repeated dipping colours cloth. He tells himself to \"Dye it then with a continuous series of such thoughts as these.\"",
+          "cites": [
+            "38b9dfcf-7cdf-430f-89c4-69ae7e08bdab"
+          ]
+        },
+        {
+          "text": "Epictetus is equally clear that failure along the way is expected. \"Is it possible to be free from faults, (if you do all this)? It is not possible; but this is possible: to direct your efforts incessantly to being faultless. For we must be content if by never remitting this attention we shall escape at least a few errors.\" The goal is not a perfect record. It is unbroken effort.",
+          "cites": [
+            "d2544640-624d-4835-9e84-9b6b4669c25b"
+          ]
+        },
+        {
+          "text": "He also names the real danger, which is not one defeat but a pattern of excuses. \"But if you have once been defeated and say that you will conquer hereafter, and then say the same again, be assured that you will at last be in so wretched a condition and so weak that you will not even know afterwards that you are doing wrong, but you will even begin to make apologies (defenses) for your wrongdoing.\" At that point the faculty of assent is so damaged that it agrees to its own excuses.",
+          "cites": [
+            "e2bb3346-e979-4736-a8f3-17560de15922"
+          ]
+        },
+        {
+          "text": "The ideal at the end of this road is the sage, whose assent never errs. The Stoics did not pretend sages were common. Seneca writes that a good man of the first class \"perhaps springs into existence, like the phoenix, only once in five hundred years.\" Most people we call good, he says, are \"of the second grade.\" The sage is a direction, not a likely destination, and Epictetus's counting of days without anger is how one moves along it.",
+          "cites": [
+            "5d64bfdf-6477-42e4-a4ff-2dd5b85638d1",
+            "a94fa3df-51dd-41e2-b090-d798e616362c"
+          ]
+        },
+        {
+          "text": "Epictetus also offers a practical way to fight in the moment. When a tempting impression appears, a person can bring \"some other beautiful and noble appearance\" against it. The Enchiridion gives a version of this for pleasure: picture both the time of enjoying it and the time \"in which you will repent and reproach yourself,\" and set against them \"how you will rejoice and applaud yourself, if you abstain.\" This is attention used as a tool. The point is not to empty the mind but to fill it, deliberately, with the thoughts that will hold.",
+          "cites": [
+            "e2bb3346-e979-4736-a8f3-17560de15922",
+            "e1d1093b-bc36-4539-9a9f-61a85283b02f"
+          ]
+        },
+        {
+          "text": "Epictetus closes his chapter on appearances with a motive for the whole effort. \"Be willing at length to be approved by yourself, be willing to appear beautiful to God, desire to be in purity with your own pure self and with God.\" I take this to mean that the discipline of assent is not finally about avoiding mistakes. It is about becoming a self one can approve of, a mind whose agreements are its own and not the product of whatever impression arrived first.",
+          "cites": [
+            "4d679650-4c0c-4589-b70f-5a922cdacb9c"
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "6c97c9dc-2008-4982-9d76-1f314b42f8df",
+      "author": "Epictetus",
+      "work": "Discourses",
+      "locator": "4.11–4.12",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "62476708-7dd6-4238-85bb-fef7e3a17712",
+      "author": "Epictetus",
+      "work": "Discourses",
+      "locator": "4.12",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "e2bb3346-e979-4736-a8f3-17560de15922",
+      "author": "Epictetus",
+      "work": "Discourses",
+      "locator": "2.18–2.19",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "93ab731a-2298-4096-a5fb-8b73c7231812",
+      "author": "Epictetus",
+      "work": "Enchiridion",
+      "locator": "20",
+      "translator": "Thomas Wentworth Higginson",
+      "text_type": "primary"
+    },
+    {
+      "id": "598901a5-9e07-4335-b07d-4994a4a046db",
+      "author": "Marcus Aurelius",
+      "work": "Meditations",
+      "locator": "8.49",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "d2544640-624d-4835-9e84-9b6b4669c25b",
+      "author": "Epictetus",
+      "work": "Discourses",
+      "locator": "4.12",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "71cbed6b-8c76-4388-bb61-e8978942a8d9",
+      "author": "Epictetus",
+      "work": "Discourses",
+      "locator": "4.12–4.13",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "671526df-342d-4dcc-91b0-c357b6c0adf3",
+      "author": "Epictetus",
+      "work": "Discourses",
+      "locator": "2.17–2.18",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "a94fa3df-51dd-41e2-b090-d798e616362c",
+      "author": "Epictetus",
+      "work": "Discourses",
+      "locator": "2.18",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "4d679650-4c0c-4589-b70f-5a922cdacb9c",
+      "author": "Epictetus",
+      "work": "Discourses",
+      "locator": "2.18",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "e1d1093b-bc36-4539-9a9f-61a85283b02f",
+      "author": "Epictetus",
+      "work": "Enchiridion",
+      "locator": "34",
+      "translator": "Thomas Wentworth Higginson",
+      "text_type": "primary"
+    },
+    {
+      "id": "152825bf-f1c4-493f-8aec-5b601aa4b43e",
+      "author": "Epictetus",
+      "work": "Enchiridion",
+      "locator": "1",
+      "translator": "Thomas Wentworth Higginson",
+      "text_type": "primary"
+    },
+    {
+      "id": "766339c5-219e-4a63-81a5-ca7c64348d21",
+      "author": "Epictetus",
+      "work": "Enchiridion",
+      "locator": "45",
+      "translator": "Thomas Wentworth Higginson",
+      "text_type": "primary"
+    },
+    {
+      "id": "28d57d81-824c-416d-81f0-ddd99fc08a65",
+      "author": "Marcus Aurelius",
+      "work": "Meditations",
+      "locator": "3.11",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "d5f18ed4-367b-4495-a108-d0075bf83682",
+      "author": "Epictetus",
+      "work": "Enchiridion",
+      "locator": "11",
+      "translator": "Thomas Wentworth Higginson",
+      "text_type": "primary"
+    },
+    {
+      "id": "38b9dfcf-7cdf-430f-89c4-69ae7e08bdab",
+      "author": "Marcus Aurelius",
+      "work": "Meditations",
+      "locator": "5.16",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "5d64bfdf-6477-42e4-a4ff-2dd5b85638d1",
+      "author": "Seneca",
+      "work": "Letters",
+      "locator": "42.1",
+      "translator": "Richard Mott Gummere",
+      "text_type": "primary"
+    }
+  ],
+  "passages": {
+    "6c97c9dc-2008-4982-9d76-1f314b42f8df": "XII On Attention When you have remitted your attention for a short time, do not imagine this: that you will recover it when you choose. But let this thought be present to you: that in consequence of the fault committed today your affairs must be in a worse condition for all that follows. For first, and what causes most trouble, a habit of not attending is formed in you; then a habit of deferring your attention. And continually from time to time you drive away, by deferring it, the happiness of life, proper behavior, the being and living conformably to nature.785 If then the procrastination of attention is profitable, the complete omission of attention is more profitable; but if it is not profitable, why do you not maintain your attention constant?",
+    "62476708-7dd6-4238-85bb-fef7e3a17712": "What then hinders you from doing so with attention? Is there any part of life excepted, to which attention does not extend? For will you do it (anything in life) worse by using attention, and better by not attending at all? And what else of the things in life is done better by those who do not use attention? Does he who works in wood work better by not attending to it? Does the captain of a ship manage it better by not attending? and is any of the smaller acts done better by inattention? Do you not see that when you have let your mind loose, it is no longer in your power to recall it, either to propriety, or to modesty, or to moderation: but you do everything that comes into your mind in obedience to your inclinations. To what things then ought I to attend? First to those general (principles) and to have them in readiness, and without them not to sleep, not to rise, not to drink, not to eat, not to converse (associate) with men: that no man is master of another man’s will, but that in the will alone is the good and the bad. No man then has the power either to procure for me any good or to involve me in any evil, but I alone myself over myself have power in these things.",
+    "e2bb3346-e979-4736-a8f3-17560de15922": "By placing these objects on the other side you will conquer the appearance: you will not be drawn away by it. But in the first place be not hurried away by the rapidity of the appearance, but say, “Appearances, wait for me a little: let me see who you are, and what you are about:363 let me put you to the test.” And then do not allow the appearance to lead you on and draw lively pictures of the things which will follow; for if you do, it will carry you off wherever it pleases. But rather bring in to oppose it some other beautiful and noble appearance and cast out this base appearance. And if you are accustomed to be exercised in this way, you will see what shoulders, what sinews, what strength you have. But now it is only trifling words, and nothing more. This is the true athlete, the man who exercises himself against such appearances. Stay, wretch, do not be carried way. Great is the combat, divine is the work; it is for kingship, for freedom, for happiness, for freedom from perturbation. Remember God: call on him as a helper and protector, as men at sea call on the Dioscuri364 in a storm. For what is a greater storm than that which comes from appearances which are violent and drive away the reason?365 For the storm itself, what else is it but an appearance? For take away the fear of death, and suppose as many thunders and lightnings as you please, and you will know what calm366 and serenity there is in the ruling faculty. But if you have once been defeated and say that you will conquer hereafter, and then say the same again, be assured that you will at last be in so wretched a condition and so weak that you will not even know afterwards that you are doing wrong, but you will even begin to make apologies (defenses) for your wrongdoing,",
+    "93ab731a-2298-4096-a5fb-8b73c7231812": "Remember that it is not he who gives abuse or blows who affronts; but the view we take of these things as insulting. When, therefore, any one provokes you, be assured that it is your own opinion which provokes you. Try, therefore, in the first place, not to be bewildered by appearances. For if you once gain time and respite, you will more easily command yourself.",
+    "598901a5-9e07-4335-b07d-4994a4a046db": "Say nothing more to thyself than what the first appearances report. Suppose that it has been reported to thee that a certain person speaks ill of thee. This has been reported; but that thou hast been injured, that has not been reported. I see that my child is sick. I do see; but that he is in danger, I do not see. Thus then always abide by the first appearances, and add nothing thyself from within, and then nothing happens to thee. Or rather add something like a man who knows everything that happens in the world.",
+    "d2544640-624d-4835-9e84-9b6b4669c25b": "Why then in greater matters do those annoy me who blame me? What is the cause of this perturbation? Nothing else than because in this matter (topic) I am not disciplined. For all knowledge (science) despises ignorance and the ignorant; and not only the sciences, but even the arts. Produce any shoemaker that you please, and he ridicules the many in respect to his own work787 (business). What then? is it possible to be free from faults, (if you do all this)? It is not possible; but this is possible: to direct your efforts incessantly to being faultless. For we must be content if by never remitting this attention we shall escape at least a few errors.",
+    "71cbed6b-8c76-4388-bb61-e8978942a8d9": "But now when you have said, “Tomorrow I will begin to attend,” you must be told that you are saying this, “Today I will be shameless, disregardful of time and place, mean; it will be in the power of others to give me pain; today I will be passionate, and envious.” See how many evil things you are permitting yourself to do. If it is good to use attention tomorrow, how much better is it to do so today? if tomorrow it is in your interest to attend, much more is it today, that you may be able to do so tomorrow also, and may not defer it again to the third day.",
+    "671526df-342d-4dcc-91b0-c357b6c0adf3": "XVIII How We Should Struggle Against Appearances Every habit and faculty356 is maintained and increased by the corresponding actions: the habit of walking by walking, the habit of running by running. If you would be a good reader, read; if a writer, write. But when you shall not have read for thirty days in succession, but have done something else, you will know the consequence. Generally then if you would make anything a habit, do it; if you would not make it a habit, do not do it, but accustom yourself to do something else in place of it.",
+    "a94fa3df-51dd-41e2-b090-d798e616362c": "So it is with respect to the affections of the soul: when you have been angry, you must know that not only has this evil befallen you, but that you have also increased the habit, and in a manner thrown fuel upon fire. For when you have once desired money, if reason be applied to lead to a perception of the evil, the desire is stopped, and the ruling faculty of our mind is restored to the original authority. But if you apply no means of cure, it no longer returns to the same state, but being again excited by the corresponding appearance, it is inflamed to desire quicker than before: and when this takes place continually, it is henceforth hardened (made callous), and the disease of the mind confirms the love of money. If then you wish not to be of an angry temper, do not feed the habit: throw nothing on it which will increase it: at first keep quiet, and count the days on which you have not been angry. I used to be in passion every day; now every second day; then every third, then every fourth. But if you have intermitted thirty days, make a sacrifice to God.",
+    "4d679650-4c0c-4589-b70f-5a922cdacb9c": "For the habit at first begins to be weakened, and then is completely destroyed. Be assured that you are in a good way.358 How then shall this be done? Be willing at length to be approved by yourself, be willing to appear beautiful to God, desire to be in purity with your own pure self and with God.",
+    "e1d1093b-bc36-4539-9a9f-61a85283b02f": "If you are dazzled by the semblance of any promised pleasure, guard yourself against being bewildered by it; but let the affair wait your leisure, and procure yourself some delay. Then bring to your mind both points of time,—that in which you shall enjoy the pleasure, and that in which you will repent and reproach yourself, after you have enjoyed it,—and set before you, in opposition to these, how you will rejoice and applaud yourself, if you abstain.",
+    "152825bf-f1c4-493f-8aec-5b601aa4b43e": "Seek at once, therefore, to be able to say to every unpleasing semblance, “You are but a semblance and by no means the real thing.” And then examine it by those rules which you have; and first and chiefly, by this: whether it concerns the things which are within our own power, or those which are not; and if it concerns anything beyond our power, be prepared to say that it is nothing to you.",
+    "766339c5-219e-4a63-81a5-ca7c64348d21": "Does any one bathe hastily? Do not say that he does it ill, but hastily. Does any one drink much wine? Do not say that he does ill, but that he drinks a great deal. For unless you perfectly understand his motives, how should you know if he acts ill? Thus you will not risk yielding to any appearances but such as you fully comprehend.",
+    "28d57d81-824c-416d-81f0-ddd99fc08a65": "Make for thyself a definition or description of the thing which is presented to thee, so as to see distinctly what kind of a thing it is in its substance, in its nudity, in its complete entirety, and tell thyself its proper name, and the names of the things of which it has been compounded, and into which it will be resolved. For nothing is so productive of elevation of mind as to be able to examine methodically and truly every object which is presented to thee in life, and always to look at things so as to see at the same time what kind of universe this is, and what kind of use everything performs in it, and what value everything has with reference to the whole, and what with reference to man, who is a citizen of the highest city, of which all other cities are like families;",
+    "d5f18ed4-367b-4495-a108-d0075bf83682": "Never say of anything, “I have lost it;” but, “I have restored it.” “Has your child died? It is restored. Has your wife died? She is restored. Has your estate been taken away? That likewise is restored.” “But it was a bad man who took it.” What is it to you by whose hands he who gave it has demanded it again? While he permits you to possess it, hold it as something not your own; as do travellers at an inn.",
+    "38b9dfcf-7cdf-430f-89c4-69ae7e08bdab": "Such as are thy habitual thoughts, such also will be the character of thy mind; for the soul is dyed by the thoughts. Dye it then with a continuous series of such thoughts as these: for instance, that where a man can live, there he can also live well.",
+    "5d64bfdf-6477-42e4-a4ff-2dd5b85638d1": "Has that friend of yours already made you believe that he is a good man? And yet it is impossible in so short a time for one either to become good or be known as such. Do you know what kind of man I now mean when I speak of “a good man”? I mean one of the second grade, like your friend. For one of the first class perhaps springs into existence, like the phoenix, only once in five hundred years."
+  }
+}

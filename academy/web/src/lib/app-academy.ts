@@ -248,6 +248,10 @@ export function appLesson(courseId: string, sessionId: number): AppLesson | null
       yourTask: s.preSeminarBriefing.yourTask,
     };
     lesson.parts = fromLessonParts(l.parts);
+    lesson.sources = (s.sources ?? []).map(src => ({
+      label: src.label,
+      link: { kind: 'library' as const, author: src.author, work: src.work, chunk: src.chunk, quote: null },
+    }));
     lesson.exercises = l.exercises.map(e => ({ label: e.number, prompt: e.prompt, answer: e.answer ?? null }));
     lesson.readings = readingsOf(s.preSeminarBriefing.requiredReading);
     lesson.practice = practiceOf(s.practiceAssignment);

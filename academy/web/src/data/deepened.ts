@@ -18,6 +18,13 @@ export interface DeepenedSource {
 
 export interface DeepenedSession {
   briefing: string;
+  /** PHIL 705 keeps its briefing in four fields; paragraphs joined by blank lines. */
+  briefingFields?: {
+    problem?: string;
+    whyItMatters?: string;
+    whatToWatchFor?: string;
+    yourTask?: string;
+  };
   parts: Array<{ title: string; content: string[] }>;
   sources: DeepenedSource[];
   model: string;
