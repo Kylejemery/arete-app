@@ -70,6 +70,18 @@ const COURSES = {
     outFile: 'phil706_deepened.ts',
     outExport: 'PHIL706_DEEPENED',
   },
+  // PHIL 707 shares the PHIL 702 shape (one briefing string, three parts).
+  // Written by hand only, from the corpus, with no model API calls.
+  'phil-707': {
+    code: 'PHIL 707',
+    title: 'The Prokopton in the Digital Age',
+    file: 'phil707.ts',
+    sessionsExport: 'PHIL_707_SESSIONS_SOURCE',
+    readingFile: 'phil707_reading.ts',
+    readingExport: 'PHIL707_READING',
+    outFile: 'phil707_deepened.ts',
+    outExport: 'PHIL707_DEEPENED',
+  },
 };
 
 module.exports = { COURSES };

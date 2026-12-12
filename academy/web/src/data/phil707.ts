@@ -14,11 +14,15 @@
 // first course where completion requires lived time, not just dialogue.
 
 import type { Phil702Session } from '@/data/phil702';
+import { applyDeepened } from '@/data/deepened';
+import { PHIL707_DEEPENED } from '@/data/phil707_deepened';
 
 // Structurally identical to Phil702Session — one shape, one renderer.
 export type Phil707Session = Phil702Session;
 
-export const PHIL_707_SESSIONS: Phil707Session[] = [
+// The sessions as written by hand. PHIL_707_SESSIONS below lays the rewritten
+// prose from phil707_deepened.ts over them, session by session.
+export const PHIL_707_SESSIONS_SOURCE: Phil707Session[] = [
   // ── SESSION 1 ──────────────────────────────────────────────────────────────
   {
     id: 1,
@@ -886,3 +890,5 @@ export const PHIL_707_SESSIONS: Phil707Session[] = [
     },
   },
 ];
+
+export const PHIL_707_SESSIONS: Phil707Session[] = applyDeepened(PHIL_707_SESSIONS_SOURCE, PHIL707_DEEPENED);
