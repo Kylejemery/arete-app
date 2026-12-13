@@ -4,6 +4,11 @@ import { Suspense, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import { supabase } from '@/lib/supabase';
+import { trackQuizStep } from '@/lib/stoic-week/track';
+
+// The quiz sends people here with this redirect; a sign-up from it is counted
+// (anonymously) as the quiz's last step.
+const QUIZ_PATH = '/dashboard/stoic-week';
 
 // Where to go once signed in, kept to a path on this site so the link cannot
 // send someone elsewhere. The quiz uses it to bring people back to their result.
@@ -40,6 +45,7 @@ function SignupForm() {
         options: { emailRedirectTo },
       });
       if (authError) { setError(authError.message); return; }
+      if (redirectTo === QUIZ_PATH) trackQuizStep('signup', { version: 'full' });
       // Signed in straight away when email confirmation is off.
       if (data.session) { window.location.href = redirectTo || '/dashboard'; return; }
       setDone(true);
