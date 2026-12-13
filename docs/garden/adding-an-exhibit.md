@@ -254,16 +254,16 @@ under owner-only row-level security, is never shown to anyone but its owner and
 is never sent to a model. A visitor who is not signed in can still fill the
 circles; nothing is kept.
 
-The source is cited and not quoted. Hierocles survives here in Stobaeus,
-*Anthology* 4.84.23, and the public-domain translation (Thomas Taylor, 1822) is
-not in the corpus, so every line of his in the piece is marked as a paraphrase
-and `source_passage` is empty. The two passages it does quote, Epictetus
-*Discourses* 2.10 and Marcus Aurelius *Meditations* 6.44, are verbatim from
-George Long in `rag_corpus`.
+Hierocles survives here in Stobaeus, *Anthology* 4.27.23 in Wachsmuth and
+Hense's numbering (4.84.23 in the older numbering of the *Florilegium*). The
+piece quotes Thomas Taylor's 1822 translation of that passage word for word
+from the corpus, and `source_passage` on the row is empty. The two other
+passages it quotes, Epictetus *Discourses* 2.10 and Marcus Aurelius
+*Meditations* 6.44, are verbatim from George Long in `rag_corpus`.
 
-It enters as `workshop` because phone builds already installed do not carry
-the component. Flip it to `gallery` once the update that carries it has reached
-the phone app.
+It entered as `workshop` because the phone builds then installed did not carry
+the component, and moved to `gallery` on 2026-12-13, once 1.4.6 (build 110),
+which carries it, was approved.
 
 ### Old links still work
 
