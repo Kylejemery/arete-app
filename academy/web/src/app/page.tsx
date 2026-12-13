@@ -1,5 +1,6 @@
 ﻿import type { Metadata } from 'next'
 import Link from 'next/link'
+import { CATALOG_COURSES } from '@/data/catalog'
 
 const TITLE = 'Arete Academy · A Complete Formation in Stoic Philosophy'
 const DESCRIPTION =
@@ -14,13 +15,23 @@ export const metadata: Metadata = {
   twitter: { card: 'summary_large_image', title: TITLE, description: DESCRIPTION },
 }
 
-const CURRICULUM = [
-  { code: 'PHIL 701', title: 'The Art of Living — Foundations',                 year: 'Year I'   },
-  { code: 'PHIL 702', title: 'Living the Practice — Marcus Aurelius',            year: 'Year II'  },
-  { code: 'PHIL 703', title: 'The School of Epictetus',                          year: 'Year III' },
-  { code: 'PHIL 704', title: 'The Examined Correspondence — Seneca',             year: 'Year IV'  },
-  { code: 'PHIL 705', title: 'The Logic of Clear Seeing',                        year: 'Year V'   },
-]
+// The PHIL sequence, read from the Course Catalog so the landing list can't
+// fall behind it again. The year comes from the catalog's term ("Year 2 —
+// Applied Capstone" is Year II); PHIL 701, the core course, opens Year I.
+const ROMAN = ['', 'I', 'II', 'III', 'IV', 'V']
+const YEAR_WORDS = ['', 'One year', 'Two years', 'Three years', 'Four years', 'Five years']
+const CURRICULUM = CATALOG_COURSES.filter((c) => c.code.startsWith('PHIL')).map((c) => {
+  const year = Number(c.term.match(/Year (\d)/)?.[1] ?? 1)
+  return { code: c.code, title: c.title, year }
+})
+const PROGRAM_YEARS = YEAR_WORDS[Math.max(...CURRICULUM.map((c) => c.year))]
+
+// The badge on a Study the Originals card: the course code and its year, from
+// the catalog ("GREK 101 · Year 1").
+const courseBadge = (id: string) => {
+  const c = CATALOG_COURSES.find((x) => x.id === id)
+  return c ? `${c.code} · ${c.term}` : ''
+}
 
 const AGENTS = [
   { name: 'The Socratic Proctor',     role: 'Seminar facilitator. Asks the questions you avoid.' },
@@ -105,13 +116,13 @@ export default function LandingPage() {
             <p className="font-serif text-gold text-xs tracking-[0.3em] uppercase mb-2">I.</p>
             <h2 className="font-serif text-2xl text-cream mb-6">The Formation</h2>
             <p className="text-cream/40 text-sm leading-relaxed mb-8">
-              Four years of practice, not study. Each course is structured around transformation — not the accumulation of knowledge but the development of character.
+              {PROGRAM_YEARS} of practice, not study. Each course is structured around transformation — not the accumulation of knowledge but the development of character.
             </p>
             <ul className="space-y-5">
               {CURRICULUM.map((c) => (
                 <li key={c.code} className="flex gap-4">
                   <div className="shrink-0 pt-0.5">
-                    <span className="text-gold/40 text-xs font-mono">{c.year}</span>
+                    <span className="text-gold/40 text-xs font-mono">Year {ROMAN[c.year]}</span>
                   </div>
                   <div>
                     <p className="text-gold text-xs tracking-widest uppercase">{c.code}</p>
@@ -187,9 +198,10 @@ export default function LandingPage() {
               Chrysippus wrote in Greek. Epictetus lectured in Greek. The Discourses you read are
               already one step removed. GREK 101 begins in Year 1 alongside your philosophy
               courses — building toward the ability to read primary Stoic texts in the original.
+              GREK 201 follows in Year 2, reading Marcus Aurelius and Epictetus in Greek.
             </p>
             <span className="inline-block text-gold/80 text-xs tracking-widest uppercase border border-gold/40 rounded-full px-3 py-1">
-              Coming — Year 1
+              {courseBadge('grek-101')}
             </span>
           </div>
 
@@ -201,10 +213,11 @@ export default function LandingPage() {
               Marcus Aurelius wrote the Meditations in Greek, but Seneca wrote in Latin — and
               Latin shaped the entire transmission of Stoic ideas into the Western tradition.
               LATN 101 runs parallel to GREK 101, giving you access to Seneca, Cicero, and the
-              Roman Stoics on their own terms.
+              Roman Stoics on their own terms. LATN 201 follows in Year 2, reading Seneca&rsquo;s
+              letters and essays in Latin.
             </p>
             <span className="inline-block text-gold/80 text-xs tracking-widest uppercase border border-gold/40 rounded-full px-3 py-1">
-              Coming — Year 1
+              {courseBadge('latn-101')}
             </span>
           </div>
 
@@ -219,7 +232,7 @@ export default function LandingPage() {
               courses skip this entirely. We don&rsquo;t.
             </p>
             <span className="inline-block text-gold/80 text-xs tracking-widest uppercase border border-gold/40 rounded-full px-3 py-1">
-              PHIL 705 — Year 2
+              {courseBadge('phil-705')}
             </span>
           </div>
         </div>
