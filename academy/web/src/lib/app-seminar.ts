@@ -8,6 +8,7 @@ import {
   type SeminarUnit,
   type SeminarUnitDetail,
 } from '@/lib/seminar-track';
+import { trackedWork } from '@/lib/seminarBook';
 
 // ─── Seminar Track courses for the Arete app ─────────────────────────────────
 // Seminar courses (sem-NNN) live in the database and reach the web classroom
@@ -85,6 +86,8 @@ export function appSeminarCourse(view: SeminarCourseView) {
       description: course.description,
       counterposition: course.stance !== 'aligned',
       draft: course.status !== 'published',
+      // The book the units follow, for the phone's "Your copy" (lib/seminarBook.ts).
+      book: trackedWork(course.source_works),
     },
     units: units.map(u => ({
       number: u.unit_number,

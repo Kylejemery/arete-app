@@ -1,6 +1,7 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { supabase } from '@/lib/supabase';
 import { ACADEMY_ORIGIN } from '@/lib/academyResume';
+import type { TrackedWork } from '@/lib/seminarBook';
 
 // ─── The Academy, native ─────────────────────────────────────────────────────
 // The course catalog and lesson reader screens (app/courses/*) read the
@@ -434,7 +435,8 @@ export interface AcademySeminarUnitSummary { number: number; title: string; obje
 
 export interface AcademySeminar {
   admin: boolean;
-  course: { id: string; code: string; title: string; subtitle: string | null; description: string | null; counterposition: boolean; draft: boolean };
+  // book: the work the units follow, for "Your copy" (lib/seminarBook.ts); absent from older sites.
+  course: { id: string; code: string; title: string; subtitle: string | null; description: string | null; counterposition: boolean; draft: boolean; book?: TrackedWork | null };
   units: AcademySeminarUnitSummary[];
 }
 
