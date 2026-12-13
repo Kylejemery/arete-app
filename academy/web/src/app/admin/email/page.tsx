@@ -26,7 +26,13 @@ type Recipient = {
   // list. The row greys out, can't be selected, and the server refuses it.
   optOut: boolean
   optOutAt: string | null
+  // Teens and locked accounts: the server refuses them, so they never select.
+  ageBlocked?: boolean
+  lastAppBuild?: number | null
 }
+
+// Who a send can reach: not opted out, not a teen or locked account.
+const canMail = (r: Recipient) => !r.optOut && !r.ageBlocked
 
 type Campaign = {
   id: string
@@ -171,7 +177,7 @@ export default function EmailPage() {
   const byId = useMemo(() => new Map(recipients.map(r => [r.id, r])), [recipients])
   // The people a broadcast can actually go to. Every bulk action below works
   // from this list so an opted-out member is never picked up by accident.
-  const mailable = useMemo(() => recipients.filter(r => !r.optOut), [recipients])
+  const mailable = useMemo(() => recipients.filter(canMail), [recipients])
   const optedOutCount = recipients.length - mailable.length
 
   const filtered = useMemo(() => {
@@ -183,7 +189,7 @@ export default function EmailPage() {
       return r.email.toLowerCase().includes(q) || (r.name ?? '').toLowerCase().includes(q)
     })
   }, [recipients, tierFilter, search, showOptedOut])
-  const filteredMailable = useMemo(() => filtered.filter(r => !r.optOut), [filtered])
+  const filteredMailable = useMemo(() => filtered.filter(canMail), [filtered])
 
   const selectedCounts = useMemo(() => {
     const c: Record<TierKey, number> = { free: 0, premium: 0, pro: 0 }
@@ -206,7 +212,8 @@ export default function EmailPage() {
   }
 
   function toggleOne(id: string) {
-    if (byId.get(id)?.optOut) return
+    const r = byId.get(id)
+    if (!r || !canMail(r)) return
     setSelected(prev => {
       const next = new Set(prev)
       if (next.has(id)) next.delete(id)
@@ -231,6 +238,20 @@ export default function EmailPage() {
     const ids = mailable.filter(r => group === 'all' || r.tier === group).map(r => r.id)
     setSelected(new Set(ids))
     setTierFilter(group === 'all' ? new Set(TIERS) : new Set([group]))
+    setSearch('')
+  }
+
+  // Members by the iOS build they last opened, for reaching people stuck on an
+  // old build that no longer gets updates. Mailable members only.
+  const builds = useMemo(() => {
+    const c = new Map<number, number>()
+    for (const r of mailable) if (typeof r.lastAppBuild === 'number') c.set(r.lastAppBuild, (c.get(r.lastAppBuild) ?? 0) + 1)
+    return [...c.entries()].sort((a, b) => a[0] - b[0])
+  }, [mailable])
+
+  function selectBuild(build: number) {
+    setSelected(new Set(mailable.filter(r => r.lastAppBuild === build).map(r => r.id)))
+    setTierFilter(new Set(TIERS))
     setSearch('')
   }
 
@@ -260,7 +281,7 @@ export default function EmailPage() {
     if (!composeValid) return
     // Belt and braces: the server refuses opted-out ids too, but never even
     // ask it to mail someone who said no.
-    const ids = test ? [] : [...selected].filter(id => !byId.get(id)?.optOut)
+    const ids = test ? [] : [...selected].filter(id => { const r = byId.get(id); return !!r && canMail(r) })
     if (!test) {
       if (ids.length === 0) return
       const ok = window.confirm(
@@ -627,6 +648,19 @@ export default function EmailPage() {
               </button>
             </div>
 
+            {builds.length > 0 && (
+              <>
+                <div className={styles.sectionLabel}>By app build last opened</div>
+                <div className={styles.chipRow} style={{ marginBottom: 14 }}>
+                  {builds.map(([b, n]) => (
+                    <button key={b} type="button" className={styles.chip} onClick={() => selectBuild(b)}>
+                      Build {b} ({n})
+                    </button>
+                  ))}
+                </div>
+              </>
+            )}
+
             <div className={styles.sectionLabel}>Filter list</div>
             <div style={{ display: 'flex', gap: 10, alignItems: 'center', flexWrap: 'wrap', marginBottom: 12 }}>
               <span style={{ display: 'flex', gap: 6 }}>
@@ -697,8 +731,8 @@ export default function EmailPage() {
                         className={styles.sigTr}
                         style={{
                           background: on ? '#F7F6FE' : undefined,
-                          cursor: r.optOut ? 'default' : 'pointer',
-                          opacity: r.optOut ? 0.55 : undefined,
+                          cursor: canMail(r) ? 'pointer' : 'default',
+                          opacity: canMail(r) ? undefined : 0.55,
                         }}
                         onClick={() => toggleOne(r.id)}
                       >
@@ -707,15 +741,16 @@ export default function EmailPage() {
                             type="checkbox"
                             checked={on}
                             onChange={() => toggleOne(r.id)}
-                            disabled={r.optOut}
-                            aria-label={r.optOut ? `${r.email} asked not to be emailed` : `Select ${r.email}`}
-                            title={r.optOut ? 'Asked not to be emailed' : undefined}
+                            disabled={!canMail(r)}
+                            aria-label={r.optOut ? `${r.email} asked not to be emailed` : r.ageBlocked ? `${r.email} is a teen or locked account` : `Select ${r.email}`}
+                            title={r.optOut ? 'Asked not to be emailed' : r.ageBlocked ? 'Teen or locked account: Arete never emails these' : undefined}
                           />
                         </td>
                         <td className={styles.sigTd} style={{ fontFamily: 'ui-monospace, Menlo, monospace', fontSize: 12.5 }}>
                           {r.email}
                           {r.isAdmin && <span className={styles.guideTag} style={{ marginLeft: 6 }}>admin</span>}
                           {!r.isAdmin && r.isInternal && <span className={styles.guideTag} style={{ marginLeft: 6 }}>internal</span>}
+                          {r.ageBlocked && <span className={styles.guideTag} style={{ marginLeft: 6 }}>teen or locked</span>}
                           {r.optOut && (
                             <span
                               className={styles.pill}
