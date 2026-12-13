@@ -466,6 +466,8 @@ export interface AcademySeminarReading {
   work: string;
   locator: string;
   access: 'full' | 'own';
+  /** The publisher's page for a book read from your own copy (absent from older servers). */
+  bookUrl?: string | null;
   guide: string | null;
   passages: { id: string; label: string | null; text: string }[];
 }
