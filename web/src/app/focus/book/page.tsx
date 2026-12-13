@@ -7,6 +7,8 @@ import { supabase } from '@/lib/supabase';
 import GlassCard from '@/components/GlassCard';
 import ChapterRule from '@/components/ChapterRule';
 import PassageQuestionBlock from '@/components/PassageQuestionBlock';
+import BookWords, { WORD_INPUT_ID } from '@/components/BookWords';
+import { getBookWords, type BookWord } from '@/lib/bookWords';
 import BookBoard, { boardCards, CARD_KIND_LABEL, layoutCards } from '@/components/BookBoard';
 import { getBoard, type BoardGroup, type BoardItem } from '@/lib/bookBoard';
 import { downloadXlsx, type CellValue } from '@/lib/xlsx';
@@ -33,6 +35,9 @@ import {
  * commonplace book for it. The web twin of the mobile app's app/book/[key].tsx,
  * on the same tables. The book is named by ?key= (see bookKey()), with title
  * and author passed along so the header draws before reading_data loads.
+ * Under the notes, in either view, sits the book's word list
+ * (components/BookWords.tsx): words the reader did not know, each defined
+ * from a free dictionary.
  */
 
 type Filter = 'all' | BookNoteKind;
@@ -82,6 +87,7 @@ function BookPage() {
   const [books, setBooks] = useState<BookRef[]>([]);
   const [notes, setNotes] = useState<BookNote[]>([]);
   const [connections, setConnections] = useState<BookConnection[]>([]);
+  const [words, setWords] = useState<BookWord[]>([]);
   const [loading, setLoading] = useState(true);
   const [filter, setFilter] = useState<Filter>('all');
   const [error, setError] = useState('');
@@ -128,10 +134,13 @@ function BookPage() {
     const { data: { user } } = await supabase.auth.getUser();
     if (!user) { router.replace('/login'); return; }
     if (!key) { setLoading(false); return; }
-    const [b, n, c, board] = await Promise.all([getMyBooks(), getBookNotes(key), getBookConnections(key), getBoard(key)]);
+    const [b, n, c, board, w] = await Promise.all([
+      getMyBooks(), getBookNotes(key), getBookConnections(key), getBoard(key), getBookWords(key),
+    ]);
     setBooks(b);
     setNotes(n);
     setConnections(c);
+    setWords(w);
     setGroups(board.groups);
     setItems(board.items);
     setBoardOk(board.ok);
@@ -313,6 +322,14 @@ function BookPage() {
     });
   };
 
+  /** The header's + Word chip: bring the word list into view and focus its box. */
+  const goToWords = () => {
+    const input = document.getElementById(WORD_INPUT_ID) as HTMLInputElement | null;
+    if (!input) return;
+    input.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    input.focus({ preventScroll: true });
+  };
+
   // ── Render ──────────────────────────────────────────────────────────────
 
   const editor = (
@@ -477,6 +494,15 @@ function BookPage() {
               + {k.label}
             </button>
           ))}
+          {key && (
+            <button
+              onClick={goToWords}
+              className="rounded-full px-3 py-1.5 text-[10px] tracking-[1px] uppercase transition-opacity hover:opacity-80"
+              style={{ fontFamily: MONO, color: GOLD, border: '1px solid rgba(201,168,76,0.35)' }}
+            >
+              + Word
+            </button>
+          )}
         </div>
         {key && !loading && (
           <div className="flex items-center gap-3 mt-4 flex-wrap">
@@ -757,6 +783,13 @@ function BookPage() {
             </GlassCard>
           </div>
         </>
+      )}
+
+      {/* ── Words ─────────────────────────────────────────────────── */}
+      {key && !loading && (
+        <div className="px-4 pb-4">
+          <BookWords book={thisBook} words={words} setWords={setWords} />
+        </div>
       )}
     </div>
   );

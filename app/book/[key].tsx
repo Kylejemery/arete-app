@@ -37,6 +37,8 @@ import { getBoard, type BoardGroup, type BoardItem } from '@/lib/bookBoard';
 import { bookSheet, exportFileName } from '@/lib/bookExport';
 import { shareXlsx } from '@/lib/xlsx';
 import PassageQuestionBlock from '@/components/PassageQuestionBlock';
+import BookWords from '@/components/BookWords';
+import { getBookWords, type BookWord } from '@/lib/bookWords';
 import { goBack } from '@/lib/navigation';
 
 /**
@@ -49,6 +51,9 @@ import { goBack } from '@/lib/navigation';
  * group (components/BookBoard.tsx, the same layout the web shows), and a
  * list. The choice is remembered. Either view can export to Excel through
  * the share sheet.
+ *
+ * The Words chip opens the book's word list (components/BookWords.tsx):
+ * words the reader did not know, each defined from a free dictionary.
  */
 
 type Filter = 'all' | BookNoteKind;
@@ -72,6 +77,8 @@ export default function BookPage() {
   const [books, setBooks] = useState<BookRef[]>([]);
   const [notes, setNotes] = useState<BookNote[]>([]);
   const [connections, setConnections] = useState<BookConnection[]>([]);
+  const [words, setWords] = useState<BookWord[]>([]);
+  const [wordsOpen, setWordsOpen] = useState(false);
   const [loading, setLoading] = useState(true);
   const [filter, setFilter] = useState<Filter>('all');
 
@@ -118,15 +125,17 @@ export default function BookPage() {
 
   const load = useCallback(async () => {
     if (!key) return;
-    const [b, n, c, board] = await Promise.all([
+    const [b, n, c, board, w] = await Promise.all([
       getMyBooks(),
       getBookNotes(key),
       getBookConnections(key),
       getBoard(key),
+      getBookWords(key),
     ]);
     setBooks(b);
     setNotes(n);
     setConnections(c);
+    setWords(w);
     setGroups(board.groups);
     setItems(board.items);
     setBoardOk(board.ok);
@@ -321,6 +330,10 @@ export default function BookPage() {
             <Text style={styles.addChipText}>{k.label}</Text>
           </TouchableOpacity>
         ))}
+        <TouchableOpacity style={styles.addChip} onPress={() => setWordsOpen(true)} accessibilityLabel="Words you didn't know">
+          <Ionicons name="book-outline" size={16} color="#c9a84c" />
+          <Text style={styles.addChipText}>Words{words.length > 0 ? ` · ${words.length}` : ''}</Text>
+        </TouchableOpacity>
         {compact ? (
           <TouchableOpacity style={styles.addChip} onPress={() => openLink(null)} accessibilityLabel="Connect to another book">
             <Ionicons name="git-branch-outline" size={16} color="#c9a84c" />
@@ -589,6 +602,15 @@ export default function BookPage() {
           </View>
         </KeyboardAvoidingView>
       </Modal>
+
+      {/* Word list */}
+      <BookWords
+        visible={wordsOpen}
+        onClose={() => setWordsOpen(false)}
+        book={thisBook}
+        words={words}
+        setWords={setWords}
+      />
 
       {/* Connection picker */}
       <Modal visible={linkOpen} transparent animationType="slide" onRequestClose={() => setLinkOpen(false)}>
