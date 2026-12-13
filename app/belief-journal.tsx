@@ -1,6 +1,6 @@
 import { Ionicons } from '@expo/vector-icons';
 import { useEffect, useRef, useState } from 'react';
-import { useLocalSearchParams, useRouter } from 'expo-router';
+import { useLocalSearchParams, useNavigation, useRouter } from 'expo-router';
 import {
     ActivityIndicator,
     Alert,
@@ -72,6 +72,14 @@ export default function BeliefJournalScreen() {
     const [hasStarted, setHasStarted] = useState(false);
 
     const scrollRef = useRef<ScrollView>(null);
+
+    // Once a dialogue has started, back asks whether to keep it as a draft or
+    // discard it. A swipe from the edge would skip that question, so the
+    // swipe is off from then on and back goes through the button.
+    const navigation = useNavigation();
+    useEffect(() => {
+        navigation.setOptions({ gestureEnabled: !hasStarted });
+    }, [navigation, hasStarted]);
 
     useEffect(() => {
         const loadAndResume = async () => {

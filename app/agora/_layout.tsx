@@ -4,13 +4,13 @@
 import { Stack } from 'expo-router';
 import { SafeAreaView, Text, TouchableOpacity } from 'react-native';
 import { useAgeStatus } from '../../hooks/useAgeStatus';
-import { goBack } from '@/lib/navigation';
+import { goBack, STACK_SCREEN_OPTIONS } from '@/lib/navigation';
 
 export default function AgoraLayout() {
   const { isTeen } = useAgeStatus();
   // A stack keeps the room list alive under an essay, so back returns to it
-  // where the member left it.
-  if (!isTeen) return <Stack screenOptions={{ headerShown: false, animation: 'none', gestureEnabled: false, contentStyle: { backgroundColor: '#1a1a2e' } }} />;
+  // where the member left it. Same slide and swipe back as the root stack.
+  if (!isTeen) return <Stack screenOptions={STACK_SCREEN_OPTIONS} />;
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: '#1a1a2e', padding: 28, justifyContent: 'center' }}>
       <Text style={{ color: '#c9a84c', fontSize: 22, fontWeight: '700', marginBottom: 10 }}>The Agora is not open to you yet</Text>
