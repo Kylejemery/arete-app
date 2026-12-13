@@ -58,8 +58,8 @@ export default function LandingPage() {
           <Link href="/login" className="text-cream/50 text-xs sm:text-sm hover:text-gold transition-colors tracking-wider whitespace-nowrap">
             Sign In
           </Link>
-          <Link href="/waitlist" className="btn-primary text-xs whitespace-nowrap">
-            Apply
+          <Link href="/signup" className="btn-primary text-xs whitespace-nowrap">
+            Start free
           </Link>
         </div>
       </nav>
@@ -85,9 +85,15 @@ export default function LandingPage() {
           The Stoics compared virtue to a craft — techne. A carpenter masters wood through practice and knowledge. A philosopher masters living the same way. Arete Academy is where that training happens.
         </p>
 
-        <Link href="/waitlist" className="btn-primary">
-          Begin Your Formation
+        <Link href="/signup" className="btn-primary">
+          Start Free with PHIL 701
         </Link>
+        <p className="text-cream/40 text-xs mt-5">
+          A free account, no card needed.{' '}
+          <Link href="/stoic-week" className="text-gold/80 hover:text-gold transition-colors">
+            Or take the quiz first &rarr;
+          </Link>
+        </p>
       </section>
 
       {/* Three Columns */}
@@ -219,17 +225,63 @@ export default function LandingPage() {
         </div>
       </section>
 
+      {/* Ways In */}
+      <section className="border-t border-navy-border px-6 py-20 max-w-5xl mx-auto">
+        <div className="text-center mb-14">
+          <p className="font-serif text-gold/70 text-xs tracking-[0.3em] uppercase mb-3">V.</p>
+          <h2 className="font-serif text-3xl md:text-4xl text-cream mb-4">Try It First</h2>
+          <p className="text-cream/40 text-sm max-w-xl mx-auto leading-relaxed">
+            No account needed for either. A quick way to see how the Academy works before you sign up.
+          </p>
+        </div>
+
+        <div className="grid md:grid-cols-2 gap-6">
+          <Link
+            href="/stoic-week"
+            className="group border-t-2 border-gold bg-navy-card rounded-lg p-8 hover:bg-navy-card/80 transition-colors"
+          >
+            <h3 className="font-serif text-xl text-cream mb-3">How Stoic is your week?</h3>
+            <p className="text-cream/50 text-sm leading-relaxed mb-6">
+              Eighteen everyday scenes, scored against Epictetus&rsquo;s three disciplines of
+              desire, action and assent. See where you stand and what to practice this week.
+            </p>
+            <span className="text-gold/80 text-xs tracking-widest uppercase group-hover:text-gold transition-colors">
+              Take the quiz &rarr;
+            </span>
+          </Link>
+
+          <Link
+            href="/playground"
+            className="group border-t-2 border-gold bg-navy-card rounded-lg p-8 hover:bg-navy-card/80 transition-colors"
+          >
+            <h3 className="font-serif text-xl text-cream mb-3">The Playground</h3>
+            <p className="text-cream/50 text-sm leading-relaxed mb-6">
+              Pieces you can play with, each built on a passage from the Stoics, with its
+              lesson in the Academy and a question to carry further.
+            </p>
+            <span className="text-gold/80 text-xs tracking-widest uppercase group-hover:text-gold transition-colors">
+              Enter the Playground &rarr;
+            </span>
+          </Link>
+        </div>
+      </section>
+
       {/* CTA Banner */}
       <section className="border-t border-navy-border text-center px-6 py-24">
         <div className="gold-rule mb-10" />
         <h2 className="font-serif text-3xl md:text-4xl text-cream mb-4">
-          The first cohort is forming now.
+          Begin with PHIL 701, free.
         </h2>
-        <p className="text-cream/40 text-sm mb-10 max-w-md mx-auto">
-          Tell us why you want to study Stoicism.
+        <p className="text-cream/40 text-sm mb-3 max-w-md mx-auto leading-relaxed">
+          A free account opens PHIL 701, the Library, the Lexicon and the Daily Examination.
+          No card needed.
         </p>
-        <Link href="/waitlist" className="btn-primary">
-          Begin Your Formation
+        <p className="text-cream/30 text-xs mb-10 max-w-md mx-auto leading-relaxed">
+          Arete Premium opens the rest of the curriculum, at $9.99 a month or $79.99 a year.
+          Upgrade whenever you are ready.
+        </p>
+        <Link href="/signup" className="btn-primary">
+          Create a Free Account
         </Link>
       </section>
 
@@ -238,6 +290,9 @@ export default function LandingPage() {
         <span className="font-serif text-gold/50 text-sm tracking-[0.2em]">Arete Academy</span>
         <Link href="/library" className="hover:text-gold transition-colors">
           The Library
+        </Link>
+        <Link href="/playground" className="hover:text-gold transition-colors">
+          The Playground
         </Link>
         <Link href="/research/stoic-qca" className="hover:text-gold transition-colors">
           Research
