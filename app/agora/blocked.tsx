@@ -1,16 +1,15 @@
 import { Ionicons } from '@expo/vector-icons';
-import { useRouter } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { ActivityIndicator, Alert, SafeAreaView, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { listBlocked, shortDate, unblockAuthor, type AgoraBlock } from '@/lib/agora';
 import { GOLD } from '../../components/agora/AgoraUI';
+import { goBack } from '@/lib/navigation';
 
 /**
  * The readers you have blocked in the Agora. Their essays and comments are
  * hidden from you; unblocking brings them back.
  */
 export default function BlockedScreen() {
-    const router = useRouter();
     const [blocks, setBlocks] = useState<AgoraBlock[]>([]);
     const [loading, setLoading] = useState(true);
 
@@ -43,7 +42,7 @@ export default function BlockedScreen() {
     return (
         <SafeAreaView style={styles.container}>
             <View style={styles.header}>
-                <TouchableOpacity onPress={() => router.back()} style={styles.headerBtn} hitSlop={8}>
+                <TouchableOpacity onPress={() => goBack('/agora')} style={styles.headerBtn} hitSlop={8}>
                     <Ionicons name="arrow-back" size={22} color={GOLD} />
                 </TouchableOpacity>
                 <Text style={styles.headerTitle}>Blocked readers</Text>

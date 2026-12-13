@@ -18,6 +18,7 @@ import type { SubscriptionTier } from '@/lib/types';
 import { normalizeCounselorId } from '../../services/threadService';
 import type { Counselor } from '@/lib/types';
 import { paywallRoute } from '@/lib/paywall';
+import { goBack } from '@/lib/navigation';
 
 // Server counselor id for a cabinet slug ('marcus-aurelius' → 'marcus',
 // 'futureSelf' → 'future-self').
@@ -105,7 +106,7 @@ export default function CabinetIndexScreen() {
     <SafeAreaView style={styles.container}>
       {/* Header */}
       <View style={styles.header}>
-        <TouchableOpacity onPress={() => router.push('/(tabs)/cabinet' as any)} style={styles.backButton}>
+        <TouchableOpacity onPress={() => goBack('/(tabs)/cabinet')} style={styles.backButton}>
           <Ionicons name="arrow-back" size={22} color="#c9a84c" />
         </TouchableOpacity>
         <Text style={styles.title}>My Cabinet</Text>

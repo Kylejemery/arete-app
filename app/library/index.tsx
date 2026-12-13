@@ -12,6 +12,7 @@ import {
     View,
 } from 'react-native';
 import { API_BASE_URL } from '../../services/claudeService';
+import { goBack } from '@/lib/navigation';
 
 interface LibText {
     id: string;
@@ -126,7 +127,7 @@ export default function ReadingRoomScreen() {
     return (
         <SafeAreaView style={styles.container}>
             <View style={styles.header}>
-                <TouchableOpacity onPress={() => router.back()} style={styles.backButton} hitSlop={8}>
+                <TouchableOpacity onPress={() => goBack()} style={styles.backButton} hitSlop={8}>
                     <Ionicons name="arrow-back" size={22} color="#c9a84c" />
                 </TouchableOpacity>
                 <Text style={styles.headerTitle}>The Reading Room</Text>

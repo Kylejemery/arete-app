@@ -68,6 +68,7 @@ import {
 import { paywallRoute } from '@/lib/paywall';
 import { ensureRemindersScheduled, scheduleReminders } from '@/lib/reminders';
 import { logEvent } from '@/lib/events';
+import { goBack } from '@/lib/navigation';
 
 // Native FamilyActivityPicker sheet — only in builds with the module.
 let AttendSelectionSheet: any = null;
@@ -443,7 +444,7 @@ export default function SettingsScreen() {
       )}
       <ScrollView contentContainerStyle={styles.content}>
       <View style={styles.header}>
-        <TouchableOpacity onPress={() => router.back()} style={styles.backButton}>
+        <TouchableOpacity onPress={() => goBack()} style={styles.backButton}>
           <Ionicons name="arrow-back" size={22} color="#c9a84c" />
         </TouchableOpacity>
         <Text style={styles.title}>⚙️ Settings</Text>

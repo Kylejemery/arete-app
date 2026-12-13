@@ -9,6 +9,7 @@ import { paywallRoute } from '@/lib/paywall';
 import { useSubscription } from '@/lib/useSubscription';
 import { signedInUrl } from '@/lib/webHandoff';
 import { openManageSubscription } from '@/lib/manageSubscription';
+import { goBack } from '@/lib/navigation';
 
 // Tells the Academy it is inside the app (academy/web/src/lib/inApp.ts reads
 // it). Keep the two identical.
@@ -114,7 +115,7 @@ export default function AcademyScreen() {
     return (
         <SafeAreaView style={styles.container}>
             <View style={styles.header}>
-                <TouchableOpacity onPress={() => router.back()} style={styles.headerButton} hitSlop={8}>
+                <TouchableOpacity onPress={() => goBack()} style={styles.headerButton} hitSlop={8}>
                     <Ionicons name="close" size={22} color="#c9a84c" />
                 </TouchableOpacity>
                 <View style={{ flex: 1, alignItems: 'center' }}>

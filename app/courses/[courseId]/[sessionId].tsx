@@ -10,6 +10,7 @@ import {
 } from '@/lib/academyNative';
 import { GOLD, MUTED, Prose, ReadCheck, WARM, academy as s } from '@/components/academy/AcademyUI';
 import { readingKey, useReadingCheckoffs } from '@/hooks/useReadingCheckoffs';
+import { goBack } from '@/lib/navigation';
 
 /**
  * The lesson reader: one session's text, read natively from the Academy's
@@ -81,7 +82,7 @@ export default function LessonScreen() {
     return (
         <SafeAreaView style={s.screen}>
             <View style={s.header}>
-                <TouchableOpacity onPress={() => router.back()} style={s.headerButton} hitSlop={8}>
+                <TouchableOpacity onPress={() => goBack('/courses')} style={s.headerButton} hitSlop={8}>
                     <Ionicons name="chevron-back" size={22} color={GOLD} />
                 </TouchableOpacity>
                 <Text style={s.headerTitle} numberOfLines={1}>

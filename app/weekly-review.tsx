@@ -1,5 +1,4 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { useRouter } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
 import {
   Animated,
@@ -11,6 +10,7 @@ import {
   View,
 } from 'react-native';
 import { WeeklyReview, generateWeeklyReview } from '../services/claudeService';
+import { goBack } from '@/lib/navigation';
 
 const WEEKLY_REVIEWS_KEY = 'weeklyReviews';
 const MAX_SAVED_REVIEWS = 12;
@@ -35,7 +35,6 @@ function getWeekLabel(): { weekEnding: string; subtitle: string } {
 }
 
 export default function WeeklyReviewScreen() {
-  const router = useRouter();
   const [loading, setLoading] = useState(false);
   const [currentReview, setCurrentReview] = useState<WeeklyReview | null>(null);
   const [pastReviews, setPastReviews] = useState<WeeklyReview[]>([]);
@@ -114,7 +113,7 @@ export default function WeeklyReviewScreen() {
   return (
     <SafeAreaView style={styles.container}>
       <View style={styles.header}>
-        <TouchableOpacity onPress={() => router.back()} style={styles.backButton}>
+        <TouchableOpacity onPress={() => goBack()} style={styles.backButton}>
           <Text style={styles.backText}>← Back</Text>
         </TouchableOpacity>
         <Text style={styles.title}>Weekly Review</Text>

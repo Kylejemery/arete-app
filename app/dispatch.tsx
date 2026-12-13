@@ -1,5 +1,5 @@
 import { Ionicons } from '@expo/vector-icons';
-import { useLocalSearchParams, useRouter } from 'expo-router';
+import { useLocalSearchParams } from 'expo-router';
 import { useEffect, useState } from 'react';
 import {
     ActivityIndicator,
@@ -13,6 +13,7 @@ import {
 import { supabase } from '@/lib/supabase';
 import { API_BASE_URL } from '../services/claudeService';
 import { logEvent } from '@/lib/events';
+import { goBack } from '@/lib/navigation';
 
 interface Dispatch {
     id: string;
@@ -35,7 +36,6 @@ interface Dispatch {
  * → today's dispatch). Matches the Cabinet/journal aesthetic.
  */
 export default function DispatchScreen() {
-    const router = useRouter();
     const params = useLocalSearchParams<{ dispatch_id?: string }>();
     const [dispatch, setDispatch] = useState<Dispatch | null>(null);
     const [loading, setLoading] = useState(true);
@@ -87,7 +87,7 @@ export default function DispatchScreen() {
     return (
         <SafeAreaView style={styles.container}>
             <View style={styles.header}>
-                <TouchableOpacity onPress={() => router.back()} style={styles.backButton} hitSlop={8}>
+                <TouchableOpacity onPress={() => goBack()} style={styles.backButton} hitSlop={8}>
                     <Ionicons name="arrow-back" size={22} color="#c9a84c" />
                 </TouchableOpacity>
                 <Text style={styles.headerTitle}>Daily Dispatch</Text>

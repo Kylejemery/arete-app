@@ -8,6 +8,7 @@ import {
     type AcademyCourse, type AcademyStanding, type SessionStanding,
 } from '@/lib/academyNative';
 import { GOLD, MUTED, academy as s } from '@/components/academy/AcademyUI';
+import { goBack } from '@/lib/navigation';
 
 /**
  * One course: its sessions in order, with the quiz results and the
@@ -60,7 +61,7 @@ export default function CourseScreen() {
     return (
         <SafeAreaView style={s.screen}>
             <View style={s.header}>
-                <TouchableOpacity onPress={() => router.back()} style={s.headerButton} hitSlop={8}>
+                <TouchableOpacity onPress={() => goBack('/courses')} style={s.headerButton} hitSlop={8}>
                     <Ionicons name="chevron-back" size={22} color={GOLD} />
                 </TouchableOpacity>
                 <Text style={s.headerTitle} numberOfLines={1}>{course?.code ?? 'Course'}</Text>
