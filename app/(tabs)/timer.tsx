@@ -26,7 +26,11 @@ import { latestKeptPassage } from '@/lib/keptPassages';
 import { isRecapDay } from '@/lib/weeklyRecap';
 import { bookKey, getAllBookNotes, getBookNoteCounts, type BookNote } from '@/lib/bookNotes';
 import { startFocusBlock, stopFocusBlock } from '@/lib/attend';
-import { endAllTimerActivities, endTimerActivity, showTimerActivity } from '@/lib/liveActivity';
+import { endTimerActivity, showTimerActivity } from '@/lib/liveActivity';
+import {
+  activeReadingSeconds, clearActiveReading, loadActiveReading, peekActiveReading,
+  saveActiveReading, type ActiveReading,
+} from '@/lib/activeReadingSession';
 import { getPomodoroCountToday, setPomodoroCountToday } from '@/lib/cabinetSignals';
 import {
   DEFAULT_FOCUS_DURATIONS, MAX_FOCUS_MINUTES, MIN_FOCUS_MINUTES,
@@ -184,12 +188,20 @@ export default function TimerScreen() {
       setFocusDurationsState(d);
       setPomodoroTimeLeft(d[pomodoroModeRef.current] * 60);
     });
+    // A reading session started before this screen last unmounted (opening
+    // a book's notes or All notes unmounts the tab bar) or before a relaunch
+    // carries on where it was, paused or running.
+    const cached = peekActiveReading();
+    if (cached !== undefined) restoreReading(cached);
+    else loadActiveReading().then(restoreReading);
     return () => {
       clearInterval(intervalRef.current);
       if (pomodoroRef.current) clearInterval(pomodoroRef.current);
-      // The timers live in this screen: when it goes, so do their lock
-      // screen cards.
-      endAllTimerActivities();
+      // The countdown lives in this screen: when it goes, so does its lock
+      // screen card. A reading session is kept (lib/activeReadingSession),
+      // so its card stays up and its clock keeps running.
+      endTimerActivity('pomodoro');
+      if (!peekActiveReading()) endTimerActivity('reading');
     };
   }, []);
 
@@ -398,10 +410,10 @@ export default function TimerScreen() {
 
   // Lock screen cards (Live Activities). The clock on each card runs by
   // itself from these dates; they only change when the timer changes state.
-  const showReadingActivity = (startPageNum: number, pausedSeconds?: number) => {
+  const showReadingActivity = (startPageNum: number, pausedSeconds?: number, title?: string) => {
     showTimerActivity('reading', {
       mode: 'reading',
-      title: selectedBook?.title || 'Reading',
+      title: title || selectedBook?.title || 'Reading',
       detail: startPageNum > 0 ? `from p. ${startPageNum}` : '',
       startMs: sessionStartTime.current + pausedDurationRef.current,
       pausedSeconds,
@@ -427,6 +439,42 @@ export default function TimerScreen() {
     setShowStartPageModal(true);
   };
 
+  // The session as it stands now, kept outside the screen so it outlives it.
+  const keepReading = (book: any, startPageNum: number, pausedAt: number | null) => {
+    if (!book?.id) return;
+    saveActiveReading({
+      book,
+      startPage: startPageNum,
+      startedAt: sessionStartTime.current,
+      pausedMs: pausedDurationRef.current,
+      pausedAt,
+    });
+  };
+
+  // Picks a kept session back up after a remount or relaunch.
+  const restoreReading = (kept: ActiveReading | null) => {
+    // Nothing kept, or a session was started here while storage was read.
+    if (!kept || sessionStartTime.current) return;
+    sessionStartTime.current = kept.startedAt;
+    pausedDurationRef.current = kept.pausedMs;
+    setSelectedBook(kept.book);
+    setSessionStartPage(kept.startPage);
+    setSessionSeconds(activeReadingSeconds(kept));
+    setIsRunning(true);
+    clearInterval(intervalRef.current);
+    if (kept.pausedAt != null) {
+      pauseStartRef.current = kept.pausedAt;
+      setIsPaused(true);
+      showReadingActivity(kept.startPage, activeReadingSeconds(kept), kept.book.title);
+    } else {
+      setIsPaused(false);
+      showReadingActivity(kept.startPage, undefined, kept.book.title);
+      intervalRef.current = setInterval(() => {
+        setSessionSeconds(Math.floor((Date.now() - sessionStartTime.current - pausedDurationRef.current) / 1000));
+      }, 1000);
+    }
+  };
+
   const startTimer = () => {
     if (!startPage || parseInt(startPage) <= 0) {
       Alert.alert('Invalid', 'Please enter a valid starting page.');
@@ -443,6 +491,7 @@ export default function TimerScreen() {
     // (opt-in, configured in Settings; no-op when off or unsupported).
     startFocusBlock().catch(() => {});
     showReadingActivity(parseInt(startPage));
+    keepReading(selectedBook, parseInt(startPage), null);
     intervalRef.current = setInterval(() => {
       setSessionSeconds(Math.floor((Date.now() - sessionStartTime.current - pausedDurationRef.current) / 1000));
     }, 1000);
@@ -452,6 +501,7 @@ export default function TimerScreen() {
     clearInterval(intervalRef.current);
     pauseStartRef.current = Date.now();
     setIsPaused(true);
+    keepReading(selectedBook, sessionStartPage, pauseStartRef.current);
     showReadingActivity(
       sessionStartPage,
       (pauseStartRef.current - sessionStartTime.current - pausedDurationRef.current) / 1000,
@@ -461,6 +511,7 @@ export default function TimerScreen() {
   const handleResumePress = () => {
     pausedDurationRef.current += Date.now() - pauseStartRef.current;
     setIsPaused(false);
+    keepReading(selectedBook, sessionStartPage, null);
     showReadingActivity(sessionStartPage);
     intervalRef.current = setInterval(() => {
       setSessionSeconds(Math.floor((Date.now() - sessionStartTime.current - pausedDurationRef.current) / 1000));
@@ -469,8 +520,14 @@ export default function TimerScreen() {
 
   const handleStopPress = () => {
     clearInterval(intervalRef.current);
+    // A paused session stops at the time it was paused, not the time Stop
+    // was tapped (matters after a remount, where nothing else froze it).
+    const stoppedAt = isPaused ? pauseStartRef.current : Date.now();
+    setSessionSeconds(Math.max(0, Math.floor((stoppedAt - sessionStartTime.current - pausedDurationRef.current) / 1000)));
     setIsRunning(false);
     setIsPaused(false);
+    sessionStartTime.current = 0;
+    clearActiveReading();
     stopFocusBlock().catch(() => {});
     endTimerActivity('reading');
     setEndStartPage(String(sessionStartPage));
