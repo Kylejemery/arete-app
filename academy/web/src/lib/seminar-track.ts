@@ -4,7 +4,9 @@
 // and put the same words in front of the Proctor. The data itself comes from
 // the Railway server's /api/seminar/* routes (server/routes/seminar.js).
 
-export interface SeminarCourse { id: string; title: string; subtitle: string | null; description: string | null; stance: string; status: string; tier_required: string }
+import type { SourceWork } from '@/lib/seminarBook';
+
+export interface SeminarCourse { id: string; title: string; subtitle: string | null; description: string | null; stance: string; status: string; tier_required: string; source_works?: SourceWork[] }
 export interface SeminarUnit { id: string; unit_number: number; title: string; objectives: string[]; key_concepts: string[]; proctor_brief: string | null; status: string; question_count: number }
 export interface SeminarPassage { chunk_id: string; section_label: string | null; text: string; text_type: string }
 export interface SeminarReading { id: string; position: number; author: string; work: string; locator: string; role: string; access: string; reading_guide: string | null; passages: SeminarPassage[]; full_text: string | null }

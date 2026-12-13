@@ -38,6 +38,8 @@ import type { SeminarMessage, SeminarSession } from '@/types';
 import { backendHeaders } from '@/lib/backend-auth';
 import { seminarReadingKey, useReadingCheckoffs } from '@/lib/readingCheckoffs';
 import { ReadCheck } from '@/components/PreSeminarBriefing';
+import { trackedWork } from '@/lib/seminarBook';
+import SeminarBookCard from '@/components/seminar-track/SeminarBookCard';
 
 const API_BASE = process.env.NEXT_PUBLIC_API_BASE_URL || '';
 
@@ -99,6 +101,9 @@ export default function SeminarTrackCourse({ courseId }: { courseId: string }) {
   }, [units, progress, admin]);
 
   const active = units.find(u => u.unit_number === activeNumber) ?? null;
+  // The seminar's book in the member's own copy, from Focus (SeminarBookCard).
+  const work = useMemo(() => trackedWork(course?.source_works), [course]);
+  const [bookReadThrough, setBookReadThrough] = useState(0);
 
   useEffect(() => {
     if (!active || locked[active.unit_number]) { setDetail(null); return; }
@@ -128,6 +133,7 @@ export default function SeminarTrackCourse({ courseId }: { courseId: string }) {
         {admin && course.status !== 'published' && (
           <p className="text-[10px] uppercase tracking-widest text-academy-gold border border-academy-gold/40 rounded px-2 py-1 mb-4">Draft · visible to you</p>
         )}
+        {work && <SeminarBookCard courseId={courseId} work={work} onReadThrough={setBookReadThrough} />}
         <ul className="space-y-1">
           {units.map(u => (
             <li key={u.id}>
@@ -140,6 +146,7 @@ export default function SeminarTrackCourse({ courseId }: { courseId: string }) {
                 <span className="leading-snug">
                   {u.title}
                   {progress[u.unit_number] === 'passed' && <span className="text-academy-gold text-[10px] ml-1">· passed</span>}
+                  {u.unit_number <= bookReadThrough && <span className="text-academy-muted text-[10px] ml-1">· book read</span>}
                   {admin && u.status !== 'published' && <span className="text-academy-muted text-[10px] ml-1">· {u.status}</span>}
                 </span>
               </button>

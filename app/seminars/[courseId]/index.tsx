@@ -7,6 +7,7 @@ import {
     type AcademySeminar, type SessionStanding,
 } from '@/lib/academyNative';
 import { GOLD, MUTED, WARM, academy as s } from '@/components/academy/AcademyUI';
+import SeminarBookCard from '@/components/academy/SeminarBookCard';
 
 /**
  * One Seminar Track course: its units in order, with the same gate as the
@@ -20,6 +21,7 @@ export default function SeminarScreen() {
     const [progress, setProgress] = useState<Record<number, SessionStanding>>({});
     const [error, setError] = useState<string | null>(null);
     const [refreshing, setRefreshing] = useState(false);
+    const [bookReadThrough, setBookReadThrough] = useState(0);
 
     const load = useCallback(async () => {
         try {
@@ -103,6 +105,10 @@ export default function SeminarScreen() {
                                 <Text style={[s.meta, { marginTop: 12 }]}>{passedCount} of {gated.length} quizzes passed</Text>
                             )}
 
+                            {data.course.book ? (
+                                <SeminarBookCard courseId={courseId} work={data.course.book} onReadThrough={setBookReadThrough} />
+                            ) : null}
+
                             {here && (
                                 <TouchableOpacity
                                     style={[s.primaryButton, { marginTop: 18 }]}
@@ -151,6 +157,7 @@ export default function SeminarScreen() {
                                                             : result?.status === 'failed'
                                                                 ? 'Quiz not yet passed'
                                                                 : u.questionCount > 0 ? 'Reading, seminar and quiz' : 'Reading and seminar'}
+                                                    {u.number <= bookReadThrough ? ' · Book read' : ''}
                                                     {u.draft ? ' · Draft' : ''}
                                                 </Text>
                                             </View>
