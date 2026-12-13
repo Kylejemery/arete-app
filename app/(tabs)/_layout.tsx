@@ -1,6 +1,6 @@
 import { Ionicons } from '@expo/vector-icons';
 import { Tabs, useRouter } from 'expo-router';
-import { useEffect, useRef } from 'react';
+import { useEffect } from 'react';
 import PendingInviteModal from '../../components/PendingInviteModal';
 import { wasLaunchedFromNotification } from '@/lib/launchIntent';
 import { shouldStayHomeForYesterday } from '@/lib/yesterday';
@@ -12,17 +12,22 @@ function getRoutineTab(): string | null {
   return null;
 }
 
+// Once per launch of the app, not once per mount of this layout. The tabs can
+// be mounted again later in the same launch (after signing in, or when a screen
+// sends the member to a tab), and the redirect must never fire then: it used
+// to turn a press of a back button into a jump to Morning or Evening.
+let routineRedirectDone = false;
+
 export default function TabsLayout() {
   const router = useRouter();
-  const hasNavigated = useRef(false);
 
   // Time-of-day routine redirect. It must not fire when the app was opened
   // from a notification: the tap handler in app/_layout.tsx is routing to
   // the Cabinet or the Dispatch reader, and this redirect used to win the
   // race and dump the user on Morning or Evening instead.
   useEffect(() => {
-    if (hasNavigated.current) return;
-    hasNavigated.current = true;
+    if (routineRedirectDone) return;
+    routineRedirectDone = true;
     const target = getRoutineTab();
     if (!target) return;
     let cancelled = false;

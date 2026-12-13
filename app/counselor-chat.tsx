@@ -29,6 +29,7 @@ import ShareQuoteModal from '../components/ShareQuoteModal';
 import { paywallRoute } from '@/lib/paywall';
 import LiveVoiceBubbles from '../components/LiveVoiceBubbles';
 import { applyStreamEvent, type LiveVoice } from '@/lib/cabinetStream';
+import { goBack } from '@/lib/navigation';
 
 const COUNSELOR_META: Record<string, { name: string; role: string }> = {
   marcus: { name: 'Marcus Aurelius', role: 'Emperor & Stoic — Chair' },
@@ -113,7 +114,7 @@ export default function CounselorChatScreen() {
 
   useEffect(() => {
     const sub = BackHandler.addEventListener('hardwareBackPress', () => {
-      router.replace('/(tabs)/cabinet' as any);
+      goBack('/(tabs)/cabinet');
       return true;
     });
     return () => sub.remove();
@@ -255,7 +256,7 @@ export default function CounselorChatScreen() {
       <View style={styles.header}>
         <TouchableOpacity
           style={styles.backButton}
-          onPress={() => router.replace('/(tabs)/cabinet' as any)}
+          onPress={() => goBack('/(tabs)/cabinet')}
         >
           <Ionicons name="chevron-back" size={24} color="#c9a84c" />
         </TouchableOpacity>
@@ -439,7 +440,7 @@ export default function CounselorChatScreen() {
               <Text style={styles.accessUpgradeButtonText}>Upgrade to Arete</Text>
             </TouchableOpacity>
             <TouchableOpacity
-              onPress={() => router.replace('/(tabs)/cabinet' as any)}
+              onPress={() => goBack('/(tabs)/cabinet')}
               style={styles.accessDismissButton}
             >
               <Text style={styles.accessDismissText}>Go Back</Text>

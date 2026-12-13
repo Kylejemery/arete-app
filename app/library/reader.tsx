@@ -24,6 +24,7 @@ import {
 } from '../../lib/libraryComments';
 import { paywallRoute } from '@/lib/paywall';
 import { useSubscription } from '@/lib/useSubscription';
+import { goBack } from '@/lib/navigation';
 
 interface ReaderPage {
     author: string;
@@ -364,7 +365,7 @@ export default function LibraryReaderScreen() {
     return (
         <SafeAreaView style={[styles.container, { backgroundColor: T.bg }]}>
             <View style={[styles.header, { borderBottomColor: T.rule }]}>
-                <TouchableOpacity onPress={() => router.back()} style={styles.headerButton} hitSlop={8}>
+                <TouchableOpacity onPress={() => goBack('/library')} style={styles.headerButton} hitSlop={8}>
                     <Ionicons name="arrow-back" size={22} color={T.gold} />
                 </TouchableOpacity>
                 <Text style={[styles.headerTitle, { color: T.title }]} numberOfLines={1}>{title}</Text>

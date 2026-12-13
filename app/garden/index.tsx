@@ -15,6 +15,7 @@ import {
     GARDEN_SUBTITLE, GARDEN_TITLE, WAY_IN,
     byBranch, listGalleryExhibits, thinkersOf, type Exhibit,
 } from '@/lib/exhibits';
+import { goBack } from '@/lib/navigation';
 
 const GOLD = '#c9a84c';
 const INK = '#1a1a2e';
@@ -67,7 +68,7 @@ export default function GardenScreen() {
     return (
         <SafeAreaView style={s.container}>
             <View style={s.header}>
-                <TouchableOpacity onPress={() => router.back()} style={s.headerButton} hitSlop={8}>
+                <TouchableOpacity onPress={() => goBack()} style={s.headerButton} hitSlop={8}>
                     <Ionicons name="arrow-back" size={22} color={GOLD} />
                 </TouchableOpacity>
                 <View style={{ flex: 1, alignItems: 'center' }}>

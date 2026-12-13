@@ -17,6 +17,7 @@ import { countFilled, logEvent } from '@/lib/events';
 import CounselorText from '../components/CounselorText';
 import KnownFactsSection from '../components/KnownFactsSection';
 import { KT_EXPLANATION, logFormFieldsFilled } from '@/lib/profileFields';
+import { goBack } from '@/lib/navigation';
 
 const FEEDBACK_OPTIONS: { value: string; label: string }[] = [
   { value: 'firm', label: 'Push me hard' },
@@ -153,7 +154,7 @@ export default function KnowThyselfScreen() {
   return (
     <SafeAreaView style={styles.container}>
       <View style={styles.header}>
-        <TouchableOpacity style={styles.backButton} onPress={() => router.back()}>
+        <TouchableOpacity style={styles.backButton} onPress={() => goBack()}>
           <Text style={styles.backButtonText}>← Back</Text>
         </TouchableOpacity>
         <Text style={styles.headerTitle}>Know Thyself</Text>

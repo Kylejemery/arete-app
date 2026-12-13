@@ -6,7 +6,7 @@ import { markNotificationNavigation } from '@/lib/launchIntent';
 import { setupDispatchNotifications } from '@/lib/pushNotifications';
 import { supabase } from '@/lib/supabase';
 import type { Session } from '@supabase/supabase-js';
-import { Slot, useRouter, useRootNavigationState } from 'expo-router';
+import { Stack, useRouter, useRootNavigationState } from 'expo-router';
 import * as Linking from 'expo-linking';
 import * as SplashScreen from 'expo-splash-screen';
 import * as Notifications from 'expo-notifications';
@@ -274,7 +274,22 @@ export default function RootLayout() {
         <SessionContext.Provider value={session}>
           <DeepLinkHandler />
           <NotificationTapHandler />
-          <Slot />
+          {/*
+            A stack, not a Slot. A Slot shows only the top screen and unmounts
+            the rest, so opening any screen from a tab threw the tabs away and
+            back rebuilt them from scratch: on Home, or on Morning or Evening
+            once the time-of-day redirect fired again. A stack keeps the screen
+            underneath alive, so back returns to exactly where the member was.
+            No animation and no swipe gesture, so screens change as they did.
+          */}
+          <Stack
+            screenOptions={{
+              headerShown: false,
+              animation: 'none',
+              gestureEnabled: false,
+              contentStyle: { backgroundColor: '#1a1a2e' },
+            }}
+          />
           <AgeGate userId={session?.user?.id ?? null} />
           <UpdateGate />
         </SessionContext.Provider>

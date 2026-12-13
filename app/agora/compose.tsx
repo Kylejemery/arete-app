@@ -21,6 +21,7 @@ import {
 } from '@/lib/agora';
 import { Chip, GOLD, GoldButton, Kicker, SubmissionNotice, s as ui } from '../../components/agora/AgoraUI';
 import { paywallRoute } from '@/lib/paywall';
+import { goBack } from '@/lib/navigation';
 
 /**
  * Write an essay for the Agora, or return to one. Readers save drafts and
@@ -119,7 +120,7 @@ export default function ComposeEssayScreen() {
     return (
         <SafeAreaView style={styles.container}>
             <View style={styles.header}>
-                <TouchableOpacity onPress={() => router.back()} style={styles.headerBtn} hitSlop={8}>
+                <TouchableOpacity onPress={() => goBack('/agora')} style={styles.headerBtn} hitSlop={8}>
                     <Ionicons name="arrow-back" size={22} color={GOLD} />
                 </TouchableOpacity>
                 <Text style={styles.headerTitle}>The Agora</Text>

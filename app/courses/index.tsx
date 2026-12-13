@@ -8,6 +8,7 @@ import {
     type AcademyCatalog, type AcademyCourse, type LastLesson,
 } from '@/lib/academyNative';
 import { GOLD, academy as s } from '@/components/academy/AcademyUI';
+import { goBack } from '@/lib/navigation';
 
 const SECTIONS: { title: string; tracks: AcademyCourse['track'][] }[] = [
     { title: 'The doctoral sequence', tracks: ['core'] },
@@ -66,7 +67,7 @@ export default function CoursesScreen() {
     return (
         <SafeAreaView style={s.screen}>
             <View style={s.header}>
-                <TouchableOpacity onPress={() => router.back()} style={s.headerButton} hitSlop={8}>
+                <TouchableOpacity onPress={() => goBack()} style={s.headerButton} hitSlop={8}>
                     <Ionicons name="chevron-back" size={22} color={GOLD} />
                 </TouchableOpacity>
                 <Text style={s.headerTitle}>Courses</Text>

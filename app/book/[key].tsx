@@ -39,6 +39,7 @@ import { shareXlsx } from '@/lib/xlsx';
 import PassageQuestionBlock from '@/components/PassageQuestionBlock';
 import BookWords from '@/components/BookWords';
 import { getBookWords, type BookWord } from '@/lib/bookWords';
+import { goBack } from '@/lib/navigation';
 
 /**
  * A book's own page, reached from its card in Focus or Progress: the reader's
@@ -381,7 +382,7 @@ export default function BookPage() {
   return (
     <SafeAreaView style={styles.container}>
       <View style={styles.header}>
-        <TouchableOpacity onPress={() => router.back()} hitSlop={12} accessibilityLabel="Back">
+        <TouchableOpacity onPress={() => goBack()} hitSlop={12} accessibilityLabel="Back">
           <Ionicons name="chevron-back" size={26} color="#c9a84c" />
         </TouchableOpacity>
         <View style={styles.headerRight}>

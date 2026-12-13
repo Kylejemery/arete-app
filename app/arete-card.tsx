@@ -1,5 +1,5 @@
 import { Ionicons } from '@expo/vector-icons';
-import { useLocalSearchParams, useRouter } from 'expo-router';
+import { useLocalSearchParams } from 'expo-router';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   ActivityIndicator,
@@ -33,6 +33,7 @@ import {
   squareLabel,
   type CardSquare,
 } from '@/lib/areteCard';
+import { goBack } from '@/lib/navigation';
 
 /**
  * The Arete card: a year's goals on a 5 by 5 card with A R E T E across the
@@ -48,7 +49,6 @@ const BG = '#1a1a2e';
 const GAP = 6;
 
 export default function AreteCardScreen() {
-  const router = useRouter();
   const params = useLocalSearchParams<{ year?: string }>();
   const { width } = useWindowDimensions();
 
@@ -154,7 +154,7 @@ export default function AreteCardScreen() {
   return (
     <SafeAreaView style={styles.container}>
       <View style={styles.header}>
-        <TouchableOpacity onPress={() => router.back()} hitSlop={12} accessibilityLabel="Back">
+        <TouchableOpacity onPress={() => goBack()} hitSlop={12} accessibilityLabel="Back">
           <Ionicons name="chevron-back" size={26} color={GOLD} />
         </TouchableOpacity>
         <View style={styles.yearRow}>

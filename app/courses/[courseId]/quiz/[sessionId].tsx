@@ -13,6 +13,7 @@ import {
     isSeminarCourse, getAcademySeminar,
 } from '@/lib/academyNative';
 import { BODY, CARD, GOLD, MUTED, Prose, WARM, academy as s } from '@/components/academy/AcademyUI';
+import { goBack } from '@/lib/navigation';
 
 const GREEN = '#5fbf7f';
 const RED = '#d9776b';
@@ -167,7 +168,7 @@ export default function QuizScreen() {
     return (
         <SafeAreaView style={s.screen}>
             <View style={s.header}>
-                <TouchableOpacity onPress={() => router.back()} style={s.headerButton} hitSlop={8}>
+                <TouchableOpacity onPress={() => goBack('/courses')} style={s.headerButton} hitSlop={8}>
                     <Ionicons name="chevron-back" size={22} color={GOLD} />
                 </TouchableOpacity>
                 <Text style={s.headerTitle} numberOfLines={1}>

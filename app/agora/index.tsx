@@ -17,6 +17,7 @@ import {
 } from '@/lib/agora';
 import { Chip, EssayRow, GOLD, Kicker } from '../../components/agora/AgoraUI';
 import { paywallRoute } from '@/lib/paywall';
+import { goBack } from '@/lib/navigation';
 
 type Filter = 'All' | 'Answered' | 'Editor' | 'Yours';
 
@@ -105,7 +106,7 @@ export default function AgoraScreen() {
     return (
         <SafeAreaView style={styles.container}>
             <View style={styles.header}>
-                <TouchableOpacity onPress={() => router.back()} style={styles.headerBtn} hitSlop={8}>
+                <TouchableOpacity onPress={() => goBack()} style={styles.headerBtn} hitSlop={8}>
                     <Ionicons name="arrow-back" size={22} color={GOLD} />
                 </TouchableOpacity>
                 <Text style={styles.headerTitle}>The Agora</Text>

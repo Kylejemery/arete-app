@@ -18,6 +18,7 @@ import { FUTURE_SELF_SLUG, FREE_COUNSELOR_SLUGS, STARTER_CABINET_SLUGS, getCouns
 import { supabase } from '@/lib/supabase';
 import type { Counselor, SubscriptionTier } from '@/lib/types';
 import { paywallRoute } from '@/lib/paywall';
+import { goBack } from '@/lib/navigation';
 
 const CATEGORIES = [
   { label: 'All', value: 'all' },
@@ -148,7 +149,7 @@ export default function CabinetSelectScreen() {
     <SafeAreaView style={styles.container}>
       {/* Header */}
       <View style={styles.header}>
-        <TouchableOpacity onPress={() => router.push('/my-cabinet' as any)} style={styles.backButton}>
+        <TouchableOpacity onPress={() => goBack('/my-cabinet')} style={styles.backButton}>
           <Ionicons name="arrow-back" size={22} color="#c9a84c" />
         </TouchableOpacity>
         <Text style={styles.title}>Counselor Library</Text>

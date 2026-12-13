@@ -14,6 +14,7 @@ import {
 import { WebView } from 'react-native-webview';
 import { renderNative } from '@/exhibits/registry';
 import { BRANCH_LABEL, sessionLabel, type Exhibit, type NextStep } from '@/lib/exhibits';
+import { goBack } from '@/lib/navigation';
 
 export const GOLD = '#c9a84c';
 export const INK = '#1a1a2e';
@@ -54,7 +55,7 @@ export default function ExhibitTemplate({
     return (
         <SafeAreaView style={s.container}>
             <View style={s.header}>
-                <TouchableOpacity onPress={() => router.back()} style={s.headerButton} hitSlop={8}>
+                <TouchableOpacity onPress={() => goBack('/garden')} style={s.headerButton} hitSlop={8}>
                     <Ionicons name="arrow-back" size={22} color={GOLD} />
                 </TouchableOpacity>
                 <View style={{ flex: 1, alignItems: 'center' }}>

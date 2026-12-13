@@ -16,6 +16,7 @@ import {
 import { API_BASE_URL } from '../../services/claudeService';
 import { supabase } from '@/lib/supabase';
 import { paywallRoute } from '@/lib/paywall';
+import { goBack } from '@/lib/navigation';
 
 /**
  * The Symposium — sit with a master and converse with the corpus. The mobile
@@ -140,7 +141,7 @@ export default function SymposiumScreen() {
     return (
         <SafeAreaView style={styles.container}>
             <View style={styles.header}>
-                <TouchableOpacity onPress={() => router.back()} style={styles.backButton} hitSlop={8}>
+                <TouchableOpacity onPress={() => goBack('/library')} style={styles.backButton} hitSlop={8}>
                     <Ionicons name="arrow-back" size={22} color="#c9a84c" />
                 </TouchableOpacity>
                 <View style={{ flex: 1 }}>
