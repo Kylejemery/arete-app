@@ -1,9 +1,10 @@
 'use client';
 
 // ─── "How Stoic is your week?": where answers and results are kept ───────────
-// The public quiz keeps its 18 answers in this browser only (nothing leaves
-// the device without an account), so a visitor who then signs in answers
-// just the nine questions the free quiz left out. A member's finished full
+// The public quiz keeps its 18 answers in this browser only (no answer leaves
+// the device without an account; track.ts sends only an anonymous step
+// count), so a visitor who then signs in answers just the nine questions the
+// free quiz left out. A member's finished full
 // result is saved to stoic_week_results under their own row-level security.
 
 import { supabase } from '@/lib/supabase';

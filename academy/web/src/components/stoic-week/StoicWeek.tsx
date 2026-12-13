@@ -12,6 +12,9 @@
 // A first take shows the classic set. Retakes draw from the scenario bank,
 // with harder scenes in the disciplines that scored well last time
 // (lib/stoic-week/draw.ts).
+//
+// Each step a browser reaches (opened, began, finished, asked for the full
+// result) is counted anonymously, with no answers (lib/stoic-week/track.ts).
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { supabase } from '@/lib/supabase';
@@ -26,6 +29,7 @@ import {
 } from '@/lib/stoic-week/draw';
 import { FreeResult, FullResult } from './StoicWeekResult';
 import ShareQuiz from './ShareQuiz';
+import { trackQuizStep } from '@/lib/stoic-week/track';
 import type { Discipline } from '@/lib/stoic-week/questions';
 
 const MEMBER_PATH = '/dashboard/stoic-week';
@@ -82,6 +86,11 @@ export default function StoicWeek({ mode }: { mode: Mode }) {
   const finishRef = useRef<((final: Responses) => void) | null>(null);
 
   // ── Load ────────────────────────────────────────────────────────────────
+  // The public page counts one open per browser (the table keeps the first).
+  useEffect(() => {
+    if (mode === 'public') trackQuizStep('view', { version: 'free' });
+  }, [mode]);
+
   useEffect(() => {
     let cancelled = false;
     (async () => {
@@ -195,6 +204,8 @@ export default function StoicWeek({ mode }: { mode: Mode }) {
     setSaveState('idle');
     setSaveError(null);
     writeLocal({ version, seed: s, responses: kept, items: items.map((q) => q.n) });
+    // Picking up the same take sends the same seed, so it is not a new start.
+    trackQuizStep('start', { take: s, version });
     window.scrollTo({ top: 0 });
     if (!run.length && isComplete(version, kept, items)) { finishRef.current?.(kept); return; }
     setPhase('quiz');
@@ -203,6 +214,7 @@ export default function StoicWeek({ mode }: { mode: Mode }) {
   const finish = useCallback(async (final: Responses) => {
     const s = scoreOf(version, final, set);
     const nums = set.map((q) => q.n);
+    trackQuizStep(version === 'free' ? 'finish' : 'member_finish', { take: seed, version });
     if (version === 'free') {
       const at = new Date().toISOString();
       const before = readLocalHistory()[0];
@@ -292,7 +304,7 @@ export default function StoicWeek({ mode }: { mode: Mode }) {
         {loadError && <p className="text-sm text-red-300 mb-4">Your earlier results could not be loaded: {loadError}</p>}
         <p className="text-sm text-academy-muted mb-8">
           About {Math.max(1, Math.round(left / 4))} minute{Math.round(left / 4) === 1 ? '' : 's'}.
-          {version === 'free' ? ' No account needed, and nothing leaves your browser.' : ' Your result is saved to your account.'}
+          {version === 'free' ? ' No account needed, and your answers stay in your browser.' : ' Your result is saved to your account.'}
         </p>
         <div className="flex flex-wrap items-center gap-6">
           <button onClick={() => start(false)} className="btn-primary">
@@ -369,7 +381,7 @@ export default function StoicWeek({ mode }: { mode: Mode }) {
       <FreeResult
         score={shown.score}
         harder={shown.harder}
-        onFull={() => { window.location.href = `/signup?redirectTo=${encodeURIComponent(MEMBER_PATH)}`; }}
+        onFull={() => { trackQuizStep('signup_click', { take: seed, version: 'free' }); window.location.href = `/signup?redirectTo=${encodeURIComponent(MEMBER_PATH)}`; }}
         onRestart={() => { clearLocal(); start(true); }}
         share={<ShareQuiz score={shown.score} className="mt-8" />}
       />

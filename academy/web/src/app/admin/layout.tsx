@@ -53,6 +53,7 @@ const TAB_GROUPS: { label: string; tabs: { href: string; label: string }[] }[] =
     label: 'Academy',
     tabs: [
       { href: '/admin/seminar', label: 'Seminar Builder' },
+      { href: '/admin/stoic-week', label: 'Stoic Week Quiz' },
     ],
   },
   {
