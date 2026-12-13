@@ -59,7 +59,7 @@ export async function GET() {
   if (error) {
     const missing = /stoic_week_events/.test(error.message) && /does not exist|schema cache/i.test(error.message)
     return NextResponse.json(
-      { error: missing ? 'The stoic_week_events table has not been created yet (migration 20261213220500).' : error.message },
+      { error: missing ? 'The stoic_week_events table has not been created yet (migration 20261213222047).' : error.message },
       { status: 500 }
     )
   }
