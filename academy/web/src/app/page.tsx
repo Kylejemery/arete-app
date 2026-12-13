@@ -26,6 +26,13 @@ const CURRICULUM = CATALOG_COURSES.filter((c) => c.code.startsWith('PHIL')).map(
 })
 const PROGRAM_YEARS = YEAR_WORDS[Math.max(...CURRICULUM.map((c) => c.year))]
 
+// The badge on a Study the Originals card: the course code and its year, from
+// the catalog ("GREK 101 · Year 1").
+const courseBadge = (id: string) => {
+  const c = CATALOG_COURSES.find((x) => x.id === id)
+  return c ? `${c.code} · ${c.term}` : ''
+}
+
 const AGENTS = [
   { name: 'The Socratic Proctor',     role: 'Seminar facilitator. Asks the questions you avoid.' },
   { name: 'The Historian',            role: 'Classical context. Rome, Athens, the Stoa.' },
@@ -191,9 +198,10 @@ export default function LandingPage() {
               Chrysippus wrote in Greek. Epictetus lectured in Greek. The Discourses you read are
               already one step removed. GREK 101 begins in Year 1 alongside your philosophy
               courses — building toward the ability to read primary Stoic texts in the original.
+              GREK 201 follows in Year 2, reading Marcus Aurelius and Epictetus in Greek.
             </p>
             <span className="inline-block text-gold/80 text-xs tracking-widest uppercase border border-gold/40 rounded-full px-3 py-1">
-              Coming — Year 1
+              {courseBadge('grek-101')}
             </span>
           </div>
 
@@ -205,10 +213,11 @@ export default function LandingPage() {
               Marcus Aurelius wrote the Meditations in Greek, but Seneca wrote in Latin — and
               Latin shaped the entire transmission of Stoic ideas into the Western tradition.
               LATN 101 runs parallel to GREK 101, giving you access to Seneca, Cicero, and the
-              Roman Stoics on their own terms.
+              Roman Stoics on their own terms. LATN 201 follows in Year 2, reading Seneca&rsquo;s
+              letters and essays in Latin.
             </p>
             <span className="inline-block text-gold/80 text-xs tracking-widest uppercase border border-gold/40 rounded-full px-3 py-1">
-              Coming — Year 1
+              {courseBadge('latn-101')}
             </span>
           </div>
 
@@ -223,7 +232,7 @@ export default function LandingPage() {
               courses skip this entirely. We don&rsquo;t.
             </p>
             <span className="inline-block text-gold/80 text-xs tracking-widest uppercase border border-gold/40 rounded-full px-3 py-1">
-              PHIL 705 — Year 2
+              {courseBadge('phil-705')}
             </span>
           </div>
         </div>
