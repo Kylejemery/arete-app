@@ -86,7 +86,7 @@ export default function ArchitecturePage() {
           customer portal, and the Stripe webhook.
         </Row>
         <Row left="arete-app" title="academy/web/" tag="academy.pursuearete.com">
-          Next.js 15. Public pages (landing, framework, library, waitlist), the student dashboard,
+          Next.js 15. Public pages (landing, sign-up, framework, library, the quiz, the Playground), the student dashboard,
           all course content under <code>src/data/</code>, its own API routes for grading /
           evaluation / Scribe, and <code>/admin</code> — this dashboard.
         </Row>

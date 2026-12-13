@@ -33,7 +33,10 @@ export default function StoicWeekPage() {
     <main className="min-h-screen bg-academy-bg text-academy-text">
       <header className="max-w-2xl mx-auto px-6 pt-8 flex items-center justify-between">
         <Link href="/" className="text-academy-gold text-[13px] font-extrabold tracking-[0.25em]">ARETE</Link>
-        <Link href="/login" className="text-academy-muted text-sm hover:text-academy-text">Sign in</Link>
+        <div className="flex items-center gap-5">
+          <Link href="/login" className="text-academy-muted text-sm hover:text-academy-text">Sign in</Link>
+          <Link href="/signup" className="text-academy-gold text-sm font-semibold hover:opacity-80">Start free</Link>
+        </div>
       </header>
       <div className="max-w-2xl mx-auto px-6 py-12 md:py-16">
         <StoicWeek mode="public" />
