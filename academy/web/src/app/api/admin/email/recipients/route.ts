@@ -33,6 +33,12 @@ export type Recipient = {
   // tab can't select them and the send route refuses them regardless.
   optOut: boolean
   optOutAt: string | null
+  // Teens (13-17), under-13 and locked accounts. The send route refuses them
+  // (Run B, Part B5), so the tab shows them greyed out and never selects them.
+  ageBlocked: boolean
+  // The iOS build the member last opened the app on, so the tab can pick
+  // everyone stuck on an old build (null when they never opened the app).
+  lastAppBuild: number | null
 }
 
 export async function GET() {
@@ -60,7 +66,7 @@ export async function GET() {
 
     const [{ data: profiles, error: pErr }, { data: settings }, { data: subs }] = await Promise.all([
       admin.from('profiles')
-        .select('id, email, tier, is_premium, is_admin, is_internal, know_thyself_complete, created_at, email_opt_out, email_opt_out_at')
+        .select('id, email, tier, is_premium, is_admin, is_internal, know_thyself_complete, created_at, email_opt_out, email_opt_out_at, age_band, locked_at, last_app_build')
         .order('created_at', { ascending: false }),
       admin.from('user_settings').select('user_id, user_name'),
       admin.from('subscriptions').select('user_id, billing_source, tier, status, current_period_end'),
@@ -113,6 +119,8 @@ export async function GET() {
         grantTier: source.get(p.id)?.tier ?? null,
         optOut: !!p.email_opt_out,
         optOutAt: p.email_opt_out ? (p.email_opt_out_at ?? null) : null,
+        ageBlocked: ['under_13', '13_15', '16_17'].includes(p.age_band ?? '') || !!p.locked_at,
+        lastAppBuild: typeof p.last_app_build === 'number' ? p.last_app_build : null,
       }))
 
     // Tier counts are of people who can actually be mailed; the opted-out
@@ -121,7 +129,7 @@ export async function GET() {
     let optedOut = 0
     for (const r of recipients) {
       if (r.optOut) optedOut += 1
-      else counts[r.tier] += 1
+      else if (!r.ageBlocked) counts[r.tier] += 1
     }
 
     // Campaign history is best-effort: the table comes from a migration that
@@ -144,7 +152,7 @@ export async function GET() {
         replyTo: cfg.replyTo ?? null,
       },
       adminEmail: adminEmail ?? null,
-      counts: { ...counts, total: recipients.length - optedOut, optedOut },
+      counts: { ...counts, total: counts.free + counts.premium + counts.pro, optedOut },
       recipients,
       campaigns,
     })
