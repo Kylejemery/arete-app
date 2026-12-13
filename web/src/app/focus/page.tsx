@@ -13,6 +13,9 @@ import KeepPassagePanel from '@/components/KeepPassagePanel';
 import KeptPassageCard from '@/components/KeptPassageCard';
 import { latestKeptPassage } from '@/lib/keptPassages';
 import { isRecapDay } from '@/lib/weeklyRecap';
+import {
+  activeReadingSeconds, clearActiveReading, loadActiveReading, saveActiveReading,
+} from '@/lib/activeReadingSession';
 import { localDate } from '@/lib/yesterday';
 import TimerOrbit from '@/components/TimerOrbit';
 import GlassCard from '@/components/GlassCard';
@@ -141,6 +144,9 @@ export default function FocusPage() {
   const [editStartPage, setEditStartPage] = useState('');
   const [editEndPage, setEditEndPage] = useState('');
   const readingTimerRef = useRef<NodeJS.Timeout | null>(null);
+  // The reading clock, as dates (lib/activeReadingSession). Kept in
+  // localStorage too, so opening a book's notes and coming back carries on.
+  const readingClockRef = useRef<{ startedAt: number; pausedMs: number; pausedAt: number | null } | null>(null);
   // Notes kept on each book's own page (/focus/book), keyed by bookKey().
   const [noteCounts, setNoteCounts] = useState<Record<string, number>>({});
   // Daily reading target (reading_data.reading_target); null when none is set.
@@ -217,11 +223,32 @@ export default function FocusPage() {
     return () => { if (intervalRef.current) clearInterval(intervalRef.current); };
   }, [isRunning, mode, durations]);
 
-  // Reading timer logic
+  // A reading session started before this page last unmounted (opening a
+  // book's notes or All notes is a new page) carries on, paused or running.
+  useEffect(() => {
+    const kept = loadActiveReading<Book>();
+    if (!kept) return;
+    readingClockRef.current = { startedAt: kept.startedAt, pausedMs: kept.pausedMs, pausedAt: kept.pausedAt };
+    setSelectedBook(kept.book);
+    setSessionStartPage(kept.startPage);
+    setReadingSeconds(activeReadingSeconds(kept));
+    setIsReadingRunning(true);
+    setIsReadingPaused(kept.pausedAt != null);
+  }, []);
+
+  const keepReading = (startPage: number) => {
+    const clock = readingClockRef.current;
+    if (!clock || !selectedBook) return;
+    saveActiveReading({ book: selectedBook, startPage, ...clock });
+  };
+
+  // Reading timer logic: the clock is worked out from dates each tick, so a
+  // throttled background tab doesn't lose time.
   useEffect(() => {
     if (isReadingRunning && !isReadingPaused) {
       readingTimerRef.current = setInterval(() => {
-        setReadingSeconds(s => s + 1);
+        const clock = readingClockRef.current;
+        if (clock) setReadingSeconds(activeReadingSeconds(clock));
       }, 1000);
     } else {
       if (readingTimerRef.current) clearInterval(readingTimerRef.current);
@@ -386,11 +413,35 @@ export default function FocusPage() {
     setSessionStartPage(page);
     setShowStartConfig(false);
     setReadingSeconds(0);
+    readingClockRef.current = { startedAt: Date.now(), pausedMs: 0, pausedAt: null };
+    if (selectedBook) {
+      saveActiveReading({ book: selectedBook, startPage: page, ...readingClockRef.current });
+    }
     setIsReadingRunning(true);
     setIsReadingPaused(false);
   };
 
+  const toggleReadingPause = () => {
+    const clock = readingClockRef.current;
+    if (!clock) { setIsReadingPaused(p => !p); return; }
+    const now = Date.now();
+    if (clock.pausedAt != null) {
+      clock.pausedMs += now - clock.pausedAt;
+      clock.pausedAt = null;
+      setIsReadingPaused(false);
+    } else {
+      clock.pausedAt = now;
+      setIsReadingPaused(true);
+    }
+    setReadingSeconds(activeReadingSeconds(clock, now));
+    keepReading(sessionStartPage);
+  };
+
   const handleReadingStop = () => {
+    const clock = readingClockRef.current;
+    if (clock) setReadingSeconds(activeReadingSeconds(clock));
+    readingClockRef.current = null;
+    clearActiveReading();
     setIsReadingRunning(false);
     setIsReadingPaused(false);
     setEndStartPageInput(String(sessionStartPage));
@@ -903,7 +954,7 @@ export default function FocusPage() {
             ) : isReadingRunning ? (
               <div className="flex gap-2 justify-center mb-4">
                 <button
-                  onClick={() => setIsReadingPaused(p => !p)}
+                  onClick={toggleReadingPause}
                   className="rounded-2xl px-6 py-2.5 font-bold text-[13px] transition-opacity hover:opacity-90"
                   style={{ background: 'linear-gradient(135deg, #e3c77a, #8a6f27)', color: '#0f1724' }}
                 >
