@@ -12,6 +12,7 @@ import {
     type ProctorState, isSeminarCourse,
 } from '@/lib/academyNative';
 import { BODY, CARD, GOLD, MUTED, Prose, WARM, academy as s } from '@/components/academy/AcademyUI';
+import { goBack } from '@/lib/navigation';
 
 const GREEN = '#5fbf7f';
 
@@ -131,7 +132,7 @@ export default function ProctorScreen() {
     return (
         <SafeAreaView style={s.screen}>
             <View style={s.header}>
-                <TouchableOpacity onPress={() => router.back()} style={s.headerButton} hitSlop={8} accessibilityLabel="Back">
+                <TouchableOpacity onPress={() => goBack('/courses')} style={s.headerButton} hitSlop={8} accessibilityLabel="Back">
                     <Ionicons name="chevron-back" size={22} color={GOLD} />
                 </TouchableOpacity>
                 <Text style={s.headerTitle} numberOfLines={1}>

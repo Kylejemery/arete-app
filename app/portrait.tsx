@@ -12,7 +12,7 @@
 // than broken.
 
 import { Ionicons } from '@expo/vector-icons';
-import { useFocusEffect, useRouter } from 'expo-router';
+import { useFocusEffect } from 'expo-router';
 import { useCallback, useState } from 'react';
 import {
   ActivityIndicator,
@@ -26,6 +26,7 @@ import {
 } from 'react-native';
 import { getLongitudinalPortrait, getCounselorsBySlugs } from '@/lib/db';
 import type { LongitudinalPortrait, LongitudinalTheme } from '@/lib/types';
+import { goBack } from '@/lib/navigation';
 
 const SERIF = Platform.select({ ios: 'Georgia', android: 'serif', default: 'serif' });
 
@@ -101,7 +102,6 @@ function ThemeList({
 }
 
 export default function PortraitScreen() {
-  const router = useRouter();
   const [loading, setLoading] = useState(true);
   const [portrait, setPortrait] = useState<LongitudinalPortrait | null>(null);
   const [counselorNames, setCounselorNames] = useState<Record<string, string>>({});
@@ -140,7 +140,7 @@ export default function PortraitScreen() {
 
   const header = (
     <View style={styles.header}>
-      <TouchableOpacity onPress={() => router.back()} hitSlop={12} style={styles.back}>
+      <TouchableOpacity onPress={() => goBack()} hitSlop={12} style={styles.back}>
         <Ionicons name="chevron-back" size={24} color="#c9a84c" />
       </TouchableOpacity>
       <Text style={styles.title}>Portrait</Text>

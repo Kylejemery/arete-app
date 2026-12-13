@@ -8,6 +8,7 @@ import {
 } from '@/lib/academyNative';
 import { GOLD, MUTED, WARM, academy as s } from '@/components/academy/AcademyUI';
 import SeminarBookCard from '@/components/academy/SeminarBookCard';
+import { goBack } from '@/lib/navigation';
 
 /**
  * One Seminar Track course: its units in order, with the same gate as the
@@ -53,7 +54,7 @@ export default function SeminarScreen() {
     return (
         <SafeAreaView style={s.screen}>
             <View style={s.header}>
-                <TouchableOpacity onPress={() => router.back()} style={s.headerButton} hitSlop={8} accessibilityLabel="Back">
+                <TouchableOpacity onPress={() => goBack('/courses')} style={s.headerButton} hitSlop={8} accessibilityLabel="Back">
                     <Ionicons name="chevron-back" size={22} color={GOLD} />
                 </TouchableOpacity>
                 <Text style={s.headerTitle} numberOfLines={1}>{data?.course.code ?? 'Seminar'}</Text>

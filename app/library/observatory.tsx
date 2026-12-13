@@ -1,5 +1,4 @@
 import { Ionicons } from '@expo/vector-icons';
-import { useRouter } from 'expo-router';
 import { useEffect, useMemo, useState } from 'react';
 import {
     ActivityIndicator,
@@ -14,6 +13,7 @@ import {
     View,
 } from 'react-native';
 import { API_BASE_URL } from '../../services/claudeService';
+import { goBack } from '@/lib/navigation';
 
 const WEB_OBSERVATORY_URL = 'https://academy.pursuearete.com/library';
 
@@ -143,7 +143,6 @@ interface FeedItem {
  * web-only; this links out to the full experience.
  */
 export default function ObservatoryScreen() {
-    const router = useRouter();
     const [world, setWorld] = useState<WorldObservation | null>(null);
     const [tensions, setTensions] = useState<Tension[]>([]);
     const [inquiries, setInquiries] = useState<Inquiry[]>([]);
@@ -222,7 +221,7 @@ export default function ObservatoryScreen() {
     return (
         <SafeAreaView style={styles.container}>
             <View style={styles.header}>
-                <TouchableOpacity onPress={() => router.back()} style={styles.backButton} hitSlop={8}>
+                <TouchableOpacity onPress={() => goBack('/library')} style={styles.backButton} hitSlop={8}>
                     <Ionicons name="arrow-back" size={22} color="#c9a84c" />
                 </TouchableOpacity>
                 <Text style={styles.headerTitle}>The Observatory</Text>

@@ -30,6 +30,7 @@ import {
   type ApplePlanKey,
   type AppleProductPrice,
 } from '@/lib/appleIap';
+import { goBack } from '@/lib/navigation';
 
 // External-purchase links are permitted without an entitlement ONLY on the US
 // storefront (App Review Guideline 3.1.1a). Elsewhere (incl. EU/DMA terms)
@@ -342,7 +343,7 @@ export default function PaywallScreen() {
       <View style={[styles.container, { paddingTop: insets.top + 48, paddingHorizontal: 28 }]}>
         <Text style={styles.title}>Not available on your account</Text>
         <Text style={[styles.subtitle, { marginTop: 12 }]}>This part of Arete isn&apos;t part of your account. Everything in your Cabinet is here for you.</Text>
-        <TouchableOpacity onPress={() => router.back()} style={{ marginTop: 28 }}>
+        <TouchableOpacity onPress={() => goBack()} style={{ marginTop: 28 }}>
           <Text style={{ color: '#c9a84c', fontSize: 16, fontWeight: '600' }}>Go back</Text>
         </TouchableOpacity>
       </View>
@@ -354,7 +355,7 @@ export default function PaywallScreen() {
       {/* Dismiss button */}
       <TouchableOpacity
         style={styles.dismissButton}
-        onPress={() => router.back()}
+        onPress={() => goBack()}
         hitSlop={{ top: 12, bottom: 12, left: 12, right: 12 }}
       >
         <Ionicons name="close" size={22} color="#8A9BB0" />

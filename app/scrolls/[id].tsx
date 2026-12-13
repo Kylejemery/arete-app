@@ -1,5 +1,5 @@
 import { Ionicons } from '@expo/vector-icons';
-import { useLocalSearchParams, useRouter } from 'expo-router';
+import { useLocalSearchParams } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
 import {
   Animated,
@@ -15,6 +15,7 @@ import {
 } from 'react-native';
 import { supabase } from '@/lib/supabase';
 import { getScroll, logScrollRead, type Scroll } from '@/lib/scrolls';
+import { goBack } from '@/lib/navigation';
 
 const COUNSELOR_LABELS: Record<string, string> = {
   marcus: 'Marcus Aurelius',
@@ -32,7 +33,6 @@ const MILESTONES: Record<number, string> = {
 const READ_THRESHOLD_MS = 60_000;
 
 export default function ScrollDetail() {
-  const router = useRouter();
   const { id } = useLocalSearchParams<{ id: string }>();
 
   const [scroll, setScroll] = useState<Scroll | null>(null);
@@ -150,7 +150,7 @@ export default function ScrollDetail() {
     return (
       <SafeAreaView style={styles.container}>
         <View style={styles.header}>
-          <TouchableOpacity onPress={() => router.replace('/(tabs)/scrolls' as any)} style={styles.backButton}>
+          <TouchableOpacity onPress={() => goBack('/(tabs)/scrolls')} style={styles.backButton}>
             <Ionicons name="arrow-back" size={22} color="#c9a84c" />
           </TouchableOpacity>
         </View>
@@ -165,7 +165,7 @@ export default function ScrollDetail() {
     return (
       <SafeAreaView style={styles.container}>
         <View style={styles.header}>
-          <TouchableOpacity onPress={() => router.replace('/(tabs)/scrolls' as any)} style={styles.backButton}>
+          <TouchableOpacity onPress={() => goBack('/(tabs)/scrolls')} style={styles.backButton}>
             <Ionicons name="arrow-back" size={22} color="#c9a84c" />
           </TouchableOpacity>
         </View>
@@ -179,7 +179,7 @@ export default function ScrollDetail() {
   return (
     <SafeAreaView style={styles.container}>
       <View style={styles.header}>
-        <TouchableOpacity onPress={() => router.replace('/(tabs)/scrolls' as any)} style={styles.backButton}>
+        <TouchableOpacity onPress={() => goBack('/(tabs)/scrolls')} style={styles.backButton}>
           <Ionicons name="arrow-back" size={22} color="#c9a84c" />
         </TouchableOpacity>
         <View style={{ width: 40 }} />

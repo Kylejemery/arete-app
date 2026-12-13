@@ -43,6 +43,7 @@ import {
   type BookRef,
 } from '@/lib/bookNotes';
 import { shareXlsx } from '@/lib/xlsx';
+import { goBack } from '@/lib/navigation';
 
 /**
  * All notes: every note card across every book, on one board, the reader's
@@ -323,7 +324,7 @@ export default function AllNotesScreen() {
   return (
     <SafeAreaView style={styles.container}>
       <View style={styles.header}>
-        <TouchableOpacity onPress={() => router.back()} hitSlop={12} accessibilityLabel="Back">
+        <TouchableOpacity onPress={() => goBack()} hitSlop={12} accessibilityLabel="Back">
           <Ionicons name="chevron-back" size={26} color={GOLD} />
         </TouchableOpacity>
         <TouchableOpacity

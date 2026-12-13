@@ -20,6 +20,7 @@ import {
     type AgoraEssay, type AgoraReport,
 } from '@/lib/agora';
 import { GOLD, GoldButton, Kicker, s as ui } from '../../components/agora/AgoraUI';
+import { goBack } from '@/lib/navigation';
 
 /**
  * The editor's desk: readers' reports first (Apple expects a report to be
@@ -94,7 +95,7 @@ export default function ReviewQueueScreen() {
     return (
         <SafeAreaView style={styles.container}>
             <View style={styles.header}>
-                <TouchableOpacity onPress={() => router.back()} style={styles.headerBtn} hitSlop={8}>
+                <TouchableOpacity onPress={() => goBack('/agora')} style={styles.headerBtn} hitSlop={8}>
                     <Ionicons name="arrow-back" size={22} color={GOLD} />
                 </TouchableOpacity>
                 <Text style={styles.headerTitle}>The review queue</Text>

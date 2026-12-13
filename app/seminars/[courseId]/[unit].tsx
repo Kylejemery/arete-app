@@ -9,6 +9,7 @@ import {
 } from '@/lib/academyNative';
 import { BODY, CARD, GOLD, MUTED, Prose, ReadCheck, WARM, academy as s } from '@/components/academy/AcademyUI';
 import { seminarReadingKey, useReadingCheckoffs } from '@/hooks/useReadingCheckoffs';
+import { goBack } from '@/lib/navigation';
 
 type Tab = 'reading' | 'seminar';
 
@@ -68,7 +69,7 @@ export default function SeminarUnitScreen() {
     return (
         <SafeAreaView style={s.screen}>
             <View style={s.header}>
-                <TouchableOpacity onPress={() => router.back()} style={s.headerButton} hitSlop={8} accessibilityLabel="Back">
+                <TouchableOpacity onPress={() => goBack('/courses')} style={s.headerButton} hitSlop={8} accessibilityLabel="Back">
                     <Ionicons name="chevron-back" size={22} color={GOLD} />
                 </TouchableOpacity>
                 <Text style={s.headerTitle} numberOfLines={1}>
