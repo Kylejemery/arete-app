@@ -18,6 +18,7 @@ import { logEvent } from '@/lib/events';
 import { fetchUpdateInBackground } from '@/lib/otaUpdates';
 import { startAppleIap } from '@/lib/appleIap';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
+import { STACK_SCREEN_OPTIONS } from '@/lib/navigation';
 
 // Normally started by index.ts before anything else loads; this is a
 // safety net for environments that bypass the custom entry (e.g. web).
@@ -153,6 +154,18 @@ function NotificationTapHandler() {
   return null;
 }
 
+const NO_SWIPE_OPTIONS = { gestureEnabled: false, animation: 'none' } as const;
+
+const NO_SWIPE_SCREENS = [
+  '(tabs)',
+  '(auth)',
+  '(onboarding)',
+  'index',
+  'join-session',
+  'onboarding',
+  'kt-reflection',
+] as const;
+
 export default function RootLayout() {
   const [session, setSession] = useState<Session | null | undefined>(undefined);
 
@@ -280,16 +293,20 @@ export default function RootLayout() {
             back rebuilt them from scratch: on Home, or on Morning or Evening
             once the time-of-day redirect fired again. A stack keeps the screen
             underneath alive, so back returns to exactly where the member was.
-            No animation and no swipe gesture, so screens change as they did.
+            See STACK_SCREEN_OPTIONS for the slide and the swipe back.
           */}
-          <Stack
-            screenOptions={{
-              headerShown: false,
-              animation: 'none',
-              gestureEnabled: false,
-              contentStyle: { backgroundColor: '#1a1a2e' },
-            }}
-          />
+          <Stack screenOptions={STACK_SCREEN_OPTIONS}>
+            {/*
+              No swipe and no slide where going back would break something or
+              there is nothing sensible behind: the tabs are the base of the
+              app, sign in and first setup must not be swiped back into, and
+              the Future Self conversation and its reflection end with their
+              own buttons.
+            */}
+            {NO_SWIPE_SCREENS.map(name => (
+              <Stack.Screen key={name} name={name} options={NO_SWIPE_OPTIONS} />
+            ))}
+          </Stack>
           <AgeGate userId={session?.user?.id ?? null} />
           <UpdateGate />
         </SessionContext.Provider>

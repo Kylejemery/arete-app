@@ -1,4 +1,5 @@
 import { router } from 'expo-router';
+import { Platform } from 'react-native';
 
 /**
  * What every back button in the app does: return to the screen the member
@@ -16,3 +17,18 @@ export function goBack(fallback: string = '/'): void {
   }
   router.replace(fallback as any);
 }
+
+/**
+ * Swipe from the left edge goes back on iPhone, the same as a back button.
+ * The swipe drags the screen with the finger, so it needs the slide: with no
+ * animation iOS has nothing to drag, and the screen would vanish the moment
+ * a swipe began, with no way to change your mind. So on iOS screens slide in
+ * from the right and slide away on back. Android keeps instant changes; its
+ * own back gesture works either way.
+ */
+export const STACK_SCREEN_OPTIONS = {
+  headerShown: false,
+  animation: Platform.OS === 'ios' ? 'default' : 'none',
+  gestureEnabled: true,
+  contentStyle: { backgroundColor: '#1a1a2e' },
+} as const;
