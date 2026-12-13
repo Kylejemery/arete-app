@@ -37,6 +37,7 @@ import { MobilePaneTabs, paneClass, type MobilePane } from '@/components/MobileP
 import type { SeminarMessage, SeminarSession } from '@/types';
 import { backendHeaders } from '@/lib/backend-auth';
 import { seminarReadingKey, useReadingCheckoffs } from '@/lib/readingCheckoffs';
+import { ownCopyBookUrl } from '@/data/reading-links';
 import { ReadCheck } from '@/components/PreSeminarBriefing';
 import { trackedWork } from '@/lib/seminarBook';
 import SeminarBookCard from '@/components/seminar-track/SeminarBookCard';
@@ -244,6 +245,20 @@ function ReadingPane({ courseId, unit, readings, admin }: { courseId: string; un
           {r.access === 'own_copy' && (
             <p className="text-sm text-academy-text mb-4">
               Read this in your own copy: {r.author}, <em>{r.work}</em>, {r.locator}. The Academy does not reproduce the book.
+              {ownCopyBookUrl(r) && (
+                <>
+                  {' '}
+                  <a
+                    href={ownCopyBookUrl(r)!}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    title="Publisher's page for the book"
+                    className="text-academy-gold hover:underline whitespace-nowrap"
+                  >
+                    The book at the publisher <span aria-hidden>↗</span>
+                  </a>
+                </>
+              )}
             </p>
           )}
 

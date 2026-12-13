@@ -177,6 +177,23 @@ const SCHOLARSHIP_LINKS: [RegExp, string][] = [
   [/^Williamson Vagueness/, 'https://doi.org/10.4324/9780203014264'],
 ];
 
+// Books a Seminar Track course assigns from the member's own copy. The
+// Academy does not reproduce them, so the reading links to the publisher's
+// page for the book instead. Keyed on the reading's "author::work" exactly as
+// seminar_readings stores it. Each link was checked on the publisher's own
+// site on 2026-12-13.
+const OWN_COPY_BOOKS: Record<string, string> = {
+  // SEM 802. Random House (Penguin Random House), the US edition.
+  'Nassim Nicholas Taleb::Antifragile': 'https://www.penguinrandomhouse.com/books/176227/antifragile-by-nassim-nicholas-taleb/',
+  // SEM 803. W. W. Norton.
+  'Jared Diamond::Guns, Germs, and Steel': 'https://wwnorton.com/books/Guns-Germs-and-Steel',
+};
+
+/** The publisher's page for a book read from the member's own copy, or null. */
+export function ownCopyBookUrl(r: { author: string; work: string }): string | null {
+  return OWN_COPY_BOOKS[`${r.author}::${r.work}`] ?? null;
+}
+
 // Where a reading opens, in a form both the web and the Arete app can act on:
 // a corpus passage (the app's reader takes the same chunk and quote) or a
 // scholarship page on the open web.

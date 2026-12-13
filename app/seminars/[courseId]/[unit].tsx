@@ -1,5 +1,6 @@
 import { Ionicons } from '@expo/vector-icons';
 import { useFocusEffect, useLocalSearchParams, useRouter } from 'expo-router';
+import * as WebBrowser from 'expo-web-browser';
 import { Fragment, useCallback, useMemo, useState } from 'react';
 import { ActivityIndicator, SafeAreaView, ScrollView, Text, TouchableOpacity, View } from 'react-native';
 import { paywallRoute } from '@/lib/paywall';
@@ -281,6 +282,16 @@ function Reading({ reading: r, read, onToggleRead, canTick }: { reading: Academy
                 <Text style={[s.body, { color: WARM }]}>
                     Read this in your own copy{r.locator ? `: ${r.locator}` : ''}.
                 </Text>
+            ) : null}
+            {r.access === 'own' && r.bookUrl ? (
+                <TouchableOpacity
+                    onPress={() => WebBrowser.openBrowserAsync(r.bookUrl!).catch(() => {})}
+                    hitSlop={8}
+                    style={{ flexDirection: 'row', alignItems: 'center', gap: 4, alignSelf: 'flex-start', marginTop: 4 }}
+                >
+                    <Text style={s.link}>The book at the publisher</Text>
+                    <Ionicons name="open-outline" size={14} color={GOLD} />
+                </TouchableOpacity>
             ) : null}
             {r.passages.length > 0 && full && !open ? (
                 <View style={{ gap: 8, marginTop: 6 }}>

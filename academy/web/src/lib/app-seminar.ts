@@ -9,6 +9,7 @@ import {
   type SeminarUnitDetail,
 } from '@/lib/seminar-track';
 import { trackedWork } from '@/lib/seminarBook';
+import { ownCopyBookUrl } from '@/data/reading-links';
 
 // ─── Seminar Track courses for the Arete app ─────────────────────────────────
 // Seminar courses (sem-NNN) live in the database and reach the web classroom
@@ -123,6 +124,8 @@ export function appSeminarUnit(view: SeminarUnitView) {
       // full: the public domain text is printed; own: read from your own copy,
       // with the corpus summary to hand.
       access: r.access === 'full_text_corpus' ? 'full' as const : 'own' as const,
+      // The publisher's page for a book read from your own copy.
+      bookUrl: r.access === 'own_copy' ? ownCopyBookUrl(r) : null,
       guide: r.reading_guide,
       passages: r.passages.map(p => ({ id: p.chunk_id, label: p.section_label, text: p.text })),
     })),
