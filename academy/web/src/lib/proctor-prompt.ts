@@ -1,5 +1,6 @@
 import { SYSTEM_PROMPTS } from '@/lib/agents';
 import type { Objective } from '@/data/objectives';
+import { getLibraryForSession } from '@/data/library';
 
 // The Socratic Proctor's system prompt for one seminar session: the agent's
 // base prompt, then the session context (the discussion prompt and the open
@@ -32,6 +33,25 @@ export function proctorBasePrompt(courseId: string, assignedText: string, tier: 
     .replace('{tier}', tier);
 }
 
+/**
+ * The free papers listed as further reading for this session, as the Proctor
+ * may use them: the citation, a summary of the argument in our words, and the
+ * link (data/library.ts, the `proctor` field). The Proctor holds no text of
+ * these papers, so it is told to go no further than the summary. Null when
+ * the session has none.
+ */
+export function furtherReadingContext(courseId: string, sessionId: number): string | null {
+  const papers = getLibraryForSession(courseId, sessionId).filter(i => i.proctor);
+  if (papers.length === 0) return null;
+  return (
+    'Further reading listed for this session: free papers the student can open from the session page. ' +
+    'You know them only from the summaries below, not from their text, so never quote them or claim more detail than the summary gives. ' +
+    'When the student asks for more to read, or is working on exactly the question one of these papers takes up, you may name it, say in a sentence or two what it argues, and give its link. ' +
+    'Point to at most one paper in a reply, and never let a paper stand in for the student doing the thinking.\n' +
+    papers.map(p => `- ${p.proctor!.citation} ${p.proctor!.argument} Link: ${p.url}`).join('\n')
+  );
+}
+
 /** The session context paragraphs appended to the base prompt. */
 export function proctorContext(input: ProctorContextInput): string[] {
   const {
@@ -43,6 +63,8 @@ export function proctorContext(input: ProctorContextInput): string[] {
     `Current seminar session: Session ${activeSessionId}${sessionMeta ? ` — ${sessionMeta.title}` : ''}.`,
   ];
   if (discussionPrompt) ctx.push(`Session briefing / discussion prompt: ${discussionPrompt}`);
+  const reading = furtherReadingContext(courseId, activeSessionId);
+  if (reading) ctx.push(reading);
   if (rubric.length > 0) {
     const open = rubric.filter(o => objectiveStatus[o.id]?.status !== 'demonstrated');
     if (open.length === 0) {
