@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import { ActivityIndicator, SafeAreaView, StyleSheet, Text, View } from 'react-native';
 import ExhibitTemplate from '@/components/exhibits/ExhibitTemplate';
 import { getExhibit, getNextStep, type Exhibit, type NextStep } from '@/lib/exhibits';
+import { logEvent } from '@/lib/events';
 
 /**
  * One exhibit. Fetched by slug, so a workshop exhibit opens here for
@@ -28,6 +29,8 @@ export default function ExhibitScreen() {
                 setExhibit(row);
                 setNextStep(step);
                 setState('ready');
+                // So the Cabinet knows which exhibits this member has used.
+                logEvent('exhibit_opened', { slug: row.slug });
             } catch {
                 if (!cancelled) setState('error');
             }

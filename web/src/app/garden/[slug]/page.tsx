@@ -4,6 +4,7 @@ import { use, useEffect, useState } from 'react';
 import { ag, EmptyNote } from '@/components/agora';
 import ExhibitTemplate from '@/components/exhibits/ExhibitTemplate';
 import { getExhibit, getNextStep, type Exhibit, type NextStep } from '@/lib/exhibits';
+import { logEvent } from '@/lib/events';
 
 /**
  * One exhibit. Fetched by slug, so a workshop exhibit opens here for
@@ -28,6 +29,8 @@ export default function ExhibitPage({ params }: { params: Promise<{ slug: string
         setExhibit(row);
         setNextStep(step);
         setState('ready');
+        // So the Cabinet knows which exhibits this member has used.
+        logEvent('exhibit_opened', { slug: row.slug });
       } catch {
         if (!cancelled) setState('error');
       }

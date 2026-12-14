@@ -62,7 +62,12 @@ export type ProductEvent =
   | 'apple_purchase_verified'
   | 'apple_purchase_unverified'
   | 'apple_purchase_cancelled'
-  | 'apple_restore';
+  | 'apple_restore'
+  // A Garden exhibit screen opened (props: { slug }). The Cabinet reads these
+  // for the member it is talking to (server/lib/member-app-context.js).
+  | 'exhibit_opened'
+  // The Garden link under a Cabinet reply tapped (props: { slug }).
+  | 'cabinet_exhibit_opened';
 
 export type EventProps = Record<string, string | number | boolean | null | undefined>;
 

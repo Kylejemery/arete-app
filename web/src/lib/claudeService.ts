@@ -541,11 +541,36 @@ let nextStarterId: string | null = null;
 export function setNextStarterId(id: string | null): void {
   nextStarterId = id;
 }
-function noteCabinetOffer(data: { offer?: unknown; support?: unknown; proposal?: unknown } | null): void {
+function noteCabinetOffer(data: { offer?: unknown; support?: unknown; proposal?: unknown; exhibit?: unknown } | null): void {
   lastSupportFlag = data?.support === true;
   const o = data?.offer as CabinetOffer | undefined;
   lastCabinetOffer = o && typeof o.id === 'string' && (o.kind === 'goal' || o.kind === 'scroll' || o.kind === 'task') ? o : null;
   lastCabinetProposal = asCabinetProposal(data?.proposal);
+  lastCabinetExhibit = asCabinetExhibit(data?.exhibit);
+}
+// A Garden exhibit the closing voice recommended ([[EXHIBIT|slug]] on the
+// server). The screen takes it once and shows a small link under the reply.
+export interface CabinetExhibit {
+  slug: string;
+  title: string;
+  branch: string | null;
+  counselorId: string | null;
+}
+let lastCabinetExhibit: CabinetExhibit | null = null;
+function asCabinetExhibit(raw: unknown): CabinetExhibit | null {
+  const e = raw as Partial<CabinetExhibit> | null | undefined;
+  if (!e || typeof e.slug !== 'string' || !/^[a-z0-9-]{1,80}$/.test(e.slug) || typeof e.title !== 'string') return null;
+  return {
+    slug: e.slug,
+    title: e.title.slice(0, 120),
+    branch: typeof e.branch === 'string' ? e.branch : null,
+    counselorId: typeof e.counselorId === 'string' ? e.counselorId : null,
+  };
+}
+export function takeCabinetExhibit(): CabinetExhibit | null {
+  const e = lastCabinetExhibit;
+  lastCabinetExhibit = null;
+  return e;
 }
 // Run C: a practice (or feature request) card the closing voice proposed.
 let lastCabinetProposal: CabinetProposal | null = null;
@@ -637,7 +662,8 @@ export async function sendMessageToCabinet(
         starterId: (() => { const id = nextStarterId; nextStarterId = null; return id; })(),
         // Run C: this build shows proposal and feature-request cards, so the
         // server may offer them (older builds never get a card they cannot show).
-        clientCards: ['proposal'],
+        // 'exhibit': it also shows a link to a Garden exhibit the Cabinet recommends.
+        clientCards: ['proposal', 'exhibit'],
         // R6: under KT_FRESH_REPLIES the server asks each voice for one profile connection.
         ktRepliesSinceComplete: repliesSinceKtComplete(messages, settings?.kt_completed_at),
         system: fullSystem,

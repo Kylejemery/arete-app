@@ -5,12 +5,13 @@ import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { getUserSettings, getUserCabinet, getOrCreateCabinetConversationId, getTodayCheckin } from '@/lib/db';
 import { supabase } from '@/lib/supabase';
-import { sendMessageToCabinet, sendMessageToCounselor, CabinetUnavailableError, DailyLimitReachedError, API_BASE_URL, takeCabinetOffer, takeCabinetProposal, takeSupportFlag, setNextStarterId, type CabinetReply, type CabinetOffer } from '@/lib/claudeService';
+import { sendMessageToCabinet, sendMessageToCounselor, CabinetUnavailableError, DailyLimitReachedError, API_BASE_URL, takeCabinetOffer, takeCabinetProposal, takeCabinetExhibit, takeSupportFlag, setNextStarterId, type CabinetReply, type CabinetOffer, type CabinetExhibit } from '@/lib/claudeService';
 import { ImmediateSupportCard } from '@/components/SupportCard';
 import { pickStarters, type Starter } from '@/lib/starters';
 import { logEvent } from '@/lib/events';
 import OfferCard from '@/components/OfferCard';
 import ProposalCard from '@/components/ProposalCard';
+import ExhibitSuggestion from '@/components/ExhibitSuggestion';
 import { fetchPendingProposals, type CabinetProposal } from '@/lib/practices';
 import { saveLimitDraft, takeLimitDraft } from '@/lib/limitDraft';
 import { FREE_DAILY_MESSAGES, getFreeMessagesRemaining } from '@/lib/messageLimit';
@@ -52,6 +53,7 @@ export default function CabinetPage() {
   const [pendingOffer, setPendingOffer] = useState<CabinetOffer | null>(null);
   // Run C: a practice the closing voice proposed, or one waiting from before.
   const [pendingProposal, setPendingProposal] = useState<CabinetProposal | null>(null);
+  const [pendingExhibit, setPendingExhibit] = useState<CabinetExhibit | null>(null);
   useEffect(() => {
     let cancelled = false;
     fetchPendingProposals().then(list => {
@@ -338,6 +340,7 @@ export default function CabinetPage() {
     setSendError(null);
     setPendingOffer(null);
     setPendingProposal(null);
+    setPendingExhibit(null);
     setLiveVoices([]);
     try {
       // The Cabinet tab is always the private solo thread; the shared
@@ -356,6 +359,7 @@ export default function CabinetPage() {
       setCabinetMessages(finalMessages);
       setPendingOffer(takeCabinetOffer());
       setPendingProposal(takeCabinetProposal());
+      setPendingExhibit(takeCabinetExhibit());
       if (takeSupportFlag()) setShowSupport(true);
       await saveThread({ id: 'cabinet', messages: finalMessages, lastUpdated: Date.now() });
       refreshRemaining();
@@ -880,6 +884,10 @@ export default function CabinetPage() {
 
             {pendingProposal && !pendingOffer && !isLoading && (
               <ProposalCard key={pendingProposal.id} proposal={pendingProposal} onClose={() => setPendingProposal(null)} />
+            )}
+
+            {pendingExhibit && !isLoading && (
+              <ExhibitSuggestion exhibit={pendingExhibit} onClose={() => setPendingExhibit(null)} />
             )}
 
             {/* R13: the reply as it is written; "deliberates" only until the first words arrive. */}

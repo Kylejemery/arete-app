@@ -92,7 +92,8 @@ export const FIELD_CITATION = 'Diogenes Laertius, Lives 7.40 · tr. R. D. Hicks'
 // the people in their circles) is not an exemption either. What it keeps is
 // private to that visitor: read and written by the piece itself, in its own
 // table under owner-only row-level security, never on the exhibit row and
-// never shown to anyone but its owner. See lib/circles.ts.
+// never shown to anyone but its owner (and their own Cabinet). See
+// lib/circles.ts.
 
 // One literal, not a concatenation: supabase-js reads this string at the
 // type level, and a built-up string defeats it.
