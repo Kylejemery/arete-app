@@ -56,6 +56,56 @@ const HIEROCLES_FRAGMENTS = {
   7: 'On economics',
 };
 
+// Schopenhauer: The translators' own corrections to vol. 1, from "Corrigenda and Addenda in
+// Vol. I." at the end of vol. 3, where the Gutenberg text does not already
+// carry them. Each is anchored on its printed context so it can match once.
+// The ones left out, and why, are in the admission record.
+const SCHOPENHAUER_VOL1_CORRIGENDA = [
+  [/pancorum/, 'paucorum', 'p. xiv: pancorum → paucorum'],
+  [/alchemists/, 'adepts', 'p. xix: alchemists → adepts'],
+  [/will appeal to any\s+thinking\s+mind, no matter when it comprehends it,/, 'will also some time be comprehended by another thinking mind,', 'p. xxi: "will appeal to any thinking mind no matter when it comprehends it" → "will also some time be comprehended by another thinking mind"'],
+  [/of first conceptions, the second/, 'of first conception, the second', 'p. xxiii: conceptions → conception'],
+  [/unity of their origin,/, 'unity of their stem,', 'p. xxiii: origin → stem'],
+  [/which a chromatic object-glass/, 'which an achromatic object-glass', 'p. xxiv: a chromatic → an achromatic'],
+  [/The universality of this limitation/, 'The common or reciprocal nature of this limitation', 'p. 6: universality → common or reciprocal nature'],
+  [/Σιδωλ/, 'Ειδωλ', 'p. 21: Σιδωλ → Ειδωλ'],
+  [/micrometre/, 'micrometer', 'p. 31: micrometre → micrometer'],
+  [/θαυμαξειν/, 'θαυμαζειν', 'p. 41: θαυμαξειν → θαυμαζειν'],
+  [/impose its yoke(\s+)upon whole nations, extend to the noblest/, 'impose its iron yoke$1upon whole nations, quench the noblest', 'p. 45: insert "iron"; extend to → quench'],
+  [/λογιμον/, 'λογικον', 'p. 48: λογιμον → λογικον'],
+  [/very rightly refers to general concepts/, 'very rightly refers to abstract general concepts', 'p. 49: insert "abstract"'],
+  [/So(\s+)also the reason has one function;/, 'So$1also the reason has one function, the construction of the concept;', 'p. 50: insert "the construction of the concept"'],
+  [/Kallisthenes/, 'Callisthenes', 'p. 62: Kallisthenes → Callisthenes'],
+  [/diu ferre fictum/, 'diu ferre fictam', 'p. 75: fictum → fictam'],
+  [/Euclid chose the latter way/, 'Euclid chose the former way', 'p. 91: latter → former'],
+  [/νουμενον/g, 'νοουμενον', 'p. 93: νουμενον → νοουμενον (twice)'],
+  [/ευδαι μονειν/, 'ευδαιμονειν', 'p. 114: ευδαι μονειν → ευδαιμονειν'],
+  [/εφαρμοξειν/, 'εφαρμοζειν', 'p. 116 note: εφαρμοξειν → εφαρμοζειν'],
+  [/Kleanthes/g, 'Cleanthes', 'p. 118: Kleanthes → Cleanthes (twice)'],
+  [/(<p>\s*)(We know that <emph>multiplicity<\/emph>)/, '$1§ 25. $2', 'p. 166: insert "§ 25."'],
+  [/Diogenes Laertes/, 'Diogenes Laertius', 'p. 169: Laertes → Laertius'],
+  [/quidities/, 'quiddities', 'p. 182: quidities → quiddities'],
+  [/Apollo of Belvedere/, 'Apollo Belvedere', 'p. 230: Apollo of Belvedere → Apollo Belvedere'],
+  [/Meus æterna/, 'Mens æterna', 'p. 231: Meus → Mens'],
+  [/Great wits to madness sure are near allied/, 'Great wits are sure to madness near allied', 'p. 247: the Dryden line restored'],
+  [/vividness, appear in so/, 'vividness, appears in so', 'p. 251: appear → appears'],
+  [/Ahrimines/, 'Ahriman', 'p. 258: Ahrimines → Ahriman'],
+  [/definite casual connection/, 'definite causal connection', 'p. 276: casual → causal'],
+  [/\(Timaus,/, '(Timæus,', 'p. 276: Timaus → Timæus'],
+  [/such fine devices as ourselves/, 'such fine devices but ourselves', 'p. 382: as → but'],
+  [/(\S+κ)η( \(<foreign lang='la' rend='italic'>Animo in pectoribus)/, '$1ῃ$2', 'p. 396: ἀνάγκη → ἀνάγκῃ'],
+  [/principim individuationis/, 'principium individuationis', 'p. 423: principim → principium'],
+  [/δια την βασιλειαν, των/, 'δια την βασιλειαν των', 'p. 425: no comma after βασιλειαν'],
+  [/first(\s+)chapter <hi rend='italic'>De Cive<\/hi>/, "first$1chapter of his <hi rend='italic'>De Cive</hi>", 'p. 429: insert "of his"'],
+  [/το ευ ζην;/, 'το ευ ζῃν;', 'p. 445: ζην → ζῃν'],
+  [/Ουδ᾽ ὁ παρ ουρανος/, 'Ουδ᾽ ὁ πας ουρανος', 'p. 453: παρ → πας'],
+  [/frighten(\s+)ever future/, 'frighten$1every future', 'p. 463: ever → every'],
+  [/των πρως τι/, 'των προς τι', 'p. 467: πρως → προς'],
+  [/Wiedergeborennen/, 'Wiedergeborenen', 'p. 496: Wiedergeborennen → Wiedergeborenen'],
+  [/though this is hard to\s+find out/, 'which is certainly hard to explain', 'p. 520: "though this is hard to find out" → "which is certainly hard to explain"'],
+  [/wish to fruition/, 'desire to aversion', 'p. 531: wish to fruition → desire to aversion'],
+];
+
 const SOURCES = [
   // ---- Tier 1: canon, quotable ------------------------------------------
   {
@@ -711,6 +761,40 @@ const SOURCES = [
       { question_id: 'Q01', role: 'defends', position: 'The gods are immutable and never the cause of evil, which proceeds from vice alone; the misfortunes they send are punishment and correction, not malice, and poetry errs in saying they can be bent by offerings (Fragment 1).' },
     ],
   },
+  // ---- Schopenhauer, The World as Will and Idea, Haldane & Kemp (2026-12-14)
+  // Requested by Kyle, 2026-12-14 ("Add Schopenhauer instead", in place of a
+  // copyrighted 2020 study of Schopenhauer). Staged only; promotion is Kyle's
+  // call. The session's egress proxy refused www.gutenberg.org and
+  // archive.org, so the three volumes were read from Project Gutenberg's own
+  // TEI files (#38427, #40097, #40868) in the GITenberg git mirror, at pinned
+  // commits (data/raw/<slug>/manifest.json). Admission record:
+  // docs/corpus/ADMISSIONS_2026-12-14_SCHOPENHAUER_HALDANE_KEMP.md.
+  {
+    slug: 'schopenhauer-world-as-will-haldane-kemp-1909', batch: 'schopenhauer-haldane-kemp-2026-12', citedBy: ['Requested by Kyle, 2026-12-14'],
+    tier: 1, author: 'Arthur Schopenhauer', work: 'The World as Will and Idea',
+    language: 'english', translator: 'R. B. Haldane and J. Kemp',
+    edition: 'The World as Will and Idea, tr. R. B. Haldane and J. Kemp, 3 vols. (London: Kegan Paul, Trench, Trübner & Co., 1909): vol. 1, seventh edition; vols. 2 and 3, sixth edition. First published 1883–1886.',
+    edition_year: 1909,
+    text_type: 'primary', quotable_on_air: true, license_status: PD_US,
+    urls: [], localFiles: ['38427-tei.tei', '40097-tei.tei', '40868-tei.tei'],
+    sourceUrl: 'https://www.gutenberg.org/ebooks/38427',
+    licenseEvidence: 'Arthur Schopenhauer, The World as Will and Idea, tr. R. B. Haldane and J. Kemp, 3 vols. London: Kegan Paul, Trench, Trübner & Co., 1909 (vol. 1 seventh edition, vols. 2 and 3 sixth edition; first published 1883–1886). Published in 1909, before 1931: public domain in the United States. Read from Project Gutenberg eBooks #38427, #40097 and #40868 (https://www.gutenberg.org/ebooks/38427, /40097, /40868), whose title pages give the translators, the publisher and the 1909 printings; the eBooks were produced by Gutenberg volunteers from page images.',
+    parser: 'pg-tei',
+    parse: {
+      headAction: schopenhauerHead,
+      fixes: { 1: SCHOPENHAUER_VOL1_CORRIGENDA },
+    },
+    locatorOf: schopenhauerLocator,
+    expect: ['R. B. Haldane', 'J. Kemp', 'Kegan Paul', '1909', 'The world is my idea', 'Frankfort-on-the-Maine'],
+    cleaningNote: 'Schopenhauer\'s own text from the three volumes of Haldane and Kemp\'s translation (the work now usually called The World as Will and Representation; H&K render Vorstellung as "idea"). Kept: the prefaces to the first, second and third editions (the third, which H&K printed among the corrigenda at the end of vol. 3, cited 4.n), the four Books by section (§ 1 to 71, cited 1.<§>.<paragraph>), the Criticism of the Kantian Philosophy (2.n), and the fifty chapters of Supplements (3.<chapter>.<paragraph>). Left out as the translators\' own matter: their preface, their abstract of the Fourfold Root in the appendix to vol. 3, the index and the corrigenda list. Each printed paragraph is a section and chunks never cross a §, a chapter or a preface; a paragraph over 600 words is cut at sentence ends into parts of about 420 words, joined again with a space when they share a chunk. Schopenhauer\'s footnotes stay with his text, after the paragraph that calls them, as "[Note: ...]", and a note on a chapter heading opens the chapter in brackets. Book epigraphs open the Book\'s first section. Printed pages come from Gutenberg\'s page markers, per volume. Forty-three of the translators\' own corrections to vol. 1 (their "Corrigenda and Addenda in Vol. I", end of vol. 3), which the Gutenberg text does not carry, are applied as fixes, among them the missing heading "§ 25" (p. 166); the rest are listed in the admission record with the reason each was left. Greek is as Gutenberg transcribed it, mostly without accents. Not compared with page images.',
+    registrations: [
+      { question_id: 'Q05', role: 'complicates', position: 'Stoic ethics is the most complete attempt to use reason to spare us pain: by knowing that what we lose was never ours to keep we are freed from desire and fear. Schopenhauer admires it but judges it a contradiction, wanting to live without suffering, and calls the sage a lay-figure; peace comes not from reason\'s insight into goods and evils but from the will turning against itself (First Book, § 16; Supplements, ch. 16).' },
+      { question_id: 'Q09', role: 'complicates', position: 'Agrees that fortune cannot make a life good, but denies that anything can: all satisfaction is only the end of a want, never a positive good, and life swings like a pendulum between pain and ennui, so the Stoic promise of happiness through virtue fails as surely as the promise of happiness through goods (Fourth Book, §§ 56–59; Supplements, ch. 46).' },
+      { question_id: 'Q11', role: 'complicates', position: 'Death ends the individual, its consciousness and its intellect, which are phenomena under time; but the will, the inner nature of which every individual is an appearance, is untouched by birth and death, so we are right neither to hope for personal survival nor to fear annihilation (Fourth Book, § 54; Supplements, ch. 41).' },
+      { question_id: 'Q01', role: 'attacks', position: 'The inner nature of the world is a blind, endless striving with no aim and no reason, and the order we find in it is the form of our own knowing; far from a providential cosmos, this is the worst of possible worlds, as bad as a world can be and still go on existing (Second Book, §§ 27–29; Supplements, chs. 28 and 46).' },
+      { question_id: 'Q07', role: 'complicates', position: 'Every action follows with strict necessity from a person\'s unalterable character and the motives presented, yet responsibility is real because freedom lies not in single acts but in what one is: what we do follows from what we are, so the root of guilt lies in our being rather than in the single act (Fourth Book, §§ 55 and 70; Supplements, chs. 47 and 48).' },
+    ],
+  },
 ];
 
 // Cato the Younger: a chunk is cited by chapter when it holds the whole
@@ -737,5 +821,71 @@ function catoLabel(c, sections) {
   const r = catoRange(c);
   return `Chapter ${ch}, ${r.includes('–') ? 'sections' : 'section'} ${r}`;
 }
+
+// Schopenhauer, The World as Will and Idea (Haldane & Kemp, 1909): what each
+// heading in Gutenberg's three TEI files is. A heading not named here refuses
+// the source. Citations: 0.1 and 0.2 the prefaces to the first and second
+// editions, 1.<§> the four Books, 2 the Criticism of the Kantian Philosophy,
+// 3.<chapter> the Supplements, 4 the preface to the third edition.
+const ROMAN = { I: 1, V: 5, X: 10, L: 50, C: 100 };
+function romanToInt(r) {
+  let n = 0;
+  for (let i = 0; i < r.length; i++) {
+    const v = ROMAN[r[i]];
+    n += v < (ROMAN[r[i + 1]] || 0) ? -v : v;
+  }
+  return n;
+}
+const ORDINAL_BOOK = { First: 'First Book', Second: 'Second Book', Third: 'Third Book', Fourth: 'Fourth Book' };
+function schopenhauerHead(head, state) {
+  const h = head.replace(/\s+/g, ' ').trim();
+  let m;
+  if (h === 'Footnotes') return { stop: true };
+  if (h === "Translators' Preface.") return { skip: true };
+  if ((m = h.match(/^Preface To The (First|Second) Edition\.$/i))) {
+    const n = m[1].toLowerCase() === 'first' ? 1 : 2;
+    return { unit: `0.${n}`, key: `pref${n}`, label: `Preface to the ${m[1]} Edition` };
+  }
+  if ((m = h.match(/^(First|Second|Third|Fourth) Book\. The World As (Idea|Will)\.$/i))) {
+    return { unit: '1', key: 's', sectionMarker: /^§\s*(\d+)\./, label: `${ORDINAL_BOOK[m[1]]}: The World as ${m[2]}` };
+  }
+  if (/^(First|Second) Aspect\./i.test(h) || /^(First|Second) Half\./i.test(h) || /^Figure \d+$/.test(h)) return { ignore: true };
+  if (h === 'Appendix: Criticism of the Kantian Philosophy.') return { unit: '2', key: 'kant', label: 'Appendix: Criticism of the Kantian Philosophy' };
+  if ((m = h.match(/^Supplements to the (First|Second|Third|Fourth) Book\.$/i))) return { context: `Supplements to the ${m[1]} Book` };
+  // Vol. 3 ends with the translators' appendix: an abstract of the Fourfold
+  // Root, in eight bare "Chapter" headings, then the index.
+  if (h === 'Appendix.' || h === 'Abstract.' || h === 'Index.') { state.translatorsMatter = true; return { skip: true }; }
+  if ((m = h.match(/^Chapter ([IVXLC]+)\.\s*(.*)$/))) {
+    if (state.translatorsMatter) return { skip: true };
+    const n = romanToInt(m[1]);
+    if (!m[2] || !state.context) return { unknown: true };
+    return { unit: `3.${n}`, key: `ch${n}`, label: `${state.context}, ch. ${n}: ${m[2].replace(/\.$/, '')}` };
+  }
+  if (h === 'Notes to the Annexed Table.' || /^\(\d\) To No\. \d+ of Matter\.$/.test(h) || h === 'Note On What Has Been Said About Bichat.') return { subhead: true };
+  // The preface to the third edition, which H&K printed at the head of their
+  // corrigenda to vol. 1 ("Page xxxii. insert"). The list after it is theirs.
+  if (h === 'Corrigenda And Addenda In Vol. I.') {
+    return { unit: '4', key: 'pref3', label: 'Preface to the Third Edition', keepFrom: /^What is true and genuine/, keepThrough: /September 1859/ };
+  }
+  return { unknown: true };
+}
+
+// "§ 54 (vol. 1, pp. 350–352)", "Supplements, ch. 41 (vol. 3, pp. 249–251)":
+// H&K's volume and pages, so a quotation can be found in the printed book.
+function schopenhauerLocator(c) {
+  const [vol, key] = String(c.parent).split('|');
+  const v = vol.replace(/^v/, '');
+  const pages = c.printed_pages ? `, ${String(c.printed_pages).includes('–') ? 'pp.' : 'p.'} ${c.printed_pages}` : '';
+  let where;
+  if (/^s\d+$/.test(key)) where = `§ ${key.slice(1)}`;
+  else if (/^ch\d+$/.test(key)) where = `Supplements, ch. ${key.slice(2)}`;
+  else if (key === 'kant') where = 'Criticism of the Kantian Philosophy';
+  else if (key === 'pref1') where = 'Preface to the First Edition';
+  else if (key === 'pref2') where = 'Preface to the Second Edition';
+  else if (key === 'pref3') return `Preface to the Third Edition (printed in vol. 3${pages}, among the corrigenda)`;
+  else where = key;
+  return `${where} (vol. ${v}${pages})`;
+}
+
 
 module.exports = { BATCH, SOURCES, dl6Life };

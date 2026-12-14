@@ -14,6 +14,7 @@ const PARSERS = {
   'summary-md': require('./parsers/summary-md'),
   'facing-ocr': require('./parsers/facing-ocr'),
   'perseus-tei': require('./parsers/perseus-tei'),
+  'pg-tei': require('./parsers/pg-tei'),
 };
 
 function parseFiles(source, files) {

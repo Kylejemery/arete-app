@@ -123,7 +123,7 @@ Only the living authors now require Mode 2 summarization: Chalmers, Strawson, Go
 | Kant, *Critique of Practical Reason* (Abbott) | Q06, Q07 | `.../5683/pg5683.txt` |
 | Kant, *Fundamental Principles* (Abbott) | Q06 | `.../5682/pg5682.txt` |
 | Hume, *Enquiry Concerning the Principles of Morals* | Q06, Q04 | `.../4320/pg4320.txt` |
-| Schopenhauer, *World as Will and Idea* (Haldane & Kemp) | Q05, Q09, Q11 | `.../38427`, `.../40097`, `.../40868` |
+| Schopenhauer, *World as Will and Idea* (Haldane & Kemp) | Q05, Q09, Q11 (registered also on Q01, Q07) | `.../38427`, `.../40097`, `.../40868`; built 2026-12-14, see `docs/corpus/ADMISSIONS_2026-12-14_SCHOPENHAUER_HALDANE_KEMP.md` |
 | Nietzsche, *The Joyful Wisdom* (Common 1910) | Q13, Q14 | `.../52881/pg52881.txt` |
 | Burnet, *Early Greek Philosophy* (1920) | Q01, Q12 | `.../67097/pg67097.txt` |
 | Plotinus, *Complete Works* (Guthrie 1918) | Q02, Q08, Q12 | `.../42930/pg42930.txt` and siblings 42931 to 42933 |
