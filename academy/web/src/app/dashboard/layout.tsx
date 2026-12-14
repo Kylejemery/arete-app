@@ -33,9 +33,15 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
     /^\/dashboard\/courses\/[^/]+$/.test(pathname ?? '') ||
     pathname === '/dashboard/courtyard' ||
     pathname === '/dashboard/composer';
+  // A course page sizes itself to the phone's viewport less the 4.5rem bottom
+  // nav (COURSE_PAGE_HEIGHT), so main pads by exactly the nav and nothing
+  // forces a full screen height. The usual pb-24 left the document 1.5rem
+  // taller than the screen, so a scroll that reached the window slid the
+  // course header up under the app's own header.
+  const fitsViewport = /^\/dashboard\/courses\/[^/]+$/.test(pathname ?? '');
 
   return (
-    <div className="bg-academy-bg text-academy-text min-h-screen">
+    <div className={`bg-academy-bg text-academy-text ${fitsViewport ? '' : 'min-h-screen'}`}>
       <Sidebar navOpen={navOpen} onToggle={() => setNavOpen(x => !x)} />
 
       {/* Floating expand button — only visible on desktop when nav is collapsed */}
@@ -50,7 +56,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
       )}
 
       <main
-        className={`transition-all duration-300 ${navOpen ? 'md:ml-60' : 'md:ml-0'} pb-24 md:pb-0 min-h-screen`}
+        className={`transition-all duration-300 ${navOpen ? 'md:ml-60' : 'md:ml-0'} ${fitsViewport ? 'pb-[4.5rem]' : 'pb-24 min-h-screen'} md:pb-0`}
       >
         {premium ? (
           <PremiumGate feature={premium.feature} description={premium.description}>
