@@ -53,8 +53,7 @@ jobs:
             exit 0
           fi
           n=$(curl -fsS "$SUPABASE_URL/rest/v1/synthesis_drafts?select=id&status=eq.approved" \
-                -H "apikey: $SUPABASE_SERVICE_ROLE_KEY" \
-                -H "Authorization: Bearer $SUPABASE_SERVICE_ROLE_KEY" | jq length)
+                -H "apikey: $SUPABASE_SERVICE_ROLE_KEY" | jq length)
           echo "approved=$n" >> "$GITHUB_OUTPUT"
           echo "$n approved draft(s)"
 

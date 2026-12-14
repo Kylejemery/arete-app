@@ -21,7 +21,7 @@ if (!url || !key) {
 
 const res = await fetch(`${url}/rest/v1/rpc/set_internal_accounts`, {
   method: 'POST',
-  headers: { apikey: key, Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
+  headers: { apikey: key, 'Content-Type': 'application/json' },
   body: JSON.stringify({ p_emails: emails }),
 });
 if (!res.ok) {

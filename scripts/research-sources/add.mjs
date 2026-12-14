@@ -98,7 +98,6 @@ const res = await fetch(`${url}/rest/v1/research_sources?select=id,sha256`, {
   method: 'POST',
   headers: {
     apikey: key,
-    Authorization: `Bearer ${key}`,
     'Content-Type': 'application/json',
     Prefer: 'return=representation',
   },
