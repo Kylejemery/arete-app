@@ -17,6 +17,7 @@ export interface LibraryItem {
   difficulty: 'introductory' | 'intermediate' | 'advanced';
   tags: string[];
   libraryNote?: string;           // alternative access route for library-access items
+  skipSessions?: Record<string, number[]>; // course id -> sessions where a whole-course item is left out
 }
 
 export interface CourseLibrary {
@@ -189,6 +190,38 @@ export const LIBRARY_ITEMS: LibraryItem[] = [
     tags: ['stoicism', 'overview', 'review'],
   },
 
+  // ── PHIL 701 Session 3 — Impressions, assent, and the ruling faculty ──
+  {
+    id: 'nawar-stoic-apprehension-2014',
+    title: 'The Stoic Account of Apprehension',
+    author: 'Nawar, T.',
+    year: 2014,
+    type: 'paper',
+    accessType: 'open-access',
+    url: 'https://philarchive.org/archive/NAWTSA',
+    urlLabel: 'PhilArchive (free PDF)',
+    description: "Philosophers' Imprint 14 (29). What makes an impression one you can safely assent to: the cataleptic impression, and why the Stoics thought apprehension depends on the condition of the mind receiving it, not only on the object.",
+    courses: ['phil-701'],
+    sessions: [3],
+    difficulty: 'advanced',
+    tags: ['impressions', 'assent', 'katalepsis', 'epistemology'],
+  },
+  {
+    id: 'shogry-what-impressions-say-2019',
+    title: 'What Do Our Impressions Say? The Stoic Theory of Perceptual Content and Belief Formation',
+    author: 'Shogry, S.',
+    year: 2019,
+    type: 'paper',
+    accessType: 'open-access',
+    url: 'https://philarchive.org/archive/SHOWDO',
+    urlLabel: 'PhilArchive (free PDF)',
+    description: 'Apeiron 52 (1), 29 to 63. How an impression comes to say something, why its content is shaped by the concepts we already hold, and how that content is what we assent to when we form a belief.',
+    courses: ['phil-701'],
+    sessions: [3],
+    difficulty: 'advanced',
+    tags: ['impressions', 'assent', 'belief', 'concepts', 'hegemonikon'],
+  },
+
   // ── PHIL 701–704 — General Stoicism ─────────────────────────
   {
     id: 'sep-stoicism',
@@ -202,6 +235,7 @@ export const LIBRARY_ITEMS: LibraryItem[] = [
     description: 'Comprehensive overview of Stoic philosophy covering physics, logic, and ethics. Essential orientation reading for the Philosophy track.',
     courses: ['phil-701', 'phil-702', 'phil-703', 'phil-704', 'phil-705'],
     sessions: [],
+    skipSessions: { 'phil-701': [3] },
     difficulty: 'introductory',
     tags: ['stoicism', 'overview', 'ethics', 'logic', 'physics'],
   },
@@ -217,6 +251,7 @@ export const LIBRARY_ITEMS: LibraryItem[] = [
     description: "Overview of Epictetus's life and philosophy including the dichotomy of control, the three disciplines, and the relationship between the Enchiridion and Discourses.",
     courses: ['phil-701', 'phil-703'],
     sessions: [],
+    skipSessions: { 'phil-701': [3] },
     difficulty: 'introductory',
     tags: ['epictetus', 'dichotomy', 'enchiridion', 'discourses'],
   },
@@ -229,7 +264,8 @@ export function getLibraryForCourse(courseId: string): LibraryItem[] {
 export function getLibraryForSession(courseId: string, sessionNumber: number): LibraryItem[] {
   return LIBRARY_ITEMS.filter(item =>
     item.courses.includes(courseId) &&
-    (item.sessions.length === 0 || item.sessions.includes(sessionNumber))
+    (item.sessions.length === 0 || item.sessions.includes(sessionNumber)) &&
+    !(item.skipSessions?.[courseId] ?? []).includes(sessionNumber)
   );
 }
 
