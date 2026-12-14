@@ -15,7 +15,7 @@ import json, os, sys, urllib.request
 import yaml
 
 URL, KEY = os.environ["SUPABASE_URL"], os.environ["SUPABASE_SERVICE_ROLE_KEY"]
-HEAD = {"apikey": KEY, "Authorization": f"Bearer {KEY}", "Content-Type": "application/json"}
+HEAD = {"apikey": KEY, "Content-Type": "application/json"}
 
 path = sys.argv[1] if len(sys.argv) > 1 else "themata/evidence/suite.yaml"
 entries = yaml.safe_load(open(path)) or []
