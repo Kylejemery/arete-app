@@ -82,7 +82,22 @@ export function useDialoguePlaces(courseId: string | undefined) {
         setPlaces(Object.fromEntries(((data as PlaceRow[] | null) ?? []).map(r => [r.unit_number, toPlace(r)])));
     }, [courseId]);
 
-    useEffect(() => { load(); }, [load]);
+    useEffect(() => {
+        let cancelled = false;
+        (async () => {
+            if (!courseId) return;
+            const { data: { user } } = await supabase.auth.getUser();
+            if (!user || cancelled) return;
+            setUserId(user.id);
+            const { data } = await supabase
+                .from('seminar_dialogue_places')
+                .select('unit_number, last_turn, furthest_turn, turn_count, transcript_version')
+                .eq('user_id', user.id)
+                .eq('course_id', courseId);
+            if (!cancelled) setPlaces(Object.fromEntries(((data as PlaceRow[] | null) ?? []).map(r => [r.unit_number, toPlace(r)])));
+        })();
+        return () => { cancelled = true; };
+    }, [courseId]);
 
     const save = useCallback(async (place: DialoguePlace) => {
         setPlaces(prev => ({ ...prev, [place.unitNumber]: place }));
@@ -114,9 +129,10 @@ export function useDialogueReplies(courseId: string | undefined, unit: number) {
 
     useEffect(() => {
         let cancelled = false;
-        setReplies([]);
         if (!courseId || !Number.isInteger(unit)) return;
-        getSeminarReplies(courseId, unit).then(r => { if (!cancelled) setReplies(r); }).catch(() => {});
+        getSeminarReplies(courseId, unit)
+            .then(r => { if (!cancelled) setReplies(r); })
+            .catch(() => { if (!cancelled) setReplies([]); });
         return () => { cancelled = true; };
     }, [courseId, unit]);
 

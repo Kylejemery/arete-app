@@ -71,7 +71,9 @@ export function useDialoguePlaces(courseId: string) {
   return { places, save };
 }
 
-async function repliesFetch(courseId: string, unit: number, init?: { method: 'POST' | 'DELETE'; body?: unknown; query?: string }) {
+type RepliesResult = { ok: boolean; data: { replies?: DialogueReply[]; reply?: DialogueReply; error?: string } };
+
+async function repliesFetch(courseId: string, unit: number, init?: { method: 'POST' | 'DELETE'; body?: unknown; query?: string }): Promise<RepliesResult> {
   const { data: { session } } = await supabase.auth.getSession();
   const res = await fetch(`/api/app/academy/seminars/${encodeURIComponent(courseId)}/units/${unit}/replies${init?.query ?? ''}`, {
     method: init?.method ?? 'GET',
@@ -83,7 +85,7 @@ async function repliesFetch(courseId: string, unit: number, init?: { method: 'PO
     cache: 'no-store',
   });
   const data = await res.json().catch(() => ({}));
-  return { ok: res.ok, data } as { ok: boolean; data: { replies?: DialogueReply[]; reply?: DialogueReply; error?: string } };
+  return { ok: res.ok, data } as RepliesResult;
 }
 
 /**
@@ -102,7 +104,7 @@ export function useDialogueReplies(courseId: string, unit: number) {
     return () => { cancelled = true; };
   }, [courseId, unit]);
 
-  const settle = (key: string, r: Awaited<ReturnType<typeof repliesFetch>>, tempId?: string) => {
+  const settle = (key: string, r: RepliesResult, tempId?: string) => {
     const reply = r.data.reply;
     if (reply) {
       setReplies(prev => {
@@ -128,7 +130,7 @@ export function useDialogueReplies(courseId: string, unit: number) {
     setReplies(prev => [...prev, { id: tempId, afterTurn, body, tutorReply: null, createdAt: new Date().toISOString() }]);
     setWaiting(prev => new Set(prev).add(tempId));
     const r = await repliesFetch(courseId, unit, { method: 'POST', body: { afterTurn, body } })
-      .catch(() => ({ ok: false, data: { error: 'The Academy could not be reached.' } }));
+      .catch((): RepliesResult => ({ ok: false, data: { error: 'The Academy could not be reached.' } }));
     settle(tempId, r, tempId);
     return r.data.reply ? null : (r.data.error ?? 'Your reply could not be sent.');
   }, [courseId, unit]);
@@ -136,7 +138,7 @@ export function useDialogueReplies(courseId: string, unit: number) {
   const retry = useCallback(async (id: string) => {
     setWaiting(prev => new Set(prev).add(id));
     const r = await repliesFetch(courseId, unit, { method: 'POST', body: { retryId: id } })
-      .catch(() => ({ ok: false, data: { error: 'The Academy could not be reached.' } }));
+      .catch((): RepliesResult => ({ ok: false, data: { error: 'The Academy could not be reached.' } }));
     settle(id, r);
   }, [courseId, unit]);
 

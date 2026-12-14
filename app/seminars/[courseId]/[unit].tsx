@@ -95,7 +95,7 @@ export default function SeminarUnitScreen() {
     const turnNumbers = useMemo(() => (data?.transcript?.turns ?? []).map(t => t.n), [data]);
     const version = data?.transcript?.version ?? null;
     const placeRef = useRef(place);
-    placeRef.current = place;
+    useEffect(() => { placeRef.current = place; }, [place]);
     const resumable = !!place && placePercent(place) < 100 && turnNumbers.indexOf(place.lastTurn) > 0;
 
     const flushPlace = useCallback(() => {
