@@ -402,14 +402,38 @@
   transition: all 0.15s;
 }
 
-/* Narrow: the label column can't hold, so each label stacks above its own
-   chips and the padding does the work of separating one group from the next. */
+/* Phone picker: one native select in place of the chips. Hidden on wider
+   screens; at 640px and below the chips hide and this shows instead (a stack
+   of forty chips pushed every page below the first screen on a phone). */
+.fleetPicker {
+  display: none;
+  align-items: center;
+  gap: 10px;
+}
+
+.fleetPickerLabel {
+  font-size: 12px;
+  color: #9aa7b8;
+  white-space: nowrap;
+}
+
+.fleetSelect {
+  flex: 1;
+  min-width: 0;
+  /* 16px keeps iOS from zooming the page when the picker is tapped. */
+  font-size: 16px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 0.5px solid #AFA9EC;
+  background: #EEEDFE;
+  color: #3C3489;
+  font-family: inherit;
+}
+
 @media (max-width: 640px) {
-  .fleetGroups {
-    grid-template-columns: minmax(0, 1fr);
-    row-gap: 2px;
-  }
-  .fleetGroupLabel { padding-top: 12px; }
+  .fleetBar { padding: 1rem 1rem 0; gap: 8px; }
+  .fleetGroups { display: none; }
+  .fleetPicker { display: flex; }
 }
 
 .fleetTab:hover { background: #f8f8f8; }
@@ -1153,3 +1177,58 @@
 .prose blockquote p:last-child { margin-bottom: 0; }
 .prose ul { margin: 0 0 14px 20px; padding: 0; }
 .prose li { margin-bottom: 4px; }
+
+/* ─── Phone widths, every console page ──────────────────────────────
+   The layout wraps every /admin page in .consoleBody, so these reach pages
+   that style themselves inline as well as the ones on this module. Desktop is
+   untouched: everything here sits behind the 640px query. */
+@media (max-width: 640px) {
+  .consoleBody { overflow-x: hidden; }
+
+  .page { padding: 1rem 0.85rem 3rem; }
+  .header { margin-bottom: 1.1rem; }
+  .header h1 { font-size: 20px; }
+  .card { padding: 1rem; border-radius: 10px; }
+  .grid { grid-template-columns: minmax(0, 1fr); }
+
+  /* Wide tables scroll sideways inside their card instead of stretching the
+     page; the first column stays readable rather than squeezed. */
+  .consoleBody :global(table) {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .consoleBody :global(th),
+  .consoleBody :global(td) { white-space: nowrap; }
+  .consoleBody :global(td) :global(p),
+  .consoleBody :global(td) :global(div) { white-space: normal; }
+
+  .consoleBody :global(pre) { max-width: 100%; overflow-x: auto; }
+  .consoleBody :global(img),
+  .consoleBody :global(video),
+  .consoleBody :global(iframe) { max-width: 100%; height: auto; }
+
+  /* Inline two- and four-column grids (Quality, Reflection, Papers,
+     Longitudinal) become one column; auto-fit grids already wrap. */
+  .consoleBody [style*="grid-template-columns: 1fr 1fr"],
+  .consoleBody [style*="grid-template-columns:1fr 1fr"],
+  .consoleBody [style*="grid-template-columns: repeat(4"],
+  .consoleBody [style*="grid-template-columns:repeat(4"],
+  .consoleBody [style*="grid-template-columns: minmax(180px"],
+  .consoleBody [style*="grid-template-columns:minmax(180px"] {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  /* Fixed minimum widths on inline flex children stop shrinking a row. */
+  .consoleBody [style*="min-width: 2"],
+  .consoleBody [style*="min-width:2"] { min-width: 0 !important; }
+
+  /* 16px form text keeps iOS from zooming in on every tap into a field. */
+  .consoleBody :global(input),
+  .consoleBody :global(select),
+  .consoleBody :global(textarea) { font-size: 16px; max-width: 100%; }
+
+  /* Long words, ids and URLs wrap instead of pushing the card wider. */
+  .consoleBody { overflow-wrap: break-word; }
+}
