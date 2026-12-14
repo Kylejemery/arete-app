@@ -26,6 +26,7 @@
 const { extractJson } = require('../synthesis/shared');
 const { callClaudeStream, readReply, glimpse } = require('./claude');
 const { findDashes } = require('./verify');
+const { boundsForSegments, labelParts } = require('./reading-bounds');
 
 const SYLLABUS_MODEL = 'claude-opus-5-5';
 // Above this many characters of source text the agent gets each section's
@@ -197,6 +198,39 @@ function summaryCoversLaw(sectionLabel, law) {
   return !!one && +one[1] === law;
 }
 
+// A reading whose first or last chunk is labelled with a range starts or
+// ends inside a window that also holds the section beside it.
+function straddles(chunks) {
+  const labels = [chunks[0]?.section_label, chunks[chunks.length - 1]?.section_label];
+  return labels.some(l => labelParts(l).length === 2);
+}
+
+/**
+ * Where a full text reading opens and closes (server/seminar/reading-bounds.js):
+ * the windows on either side are fetched so the reading can start at its
+ * section heading and stop before the next one. Null when the work's
+ * headings are not known or cannot be found.
+ */
+async function readingBounds(supabase, author, work, chunks, reach = 3) {
+  const lo = chunks[0].chunk_index - 1 - reach;
+  const hi = chunks[chunks.length - 1].chunk_index + 1 + reach;
+  const rows = await must(
+    supabase.from('rag_corpus').select('id, section_label, chunk_index, chunk_text').eq('author', author).eq('work', work).eq('deprecated', false)
+      .gte('chunk_index', lo).lte('chunk_index', hi),
+    `text of ${work}`
+  );
+  const at = new Map(rows.map(c => [c.chunk_index, c]));
+  const segments = [];
+  for (const c of chunks) {
+    const row = at.get(c.chunk_index);
+    if (!row) return null;
+    const seg = segments[segments.length - 1];
+    if (seg && row.chunk_index === seg[seg.length - 1].chunk_index + 1) seg.push(row);
+    else segments.push([row]);
+  }
+  return boundsForSegments(author, work, segments, i => at.get(i) || null, reach);
+}
+
 /**
  * Resolves every reading of an approved draft to a seminar_readings row.
  * @param {function} search  (author, work, phrase) -> chunk rows, for
@@ -260,7 +294,15 @@ async function resolveReadings(supabase, course, draft, search) {
       const locator = (r.chunk_ranges?.length ? r.locator : r.section_labels?.length
         ? (r.section_labels.length === 1 ? r.section_labels[0] : `${r.section_labels[0]} to ${r.section_labels[r.section_labels.length - 1]}`)
         : (r.locator || r.search)).replace(/[\u2013\u2014]/g, '-');
-      unitRows.push({ ...base, locator, access: FULL_TEXT_TYPES.has(layer) ? 'full_text_corpus' : 'own_copy', rag_chunk_ids: chunks.map(c => c.id) });
+      const access = FULL_TEXT_TYPES.has(layer) ? 'full_text_corpus' : 'own_copy';
+      let ids = chunks.map(c => c.id);
+      let textSpans = null;
+      if (access === 'full_text_corpus') {
+        const b = await readingBounds(supabase, r.author, r.work, chunks);
+        if (b) { ids = b.chunks.map(c => c.id); textSpans = b.spans; }
+        else if (straddles(chunks)) searched.push(`${at}: could not find the heading it opens or closes at; check its first and last lines`);
+      }
+      unitRows.push({ ...base, locator, access, rag_chunk_ids: ids, text_spans: textSpans });
     }
     rows.push(unitRows);
   }
@@ -326,6 +368,7 @@ async function publishCourse(supabase, courseId) {
 }
 
 module.exports = {
+  readingBounds,
   SYLLABUS_MODEL, UNITS, SEARCH_CHUNKS, MAX_PINNED_CHUNKS,
   loadIndexedSources, chunkIndexes, proposeSyllabus, validateSyllabus, dashCheckView, summaryCoversLaw, resolveReadings,
   approveSyllabus, publishUnit, publishCourse,
