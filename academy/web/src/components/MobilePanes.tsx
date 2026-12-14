@@ -34,6 +34,12 @@ export const COURSE_PAGE_HEIGHT = 'h-[calc(100dvh-4.5rem)] md:h-screen';
 // label far down a long lesson made the window scrollable, and a scroll that
 // reached the window slid the whole page up over an empty navy screen.
 // `overflow-hidden` is the fallback where `clip` is unsupported.
+//
+// A flex child of the frame that is `overflow-clip` must also carry
+// `min-h-0`. `clip` does not make a scroll container, so the child's
+// automatic minimum height stays its full content height: the three-column
+// row grew to the length of the whole lesson, the frame cut it off, and the
+// lesson column was left with nothing to scroll.
 export const COURSE_PAGE_FRAME = 'relative overflow-hidden overflow-clip';
 
 export function MobilePaneTabs({

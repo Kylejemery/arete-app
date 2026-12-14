@@ -1153,7 +1153,7 @@ function LanguageCoursePage({ courseId }: { courseId: string }) {
       </header>
       {!view.fullPage && <MobilePaneTabs active={pane} onChange={setMobilePane} agentLabel="Drill" />}
 
-      <div className="flex-1 flex flex-col lg:flex-row overflow-hidden overflow-clip">
+      <div className="flex-1 min-h-0 flex flex-col lg:flex-row overflow-hidden overflow-clip">
         <div className={view.fullPage ? 'hidden' : 'contents'}>
         {/* LEFT: Session list */}
         <aside
@@ -1751,7 +1751,7 @@ function SeminarPage() {
       {!view.fullPage && <MobilePaneTabs active={pane} onChange={setMobilePane} agentLabel="Dialogue" />}
 
       {/* ── THREE COLUMNS ── */}
-      <div className="flex-1 flex flex-col lg:flex-row overflow-hidden overflow-clip">
+      <div className="flex-1 min-h-0 flex flex-col lg:flex-row overflow-hidden overflow-clip">
 
         <div className={view.fullPage ? 'hidden' : 'contents'}>
         {/* LEFT: Course Navigation */}
@@ -2466,7 +2466,7 @@ function Phil705CoursePage() {
       </header>
       {!view.fullPage && <MobilePaneTabs active={pane} onChange={setMobilePane} agentLabel="Proctor" />}
 
-      <div className="flex-1 flex flex-col lg:flex-row overflow-hidden overflow-clip">
+      <div className="flex-1 min-h-0 flex flex-col lg:flex-row overflow-hidden overflow-clip">
         <div className={view.fullPage ? 'hidden' : 'contents'}>
         {/* LEFT: Block-grouped session list */}
         <aside
