@@ -15,6 +15,7 @@ const COURSE_TITLES: Record<string, string> = {
   'phil-702': 'PHIL 702 — Living the Practice — Marcus Aurelius',
   'phil-703': 'PHIL 703 — The School of Epictetus',
   'phil-704': 'PHIL 704 — The Examined Correspondence — Seneca',
+  'phil-705': 'PHIL 705 — The Logic of Clear Seeing',
   'phil-706': 'PHIL 706 — The Impossibility of Willing Evil',
   'phil-707': 'PHIL 707 — The Prokopton in the Digital Age',
   'phil-801': "PHIL 801 — Chrysippus' Syllogistic: Reconstruction, Evidence, Proof",
@@ -31,6 +32,8 @@ export default function DashboardPage() {
   const router = useRouter();
   const [enrollment, setEnrollment] = useState<Enrollment | null>(null);
   const [sessions, setSessions] = useState<SeminarSession[]>([]);
+  const [recentSeminars, setRecentSeminars] = useState<SeminarSession[]>([]);
+  const [seminarTitles, setSeminarTitles] = useState<Record<string, string>>({});
   const [papers, setPapers] = useState<Paper[]>([]);
   const [userName, setUserName] = useState('');
   const [streak, setStreak] = useState(0);
@@ -48,7 +51,7 @@ export default function DashboardPage() {
       const todayStr = localToday();
       const [enroll, recentSessions, recentPapers, profile, passedRes, examRes] = await Promise.all([
         getEnrollment(),
-        getRecentSessions(3),
+        getRecentSessions(10),
         getPapers(),
         getProfile(),
         supabase
@@ -98,11 +101,25 @@ export default function DashboardPage() {
         setEnrollment(enroll);
       }
 
-      setSessions(recentSessions);
+      // The two counts above read the three most recent rooms, as before.
+      const statSessions = recentSessions.slice(0, 3);
+      setSessions(statSessions);
+      // The list leaves out rooms that were opened but never spoken in.
+      const spoken = recentSessions.filter(s => (s.messages?.length ?? 0) > 0).slice(0, 3);
+      setRecentSeminars(spoken);
       setPapers(recentPapers.slice(0, 3));
 
+      // Book seminars (sem-NNN) take their names from seminar_courses.
+      const semIds = Array.from(new Set(spoken.map(s => s.course_id).filter(id => id.startsWith('sem-'))));
+      if (semIds.length > 0) {
+        const { data: semRows } = await supabase.from('seminar_courses').select('id, title').in('id', semIds);
+        setSeminarTitles(Object.fromEntries(
+          ((semRows ?? []) as { id: string; title: string }[]).map(r => [r.id, `${r.id.toUpperCase().replace('-', ' ')} — ${r.title}`]),
+        ));
+      }
+
       // Compute streak from sessions
-      const sessionDays = new Set(recentSessions.map(s => s.created_at.split('T')[0]));
+      const sessionDays = new Set(statSessions.map(s => s.created_at.split('T')[0]));
       setStreak(sessionDays.size);
 
       setLoaded(true);
@@ -509,17 +526,17 @@ export default function DashboardPage() {
         {/* Recent Sessions */}
         <div>
           <CardLabel>Recent Seminars</CardLabel>
-          {sessions.length === 0 ? (
+          {recentSeminars.length === 0 ? (
             <Card>
               <p className="text-academy-muted text-sm italic">No seminars yet. Begin with PHIL 701.</p>
             </Card>
           ) : (
             <div className="space-y-3">
-              {sessions.map(s => (
-                <Link key={s.id} href={`/dashboard/courses/${s.course_id}`}>
+              {recentSeminars.map(s => (
+                <Link key={s.id} href={`/dashboard/courses/${s.course_id}`} className="block">
                   <Card className="hover:border-academy-gold transition-colors cursor-pointer">
                     <p className="text-academy-text text-sm font-medium">
-                      {COURSE_TITLES[s.course_id] ?? s.course_id}
+                      {COURSE_TITLES[s.course_id] ?? seminarTitles[s.course_id] ?? s.course_id.toUpperCase().replace('-', ' ')}
                     </p>
                     <p className="text-academy-muted text-xs mt-1">
                       {s.messages.length} exchanges · {new Date(s.updated_at).toLocaleDateString()}
@@ -541,7 +558,7 @@ export default function DashboardPage() {
           ) : (
             <div className="space-y-3">
               {papers.map(p => (
-                <Link key={p.id} href="/dashboard/papers">
+                <Link key={p.id} href="/dashboard/papers" className="block">
                   <Card className="hover:border-academy-gold transition-colors cursor-pointer">
                     <p className="text-academy-text text-sm font-medium">{p.title ?? 'Untitled Draft'}</p>
                     <div className="flex items-center gap-3 mt-1">
