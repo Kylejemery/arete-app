@@ -130,6 +130,25 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
     <div>
       <div className={styles.fleetBar}>
         <span className={styles.fleetTitle}>Arete Agents</span>
+        {/* Phones get one picker in place of forty chips (CSS swaps them at
+            640px), so the page itself starts on the first screen. */}
+        <label className={styles.fleetPicker}>
+          <span className={styles.fleetPickerLabel}>Go to</span>
+          <select
+            className={styles.fleetSelect}
+            value={activeHref ?? ''}
+            onChange={e => { if (e.target.value) router.push(e.target.value) }}
+          >
+            {!activeHref && <option value="">Choose a page</option>}
+            {TAB_GROUPS.map(g => (
+              <optgroup key={g.label} label={g.label}>
+                {g.tabs.map(t => (
+                  <option key={t.href} value={t.href}>{t.label}</option>
+                ))}
+              </optgroup>
+            ))}
+          </select>
+        </label>
         <div className={styles.fleetGroups}>
           {TAB_GROUPS.map(g => {
             const groupActive = g.tabs.some(t => isActive(t.href))
@@ -156,7 +175,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
           })}
         </div>
       </div>
-      {children}
+      <div className={styles.consoleBody}>{children}</div>
     </div>
   )
 }

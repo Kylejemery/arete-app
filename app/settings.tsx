@@ -69,6 +69,7 @@ import { paywallRoute } from '@/lib/paywall';
 import { ensureRemindersScheduled, scheduleReminders } from '@/lib/reminders';
 import { logEvent } from '@/lib/events';
 import { goBack } from '@/lib/navigation';
+import { hasConsoleAccess } from '@/lib/adminConsole';
 
 // Native FamilyActivityPicker sheet — only in builds with the module.
 let AttendSelectionSheet: any = null;
@@ -116,6 +117,13 @@ export default function SettingsScreen() {
       setDeletingAccount(false);
     }
   };
+
+  // The academy admin console, for the one account it belongs to. The
+  // academy decides (lib/adminConsole); everyone else never sees the row.
+  const [consoleAccess, setConsoleAccess] = useState(false);
+  useEffect(() => {
+    hasConsoleAccess().then(setConsoleAccess).catch(() => {});
+  }, []);
 
   // A dot on the Know Thyself entry while the Cabinet has learned something
   // not yet looked at (activation plan, Part 3f). No push for this.
@@ -868,6 +876,17 @@ export default function SettingsScreen() {
           {tier === 'free' ? 'Upgrade to Premium' : 'Manage Subscription'}
         </Text>
       </TouchableOpacity>
+      )}
+
+      {consoleAccess && (
+        <TouchableOpacity
+          onPress={() => router.push('/console' as any)}
+          accessibilityRole="button"
+          accessibilityLabel="Open the admin console"
+          style={styles.privacyRow}
+        >
+          <Text style={styles.privacyText}>Admin Console</Text>
+        </TouchableOpacity>
       )}
 
       {/* Privacy Policy */}
