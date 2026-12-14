@@ -409,7 +409,7 @@ function SaveNote({ state, onRetry }: { state: SaveState; onRetry: () => void })
   const text: Record<SaveState, string> = {
     loading: 'Opening your circles...',
     anonymous: 'Sign in to keep your circles. Until then they stay on this page.',
-    saved: 'Kept in your account. Only you can see them.',
+    saved: 'Kept in your account. Only you and your Cabinet can see them.',
     saving: 'Keeping...',
     failed: 'Your circles could not be kept just now. They are still here.',
     unreadable: 'Your saved circles could not be opened, so nothing here will be kept. Come back to them later.',

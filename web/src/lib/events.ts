@@ -49,7 +49,12 @@ export type ProductEvent =
   | 'checkout_cancelled'
   | 'trial_started'
   | 'subscription_activated'
-  | 'subscription_cancelled';
+  | 'subscription_cancelled'
+  // A Garden exhibit screen opened (props: { slug }). The Cabinet reads these
+  // for the member it is talking to (server/lib/member-app-context.js).
+  | 'exhibit_opened'
+  // The Garden link under a Cabinet reply tapped (props: { slug }).
+  | 'cabinet_exhibit_opened';
 
 export type EventProps = Record<string, string | number | boolean | null | undefined>;
 

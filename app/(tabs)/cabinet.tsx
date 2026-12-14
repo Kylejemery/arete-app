@@ -22,12 +22,13 @@ import {
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useSwipeNavigation } from '../../hooks/useSwipeNavigation';
 import ShareQuoteModal from '../../components/ShareQuoteModal';
-import { sendMessageToCabinet, CabinetReply, MessageLimitError, DailyLimitError, CabinetUnavailableError, API_BASE_URL, takeCabinetOffer, takeCabinetProposal, takeSupportFlag, setNextStarterId, type CabinetOffer } from '../../services/claudeService';
+import { sendMessageToCabinet, CabinetReply, MessageLimitError, DailyLimitError, CabinetUnavailableError, API_BASE_URL, takeCabinetOffer, takeCabinetProposal, takeCabinetExhibit, takeSupportFlag, setNextStarterId, type CabinetOffer, type CabinetExhibit } from '../../services/claudeService';
 import { ImmediateSupportCard } from '../../components/SupportCard';
 import { pickStarters, type Starter } from '@/lib/starters';
 import { logEvent } from '@/lib/events';
 import OfferCard from '../../components/OfferCard';
 import ProposalCard from '../../components/ProposalCard';
+import ExhibitSuggestion from '../../components/ExhibitSuggestion';
 import { fetchPendingProposals, type CabinetProposal } from '@/lib/practices';
 import { saveLimitDraft, takeLimitDraft } from '@/lib/limitDraft';
 import { getUserSettings, getUserCabinet, saveCabinetSelection, getOrCreateCabinetConversationId, getTodayCheckin } from '@/lib/db';
@@ -133,6 +134,7 @@ export default function CabinetScreen() {
   const [pendingOffer, setPendingOffer] = useState<CabinetOffer | null>(null);
   // Run C: a practice the closing voice proposed, or one waiting from before.
   const [pendingProposal, setPendingProposal] = useState<CabinetProposal | null>(null);
+  const [pendingExhibit, setPendingExhibit] = useState<CabinetExhibit | null>(null);
   // Run B, Part B5: support card shown at once for a teen in distress.
   const [showSupport, setShowSupport] = useState(false);
   const [initialLoading, setInitialLoading] = useState(true);
@@ -600,6 +602,7 @@ export default function CabinetScreen() {
     setIsLoading(true);
     setPendingOffer(null);
     setPendingProposal(null);
+    setPendingExhibit(null);
 
     setTimeout(() => scrollViewRef.current?.scrollToEnd({ animated: true }), 100);
 
@@ -620,6 +623,7 @@ export default function CabinetScreen() {
       setMessages(finalMessages);
       setPendingOffer(takeCabinetOffer());
       setPendingProposal(takeCabinetProposal());
+      setPendingExhibit(takeCabinetExhibit());
       if (takeSupportFlag()) setShowSupport(true);
       const newCount = count + 1;
       await AsyncStorage.setItem(dateKey, String(newCount));
@@ -1084,6 +1088,10 @@ export default function CabinetScreen() {
 
             {pendingProposal && !pendingOffer && !isLoading && (
               <ProposalCard key={pendingProposal.id} proposal={pendingProposal} onClose={() => setPendingProposal(null)} />
+            )}
+
+            {pendingExhibit && !isLoading && (
+              <ExhibitSuggestion exhibit={pendingExhibit} onClose={() => setPendingExhibit(null)} />
             )}
 
             {/* R13: the reply as it is written; "convening" only until the first words arrive. */}

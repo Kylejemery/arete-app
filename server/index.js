@@ -38,6 +38,11 @@ const libraryHelpers = require('./library');
 // voice. Descriptive, not live; see server/lib/self-knowledge.js.
 const { SELF_KNOWLEDGE } = require('./lib/self-knowledge');
 
+// What the Cabinet sees of a member across the whole app (Academy, reading,
+// goals, the Garden), and the Garden exhibits it may recommend. Read only for
+// a JWT-verified member; see server/lib/member-app-context.js.
+const { createMemberAppContext, parseExhibitMarker } = require('./lib/member-app-context');
+
 // Sourcing rules and the citation tag each Cabinet passage carries, so every
 // factual claim about an ancient figure points at a passage or says it can't.
 const { SOURCING_DISCIPLINE } = require('./lib/sourcing-discipline');
@@ -465,6 +470,9 @@ const supabase = createClient(
 // Product event log (retention plan R0): product_events writes, and the
 // hourly last_active_at stamp. Nothing in it can throw into a request.
 const eventLog = createEventLog(supabase);
+
+// Member context across the app and the Garden exhibit guide (cached).
+const memberAppContext = createMemberAppContext({ supabase });
 
 // One gate_hit row per request the server refuses for tier or quota reasons,
 // on every platform, so gate reach can be measured without trusting clients.
@@ -1943,7 +1951,8 @@ async function handleCabinetChat(req, res) {
   const sse = req.body?.stream === true ? createSseReply(res) : null;
   const stripOfferMarkers = (t) => {
     if (typeof t !== 'string') return t;
-    const g = cabinetOffers.parseGoalMarker(t);
+    // The exhibit marker first: the goal marker must end the text.
+    const g = cabinetOffers.parseGoalMarker(parseExhibitMarker(t).text);
     const k = cabinetOffers.parseTaskMarker(g.text);
     const a = proposalRules.parseAdjustMarker(k.text);
     return featureRequests.parseRequestMarker(a.text).text;
@@ -2043,6 +2052,21 @@ async function handleCabinetChat(req, res) {
   // --- Longitudinal memory (Layer 5) ---
   // One cached lookup per user per session — injected into every counselor's
   // system prompt below so they know this person over time. Empty for new users.
+  // --- The member across the app (Academy, reading, goals, the Garden) ---
+  // Started here and awaited below so it runs beside the other lookups. Never
+  // in a shared session: the partner reads every reply.
+  const authHeader = String(req.headers['authorization'] || '');
+  const memberAppBlockPromise = privateUserId && sessionType !== 'shared'
+    ? memberAppContext.memberBlock(privateUserId, { bearer: authHeader.startsWith('Bearer ') ? authHeader.slice(7) : null })
+    : Promise.resolve('');
+  // The Garden exhibits a counselor may recommend. A client that can show the
+  // exhibit card (clientCards 'exhibit') gets the [[EXHIBIT|slug]] marker;
+  // any other client gets the exhibit named in words.
+  const clientShowsExhibit = Array.isArray(req.body?.clientCards) && req.body.clientCards.includes('exhibit');
+  const exhibitGuidePromise = sessionType !== 'shared'
+    ? memberAppContext.exhibitGuide({ withMarker: clientShowsExhibit })
+    : Promise.resolve({ block: '', exhibits: [] });
+
   const longitudinalContext = privateUserId ? await getLongitudinalContext(privateUserId) : '';
 
   // --- Know Thyself (retention plan R6) ---
@@ -2134,6 +2158,18 @@ async function handleCabinetChat(req, res) {
       }
     }
   }
+
+  const memberAppBlock = await memberAppBlockPromise;
+  const exhibitGuide = await exhibitGuidePromise;
+  // An exhibit suggestion is never part of the first reply, which must end on
+  // one question about the person's own situation.
+  const exhibitGuideBlock = isFirstTurn ? '' : exhibitGuide.block;
+  // Strips every exhibit marker from a reply; the first known slug becomes
+  // the exhibit card (only for a client that can show it).
+  const takeExhibit = (text) => {
+    const parsed = parseExhibitMarker(text, exhibitGuide.exhibits);
+    return { text: parsed.text, exhibit: clientShowsExhibit ? parsed.exhibit : null };
+  };
 
   // --- Parallel Cabinet branch ---
   const { mode, counselors: parallelCounselors } = await selectCounselors(activeCounselorId, userId, effectiveCabinetMembers);
@@ -2253,11 +2289,12 @@ async function handleCabinetChat(req, res) {
       };
     }
 
-    const results = await fireParallelCounselors(question, respondingCounselors, history, contextChunks, checkInContext, priorResponses, safeCounselorModels, cabinetProfileBlock + sharedContext + longitudinalContext + clientAppContext, req.areteTier || 'free', voiceMaxTokens, {
+    const results = await fireParallelCounselors(question, respondingCounselors, history, contextChunks, checkInContext, priorResponses, safeCounselorModels, cabinetProfileBlock + sharedContext + longitudinalContext + clientAppContext + memberAppBlock, req.areteTier || 'free', voiceMaxTokens, {
       allVoices: firstReplyBlock,
       // No Know Thyself ask on the first reply: it must end on the one
-      // question about the person's own situation.
-      lastVoice: isFirstTurn ? '' : personal.askBlock + closingActionsBlock,
+      // question about the person's own situation. The exhibit guide goes to
+      // the closing voice only, so a turn suggests at most one exhibit.
+      lastVoice: isFirstTurn ? '' : exhibitGuideBlock + personal.askBlock + closingActionsBlock,
       ...streamCallbacks,
     });
 
@@ -2270,9 +2307,12 @@ async function handleCabinetChat(req, res) {
     let adjustCounselorId = null;
     let offeredRequest = null;
     let requestCounselorId = null;
+    let offeredExhibit = null;
     for (const r of results) {
       if (!r || typeof r.response !== 'string') continue;
-      const parsed = cabinetOffers.parseGoalMarker(r.response);
+      const parsedExhibit = takeExhibit(r.response);
+      if (parsedExhibit.exhibit && !offeredExhibit) offeredExhibit = { ...parsedExhibit.exhibit, counselorId: r.counselorId || null };
+      const parsed = cabinetOffers.parseGoalMarker(parsedExhibit.text);
       const parsedTask = cabinetOffers.parseTaskMarker(parsed.text);
       const parsedAdjust = proposalRules.parseAdjustMarker(parsedTask.text);
       const parsedRequest = featureRequests.parseRequestMarker(parsedAdjust.text);
@@ -2353,6 +2393,7 @@ async function handleCabinetChat(req, res) {
       request_id: requestId,
       ...(offer ? { offer } : {}),
       ...(proposal ? { proposal } : {}),
+      ...(offeredExhibit ? { exhibit: offeredExhibit } : {}),
       ...(personal.teenSupport ? { support: true } : {}),
     };
     if (sse) return sse.done(parallelPayload);
@@ -2374,7 +2415,7 @@ async function handleCabinetChat(req, res) {
   // The client's single-mode prompt carries the Known profile already; add
   // what only the server knows: tentative facts and off-limits topics.
   profileBlock += personal.tentativeBlock;
-  const singleTurnBlock = isFirstTurn ? firstReplyBlock : personal.askBlock + closingActionsBlock;
+  const singleTurnBlock = isFirstTurn ? firstReplyBlock : exhibitGuideBlock + personal.askBlock + closingActionsBlock;
   const singleCounselorId = THREAD_ID_ALIASES[activeCounselorId || counselorSlug] || activeCounselorId || counselorSlug || null;
 
   // RAG: retrieve relevant source text chunks (silent on failure)
@@ -2444,10 +2485,10 @@ async function handleCabinetChat(req, res) {
   // half (persona, profile, catalog, self-knowledge) is byte-stable across a
   // conversation's turns; RAG retrievals, session context, and the pulse vary
   // per message and must stay after the cache breakpoint.
-  const enrichedSystem = system + dateTimeBlock + profileBlock + sharedContext + longitudinalContext + ragContext + libraryContext + catalogBlock + resourceInstruction + SELF_KNOWLEDGE + SOURCING_DISCIPLINE + pulseBlock + singleTurnBlock;
+  const enrichedSystem = system + dateTimeBlock + profileBlock + sharedContext + longitudinalContext + memberAppBlock + ragContext + libraryContext + catalogBlock + resourceInstruction + SELF_KNOWLEDGE + SOURCING_DISCIPLINE + pulseBlock + singleTurnBlock;
   const counselorSystemBlocks = buildSystemBlocks(
     system + profileBlock + catalogBlock + resourceInstruction + SELF_KNOWLEDGE + SOURCING_DISCIPLINE,
-    dateTimeBlock + sharedContext + longitudinalContext + ragContext + libraryContext + pulseBlock + singleTurnBlock
+    dateTimeBlock + sharedContext + longitudinalContext + memberAppBlock + ragContext + libraryContext + pulseBlock + singleTurnBlock
   );
 
   // Shared session: mirror this single-counselor turn into session_messages so
@@ -2504,7 +2545,8 @@ async function handleCabinetChat(req, res) {
           messages,
           maxTokens: serverMaxTokens,
         });
-        const parsedReply = cabinetOffers.parseGoalMarker(finishTruncatedReply(rawText, stopReason, `counselor/${compatModel}`));
+        const compatExhibit = takeExhibit(finishTruncatedReply(rawText, stopReason, `counselor/${compatModel}`));
+        const parsedReply = cabinetOffers.parseGoalMarker(compatExhibit.text);
         const parsedTask = cabinetOffers.parseTaskMarker(parsedReply.text);
         const parsedAdjust = proposalRules.parseAdjustMarker(parsedTask.text);
         const parsedRequest = featureRequests.parseRequestMarker(parsedAdjust.text);
@@ -2534,7 +2576,7 @@ async function handleCabinetChat(req, res) {
           request: parsedRequest.request,
           counselorId: singleCounselorId,
         }));
-        const compatPayload = { content: [{ type: 'text', text }], request_id: requestId, ...(offer ? { offer } : {}), ...(proposal ? { proposal } : {}), ...(personal.teenSupport ? { support: true } : {}) };
+        const compatPayload = { content: [{ type: 'text', text }], request_id: requestId, ...(offer ? { offer } : {}), ...(proposal ? { proposal } : {}), ...(compatExhibit.exhibit ? { exhibit: { ...compatExhibit.exhibit, counselorId: singleCounselorId } } : {}), ...(personal.teenSupport ? { support: true } : {}) };
         // Other providers are not streamed; a streaming client gets the whole
         // reply as its one voice, then done.
         if (sse) {
@@ -2610,9 +2652,12 @@ async function handleCabinetChat(req, res) {
     let singleTask = null;
     let singleAdjust = null;
     let singleRequest = null;
+    let singleExhibit = null;
     for (const b of (data.content || [])) {
       if (b.type !== 'text' || typeof b.text !== 'string') continue;
-      const parsed = cabinetOffers.parseGoalMarker(b.text);
+      const parsedExhibit = takeExhibit(b.text);
+      if (parsedExhibit.exhibit && !singleExhibit) singleExhibit = { ...parsedExhibit.exhibit, counselorId: singleCounselorId };
+      const parsed = cabinetOffers.parseGoalMarker(parsedExhibit.text);
       const parsedTask = cabinetOffers.parseTaskMarker(parsed.text);
       const parsedAdjust = proposalRules.parseAdjustMarker(parsedTask.text);
       const parsedRequest = featureRequests.parseRequestMarker(parsedAdjust.text);
@@ -2647,6 +2692,7 @@ async function handleCabinetChat(req, res) {
       counselorId: singleCounselorId,
     }));
     if (singleProposal) data.proposal = singleProposal;
+    if (singleExhibit) data.exhibit = singleExhibit;
     if (personal.teenSupport) data.support = true;
     if (assistantText && loggedChunks.length > 0) {
       attributeUsage({ requestId, chunks: loggedChunks, responseText: assistantText });

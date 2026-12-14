@@ -437,7 +437,7 @@ test('only a client that can show the card is offered one', () => {
   const server = fs.readFileSync(path.join(ROOT, 'server/index.js'), 'utf8');
   assert.match(server, /const cabinetThread = clientShowsCards && sessionType !== 'shared'/);
   for (const rel of ['services/claudeService.ts', 'web/src/lib/claudeService.ts']) {
-    assert.match(fs.readFileSync(path.join(ROOT, rel), 'utf8'), /clientCards: \['proposal'\]/, rel);
+    assert.match(fs.readFileSync(path.join(ROOT, rel), 'utf8'), /clientCards: \['proposal'(, '[a-z]+')*\]/, rel);
   }
 });
 

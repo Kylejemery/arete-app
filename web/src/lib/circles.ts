@@ -8,8 +8,11 @@
 // lives in its own table, concern_circles, one row per visitor, readable and
 // writable only by its owner under row-level security (see
 // supabase/migrations/20261210204500_concern_circles.sql). It never travels on
-// the exhibit row, never reaches another visitor, and is never sent to a
-// model. A visitor who is not signed in can still fill the circles; they stay
+// the exhibit row and never reaches another visitor. The one reader besides
+// its owner is that owner's own Cabinet: in a private conversation, the
+// server reads the signed-in member's row (and only theirs) so their
+// counselors know who is in their circles (server/lib/member-app-context.js).
+// It never goes into a shared session. A visitor who is not signed in can still fill the circles; they stay
 // on the screen and are gone when it closes.
 //
 // The text. Hierocles' circles survive in one passage that Stobaeus kept.
