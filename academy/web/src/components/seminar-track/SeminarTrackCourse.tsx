@@ -41,6 +41,8 @@ import { ownCopyBookUrl } from '@/data/reading-links';
 import { ReadCheck } from '@/components/PreSeminarBriefing';
 import { trackedWork } from '@/lib/seminarBook';
 import SeminarBookCard from '@/components/seminar-track/SeminarBookCard';
+import { REPLY_MAX, nextPlace, placeLabel, placePercent, speakerName, type DialoguePlace, type DialogueReply } from '@/lib/seminar-tutor';
+import { useDialoguePlaces, useDialogueReplies } from '@/lib/seminarDialogue';
 
 const API_BASE = process.env.NEXT_PUBLIC_API_BASE_URL || '';
 
@@ -67,6 +69,10 @@ export default function SeminarTrackCourse({ courseId }: { courseId: string }) {
   const [detail, setDetail] = useState<UnitDetail | null>(null);
   const [progress, setProgress] = useState<Record<number, string>>({});
   const [tab, setTab] = useState<'reading' | 'transcript' | 'quiz'>('reading');
+  // The member's place in each unit's dialogue (seminar_dialogue_places).
+  const dialogue = useDialoguePlaces(courseId);
+  // Set by "Pick up where you left off": the dialogue opens at that line.
+  const [resumeAt, setResumeAt] = useState<number | null>(null);
   const view = useReadingView();
   const [mobilePane, setMobilePane] = useState<MobilePane>('lesson');
   // Full page shows the unit alone, at every width.
@@ -148,6 +154,7 @@ export default function SeminarTrackCourse({ courseId }: { courseId: string }) {
                   {u.title}
                   {progress[u.unit_number] === 'passed' && <span className="text-academy-gold text-[10px] ml-1">· passed</span>}
                   {u.unit_number <= bookReadThrough && <span className="text-academy-muted text-[10px] ml-1">· book read</span>}
+                  {placeLabel(dialogue.places[u.unit_number]) && <span className="text-academy-muted text-[10px] ml-1">· {placeLabel(dialogue.places[u.unit_number])!.toLowerCase()}</span>}
                   {admin && u.status !== 'published' && <span className="text-academy-muted text-[10px] ml-1">· {u.status}</span>}
                 </span>
               </button>
@@ -173,6 +180,19 @@ export default function SeminarTrackCourse({ courseId }: { courseId: string }) {
             {active.objectives?.length > 0 && (
               <ul className="text-sm text-academy-muted mb-5 list-disc pl-5 space-y-1">{active.objectives.map((o, i) => <li key={i}>{o}</li>)}</ul>
             )}
+            {tab !== 'transcript' && detail.transcript && (() => {
+              const place = dialogue.places[active.unit_number];
+              if (!place || placePercent(place) >= 100 || !detail.transcript.turns.some(t => t.n === place.lastTurn)) return null;
+              return (
+                <button
+                  type="button"
+                  onClick={() => { setResumeAt(place.lastTurn); setTab('transcript'); }}
+                  className="mb-5 text-sm text-academy-gold hover:underline"
+                >
+                  Pick up the seminar where you left off · {placePercent(place)}% read <span aria-hidden>→</span>
+                </button>
+              );
+            })()}
             <div className="flex gap-6 border-b border-academy-border mb-6 text-sm">
               {(['reading', 'transcript', 'quiz'] as const).map(t => (
                 <button key={t} onClick={() => setTab(t)} className={`pb-2 -mb-px ${tab === t ? 'text-academy-gold border-b-2 border-academy-gold' : 'text-academy-muted'}`}>
@@ -181,7 +201,18 @@ export default function SeminarTrackCourse({ courseId }: { courseId: string }) {
               ))}
             </div>
             {tab === 'reading' && <ReadingPane key={`${courseId}-${active.unit_number}`} courseId={courseId} unit={active.unit_number} readings={detail.readings} admin={detail.admin} />}
-            {tab === 'transcript' && <TranscriptView transcript={detail.transcript} />}
+            {tab === 'transcript' && (
+              <TranscriptView
+                key={`${courseId}-${active.unit_number}`}
+                courseId={courseId}
+                unit={active.unit_number}
+                transcript={detail.transcript}
+                place={dialogue.places[active.unit_number]}
+                onPlace={dialogue.save}
+                resumeAt={resumeAt}
+                onResumed={() => setResumeAt(null)}
+              />
+            )}
             {tab === 'quiz' && (
               detail.questions.length === 0
                 ? <p className="text-academy-muted italic text-sm">This unit has no written questions yet.</p>
@@ -356,26 +387,117 @@ function CorpusText({ passages }: { passages: Reading['passages'] }) {
 }
 
 // ── The seminar transcript, as a script ─────────────────────────────────────
+//
+// The member's place is kept as they read: the top line on screen is where
+// they are, the lowest line they have seen is how far they got. Nothing is
+// saved until they scroll or pick up where they left off, so opening a unit
+// never moves their place back to the top. Under any line they can reply;
+// the reply sits in the dialogue as a third voice and the Tutor answers it
+// (lib/seminarDialogue.ts, lib/seminar-tutor.ts).
 
-function TranscriptView({ transcript }: { transcript: Transcript | null }) {
+const PLACE_SAVE_MS = 1500;
+
+function TranscriptView({ courseId, unit, transcript, place, onPlace, resumeAt, onResumed }: {
+  courseId: string;
+  unit: number;
+  transcript: Transcript | null;
+  place: DialoguePlace | undefined;
+  onPlace: (p: DialoguePlace) => void;
+  resumeAt: number | null;
+  onResumed: () => void;
+}) {
+  const turnEls = useRef(new Map<number, HTMLDivElement>());
+  const visible = useRef(new Set<number>());
+  const armed = useRef(false);
+  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const placeRef = useRef(place);
+  placeRef.current = place;
+  const replies = useDialogueReplies(courseId, unit);
+  // The open reply box: which line, and words and an error to put back if a send saved nothing.
+  const [composing, setComposing] = useState<{ turn: number; text: string; error: string | null } | null>(null);
+
+  const turns = useMemo(() => transcript?.turns ?? [], [transcript]);
+  const numbers = useMemo(() => turns.map(t => t.n), [turns]);
+  const version = transcript?.version ?? null;
+  const resumable = !!place && placePercent(place) < 100 && numbers.indexOf(place.lastTurn) > 0;
+
+  const scrollToTurn = useCallback((n: number) => {
+    armed.current = true;
+    turnEls.current.get(n)?.scrollIntoView({ block: 'start', behavior: 'smooth' });
+  }, []);
+
+  // Opened from "Pick up the seminar where you left off".
+  useEffect(() => {
+    if (resumeAt == null || !turns.length) return;
+    const id = requestAnimationFrame(() => { scrollToTurn(resumeAt); onResumed(); });
+    return () => cancelAnimationFrame(id);
+  }, [resumeAt, turns.length, scrollToTurn, onResumed]);
+
+  const flush = useCallback(() => {
+    if (!armed.current || !visible.current.size) return;
+    const shown = [...visible.current].map(n => numbers.indexOf(n)).filter(i => i >= 0);
+    if (!shown.length) return;
+    const next = nextPlace(placeRef.current, numbers, Math.min(...shown), Math.max(...shown), version);
+    if (!next) return;
+    const prev = placeRef.current;
+    if (prev && prev.lastTurn === next.lastTurn && prev.furthestTurn === next.furthestTurn && prev.turnCount === next.turnCount) return;
+    onPlace({ unitNumber: unit, ...next });
+  }, [numbers, version, unit, onPlace]);
+
+  useEffect(() => {
+    if (!turns.length) return;
+    const schedule = () => {
+      if (timer.current) clearTimeout(timer.current);
+      timer.current = setTimeout(flush, PLACE_SAVE_MS);
+    };
+    const observer = new IntersectionObserver(entries => {
+      for (const e of entries) {
+        const n = Number((e.target as HTMLElement).dataset.turn);
+        if (e.isIntersecting) visible.current.add(n); else visible.current.delete(n);
+      }
+      schedule();
+    }, { threshold: 0.4 });
+    turnEls.current.forEach(el => observer.observe(el));
+    // Only a scroll by the reader arms the saving (any scrolling element).
+    const onScroll = () => { armed.current = true; schedule(); };
+    document.addEventListener('scroll', onScroll, { capture: true, passive: true });
+    return () => {
+      observer.disconnect();
+      document.removeEventListener('scroll', onScroll, { capture: true });
+      if (timer.current) { clearTimeout(timer.current); flush(); }
+    };
+  }, [turns, flush]);
+
   if (!transcript) return <p className="text-academy-muted italic text-sm">The seminar for this unit is being prepared.</p>;
-  const name = (k: string) => transcript.speakers?.find(s => s.key === k)?.display ?? (k === 'tutor' ? 'Tutor' : 'Student');
+  const name = (k: string) => speakerName(transcript, k);
+  const tutorName = name('tutor');
+  const byTurn = new Map<number, DialogueReply[]>();
+  for (const r of replies.replies) byTurn.set(r.afterTurn, [...(byTurn.get(r.afterTurn) ?? []), r]);
   let lastSegment = '';
   let note = 0;
   return (
     <div>
       <div className="flex items-center justify-between mb-6">
-        <p className="text-academy-muted text-xs">{transcript.word_count} words · about {transcript.est_minutes} minutes</p>
+        <p className="text-academy-muted text-xs">
+          {transcript.word_count} words · about {transcript.est_minutes} minutes
+          {place && placePercent(place) > 0 && <> · {placePercent(place) >= 100 ? 'read to the end' : `${placePercent(place)}% read`}</>}
+        </p>
         <button disabled className="text-xs uppercase tracking-widest text-academy-muted border border-academy-border rounded px-3 py-1.5 cursor-not-allowed" title="Audio is not available yet">
           Listen · coming later
         </button>
       </div>
+      {resumable && (
+        <button type="button" onClick={() => scrollToTurn(place!.lastTurn)} className="mb-6 text-sm text-academy-gold hover:underline">
+          Pick up where you left off <span aria-hidden>↓</span>
+        </button>
+      )}
       <div className="space-y-4 max-w-2xl">
-        {transcript.turns.map(t => {
+        {turns.map(t => {
           const head = t.segment !== lastSegment ? SEGMENT_LABEL[t.segment] ?? t.segment : null;
           lastSegment = t.segment;
+          const under = byTurn.get(t.n) ?? [];
           return (
-            <div key={t.n}>
+            <div key={t.n} data-turn={t.n} ref={el => { if (el) turnEls.current.set(t.n, el); else turnEls.current.delete(t.n); }} className="scroll-mt-4">
               {head && <p className="text-[10px] font-bold tracking-[0.2em] uppercase text-academy-gold mt-6 mb-2">{head}</p>}
               <p className="text-sm leading-relaxed text-academy-text">
                 <span className={`font-semibold ${t.speaker === 'tutor' ? 'text-academy-gold' : 'text-[#e0d5b5]'}`}>{name(t.speaker)}.</span>{' '}
@@ -387,9 +509,112 @@ function TranscriptView({ transcript }: { transcript: Transcript | null }) {
                   );
                 })}
               </p>
+              {under.length > 0 && (
+                <div className="mt-3 ml-4 pl-4 border-l-2 border-academy-gold/40 space-y-3">
+                  {under.map(r => (
+                    <ReplyExchange
+                      key={r.id}
+                      reply={r}
+                      tutorName={tutorName}
+                      waiting={replies.waiting.has(r.id)}
+                      error={replies.errors[r.id]}
+                      onRetry={() => replies.retry(r.id)}
+                      onRemove={() => replies.remove(r.id)}
+                    />
+                  ))}
+                </div>
+              )}
+              {composing?.turn === t.n ? (
+                <ReplyComposer
+                  key={`${composing.text}|${composing.error ?? ''}`}
+                  to={name(t.speaker)}
+                  initialText={composing.text}
+                  initialError={composing.error}
+                  onCancel={() => setComposing(null)}
+                  onSend={body => {
+                    // The box closes at once; the reply shows under the line while the Tutor answers.
+                    setComposing(null);
+                    replies.send(t.n, body).then(err => { if (err) setComposing({ turn: t.n, text: body, error: err }); });
+                  }}
+                />
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => setComposing({ turn: t.n, text: '', error: null })}
+                  className="mt-1 text-[11px] uppercase tracking-widest text-academy-muted hover:text-academy-gold"
+                  aria-label={`Reply to ${name(t.speaker)}`}
+                >
+                  {under.length ? 'Reply again' : 'Reply'}
+                </button>
+              )}
             </div>
           );
         })}
+      </div>
+    </div>
+  );
+}
+
+function ReplyExchange({ reply, tutorName, waiting, error, onRetry, onRemove }: {
+  reply: DialogueReply; tutorName: string; waiting: boolean; error?: string; onRetry: () => void; onRemove: () => void;
+}) {
+  const pending = reply.id.startsWith('pending-');
+  return (
+    <div className="space-y-2">
+      <p className="text-sm leading-relaxed text-academy-text">
+        <span className="font-semibold text-sky-300">You.</span>{' '}
+        <span className="whitespace-pre-wrap">{reply.body}</span>
+      </p>
+      {reply.tutorReply ? (
+        <p className="text-sm leading-relaxed text-academy-text">
+          <span className="font-semibold text-academy-gold">{tutorName}.</span>{' '}
+          <span className="whitespace-pre-wrap">{reply.tutorReply}</span>
+        </p>
+      ) : waiting ? (
+        <p className="text-xs italic text-academy-muted">{tutorName} is thinking about your reply...</p>
+      ) : (
+        <p className="text-xs text-amber-300">
+          {error ?? `${tutorName} has not answered yet.`}{' '}
+          <button type="button" onClick={onRetry} className="text-academy-gold hover:underline">Ask again</button>
+        </p>
+      )}
+      {!pending && !waiting && (
+        <button type="button" onClick={onRemove} className="text-[10px] uppercase tracking-widest text-academy-muted/70 hover:text-academy-muted">
+          Remove
+        </button>
+      )}
+    </div>
+  );
+}
+
+function ReplyComposer({ to, initialText, initialError, onSend, onCancel }: {
+  to: string; initialText: string; initialError: string | null; onSend: (body: string) => void; onCancel: () => void;
+}) {
+  const [text, setText] = useState(initialText);
+  const error = initialError;
+  const send = () => {
+    const body = text.trim();
+    if (body) onSend(body);
+  };
+  return (
+    <div className="mt-3 ml-4">
+      <textarea
+        autoFocus
+        value={text}
+        onChange={e => setText(e.target.value.slice(0, REPLY_MAX))}
+        onKeyDown={e => { if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) { e.preventDefault(); send(); } }}
+        rows={3}
+        placeholder={`Your reply to ${to}`}
+        className="w-full bg-academy-card border border-academy-border rounded p-3 text-base lg:text-sm text-academy-text resize-none focus:outline-none focus:border-academy-gold/60"
+      />
+      {error && <p role="alert" className="text-xs text-amber-300 mt-1">{error}</p>}
+      <div className="flex gap-4 mt-2">
+        <button type="button" onClick={send} disabled={!text.trim()} className="text-xs font-bold tracking-widest uppercase bg-academy-gold text-academy-bg rounded px-4 py-2 disabled:opacity-40">
+          Send
+        </button>
+        <button type="button" onClick={onCancel} className="text-xs uppercase tracking-widest text-academy-muted hover:text-academy-text">
+          Cancel
+        </button>
       </div>
     </div>
   );

@@ -1,18 +1,25 @@
 import { Ionicons } from '@expo/vector-icons';
 import { useFocusEffect, useLocalSearchParams, useRouter } from 'expo-router';
 import * as WebBrowser from 'expo-web-browser';
-import { Fragment, useCallback, useMemo, useState } from 'react';
-import { ActivityIndicator, SafeAreaView, ScrollView, Text, TouchableOpacity, View } from 'react-native';
+import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import {
+    ActivityIndicator, KeyboardAvoidingView, Platform, SafeAreaView, ScrollView, Text, TextInput, TouchableOpacity, View,
+    type LayoutChangeEvent, type NativeScrollEvent, type NativeSyntheticEvent,
+} from 'react-native';
 import { paywallRoute } from '@/lib/paywall';
 import {
-    AcademyError, getAcademySeminar, getAcademySeminarUnit, getCourseProgress, libraryReaderRoute, seminarUnitLocked, toRoman,
-    type AcademySeminar, type AcademySeminarReading, type AcademySeminarUnit, type SessionStanding,
+    AcademyError, SEMINAR_REPLY_MAX, getAcademySeminar, getAcademySeminarUnit, getCourseProgress, libraryReaderRoute, seminarUnitLocked, toRoman,
+    type AcademySeminar, type AcademySeminarReading, type AcademySeminarUnit, type SeminarDialogueReply, type SessionStanding,
 } from '@/lib/academyNative';
 import { BODY, CARD, GOLD, MUTED, Prose, ReadCheck, WARM, academy as s } from '@/components/academy/AcademyUI';
 import { seminarReadingKey, useReadingCheckoffs } from '@/hooks/useReadingCheckoffs';
 import { goBack } from '@/lib/navigation';
+import { nextPlace, placePercent, useDialoguePlaces, useDialogueReplies } from '@/hooks/useSeminarDialogue';
 
 type Tab = 'reading' | 'seminar';
+
+const PLACE_SAVE_MS = 1500;
+const YOU = '#8ecae6';
 
 /**
  * One seminar unit: the assigned readings, the written seminar between the
@@ -31,6 +38,24 @@ export default function SeminarUnitScreen() {
     const [tab, setTab] = useState<Tab>('reading');
     // Ticks are kept per unit, as session_progress keeps the quiz: course sem-NNN, session = unit number.
     const checkoffs = useReadingCheckoffs(courseId, n);
+    // The member's place in the dialogue, and their replies to it (hooks/useSeminarDialogue.ts).
+    const dialogue = useDialoguePlaces(courseId);
+    const place = dialogue.places[n];
+    const savePlace = dialogue.save;
+    const replies = useDialogueReplies(courseId, n);
+    const [composing, setComposing] = useState<{ turn: number; text: string; error: string | null } | null>(null);
+
+    // Where each line sits in the scroll, to know which line the reader is on
+    // and to bring them back to it. Nothing is saved until the reader drags the
+    // page or picks up where they left off, so opening a unit never moves the
+    // place back to the top.
+    const scrollRef = useRef<ScrollView>(null);
+    const transcriptY = useRef(0);
+    const turnBoxes = useRef(new Map<number, { y: number; h: number }>());
+    const armed = useRef(false);
+    const saveTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+    const pendingPlace = useRef<{ current: number; reached: number } | null>(null);
+    const [resumeTo, setResumeTo] = useState<number | null>(null);
 
     const load = useCallback(async () => {
         setError(null);
@@ -67,6 +92,82 @@ export default function SeminarUnitScreen() {
 
     const go = (unit: number) => router.replace(`/seminars/${courseId}/${unit}` as any);
 
+    const turnNumbers = useMemo(() => (data?.transcript?.turns ?? []).map(t => t.n), [data]);
+    const version = data?.transcript?.version ?? null;
+    const placeRef = useRef(place);
+    placeRef.current = place;
+    const resumable = !!place && placePercent(place) < 100 && turnNumbers.indexOf(place.lastTurn) > 0;
+
+    const flushPlace = useCallback(() => {
+        const at = pendingPlace.current;
+        pendingPlace.current = null;
+        if (!at || !armed.current) return;
+        const next = nextPlace(placeRef.current, turnNumbers, at.current, at.reached, version);
+        if (!next) return;
+        const prev = placeRef.current;
+        if (prev && prev.lastTurn === next.lastTurn && prev.furthestTurn === next.furthestTurn && prev.turnCount === next.turnCount) return;
+        savePlace({ unitNumber: n, ...next });
+    }, [turnNumbers, version, savePlace, n]);
+
+    // Saved when the reader leaves the unit too.
+    useEffect(() => () => {
+        if (saveTimer.current) clearTimeout(saveTimer.current);
+        flushPlace();
+    }, [flushPlace]);
+
+    const onScroll = useCallback((e: NativeSyntheticEvent<NativeScrollEvent>) => {
+        if (tab !== 'seminar' || !turnNumbers.length) return;
+        const top = e.nativeEvent.contentOffset.y;
+        const bottom = top + e.nativeEvent.layoutMeasurement.height;
+        let current = -1;
+        let reached = -1;
+        turnNumbers.forEach((tn, i) => {
+            const box = turnBoxes.current.get(tn);
+            if (!box) return;
+            const y = transcriptY.current + box.y;
+            if (current < 0 && y + box.h > top + 24) current = i;
+            if (y + box.h * 0.4 < bottom) reached = i;
+        });
+        if (current < 0) return;
+        pendingPlace.current = { current, reached: Math.max(current, reached) };
+        if (saveTimer.current) clearTimeout(saveTimer.current);
+        saveTimer.current = setTimeout(flushPlace, PLACE_SAVE_MS);
+    }, [tab, turnNumbers, flushPlace]);
+
+    // "Pick up where you left off": once the line has been laid out, scroll to it.
+    useEffect(() => {
+        if (resumeTo == null || tab !== 'seminar') return;
+        let tries = 0;
+        let timer: ReturnType<typeof setTimeout>;
+        const attempt = () => {
+            const box = turnBoxes.current.get(resumeTo);
+            if (box) {
+                armed.current = true;
+                scrollRef.current?.scrollTo({ y: Math.max(0, transcriptY.current + box.y - 12), animated: true });
+                setResumeTo(null);
+            } else if (tries++ < 20) {
+                timer = setTimeout(attempt, 100);
+            } else {
+                setResumeTo(null);
+            }
+        };
+        timer = setTimeout(attempt, 50);
+        return () => clearTimeout(timer);
+    }, [resumeTo, tab]);
+
+    const pickUp = () => {
+        if (!place) return;
+        setTab('seminar');
+        setResumeTo(place.lastTurn);
+    };
+
+    const repliesByTurn = useMemo(() => {
+        const m = new Map<number, SeminarDialogueReply[]>();
+        for (const r of replies.replies) m.set(r.afterTurn, [...(m.get(r.afterTurn) ?? []), r]);
+        return m;
+    }, [replies.replies]);
+    const tutorName = data?.transcript?.turns.find(t => t.tutor)?.speaker ?? 'Tutor';
+
     return (
         <SafeAreaView style={s.screen}>
             <View style={s.header}>
@@ -93,7 +194,15 @@ export default function SeminarUnitScreen() {
             ) : !data ? (
                 <View style={s.center}><ActivityIndicator size="large" color={GOLD} /></View>
             ) : (
-                <ScrollView contentContainerStyle={s.scroll}>
+                <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
+                <ScrollView
+                    ref={scrollRef}
+                    contentContainerStyle={s.scroll}
+                    keyboardShouldPersistTaps="handled"
+                    onScroll={onScroll}
+                    onScrollBeginDrag={() => { armed.current = true; }}
+                    scrollEventThrottle={200}
+                >
                     <Text style={s.kicker}>Unit {toRoman(n)}</Text>
                     <Text style={[s.cardTitle, { fontSize: 24, lineHeight: 31, marginTop: 6 }]}>{data.unit.title}</Text>
                     {result?.status === 'passed' ? (
@@ -113,6 +222,13 @@ export default function SeminarUnitScreen() {
                             ))}
                         </View>
                     )}
+
+                    {resumable && tab !== 'seminar' ? (
+                        <TouchableOpacity onPress={pickUp} hitSlop={8} style={{ marginTop: 16, flexDirection: 'row', alignItems: 'center', gap: 6 }}>
+                            <Text style={s.link}>Pick up the seminar where you left off · {placePercent(place!)}% read</Text>
+                            <Ionicons name="arrow-forward" size={14} color={GOLD} />
+                        </TouchableOpacity>
+                    ) : null}
 
                     <View style={tabs.bar}>
                         {(['reading', 'seminar'] as Tab[]).map(t => (
@@ -152,16 +268,29 @@ export default function SeminarUnitScreen() {
                     ) : !data.transcript ? (
                         <Text style={[s.meta, { textAlign: 'center' }]}>The seminar for this unit is being prepared.</Text>
                     ) : (
-                        <View>
+                        <View onLayout={(e: LayoutChangeEvent) => { transcriptY.current = e.nativeEvent.layout.y; }}>
                             <Text style={s.meta}>
                                 {data.transcript.wordCount.toLocaleString()} words · about {data.transcript.minutes} minutes
+                                {place && placePercent(place) > 0 ? ` · ${placePercent(place) >= 100 ? 'read to the end' : `${placePercent(place)}% read`}` : ''}
                             </Text>
+                            {resumable ? (
+                                <TouchableOpacity onPress={pickUp} hitSlop={8} style={{ marginTop: 10, flexDirection: 'row', alignItems: 'center', gap: 6 }}>
+                                    <Text style={s.link}>Pick up where you left off</Text>
+                                    <Ionicons name="arrow-down" size={14} color={GOLD} />
+                                </TouchableOpacity>
+                            ) : null}
                             {data.transcript.turns.map((t, i) => {
                                 const newSegment = t.segment !== data.transcript!.turns[i - 1]?.segment;
                                 return (
                                     <Fragment key={t.n}>
                                         {newSegment ? <Text style={[s.sectionTitle, { marginTop: 18 }]}>{t.segment}</Text> : null}
-                                        <View style={{ marginTop: 10, gap: 4 }}>
+                                        <View
+                                            style={{ marginTop: 10, gap: 4 }}
+                                            onLayout={(e: LayoutChangeEvent) => {
+                                                const { y, height } = e.nativeEvent.layout;
+                                                turnBoxes.current.set(t.n, { y, h: height });
+                                            }}
+                                        >
                                             <Text style={{ color: t.tutor ? GOLD : WARM, fontSize: 13, fontWeight: '700' }}>{t.speaker}</Text>
                                             <Text style={[s.body, { color: BODY }]}>
                                                 {t.text}
@@ -169,6 +298,48 @@ export default function SeminarUnitScreen() {
                                                     <Text key={c} style={{ color: GOLD, fontSize: 11 }}> [{sources.indexOf(c) + 1}]</Text>
                                                 ))}
                                             </Text>
+                                            {(repliesByTurn.get(t.n) ?? []).length > 0 ? (
+                                                <View style={reply.thread}>
+                                                    {(repliesByTurn.get(t.n) ?? []).map(r => (
+                                                        <ReplyExchange
+                                                            key={r.id}
+                                                            reply={r}
+                                                            tutorName={tutorName}
+                                                            waiting={replies.waiting.has(r.id)}
+                                                            error={replies.errors[r.id]}
+                                                            onRetry={() => replies.retry(r.id)}
+                                                            onRemove={() => replies.remove(r.id)}
+                                                        />
+                                                    ))}
+                                                </View>
+                                            ) : null}
+                                            {composing?.turn === t.n ? (
+                                                <ReplyComposer
+                                                    key={`${composing.text}|${composing.error ?? ''}`}
+                                                    to={t.speaker}
+                                                    initialText={composing.text}
+                                                    initialError={composing.error}
+                                                    onCancel={() => setComposing(null)}
+                                                    onSend={body => {
+                                                        // The box closes at once; the reply shows under the line while the Tutor answers.
+                                                        setComposing(null);
+                                                        replies.send(t.n, body).then(err => {
+                                                            if (err) setComposing({ turn: t.n, text: body, error: err });
+                                                        });
+                                                    }}
+                                                />
+                                            ) : (
+                                                <TouchableOpacity
+                                                    onPress={() => setComposing({ turn: t.n, text: '', error: null })}
+                                                    hitSlop={8}
+                                                    style={{ alignSelf: 'flex-start', paddingVertical: 2 }}
+                                                    accessibilityLabel={`Reply to ${t.speaker}`}
+                                                >
+                                                    <Text style={reply.action}>
+                                                        {(repliesByTurn.get(t.n) ?? []).length ? 'Reply again' : 'Reply'}
+                                                    </Text>
+                                                </TouchableOpacity>
+                                            )}
                                         </View>
                                     </Fragment>
                                 );
@@ -212,10 +383,93 @@ export default function SeminarUnitScreen() {
                         ) : null}
                     </View>
                 </ScrollView>
+                </KeyboardAvoidingView>
             )}
         </SafeAreaView>
     );
 }
+
+// A member's reply under a line, and the Tutor's answer, as a third voice.
+function ReplyExchange({ reply: r, tutorName, waiting, error, onRetry, onRemove }: {
+    reply: SeminarDialogueReply; tutorName: string; waiting: boolean; error?: string; onRetry: () => void; onRemove: () => void;
+}) {
+    const pending = r.id.startsWith('pending-');
+    return (
+        <View style={{ gap: 6 }}>
+            <View style={{ gap: 2 }}>
+                <Text style={{ color: YOU, fontSize: 13, fontWeight: '700' }}>You</Text>
+                <Text style={[s.body, { color: BODY }]}>{r.body}</Text>
+            </View>
+            {r.tutorReply ? (
+                <View style={{ gap: 2 }}>
+                    <Text style={{ color: GOLD, fontSize: 13, fontWeight: '700' }}>{tutorName}</Text>
+                    <Text style={[s.body, { color: BODY }]}>{r.tutorReply}</Text>
+                </View>
+            ) : waiting ? (
+                <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+                    <ActivityIndicator size="small" color={GOLD} />
+                    <Text style={[s.meta, { fontStyle: 'italic' }]}>{tutorName} is thinking about your reply...</Text>
+                </View>
+            ) : (
+                <View style={{ gap: 4 }}>
+                    <Text style={[s.meta, { color: '#d9776b' }]}>{error ?? `${tutorName} has not answered yet.`}</Text>
+                    <TouchableOpacity onPress={onRetry} hitSlop={8} style={{ alignSelf: 'flex-start' }}>
+                        <Text style={s.link}>Ask again</Text>
+                    </TouchableOpacity>
+                </View>
+            )}
+            {!pending && !waiting ? (
+                <TouchableOpacity onPress={onRemove} hitSlop={8} style={{ alignSelf: 'flex-start' }} accessibilityLabel="Remove this reply">
+                    <Text style={[reply.action, { color: '#666' }]}>Remove</Text>
+                </TouchableOpacity>
+            ) : null}
+        </View>
+    );
+}
+
+function ReplyComposer({ to, initialText, initialError, onSend, onCancel }: {
+    to: string; initialText: string; initialError: string | null; onSend: (body: string) => void; onCancel: () => void;
+}) {
+    const [text, setText] = useState(initialText);
+    const empty = !text.trim();
+    return (
+        <View style={{ gap: 8, marginTop: 6 }}>
+            <TextInput
+                autoFocus
+                value={text}
+                onChangeText={(t: string) => setText(t)}
+                placeholder={`Your reply to ${to}`}
+                placeholderTextColor={MUTED}
+                multiline
+                maxLength={SEMINAR_REPLY_MAX}
+                style={{
+                    minHeight: 80, maxHeight: 180, backgroundColor: CARD, color: BODY,
+                    borderRadius: 12, borderWidth: 1, borderColor: '#c9a84c33',
+                    paddingHorizontal: 14, paddingTop: 12, paddingBottom: 12, fontSize: 16, textAlignVertical: 'top',
+                }}
+            />
+            {initialError ? <Text style={[s.meta, { color: '#d9776b' }]}>{initialError}</Text> : null}
+            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 18 }}>
+                <TouchableOpacity
+                    onPress={() => { if (!empty) onSend(text.trim()); }}
+                    disabled={empty}
+                    accessibilityRole="button"
+                    style={{ backgroundColor: empty ? '#c9a84c33' : GOLD, borderRadius: 10, paddingHorizontal: 18, paddingVertical: 9 }}
+                >
+                    <Text style={{ color: empty ? MUTED : '#1a1a2e', fontWeight: '700', fontSize: 14 }}>Send</Text>
+                </TouchableOpacity>
+                <TouchableOpacity onPress={onCancel} hitSlop={8}>
+                    <Text style={{ color: MUTED, fontSize: 14 }}>Cancel</Text>
+                </TouchableOpacity>
+            </View>
+        </View>
+    );
+}
+
+const reply = {
+    thread: { marginTop: 8, marginLeft: 10, paddingLeft: 12, borderLeftWidth: 2, borderLeftColor: '#c9a84c66', gap: 12 },
+    action: { color: MUTED, fontSize: 12, fontWeight: '600' as const, letterSpacing: 0.6, textTransform: 'uppercase' as const },
+};
 
 // A printed reading opens on its first paragraphs and the rest waits for
 // "Keep reading": printed whole, a unit's Seneca readings ran to thousands of
