@@ -131,6 +131,9 @@ export function appSeminarUnit(view: SeminarUnitView) {
     })),
     transcript: t
       ? {
+          // Which version of the dialogue the turn numbers belong to, for the
+          // member's place (seminar_dialogue_places).
+          version: t.version ?? null,
           wordCount: t.word_count,
           minutes: t.est_minutes,
           turns: t.turns.map(x => ({

@@ -477,7 +477,8 @@ export interface AcademySeminarTurn { n: number; speaker: string; tutor: boolean
 export interface AcademySeminarUnit {
   unit: { number: number; title: string; objectives: string[]; keyConcepts: string[] };
   readings: AcademySeminarReading[];
-  transcript: { wordCount: number; minutes: number; turns: AcademySeminarTurn[] } | null;
+  // version: absent from older sites.
+  transcript: { version?: number | null; wordCount: number; minutes: number; turns: AcademySeminarTurn[] } | null;
   quiz: { count: number };
 }
 
@@ -487,6 +488,52 @@ export function getAcademySeminar(courseId: string): Promise<AcademySeminar> {
 
 export function getAcademySeminarUnit(courseId: string, unit: number): Promise<AcademySeminarUnit> {
   return academyGet<AcademySeminarUnit>(`/seminars/${encodeURIComponent(courseId)}/units/${unit}`);
+}
+
+// ── Replies to the seminar dialogue ─────────────────────────────────────────
+// A member's reply under a line of a unit's dialogue, and the Tutor's answer
+// (seminar_dialogue_replies, through the Academy's replies route, which asks
+// the Tutor on the Proctor's model route). The web classroom shows the same.
+
+export interface SeminarDialogueReply { id: string; afterTurn: number; body: string; tutorReply: string | null; createdAt: string }
+
+/** The longest reply the route takes. */
+export const SEMINAR_REPLY_MAX = 2000;
+
+const repliesPath = (courseId: string, unit: number) => `/seminars/${encodeURIComponent(courseId)}/units/${unit}/replies`;
+
+export async function getSeminarReplies(courseId: string, unit: number): Promise<SeminarDialogueReply[]> {
+  const r = await academyGet<{ replies?: SeminarDialogueReply[] }>(repliesPath(courseId, unit));
+  return r.replies ?? [];
+}
+
+/**
+ * Saves a reply under a line and waits for the Tutor. The route answers 502
+ * with the saved reply when the Tutor could not answer: that comes back as
+ * { reply, error } so the reply still shows, with a way to ask again.
+ */
+export async function sendSeminarReply(
+  courseId: string, unit: number, body: { afterTurn: number; body: string } | { retryId: string },
+): Promise<{ reply: SeminarDialogueReply | null; error: string | null }> {
+  const { data: { session } } = await supabase.auth.getSession();
+  if (!session?.access_token) return { reply: null, error: 'Sign in to open the Academy.' };
+  try {
+    const res = await fetch(`${ACADEMY_ORIGIN}/api/app/academy${repliesPath(courseId, unit)}`, {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${session.access_token}`, Accept: 'application/json', 'Content-Type': 'application/json' },
+      body: JSON.stringify(body),
+    });
+    const data = await res.json().catch(() => ({}));
+    const reply = data?.reply && typeof data.reply.id === 'string' ? data.reply as SeminarDialogueReply : null;
+    const error = res.ok ? null : (typeof data?.error === 'string' ? data.error : 'Your reply could not be sent.');
+    return { reply, error };
+  } catch {
+    return { reply: null, error: 'The Academy could not be reached. Check your connection.' };
+  }
+}
+
+export async function removeSeminarReply(courseId: string, unit: number, id: string): Promise<void> {
+  await academyRequest(`${repliesPath(courseId, unit)}?id=${encodeURIComponent(id)}`, { method: 'DELETE' });
 }
 
 /** Unit N opens when unit N-1 is passed; a unit with no questions does not gate. The admin sees all. */

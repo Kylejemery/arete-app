@@ -9,6 +9,7 @@ import {
 import { GOLD, MUTED, WARM, academy as s } from '@/components/academy/AcademyUI';
 import SeminarBookCard from '@/components/academy/SeminarBookCard';
 import { goBack } from '@/lib/navigation';
+import { placeLabel, useDialoguePlaces } from '@/hooks/useSeminarDialogue';
 
 /**
  * One Seminar Track course: its units in order, with the same gate as the
@@ -23,6 +24,9 @@ export default function SeminarScreen() {
     const [error, setError] = useState<string | null>(null);
     const [refreshing, setRefreshing] = useState(false);
     const [bookReadThrough, setBookReadThrough] = useState(0);
+    // How far through each unit's dialogue the member has read (hooks/useSeminarDialogue.ts).
+    const dialogue = useDialoguePlaces(courseId);
+    const reloadPlaces = dialogue.reload;
 
     const load = useCallback(async () => {
         try {
@@ -36,7 +40,7 @@ export default function SeminarScreen() {
     }, [courseId]);
 
     // Re-read progress on return: a passed quiz opens the next unit.
-    useFocusEffect(useCallback(() => { load(); }, [load]));
+    useFocusEffect(useCallback(() => { load(); reloadPlaces(); }, [load, reloadPlaces]));
 
     const onRefresh = useCallback(async () => {
         setRefreshing(true);
@@ -159,6 +163,7 @@ export default function SeminarScreen() {
                                                                 ? 'Quiz not yet passed'
                                                                 : u.questionCount > 0 ? 'Reading, seminar and quiz' : 'Reading and seminar'}
                                                     {u.number <= bookReadThrough ? ' · Book read' : ''}
+                                                    {!lock && placeLabel(dialogue.places[u.number]) ? ` · ${placeLabel(dialogue.places[u.number])}` : ''}
                                                     {u.draft ? ' · Draft' : ''}
                                                 </Text>
                                             </View>
