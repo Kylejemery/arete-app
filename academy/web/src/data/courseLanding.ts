@@ -67,7 +67,7 @@ export const COURSE_CONTENT: Record<string, CourseContent> = {
         ],
         readings: [
           'Marcus Aurelius, Meditations, Books I–II (Gregory Hays translation)',
-          'Hadot, The Inner Citadel, Introduction',
+          'Hadot, The Inner Citadel, Chapters 1–2',
         ],
         prompt: 'Marcus writes to himself in the second person — “the pain is not due to the thing itself, but to your estimate of it; and this you have the power to revoke at any moment.” Why? What does this grammatical choice tell us about the nature of the exercise he is performing? Is he persuading himself, commanding himself, or something else entirely?',
       },

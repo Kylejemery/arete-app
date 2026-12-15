@@ -2,7 +2,7 @@
   "course": "phil-702",
   "session_id": 2,
   "title": "The Three Disciplines: Marcus's Daily Framework",
-  "generated_at": "2026-12-11T01:16:11.671Z",
+  "generated_at": "2026-12-15T18:50:21.239Z",
   "model": "claude",
   "models_used": [
     "claude"
@@ -14,7 +14,7 @@
   "problems": [],
   "stats": {
     "briefingWords": 534,
-    "sessionWords": 2997,
+    "sessionWords": 2999,
     "parts": 4,
     "distinctCites": 25
   },
@@ -189,7 +189,7 @@
           ]
         },
         {
-          "text": "Read 4.3 again with this in mind. The retreat into oneself is brief, and its purpose is return. The principles kept there should be few and fundamental, so that recurring to them cleanses the soul and is enough \"to send thee back free from all discontent with the things to which thou returnest.\" And the first remedy the entry offers for discontent with the badness of men is a principle of action: \"that rational animals exist for one another\". The inner citadel, which gives this course its last session, is a place one goes in order to come back. John Joy, in his study of Marcus's ideals, puts it neatly. Marcus kept his own thoughts and the Discourses of Epictetus as his mainstay, and \"Having these he bore his cloister always with him.\" He did not need a monastery because he had a notebook.",
+          "text": "Read 4.3 again with this in mind. The retreat into oneself is brief, and its purpose is return. The principles kept there should be few and fundamental, so that recurring to them cleanses the soul and is enough \"to send thee back free from all discontent with the things to which thou returnest.\" And the first remedy the entry offers for discontent with the badness of men is a principle of action: \"that rational animals exist for one another\". The inner citadel, which gives session 10 of this course its name, is a place one goes in order to come back. John Joy, in his study of Marcus's ideals, puts it neatly. Marcus kept his own thoughts and the Discourses of Epictetus as his mainstay, and \"Having these he bore his cloister always with him.\" He did not need a monastery because he had a notebook.",
           "cites": [
             "81c52c23-cddc-4f67-8bf4-3cda1ab3760f",
             "931ed01c-66a9-4df1-bcf8-defdbc62fbcd"
