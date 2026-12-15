@@ -1765,13 +1765,13 @@ export const PHIL701_DEEPENED: Record<number, DeepenedSession> = {
         "chunk": "f51bbfc9-e304-4174-a694-a7e4423d7d30"
       },
       {
-        "label": "Epictetus, Discourses 3.24 (tr. George Long)",
+        "label": "Epictetus, Discourses 2.16 (tr. George Long)",
         "author": "Epictetus",
         "work": "Discourses",
         "chunk": "5ff391e6-4f90-4a6d-ba17-ae0f7dab7afe"
       },
       {
-        "label": "Epictetus, Discourses 3.24 (tr. George Long)",
+        "label": "Epictetus, Discourses 2.16 (tr. George Long)",
         "author": "Epictetus",
         "work": "Discourses",
         "chunk": "7e9e2600-b4ab-442d-a327-61960829634d"
@@ -2337,7 +2337,7 @@ export const PHIL701_DEEPENED: Record<number, DeepenedSession> = {
         "chunk": "39150d42-5a7b-467e-8f99-0a590c5710f3"
       },
       {
-        "label": "Seneca, On Benefits IV.34 (inferred from content) (tr. Aubrey Stewart)",
+        "label": "Seneca, On Benefits IV.34 (tr. Aubrey Stewart)",
         "author": "Seneca",
         "work": "On Benefits",
         "chunk": "1e986073-2725-4572-a294-f73b62a0e5a7"

@@ -1936,7 +1936,7 @@ const PHIL_701_SESSIONS_SOURCE: Phil701Session[] = [
         {
           "source": "Cicero",
           "passage": "De Fato 28–30, 40–43",
-          "note": "The lazy argument, co-fated events, and the cylinder. Not in the Arete library yet, so read it in a printed translation. Primary text — required reading."
+          "note": "The lazy argument, co-fated events, and the cylinder. It is in the Arete library in C. D. Yonge's translation, which numbers by chapter: the lazy argument and co-fated events are chapters 12 to 14, and the cylinder is chapters 18 and 19. Primary text — required reading."
         },
         {
           "source": "Plutarch",
