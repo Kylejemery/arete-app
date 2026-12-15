@@ -24,6 +24,17 @@ import {
   proctorContext,
   SENDS_TO_ASSESSMENT,
 } from '@/lib/proctor-prompt';
+import {
+  helpedForEvaluation,
+  helpedLabel,
+  ladderAfterAssessment,
+  ladderEnabled,
+  ladderTurn,
+  markFor,
+  type LadderMap,
+  type LadderMark,
+} from '@/lib/proctor-ladder';
+import { loadLadder, saveLadderRows } from '@/lib/proctor-ladder-store';
 
 // /api/app/academy/courses/<courseId>/sessions/<n>/proctor — the Socratic
 // Proctor for the Arete app. Bearer-authenticated (lib/app-academy-auth.ts);
@@ -42,6 +53,12 @@ import {
 // `state` is what the web page keeps in memory between turns: the objective
 // to ask about directly, the last one asked about, how many evaluations each
 // open objective has gone without progress, and the turn of the last one.
+//
+// The stuck student ladder (lib/proctor-ladder.ts, PHIL 701) is not part of
+// `state`: it is read from and saved to the member's `proctor_ladder` rows on
+// every turn, so a student who types "I'm stuck" in the app gets the same
+// rising help as on the web with no change to the app. Where those rows
+// cannot be read, the ladder is off and the turn goes on as before.
 //
 // Seminar Track units (sem-NNN) have the web classroom's Proctor: the unit's
 // readings and brief as context (lib/seminar-track.ts), no objectives and no
@@ -84,13 +101,27 @@ async function resolve(request: Request, { params }: Params): Promise<Resolved |
   return { kind: 'course', caller, seminar };
 }
 
-function objectivesOut(seminar: ProctorSession, status: StatusMap) {
-  return seminar.rubric.map(o => ({
-    id: o.id,
-    description: o.description,
-    status: (status[o.id]?.status ?? 'not_demonstrated') as Status,
-    note: status[o.id]?.note ?? null,
-  }));
+/** The member's ladder rows for this seminar, or null where the ladder does not run. */
+async function ladderFor(caller: AppCaller, seminar: ProctorSession): Promise<LadderMap | null> {
+  if (seminar.rubric.length === 0 || !ladderEnabled(seminar.courseId, seminar.capstone)) return null;
+  return loadLadder(caller.db, caller.userId, seminar.rubric.map(o => o.id));
+}
+
+function objectivesOut(seminar: ProctorSession, status: StatusMap, ladder: LadderMap | null = null) {
+  return seminar.rubric.map(o => {
+    const st = (status[o.id]?.status ?? 'not_demonstrated') as Status;
+    // The app shows `note` under the objective, so what a helped objective
+    // still needs goes in front of it; `helped` carries it alone.
+    const helped = ladder ? helpedLabel(ladder[o.id], st) : null;
+    const note = status[o.id]?.note ?? null;
+    return {
+      id: o.id,
+      description: o.description,
+      status: st,
+      note: helped ? (note ? `${helped} ${note}` : helped) : note,
+      helped,
+    };
+  });
 }
 
 function cleanState(raw: unknown): ClientState {
@@ -127,9 +158,10 @@ export async function GET(request: Request, ctx: Params) {
       }, { headers: NO_STORE });
     }
     const { caller, seminar } = r;
-    const [thread, status] = await Promise.all([
+    const [thread, status, ladder] = await Promise.all([
       getOrCreateThread(caller.db, caller.userId, seminar.courseId, seminar.sessionId),
       objectiveStatus(caller.db, caller.userId, seminar.rubric),
+      ladderFor(caller, seminar),
     ]);
     return Response.json({
       proctor: { name: 'The Socratic Proctor', tagline: 'I do not lecture. I question.' },
@@ -138,7 +170,7 @@ export async function GET(request: Request, ctx: Params) {
       // the web; it is saved with the member's first reply.
       messages: withOpener(visibleThread(thread), seminar.courseId, seminar.sessionId).messages
         .map(m => ({ role: m.role, content: m.content })),
-      objectives: objectivesOut(seminar, status),
+      objectives: objectivesOut(seminar, status, ladder),
     }, { headers: NO_STORE });
   } catch (err) {
     return seminarErrorResponse(err) ?? appError(err);
@@ -179,6 +211,7 @@ async function askProctor(
   systemPrompt: string,
   newMessages: { role: string; content: string }[],
   toSave: StoredMessage[],
+  mark: LadderMark | null = null,
 ): Promise<string | null> {
   let reply: string | undefined;
   try {
@@ -203,7 +236,7 @@ async function askProctor(
     console.error('[api/app/academy/proctor] seminar', e);
   }
   if (!reply) return null;
-  const assistantMsg: StoredMessage = { role: 'assistant', content: reply, timestamp: Date.now() };
+  const assistantMsg: StoredMessage = { role: 'assistant', content: reply, timestamp: Date.now(), ...(mark ? { ladder: mark } : {}) };
   await appendToThread(caller.db, threadId, [...toSave, assistantMsg]);
   return reply;
 }
@@ -237,10 +270,11 @@ async function send(caller: AppCaller, seminar: ProctorSession, state: ClientSta
   const text = checkMessage(raw);
   if (text instanceof Response) return text;
 
-  const [thread, status, practicum] = await Promise.all([
+  const [thread, status, practicum, ladder] = await Promise.all([
     getOrCreateThread(caller.db, caller.userId, seminar.courseId, seminar.sessionId),
     objectiveStatus(caller.db, caller.userId, seminar.rubric),
     practicumRecent(caller.db, caller.userId, seminar.courseId),
+    ladderFor(caller, seminar),
   ]);
   // The first reply in an empty session answers the Proctor's opener, so the
   // opener goes into the thread ahead of it.
@@ -253,6 +287,24 @@ async function send(caller: AppCaller, seminar: ProctorSession, state: ClientSta
     ? { description: targetObjective.description, note: status[targetObjective.id]?.note }
     : null;
 
+  // The stuck student ladder: a sign that the student is stuck raises the
+  // help one rung for this reply; a new case owed after heavy help is posed.
+  const turn = ladder
+    ? ladderTurn({
+        rubric: seminar.rubric,
+        status,
+        ladder,
+        studentMessages: newMessages.filter(m => m.role === 'user').map(m => m.content),
+        targetId: target ? state.targetId : null,
+        lastTargetId: state.lastTargetId,
+        now: userMsg.timestamp,
+      })
+    : null;
+  const directive = turn?.directive ?? null;
+  const mark: LadderMark | null = directive
+    ? markFor(directive)
+    : ladder && target && targetObjective ? { objective: targetObjective.id, target: true } : null;
+
   const systemPrompt = proctorBasePrompt(seminar.courseId, seminar.assignedText, ACADEMY_TIER[caller.tier]) + '\n\n' +
     proctorContext({
       courseId: seminar.courseId,
@@ -262,15 +314,17 @@ async function send(caller: AppCaller, seminar: ProctorSession, state: ClientSta
       rubric: seminar.rubric,
       objectiveStatus: status,
       target,
-      suggestedRemediate: !!state.suggestedRemediate,
+      suggestedRemediate: ladder ? false : !!state.suggestedRemediate,
       capstone: seminar.capstone,
       practicumRecent: practicum,
+      ladder: directive ? { directive, pointers: seminar.pointers } : null,
     }).join('\n\n');
 
-  const reply = await askProctor(caller, seminar.courseId, seminar.sessionId, thread.id, systemPrompt, newMessages, opener ? [opener, userMsg] : [userMsg]);
+  const reply = await askProctor(caller, seminar.courseId, seminar.sessionId, thread.id, systemPrompt, newMessages, opener ? [opener, userMsg] : [userMsg], mark);
   if (!reply) {
     return Response.json({ error: 'The Proctor could not answer just now. Send your message again.' }, { status: 502 });
   }
+  if (turn?.row) await saveLadderRows(caller.db, caller.userId, seminar.courseId, seminar.sessionId, [turn.row]);
 
   const studentTurns = newMessages.filter(m => m.role === 'user').length;
   return Response.json({
@@ -280,20 +334,27 @@ async function send(caller: AppCaller, seminar: ProctorSession, state: ClientSta
     // The web's cadence: every 5 student turns, or when the student asks.
     assessDue: seminar.rubric.length > 0 && evaluationDue(studentTurns, state.lastEvalTurn ?? 0, text),
     // The direct question has been asked; the next evaluation picks again.
-    targetUsed: target ? state.targetId : null,
+    // (A reply the ladder took did not ask it.)
+    targetUsed: target && !directive ? state.targetId : null,
   }, { headers: NO_STORE });
 }
 
 async function assess(caller: AppCaller, seminar: ProctorSession, state: ClientState): Promise<Response> {
   if (seminar.rubric.length === 0) return Response.json({ error: 'This session has no objectives to assess.' }, { status: 400 });
-  const [thread, prior] = await Promise.all([
+  const [thread, prior, ladder] = await Promise.all([
     getOrCreateThread(caller.db, caller.userId, seminar.courseId, seminar.sessionId),
     objectiveStatus(caller.db, caller.userId, seminar.rubric),
+    ladderFor(caller, seminar),
   ]);
   const msgs = visibleThread(thread);
   if (!msgs.some(m => m.role === 'user')) {
     return Response.json({ error: 'Answer the Proctor first, then ask to be assessed.' }, { status: 400 });
   }
+
+  // Objectives the Proctor gave heavy help with count only on a new case
+  // answered alone; the Evaluator is told which they are.
+  const sent = msgs.slice(-40);
+  const helped = ladder ? helpedForEvaluation(seminar.rubric, ladder, sent) : [];
 
   let result;
   try {
@@ -304,7 +365,8 @@ async function assess(caller: AppCaller, seminar: ProctorSession, state: ClientS
       capstone: seminar.capstone,
       turnCount: msgs.length,
       objectives: seminar.rubric.map(o => ({ id: o.id, description: o.description })),
-      transcript: msgs.slice(-40).map(m => ({ role: m.role, content: m.content })),
+      transcript: sent.map(m => ({ role: m.role, content: m.content })),
+      helped,
       priorStatus: seminar.rubric.map(o => ({
         objective_id: o.id,
         status: (prior[o.id]?.status ?? 'not_demonstrated') as Status,
@@ -347,14 +409,26 @@ async function assess(caller: AppCaller, seminar: ProctorSession, state: ClientS
     map[o.objective_id] = { status: o.status, note: o.assessment_note };
     stagnation[o.objective_id] = o.status === 'not_demonstrated' ? (state.stagnation?.[o.objective_id] ?? 0) + 1 : 0;
   }
+  // With the ladder on, an objective that stays open raises the help a rung
+  // at a time; that takes the place of the change of approach.
+  let ladderNow = ladder;
+  if (ladder) {
+    const changed = ladderAfterAssessment({
+      rubric: seminar.rubric, prior, result: map, ladder, messages: msgs, now: Date.now(),
+    });
+    if (changed.length > 0) {
+      await saveLadderRows(caller.db, caller.userId, seminar.courseId, seminar.sessionId, changed);
+      ladderNow = { ...ladder, ...Object.fromEntries(changed.map(r => [r.objective_id, r])) };
+    }
+  }
   const next = pickTarget(seminar.rubric, map, state.lastTargetId ?? null);
   return Response.json({
-    objectives: objectivesOut(seminar, map),
+    objectives: objectivesOut(seminar, map, ladderNow),
     state: {
       targetId: next?.id ?? null,
       lastTargetId: state.lastTargetId ?? null,
       stagnation,
-      suggestedRemediate: result.session_recommendation === 'remediate',
+      suggestedRemediate: !ladder && result.session_recommendation === 'remediate',
       lastEvalTurn: msgs.filter(m => m.role === 'user').length,
     },
   }, { headers: NO_STORE });

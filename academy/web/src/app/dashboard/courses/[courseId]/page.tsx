@@ -7,6 +7,8 @@ import { supabase } from '@/lib/supabase';
 import { getEnrollment, getOrCreateSession, appendSeminarMessage } from '@/lib/db';
 import { AGENT_MAP, SYSTEM_PROMPTS } from '@/lib/agents';
 import { cleanThread, evaluationDue, pickTarget, practicumLine, proctorContext, SENDS_TO_ASSESSMENT } from '@/lib/proctor-prompt';
+import { helpedForEvaluation, helpedLabel, ladderAfterAssessment, ladderEnabled, ladderTurn, markFor, type LadderMap, type LadderRow } from '@/lib/proctor-ladder';
+import { ladderPointers, loadLadder, saveLadderRows } from '@/lib/proctor-ladder-store';
 import { AgentSelector } from '@/components/seminar/AgentSelector';
 import { backendHeaders } from '@/lib/backend-auth';
 import { withOpener } from '@/lib/proctor-openers';
@@ -1314,6 +1316,19 @@ function SeminarPage() {
   // that reply is sent; the next evaluation picks again.
   const [directTarget, setDirectTarget] = useState<{ id: string; description: string; note?: string } | null>(null);
   const lastTargetRef = useRef<string | null>(null);
+  // The stuck student ladder (lib/proctor-ladder.ts, PHIL 701): rising help
+  // for a student who cannot answer, one row per objective. Saved to the
+  // database and held here too, so a failed save costs nothing during the
+  // visit. The ref is what the next turn and the next assessment read, since
+  // an assessment starts in the same tick as the turn that changed a row.
+  const [ladder, setLadder] = useState<LadderMap>({});
+  const ladderRef = useRef<LadderMap>({});
+  const applyLadder = (rows: LadderRow[]) => {
+    const next = { ...ladderRef.current };
+    for (const r of rows) next[r.objective_id] = r;
+    ladderRef.current = next;
+    setLadder(next);
+  };
   const [sendError, setSendError] = useState<string | null>(null);
   const [evaluating, setEvaluating] = useState(false);
   const [lastEvalTurn, setLastEvalTurn] = useState(0);
@@ -1407,6 +1422,9 @@ function SeminarPage() {
     () => getSeminarObjectives(courseId, activeSessionId, isSeminarSession),
     [courseId, activeSessionId, isSeminarSession]
   );
+  // The stuck student ladder runs with the Socratic Proctor in PHIL 701's
+  // ordinary sessions (not its capstone seminars).
+  const ladderOn = agentId === 'socratic-proctor' && rubric.length > 0 && ladderEnabled(courseId, capstone);
   const demonstratedCount = rubric.filter(o => objectiveStatus[o.id]?.status === 'demonstrated').length;
   const allObjectivesDemonstrated = rubric.length > 0 && demonstratedCount === rubric.length;
 
@@ -1416,6 +1434,8 @@ function SeminarPage() {
     setSuggestedRemediate(false);
     setLastEvalTurn(0);
     setStagnation({});
+    ladderRef.current = {};
+    setLadder({});
     if (rubric.length === 0) { setObjectiveStatus({}); return; }
     let cancelled = false;
     (async () => {
@@ -1430,9 +1450,16 @@ function SeminarPage() {
       const map: Record<string, { status: string; note?: string }> = {};
       for (const r of data ?? []) map[r.objective_id as string] = { status: r.status as string, note: (r.assessment_note as string) ?? undefined };
       setObjectiveStatus(map);
+      if (ladderEnabled(courseId, capstone)) {
+        const saved = await loadLadder(supabase, user.id, rubric.map(o => o.id));
+        if (cancelled) return;
+        // Rows changed in this visit before the read came back stay as they are.
+        ladderRef.current = { ...(saved ?? {}), ...ladderRef.current };
+        setLadder(ladderRef.current);
+      }
     })();
     return () => { cancelled = true; };
-  }, [rubric]);
+  }, [rubric, courseId, capstone]);
 
   // Year 2 practicum data: the PHIL 707 fast-gate check, and recent PHIL 706
   // practicum entries for the Proctor's context.
@@ -1566,6 +1593,10 @@ function SeminarPage() {
         status: (objectiveStatus[o.id]?.status ?? 'not_demonstrated') as 'not_demonstrated' | 'partial' | 'demonstrated',
         stagnation: stagnation[o.id] ?? 0,
       }));
+      // Objectives the Proctor gave heavy help with count only on a new case
+      // answered alone; the Evaluator is told which they are.
+      const sentMsgs = msgs.slice(-40);
+      const helped = ladderOn ? helpedForEvaluation(rubric, ladderRef.current, sentMsgs) : [];
       const res = await fetch('/api/academy/evaluate', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -1576,8 +1607,9 @@ function SeminarPage() {
           capstone,
           turnCount: msgs.length,
           objectives: rubric.map(o => ({ id: o.id, description: o.description })),
-          transcript: msgs.slice(-40).map(m => ({ role: m.role, content: m.content })),
+          transcript: sentMsgs.map(m => ({ role: m.role, content: m.content })),
           priorStatus,
+          ...(helped.length > 0 ? { helped } : {}),
         }),
       });
       if (!res.ok) return;
@@ -1611,7 +1643,18 @@ function SeminarPage() {
       }
       setObjectiveStatus(map);
       setStagnation(stag);
-      setSuggestedRemediate(data.session_recommendation === 'remediate');
+      // With the ladder on, an objective that stays open raises the help a
+      // rung at a time; that takes the place of the change of approach.
+      if (ladderOn) {
+        const changed = ladderAfterAssessment({
+          rubric, prior: objectiveStatus, result: map, ladder: ladderRef.current, messages: msgs, now: Date.now(),
+        });
+        if (changed.length > 0) {
+          applyLadder(changed);
+          void saveLadderRows(supabase, user.id, courseId, activeSessionId, changed);
+        }
+      }
+      setSuggestedRemediate(!ladderOn && data.session_recommendation === 'remediate');
       setLastEvalTurn(msgs.filter(m => m.role === 'user').length);
 
       // The objective the Proctor asks about directly next (lib/proctor-prompt.ts).
@@ -1631,19 +1674,37 @@ function SeminarPage() {
     if (evaluationDue(studentTurns, lastEvalTurn, lastStudentText)) runEvaluation(msgs);
   };
 
-  const handleSend = async () => {
-    if (!input.trim() || isLoading || !session) return;
+  // `override` sends a set message in place of the box's text: the "I'm
+  // stuck" button, which leaves whatever the student has typed where it is.
+  const handleSend = async (override?: string, stuckButton = false) => {
+    const text = (override ?? input).trim();
+    if (!text || isLoading || !session) return;
     // Mark briefing complete on first message sent in this session
     if (!briefingComplete && messages.filter(m => m.role === 'user').length === 0) {
       localStorage.setItem(briefingCompleteKey, 'true');
       setBriefingComplete(true);
     }
-    const userMsg: SeminarMessage = { role: 'user', content: input.trim(), timestamp: Date.now() };
+    const userMsg: SeminarMessage = { role: 'user', content: text, timestamp: Date.now() };
     const newMessages = [...messages, userMsg];
     const target = agentId === 'socratic-proctor' && directTarget && objectiveStatus[directTarget.id]?.status !== 'demonstrated'
       ? directTarget : null;
+    // The stuck student ladder: a sign that the student is stuck raises the
+    // help one rung for this reply; a new case owed after heavy help is posed.
+    const turn = ladderOn
+      ? ladderTurn({
+          rubric,
+          status: objectiveStatus,
+          ladder: ladderRef.current,
+          studentMessages: newMessages.filter(m => m.role === 'user').map(m => m.content),
+          button: stuckButton,
+          targetId: target?.id ?? null,
+          lastTargetId: lastTargetRef.current,
+          now: userMsg.timestamp,
+        })
+      : null;
+    const directive = turn?.directive ?? null;
     setMessages(newMessages);
-    setInput('');
+    if (override === undefined) setInput('');
     setSendError(null);
     setIsLoading(true);
     try {
@@ -1668,9 +1729,10 @@ function SeminarPage() {
           rubric,
           objectiveStatus,
           target,
-          suggestedRemediate,
+          suggestedRemediate: ladderOn ? false : suggestedRemediate,
           capstone,
           practicumRecent,
+          ladder: directive ? { directive, pointers: ladderPointers(phil701Session) } : null,
         });
         systemPrompt += `\n\n${ctx.join('\n\n')}`;
       }
@@ -1691,7 +1753,14 @@ function SeminarPage() {
       const data = await res.json().catch(() => ({}));
       const responseText: string | undefined = res.ok ? (data.content?.[0]?.text ?? data.response) : undefined;
       if (!responseText) throw new Error(`seminar ${res.status}`);
-      const assistantMsg: SeminarMessage = { role: 'assistant', content: responseText, timestamp: Date.now() };
+      // A reply that asked about one objective carries a mark in the thread,
+      // so an assessment can tell what was asked and what help was given.
+      const mark = directive
+        ? markFor(directive)
+        : ladderOn && target ? { objective: target.id, target: true as const } : null;
+      const assistantMsg: SeminarMessage = {
+        role: 'assistant', content: responseText, timestamp: Date.now(), ...(mark ? { ladder: mark } : {}),
+      };
       setMessages(prev => [...prev, assistantMsg]);
       if (agentId === 'socratic-proctor' && SENDS_TO_ASSESSMENT.test(responseText)) {
         setAssessNudge(true);
@@ -1706,14 +1775,23 @@ function SeminarPage() {
       }
       await appendSeminarMessage(session.id, userMsg).catch(console.error);
       await appendSeminarMessage(session.id, assistantMsg).catch(console.error);
-      if (target) { lastTargetRef.current = target.id; setDirectTarget(null); }
+      if (turn?.row) {
+        applyLadder([turn.row]);
+        if (userId) void saveLadderRows(supabase, userId, courseId, activeSessionId, [turn.row]);
+      }
+      // A reply the ladder took did not ask the direct question; it stays due.
+      if (target && !directive) { lastTargetRef.current = target.id; setDirectTarget(null); }
       // Evaluator cadence — fires in the background; never blocks the dialogue.
       maybeEvaluate([...newMessages, assistantMsg], userMsg.content);
     } catch {
       // Nothing was saved: take the message back into the box to resend.
       setMessages(messages);
-      setInput(userMsg.content);
-      setSendError('The Proctor could not answer just now. Your message is still in the box; send it again.');
+      if (override === undefined) {
+        setInput(userMsg.content);
+        setSendError('The Proctor could not answer just now. Your message is still in the box; send it again.');
+      } else {
+        setSendError('The Proctor could not answer just now. Press the button again.');
+      }
     } finally {
       setIsLoading(false);
     }
@@ -2064,6 +2142,7 @@ function SeminarPage() {
                   <ul className="mt-2.5 space-y-1.5">
                     {rubric.map(o => {
                       const st = objectiveStatus[o.id]?.status ?? 'not_demonstrated';
+                      const helped = ladderOn ? helpedLabel(ladder[o.id], st) : null;
                       return (
                         <li
                           key={o.id}
@@ -2077,6 +2156,9 @@ function SeminarPage() {
                           </span>
                           <span className={st === 'demonstrated' ? 'text-academy-muted/70' : 'text-academy-muted'}>
                             {o.description}
+                            {helped && (
+                              <span className="block mt-0.5 text-academy-gold/80 text-[10px] italic">{helped}</span>
+                            )}
                           </span>
                         </li>
                       );
@@ -2141,7 +2223,8 @@ function SeminarPage() {
           )}
 
           {/* Input */}
-          <div className="flex-shrink-0 border-t border-academy-border p-4 flex gap-2.5">
+          <div className="flex-shrink-0 border-t border-academy-border p-4">
+          <div className="flex gap-2.5">
             <textarea
               className="flex-1 bg-navy border border-academy-border rounded-lg px-4 py-3 text-academy-text placeholder-academy-muted focus:border-academy-gold focus:outline-none text-base lg:text-sm resize-none"
               rows={2}
@@ -2151,12 +2234,28 @@ function SeminarPage() {
               onKeyDown={e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); handleSend(); } }}
             />
             <button
-              onClick={handleSend}
+              onClick={() => handleSend()}
               disabled={isLoading || !input.trim() || !session}
               className="self-end bg-academy-gold text-navy font-semibold rounded-lg px-4 py-2.5 hover:opacity-90 disabled:opacity-40 disabled:cursor-not-allowed text-sm"
             >
               Submit
             </button>
+          </div>
+          {/* The stuck student ladder (PHIL 701): help that rises a step at a time */}
+          {ladderOn && !allObjectivesDemonstrated && (
+            <div className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1">
+              <button
+                onClick={() => handleSend("I'm stuck.", true)}
+                disabled={isLoading || !session || messages.length === 0}
+                className="border border-academy-border text-academy-muted text-xs rounded-md px-2.5 py-1 hover:border-academy-gold hover:text-academy-gold transition-colors disabled:opacity-40 disabled:hover:border-academy-border disabled:hover:text-academy-muted"
+              >
+                I&rsquo;m stuck
+              </button>
+              <span className="text-academy-muted/80 text-[11px] leading-snug">
+                The Proctor helps a step at a time and never hands you the answer.
+              </span>
+            </div>
+          )}
           </div>
 
           {/* Paper Requirements */}

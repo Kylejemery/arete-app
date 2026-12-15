@@ -10,6 +10,7 @@ import { evaluateDialogue, EvaluationInputError, type EvaluateInput } from '@/li
 //   objectives: [{ id, description }],
 //   transcript: [{ role: 'user'|'assistant', content }],
 //   priorStatus: [{ objective_id, status, stagnation? }],
+//   helped?: [{ objective_id, recheckFromTurn }],  // the stuck student ladder
 // }
 
 export const maxDuration = 120

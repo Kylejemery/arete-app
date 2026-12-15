@@ -1,6 +1,7 @@
 import Anthropic from '@anthropic-ai/sdk'
 import { createAdminClient } from '@/lib/supabase-admin'
 import { isDoctoralCourse } from '@/lib/doctoral'
+import { shownAfterHelp, type HelpedObjective } from '@/lib/proctor-ladder'
 
 // The Evaluator: judges a Socratic dialogue against the session's objectives.
 // Shared by POST /api/academy/evaluate (the web course page) and the Arete
@@ -50,6 +51,12 @@ This is a capstone assessment. "Demonstrated" additionally requires the student 
 const DOCTORAL_APPENDIX = `
 
 This is a doctoral research seminar (course code 8xx). "Demonstrated" additionally requires: every claim the student makes about an ancient text carries a locus (author and passage), and none is misattributed; any scholar the student names is represented as that scholar holds the position; any formal step (an indemonstrable, a thema, a reduction) is correct, with the indemonstrables numbered as in Diogenes Laertius 7.80 to 81; and where the evidence is thin or reconstructed the student says so. A doctrinal error on these fundamentals caps the objective at "partial" and must be listed under misconceptions.`
+
+// The stuck student ladder (lib/proctor-ladder.ts): an objective the Proctor
+// gave heavy help with needs one new case handled alone before it counts.
+const HELPED_APPENDIX = `
+
+HELPED OBJECTIVES. Some objectives may be listed under HELPED OBJECTIVES. For each of these the Proctor gave the student heavy help earlier (a worked parallel case, or a choice between two answers), so what the student said about it before or straight after that help earns at most "partial". "Demonstrated" for a helped objective requires that the student handled, in their own words and with no hint, worked step or choice of answers from the Proctor, the new case the Proctor posed at the turn given, and every evidence quote for it must come from a student turn after that turn. Where no new case has been posed yet, the status is at most "partial".`
 
 const RESPONSE_SCHEMA = {
   type: 'object',
@@ -126,7 +133,15 @@ export interface EvaluateInput {
   objectives?: { id: string; description: string }[]
   transcript?: { role: 'user' | 'assistant'; content: string }[]
   priorStatus?: { objective_id: string; status: Status; stagnation?: number }[]
+  /**
+   * Objectives the Proctor gave heavy help with (the stuck student ladder,
+   * rung 3 and up) that have not yet been shown on a new case. Positions
+   * count from 0 in the transcript as sent.
+   */
+  helped?: HelpedObjective[]
 }
+
+const HELPED_NOTE = '[Helped: the Proctor gave a worked case or a choice of answers for this objective, so it needs one new case answered without help before it counts.]'
 
 export type Evaluation = EvalResult & { evaluated_at_turn: number }
 
@@ -139,8 +154,20 @@ export class EvaluatorUnavailable extends Error {
 
 export async function evaluateDialogue(body: EvaluateInput): Promise<Evaluation> {
   const objectives = body.objectives
-  const transcript = (body.transcript ?? []).slice(-60)
+  const sent = body.transcript ?? []
+  const transcript = sent.slice(-60)
   const priorStatus = body.priorStatus ?? []
+  // Helped objectives, with the new case's position moved to match the part
+  // of the transcript that is kept. Anything malformed is dropped.
+  const dropped = Array.isArray(sent) ? sent.length - transcript.length : 0
+  const helped = new Map<string, number | null>()
+  for (const h of Array.isArray(body.helped) ? body.helped : []) {
+    if (!h || typeof h.objective_id !== 'string') continue
+    const at = typeof h.recheckFromTurn === 'number' && Number.isInteger(h.recheckFromTurn)
+      ? Math.max(0, h.recheckFromTurn - dropped)
+      : null
+    helped.set(h.objective_id, at)
+  }
   if (!Array.isArray(objectives) || objectives.length === 0 || objectives.length > 12) {
     throw new EvaluationInputError('objectives must be 1-12 entries')
   }
@@ -161,6 +188,20 @@ export async function evaluateDialogue(body: EvaluateInput): Promise<Evaluation>
   )
   const priorById = new Map(priorStatus.map(p => [p.objective_id, p]))
 
+  const helpedHere = objectives.filter(o => helped.has(o.id))
+  const helpedText = helpedHere.length === 0 ? '' : `
+
+HELPED OBJECTIVES (heavy help was given; see the rule on helped objectives):
+${JSON.stringify(helpedHere.map(o => {
+    const at = helped.get(o.id)
+    return {
+      objective_id: o.id,
+      new_case: at === null || at === undefined
+        ? 'none posed yet: at most "partial"'
+        : `posed by the Proctor at turn ${at + 1}; only student turns after it can show this objective`,
+    }
+  }), null, 2)}`
+
   const userMessage = `LEARNING OBJECTIVES:
 ${JSON.stringify(objectives.map(o => ({ objective_id: o.id, description: o.description })), null, 2)}
 
@@ -170,11 +211,12 @@ ${transcriptText}
 PRIOR OBJECTIVE STATUS (from previous evaluations this session, if any):
 ${JSON.stringify(priorStatus, null, 2)}
 
-Assess each objective. A previously "demonstrated" objective stays demonstrated unless the transcript reveals a contradicting misconception.`
+Assess each objective. A previously "demonstrated" objective stays demonstrated unless the transcript reveals a contradicting misconception.${helpedText}`
 
   const system = EVALUATOR_SYSTEM
     + (body.capstone ? CAPSTONE_APPENDIX : '')
     + (isDoctoralCourse(body.courseId) ? DOCTORAL_APPENDIX : '')
+    + (helpedHere.length > 0 ? HELPED_APPENDIX : '')
 
   // Run the evaluator; on validation failure, retry once with the errors appended.
   const runOnce = async (extraNote?: string): Promise<EvalResult> => {
@@ -273,6 +315,22 @@ Assess each objective. A previously "demonstrated" objective stays demonstrated 
       if (prior && STATUS_RANK[o.status] < STATUS_RANK[prior.status] && o.misconceptions.length === 0) {
         o.status = prior.status
         o.assessment_note = `${o.assessment_note} [Monotonicity: restored prior status "${prior.status}" — downgrade requires a noted misconception.]`
+      }
+    }
+
+    // (5) The honest pass. A helped objective counts as demonstrated only on
+    // evidence from after its new case was posed; otherwise it is held at
+    // "partial", whatever the model returned. An objective that already
+    // stood as demonstrated before this assessment is left alone.
+    for (const o of result.objectives) {
+      if (o.status !== 'demonstrated' || !helped.has(o.objective_id)) continue
+      if (priorById.get(o.objective_id)?.status === 'demonstrated') continue
+      const shown = shownAfterHelp(
+        o.evidence.map(ev => ev.student_quote), transcript, helped.get(o.objective_id), normalize,
+      )
+      if (!shown) {
+        o.status = 'partial'
+        o.assessment_note = `${o.assessment_note} ${HELPED_NOTE}`
       }
     }
 

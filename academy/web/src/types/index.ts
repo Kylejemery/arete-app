@@ -87,6 +87,12 @@ export interface SeminarMessage {
   role: 'user' | 'assistant';
   content: string;
   timestamp: number;
+  /**
+   * Set on a Socratic Proctor reply that asked about one objective: a rung
+   * of the stuck student ladder, the new case after heavy help, or the
+   * direct question after an assessment (lib/proctor-ladder.ts).
+   */
+  ladder?: { objective: string; rung?: number; recheck?: true; target?: true };
 }
 
 export interface Paper {
