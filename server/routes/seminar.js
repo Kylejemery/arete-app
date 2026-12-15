@@ -396,8 +396,10 @@ router.get('/api/seminar/units/:unitId', handle(async (req, res) => {
   for (const r of visible) {
     const raw = (r.rag_chunk_ids || []).map(id => byId.get(id)).filter(Boolean)
       .map(c => ({ chunk_id: c.id, section_label: c.section_label, text: c.chunk_text, text_type: c.text_type }));
-    // A printed text is joined and set in paragraphs; summaries stay as stored.
-    const passages = r.access === 'full_text_corpus' ? readablePassages(raw) : raw;
+    // A printed text is joined, cut to the reading's own span (its first and
+    // last chunks run into the sections either side) and set in paragraphs;
+    // summaries stay as stored.
+    const passages = r.access === 'full_text_corpus' ? readablePassages(raw, r.text_spans) : raw;
     let full_text = null;
     if (v.admin && r.research_source_id && r.research_section_key) {
       full_text = await must(db().rpc('research_source_section_text', { p_source: r.research_source_id, p_key: r.research_section_key }), 'full text');
