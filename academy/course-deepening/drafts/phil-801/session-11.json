@@ -2,7 +2,7 @@
   "course": "phil-801",
   "session_id": 11,
   "title": "Beyond the syllogistic",
-  "generated_at": "2026-12-12T16:41:26.049Z",
+  "generated_at": "2026-12-15T16:28:25.878Z",
   "model": "claude",
   "models_used": [
     "claude"
@@ -14,7 +14,7 @@
   "problems": [],
   "stats": {
     "briefingWords": 305,
-    "sessionWords": 2845,
+    "sessionWords": 2943,
     "parts": 4,
     "distinctCites": 15
   },
@@ -53,7 +53,7 @@
           ]
         },
         {
-          "text": "The unmethodically concluding arguments (amethodōs perainontes). Bobzien's examples are 'it is day; therefore it is light' and 'you say that you have horns; you say it truly; therefore you have horns'. They owe their validity to an unstated universal premiss, and Alexander reports that the Stoics themselves reconstructed them by adding a conditional formed from that premiss; Galen reports Posidonius' phrase 'the power of an axiom' (kata dunamin axiōmatos) for what makes them conclude, the relational cases such as 'A is equal to B; B is equal to C; therefore A is equal to C' being his chief concern. What the passages establish: that the Stoics recognised a class of valid arguments that are not syllogisms, and that at least one Stoic attempted a principled account of why they conclude. What they cannot establish: what the account was. All the witnesses are hostile or external; none quotes a Stoic definition of the class.",
+          "text": "The unmethodically concluding arguments (amethodōs perainontes). Bobzien's Stoic examples are 'Dio says that it is day; but Dio speaks truly; therefore it is day' and 'it is day; but you say that it is day; therefore you speak truly' (CHHP pp. 152 to 153, from Alexander and Galen). Alexander and Galen say that such arguments depend on an unstated universal principle. Neither reports a Stoic reconstruction: the move of adding a conditional whose antecedent is the conjunction of the premisses and whose consequent is the conclusion is Bobzien's suggestion, for which she finds some indication in Chrysippus' handling of the Liar (Cicero, Acad. 2.96), and she sees no reason to think the Stoics wanted the universal itself added as a premiss. Galen reports Posidonius' phrase 'the power of an axiom' (kata dunamin axiōmatos) for what makes them conclude, the relational cases such as 'A is equal to B; B is equal to C; therefore A is equal to C' being his chief concern. What the passages establish: that the Stoics recognised a class of valid arguments that are not syllogisms, and that at least one Stoic attempted a principled account of why they conclude. What they cannot establish: what the account was. All the witnesses are hostile or external; none quotes a Stoic definition of the class.",
           "cites": [
             "82398d6d-ef0d-411b-af47-77c6044ae9d0"
           ]
@@ -116,7 +116,7 @@
           ]
         },
         {
-          "text": "The unmethodically concluding arguments are the hard case. 'You say that you have horns; you say it truly; therefore you have horns' is valid; nothing in the premisses is idle; and it is reducible to no indemonstrable, because no premiss is a conditional, conjunction or disjunction. The remedy Alexander reports the Stoics themselves using is to add the conditional formed from the unstated universal, 'if you say you have horns and say it truly, you have horns', after which the argument is a first indemonstrable whose antecedent is a conjunction. Two readings of that move are possible. On one, the added premiss shows what the original argument always relied on, and the unmethodical argument is an abbreviated syllogism. On the other, the added premiss makes a different argument: the original had two premisses and was conclusive; the new one has three and is syllogistic; and the original is not thereby shown to have been syllogistic all along. Chrysippus' refusal of one-premiss arguments, which their opponents also explained away as abbreviated two-premiss arguments with a suppressed conditional (Mates 1953, pp. 70 to 77), is the nearest parallel, and it suggests the second reading. Galen presses the relational cases, where the required universal ('things equal to the same are equal to each other') is a mathematical axiom, and reports Posidonius' phrase for them. Whether Posidonius' 'power of an axiom' was a doctrine (the axiom is tacitly present and does logical work without being a premiss) or a label is not recoverable from Galen.",
+          "text": "The unmethodically concluding arguments are the hard case. Take 'you say that you have horns; you say it truly; therefore you have horns', an example of our own on the pattern of Bobzien's first. It is valid; nothing in the premisses is idle; and it is reducible to no indemonstrable, because no premiss is a conditional, conjunction or disjunction. The remedy Bobzien proposes (CHHP pp. 153 to 154; no ancient source reports the Stoics using it; what Alexander says is that such arguments depend on a universal premiss) is to add the conditional formed from the premisses and the conclusion, 'if you say you have horns and say it truly, you have horns', after which the argument is a first indemonstrable whose antecedent is a conjunction. Two readings of that move are possible. On one, the added premiss shows what the original argument always relied on, and the unmethodical argument is an abbreviated syllogism. On the other, the added premiss makes a different argument: the original had two premisses and was conclusive; the new one has three and is syllogistic; and the original is not thereby shown to have been syllogistic all along. Chrysippus' refusal of one-premiss arguments, which their opponents also explained away as abbreviated two-premiss arguments with a suppressed conditional (Mates 1953, ch. 5), is the nearest parallel, and it suggests the second reading. Galen presses the relational cases, where the required universal ('things equal to the same are equal to each other') is a mathematical axiom, and reports Posidonius' phrase for them. Whether Posidonius' 'power of an axiom' was a doctrine (the axiom is tacitly present and does logical work without being a premiss) or a label is not recoverable from Galen.",
           "cites": [
             "82398d6d-ef0d-411b-af47-77c6044ae9d0",
             "78c91994-ccd2-47ac-9eb9-17201baa0783"

@@ -2,7 +2,7 @@
   "course": "phil-801",
   "session_id": 9,
   "title": "Structure: relevance and connexive logic",
-  "generated_at": "2026-12-12T16:34:35.816Z",
+  "generated_at": "2026-12-15T16:28:25.836Z",
   "model": "claude",
   "models_used": [
     "claude"
@@ -14,7 +14,7 @@
   "problems": [],
   "stats": {
     "briefingWords": 321,
-    "sessionWords": 3076,
+    "sessionWords": 3074,
     "parts": 4,
     "distinctCites": 15
   },
@@ -138,7 +138,7 @@
       "title": "Dispute: completeness and the rules the Stoics did not have",
       "paragraphs": [
         {
-          "text": "Mueller and Mignucci added structural rules to make the system complete: reflexivity, monotonicity and contraction. With these and a cut rule, the indemonstrables derive every classically valid form in the vocabulary, and the ancient completeness claim (PH 2.156, DL 7.78) becomes a theorem. Bobzien's objection is that the added rules are the ones the sources show the Stoics rejecting: reflexivity is 'A, therefore A'; monotonicity is redundancy; and the one-premiss arguments the extra rules would admit were rejected by Chrysippus, though Antipater of Tarsus defended them with examples like 'you are breathing, therefore you are living', and their opponents treated such arguments as abbreviated two-premiss arguments with a suppressed conditional (Mates 1953, pp. 70 to 77). A completeness proof that props the system with rules it refused proves the completeness of a different system. Her alternative is to state completeness relative to the Stoic notion of syllogism, with five conditions on the class of arguments to be captured, and to leave the proof open. State the Mueller and Mignucci position fairly: they were reconstructing a calculus that can be compared with the modern one, and they said so; the dispute is about what the ancient completeness claim ranges over.",
+          "text": "Mueller and Mignucci added structural rules to make the system complete: reflexivity, monotonicity and contraction. With these and a cut rule, the indemonstrables derive every classically valid form in the vocabulary, and the ancient completeness claim (PH 2.156, DL 7.78) becomes a theorem. Bobzien's objection is that the added rules are the ones the sources show the Stoics rejecting: reflexivity is 'A, therefore A'; monotonicity is redundancy; and the one-premiss arguments the extra rules would admit were rejected by Chrysippus, though Antipater of Tarsus defended them with examples like 'you are breathing, therefore you are living', and their opponents treated such arguments as abbreviated two-premiss arguments with a suppressed conditional (Mates 1953, ch. 5). A completeness proof that props the system with rules it refused proves the completeness of a different system. Her alternative is to state completeness relative to the Stoic notion of syllogism, with five conditions on the class of arguments to be captured, and to leave the proof open. State the Mueller and Mignucci position fairly: they were reconstructing a calculus that can be compared with the modern one, and they said so; the dispute is about what the ancient completeness claim ranges over.",
           "cites": [
             "85c9ae1b-d29f-4923-98b6-b90d25e9ebd0",
             "50036b75-867c-4135-8612-cd29d25456c7",

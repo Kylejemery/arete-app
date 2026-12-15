@@ -2,7 +2,7 @@
   "course": "phil-801",
   "session_id": 8,
   "title": "The themata: reconstructions",
-  "generated_at": "2026-12-12T16:29:23.180Z",
+  "generated_at": "2026-12-15T16:28:25.799Z",
   "model": "claude",
   "models_used": [
     "claude"
@@ -14,7 +14,7 @@
   "problems": [],
   "stats": {
     "briefingWords": 339,
-    "sessionWords": 4204,
+    "sessionWords": 4202,
     "parts": 5,
     "distinctCites": 10
   },
@@ -42,7 +42,7 @@
       "title": "Three reconstructions",
       "paragraphs": [
         {
-          "text": "Mates (1953, ch. 5 and appendix) set out the indemonstrables as inference schemata and the surviving themata as rules on schemata: the first thema as contraposition of either premiss (he allowed both), the third as Alexander's chaining rule. He argued that the Stoics had a complete propositional logic, with the five as its axioms and the themata as meta-rules of reduction (Mates 1953, pp. 70 to 77), but the claim rests on the Stoic report: he did not show that the rules as attested reduce everything the sources count as syllogistic, and he knew that only the first and third themata are attested. He also conjectured, and flagged it as conjecture, that 'undemonstrated' tracked a distinction between logical and merely Diodorean validity. The Kneales (1962, ch. 3) followed with a system in the natural-deduction style and added what completeness required. Becker (1957), Mueller (1979) and Mignucci (1993, and earlier) made the additions explicit: reflexivity (p ⊢ p), monotonicity (adding premisses preserves validity), contraction, and-elimination, or-introduction, in various combinations, and proved completeness of the result for a classical propositional consequence relation. Bobzien's objection (1996, section 5, pp. 184 to 185) is not that the proofs are wrong but that they prove the wrong thing: each added rule is one the Stoics rejected or lacked (reflexivity, because 'p; therefore p' is not an argument; monotonicity, because of redundancy; and-elimination and or-introduction, because no indemonstrable or thema yields them), so the completeness proved is of a different system, propped up with rules the Stoics did not have.",
+          "text": "Mates (1953, ch. 5 and appendix) set out the indemonstrables as inference schemata and the surviving themata as rules on schemata: the first thema as contraposition of either premiss (he allowed both), the third as Alexander's chaining rule. He argued that the Stoics had a complete propositional logic, with the five as its axioms and the themata as meta-rules of reduction (Mates 1953, ch. 5), but the claim rests on the Stoic report: he did not show that the rules as attested reduce everything the sources count as syllogistic, and he knew that only the first and third themata are attested. He also conjectured, and flagged it as conjecture, that 'undemonstrated' tracked a distinction between logical and merely Diodorean validity. The Kneales (1962, ch. 3) followed with a system in the natural-deduction style and added what completeness required. Becker (1957), Mueller (1979) and Mignucci (1993, and earlier) made the additions explicit: reflexivity (p ⊢ p), monotonicity (adding premisses preserves validity), contraction, and-elimination, or-introduction, in various combinations, and proved completeness of the result for a classical propositional consequence relation. Bobzien's objection (1996, section 5, pp. 184 to 185) is not that the proofs are wrong but that they prove the wrong thing: each added rule is one the Stoics rejected or lacked (reflexivity, because 'p; therefore p' is not an argument; monotonicity, because of redundancy; and-elimination and or-introduction, because no indemonstrable or thema yields them), so the completeness proved is of a different system, propped up with rules the Stoics did not have.",
           "cites": [
             "78c91994-ccd2-47ac-9eb9-17201baa0783",
             "401a8e59-19ef-4e5e-80f0-dbeb990103a0",

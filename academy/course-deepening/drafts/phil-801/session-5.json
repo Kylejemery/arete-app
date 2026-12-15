@@ -2,7 +2,7 @@
   "course": "phil-801",
   "session_id": 5,
   "title": "Validity, invalidity, redundancy",
-  "generated_at": "2026-12-12T16:22:45.536Z",
+  "generated_at": "2026-12-15T16:28:25.759Z",
   "model": "claude",
   "models_used": [
     "claude"
@@ -85,7 +85,7 @@
           ]
         },
         {
-          "text": "Diogenes Laertius 7.195 (Hicks): in the catalogue of Chrysippus's logical works, \"Of Redundant Arguments, addressed to Pasylus, two books\". What it establishes: that the topic was Chrysippus's own and large enough for two books. What it cannot establish: what he said. Do not infer the content of the doctrine from the title. The same stretch of the catalogue lists \"Of the Analysis of Syllogisms\" in Hicks's run of titles, \"Of the Syllogisms under False Figures, five books\" and \"Syllogistic Arguments by Resolution in Indemonstrable Arguments, one book\"; none of them survive. That last title is the nearest we have to Chrysippus's own name for the reduction procedure of sessions 7 and 8.",
+          "text": "Diogenes Laertius 7.195 (Hicks): in the catalogue of Chrysippus's logical works, \"Of Redundant Arguments, addressed to Pasylus, two books\". What it establishes: that the topic was Chrysippus's own and large enough for two books. What it cannot establish: what he said. Do not infer the content of the doctrine from the title. The same stretch of the catalogue lists \"On the Analysis of Syllogisms\" in Hicks's run of titles, \"Of the Syllogisms under False Figures, five books\" and \"Syllogistic Arguments by Resolution in Indemonstrable Arguments, one book\"; none of them survive. That last title is the nearest we have to Chrysippus's own name for the reduction procedure of sessions 7 and 8.",
           "cites": [
             "6a33f045-1c35-4799-92d3-04fe5330989d"
           ]

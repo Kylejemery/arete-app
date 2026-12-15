@@ -14,7 +14,7 @@ export const PHIL801_READING: Record<number, ReadingItem[]> = {
   1: [
     { source: 'Diogenes Laertius', passage: 'Lives VII.76-83 (Hicks)', note: 'The doxographic spine: arguments, syllogisms, the indemonstrables, the themata named.' },
     { source: 'Sextus Empiricus', passage: 'Outlines of Pyrrhonism II.134-167; Against the Logicians II.223-238', note: 'The hostile witness. Read for what he reports and for what his argument needs him to report.' },
-    { source: BOBZIEN_1996, passage: 'pp. 133-145 (sections 1-2)', note: 'How the evidence is sorted: indemonstrables, modes, types, accounts.' },
+    { source: BOBZIEN_1996, passage: 'pp. 133-145 (section 1 and the start of section 2)', note: 'How the evidence is sorted: indemonstrables, modes, types, accounts.' },
     { source: 'Arete Academy', passage: 'docs/corpus/ACQUISITION_PLAN.md, Part 4 (the eight admission tests); themata/evidence/suite.yaml, items S001 and S018', note: 'The exercise material.' },
   ],
   2: [
@@ -49,7 +49,7 @@ export const PHIL801_READING: Record<number, ReadingItem[]> = {
     { source: 'Diogenes Laertius', passage: 'Lives VII.79-81', note: 'The five indemonstrables in order.' },
     { source: 'Sextus Empiricus', passage: 'Against the Logicians II.223-227; Outlines of Pyrrhonism I.69, II.157-158', note: 'The accounts; the many-disjunct fifth; the modes.' },
     { source: 'Cicero', passage: 'Topica 53-57', note: 'Seven basic forms, two of them not Stoic.' },
-    { source: BOBZIEN_1996, passage: 'pp. 133-145 (section 1)', note: '(A1)-(A5) and the 32 subtypes.' },
+    { source: BOBZIEN_1996, passage: 'pp. 133-142 (section 1)', note: '(A1)-(A5) and the 32 subtypes.' },
   ],
   7: [
     { source: 'Apuleius', passage: 'De Interpretatione 209.12-14 (Moreschini)', note: 'The first thema, in Latin.' },
@@ -57,10 +57,10 @@ export const PHIL801_READING: Record<number, ReadingItem[]> = {
     { source: 'Simplicius', passage: 'in De Caelo 237.2-4 (Heiberg)', note: 'The other third thema.' },
     { source: 'Galen', passage: 'On the Doctrines of Hippocrates and Plato II.3.18-19; Institutio Logica 6.5', note: 'The themata grouped; Antipater\'s shorter analysis.' },
     { source: 'Sextus Empiricus', passage: 'Against the Logicians II.229-238', note: 'Worked analyses and the dialectical theorem at 231.' },
-    { source: BOBZIEN_1996, passage: 'pp. 145-153 (section 2)', note: 'Why Simplicius over Alexander.' },
+    { source: BOBZIEN_1996, passage: 'pp. 142-152 (section 2)', note: 'Why Simplicius over Alexander.' },
   ],
   8: [
-    { source: BOBZIEN_1996, passage: 'pp. 153-175 (sections 3-4)', note: 'T1-T4, the hidden-structure types, the decision procedure, the check against the testimonia.' },
+    { source: BOBZIEN_1996, passage: 'pp. 152-181 (sections 3-4)', note: 'T1-T4, the hidden-structure types, the decision procedure, the check against the testimonia.' },
     { source: 'Frede', passage: 'Die stoische Logik (1974), pp. 172-196', note: 'The rival reconstruction, read through Bobzien\'s notes 45, 49, 50, 54 if the book is not to hand.' },
     { source: 'Mates', passage: 'Stoic Logic (1953), ch. 5', note: 'The Alexander-based reconstruction.' },
     { source: 'Origen', passage: 'Contra Celsum VII.15', note: 'Two mode-forming premisses.' },
