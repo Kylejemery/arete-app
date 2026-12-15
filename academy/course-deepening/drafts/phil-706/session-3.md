@@ -71,7 +71,7 @@ This brings back session 2 with a sharper edge. Epictetus said that the thief ac
 1. Seneca, On Anger 1.1 (tr. Aubrey Stewart) [11b2739c-41be-4e31-adcf-4e54219d6703]
 2. Seneca, On Anger 1.2–1.3 (tr. Aubrey Stewart) [81700b28-42d0-46a9-a89d-fddd25b7818c]
 3. Seneca, On Anger 1.3 (tr. Aubrey Stewart) [2c1d6f79-03b7-452e-baea-14018da8be98]
-4. Seneca, On Anger 1.10–2.1 (tr. Aubrey Stewart) [2935087f-84ca-45ce-b3af-28fa4c6f8582]
+4. Seneca, On Anger 1.21–2.1 (tr. Aubrey Stewart) [2935087f-84ca-45ce-b3af-28fa4c6f8582]
 5. Seneca, On Anger 2.3–2.4 (tr. Aubrey Stewart) [b3e0a8c3-c364-4cda-afc8-7a3b4606e610]
 6. Aulus Gellius, Attic Nights 19.1 (tr. John C. Rolfe) [fb4ed988-a2b5-4dd7-8da1-cee2782a3ca6]
 7. Aulus Gellius, Attic Nights 19.1 (tr. John C. Rolfe) [05423f4f-4736-4773-90b3-fae84433cfe8]
