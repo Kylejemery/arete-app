@@ -2,7 +2,7 @@
   "course": "phil-801",
   "session_id": 3,
   "title": "The conditional and the other connectives",
-  "generated_at": "2026-12-12T16:16:19.947Z",
+  "generated_at": "2026-12-15T16:28:25.712Z",
   "model": "claude",
   "models_used": [
     "claude"
@@ -14,7 +14,7 @@
   "problems": [],
   "stats": {
     "briefingWords": 347,
-    "sessionWords": 3027,
+    "sessionWords": 3057,
     "parts": 4,
     "distinctCites": 15
   },
@@ -30,7 +30,7 @@
       ]
     },
     {
-      "text": "The session's difficulty is threefold. First, the connection criterion uses 'conflict' (μάχη, machē), and no surviving text defines it. Second, the same relation reappears in the Stoic criterion of validity (PH 2.137; DL 7.77), so that validity is defined through the conditional and the conditional through conflict, and whether that is a circle or a single primitive is disputed. Third, the other connectives are not simply truth-functional either: the Stoic disjunction is exclusive, Diogenes saying that the connective \"guarantees that one or other of the alternatives is false\" (DL 7.72; compare Gellius 16.8.13 to 14), and Chrysippus advised the Chaldean astrologers to state their theorems as negated conjunctions rather than conditionals (Cicero, Fat. 12 to 15), which shows that the conditional was stronger than material implication and the negated conjunction weaker. The Themata project encodes the conditional reading as a parameter for exactly this reason.",
+      "text": "The session's difficulty is threefold. First, the connection criterion uses 'conflict' (μάχη, machē), and no surviving text defines it. Second, the same relation reappears in the Stoic criterion of validity (PH 2.137; DL 7.77), so that validity is defined through the conditional and the conditional through conflict, and whether that is a circle or a single primitive is disputed. Third, the other connectives are not simply truth-functional either: the Stoic disjunction is exclusive, Diogenes saying that the connective \"guarantees that one or other of the alternatives is false\" (DL 7.72; compare Gellius 16.8.12 to 14), and Chrysippus advised the Chaldean astrologers to state their theorems as negated conjunctions rather than conditionals (Cicero, Fat. 12 to 15), which shows that the conditional was stronger than material implication and the negated conjunction weaker. The Themata project encodes the conditional reading as a parameter for exactly this reason.",
       "cites": [
         "0188bfdf-30f2-4517-8244-1fa27d5ae588",
         "dfd1d864-021a-4b4a-b9b6-71223d8d16fb",
@@ -114,14 +114,14 @@
           ]
         },
         {
-          "text": "Sextus, PH 2.137 and M 8.415 to 417 (paraphrased). The validity criterion: an argument is valid when the conditional whose antecedent is the conjunction of the premisses and whose consequent is the conclusion is sound. Sextus adds that the Stoics therefore judge arguments by the same criterion as conditionals. DL 7.77 states the criterion differently: an argument is inconclusive when the contradictory of the conclusion is not incompatible with the conjunction of the premisses. The two statements agree if 'conflict' in the conditional criterion and 'incompatibility' in the argument criterion are one relation. Mates (1953, ch. 5) takes them to agree and calls the result the Stoic counterpart of the deduction theorem; Bobzien (CHHP pp. 108 to 110) reads the same passages as a criterion stated twice, once for each level.",
+          "text": "Sextus, PH 2.137 and M 8.415 to 417 (paraphrased). The validity criterion: an argument is valid when the conditional whose antecedent is the conjunction of the premisses and whose consequent is the conclusion is sound. Sextus adds that the Stoics therefore judge arguments by the same criterion as conditionals. DL 7.77 states the criterion differently: an argument is inconclusive when the contradictory of the conclusion is not incompatible with the conjunction of the premisses. The two statements agree if 'conflict' in the conditional criterion and 'incompatibility' in the argument criterion are one relation. Mates (1953, ch. 5) takes them to agree and calls the result the Stoic counterpart of the deduction theorem; Bobzien (CHHP p. 123) reads the two reports as one criterion, the Chrysippean test for the conditional applied again at the level of arguments, and counts it a weakness that one concept of consequence has to serve both levels.",
           "cites": [
             "bb329ba6-71a0-4bd3-8178-77231d997169",
             "0a067341-0d1f-4b6f-ba8b-56dd386eac24"
           ]
         },
         {
-          "text": "Gellius, Noctes Atticae 16.8.9 to 14 (Latin; Beloe 1795 is public domain and poor; translate from the Latin; not in the corpus). 16.8.9 to 12: the axioma, the conditional (conexum), the conjunction (coniunctum); 16.8.13: the disjunction, with the example 'pleasure is either good or bad or neither good nor bad'; all the disjuncts must be in conflict (pugnantia) with one another and their contradictories (quae ἀντικείμενα Graeci dicunt) also in conflict; of all the disjuncts one must be true and the rest false; 16.8.14: a disjunction that lacks this is not a disjunction but a sub-disjunction (παραδιεζευγμένον). What it establishes: the exclusive, exhaustive disjunction with more than two disjuncts, which is why the fifth indemonstrable with several disjuncts (PH 1.69) does not reduce to the two-disjunct form (so the fact sheet; Bobzien 1996 does not discuss the passage). What it cannot: whether Chrysippus required exhaustiveness as well as exclusivity; Gellius is a 2nd-century Latin miscellanist reporting from a handbook, and his 'sub-disjunction' is not attributed to any Stoic by name.",
+          "text": "Gellius, Noctes Atticae 16.8.9 to 14 (Latin; Beloe 1795 is public domain and poor; translate from the Latin; not in the corpus). 16.8.9 to 11: the conditional (conexum) and the conjunction (coniunctum), following the account of the axioma earlier in the chapter; 16.8.12: the disjunction, with the example 'pleasure is either good or bad or neither good nor bad'; 16.8.13: all the disjuncts must be in conflict (pugnantia) with one another and their contradictories (quae ἀντικείμενα Graeci dicunt) also in conflict; of all the disjuncts one must be true and the rest false; 16.8.14: a disjunction that lacks this is not a disjunction but a sub-disjunction (παραδιεζευγμένον). What it establishes: the exclusive, exhaustive disjunction with more than two disjuncts, which is why the fifth indemonstrable with several disjuncts (PH 1.69) does not reduce to the two-disjunct form (so the fact sheet; Bobzien 1996 does not discuss the passage). What it cannot: whether Chrysippus required exhaustiveness as well as exclusivity; Gellius is a 2nd-century Latin miscellanist reporting from a handbook, and his 'sub-disjunction' is not attributed to any Stoic by name.",
           "cites": [
             "abad08b2-9df3-4113-aa12-c6872e3114b0"
           ]
