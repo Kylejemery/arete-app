@@ -8563,6 +8563,22 @@ enchiridion.init({
   webAppUrl: WEB_APP_URL,
 });
 
+// Agora report alerts: email the editor and push to the editor's phone when a
+// reader reports an essay or a comment (server/lib/agora-report-alerts.js).
+// AGORA_REPORT_ALERTS=off turns the sweep off without a code change.
+if (process.env.AGORA_REPORT_ALERTS !== 'off') {
+  const { Expo } = require('expo-server-sdk');
+  require('./lib/agora-report-alerts').startAgoraReportAlerts({
+    supabase,
+    resend,
+    fromEmail: INVITE_FROM_EMAIL,
+    toEmail: process.env.AGORA_REPORT_ALERT_EMAIL || CONTACT_TO_EMAIL,
+    reviewUrl: `${WEB_APP_URL}/agora/review`,
+    expo: new Expo(),
+    isExpoPushToken: t => Expo.isExpoPushToken(t),
+  });
+}
+
 app.listen(PORT, () => {
   console.log(`Server running on port ${PORT}`);
   if (CLAUDE_API_KEY) {

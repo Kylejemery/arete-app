@@ -106,6 +106,11 @@ function NotificationTapHandler() {
         breadcrumb('notification tap: cabinet');
         markNotificationNavigation();
         router.push('/cabinet' as any);
+      } else if (data?.route === '/agora/review') {
+        // Editor alert: a reader reported an Agora essay or comment.
+        breadcrumb('notification tap: agora report');
+        markNotificationNavigation();
+        router.push('/agora/review' as any);
       }
     };
 
