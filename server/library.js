@@ -272,8 +272,27 @@ function scrubArtifacts(text) {
   t = t.replace(/\[Illustration[^\]]*\]/gi, ' ');
   t = t.replace(/\[\d+\]/g, '');
   t = t.replace(/\{\d+\}/g, '');
+  // lettered note calls glued to the word before them ("Hamilcar.[BX]",
+  // "laws,[CG]"). A bracketed capital that opens a word ("[I]t") is an
+  // editor's restoration, not a note call, and stays.
+  t = t.replace(/(?<=\S)\[[A-Z]{1,2}\](?![A-Za-z])/g, '');
   t = t.replace(/_([^_]{1,240}?)_/g, '$1'); // _emphasis_ → plain
   t = t.replace(/_/g, '');                  // stray unpaired underscores
+  // Miller's De Officiis (Gutenberg) sets its marginal notes between hashes
+  // ("#Moral rectitude and secret sin.#") and its section numbers between
+  // asterisks ("*37*", now and then "*(55)*"). The notes go, as
+  // [Sidenote: …] does; the numbers stay as section marks, since readings
+  // are cited by them.
+  t = t.replace(/(?<=^|\s)#[A-Za-z(§][^#]{0,240}?#(?=\s|$)/g, ' ');
+  t = t.replace(/(?<=^|\s)\*\(?(\d{1,3})\)?\*(?=\s|$)/g, '§$1');
+  // De Natura Deorum carries its source's metadata line before every section
+  // ("Event Date: -50 LA SECTION 2.153.").
+  t = t.replace(/\bEvent Date:\s*-?\d+\s+[A-Z]{2}\b/g, ' ');
+  // Diogenes Laertius VII marks its sections "SECTION 121. ." with a stray
+  // second stop.
+  t = t.replace(/\b(SECTION\s+\d+(?:\.\d+)*)\.\s*\.(?!\.)/g, '$1.');
+  // a Gutenberg double hyphen is a dash
+  t = t.replace(/(?<=[^\s-])--(?=[^\s-])/g, '—').replace(/(?<=\S) -- (?=\S)/g, ' — ');
   return t.replace(/\s+/g, ' ').replace(/ ([,.;:!?])/g, '$1').trim();
 }
 
@@ -285,7 +304,7 @@ function formatReadable(text) {
   // before, so numbers and numerals inside running prose are left alone.
   const SENT_END = `(?<=[^\\d][.!?…]["'”’]*) `;
   t = t.replace(new RegExp(`${SENT_END}(CHAP\\.\\s+[IVXLCDM]+\\.)`, 'g'), '\n\n$1');
-  t = t.replace(new RegExp(`${SENT_END}((?:CHAPTER|LETTER|BOOK|PART|SECTION)\\s+(?:THE\\s+)?[IVXLCDM0-9]+\\.?)(?= ?[A-Z“"'])`, 'g'), '\n\n$1');
+  t = t.replace(new RegExp(`${SENT_END}((?:CHAPTER|LETTER|BOOK|PART|SECTION)\\s+(?:THE\\s+)?(?:[IVXLCDM]+|\\d+(?:\\.\\d+)*)\\.?)(?= ?[A-Z“"'])`, 'g'), '\n\n$1');
   // all-caps source headings ("OF SENECA’S WRITINGS.") stand on their own line
   t = t.replace(new RegExp(`${SENT_END}([A-Z][A-Z’']+(?: [A-Z][A-Z’']+){1,5}\\.)(?= [“"']?[A-Z])`, 'g'), '\n\n$1\n\n');
   t = t.replace(new RegExp(`${SENT_END}(?<!(?:CHAP|CHAPTER|LETTER|BOOK|PART|SECTION)\\. )([IVXLCDM]{2,}\\.?)(?= [“"']?[A-Z])`, 'g'), '\n\n$1');
@@ -303,8 +322,8 @@ function formatReadable(text) {
     const m = b.match(HEADING_OPEN);
     if (!m) return [b];
     const marker = m[1].trim();
-    const title = trimTitle(m[2] || '');
-    const rest = b.slice(m[0].length).trim();
+    const { title, spill } = splitTitle(m[2] || '');
+    const rest = [spill, b.slice(m[0].length).trim()].filter(Boolean).join(' ');
     const out = [marker];
     if (title) out.push(title);
     if (rest) out.push(rest);
@@ -323,18 +342,26 @@ function formatReadable(text) {
 // The title run stops at the next marker word, so a contents page ("BOOK I
 // BOOK II BOOK III …") reads as separate markers, not one long title.
 const TITLE_RUN = `((?:(?!(?:BOOK|CHAPTER|CHAP\\.|LETTER|PART|SECTION)\\b)[A-Z][A-Z’'\\-,;:]*\\.?\\s+){0,16}(?!(?:BOOK|CHAPTER|CHAP\\.|LETTER|PART|SECTION)\\b)[A-Z][A-Z’'\\-,;:]*[.!?]?)`;
-const HEADING_OPEN = new RegExp(`^((?:CHAP\\.|CHAPTER|BOOK|LETTER|PART|SECTION|Chapter|Book|Letter|Part|Section)\\s+(?:THE\\s+)?[IVXLCDM0-9]+\\.?)(?:\\s+${TITLE_RUN})?(?=\\s|$)`);
+const HEADING_OPEN = new RegExp(`^((?:CHAP\\.|CHAPTER|BOOK|LETTER|PART|SECTION|Chapter|Book|Letter|Part|Section)\\s+(?:THE\\s+)?(?:[IVXLCDM]+|\\d+(?:\\.\\d+)*)\\.?)(?:\\s+${TITLE_RUN})?(?=\\s|$)`);
 
 // The all-caps run can swallow the first word of the prose when that word is
-// a single capital ("…WHERE THE TRUE ARE WANTING A gentleman"). Drop trailing
-// one-letter words, a leading numeral that repeats the marker's ("LETTER 14.
-// XIV. ON THE REASONS…"), and refuse titles that are only one short word.
-function trimTitle(raw) {
+// a single capital ("…WHERE THE TRUE ARE WANTING A gentleman", "SECTION
+// 2.154. I am now to prove"). Drop trailing one-letter words, a leading
+// numeral that repeats the marker's ("LETTER 14. XIV. ON THE REASONS…"), and
+// refuse titles that are only one short word. The words a title gives up
+// that belong to the prose come back as `spill`, so the prose keeps them.
+function splitTitle(raw) {
   const words = raw.trim().split(/\s+/).filter(Boolean);
   if (words.length > 1 && /^[IVXLCDM]+\.?$/.test(words[0])) words.shift();
-  while (words.length > 1 && /^[A-Z][.!?]?$/.test(words[words.length - 1])) words.pop();
-  if (words.length === 1 && words[0].replace(/[.!?]/g, '').length < 3) return '';
-  return words.join(' ');
+  const spill = [];
+  while (words.length > 1 && /^[A-Z][.!?]?$/.test(words[words.length - 1])) spill.unshift(words.pop());
+  if (words.length === 1 && words[0].replace(/[.!?]/g, '').length < 3) {
+    return { title: '', spill: [...words, ...spill].join(' ') };
+  }
+  return { title: words.join(' '), spill: spill.join(' ') };
+}
+function trimTitle(raw) {
+  return splitTitle(raw).title;
 }
 
 // Where each chunk begins in the formatted folio, as a paragraph index.
