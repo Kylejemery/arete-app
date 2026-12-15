@@ -94,7 +94,7 @@ Two warnings as you work. First, give the exercise time. Seneca's remedy of dela
 14. Marcus Aurelius, Meditations 5.6 (tr. George Long) [abcdade9-0ada-49ff-b683-7143290e6595]
 15. Marcus Aurelius, Meditations 7.22 (tr. George Long) [659a3b9c-ebcd-4d47-b0d1-79242823208f]
 16. Marcus Aurelius, Meditations 12.26 (tr. George Long) [54435f6c-2bfb-4f50-ae48-03d2829fcc0a]
-17. Seneca, On Anger 2.10 (tr. Aubrey Stewart) [4523a053-e418-4889-b936-fa6cffbbf013]
+17. Seneca, On Anger 2.28–2.29 (tr. Aubrey Stewart) [4523a053-e418-4889-b936-fa6cffbbf013]
 18. Seneca, On Anger 3.11–3.12 (tr. Aubrey Stewart) [f0c39907-91f8-4fe2-b56b-6787d2b1abdc]
 19. Marcus Aurelius, Meditations 1.7 (tr. George Long) [72b1afa1-fffe-425f-909b-8c36db2d5091]
 20. Marcus Aurelius, Meditations 1.9 (tr. George Long) [881a85bb-57dc-44c9-89f3-df46196d9cb2]

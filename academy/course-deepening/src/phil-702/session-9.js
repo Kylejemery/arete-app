@@ -40,7 +40,7 @@ module.exports = {
     m12_26: M('54435f6c-2bfb-4f50-ae48-03d2829fcc0a', '12.26'),
     e1_12: E('ab0ee8cf-e868-4909-9c7e-3a1168bafaa9', '1.12'),
     e1_28: E('dfecb012-a5f9-4b35-a128-1b8216ae761a', '1.28'),
-    angerDelay: S('4523a053-e418-4889-b936-fa6cffbbf013', 'Seneca', 'On Anger', 'primary', 'Aubrey Stewart', '2.10'),
+    angerDelay: S('4523a053-e418-4889-b936-fa6cffbbf013', 'Seneca', 'On Anger', 'primary', 'Aubrey Stewart', '2.28–2.29'),
     angerPis: S('f0c39907-91f8-4fe2-b56b-6787d2b1abdc', 'Seneca', 'On Anger', 'primary', 'Aubrey Stewart', '3.11–3.12'),
     finCato: S('5f95a562-4151-434f-ae3e-0da55c848d36', 'Cicero', 'De Finibus', 'primary', 'C.D. Yonge'),
     finCircle: S('ed3fdb0e-4ea3-4a20-8495-5136ae72e378', 'Cicero', 'De Finibus', 'primary', 'C.D. Yonge'),

@@ -2242,7 +2242,7 @@ export const PHIL702_DEEPENED: Record<number, DeepenedSession> = {
         "chunk": "54435f6c-2bfb-4f50-ae48-03d2829fcc0a"
       },
       {
-        "label": "Seneca, On Anger 2.10 (tr. Aubrey Stewart)",
+        "label": "Seneca, On Anger 2.28–2.29 (tr. Aubrey Stewart)",
         "author": "Seneca",
         "work": "On Anger",
         "chunk": "4523a053-e418-4889-b936-fa6cffbbf013"
