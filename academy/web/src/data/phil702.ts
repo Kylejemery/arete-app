@@ -366,7 +366,7 @@ export const PHIL_702_SESSIONS_SOURCE: Phil702Session[] = [
         answer: "Nobody does wrong willingly: people who act badly hold a false belief about what is genuinely good. They are mistaken, not evil.",
       },
       {
-        question: "8. Why does Marcus compare anger at a wrongdoer to anger at someone for not knowing mathematics?",
+        question: "8. The session compares anger at a wrongdoer to anger at someone for not knowing mathematics. What is the point of the comparison?",
         answer: "Because bad behavior stems from ignorance of the good — a cognitive error. Being angry at the error is as misplaced as resenting ignorance of a subject the person was never taught.",
       },
       {
@@ -441,8 +441,8 @@ export const PHIL_702_SESSIONS_SOURCE: Phil702Session[] = [
         answer: "Because man has nothing more secure to which he can fly for refuge: a ruling faculty that refuses assent to false impressions cannot be taken by anything external. The citadel holds only while the gate is guarded.",
       },
       {
-        question: "6. What is phantasia in its undisciplined form, and why does Marcus say 'cut it short' (VII.29)?",
-        answer: "Undisciplined phantasia is unchecked imagination, the source of most unnecessary suffering. Cutting it short means refusing to let the impression elaborate into catastrophe before it has been examined.",
+        question: "6. What is phantasia in its undisciplined form, and what does Marcus mean by 'Wipe out the imagination' (VII.29)?",
+        answer: "Undisciplined phantasia is unchecked imagination, the source of most unnecessary suffering. Wiping it out means cutting it short, refusing to let the impression elaborate into catastrophe before it has been examined.",
       },
       {
         type: 'mc',
@@ -531,7 +531,7 @@ export const PHIL_702_SESSIONS_SOURCE: Phil702Session[] = [
         answer: "It does not soothe by minimizing; it removes the noise of false urgency so you can see clearly what is actually worth wanting and doing. Its value is clarity about value, not emotional consolation.",
       },
       {
-        question: "6. Why does Marcus say fearing death is 'the most basic form of the discipline of desire failing'?",
+        question: "6. Why can fearing death be called the most basic failure of the discipline of desire?",
         answer: "Because death is the condition of every living thing — the nature of things itself. To fear it is to be averse to reality as it necessarily is, which is precisely a failure to want and accept rightly.",
       },
       {
@@ -630,8 +630,8 @@ export const PHIL_702_SESSIONS_SOURCE: Phil702Session[] = [
         answer: "A heightened quality of presence: the question 'is this how I want to spend this hour?' becomes sharper, and one lives more deliberately and less postponingly rather than more morbidly.",
       },
       {
-        question: "9. Describe Marcus's specific death-imagining exercise.",
-        answer: "He imagines his death and asks what he would regret, what he would do differently, and what he wishes he had paid more attention to — using the discomfort to surface useful information.",
+        question: "9. Describe the death exercise Marcus sets himself in Meditations VII.56 and V.31.",
+        answer: "He considers himself already dead, his life complete up to the present, and treats whatever time follows as a remainder to be lived according to nature. He then reviews how he has behaved toward the people in his life and what he has borne, using the discomfort of the review to surface useful information.",
       },
       {
         question: "10. What 'information the philosophical practitioner needs' does the exercise provide?",
@@ -707,7 +707,7 @@ export const PHIL_702_SESSIONS_SOURCE: Phil702Session[] = [
       },
       {
         question: "6. What do Marcus's Book IV.23 and Seneca's De Providentia 4.7 together reveal about adversity?",
-        answer: "Marcus affirms whatever the cosmos brings ('Everything harmonizes with me, which is harmonious to thee, O Universe'); Seneca supplies the training account — 'quos deus probat, exercet,' whom god approves, he trains. Adversity is the regimen of providence; resistance causes suffering, engagement causes growth.",
+        answer: "Marcus affirms whatever the cosmos brings ('Everything harmonizes with me, which is harmonious to thee, O Universe'); Seneca supplies the training account: god hardens, reviews and exercises those he tests and loves, which is often shortened to 'whom god approves, he trains'. Adversity is the regimen of providence; resistance causes suffering, engagement causes growth.",
       },
       {
         question: "7. What is the first question to ask when something unwelcome happens, and why does it precede 'how do I fix this'?",
@@ -774,7 +774,7 @@ export const PHIL_702_SESSIONS_SOURCE: Phil702Session[] = [
         explanation: "Every person acting badly believes, at that moment, they are pursuing a genuine good. The belief is false, but the cause is mistaken judgment, not malice — which changes the appropriate response.",
       },
       {
-        question: "2. In Book II.1, what is the significance of the phrase 'through ignorance'?",
+        question: "2. In Book II.1, what is the significance of the phrase 'by reason of their ignorance of what is good and evil'?",
         answer: "It locates the cause of bad behavior accurately — as an error of judgment rather than a malicious will. This is not an excuse but a precise diagnosis that changes the appropriate response.",
       },
       {
@@ -809,7 +809,7 @@ export const PHIL_702_SESSIONS_SOURCE: Phil702Session[] = [
         answer: "That reason, properly developed, extends concern outward from the self to encompass all rational beings — the circle of care widens as reason matures.",
       },
       {
-        question: "10. What does it mean that Marcus considered himself 'a citizen of the world before a citizen of Rome'?",
+        question: "10. What does it mean that Marcus calls Rome his city 'so far as I am Antoninus' and the world his city 'so far as I am a man' (VI.44)?",
         answer: "His concern for his subjects expressed a cosmopolitan Stoic ethics grounded in oikeiōsis — obligation to all rational beings — rather than mere imperial duty. The three disciplines are the practice of becoming worthy of that world-citizenship.",
       },
     ],

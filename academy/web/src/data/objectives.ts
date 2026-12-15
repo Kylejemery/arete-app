@@ -100,7 +100,7 @@ export const SESSION_OBJECTIVES: Record<string, Record<number, Objective[]>> = {
       { id: 'phil702-s4-obj3', description: "Apply duty-without-requiring-cooperation to a real obligation of their own." },
     ],
     5: [
-      { id: 'phil702-s5-obj1', description: "Define the hēgemonikon and hupolēpsis, and unpack 'life is opinion' (III.16) precisely." },
+      { id: 'phil702-s5-obj1', description: "Define the hēgemonikon and hupolēpsis, and unpack 'life is opinion' (IV.3) precisely." },
       { id: 'phil702-s5-obj2', description: 'Explain the guard at the gate and the pause between impression and assent.' },
       { id: 'phil702-s5-obj3', description: 'Report catching and examining one of their own impressions at the gate.' },
     ],

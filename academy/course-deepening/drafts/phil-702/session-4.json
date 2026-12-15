@@ -2,19 +2,19 @@
   "course": "phil-702",
   "session_id": 4,
   "title": "The Discipline of Action: Doing Your Duty Without Attachment",
-  "generated_at": "2026-12-11T01:27:10.201Z",
+  "generated_at": "2026-12-15T18:50:21.300Z",
   "model": "claude",
   "models_used": [
     "claude"
   ],
   "effort": null,
   "method": "Written in a Claude thread from rag_corpus searches, no API run. Every quotation was checked against the stored passage by SQL.",
-  "sql_checked_at": "2026-12-11: 65 quotations and 29 cited passages checked against rag_corpus, 0 failed",
+  "sql_checked_at": "2026-12-15: 66 quotations and 29 cited passages checked against rag_corpus, 0 failed",
   "status": "accepted",
   "problems": [],
   "stats": {
     "briefingWords": 434,
-    "sessionWords": 2781,
+    "sessionWords": 2782,
     "parts": 4,
     "distinctCites": 29
   },
@@ -57,7 +57,7 @@
       "title": "Duty Measured by Relations",
       "paragraphs": [
         {
-          "text": "The Stoics did not begin their account of duty with rules. They began with an observation about living things. Every animal, from the moment it is born, cares for its own constitution, seeks what preserves it and shrinks from what threatens it. This is oikeiōsis, the sense that something belongs to you and concerns you. Hicks, following Cicero's account, traces how it develops in a human being. First comes the primary duty of self-preservation; \"next, that it should cleave to all that is in harmony with nature and spurn all that is not\". Then something new happens. As soon as a person \"has seen the regular order and harmony ofconduct, he then values that harmony far higher than all the objects for which he had felt the earliest affection\". The care that began with the self widens to family, city and finally the whole human race, and what it comes to value most is not any object but the right ordering of conduct itself.",
+          "text": "The Stoics did not begin their account of duty with rules. They began with an observation about living things. Every animal, from the moment it is born, cares for its own constitution, seeks what preserves it and shrinks from what threatens it. This is oikeiōsis, the sense that something belongs to you and concerns you. Hicks, following Cicero's account, traces how it develops in a human being. First comes the primary duty of self-preservation; \"next, that it should cleave to all that is in harmony with nature and spurn all that is not\". Then something new happens. As soon as a person \"has seen the regular order and harmony\" of conduct, \"he then values that harmony far higher than all the objects for which he had felt the earliest affection\". The care that began with the self widens to family, city and finally the whole human race, and what it comes to value most is not any object but the right ordering of conduct itself.",
           "cites": [
             "e45568e6-43ad-470f-8688-d20b46e8e751"
           ]

@@ -1,7 +1,15 @@
 // PHIL 702 — Required Reading (data seed)
-// Transcribed verbatim from PHIL_701_704_Required_Reading.docx.
-// Not yet wired into any component — a data seed for the future PHIL 702 build.
-// Keyed by session number (1–11).
+// Transcribed from PHIL_701_704_Required_Reading.docx and shown on each session
+// through curriculum.ts. Keyed by session number (1–11).
+//
+// Chapter numbers were checked on 2026-12-15 against the publishers' contents
+// pages for The Inner Citadel (Harvard, 1998: ten chapters), Philosophy as a
+// Way of Life (Blackwell, 1995) and Sellars, The Art of Living (2nd ed.), and
+// corrected where the number did not match the topic in the note. Sessions 6
+// and 7 pointed at Inner Citadel chapters that do not cover the topic (there is
+// no chapter 11), so they now point at the matching essays in Philosophy as a
+// Way of Life. Meditations ranges follow Long's chapter counts (V has 37
+// chapters, VI has 59).
 
 export interface ReadingItem {
   source: string;
@@ -33,7 +41,7 @@ export const PHIL702_READING: Record<number, ReadingItem[]> = {
     },
     {
       "source": "Sellars, The Art of Living (2003)",
-      "passage": "Ch. 6 — \"Marcus Aurelius and the Art Practised\"",
+      "passage": "Ch. 7 — \"Exercises in the Meditations of Marcus Aurelius\"",
       "note": "The Meditations as the art of living put into daily practice. PHIL 702 Session 1."
     }
   ],
@@ -56,27 +64,27 @@ export const PHIL702_READING: Record<number, ReadingItem[]> = {
       "note": "Primary text — required reading."
     },
     {
-      "source": "Hadot, Inner Citadel Ch. 4",
-      "passage": "as assigned",
+      "source": "Hadot, Inner Citadel Ch. 7",
+      "passage": "\"The Discipline of Desire, or Amor Fati\"",
       "note": "Extended Hadot treatment of the first discipline."
     }
   ],
   "4": [
     {
       "source": "Marcus Aurelius",
-      "passage": "Meditations V.9–36; VI.1–20",
+      "passage": "Meditations V.9–37; VI.1–20",
       "note": "Primary text — required reading."
     },
     {
-      "source": "Hadot, Inner Citadel Ch. 5",
-      "passage": "as assigned",
+      "source": "Hadot, Inner Citadel Ch. 8",
+      "passage": "\"The Discipline of Action, or Action in the Service of Mankind\"",
       "note": "Extended Hadot treatment of the second discipline."
     }
   ],
   "5": [
     {
       "source": "Marcus Aurelius",
-      "passage": "Meditations VI.21–54; VII.1–20",
+      "passage": "Meditations VI.21–59; VII.1–20",
       "note": "Primary text — required reading."
     },
     {
@@ -92,9 +100,9 @@ export const PHIL702_READING: Record<number, ReadingItem[]> = {
       "note": "Primary text — required reading."
     },
     {
-      "source": "Hadot, Inner Citadel Ch. 8",
-      "passage": "as assigned",
-      "note": "View from above, fate, cosmic consciousness."
+      "source": "Hadot, PhWoL Ch. 9",
+      "passage": "\"The View from Above\"",
+      "note": "The view from above and cosmic consciousness."
     }
   ],
   "7": [
@@ -104,8 +112,8 @@ export const PHIL702_READING: Record<number, ReadingItem[]> = {
       "note": "Primary text — required reading."
     },
     {
-      "source": "Hadot, Inner Citadel Ch. 11",
-      "passage": "as assigned",
+      "source": "Hadot, PhWoL Ch. 3",
+      "passage": "\"Spiritual Exercises\" (the part on learning to die)",
       "note": "Meditating on death as transformation of perception."
     }
   ],
@@ -116,14 +124,14 @@ export const PHIL702_READING: Record<number, ReadingItem[]> = {
       "note": "Primary text — required reading."
     },
     {
-      "source": "Hadot, Inner Citadel Ch. 9",
-      "passage": "as assigned",
-      "note": "The hēgemonikon as the inviolable inner space."
+      "source": "Hadot, Inner Citadel Ch. 7",
+      "passage": "\"The Discipline of Desire, or Amor Fati\" (reread from Session 3)",
+      "note": "Amor fati and concentration on the now as core Stoic exercise."
     },
     {
-      "source": "Hadot, Inner Citadel Ch. 10",
-      "passage": "as assigned",
-      "note": "Concentration on the now as core Stoic exercise."
+      "source": "Hadot, Inner Citadel Ch. 6",
+      "passage": "\"The Inner Citadel, or the Discipline of Assent\" (reread from Session 5)",
+      "note": "The hēgemonikon as the inviolable inner space."
     }
   ],
   "9": [
@@ -162,8 +170,8 @@ export const PHIL702_READING: Record<number, ReadingItem[]> = {
       "note": "Primary text — required reading."
     },
     {
-      "source": "Hadot, PhWoL Ch. 4",
-      "passage": "as assigned",
+      "source": "Hadot, PhWoL Ch. 6",
+      "passage": "\"Marcus Aurelius\"",
       "note": "The Meditations as spiritual exercise. Essential for PHIL 702."
     },
     {

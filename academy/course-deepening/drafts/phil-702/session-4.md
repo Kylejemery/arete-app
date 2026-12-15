@@ -1,6 +1,6 @@
 # Session 4: The Discipline of Action: Doing Your Duty Without Attachment
 
-_Passed every check. Briefing 434 words, main session 2781 words, 29 passages cited. Written in a thread from the corpus; every quotation checked against rag_corpus by SQL._
+_Passed every check. Briefing 434 words, main session 2782 words, 29 passages cited. Written in a thread from the corpus; every quotation checked against rag_corpus by SQL._
 
 ## Pre-seminar briefing
 
@@ -16,7 +16,7 @@ Bring one sentence with you, the shortest rule in the notebook, from Meditations
 
 ## Duty Measured by Relations
 
-The Stoics did not begin their account of duty with rules. They began with an observation about living things. Every animal, from the moment it is born, cares for its own constitution, seeks what preserves it and shrinks from what threatens it. This is oikeiōsis, the sense that something belongs to you and concerns you. Hicks, following Cicero's account, traces how it develops in a human being. First comes the primary duty of self-preservation; "next, that it should cleave to all that is in harmony with nature and spurn all that is not". Then something new happens. As soon as a person "has seen the regular order and harmony ofconduct, he then values that harmony far higher than all the objects for which he had felt the earliest affection". The care that began with the self widens to family, city and finally the whole human race, and what it comes to value most is not any object but the right ordering of conduct itself. [1]
+The Stoics did not begin their account of duty with rules. They began with an observation about living things. Every animal, from the moment it is born, cares for its own constitution, seeks what preserves it and shrinks from what threatens it. This is oikeiōsis, the sense that something belongs to you and concerns you. Hicks, following Cicero's account, traces how it develops in a human being. First comes the primary duty of self-preservation; "next, that it should cleave to all that is in harmony with nature and spurn all that is not". Then something new happens. As soon as a person "has seen the regular order and harmony" of conduct, "he then values that harmony far higher than all the objects for which he had felt the earliest affection". The care that began with the self widens to family, city and finally the whole human race, and what it comes to value most is not any object but the right ordering of conduct itself. [1]
 
 From that widening circle come the duties. The Stoic term is kathēkon, the appropriate act. Émile Bréhier's account of Chrysippus explains that an appropriate act is one that accords with nature whether or not it is done virtuously. Raising children, returning a deposit and taking part in public life are all appropriate acts, and a bad person can perform them. What the sage adds is the perfect performance of the same act, from a settled understanding of why it is right. So the discipline of action is not a search for special heroic deeds. It is the ordinary work of a person's roles, done in the right spirit. [7]
 

@@ -2,7 +2,7 @@
   "course": "phil-702",
   "session_id": 8,
   "title": "The Obstacle as the Way: Amor Fati in Practice",
-  "generated_at": "2026-12-11T01:52:26.463Z",
+  "generated_at": "2026-12-15T18:50:21.479Z",
   "model": "claude",
   "models_used": [
     "claude"
@@ -14,7 +14,7 @@
   "problems": [],
   "stats": {
     "briefingWords": 372,
-    "sessionWords": 3578,
+    "sessionWords": 3581,
     "parts": 4,
     "distinctCites": 32
   },
@@ -178,7 +178,7 @@
           ]
         },
         {
-          "text": "The Stoics kept a prayer for this. Epictetus closes the Enchiridion with the verses of Cleanthes: \"Lead me, O Zeus, and thou O Destiny,\" and then, \"To follow I am ready. If I choose not, I make myself a wretch, and still must follow.\" Seneca translated the same verses into Latin in Letters 107, ending with the line usually quoted as ducunt volentem fata, nolentem trahunt, which Gummere renders \"the willing soul Fate leads, but the unwilling drags along.\" Seneca's comment is pointed: the weak man \"struggles and maligns the order of the universe and would rather reform the gods than reform himself.\" Marcus's version, in Meditations 10.28, is less elevated and more memorable. The person who rages against what happens is \"like a pig which is sacrificed and kicks and screams.\" Everything follows the course of events, but \"only to the rational animal is it given to follow voluntarily what happens; but simply to follow is a necessity imposed on all.\" The choice is never whether to go. It is whether to go as a pig or as a free being.",
+          "text": "The Stoics kept a prayer for this. The last chapter of the Enchiridion opens with the verses of Cleanthes: \"Lead me, O Zeus, and thou O Destiny,\" and then, \"To follow I am ready. If I choose not, I make myself a wretch, and still must follow.\" Seneca translated the same verses into Latin in Letters 107, ending with the line usually quoted as ducunt volentem fata, nolentem trahunt, which Gummere renders \"the willing soul Fate leads, but the unwilling drags along.\" Seneca's comment is pointed: the weak man \"struggles and maligns the order of the universe and would rather reform the gods than reform himself.\" Marcus's version, in Meditations 10.28, is less elevated and more memorable. The person who rages against what happens is \"like a pig which is sacrificed and kicks and screams.\" Everything follows the course of events, but \"only to the rational animal is it given to follow voluntarily what happens; but simply to follow is a necessity imposed on all.\" The choice is never whether to go. It is whether to go as a pig or as a free being.",
           "cites": [
             "aeb09656-7ab6-4d8d-b460-57d417142693",
             "7a27848b-e8a2-4226-b3b7-3c74344ec7d1",

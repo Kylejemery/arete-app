@@ -2,7 +2,7 @@
   "course": "phil-702",
   "session_id": 5,
   "title": "The Discipline of Assent: Guarding the Ruling Faculty",
-  "generated_at": "2026-12-11T01:34:04.667Z",
+  "generated_at": "2026-12-15T18:50:21.361Z",
   "model": "claude",
   "models_used": [
     "claude"
@@ -34,7 +34,7 @@
       ]
     },
     {
-      "text": "Marcus compresses the whole doctrine into four words in Meditations 4.3: \"life is opinion\". He does not mean that nothing is real. He means that what disturbs us is never the bare event but the judgment we add to it. Meditations 8.49 shows the method at work: \"I see that my child is sick. I do see; but that he is in danger, I do not see.\" The sickness is reported by the senses. The danger is added by the mind.",
+      "text": "Marcus compresses the whole doctrine into three words in Meditations 4.3: \"life is opinion\". He does not mean that nothing is real. He means that what disturbs us is never the bare event but the judgment we add to it. Meditations 8.49 shows the method at work: \"I see that my child is sick. I do see; but that he is in danger, I do not see.\" The sickness is reported by the senses. The danger is added by the mind.",
       "cites": [
         "81c52c23-cddc-4f67-8bf4-3cda1ab3760f",
         "598901a5-9e07-4335-b07d-4994a4a046db"

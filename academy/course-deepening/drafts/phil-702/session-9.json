@@ -2,21 +2,21 @@
   "course": "phil-702",
   "session_id": 9,
   "title": "Living Among Others: Marcus on Anger and Community",
-  "generated_at": "2026-12-11T02:00:11.264Z",
+  "generated_at": "2026-12-15T18:50:21.531Z",
   "model": "claude",
   "models_used": [
     "claude"
   ],
   "effort": null,
   "method": "Written in a Claude thread from rag_corpus searches, no API run. Every quotation was checked against the stored passage by SQL.",
-  "sql_checked_at": "2026-12-11: 75 quotations and 38 cited passages checked against rag_corpus, 0 failed",
+  "sql_checked_at": "2026-12-15: 76 quotations and 39 cited passages checked against rag_corpus, 0 failed",
   "status": "accepted",
   "problems": [],
   "stats": {
     "briefingWords": 318,
-    "sessionWords": 4231,
+    "sessionWords": 4304,
     "parts": 4,
-    "distinctCites": 38
+    "distinctCites": 39
   },
   "usage": {},
   "cost_usd": 0,
@@ -71,7 +71,7 @@
           ]
         },
         {
-          "text": "Epictetus supplies the image that earlier versions of this course put in modern terms, the wrongdoer as more like a sick person than an enemy. In Discourses 1.28 he asks why we do not \"rather pity, as we pity the blind and the lame, so those who are blinded and maimed in the faculties which are supreme.\" Marcus reaches for a sensory image of his own in Meditations 2.13. The failings of others sometimes move our pity \"by reason of men's ignorance of good and bad; this defect being not less than that which deprives us of the power of distinguishing things that are white and black.\" You do not hate a man for being color blind. You also do not hand him the job of sorting the wiring. Pity in this sense is not softness. It is an accurate perception of what is wrong with someone, and it leaves you free to decide what to do about it.",
+          "text": "Epictetus supplies the image behind this thought, the wrongdoer as more like a sick person than an enemy. In Discourses 1.28 he asks why we do not \"rather pity, as we pity the blind and the lame, so those who are blinded and maimed in the faculties which are supreme.\" Marcus reaches for a sensory image of his own in Meditations 2.13. The failings of others sometimes move our pity \"by reason of men's ignorance of good and bad; this defect being not less than that which deprives us of the power of distinguishing things that are white and black.\" You do not hate a man for being color blind. You also do not hand him the job of sorting the wiring. Pity in this sense is not softness. It is an accurate perception of what is wrong with someone, and it leaves you free to decide what to do about it.",
           "cites": [
             "dfecb012-a5f9-4b35-a128-1b8216ae761a",
             "c49dbafb-51ef-4861-a805-2f48c172163c"
@@ -168,8 +168,9 @@
           ]
         },
         {
-          "text": "The Stoic name for the process that makes this kinship felt is oikeiōsis, usually translated as appropriation or familiarization. Every animal begins attached to itself and its own constitution. In human beings that attachment grows as reason develops, until what counts as one's own includes others. Cicero's On Ends (De Finibus), speaking in a Stoic voice, traces the affection of the human race to \"that first feeling according to which the offspring is loved by the parent, and the whole house united by the bonds of wedlock and descent.\" From there it \"creeps gradually out of doors, first of all to one's relations, then to one's connexions, then to one's friends and neighbours, then to one's fellow-countrymen, and to the public friends and allies of one's country; then it embraces the whole human race.\" Cicero names the settled disposition that results justice. A later Stoic, Hierocles, drew the same growth as a set of circles around the self, and urged his readers to keep pulling the outer circles inward.",
+          "text": "The Stoic name for the process that makes this kinship felt is oikeiōsis, usually translated as appropriation or familiarization. Every animal begins attached to itself and its own constitution. In human beings that attachment grows as reason develops, until what counts as one's own includes others. Cicero's On Ends (De Finibus) reports the idea twice. In Book 3 Cato, who speaks for the Stoics, says \"it is the work of nature, that children are beloved by their parents; and that this is the first principle from which we may trace the whole progress of the common society of the human race.\" The fuller picture of the widening comes in Book 5, where Piso is setting out the ethics of Antiochus and the Old Academy and not the Stoics' own, though the pattern is the same. He traces the affection of the human race to \"that first feeling according to which the offspring is loved by the parent, and the whole house united by the bonds of wedlock and descent.\" From there it \"creeps gradually out of doors, first of all to one's relations, then to one's connexions, then to one's friends and neighbours, then to one's fellow-countrymen, and to the public friends and allies of one's country; then it embraces the whole human race.\" Piso names the settled disposition that results justice. A later Stoic, Hierocles, drew the same growth as a set of circles around the self, and urged his readers to keep pulling the outer circles inward.",
           "cites": [
+            "5f95a562-4151-434f-ae3e-0da55c848d36",
             "ed3fdb0e-4ea3-4a20-8495-5136ae72e378"
           ]
         },
@@ -429,6 +430,14 @@
       "text_type": "primary"
     },
     {
+      "id": "5f95a562-4151-434f-ae3e-0da55c848d36",
+      "author": "Cicero",
+      "work": "De Finibus",
+      "locator": null,
+      "translator": "C.D. Yonge",
+      "text_type": "primary"
+    },
+    {
       "id": "ed3fdb0e-4ea3-4a20-8495-5136ae72e378",
       "author": "Cicero",
       "work": "De Finibus",
@@ -587,6 +596,7 @@
     "72b1afa1-fffe-425f-909b-8c36db2d5091": "and with respect to those who have offended me by words, or done me wrong, to be easily disposed to be pacified and reconciled, as soon as they have shown a readiness to be reconciled;",
     "881a85bb-57dc-44c9-89f3-df46196d9cb2": "and he never showed anger or any other passion, but was entirely free from passion, and also most affectionate;",
     "6bb45691-adde-494d-a351-47e5994f9b19": "In the next place, the soul does violence to itself when it turns away from any man, or even moves towards him with the intention of injuring, such as are the souls of those who are angry.",
+    "5f95a562-4151-434f-ae3e-0da55c848d36": "But they think it is very important with reference to this subject, that it should be understood that it is the work of nature, that children are beloved by their parents; and that this is the first principle from which we may trace the whole progress of the common society of the human race.",
     "ed3fdb0e-4ea3-4a20-8495-5136ae72e378": "and the affection itself of the human race; which originating in that first feeling according to which the offspring is loved by the parent, and the whole house united by the bonds of wedlock and descent, creeps gradually out of doors, first of all to one’s relations, then to one’s connexions, then to one’s friends and neighbours, then to one’s fellow-countrymen, and to the public friends and allies of one’s country; then it embraces the whole human race: and this disposition of mind, giving every one his due, and protecting with liberality and equity this union of human society which I have spoken of, is called justice,",
     "f4230cf4-f44a-4126-aaf0-14cec7bb59cd": "Pigliucci discusses Becker's developmental account of moral agency rooted in the Stoic concept of oikeiosis.",
     "a9ba6689-2967-4999-9d27-326758baba3d": "if this is so, we are fellow-citizens; if this is so, we are members of some political community; if this is so, the world is in a manner a state.",

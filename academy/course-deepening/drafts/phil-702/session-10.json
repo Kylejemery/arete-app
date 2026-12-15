@@ -2,7 +2,7 @@
   "course": "phil-702",
   "session_id": 10,
   "title": "The Inner Citadel: What Cannot Be Taken",
-  "generated_at": "2026-12-11T02:07:01.059Z",
+  "generated_at": "2026-12-15T18:50:21.593Z",
   "model": "claude",
   "models_used": [
     "claude"
@@ -14,7 +14,7 @@
   "problems": [],
   "stats": {
     "briefingWords": 341,
-    "sessionWords": 4232,
+    "sessionWords": 4231,
     "parts": 4,
     "distinctCites": 37
   },
@@ -155,7 +155,7 @@
           ]
         },
         {
-          "text": "The conditions were severe. John Joy's study of Marcus describes the great plague brought back from the East by the troops of Lucius Verus, \"ravaging the Empire,\" and records the claim that \"in Rome itself, so Dio, a Roman senator, tells us, two thousand men were buried every day.\" Joy notes Niebuhr's judgment that it was \"a disaster from which the old world never recovered.\" The wars in the North drained the treasury so badly that, rather than raise taxes, \"Marcus put all the treasures of his Roman palaces and country villas into the public market,\" including his late wife's robes, and \"the auction lasted two months.\" In the East, Avidius Cassius, one of his best generals, who had served him loyally against the Parthians, rose in revolt, an episode you met in the last session.",
+          "text": "The conditions were severe. John Joy's study of Marcus describes the great plague brought back from the East by the troops of Lucius Verus, \"ravaging the Empire,\" and records the claim that \"in Rome itself, so Dio, a Roman senator, tells us, two thousand men were buried every day.\" Joy notes Niebuhr's judgment that it was \"a disaster from which the old world never recovered.\" The wars in the North drained the treasury so badly that, rather than raise taxes, \"Marcus put all the treasures of his Roman palaces and country villas into the public market,\" including his wife's robes, and \"the auction lasted two months.\" In the East, Avidius Cassius, one of his best generals, who had served him loyally against the Parthians, rose in revolt, an episode you met in the last session.",
           "cites": [
             "43adda7d-f205-46a8-a63b-4c15769d9c0e",
             "d1184ee6-4a55-4bd7-8dac-7e303ba1c68b",

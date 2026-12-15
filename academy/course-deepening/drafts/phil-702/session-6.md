@@ -1,6 +1,6 @@
 # Session 6: The View from Above: Marcus and Cosmic Perspective
 
-_Passed every check. Briefing 463 words, main session 3160 words, 32 passages cited. Written in a thread from the corpus; every quotation checked against rag_corpus by SQL._
+_Passed every check. Briefing 463 words, main session 3163 words, 32 passages cited. Written in a thread from the corpus; every quotation checked against rag_corpus by SQL._
 
 ## Pre-seminar briefing
 
@@ -18,7 +18,7 @@ Start with the most vivid version. Meditations 9.30 begins with a command: "Look
 
 Meditations 12.24 states the exercise as one of three principles Marcus wanted always ready. The first concerns justice in action and the second the composition and dissolution of every living thing. The third is the view from above: "if thou shouldst suddenly be raised up above the earth, and shouldst look down on human things, and observe the variety of them how great it is". What would you see? Marcus's answer is that as often as you were raised up "thou wouldst see the same things, sameness of form and shortness of duration." The entry ends with a question that sounds like a man talking to himself: "Are these things to be proud of?" [8]
 
-The spatial form shrinks distances. Meditations 6.36 goes from continents to a point: "Asia, Europe, are corners of the universe; all the sea a drop in the universe; Athos a little clod of the universe: all the present time is a point in eternity." Mount Athos was the most famous peak in the Greek world. Seen against the universe it is a lump of earth. Meditations 10.17 offers two images for the same contraction: "all individual things as to substance are a grain of a fig, and as to time the turning of a gimlet". A gimlet is a small hand drill. One turn of it is over before you notice. [2, 9]
+The spatial form shrinks distances. Meditations 6.36 goes from continents to a point: "Asia, Europe, are corners of the universe; all the sea a drop in the universe; Athos a little clod of the universe: all the present time is a point in eternity." Athos is a mountain that rises straight from the sea in the northern Aegean. Seen against the universe it is a lump of earth. Meditations 10.17 offers two images for the same contraction: "all individual things as to substance are a grain of a fig, and as to time the turning of a gimlet". A gimlet is a small hand drill. One turn of it is over before you notice. [2, 9]
 
 The temporal form works by repetition. Meditations 4.32 runs a kind of historical experiment. "Consider, for example, the times of Vespasian. Thou wilt see all these things, people marrying, bringing up children, sick, dying, warring, feasting". The list goes on through flattering, plotting, grumbling about the present, "heaping up treasure, desiring consulship, kingly power." Then the verdict: "that life of these people no longer exists at all." Move forward to the reign of Trajan and run it again: "Again, all is the same. Their life too is gone." Meditations 7.49 draws the general lesson. Because the patterns of human life repeat, "to have contemplated human life for forty years is the same as to have contemplated it for ten thousand years." Meditations 2.14 puts it more sharply still: it "makes no difference whether a man shall see the same things during a hundred years, or two hundred, or an infinite time". [6, 3, 10]
 
