@@ -2,7 +2,7 @@
   "course": "phil-704",
   "session_id": 9,
   "title": "On a Happy Life: The Doctrine and the Hypocrite's Defense",
-  "generated_at": "2026-12-11T16:36:49.850Z",
+  "generated_at": "2026-12-16T19:27:19.126Z",
   "model": "claude",
   "models_used": [
     "claude"
@@ -13,8 +13,8 @@
   "status": "accepted",
   "problems": [],
   "stats": {
-    "briefingWords": 381,
-    "sessionWords": 2750,
+    "briefingWords": 386,
+    "sessionWords": 2761,
     "parts": 5,
     "distinctCites": 33
   },
@@ -46,7 +46,7 @@
       ]
     },
     {
-      "text": "Since Session 3 the course has deferred the question of Seneca's life. This is where we take it up. Read with three questions kept apart, because the crowd always runs them together. Is the doctrine true? Was the man sincere? Was his life defensible? Each needs its own evidence.",
+      "text": "Session 3 first raised the question of Seneca's own life. This is where we take it up. This is where we take it up. Read with three questions kept apart, because the crowd always runs them together. Is the doctrine true? Was the man sincere? Was his life defensible? Each needs its own evidence.",
       "cites": [
         "6e58f757-3da4-47df-bf9f-31e37d941de3"
       ]
@@ -212,7 +212,7 @@
           ]
         },
         {
-          "text": "Seneca adds two arguments in wealth's favor. The first is that riches give virtue more to work with. A poor person can show only endurance; a rich one can show \"temperance, generosity, laboriousness, methodical arrangement, and grandeur.\" The second is that some virtues \"need spurs, while others need the curb,\" and Seneca honestly prefers to exercise the easy, downhill ones. He would rather, he admits, have to manage joys than suppress sorrows. \"Riches, I say, are not a good thing; for if they were, they would make men good,\" but they remain desirable. Arnold reports the proverb the Stoics borrowed for this from the Epicureans: \"he who feels the need of wealth least, can make the best use of it.\"",
+          "text": "Seneca adds two arguments in wealth's favor. The first is that riches give virtue more to work with. A poor person can show only endurance; a rich one can show \"temperance, generosity, laboriousness, methodical arrangement, and grandeur.\" The second is that some virtues \"need spurs, while others need the curb,\" and the sage Seneca imagines prefers to exercise the easy, downhill ones. He would rather, the sage admits, have to manage joys than suppress sorrows. \"Riches, I say, are not a good thing; for if they were, they would make men good,\" but they remain desirable. Arnold reports the proverb the Stoics borrowed for this from the Epicureans: \"he who feels the need of wealth least, can make the best use of it.\"",
           "cites": [
             "25717d65-d701-4e81-9d15-7c4c5325ca3d",
             "2bdc8d72-6d78-4dc5-b63b-2fef7c8f6edb",
@@ -221,7 +221,7 @@
           ]
         },
         {
-          "text": "The defense comes with conditions, and they are the part of it a reader should hold Seneca to. The philosopher's wealth must be clean: he \"will not own wealth that which has been torn from another, or which is stained with another's blood.\" He must be able to open his house and his accounts to all his countrymen and invite anyone to take what is his. \"The wise man will not allow a single ill-won penny to cross his threshold.\" And he must give, carefully and well, with \"an easily opened pocket, but not one with a hole in it,\" remembering that \"Wherever there is a human being, there is an opportunity for a benefit.\" In the list of resolutions he sets out for himself, the first rule is the test of all the others: \"I will despise riches when I have them as much as when I have them not.\"",
+          "text": "The defense comes with conditions, and they are the part of it a reader should hold Seneca to. The philosopher's wealth must be clean: he \"will not own wealth that which has been torn from another, or which is stained with another's blood.\" He must be able to open his house and his accounts to all his countrymen and invite anyone who finds something of his own there to take it. \"The wise man will not allow a single ill-won penny to cross his threshold.\" And he must give, carefully and well, with \"an easily opened pocket, but not one with a hole in it,\" remembering that \"Wherever there is a human being, there is an opportunity for a benefit.\" Among the rules that the generous spirit, aiming higher than its own strength, sets for itself, one is the test of all the others: \"I will despise riches when I have them as much as when I have them not.\"",
           "cites": [
             "1dd41b10-7306-420d-975f-816c6cbb9668",
             "323f03ac-547d-44d7-ab53-431f353ce9f8",
@@ -230,7 +230,7 @@
           ]
         },
         {
-          "text": "Now weigh it, as the course has promised since Session 3. On the doctrine, the defense is consistent and strong; if wealth is a preferred indifferent, holding it loosely is not hypocrisy but a harder discipline than poverty. On sincerity, the essay's honesty counts for something, as does L'Estrange's report that when Nero's favor cooled Seneca went to him \"with an offer to refund all that he had gotten, which Nero would not receive,\" and afterward lived more quietly. On the life, the open questions remain. The conditions Seneca set, wealth untainted by another's harm and accounts open to all, are exactly the conditions his critics doubted he met. And his offer to give the fortune back came when the court had turned against him, not before.",
+          "text": "Now weigh it, as Session 3 first asked us to. On the doctrine, the defense is consistent and strong; if wealth is a preferred indifferent, holding it loosely is not hypocrisy but a harder discipline than poverty. On sincerity, the essay's honesty counts for something, as does L'Estrange's report that when Nero's favor cooled Seneca went to him \"with an offer to refund all that he had gotten, which Nero would not receive,\" and afterward lived more quietly. On the life, the open questions remain. The conditions Seneca set, wealth untainted by another's harm and accounts open to all, are exactly the conditions his critics doubted he met. And his offer to give the fortune back came when the court had turned against him, not before.",
           "cites": [
             "efefcd29-d721-4d72-8456-db7fd3986fff",
             "1dd41b10-7306-420d-975f-816c6cbb9668"

@@ -2,7 +2,7 @@
   "course": "phil-704",
   "session_id": 10,
   "title": "On Clemency: Philosophy Advises Power",
-  "generated_at": "2026-12-11T16:43:57.316Z",
+  "generated_at": "2026-12-16T19:26:57.999Z",
   "model": "claude",
   "models_used": [
     "claude"
@@ -14,7 +14,7 @@
   "problems": [],
   "stats": {
     "briefingWords": 401,
-    "sessionWords": 3342,
+    "sessionWords": 3346,
     "parts": 5,
     "distinctCites": 36
   },
@@ -37,7 +37,7 @@
       ]
     },
     {
-      "text": "Seneca announces a work in three parts. What survives is the first book and the opening of the second, which breaks off in the middle of an image about gardeners straightening crooked trees. Read it as a document of a particular moment, the first years of a reign that began well and ended in murder. A few years after it was written, Nero had his mother killed, and Davis records that it was a killing \"which Nero defended in a letter to the senate, penned, according to Tacitus, by Seneca.\" The question for the session is what that outcome proves about the treatise, and what it does not.",
+      "text": "Seneca announces a work in three parts. What survives is the first book and the opening of the second, which breaks off in the middle of an image about gardeners straightening crooked trees. Read it as a document of a particular moment, the first years of a reign that began well and descended into murder. A few years after it was written, Nero had his mother killed, and Davis records that it was a killing \"which Nero defended in a letter to the senate, penned, according to Tacitus, by Seneca.\" The question for the session is what that outcome proves about the treatise, and what it does not.",
       "cites": [
         "3435461f-6ba7-4852-a880-cc11dc2e1225",
         "0b30d505-be68-45d9-9669-23e02f5e14a0",
@@ -169,7 +169,7 @@
           ]
         },
         {
-          "text": "Montaigne's retelling adds a lesson Seneca does not draw. After the Cinna story he describes a French prince of his own century who showed the same generosity to a conspirator and was later killed by another, and he concludes: \"so vain and futile a thing is human prudence.\" That is a fair blow against the prudential argument. Mercy sometimes buys safety and sometimes does not. If clemency is right, it has to be right for reasons that survive the cases where it fails.",
+          "text": "Montaigne's retelling adds a lesson Seneca does not draw. He frames the Cinna story with a French prince of his own century who showed the same generosity to a conspirator, and after it records that the prince was later killed by another, concluding: \"so vain and futile a thing is human prudence.\" That is a fair blow against the prudential argument. Mercy sometimes buys safety and sometimes does not. If clemency is right, it has to be right for reasons that survive the cases where it fails.",
           "cites": [
             "9fcf4046-db77-469c-84a9-fd981e285e07",
             "df8ab81f-b411-41ec-ae8c-cd2661788d34"

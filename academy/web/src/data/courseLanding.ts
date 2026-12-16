@@ -102,7 +102,7 @@ export const COURSE_CONTENT: Record<string, CourseContent> = {
     assignedText: 'Seneca — Letters to Lucilius',
     sessions: {
       1: {
-        quote: '“Omnia, Lucili, aliena sunt, tempus tantum nostrum est.”\n“Everything, Lucilius, belongs to others; time alone is ours.”',
+        quote: '“Omnia, Lucili, aliena sunt, tempus tantum nostrum est.”\n“Nothing, Lucilius, is ours, except time.”',
         quoteSource: '— Seneca, Epistulae I.1',
         intro: [
           'Seneca was a hypocrite. He wrote about poverty while living in extraordinary wealth. He wrote about the tranquility of retirement while serving at the court of Nero. He knew it. He said so. This course takes his hypocrisy seriously — not as an excuse to dismiss him, but as the central philosophical problem of his work.',
@@ -110,10 +110,10 @@ export const COURSE_CONTENT: Record<string, CourseContent> = {
           'We read Seneca not to learn what to think about time, friendship, and death, but to watch a first-rate mind struggle with questions it cannot fully resolve. That is the nature of the exercise.',
         ],
         readings: [
-          'Seneca, Letters to Lucilius, Letters I–X (Margaret Graver / A. A. Long translation)',
+          'Seneca, Letters to Lucilius, Letters 1–5 (Margaret Graver / A. A. Long translation)',
           'Seneca, On the Shortness of Life (full)',
         ],
-        prompt: 'Seneca opens the Letters by telling Lucilius to “seize” time, to “gather and save” it. But he also says that the present moment is all we truly possess. Are these claims consistent? What is Seneca’s actual theory of time?',
+        prompt: 'Seneca opens the Letters by telling Lucilius to “hold every hour in your grasp,” to “gather and save” his time. But he also says that the present moment is all we truly possess. Are these claims consistent? What is Seneca’s actual theory of time?',
       },
     },
   },

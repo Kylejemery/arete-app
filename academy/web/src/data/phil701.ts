@@ -790,7 +790,7 @@ const PHIL_701_SESSIONS_SOURCE: Phil701Session[] = [
           "note": "Primary text — required reading."
         },
         {
-          "source": "Hadot, PhWoL Ch. 11 — 'Spiritual Exercises'",
+          "source": "Hadot, PhWoL Ch. 3 — 'Spiritual Exercises'",
           "passage": "as assigned",
           "note": "The foundational text for the entire Academy. Read before Session 1."
         }

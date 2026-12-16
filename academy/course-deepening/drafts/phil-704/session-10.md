@@ -1,6 +1,6 @@
 # Session 10: On Clemency: Philosophy Advises Power
 
-_Passed every check. Briefing 401 words, main session 3342 words, 36 passages cited. Written in a thread from the corpus; every quotation checked against rag_corpus by SQL._
+_Passed every check. Briefing 401 words, main session 3346 words, 36 passages cited. Written in a thread from the corpus; every quotation checked against rag_corpus by SQL._
 
 ## Pre-seminar briefing
 
@@ -8,7 +8,7 @@ Session 9 asked whether a rich philosopher could teach the good life. This sessi
 
 The treatise works on three levels, and the seminar will ask you to keep them apart. The first is political theory. With the Republic gone, the emperor is "the bond which fastens the commonwealth together," and the only check on his power is his own character. The second is a set of careful distinctions between mercy and the things that imitate it: cruelty on one side, pity and pardon on the other. These distinctions are the treatise's lasting contribution, and they apply to anyone who has to decide how to respond to another person's fault. The third level is not in the text at all. It is what happened next. [3, 4, 5]
 
-Seneca announces a work in three parts. What survives is the first book and the opening of the second, which breaks off in the middle of an image about gardeners straightening crooked trees. Read it as a document of a particular moment, the first years of a reign that began well and ended in murder. A few years after it was written, Nero had his mother killed, and Davis records that it was a killing "which Nero defended in a letter to the senate, penned, according to Tacitus, by Seneca." The question for the session is what that outcome proves about the treatise, and what it does not. [6, 7, 8]
+Seneca announces a work in three parts. What survives is the first book and the opening of the second, which breaks off in the middle of an image about gardeners straightening crooked trees. Read it as a document of a particular moment, the first years of a reign that began well and descended into murder. A few years after it was written, Nero had his mother killed, and Davis records that it was a killing "which Nero defended in a letter to the senate, penned, according to Tacitus, by Seneca." The question for the session is what that outcome proves about the treatise, and what it does not. [6, 7, 8]
 
 Before the seminar, name one place in your own life where another person's fault comes before you and the response is yours to set: a child, someone who reports to you, a student, a stranger who has wronged you. Write down the last time you corrected or punished someone there, in any form, even a cold silence. Then ask the question this treatise keeps asking: was the response set by the case in front of you, or by how you felt about it? [9, 10]
 
@@ -48,7 +48,7 @@ Augustus dismisses the council and sends for Cinna alone. What follows is not a 
 
 Seneca then turns the story toward his reader. Augustus became gentle only after Actium, Perusia and the proscriptions, and Seneca refuses to give that the full name of the virtue: "But I do not call it clemency to be wearied of cruelty." True clemency, he tells Nero, is "that which you display, which has not begun from remorse at its past ferocity, on which there is no stain, which has never shed the blood of your countrymen." This is the mirror again, and it is the most uncomfortable sentence in the book. Britannicus, Nero's stepbrother and rival, was already dead, and ancient writers blamed Nero. Davis, in an older history of the school, is careful: "It is uncertain how far Seneca was implicated in the murder of Britannicus." Most scholars date the treatise after that death. Either Seneca believed his own portrait, or he was drawing the man he hoped Nero would agree to become. [25, 2]
 
-Montaigne's retelling adds a lesson Seneca does not draw. After the Cinna story he describes a French prince of his own century who showed the same generosity to a conspirator and was later killed by another, and he concludes: "so vain and futile a thing is human prudence." That is a fair blow against the prudential argument. Mercy sometimes buys safety and sometimes does not. If clemency is right, it has to be right for reasons that survive the cases where it fails. [26, 22]
+Montaigne's retelling adds a lesson Seneca does not draw. He frames the Cinna story with a French prince of his own century who showed the same generosity to a conspirator, and after it records that the prince was later killed by another, concluding: "so vain and futile a thing is human prudence." That is a fair blow against the prudential argument. Mercy sometimes buys safety and sometimes does not. If clemency is right, it has to be right for reasons that survive the cases where it fails. [26, 22]
 
 ## The Doctrine: Mercy, Cruelty, Pity and Pardon
 

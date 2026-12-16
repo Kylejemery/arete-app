@@ -2,7 +2,7 @@
   "course": "phil-704",
   "session_id": 1,
   "title": "Claim Yourself: The Correspondence Begins",
-  "generated_at": "2026-12-11T16:01:46.261Z",
+  "generated_at": "2026-12-16T19:26:57.718Z",
   "model": "claude",
   "models_used": [
     "claude"
@@ -13,7 +13,7 @@
   "status": "accepted",
   "problems": [],
   "stats": {
-    "briefingWords": 354,
+    "briefingWords": 360,
     "sessionWords": 2541,
     "parts": 4,
     "distinctCites": 15
@@ -22,7 +22,7 @@
   "cost_usd": 0,
   "briefing": [
     {
-      "text": "The Letters to Lucilius open with an order: set yourself free for your own sake. The Latin is two words and a pronoun, vindica te tibi, and Gummere renders it as a call to \"gather and save your time, which till lately has been forced from you, or filched away, or has merely slipped from your hands.\" The writer is Seneca in his last years: rich past counting, retired from Nero's court, and aware that the retirement could be ended by a message. The reader is Lucilius, a working official with a busy calendar. The course you are starting is a reading of one man's direction of another, conducted by post, with you reading over Lucilius's shoulder.",
+      "text": "The Letters to Lucilius open with an order: set yourself free for your own sake. The Latin is three words, a verb and two pronouns, vindica te tibi, and the order that follows it in Gummere is a call to \"gather and save your time, which till lately has been forced from you, or filched away, or has merely slipped from your hands.\" The writer is Seneca in his last years: rich past counting, retired from Nero's court, and aware that the retirement could be ended by a message. The reader is Lucilius, a working official with a busy calendar. The course you are starting is a reading of one man's direction of another, conducted by post, with you reading over Lucilius's shoulder.",
       "cites": [
         "9622a69e-ea3f-438a-8d79-b24c0974a9ec",
         "d121b070-c349-4829-98a6-dec39d547f55"
