@@ -85,7 +85,7 @@ So the session ends with two results and a caution. Analysis is a real method: a
 3. Benson Mates, Stoic Logic [f02a4416-3430-4014-bd73-fbdb3ed20170]
 4. Benson Mates, Stoic Logic [401a8e59-19ef-4e5e-80f0-dbeb990103a0]
 5. Benson Mates, Stoic Logic [d9268300-6d68-4084-bcb7-3902c24a08b9]
-6. Seneca, Letters 82.5–82.9 (tr. Richard Mott Gummere) [423377aa-7328-41aa-887c-e473ba452aae]
+6. Seneca, Letters 82.6–82.10 (tr. Richard Mott Gummere) [423377aa-7328-41aa-887c-e473ba452aae]
 7. Epictetus, Discourses 2.3–2.4 (tr. George Long) [988f8d8f-f875-4f16-80be-9771027f5462]
 8. E. Vernon Arnold, Roman Stoicism [f595350a-4842-4688-a065-bb762d4d8b1b]
 9. Benson Mates, Stoic Logic [75308eaa-e5b4-4273-a743-5fda1b54555a]

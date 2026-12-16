@@ -2,7 +2,7 @@
   "course": "phil-705",
   "session_id": 17,
   "title": "Passions as False Judgments",
-  "generated_at": "2026-12-11T22:37:59.088Z",
+  "generated_at": "2026-12-16T20:54:34.258Z",
   "model": "claude",
   "models_used": [
     "claude"
@@ -14,7 +14,7 @@
   "problems": [],
   "stats": {
     "briefingWords": 410,
-    "sessionWords": 3464,
+    "sessionWords": 3481,
     "parts": 4,
     "distinctCites": 21
   },
@@ -110,7 +110,7 @@
       "title": "Part 2: Two Opinions in Every Grief",
       "paragraphs": [
         {
-          "text": "Read the definition of grief again, slowly. It is \"a recent opinion of some present evil, in which it seems to be right that the mind should shrink and be dejected.\" There are two opinions here, not one. The first is about the event: something evil is present. The second is about the response: it is right, fitting, called for, that the mind should shrink. Later in the Tusculans Cicero states the point directly: \"grief arises from an opinion of some present evil, which includes this belief, that it is incumbent on us to grieve.\" The grieving person believes the loss is bad, and also believes that grieving is what the loss requires.",
+          "text": "Read the definition of grief again, slowly. It is \"a recent opinion of some present evil, in which it seems to be right that the mind should shrink and be dejected.\" There are two opinions here, not one. The first is about the event: something evil is present. The second is about the response: it is right, fitting, called for, that the mind should shrink. Earlier in the Tusculans, in Book III, Cicero states the point directly: \"grief arises from an opinion of some present evil, which includes this belief, that it is incumbent on us to grieve.\" The grieving person believes the loss is bad, and also believes that grieving is what the loss requires.",
           "cites": [
             "fe496196-269a-48c6-8dcc-7170e2000ba4",
             "c4fae32b-4e72-4e22-b54f-3db297b9560f"
@@ -221,7 +221,7 @@
           ]
         },
         {
-          "text": "Not everyone accepted that preparation works. Cicero reports that Carneades \"used to blame Chrysippus for commending these verses of Euripides,\" which console by reminding us that all men must die. Carneades \"would not allow a speech of this kind to avail at all to the cure of our grief, for he said it was a lamentable case itself, that we were fallen into the hands of such a cruel fate.\" The objection is sharp. If mortality is itself a misfortune, being reminded of it adds a grief rather than removing one. The Stoic reply depends on the claim, which Cicero also reports, that reflection shows \"what was imagined to be the greatest evil, is by no means so great as to defeat the happiness of life.\" Whether that claim holds is the subject of the next session.",
+          "text": "Not everyone accepted that preparation works. Cicero reports that Carneades \"used to blame Chrysippus for commending these verses of Euripides,\" which console by reminding us that all men must die. Carneades \"would not allow a speech of this kind to avail at all to the cure of our grief, for he said it was a lamentable case itself, that we were fallen into the hands of such a cruel fate.\" The objection is sharp. If mortality is itself a misfortune, being reminded of it adds a grief rather than removing one. Cicero's own answer, given just before he reports Carneades, is that reflection shows \"what was imagined to be the greatest evil, is by no means so great as to defeat the happiness of life.\" A strict Stoic would go further and deny that it is an evil at all. Whether either claim holds is the subject of the next session.",
           "cites": [
             "36390216-0bfd-4222-b7e0-3f442f75c3aa"
           ]

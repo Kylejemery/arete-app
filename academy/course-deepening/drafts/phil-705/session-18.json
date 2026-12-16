@@ -2,7 +2,7 @@
   "course": "phil-705",
   "session_id": 18,
   "title": "Value Theory: Goods, Evils, and Indifferents",
-  "generated_at": "2026-12-11T22:47:05.401Z",
+  "generated_at": "2026-12-16T20:54:34.310Z",
   "model": "claude",
   "models_used": [
     "claude"
@@ -14,7 +14,7 @@
   "problems": [],
   "stats": {
     "briefingWords": 498,
-    "sessionWords": 3366,
+    "sessionWords": 3370,
     "parts": 4,
     "distinctCites": 25
   },
@@ -121,7 +121,7 @@
           ]
         },
         {
-          "text": "The lists of preferred and rejected things run across mind, body and circumstance. In the mind, preferred things include \"natural ability, skill, moral improvement, and the like\"; in the body, \"life, health, strength, good condition, soundness of organs, beauty\"; outside, \"wealth, fame, noble birth.\" Two details deserve attention. Moral improvement is preferred, not good: progress toward virtue that has not reached it is still on the far side of the line, a point Part 3 will make sharper. And preferred things differ in why they are preferred. Some are preferred \"for their own sake,\" some for the sake of something else, some for both; \"Things are preferred for their own sake because they accord with nature.\" Natural ability is preferred for itself, wealth for what it secures, health and strength for both.",
+          "text": "The lists of preferred and rejected things run across mind, body and circumstance. In the mind, preferred things include \"natural ability, skill, moral improvement, and the like\"; in the body, \"life, health, strength, good condition, soundness of organs, beauty\"; outside, \"wealth, fame, noble birth.\" Two details deserve attention. Moral improvement is preferred, not good: progress toward virtue that has not reached it is still on the far side of the line, a point Part 3 will make sharper. And preferred things differ in why they are preferred. Some are preferred \"for their own sake,\" some for the sake of something else, some for both; \"Things are preferred for their own sake because they accord with nature.\" Natural ability is preferred for itself, wealth for what it secures, strength and soundness of the bodily organs for both.",
           "cites": [
             "e2eb8abd-f2b0-4e36-89a7-2d99b3823d36"
           ]

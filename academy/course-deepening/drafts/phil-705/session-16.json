@@ -2,7 +2,7 @@
   "course": "phil-705",
   "session_id": 16,
   "title": "Fate, Providence, and the Rational Cosmos",
-  "generated_at": "2026-12-11T22:31:18.149Z",
+  "generated_at": "2026-12-16T20:54:34.204Z",
   "model": "claude",
   "models_used": [
     "claude"
@@ -13,8 +13,8 @@
   "status": "accepted",
   "problems": [],
   "stats": {
-    "briefingWords": 398,
-    "sessionWords": 2466,
+    "briefingWords": 400,
+    "sessionWords": 2461,
     "parts": 4,
     "distinctCites": 21
   },
@@ -28,7 +28,7 @@
       ]
     },
     {
-      "text": "Cicero, who did not accept the Stoic answer, put the objection in its sharpest form: \"If all happens by fate, then every effect is determined by an anterior cause.\" From there it seems to follow that appetite and assent are not in our power, and \"that all praise and blame must be equally unjust, and all honours and punishments.\" This session follows Chrysippus's reply, which turns on a distinction between two kinds of cause and an image of a rolling cylinder.",
+      "text": "Cicero reports the objection, as put by those who freed assent from fate, in its sharpest form: \"If all happens by fate, then every effect is determined by an anterior cause.\" From there it seems to follow that appetite and assent are not in our power, and \"that all praise and blame must be equally unjust, and all honours and punishments.\" This session follows Chrysippus's reply, which turns on a distinction between two kinds of cause and an image of a rolling cylinder.",
       "cites": [
         "8b120b74-e31a-4365-acc2-b9a6866e7c54"
       ]
@@ -109,7 +109,7 @@
           ]
         },
         {
-          "text": "Carneades pressed a plainer version. As Cicero gives it: \"If everything happens by anterior causes, all these causes must be closely and compactly bound to each other by a natural connexion. Now if this is the case, necessity governs all things, we are no longer free agents, nothing is in our own power.\" Cicero himself was so moved by this that, as Seminar I noted, he would give up bivalence before he would grant fate: \"I would rather expose myself to criticism for this, than grant that fate governs all things.\"",
+          "text": "Carneades pressed a plainer version. As Cicero gives it: \"If everything happens by anterior causes, all these causes must be closely and compactly bound to each other by a natural connexion. Now if this is the case, necessity governs all things, we are no longer free agents, nothing is in our own power.\" Earlier in the work, as Seminar I noted, Cicero says he would give up bivalence before he would grant fate: \"I would rather expose myself to criticism for this, than grant that fate governs all things.\"",
           "cites": [
             "29bee12f-0e76-4ca9-af7e-8fc39eb115db",
             "9ad45844-dcb8-44a4-8385-85ee92f6337a"
@@ -223,7 +223,7 @@
           ]
         },
         {
-          "text": "The first branch of Marcus's alternative carries a second thought. If there is providence, he says, \"remember the arguments by which it has been proved that the world is a kind of political community.\" That is the Stoic answer to Cleanthes's worry about evil, in compressed form: providence orders the whole, as a good law orders a city, and a citizen's private loss is not proof that the law is bad. Whether that answer satisfies is another matter. Arnold's report that Cleanthes \"refused to hold providence responsible for\" the evil he saw shows that the founders themselves did not find it easy, and students are entitled to side with Cleanthes against Chrysippus here.",
+          "text": "Marcus adds a further reminder beside the alternative: \"remember the arguments by which it has been proved that the world is a kind of political community.\" Read with the providence branch, that is the Stoic answer to Cleanthes's worry about evil, in compressed form: providence orders the whole, as a good law orders a city, and a citizen's private loss is not proof that the law is bad. Whether that answer satisfies is another matter. Arnold's report that Cleanthes \"refused to hold providence responsible for\" the evil he saw shows that the founders themselves did not find it easy, and students are entitled to side with Cleanthes against Chrysippus here.",
           "cites": [
             "81c52c23-cddc-4f67-8bf4-3cda1ab3760f",
             "41aecf8f-9e36-49ad-8e7e-fd23e0f08d21"

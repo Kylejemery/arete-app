@@ -2,7 +2,7 @@
   "course": "phil-705",
   "session_id": 19,
   "title": "Seminar III: Frege, Chrysippus, and Modern Logic",
-  "generated_at": "2026-12-11T22:55:16.281Z",
+  "generated_at": "2026-12-16T20:54:34.365Z",
   "model": "claude",
   "models_used": [
     "claude"
@@ -14,7 +14,7 @@
   "problems": [],
   "stats": {
     "briefingWords": 385,
-    "sessionWords": 2595,
+    "sessionWords": 2600,
     "parts": 4,
     "distinctCites": 21
   },
@@ -188,14 +188,14 @@
           ]
         },
         {
-          "text": "Susanne Bobzien has challenged that picture. In \"Frege Plagiarized the Stoics,\" a chapter in the 2021 volume of Keeling Lectures, she proposes that Frege drew heavily on Stoic logic in his philosophy of logic and language, written mainly between 1890 and his death in 1925, and that his source was the first volume of Prantl's history, which quotes the Greek and Latin sources in its notes. She lists more than 120 parallels, says that no single one proves her case, and rests it on their number and on a further point: some of Prantl's misreadings of the Stoics reappear in Frege. One concerns the quasi-proposition of Background I. Prantl, on her account, split it into two kinds, and Frege has two matching kinds. The paper is not in the course corpus. The course has read its opening and checked her central claim and dates against a public copy and a published report, but has not checked her parallels one by one.",
+          "text": "Susanne Bobzien has challenged that picture. In \"Frege Plagiarized the Stoics,\" a chapter in the 2021 volume of Keeling Lectures, she proposes that Frege drew heavily on Stoic logic in his philosophy of logic and language, written mainly between 1890 and his death in 1925, and that his source was the first volume of Prantl's history, which quotes the Greek and Latin sources in its notes. She lists over a hundred parallels, says that no single one proves her case, and rests it on their number and on a further point: some of Prantl's misreadings of the Stoics reappear in Frege. One concerns the quasi-proposition of Background I. Prantl, on her account, split it into two kinds, and Frege has two matching kinds. The paper is not in the course corpus. The course has read its opening and checked her central claim and dates against a public copy and a published report, but has not checked her parallels one by one.",
           "cites": [
             "75979fa4-711e-4168-971c-f4e8972e88fc",
             "603fc6e8-1702-4ea7-9cd2-11a59efeeb59"
           ]
         },
         {
-          "text": "Be exact about what the hypothesis does and does not say. An earlier version of this session claimed that Frege absorbed propositional logic itself from Chrysippus through Prantl. That is not Bobzien's case, and the course withdraws it. Her parallels come from Frege's later writings on sense, thought, assertion and the kinds of complete content, not from the Begriffsschrift of 1879, where his truth-functional conditional already appears. Mates's verdict on Prantl also matters here: a historian who read the Stoic variables as terms would be a poor guide to Stoic propositional logic, though he could still pass on Stoic semantics. Readers have raised objections, among them that Mates drew many of the same comparisons without claiming influence and that a count of parallels means little without a baseline. The course's view is that influence on Frege's semantics is a serious, open hypothesis, and that influence on his calculus has not been shown.",
+          "text": "Be exact about what the hypothesis does and does not say. An earlier version of this session claimed that Frege absorbed propositional logic itself from Chrysippus through Prantl. That is not Bobzien's case, and the course withdraws it. Her parallels come from Frege's writings after 1890 on sense, thought, assertion, the kinds of complete content, and negation and compound thoughts, not from the Begriffsschrift of 1879, where his truth-functional conditional already appears. Mates's verdict on Prantl also matters here: a historian who read the Stoic variables as terms would be a poor guide to Stoic propositional logic, though he could still pass on Stoic semantics. Readers have raised objections, among them that Mates drew many of the same comparisons without claiming influence and that a count of parallels means little without a baseline. The course's view is that influence on Frege's semantics is a serious, open hypothesis, and that influence on his calculus has not been shown.",
           "cites": [
             "c4e1d2cf-5d91-45db-9a42-0c3d36cf3102",
             "0f22b7bf-6612-40a7-bed9-856d18696cd4"
@@ -329,7 +329,7 @@
       "id": "e624f24d-83d0-4efd-98d3-19457ace3554",
       "author": "Diogenes Laërtius",
       "work": "Lives of Eminent Philosophers, Book VII",
-      "locator": "7.81–84",
+      "locator": "7.81–7.84",
       "translator": "R.D. Hicks",
       "text_type": "primary"
     },

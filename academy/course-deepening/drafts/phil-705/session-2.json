@@ -2,7 +2,7 @@
   "course": "phil-705",
   "session_id": 2,
   "title": "The Lekton: What Language Is About",
-  "generated_at": "2026-12-11T21:11:06.729Z",
+  "generated_at": "2026-12-16T20:54:33.513Z",
   "model": "claude",
   "models_used": [
     "claude"
@@ -14,7 +14,7 @@
   "problems": [],
   "stats": {
     "briefingWords": 474,
-    "sessionWords": 2642,
+    "sessionWords": 2651,
     "parts": 4,
     "distinctCites": 19
   },
@@ -81,14 +81,14 @@
       "title": "Voice Is a Body",
       "paragraphs": [
         {
-          "text": "To see why the lekton was needed, start with what the Stoics took to be real. Zeller describes the shock a reader feels coming to them from Plato and Aristotle. They agreed with Plato that a real thing is whatever can act or be acted upon, but they gave that power only to bodies, and so concluded that \"nothing real exists except what is material.\" Zeller adds the qualification that matters for this session: where they could not deny some kind of existence to the incorporeal, they held that \"whereas of what is incorporeal only a certain modified kind of Being can be predicated.\" Arnold puts the same monism in five words: \"Body is; that which is not body is not.\" Everything in this session is an attempt to see how much weight that last clause can bear.",
+          "text": "To see why the lekton was needed, start with what the Stoics took to be real. Zeller describes the shock a reader feels coming to them from Plato and Aristotle. They agreed with Plato that a real thing is whatever can act or be acted upon, but they gave that power only to bodies, and so concluded that \"nothing real exists except what is material.\" Zeller adds the qualification that matters for this session: where they could not deny some kind of existence to the incorporeal, they held that \"whereas of what is incorporeal only a certain modified kind of Being can be predicated.\" Arnold puts the same monism in a single line: \"Body is; that which is not body is not.\" Everything in this session is an attempt to see how much weight that last clause can bear.",
           "cites": [
             "6fc8fcf1-81e4-47b4-9ee1-e026eee78f33",
             "aadd5fb6-a5ad-4940-addb-8a6b3e06bbbe"
           ]
         },
         {
-          "text": "The principle behind the materialism is causal. Arnold quotes Cleanthes arguing about the soul: the incorporeal \"cannot be affected by the corporeal, nor the corporeal by the incorporeal, but only the corporeal by the corporeal.\" Since the soul blushes with shame and the body sickens the soul, the soul must be a body. The same reasoning runs through Stoic physics, and it is why Zeller can list the soul, God, virtue and even the properties of things among bodies. Nothing gets to push or be pushed unless it is a body. This is a powerful and simple picture of the world, and it is the picture into which the Stoic theory of language had to fit.",
+          "text": "The principle behind the materialism is causal. Arnold quotes Cleanthes arguing about the soul: the incorporeal \"cannot be affected by the corporeal, nor the corporeal by the incorporeal, but only the corporeal by the corporeal.\" Since the body sickens the soul and the soul makes the body blush with shame, the soul must be a body. The same reasoning runs through Stoic physics, and it is why Zeller can list the soul, God, virtue and even the properties of things among bodies. Nothing gets to push or be pushed unless it is a body. This is a powerful and simple picture of the world, and it is the picture into which the Stoic theory of language had to fit.",
           "cites": [
             "7d3e0290-0fd1-491c-8bb5-bcc2a0b05525",
             "6fc8fcf1-81e4-47b4-9ee1-e026eee78f33"
@@ -143,13 +143,13 @@
           ]
         },
         {
-          "text": "This is also why the lekton is not a mental image. Diogenes keeps a separate entry for that: \"A notion or object of thought is a presentation to the intellect, which though not really substance nor attribute is quasi-substance or quasi-attribute.\" His example makes the difference plain. \"Thus an image of a horse may rise before the mind, although there is no horse present.\" An image of a horse is not true or false; it is just there. But the statement that a horse is present is either true or false. The image belongs to the inner life of one soul. The statement can be asserted by one person and denied by another, which is exactly what logic needs.",
+          "text": "This is also why the lekton is not a mental image. Diogenes keeps a separate entry for that: \"A notion or object of thought is a presentation to the intellect, which though not really substance nor attribute is quasi-substance or quasi-attribute.\" His example makes the difference plain. \"Thus an image of a horse may rise before the mind, although there is no horse present.\" An image of a horse is not something one person asserts and another denies; it is just there. But the statement that a horse is present is either true or false. The image belongs to the inner life of one soul. The statement can be asserted by one person and denied by another, which is exactly what logic needs.",
           "cites": [
             "94ea3250-9fa6-4b33-8370-dd3c8fa1b932"
           ]
         },
         {
-          "text": "The point of all this is to give truth a home. Diogenes reports Chrysippus's definition: \"A judgement is that which is either true or false,\" and illustrates with the Stoic example sentence It is day. \"Now, if it really is day, the judgement before us is true, but if not, it is false.\" The judgement, the axioma that later sessions study in detail, is a complete lekton. The sounds of the sentence do not change between morning and midnight, and neither does any inner image, but the judgement goes from true to false as the day turns to night. Only something with a content tied to the world can do that.",
+          "text": "The point of all this is to give truth a home. Diogenes reports the school's definition: \"A judgement is that which is either true or false,\" and illustrates with the Stoic example sentence It is day. \"Now, if it really is day, the judgement before us is true, but if not, it is false.\" The judgement, the axioma that later sessions study in detail, is a complete lekton. The sounds of the sentence do not change between morning and midnight, and neither does any inner image, but the judgement goes from true to false as the day turns to night. Only something with a content tied to the world can do that.",
           "cites": [
             "c572fc1b-0fbb-4c1e-8f46-37b5ac420b62"
           ]

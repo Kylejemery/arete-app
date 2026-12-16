@@ -2,7 +2,7 @@
   "course": "phil-705",
   "session_id": 15,
   "title": "Seminar II: The Dichotomy of Control Revisited",
-  "generated_at": "2026-12-11T22:24:44.770Z",
+  "generated_at": "2026-12-16T20:54:34.147Z",
   "model": "claude",
   "models_used": [
     "claude"
@@ -14,7 +14,7 @@
   "problems": [],
   "stats": {
     "briefingWords": 496,
-    "sessionWords": 2516,
+    "sessionWords": 2518,
     "parts": 4,
     "distinctCites": 23
   },
@@ -28,7 +28,7 @@
       ]
     },
     {
-      "text": "Every session of this course so far has been about the first item on that list. Opinion is assent given to an impression, and assent is what the logic and the epistemology of the last thirteen sessions have tried to train. The seminar asks how much the dichotomy owes to that training. Does it rest on the logic, or on a single premise about assent that the logic merely dresses up?",
+      "text": "Every session of this course so far has been about the first item on that list. Opinion is assent given to an impression, and assent is what the logic and the epistemology of the last fourteen sessions have tried to train. The seminar asks how much the dichotomy owes to that training. Does it rest on the logic, or on a single premise about assent that the logic merely dresses up?",
       "cites": [
         "e4d670f7-3eb1-4233-a37e-e48369c23cd2",
         "862c6685-81ae-411d-bb06-e646d001db5d"
@@ -162,7 +162,7 @@
           ]
         },
         {
-          "text": "The Academic challenge from the last session returns here with a twist. Arcesilas held that \"it was possible for man never to form opinions: and that for a wise man it was not only possible, but indispensable.\" If nothing can be grasped, can anyone use appearances rightly? Zeller reports that Arcesilaus had an answer: \"No firm conviction is, as he maintained, necessary for a decision of the will,\" and \"In order to act sensibly we need no knowledge; for this purpose probability is quite enough.\" A sceptic, then, might keep the dichotomy and drop the theory of knowledge. Whether Epictetus's version survives that trade is open for the seminar.",
+          "text": "The Academic challenge from the last session returns here with a twist. Arcesilas accepted Zeno's thesis that \"it was possible for man never to form opinions: and that for a wise man it was not only possible, but indispensable.\" If nothing can be grasped, can anyone use appearances rightly? Zeller reports that Arcesilaus had an answer: \"No firm conviction is, as he maintained, necessary for a decision of the will,\" and \"In order to act sensibly we need no knowledge; for this purpose probability is quite enough.\" A sceptic, then, might keep the dichotomy and drop the theory of knowledge. Whether Epictetus's version survives that trade is open for the seminar.",
           "cites": [
             "8b29936f-f4b7-4529-a72d-d1e409d73004",
             "eac44f2d-db6c-40d6-bdfc-f810d28bcf37"

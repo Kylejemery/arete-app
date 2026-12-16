@@ -1,6 +1,6 @@
 # Session 9: Connectives and the Logic of Conditionals
 
-_Passed every check. Briefing 498 words, main session 3044 words, 23 passages cited. Written in a thread from the corpus; every quotation checked against rag_corpus by SQL._
+_Passed every check. Briefing 498 words, main session 3042 words, 23 passages cited. Written in a thread from the corpus; every quotation checked against rag_corpus by SQL._
 
 ## Pre-seminar briefing
 
@@ -42,7 +42,7 @@ Mates defends this reading against two modern critics. Martha Hurst argued that 
 
 The third criterion is the one Diogenes gives as the Stoic test: "A hypothetical proposition is therefore true, if the contradictory of its conclusion is incompatible with its premiss," and his example is again If it is day, it is light. Zeller says this requirement "was due to Chrysippus" and that Diogenes mentions it as "the only criterion of the Stoic School." Mates is more cautious about the name: he calls the attribution to Chrysippus tentative and says he found little direct evidence for it. What is not in doubt is the content. A conditional is true when its antecedent and the denial of its consequent cannot be true together. [11, 16, 7]
 
-Run both test sentences again. If it is day, I am conversing fails, because It is day and It is not the case that I am conversing are perfectly compatible; Diogenes makes the same point with Dion, noting that Dion is not walking "does not conflict with" It is day. If it is day, it is day passes easily, since nothing can be day and not day at once. Mates uses this second sentence as the canonical case that the conflict criterion accepts and temporal or truth-functional criteria handle only by accident. [11, 7]
+Run both test sentences again. If it is day, I am conversing fails, because It is day and It is not the case that I am conversing are perfectly compatible; Diogenes makes the same point with Dion, noting that Dion is not walking "does not conflict with" It is day. If it is day, it is day passes easily, since nothing can be day and not day at once. Mates uses this second sentence as the canonical case that the conflict criterion accepts. [11, 7]
 
 The fourth view is the strictest. Zeller describes it as requiring that the inferential clause be potentially "contained in the leading clause." Mates adds that on this view even If it is day, it is day is false, because nothing can be included in itself. He reports that the criterion is attested only once, that it seems not to have been widely adopted, and that it would rule out the doubled propositions the Stoics otherwise liked to use as examples. He does not offer a reconstruction of what containment means, and neither should we pretend to one. It stands as a sign that some ancient logicians wanted the consequent to say nothing the antecedent had not already said. [10, 7, 14]
 
@@ -50,7 +50,7 @@ Put the four side by side and a pattern appears. Philo asks about this moment; D
 
 ## What Each Criterion Lets Through
 
-Every criterion pays for its strength or weakness in odd verdicts. Philo's pays most visibly. If a conditional is true whenever its antecedent is false, then any conditional beginning with a falsehood is true, however unrelated its parts. Zeller reports that, according to Sextus, Philo's view "appears to have gained acceptance among the Stoics, perhaps through Zeno," a striking claim given Diogenes's statement that the conflict test was the school's only criterion. Zeller resolves it by reading the relevant Stoic passage as saying that in such cases "conditional sentences may be right, not that they must be right." [10]
+Every criterion pays for its strength or weakness in odd verdicts. Philo's pays most visibly. If a conditional is true whenever its antecedent is false, then any conditional beginning with a falsehood is true, however unrelated its parts. Zeller reports that, according to Sextus, Philo's view "appears to have gained acceptance among the Stoics, perhaps through Zeno," a striking claim given that Diogenes gives the conflict test as the school's criterion, and Zeller himself calls it the only one. Zeller resolves it by reading the relevant Stoic passage as saying that in such cases "conditional sentences may be right, not that they must be right." [10]
 
 The passage Zeller means is in Diogenes himself, and it is worth reading slowly. "From a truth a truth follows, according to the Stoics," and from a falsehood a falsehood; then: "Also a truth may follow from a falsehood," as The earth exists follows from The earth flies; "whereas from a truth no falsehood will follow." This is Philo's table stated as a rule about following. The only forbidden passage is from true to false. Read with Zeller's gloss, the Stoics are saying which combinations are compatible with a sound conditional, not that every such combination makes one. [8, 10]
 

@@ -1,6 +1,6 @@
 # Session 6: Assent: Synkatathesis
 
-_Passed every check. Briefing 491 words, main session 2768 words, 18 passages cited. Written in a thread from the corpus; every quotation checked against rag_corpus by SQL._
+_Passed every check. Briefing 491 words, main session 2770 words, 18 passages cited. Written in a thread from the corpus; every quotation checked against rag_corpus by SQL._
 
 ## Pre-seminar briefing
 
@@ -18,7 +18,7 @@ Recall one moment this week when you felt a jolt of fear, anger or embarrassment
 
 Session 4 described the impression as a change in the ruling part of the soul, and session 5 asked which impressions can be trusted. Now the question is what the mind does with an impression once it has one. Varro's report of Zeno in the Academica gives the answer in a single clause: to what the senses receive Zeno "adds the assent of the mind, which he considers to be placed in ourselves and voluntary." Two things are packed into that clause. Assent is a second act, distinct from receiving the impression. And it belongs to us in a way the impression does not. [1]
 
-Zeller states the point with care. "By itself a perception does not necessarily carry conviction or assent (συγκατάθεσις); for there can be no assent until the faculty of judgment is directed towards the perception, either for the purpose of allowing or of rejecting it, truth and error residing in judgment." The last phrase is the important one. An impression can be accurate or inaccurate, but only an assent can be true or false in the full sense, because only an assent says yes to a claim. That is why the Stoics placed error in judgment rather than in the senses. [9]
+Zeller states the point with care. "By itself a perception does not necessarily carry conviction or assent (συγκατάθεσις); for there can be no assent until the faculty of judgment is directed towards the perception, either for the purpose of allowing or of rejecting it, truth and error residing in judgment." The last phrase is the important one. Impressions too can be true or false, as Sessions 4 and 5 showed, but only an assent commits the mind to a claim, because only an assent says yes to it. That is why the Stoics placed error in judgment rather than in the senses. [9]
 
 Zeller draws the moral consequence directly. "Assent therefore, generally speaking, rests with us, as does also the power of decision; and a wise man differs from a fool quite as much by conviction as by action." The sage and the fool may receive the same impressions. They differ in what they say yes to. The Stoic handbook in Diogenes makes this a virtue in its own right: "Freedom from precipitancy is a knowledge when to give or withhold the mind’s assent to impressions." The opposite fault, rash assent, is the beginning of every error. [9, 10]
 

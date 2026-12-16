@@ -1,6 +1,6 @@
 # Session 5: Impressions II: The Cognitive Impression
 
-_Passed every check. Briefing 533 words, main session 3381 words, 20 passages cited. Written in a thread from the corpus; every quotation checked against rag_corpus by SQL._
+_Passed every check. Briefing 533 words, main session 3385 words, 20 passages cited. Written in a thread from the corpus; every quotation checked against rag_corpus by SQL._
 
 ## Pre-seminar briefing
 
@@ -44,7 +44,7 @@ Lucullus, the speaker who defends the Stoic side in Book II, says plainly why th
 
 Diogenes confirms that this impression was the school's standard of truth, "according to Chrysippus in the twelfth book of his Physics and to Antipater and Apollodorus." He also records the dissent. "Boethus, on the other hand, admits a plurality of standards, namely intelligence, sense-perception, appetency, and knowledge," and Chrysippus himself in another book "declares that sensation and preconception are the only standards." Zeller concludes from such reports that "before the time of Chrysippus the Stoics had no distinctly developed theory of knowledge," though Zeno and Cleanthes held its essentials. The doctrine was refined over generations, largely in answer to the Academy. [1, 14]
 
-What does the mark look like? Arnold reports the Stoic image: the true impression reveals both itself and its object, as light does, while "the false mind-picture is an empty twitching of a soul which is not in a healthy condition." Some Stoics, Cicero tells us, thought definitions were idle, since nothing is clearer than what the Greeks call enargeia, "which we may call perspicuity, or evidentness if you like." On this view a cognitive impression is simply evident, and evidentness needs no defence. Others thought the attacks deserved an answer. The answer they gave is the subject of the last part of this session. [15, 16]
+What does the mark look like? Arnold reports the Stoic image: the true impression reveals both itself and its object, as light does, while "the false mind-picture is an empty twitching of a soul which is not in a healthy condition." Some on the dogmatist side, Lucullus reports in Cicero, thought definitions were idle, since nothing is clearer than what the Greeks call enargeia, "which we may call perspicuity, or evidentness if you like." On this view a cognitive impression is simply evident, and evidentness needs no defence. Others thought the attacks deserved an answer. The answer they gave is the subject of the last part of this session. [15, 16]
 
 Zeller states the difficulty that every version of the doctrine faces. The first Stoic reply to the question of how true impressions differ from false ones was "that a true perception is one which represents a real object as it really is." That tells us what truth is but not how to recognize it. So the Stoics pointed, in Zeller's words, to "the degree of strength with which certain perceptions force themselves on our notice." Some impressions "at once oblige us to bestow on them assent, compelling us not only to regard them as probable, but also as true." The criterion, on this reading, is a kind of irresistibility. [5, 17]
 

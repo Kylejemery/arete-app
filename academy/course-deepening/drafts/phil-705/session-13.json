@@ -2,7 +2,7 @@
   "course": "phil-705",
   "session_id": 13,
   "title": "The Liar Paradox and the Limits of Logic",
-  "generated_at": "2026-12-11T22:11:50.363Z",
+  "generated_at": "2026-12-16T20:54:34.048Z",
   "model": "claude",
   "models_used": [
     "claude"
@@ -14,7 +14,7 @@
   "problems": [],
   "stats": {
     "briefingWords": 501,
-    "sessionWords": 2655,
+    "sessionWords": 2670,
     "parts": 4,
     "distinctCites": 22
   },
@@ -89,7 +89,7 @@
           ]
         },
         {
-          "text": "The examples that survive show how mixed the class was. The Nobody runs: \"If anyone is here, he is not in Rhodes; but there is some one here, therefore there is not anyone in Rhodes.\" The trick lies in the word anyone, which works as an indefinite in the first premise and seems to name a person in the conclusion. Diogenes also records that Chrysippus himself used to put arguments of this kind, such as \"If anyone is in Megara, he is not in Athens: now there is a man in Megara, therefore there is not a man in Athens,\" and the Horned argument: \"If you never lost something, you have it still; but you never lost horns, ergo you have horns.\" He adds, fairly, \"Others attribute this to Eubulides,\" the Megarian.",
+          "text": "The examples that survive show how mixed the class was. The Nobody runs: \"If anyone is here, he is not in Rhodes; but there is some one here, therefore there is not anyone in Rhodes.\" The trick lies in the major premiss, which joins an indefinite clause, if anyone is here, to a definite one, he is not in Rhodes, as if anyone named a particular person. Diogenes also records that Chrysippus himself used to put arguments of this kind, such as \"If anyone is in Megara, he is not in Athens: now there is a man in Megara, therefore there is not a man in Athens,\" and the Horned argument: \"If you never lost something, you have it still; but you never lost horns, ergo you have horns.\" He adds, fairly, \"Others attribute this to Eubulides,\" the Megarian.",
           "cites": [
             "e624f24d-83d0-4efd-98d3-19457ace3554",
             "d105f03c-736e-4b41-9996-e66565c01686"
@@ -154,7 +154,7 @@
           ]
         },
         {
-          "text": "Epictetus gives a teacher's view of the same literature. A student who has finished the practical work of philosophy still wants more, and says he wishes to understand Chrysippus's treatise on the Liar. Epictetus replies: \"Will you not hang yourself, wretch, with such your intention?\" and warns, \"You will read the whole with sorrow, and you will speak to others trembling.\" The complaint is not that the Liar is silly. It is that a student who reaches for the hardest problem before mastering the easy ones will understand nothing and teach worse.",
+          "text": "Epictetus gives a teacher's view of the same literature. He contrasts the student he wants, who works through the practical topics of philosophy, with the one he gets, who says instead that he wishes to understand Chrysippus's treatise on the Liar. Epictetus replies: \"Will you not hang yourself, wretch, with such your intention?\" and warns, \"You will read the whole with sorrow, and you will speak to others trembling.\" The complaint is not that the Liar is silly. It is that a student who reaches for the hardest problem before mastering the easy ones will understand nothing and teach worse.",
           "cites": [
             "7a68ae25-3151-4dfe-8884-9c9af9222b8e"
           ]
@@ -288,7 +288,7 @@
       "id": "e624f24d-83d0-4efd-98d3-19457ace3554",
       "author": "Diogenes Laërtius",
       "work": "Lives of Eminent Philosophers, Book VII",
-      "locator": "7.81–7.83",
+      "locator": "7.81–7.84",
       "translator": "R.D. Hicks",
       "text_type": "primary"
     },
@@ -336,7 +336,7 @@
       "id": "7b5b8c1e-e6ca-4515-a93d-5626c62d540c",
       "author": "Diogenes Laërtius",
       "work": "Lives of Eminent Philosophers, Book VII",
-      "locator": "7.42–7.45",
+      "locator": "7.42–7.46",
       "translator": "R.D. Hicks",
       "text_type": "primary"
     },
@@ -360,7 +360,7 @@
       "id": "a0776b89-9bed-4664-850c-7e4db6102c59",
       "author": "Diogenes Laërtius",
       "work": "Lives of Eminent Philosophers, Book VII",
-      "locator": "7.197–7.199",
+      "locator": "7.197–7.201",
       "translator": "R.D. Hicks",
       "text_type": "primary"
     },
@@ -400,7 +400,7 @@
       "id": "187ac553-e65a-4601-9cb6-cd2ca23f7fed",
       "author": "Epictetus",
       "work": "Discourses",
-      "locator": "3.9",
+      "locator": "3.9–3.10",
       "translator": "George Long",
       "text_type": "primary"
     },

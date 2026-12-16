@@ -2,7 +2,7 @@
   "course": "phil-705",
   "session_id": 14,
   "title": "Epistemology: Knowledge, Opinion, and the Sage",
-  "generated_at": "2026-12-11T22:18:25.700Z",
+  "generated_at": "2026-12-16T20:54:34.099Z",
   "model": "claude",
   "models_used": [
     "claude"
@@ -13,8 +13,8 @@
   "status": "accepted",
   "problems": [],
   "stats": {
-    "briefingWords": 470,
-    "sessionWords": 2504,
+    "briefingWords": 482,
+    "sessionWords": 2519,
     "parts": 4,
     "distinctCites": 18
   },
@@ -40,7 +40,7 @@
       ]
     },
     {
-      "text": "It also set the terms of the longest quarrel in ancient philosophy. Arcesilas, Cicero's speaker says, held that \"it was possible for man never to form opinions: and that for a wise man it was not only possible, but indispensable.\" The Stoics agreed with the second half. Their whole dispute with the Academy was over whether anything can be grasped firmly enough to deserve assent at all.",
+      "text": "It also set the terms of the longest quarrel in ancient philosophy. Cicero's speaker says that no one before Zeno had held that \"it was possible for man never to form opinions: and that for a wise man it was not only possible, but indispensable,\" and that Arcesilas accepted this as true. On that point Stoic and Academic agreed. Their whole dispute with the Academy was over whether anything can be grasped firmly enough to deserve assent at all.",
       "cites": [
         "8b29936f-f4b7-4529-a72d-d1e409d73004"
       ]
@@ -80,7 +80,7 @@
           ]
         },
         {
-          "text": "The open hand is the impression, the thing that happens to us. Diogenes Laërtius gives the Stoic division: \"There are two species of presentation, the one apprehending a real object, the other not.\" The apprehending kind, the one the Stoics \"take to be the test of reality,\" is \"that which proceeds from a real object, agrees with that object itself, and has been imprinted seal-fashion and stamped upon the mind.\" The other kind either comes from nothing real or fails to match what it comes from, \"not being clear or distinct.\" The fourfold definition is worth memorising, because every later argument about Stoic knowledge is an argument about one of its clauses.",
+          "text": "The open hand is the impression, the thing that happens to us. Diogenes Laërtius gives the Stoic division: \"There are two species of presentation, the one apprehending a real object, the other not.\" The apprehending kind, the one the Stoics \"take to be the test of reality,\" is \"that which proceeds from a real object, agrees with that object itself, and has been imprinted seal-fashion and stamped upon the mind.\" The other kind either comes from nothing real or fails to match what it comes from, \"not being clear or distinct.\" The three-part definition is worth memorising (Cicero reports a further clause, that such an impression could not come from what is not), because every later argument about Stoic knowledge is an argument about one of its clauses.",
           "cites": [
             "a8d4fb15-aace-473a-b02c-ed1f8385a33e"
           ]
@@ -135,7 +135,7 @@
           ]
         },
         {
-          "text": "Opinion sits below comprehension. In Varro's report it is the offspring of ignorance and is \"weak, and compatible with what was false or unknown.\" Opinion can be weak in two ways, and my reading is that the Stoics count both. One may assent to an impression that is not apprehending at all, which risks assenting to something false. Or one may assent to something true but too hastily or too loosely, so that the assent could be dislodged. Either way, Zeno removed from wisdom \"everything which was inconsistent with a firm and consistent assent,\" and opinion is first on that list after error and rashness.",
+          "text": "Opinion sits below comprehension. In Varro's report it is the offspring of ignorance and is \"weak, and compatible with what was false or unknown.\" Opinion can be weak in two ways, and my reading is that the Stoics count both. One may assent to an impression that is not apprehending at all, which risks assenting to something false. Or one may assent to something true but too hastily or too loosely, so that the assent could be dislodged. Either way, Zeno removed from wisdom \"everything which was inconsistent with a firm and consistent assent,\" and opinion follows error, rashness and ignorance on that list.",
           "cites": [
             "862c6685-81ae-411d-bb06-e646d001db5d",
             "420be6e5-efa9-4e68-96dc-0abc186643c4"

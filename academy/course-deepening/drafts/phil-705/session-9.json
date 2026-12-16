@@ -2,7 +2,7 @@
   "course": "phil-705",
   "session_id": 9,
   "title": "Connectives and the Logic of Conditionals",
-  "generated_at": "2026-12-11T21:48:48.922Z",
+  "generated_at": "2026-12-16T20:54:33.801Z",
   "model": "claude",
   "models_used": [
     "claude"
@@ -14,7 +14,7 @@
   "problems": [],
   "stats": {
     "briefingWords": 498,
-    "sessionWords": 3044,
+    "sessionWords": 3042,
     "parts": 4,
     "distinctCites": 23
   },
@@ -155,7 +155,7 @@
           ]
         },
         {
-          "text": "Run both test sentences again. If it is day, I am conversing fails, because It is day and It is not the case that I am conversing are perfectly compatible; Diogenes makes the same point with Dion, noting that Dion is not walking \"does not conflict with\" It is day. If it is day, it is day passes easily, since nothing can be day and not day at once. Mates uses this second sentence as the canonical case that the conflict criterion accepts and temporal or truth-functional criteria handle only by accident.",
+          "text": "Run both test sentences again. If it is day, I am conversing fails, because It is day and It is not the case that I am conversing are perfectly compatible; Diogenes makes the same point with Dion, noting that Dion is not walking \"does not conflict with\" It is day. If it is day, it is day passes easily, since nothing can be day and not day at once. Mates uses this second sentence as the canonical case that the conflict criterion accepts.",
           "cites": [
             "14f8f3d9-bf33-4ed6-a6ed-ae36b9bfdc6b",
             "521a835c-6f21-4aec-b84d-7567c47f4902"
@@ -181,7 +181,7 @@
       "title": "What Each Criterion Lets Through",
       "paragraphs": [
         {
-          "text": "Every criterion pays for its strength or weakness in odd verdicts. Philo's pays most visibly. If a conditional is true whenever its antecedent is false, then any conditional beginning with a falsehood is true, however unrelated its parts. Zeller reports that, according to Sextus, Philo's view \"appears to have gained acceptance among the Stoics, perhaps through Zeno,\" a striking claim given Diogenes's statement that the conflict test was the school's only criterion. Zeller resolves it by reading the relevant Stoic passage as saying that in such cases \"conditional sentences may be right, not that they must be right.\"",
+          "text": "Every criterion pays for its strength or weakness in odd verdicts. Philo's pays most visibly. If a conditional is true whenever its antecedent is false, then any conditional beginning with a falsehood is true, however unrelated its parts. Zeller reports that, according to Sextus, Philo's view \"appears to have gained acceptance among the Stoics, perhaps through Zeno,\" a striking claim given that Diogenes gives the conflict test as the school's criterion, and Zeller himself calls it the only one. Zeller resolves it by reading the relevant Stoic passage as saying that in such cases \"conditional sentences may be right, not that they must be right.\"",
           "cites": [
             "524a0d82-8e4b-4147-a8ef-0cfa6cb6d760"
           ]
