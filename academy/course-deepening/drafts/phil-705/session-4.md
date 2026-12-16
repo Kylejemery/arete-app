@@ -1,6 +1,6 @@
 # Session 4: Impressions I: Phantasia
 
-_Passed every check. Briefing 478 words, main session 2540 words, 22 passages cited. Written in a thread from the corpus; every quotation checked against rag_corpus by SQL._
+_Passed every check. Briefing 478 words, main session 2562 words, 22 passages cited. Written in a thread from the corpus; every quotation checked against rag_corpus by SQL._
 
 ## Pre-seminar briefing
 
@@ -62,7 +62,7 @@ Hence his demand that we treat impressions the way a money changer treats coins.
 
 The same handbook passage lists other habits that belong to this skill, and they show how practical the Stoic theory of impressions was meant to be. One of them is a kind of seriousness: "Earnestness (or absence of frivolity) is a habit of referring presentations to right reason." The frivolous person is not someone who laughs too much. It is someone who lets impressions pass straight into belief and action without holding them up against reason first. On this account carelessness about impressions is not a small fault of temperament. It is a failure in logic, and because logic and ethics share one ruling part, it is a moral failure as well. [20]
 
-Seneca gives the whole sequence in one sentence, and it will serve as a map for the next three sessions: "Every living thing possessed of reason is inactive if it is not first stirred by some external impression; then the impulse comes, and finally assent confirms the impulse." His example is ordinary on purpose. When he ought to take a walk, he says, "I do walk, but only after uttering the command to myself and approving this opinion of mine." The impression comes first and is not up to us. What we do with it is. Session 5 asks which impressions deserve our trust; the handbook already marks the line, saying that "There are two species of presentation, the one apprehending a real object, the other not." Session 6 asks what assent is, and Session 7 how it moves the body. [22, 20]
+Seneca gives the whole sequence in one sentence, and it will serve as a map for the next three sessions: "Every living thing possessed of reason is inactive if it is not first stirred by some external impression; then the impulse comes, and finally assent confirms the impulse." His example is ordinary on purpose. When he ought to take a walk, he says, "I do walk, but only after uttering the command to myself and approving this opinion of mine." The impression comes first and is not up to us. What we do with it is. Session 5 asks which impressions deserve our trust; the handbook already marks the line, saying that "There are two species of presentation, the one apprehending a real object, the other not." Session 6 asks what assent is, and Session 7 how it moves the body. Notice that Seneca puts impulse before assent; the usual Stoic order is the reverse, and Session 7 comes back to the difference. [22, 20]
 
 ## Sources
 

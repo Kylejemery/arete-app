@@ -2,7 +2,7 @@
   "course": "phil-705",
   "session_id": 8,
   "title": "Propositions: Axiōmata",
-  "generated_at": "2026-12-11T21:42:44.798Z",
+  "generated_at": "2026-12-16T20:54:33.740Z",
   "model": "claude",
   "models_used": [
     "claude"
@@ -14,7 +14,7 @@
   "problems": [],
   "stats": {
     "briefingWords": 596,
-    "sessionWords": 2953,
+    "sessionWords": 2952,
     "parts": 4,
     "distinctCites": 21
   },
@@ -144,7 +144,7 @@
           ]
         },
         {
-          "text": "Diogenes adds two softer categories that matter more for life than for proof. \"A probable judgement is one which induces to assent,\" and his example is that whoever gave birth to anything is that thing's mother, which is not necessarily true, \"for the hen is not mother of an egg.\" A reasonable proposition \"is one which has to start with more chances of being true than not,\" as I shall be alive tomorrow. These are not modal terms in the strict sense. They describe how a proposition stands toward a mind that has to decide. Session 14 will return to them, because the sage must often act when the reasonable is all that is on offer.",
+          "text": "Diogenes adds two softer categories that matter more for life than for proof. \"A probable judgement is one which induces to assent,\" and his example is that whoever gave birth to anything is that thing's mother, which is not necessarily true, \"for the hen is not mother of an egg.\" A reasonable proposition \"is one which has to start with more chances of being true than not,\" as I shall be alive tomorrow. These are not modal terms in the strict sense. They describe how a proposition stands toward a mind that has to decide. They matter because the sage must often act when the reasonable is all that is on offer.",
           "cites": [
             "0b12119b-5019-4600-98b9-20bc2cc1139a"
           ]
@@ -251,7 +251,7 @@
           ]
         },
         {
-          "text": "Epictetus's position is the most useful one for this course, because he avoids both enthusiasm and contempt. He rebukes a student for reading hypothetical arguments to impress a dinner party, yet he asks how a man who cannot follow a complex syllogism can be trusted to praise or blame anyone, \"when in such small matters as a hypothetical syllogism he who praises cannot see what is consequent on the hypothesis.\" Near the end of the Enchiridion he ranks the three topics of philosophy. The first is the use of precepts, such as that we must not lie. The second is their demonstration. The third asks \"How is this a demonstration? For what is demonstration, what is consequence, what is contradiction, what is truth, what is falsehood?\"",
+          "text": "Epictetus's position is the most useful one for this course, because he avoids both enthusiasm and contempt. He scorns the man who studies hypothetical arguments only to make a display at a banquet, yet he asks how a man who cannot follow a complex syllogism can be trusted to praise or blame anyone, \"when in such small matters as a hypothetical syllogism he who praises cannot see what is consequent on the hypothesis.\" Near the end of the Enchiridion he ranks the three topics of philosophy. The first is the use of precepts, such as that we must not lie. The second is their demonstration. The third asks \"How is this a demonstration? For what is demonstration, what is consequence, what is contradiction, what is truth, what is falsehood?\"",
           "cites": [
             "5686ae94-ba94-4b55-b9f9-ce124b697b04",
             "71872775-1d8a-4055-ae76-eaa5c44055dd"

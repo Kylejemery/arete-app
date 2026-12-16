@@ -2,7 +2,7 @@
   "course": "phil-705",
   "session_id": 4,
   "title": "Impressions I: Phantasia",
-  "generated_at": "2026-12-11T21:20:08.536Z",
+  "generated_at": "2026-12-16T20:54:33.578Z",
   "model": "claude",
   "models_used": [
     "claude"
@@ -14,7 +14,7 @@
   "problems": [],
   "stats": {
     "briefingWords": 478,
-    "sessionWords": 2540,
+    "sessionWords": 2562,
     "parts": 4,
     "distinctCites": 22
   },
@@ -218,7 +218,7 @@
           ]
         },
         {
-          "text": "Seneca gives the whole sequence in one sentence, and it will serve as a map for the next three sessions: \"Every living thing possessed of reason is inactive if it is not first stirred by some external impression; then the impulse comes, and finally assent confirms the impulse.\" His example is ordinary on purpose. When he ought to take a walk, he says, \"I do walk, but only after uttering the command to myself and approving this opinion of mine.\" The impression comes first and is not up to us. What we do with it is. Session 5 asks which impressions deserve our trust; the handbook already marks the line, saying that \"There are two species of presentation, the one apprehending a real object, the other not.\" Session 6 asks what assent is, and Session 7 how it moves the body.",
+          "text": "Seneca gives the whole sequence in one sentence, and it will serve as a map for the next three sessions: \"Every living thing possessed of reason is inactive if it is not first stirred by some external impression; then the impulse comes, and finally assent confirms the impulse.\" His example is ordinary on purpose. When he ought to take a walk, he says, \"I do walk, but only after uttering the command to myself and approving this opinion of mine.\" The impression comes first and is not up to us. What we do with it is. Session 5 asks which impressions deserve our trust; the handbook already marks the line, saying that \"There are two species of presentation, the one apprehending a real object, the other not.\" Session 6 asks what assent is, and Session 7 how it moves the body. Notice that Seneca puts impulse before assent; the usual Stoic order is the reverse, and Session 7 comes back to the difference.",
           "cites": [
             "9e4f3e59-98b0-4d84-bed8-deb5a504d1e0",
             "a8d4fb15-aace-473a-b02c-ed1f8385a33e"

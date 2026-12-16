@@ -2,7 +2,7 @@
   "course": "phil-705",
   "session_id": 10,
   "title": "Seminar I: The Conditional and Ethical Inference",
-  "generated_at": "2026-12-11T21:55:01.003Z",
+  "generated_at": "2026-12-16T20:54:33.850Z",
   "model": "claude",
   "models_used": [
     "claude"
@@ -14,7 +14,7 @@
   "problems": [],
   "stats": {
     "briefingWords": 402,
-    "sessionWords": 2525,
+    "sessionWords": 2565,
     "parts": 4,
     "distinctCites": 18
   },
@@ -141,7 +141,7 @@
           ]
         },
         {
-          "text": "Now put last session's tools to work. The lazy argument's conditionals say that recovery follows from fate whether or not you take medicine. By the conflict test, If fate wills that you recover, you recover whether or not you take medicine is true only if fate willing your recovery conflicts with your failing to recover after refusing medicine. Chrysippus denies exactly that conflict, because what fate wills is not a bare recovery but a compound, a recovery joined to a consultation. Read this way, his reply is not a metaphysical evasion. It is a claim that the lazy argument's conditionals are false, because their antecedent describes the fated event wrongly.",
+          "text": "Now put last session's tools to work. The lazy argument's conditionals say that recovery follows from fate whether or not you take medicine. By the conflict test, If fate wills that you recover, you recover whether or not you take medicine would need the falsity of the whole consequent, recovery whether or not you take medicine, to conflict with fate's willing your recovery. Chrysippus rejects the whether or not clause, because what fate wills is not a bare recovery but a compound, a recovery joined to a consultation, so the branch in which you do not consult is not left open. Read this way, his reply is not a metaphysical evasion. It is a claim that the lazy argument's conditionals are false, because their consequent describes the fated event wrongly.",
           "cites": [
             "29bee12f-0e76-4ca9-af7e-8fc39eb115db",
             "05958d2e-5680-46e2-a7aa-bb5c95a250b7"
@@ -185,7 +185,7 @@
           ]
         },
         {
-          "text": "The answer Chrysippus gave belongs to a later session on fate and providence, but the logical point can be stated now. Cicero notes that, for Chrysippus, a necessary antecedent does not always make its consequent necessary: \"although Chrysippus denies the universal applicability of this principle.\" If that denial holds, the step from everything has a cause to necessity governs all things is not automatic, and Carneades's chain has a weak link. Whether the denial is principled or merely convenient is the issue.",
+          "text": "The answer Chrysippus gave belongs to a later session on fate and providence, but the logical point can be stated now. Cicero notes that, for Chrysippus, a necessary antecedent does not always make its consequent necessary: \"although Chrysippus denies the universal applicability of this principle.\" Cicero makes that denial about conditionals such as the one about the Dog Star, not about Carneades's chain. Carrying it over is our own extension: if it can be carried over, the step from everything has a cause to necessity governs all things is not automatic. Whether the denial is principled or merely convenient is the issue.",
           "cites": [
             "dfd1d864-021a-4b4a-b9b6-71223d8d16fb"
           ]

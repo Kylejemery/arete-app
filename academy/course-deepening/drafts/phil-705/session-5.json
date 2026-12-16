@@ -2,7 +2,7 @@
   "course": "phil-705",
   "session_id": 5,
   "title": "Impressions II: The Cognitive Impression",
-  "generated_at": "2026-12-11T21:26:11.918Z",
+  "generated_at": "2026-12-16T20:54:33.625Z",
   "model": "claude",
   "models_used": [
     "claude"
@@ -14,7 +14,7 @@
   "problems": [],
   "stats": {
     "briefingWords": 533,
-    "sessionWords": 3381,
+    "sessionWords": 3385,
     "parts": 4,
     "distinctCites": 20
   },
@@ -155,7 +155,7 @@
           ]
         },
         {
-          "text": "What does the mark look like? Arnold reports the Stoic image: the true impression reveals both itself and its object, as light does, while \"the false mind-picture is an empty twitching of a soul which is not in a healthy condition.\" Some Stoics, Cicero tells us, thought definitions were idle, since nothing is clearer than what the Greeks call enargeia, \"which we may call perspicuity, or evidentness if you like.\" On this view a cognitive impression is simply evident, and evidentness needs no defence. Others thought the attacks deserved an answer. The answer they gave is the subject of the last part of this session.",
+          "text": "What does the mark look like? Arnold reports the Stoic image: the true impression reveals both itself and its object, as light does, while \"the false mind-picture is an empty twitching of a soul which is not in a healthy condition.\" Some on the dogmatist side, Lucullus reports in Cicero, thought definitions were idle, since nothing is clearer than what the Greeks call enargeia, \"which we may call perspicuity, or evidentness if you like.\" On this view a cognitive impression is simply evident, and evidentness needs no defence. Others thought the attacks deserved an answer. The answer they gave is the subject of the last part of this session.",
           "cites": [
             "e2476e40-bf4c-410e-9e8d-fbc7c2f1235b",
             "0eee8291-49ac-46a6-9642-4e21126db282"

@@ -1,6 +1,6 @@
 # Session 13: The Liar Paradox and the Limits of Logic
 
-_Passed every check. Briefing 501 words, main session 2655 words, 22 passages cited. Written in a thread from the corpus; every quotation checked against rag_corpus by SQL._
+_Passed every check. Briefing 501 words, main session 2670 words, 22 passages cited. Written in a thread from the corpus; every quotation checked against rag_corpus by SQL._
 
 ## Pre-seminar briefing
 
@@ -22,7 +22,7 @@ When Diogenes Laërtius lists the subjects that Stoic dialectic covers, he inclu
 
 Later in the same book Diogenes gives the list again: "There are also certain insoluble arguments: the Veiled Men, the Concealed, Sorites, Horned Folk, the Nobodies." He then gives examples of only two. R.D. Hicks, his translator, notes the gap: "Here Laertius, as the text stands, gives examples of the Sorites and the Nobody, but none of the other three fallacies, the Veiled, Concealed, Horned." So our main handbook source already reaches us damaged at exactly this point. [3, 10]
 
-The examples that survive show how mixed the class was. The Nobody runs: "If anyone is here, he is not in Rhodes; but there is some one here, therefore there is not anyone in Rhodes." The trick lies in the word anyone, which works as an indefinite in the first premise and seems to name a person in the conclusion. Diogenes also records that Chrysippus himself used to put arguments of this kind, such as "If anyone is in Megara, he is not in Athens: now there is a man in Megara, therefore there is not a man in Athens," and the Horned argument: "If you never lost something, you have it still; but you never lost horns, ergo you have horns." He adds, fairly, "Others attribute this to Eubulides," the Megarian. [3, 11]
+The examples that survive show how mixed the class was. The Nobody runs: "If anyone is here, he is not in Rhodes; but there is some one here, therefore there is not anyone in Rhodes." The trick lies in the major premiss, which joins an indefinite clause, if anyone is here, to a definite one, he is not in Rhodes, as if anyone named a particular person. Diogenes also records that Chrysippus himself used to put arguments of this kind, such as "If anyone is in Megara, he is not in Athens: now there is a man in Megara, therefore there is not a man in Athens," and the Horned argument: "If you never lost something, you have it still; but you never lost horns, ergo you have horns." He adds, fairly, "Others attribute this to Eubulides," the Megarian. [3, 11]
 
 These puzzles are cheap to state and not all equally deep. My own reading, which I draw from the examples rather than from any ancient sorting, is that the Nobody and the Horned turn on a word changing its job between premises, the fault Session 12 called equivocation. Once you see the shift, the argument dissolves. Benson Mates, in the summary the corpus holds, takes the same view of the minor puzzles: he dismisses the Horned, the Wagon and the Nobody as trivial, and singles out the Liar as the only Stoic paradox still of real logical interest. [11, 8]
 
@@ -42,7 +42,7 @@ The speaker pushes the point home in the next section. He finds no reason to jud
 
 Cicero's speaker then makes a strong historical claim: "These are the arguments of Chrysippus, which even he himself did not refute." We should read this as a sceptic's charge, made in a debate he means to win, not as neutral reporting. It tells us that Chrysippus himself set out these forms of the Liar, which fits the catalogue. Whether Chrysippus failed to answer them is exactly what the Academic asserts and the Stoic would deny. The speaker then drops the subject, saying he will "pass over all those prickles, and all that tortuous kind of discussion," which is a sign of how technical the Stoic answers had become. [6, 15]
 
-Epictetus gives a teacher's view of the same literature. A student who has finished the practical work of philosophy still wants more, and says he wishes to understand Chrysippus's treatise on the Liar. Epictetus replies: "Will you not hang yourself, wretch, with such your intention?" and warns, "You will read the whole with sorrow, and you will speak to others trembling." The complaint is not that the Liar is silly. It is that a student who reaches for the hardest problem before mastering the easy ones will understand nothing and teach worse. [16]
+Epictetus gives a teacher's view of the same literature. He contrasts the student he wants, who works through the practical topics of philosophy, with the one he gets, who says instead that he wishes to understand Chrysippus's treatise on the Liar. Epictetus replies: "Will you not hang yourself, wretch, with such your intention?" and warns, "You will read the whole with sorrow, and you will speak to others trembling." The complaint is not that the Liar is silly. It is that a student who reaches for the hardest problem before mastering the easy ones will understand nothing and teach worse. [16]
 
 Yet in another discourse Epictetus claims the Liar as his own proper study. He contrasts himself with a rich visitor: "I employ myself about the syllogism named the lying," while the visitor busies himself with fine vessels. The reason he gives is leisure: "for I have leisure: my mind is not distracted," and "Why should not the philosopher labor to improve his reason?" Read together, the two passages give a consistent rule. Hard logic belongs to a mind already in order, not to one using logic to avoid putting itself in order. [17, 18]
 
@@ -80,21 +80,21 @@ So the limits of logic, for the Stoics, were real but bounded. Some arguments re
 
 1. E. Vernon Arnold, Roman Stoicism [b7b9c49e-5112-4c1d-b094-15d1ac63da3c]
 2. Diogenes Laërtius, Lives of Eminent Philosophers, Book VII 7.195–7.198 (tr. R.D. Hicks) [6a33f045-1c35-4799-92d3-04fe5330989d]
-3. Diogenes Laërtius, Lives of Eminent Philosophers, Book VII 7.81–7.83 (tr. R.D. Hicks) [e624f24d-83d0-4efd-98d3-19457ace3554]
+3. Diogenes Laërtius, Lives of Eminent Philosophers, Book VII 7.81–7.84 (tr. R.D. Hicks) [e624f24d-83d0-4efd-98d3-19457ace3554]
 4. Cicero, Academica 2.91–2.93 (tr. C.D. Yonge) [dc6299a6-98fb-450b-abd5-e19a5d96a49b]
 5. Cicero, Academica 2.93–2.95 (tr. C.D. Yonge) [cbdc328a-d0df-4b2d-9b3c-0f681343fbe5]
 6. Cicero, Academica 2.95–2.96 (tr. C.D. Yonge) [df555ec8-e886-440d-9d99-b7376a22b63a]
 7. Susanne Bobzien, Chrysippus and the Epistemic Theory of Vagueness [a9d6943d-c376-454b-a30d-a571c4a4c8be]
 8. Benson Mates, Stoic Logic [6dea256b-8bed-46db-9df4-e015a90e5636]
-9. Diogenes Laërtius, Lives of Eminent Philosophers, Book VII 7.42–7.45 (tr. R.D. Hicks) [7b5b8c1e-e6ca-4515-a93d-5626c62d540c]
+9. Diogenes Laërtius, Lives of Eminent Philosophers, Book VII 7.42–7.46 (tr. R.D. Hicks) [7b5b8c1e-e6ca-4515-a93d-5626c62d540c]
 10. Diogenes Laërtius, Lives of Eminent Philosophers, Book VII translator's notes (tr. R.D. Hicks) [ad566657-4d8b-44e2-bf04-090b774c576a]
 11. Diogenes Laërtius, Lives of Eminent Philosophers, Book VII 7.185–7.188 (tr. R.D. Hicks) [d105f03c-736e-4b41-9996-e66565c01686]
-12. Diogenes Laërtius, Lives of Eminent Philosophers, Book VII 7.197–7.199 (tr. R.D. Hicks) [a0776b89-9bed-4664-850c-7e4db6102c59]
+12. Diogenes Laërtius, Lives of Eminent Philosophers, Book VII 7.197–7.201 (tr. R.D. Hicks) [a0776b89-9bed-4664-850c-7e4db6102c59]
 13. Seneca, Letters 48.5–48.9 (tr. Richard Mott Gummere) [0b6776b9-c742-4ecc-a45e-1bba4a506890]
 14. Seneca, Letters 49.5–49.10 (tr. Richard Mott Gummere) [37d4a320-2b3c-4220-9c7f-ea2a3bbf0ac2]
 15. Cicero, Academica 2.98 (tr. C.D. Yonge) [672741d5-aa12-4a07-8785-43f7acc5fe52]
 16. Epictetus, Discourses 2.17 (tr. George Long) [7a68ae25-3151-4dfe-8884-9c9af9222b8e]
-17. Epictetus, Discourses 3.9 (tr. George Long) [187ac553-e65a-4601-9cb6-cd2ca23f7fed]
+17. Epictetus, Discourses 3.9–3.10 (tr. George Long) [187ac553-e65a-4601-9cb6-cd2ca23f7fed]
 18. Epictetus, Discourses 3.9 (tr. George Long) [e26db602-0ea6-4e4a-aa4f-2186d30d8663]
 19. Cicero, Academica 2.49 (tr. C.D. Yonge) [ff6d185e-c226-4f53-94b4-2fbd2adef7ca]
 20. Susanne Bobzien, Chrysippus and the Epistemic Theory of Vagueness [4b804424-670c-4e18-a8b9-b423f1e588bb]

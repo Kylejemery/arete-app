@@ -2,7 +2,7 @@
   "course": "phil-705",
   "session_id": 12,
   "title": "Analysis and the Themata",
-  "generated_at": "2026-12-11T22:05:48.879Z",
+  "generated_at": "2026-12-16T20:54:33.985Z",
   "model": "claude",
   "models_used": [
     "claude"
@@ -316,7 +316,7 @@
       "id": "423377aa-7328-41aa-887c-e473ba452aae",
       "author": "Seneca",
       "work": "Letters",
-      "locator": "82.5–82.9",
+      "locator": "82.6–82.10",
       "translator": "Richard Mott Gummere",
       "text_type": "primary"
     },

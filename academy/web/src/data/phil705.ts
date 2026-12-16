@@ -648,9 +648,9 @@ export const PHIL_705_SESSIONS_SOURCE: Phil705Session[] = [
         title: 'Part 1 — What Is an Impression?',
         content: [
           "The Greek word phantasia is usually translated 'impression' or 'appearance.' It comes from phainesthai, 'to appear.' An impression is the way things appear to a sentient being — the world presenting itself to a mind.",
-          'The Stoics gave a technical definition of phantasia that went through several formulations. The original Zenonian definition, reported by Diogenes Laertius, compared an impression to a seal in wax: the external object stamps an imprint on the soul, just as a signet ring stamps its pattern into wax. This is literal: the soul, for the Stoics, is a physical thing (pneuma — a kind of breath or fire), and an impression is a real physical change in it.',
+          'The Stoics gave a technical definition of phantasia that went through several formulations. The basic definition, which goes back to Zeno and is reported by Diogenes Laertius, calls an impression an imprint on the soul and borrows the word from a seal pressed into wax: the external object stamps an imprint on the soul, just as a signet ring stamps its pattern into wax. Cleanthes took this literally, and the physical part of it stands for every Stoic: the soul, for the Stoics, is a physical thing (pneuma — a kind of breath or fire), and an impression is a real physical change in it.',
           'Later Stoics, particularly Chrysippus, modified this to say that an impression is an \'alteration\' (heteroiosis) in the soul rather than a literal indentation — recognizing that if every impression left a physical dent, the soul would quickly become pockmarked beyond use. The key point remained: impressions are physical events, not Platonic encounters with Forms.',
-          "'An impression is an alteration in the soul, the name being appropriately borrowed from the imprints made by a seal upon wax.' — Diogenes Laertius VII.45",
+          "'A presentation (or mental impression) is an imprint on the soul: the name having been appropriately borrowed from the imprint made by the seal upon the wax.' — Diogenes Laertius VII.45 (tr. Hicks)",
         ],
       },
       {
@@ -680,7 +680,7 @@ export const PHIL_705_SESSIONS_SOURCE: Phil705Session[] = [
       {
         title: 'Exercise 4.1 — Reconstruction',
         body:
-          "The Stoics held two different metaphors for impressions: Zeno's seal-in-wax model and Chrysippus's alteration model. a) What is the philosophical problem with the seal-in-wax model that led Chrysippus to revise it? b) Does the alteration model avoid that problem? What new questions does it raise? c) Can you think of a modern analogy (from neuroscience, computing, or everyday life) that better captures what the Stoics were trying to describe?",
+          "The Stoics held two different readings of the impression: the seal-in-wax model, taken literally by Cleanthes, and Chrysippus's alteration model. a) What is the philosophical problem with the seal-in-wax model that led Chrysippus to revise it? b) Does the alteration model avoid that problem? What new questions does it raise? c) Can you think of a modern analogy (from neuroscience, computing, or everyday life) that better captures what the Stoics were trying to describe?",
         answer:
           'a) Chrysippus, as Diogenes Laërtius reports, objected that if impressions were literal stamps, many of them could not be in one and the same spot at one and the same time, so each new impression would spoil the last. b) The alteration model avoids this by treating impressions as state-changes rather than spatial marks — but raises the question of how a state-change can carry specific representational content. c) Open-ended; strong modern analogies include neural firing patterns (state changes that carry representational content), software states, or holographic encoding.',
       },
@@ -718,7 +718,7 @@ export const PHIL_705_SESSIONS_SOURCE: Phil705Session[] = [
         correct: 'C',
       },
       {
-        question: "Why did Chrysippus revise Zeno's seal-in-wax model?",
+        question: "Why did Chrysippus reject the literal seal-in-wax reading of the impression?",
         options: [
           'A) Because many impressions could not sit in one and the same spot at one and the same time',
           'B) Because impressions are not physical at all',
@@ -866,16 +866,16 @@ export const PHIL_705_SESSIONS_SOURCE: Phil705Session[] = [
       {
         title: 'Exercise 5.3 — Socratic Proctor Warm-Up',
         body:
-          'The Stoics needed a criterion of truth to avoid skepticism. The cognitive impression is their candidate. But the Academic objections suggest it cannot be made perfectly rigorous. Write 150–200 words on the following: Is a fallible criterion of truth better than no criterion at all? What would the Stoics say? What would you say?',
+          'The Stoics needed a criterion of truth to avoid skepticism. The cognitive impression is their candidate. But the Academic objections suggest it cannot be made perfectly rigorous. Write 150–200 words on the following: Is a fallible criterion of truth better than no criterion at all? What would the Stoics say, given that they held the cognitive impression cannot be false? What would Carneades say? What would you say?',
         answer:
-          '[Open response. Strong answer: the Stoics would say yes — practical life requires a standard for action even if it is not infallible. The Sage acts on the best available cognitive impressions; the non-Sage often assents to non-cognitive ones. The question is not whether the criterion is theoretically perfect but whether it enables reliable action. Compare: a thermometer that is accurate 99% of the time is practically indispensable even though theoretically fallible.]',
+          '[Open response. Strong answer: the Stoics would reject the premise. A cognitive impression, as they defined it, could not come from what is not, so their criterion is not fallible at all; a fallible criterion would leave the wise person open to opinion, which they ruled out. It is the Academic Carneades who answers yes: lacking a sure criterion, we can still act on the persuasive impression. The non-Sage often assents to non-cognitive impressions, and that is the Stoic diagnosis of error. Compare: a thermometer that is accurate 99% of the time is practically indispensable even though theoretically fallible, which is the Academic point, not the Stoic one.]',
       },
       {
         title: 'Exercise 5.4 — Formal Logic',
         body:
           "The debate about the cognitive impression anticipates Descartes's evil demon argument (Meditations I). For each description below, identify whether it is closer to the Stoic position or the Academic (skeptical) position, and explain in one sentence:\na) 'I will doubt everything that can be doubted until I find something I cannot doubt.'\nb) 'The clarity and distinctness of an idea is the criterion of its truth.'\nc) 'No standard of truth can be found, so the wise person suspends judgment on everything.'\nd) 'The criterion is fallible but sufficient for practical life.'",
         answer:
-          "a) Academic (skeptical) — systematic doubt is the Academic method. b) Stoic — Descartes's criterion of clear and distinct ideas mirrors the Stoic cognitive impression. c) Academic — suspension of judgment (epochē) is the Academic response to the absence of a reliable criterion. d) Stoic — the Stoics were not global skeptics; they believed the cognitive impression was sufficient for practical wisdom even if not theoretically unassailable.",
+          "a) Academic (skeptical) — systematic doubt is the Academic method. b) Stoic — Descartes's criterion of clear and distinct ideas mirrors the Stoic cognitive impression. c) Academic — suspension of judgment (epochē) is the Academic response to the absence of a reliable criterion. d) Academic — this is Carneades's persuasive impression, a fallible guide that is enough for action; the Stoics held that the cognitive impression cannot be false.",
       },
     ],
     quiz: [
@@ -945,7 +945,7 @@ export const PHIL_705_SESSIONS_SOURCE: Phil705Session[] = [
         correct: 'A',
       },
       {
-        question: 'According to the Stoics, who consistently acts ONLY on cognitive impressions?',
+        question: 'According to the Stoics, who consistently assents ONLY to cognitive impressions?',
         options: ['A) The ideal Sage', 'B) Any rational adult', 'C) A trained philosopher', 'D) Anyone who has studied Stoic logic'],
         correct: 'A',
       },
@@ -1219,7 +1219,7 @@ export const PHIL_705_SESSIONS_SOURCE: Phil705Session[] = [
       {
         title: 'Exercise 7.2 — Analysis',
         body:
-          "Plutarch reports that Chrysippus defined impulse in a human being as 'the reason of man commanding him to act.' This sounds strange, because deciding something and being moved to act seem different.\na) What does Chrysippus mean? What is the insight here?\nb) Is there evidence from your own experience that deciding and being moved to act are sometimes the same event?\nc) Plutarch objects that people often love someone they judge they ought to hate. Can you think of cases where judgment and impulse come apart, and how would a Stoic explain them?",
+          "Plutarch reports that Chrysippus defined impulse as 'the reason of a man commanding him to do something.' This sounds strange, because deciding something and being moved to act seem different.\na) What does Chrysippus mean? What is the insight here?\nb) Is there evidence from your own experience that deciding and being moved to act are sometimes the same event?\nc) Plutarch objects that people often love someone they judge they ought to hate. Can you think of cases where judgment and impulse come apart, and how would a Stoic explain them?",
         answer:
           "a) Chrysippus's point: in a rational being impulse is not a separate force that reason must recruit. It is reason itself issuing a command, so the endorsement of a practical proposition is already the motivational state. Seneca's walk in Letter 113 shows the same thing: he walks only after giving himself the command and approving it. b) Open-ended. Consider immediate, full-conviction decisions (diving into water to save someone) where the decision and the movement are one. c) Plutarch's cases are the hard ones. The Stoic reply is that two judgments are in play: a weak general one (I ought to hate this person) and a strong, vivid one renewed at every sight (this person is a great good). The impulse follows the second. So apparent weakness of will is a conflict or fluctuation of assents, not reason failing to move the body.",
       },
@@ -1280,7 +1280,7 @@ export const PHIL_705_SESSIONS_SOURCE: Phil705Session[] = [
         correct: 'C',
       },
       {
-        question: "Plutarch reports Chrysippus defining impulse in a human being as 'the reason of man commanding him to act.' This means:",
+        question: "Plutarch reports Chrysippus defining impulse as 'the reason of a man commanding him to do something.' This means:",
         options: [
           'A) There is no psychological difference between thinking and acting',
           'B) Reason must borrow a separate, non-rational force before it can move the body',
@@ -1347,7 +1347,7 @@ export const PHIL_705_SESSIONS_SOURCE: Phil705Session[] = [
     id: 8,
     title: 'Propositions: Axiōmata',
     block: 'Block C',
-    primarySources: 'Diogenes Laërtius VII.65–76; Cicero, Academica (Lucullus) and On Fate 6–8; Epictetus, Discourses 1.7, 1.26; Enchiridion 52 (L&S 34, 35, 38)',
+    primarySources: 'Diogenes Laërtius VII.65–76; Cicero, Academica (Lucullus) and On Fate 11–17 (Yonge chs. 6–8); Epictetus, Discourses 1.7, 1.26; Enchiridion 52 (L&S 34, 35, 38)',
     keyConcepts: 'Simple vs. complex axiōmata; negation; conjunction; disjunction; the conditional (sunēmmenon)',
     preSeminarBriefing: {
       problem:
@@ -1529,7 +1529,7 @@ export const PHIL_705_SESSIONS_SOURCE: Phil705Session[] = [
   "id": 9,
   "title": "Connectives and the Logic of Conditionals",
   "block": "Block D",
-  "primarySources": "Diogenes Laërtius VII.71–81; Cicero, Academica (Lucullus) and On Fate 6–8; Epictetus, Discourses 1.7, 1.26 (L&S 35; Sextus, Against the Logicians 2.112–117 and Outlines 2.110–112, reached here through Zeller and Mates)",
+  "primarySources": "Diogenes Laërtius VII.71–81; Cicero, Academica (Lucullus) and On Fate 11–17 (Yonge chs. 6–8); Epictetus, Discourses 1.7, 1.26 (L&S 35; Sextus, Against the Logicians 2.112–117 and Outlines 2.110–112, reached here through Zeller and Mates)",
   "keyConcepts": "Philo, Diodorus, the conflict criterion and the containment view; what each criterion lets through; the conditional as the test of a valid argument; inferential and causal propositions; Chrysippus and the Chaldeans",
   "preSeminarBriefing": {
     "problem": "Session 8 introduced the three main propositional connectives — conjunction, disjunction, and the conditional — and flagged the central dispute: Philo's material conditional versus Chrysippus's strict conflict criterion. This session goes deeper. We examine the full range of connective positions held by Hellenistic logicians, explore the paradoxes that motivated Chrysippus's stricter view, and introduce two additional complex proposition types: the causal proposition and the biconditional.",
@@ -3519,7 +3519,7 @@ export const PHIL_705_SESSIONS_SOURCE: Phil705Session[] = [
   "exercises": [
     {
       "title": "Exercise 19.1: Complete and Defective",
-      "body": "Sort each item as a defective sayable, a proposition, or a complete sayable that is not a proposition, and give a one-line reason: (a) writes; (b) Socrates writes; (c) Is Socrates writing?; (d) Write, Socrates!; (e) How like Priam the cowherd is!",
+      "body": "Sort each item as a defective sayable, a proposition, or a complete sayable that is not a proposition, and give a one-line reason: (a) writes; (b) Socrates writes; (c) Is Socrates writing?; (d) Write, Socrates!; (e) How like to Priam's sons the cowherd is!",
       "answer": "(a) Defective: a predicate that has to be joined to a subject's case before it says anything complete. (b) A proposition: complete, and either true or false. (c) Complete but not a proposition: an interrogation demands an answer and is neither true nor false. (d) Complete but not a proposition: an imperative, neither true nor false. (e) Complete but not a proposition on the Stoic account: it has the form of a judgement, but the emotion in it puts it in the class Hicks calls the quasi-proposition."
     },
     {
@@ -3736,7 +3736,7 @@ export const PHIL_705_SESSIONS_SOURCE: Phil705Session[] = [
         "b) Is it valid under Stoic disjunction?",
         "c) Is the disjunction exclusive or inclusive — and does it matter here?",
         "d) Is it sound?",
-        "Answer: a) 5th indemonstrable: Either P or Q; not-P; therefore Q. b) Valid under exclusive disjunction. c) For the Stoics, disjunction is exclusive: exactly one disjunct is true. In this case, the Stoic doctrine that nothing lies between virtue and vice (DL VII.127) means there is no intermediate state — every action is either virtuous or vicious. The exclusive reading is correct. d) Sound on Stoic grounds: the premises are true (the disjunction is exclusive and exhaustive by Stoic doctrine; the Sage by definition does not act viciously), and the argument is valid."
+        "Answer: a) 5th indemonstrable: Either P or Q; not-Q; therefore P. b) Valid under exclusive disjunction. c) For the Stoics, disjunction is exclusive: exactly one disjunct is true. In this case, the Stoic doctrine that nothing lies between virtue and vice (DL VII.127) means there is no intermediate state — every agent is either virtuous or vicious, and the Sage, being virtuous, acts from virtue in all he does. The exclusive reading is correct. d) Sound on Stoic grounds: the premises are true (the disjunction is exclusive and exhaustive by Stoic doctrine; the Sage by definition does not act viciously), and the argument is valid."
       ]
     },
     {
@@ -3776,7 +3776,7 @@ export const PHIL_705_SESSIONS_SOURCE: Phil705Session[] = [
     {
       "title": "Essay Preparation Notes",
       "body": [
-        "Strong essays will identify the logical skeleton of ethical claims (as we did in Session 15 — the Enchiridion as a chain of indemonstrables), the epistemological conditions for living well (as we developed in Session 14 — katalepsis as the foundation of progress), and the way value theory (Session 18) is grounded in the logical framework (only virtue is a genuine good because only virtue is within the realm of what is up to us — established in Sessions 6–7 via the theory of assent).",
+        "Strong essays will identify the logical skeleton of ethical claims (as we did in Session 15 — reconstructing Enchiridion arguments in indemonstrable form, our reconstruction rather than Epictetus's own), the epistemological conditions for living well (as we developed in Session 14 — katalepsis as the foundation of progress), and the way value theory (Session 18) is grounded in the logical framework (only virtue is a genuine good because only virtue always benefits and can never be used badly, DL VII.103; and virtue lies in our assents, which Sessions 6–7 placed within what is up to us).",
         "The deepest essays will argue that the three parts are not merely connected but constitutively the same — that doing logic carefully IS doing ethics carefully, because both require correctly evaluating propositional contents and giving or withholding assent appropriately. The examined life is the logically examined life.",
         "Pierre Hadot's phrase 'philosophy as a way of life' captures this: for the Stoics, philosophy is not an academic discipline but a form of practice — a daily exercise in correct assent, correct valuation, correct impulse. Every act of precise logical reasoning is simultaneously an act of moral training. PHIL 705 has been both at once."
       ]

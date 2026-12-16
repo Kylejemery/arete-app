@@ -2,7 +2,7 @@
   "course": "phil-705",
   "session_id": 6,
   "title": "Assent: Synkatathesis",
-  "generated_at": "2026-12-11T21:31:15.490Z",
+  "generated_at": "2026-12-16T20:54:33.679Z",
   "model": "claude",
   "models_used": [
     "claude"
@@ -14,7 +14,7 @@
   "problems": [],
   "stats": {
     "briefingWords": 491,
-    "sessionWords": 2768,
+    "sessionWords": 2770,
     "parts": 4,
     "distinctCites": 18
   },
@@ -73,7 +73,7 @@
           ]
         },
         {
-          "text": "Zeller states the point with care. \"By itself a perception does not necessarily carry conviction or assent (συγκατάθεσις); for there can be no assent until the faculty of judgment is directed towards the perception, either for the purpose of allowing or of rejecting it, truth and error residing in judgment.\" The last phrase is the important one. An impression can be accurate or inaccurate, but only an assent can be true or false in the full sense, because only an assent says yes to a claim. That is why the Stoics placed error in judgment rather than in the senses.",
+          "text": "Zeller states the point with care. \"By itself a perception does not necessarily carry conviction or assent (συγκατάθεσις); for there can be no assent until the faculty of judgment is directed towards the perception, either for the purpose of allowing or of rejecting it, truth and error residing in judgment.\" The last phrase is the important one. Impressions too can be true or false, as Sessions 4 and 5 showed, but only an assent commits the mind to a claim, because only an assent says yes to it. That is why the Stoics placed error in judgment rather than in the senses.",
           "cites": [
             "ebf69c58-f453-4bf6-9175-d0b43b16d665"
           ]

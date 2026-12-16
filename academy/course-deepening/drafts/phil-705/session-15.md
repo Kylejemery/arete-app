@@ -1,12 +1,12 @@
 # Session 15: Seminar II: The Dichotomy of Control Revisited
 
-_Passed every check. Briefing 496 words, main session 2516 words, 23 passages cited. Written in a thread from the corpus; every quotation checked against rag_corpus by SQL._
+_Passed every check. Briefing 496 words, main session 2518 words, 23 passages cited. Written in a thread from the corpus; every quotation checked against rag_corpus by SQL._
 
 ## Pre-seminar briefing
 
 This session is a seminar, not a lecture. The background parts below collect the passages the Proctor may put in front of you; the Proctor will open with a question and follow your reasoning wherever it goes. Bring a position and the text that holds it up. The subject is the sentence with which the Enchiridion begins: "Of things some are in our power, and others are not." In George Long's translation, what is in our power is opinion, movement towards a thing, desire and aversion, "and in a word, whatever are our own acts." [1]
 
-Every session of this course so far has been about the first item on that list. Opinion is assent given to an impression, and assent is what the logic and the epistemology of the last thirteen sessions have tried to train. The seminar asks how much the dichotomy owes to that training. Does it rest on the logic, or on a single premise about assent that the logic merely dresses up? [1, 2]
+Every session of this course so far has been about the first item on that list. Opinion is assent given to an impression, and assent is what the logic and the epistemology of the last fourteen sessions have tried to train. The seminar asks how much the dichotomy owes to that training. Does it rest on the logic, or on a single premise about assent that the logic merely dresses up? [1, 2]
 
 Epictetus makes the dichotomy the first lesson of his teaching. In the opening discourse he says the gods have placed in our power only "the right use of appearances; but all other things they have not placed in our power." If that is right, then the whole of Stoic ethics turns on what happens at the moment of assent, and the theory of assent studied in the last session becomes an ethical theory. [3]
 
@@ -44,7 +44,7 @@ Marcus's short entry in Book 4 lays the chain out in steps. First the opinion go
 
 Marcus also gives the most compact statement of how epistemology and ethics meet. A rational nature does well, he writes, "when in its thoughts it assents to nothing false or uncertain, and when it directs its movements to social acts only, and when it confines its desires and aversions to the things which are in its power." The first clause is the sage's freedom from precipitancy. The last is the dichotomy. Marcus puts them in one sentence as parts of one good condition, which is the course's thesis in his words. [15, 16]
 
-The Academic challenge from the last session returns here with a twist. Arcesilas held that "it was possible for man never to form opinions: and that for a wise man it was not only possible, but indispensable." If nothing can be grasped, can anyone use appearances rightly? Zeller reports that Arcesilaus had an answer: "No firm conviction is, as he maintained, necessary for a decision of the will," and "In order to act sensibly we need no knowledge; for this purpose probability is quite enough." A sceptic, then, might keep the dichotomy and drop the theory of knowledge. Whether Epictetus's version survives that trade is open for the seminar. [17, 18]
+The Academic challenge from the last session returns here with a twist. Arcesilas accepted Zeno's thesis that "it was possible for man never to form opinions: and that for a wise man it was not only possible, but indispensable." If nothing can be grasped, can anyone use appearances rightly? Zeller reports that Arcesilaus had an answer: "No firm conviction is, as he maintained, necessary for a decision of the will," and "In order to act sensibly we need no knowledge; for this purpose probability is quite enough." A sceptic, then, might keep the dichotomy and drop the theory of knowledge. Whether Epictetus's version survives that trade is open for the seminar. [17, 18]
 
 ## Seminar Background III: The Freedom of the Sage
 
