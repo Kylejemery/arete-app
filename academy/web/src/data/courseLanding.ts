@@ -80,8 +80,8 @@ export const COURSE_CONTENT: Record<string, CourseContent> = {
     assignedText: 'Epictetus — Discourses',
     sessions: {
       1: {
-        quote: '“Make the best use of what is in your power, and take the rest as it happens.”',
-        quoteSource: '— Epictetus, Discourses I.1',
+        quote: '“We must make the best use that we can of the things which are in our power, and use the rest according to their nature.”',
+        quoteSource: '— Epictetus, Discourses I.1 (tr. George Long)',
         intro: [
           'Epictetus was a slave. This is not incidental biographical detail — it is the origin of his philosophy. His entire system is built around a single distinction: what is up to us and what is not. For a man who could not control his own body, this distinction was not abstract.',
           'The Discourses were not written by Epictetus but recorded by his student Arrian. We are reading notes from a classroom. The voice is direct, sometimes harsh, often comic. Epictetus had no patience for students who wanted to discuss philosophy rather than practice it.',

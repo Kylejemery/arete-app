@@ -1,6 +1,6 @@
 # Session 4: Freedom and the Good: Confidence and Caution
 
-_Passed every check. Briefing 328 words, main session 3002 words, 17 passages cited. Written in a thread from the corpus; every quotation checked against rag_corpus by SQL._
+_Passed every check. Briefing 328 words, main session 3021 words, 17 passages cited. Written in a thread from the corpus; every quotation checked against rag_corpus by SQL._
 
 ## Pre-seminar briefing
 
@@ -46,7 +46,7 @@ Socrates is the precedent. When someone reminded him to prepare for his trial, h
 
 If Socrates had wanted to keep his life and property, Epictetus asks, would he have said to the court that "Anytus and Melitus can certainly kill me, but to harm me they are not able"? He was not so foolish as to miss where that road led. The handbook keeps the line among its last maxims, in the form "Anytus and Melitus are able indeed to kill me, but they cannot harm me." Everything in this session turns on the difference between the two verbs. Killing reaches the body, the life, the property, the things that were always on loan. Harm, in the strict sense, is damage to the good, and the good lives only in the ruling faculty. The Athenians controlled the first and had no jurisdiction over the second. [3, 12]
 
-It is easy to misread 2.2 as advice to stop caring how the trial goes. Epictetus says the opposite. He criticises his friend Heraclitus, who won his case in Rhodes and then told the judges that he did not care what they decided and that they were the ones on trial. There was no need for that. If you have chosen to submit to the trial, "to plead your cause as well as you can, you must do what is consistent with this object, provided you maintain what is your own (your proper character)." Make the argument, call the witnesses, plead with full competence. The defence is your own action, and you can do it well. Only the verdict is not yours. The energy most people spend fearing the verdict, the student spends preparing the defence. [3]
+It is easy to misread 2.2 as advice to stop caring how the trial goes. Epictetus says the opposite. He criticises his friend Heraclitus, who had a small suit in Rhodes about a piece of land. Having shown the judges that his case was just, he told them in his closing words that he did not care what they decided and that they were the ones on trial. Epictetus asks what need there was of this. If you have chosen to submit to the trial, "to plead your cause as well as you can, you must do what is consistent with this object, provided you maintain what is your own (your proper character)." Make the argument, call the witnesses, plead with full competence. The defence is your own action, and you can do it well. Only the verdict is not yours. The energy most people spend fearing the verdict, the student spends preparing the defence. [3]
 
 The discourse ends with a refusal that tells you how this school teaches. A student asks Epictetus to give him a formula for the occasion: "Well, form my mind so as to accommodate itself to any event." Epictetus compares him to someone who cannot read asking what to write whenever a name is proposed. Tell him Dion, and someone proposes Theon. "But if you have practiced writing, you are also prepared to write (or to do) anything that is required." There is no script for the courtroom. There is only the general principle, practised until it is fluent. Without it, "if you gape after externals, you must of necessity ramble up and down in obedience to the will of your master." And the master is "He who has the power over the things which you seek to gain or try to avoid." [3, 13]
 
@@ -68,7 +68,7 @@ The game did not end at the verdict. Discourses 4.1 follows Socrates into prison
 
 ## Sources
 
-1. Epictetus, Discourses 1.30 (tr. George Long) [a64596e9-fa82-49f0-be75-7a699d30dfd8]
+1. Epictetus, Discourses 1.30–2.1 (tr. George Long) [a64596e9-fa82-49f0-be75-7a699d30dfd8]
 2. Epictetus, Discourses 2.1 (tr. George Long) [5524cc2f-b2e1-451c-8173-07166e8b0eb2]
 3. Epictetus, Discourses 2.2 (tr. George Long) [ad278928-4600-4248-8f3a-0fdff99d6b8e]
 4. Epictetus, Discourses 2.5 (tr. George Long) [50e1f924-1c89-4567-8727-a8cbe36f8993]

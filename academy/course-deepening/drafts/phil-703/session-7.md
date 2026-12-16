@@ -1,6 +1,6 @@
 # Session 7: God, Providence, and the Fields of Training
 
-_Passed every check. Briefing 319 words, main session 3872 words, 22 passages cited. Written in a thread from the corpus; every quotation checked against rag_corpus by SQL._
+_Passed every check. Briefing 319 words, main session 3873 words, 22 passages cited. Written in a thread from the corpus; every quotation checked against rag_corpus by SQL._
 
 ## Pre-seminar briefing
 
@@ -40,7 +40,7 @@ Then comes the charge against his contemporaries, which is the sixth quiz questi
 
 The symptom is fear dressed up as learning. The student hears about other philosophers "with fear and anxiety that some person may despise you," and when someone praises him, "your little soul which was only a finger’s length stretches out to two cubits." Epictetus tells him what he has really shown: "a mean fellow, querulous, passionate, cowardly, finding fault with everything, blaming everybody, never quiet, vain." Then the line that sums up the whole indictment: "Go away now and read Archedemus; then if a mouse should leap down and make a noise, you are a dead man." Technical mastery sits on top of an untrained soul, and the first small fright exposes it. [2, 12]
 
-Logic is not condemned. It belongs to those "who are able to learn them without perturbation," who can say "I am not subject to anger, to grief, to envy: I am not hindered, I am not restrained." For them Epictetus is glad to add, "let us see how we must deal with sophistical arguments." The order is the point. You saw the same order in session 3, where logic served life, and you saw it in PHIL 702, where Marcus Aurelius returns again and again to desire, action and assent. A Stoic fragment that Davidson quotes says the same in another way: is it not enough "to know the nature of good and evil, and the measures of the desires and the aversions," and of the inclinations, and to use these "as rules to manage the affairs of life"? [12, 13]
+Logic is not condemned. It belongs to those "who are able to learn them without perturbation," who can say "I am not subject to anger, to grief, to envy: I am not hindered, I am not restrained." For them Epictetus is glad to add, "let us see how we must deal with sophistical arguments." The order is the point. You saw the same order in session 3, where logic served life, and you saw it in PHIL 702, where Marcus Aurelius returns again and again to desire, action and assent. A fragment of Epictetus that Davidson quotes says the same in another way: is it not enough "to know the nature of good and evil, and the measures of the desires and the aversions," and of the inclinations, and to use these "as rules to manage the affairs of life"? [12, 13]
 
 Epictetus ends with an image that should stay with you. The man who studies sophisms before he has trained his desires is like a sailor in an emergency: "But when the vessel is sinking, you come to me and hoist the sails." The sails are real equipment, and in calm water they matter. But a ship that is taking on water needs the leak stopped first. [14]
 
