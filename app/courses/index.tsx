@@ -7,20 +7,18 @@ import {
     getAcademyCatalog, getLastLesson,
     type AcademyCatalog, type AcademyCourse, type LastLesson,
 } from '@/lib/academyNative';
-import { GOLD, academy as s } from '@/components/academy/AcademyUI';
+import { groupAcademyCourses } from '@/lib/academyGroups';
+import { GOLD, MUTED, WARM, academy as s } from '@/components/academy/AcademyUI';
 import { goBack } from '@/lib/navigation';
-
-const SECTIONS: { title: string; tracks: AcademyCourse['track'][] }[] = [
-    { title: 'The doctoral sequence', tracks: ['core'] },
-    { title: 'Logic', tracks: ['logic'] },
-    { title: 'Languages', tracks: ['language'] },
-    { title: 'Seminars', tracks: ['seminar'] },
-];
 
 /**
  * The Academy's courses, as native screens. The course text comes from the
  * Academy site (lib/academyNative). Free members see the whole catalog and
  * open PHIL 701; a Premium course sends them to the app's paywall.
+ *
+ * The list is in two groups: the Stoic courses (the sequence, logic, the
+ * languages) and, a little apart, "Reading deeply", the book seminars. The
+ * groups come with the catalog (lib/academyGroups).
  */
 export default function CoursesScreen() {
     const router = useRouter();
@@ -112,47 +110,56 @@ export default function CoursesScreen() {
                         </TouchableOpacity>
                     )}
 
-                    {catalog && SECTIONS.map(section => {
-                        const courses = catalog.courses.filter(c => section.tracks.includes(c.track));
-                        if (courses.length === 0) return null;
-                        return (
-                            <View key={section.title} style={{ marginTop: 22 }}>
-                                <Text style={s.sectionTitle}>{section.title}</Text>
-                                {courses.map(course => (
-                                    <TouchableOpacity
-                                        key={course.id}
-                                        style={[s.card, !course.canOpen && s.cardMuted]}
-                                        activeOpacity={0.85}
-                                        onPress={() => openCourse(course)}
-                                        accessibilityRole="button"
-                                        accessibilityLabel={`${course.code}, ${course.title}${course.canOpen ? '' : ', Arete Premium'}`}
-                                    >
-                                        <View style={s.row}>
-                                            <Text style={s.kicker}>{course.code}</Text>
-                                            {!course.canOpen ? (
-                                                <View style={s.badge}>
-                                                    <Ionicons name="lock-closed" size={10} color={GOLD} />
-                                                    <Text style={s.badgeText}>Premium</Text>
-                                                </View>
-                                            ) : !course.native && course.track !== 'seminar' ? (
-                                                <Text style={s.meta}>On the web</Text>
-                                            ) : course.openAccess && !catalog.standing.isPremium ? (
-                                                <Text style={s.meta}>Open to everyone</Text>
+                    {catalog && groupAcademyCourses(catalog.courses, catalog.groups).map((group, groupIndex) => (
+                        <View
+                            key={group.id}
+                            style={groupIndex === 0
+                                ? { marginTop: 22 }
+                                : { marginTop: 34, paddingTop: 26, borderTopWidth: 1, borderTopColor: '#c9a84c33' }}
+                        >
+                            <Text style={{ color: WARM, fontSize: 21, fontWeight: '700' }} accessibilityRole="header">{group.title}</Text>
+                            {group.note ? (
+                                <Text style={{ color: MUTED, fontSize: 13, lineHeight: 19, marginTop: 4 }}>{group.note}</Text>
+                            ) : null}
+                            {group.sections.map(section => (
+                                <View key={section.title || group.id} style={{ marginTop: 16 }}>
+                                    {section.title ? <Text style={s.sectionTitle}>{section.title}</Text> : null}
+                                    {section.courses.map(course => (
+                                        <TouchableOpacity
+                                            key={course.id}
+                                            style={[s.card, !course.canOpen && s.cardMuted]}
+                                            activeOpacity={0.85}
+                                            onPress={() => openCourse(course)}
+                                            accessibilityRole="button"
+                                            accessibilityLabel={`${course.code}, ${course.title}${course.canOpen ? '' : ', Arete Premium'}`}
+                                        >
+                                            <View style={s.row}>
+                                                <Text style={s.kicker}>{course.code}</Text>
+                                                {!course.canOpen ? (
+                                                    <View style={s.badge}>
+                                                        <Ionicons name="lock-closed" size={10} color={GOLD} />
+                                                        <Text style={s.badgeText}>Premium</Text>
+                                                    </View>
+                                                ) : !course.native && course.track !== 'seminar' ? (
+                                                    <Text style={s.meta}>On the web</Text>
+                                                ) : course.openAccess && !catalog.standing.isPremium ? (
+                                                    <Text style={s.meta}>Open to everyone</Text>
+                                                ) : null}
+                                            </View>
+                                            <Text style={s.cardTitle}>{course.title}</Text>
+                                            {course.description ? (
+                                                <Text style={s.body} numberOfLines={3}>{course.description}</Text>
                                             ) : null}
-                                        </View>
-                                        <Text style={s.cardTitle}>{course.title}</Text>
-                                        {course.description ? (
-                                            <Text style={s.body} numberOfLines={3}>{course.description}</Text>
-                                        ) : null}
-                                        <Text style={s.meta}>
-                                            {[course.term, course.sessions.length ? `${course.sessions.length} sessions` : null]
-                                                .filter(Boolean).join(' · ')}
-                                        </Text>
-                                    </TouchableOpacity>
-                                ))}
-                            </View>
-                        );
-                    })}
+                                            <Text style={s.meta}>
+                                                {[course.term, course.sessions.length ? `${course.sessions.length} sessions` : null]
+                                                    .filter(Boolean).join(' · ')}
+                                            </Text>
+                                        </TouchableOpacity>
+                                    ))}
+                                </View>
+                            ))}
+                        </View>
+                    ))}
 
                     {catalog && (
                         <TouchableOpacity style={s.footerLink} onPress={() => router.push('/academy' as any)}>

@@ -14,6 +14,7 @@
 import { PHIL_CURRICULUM, PARALLEL_CURRICULUM, OPEN_ACCESS_COURSES, type CurriculumCourse } from '@/data/curriculum';
 import { COURSE_CONTENT } from '@/data/courseLanding';
 import { CATALOG_COURSES } from '@/data/catalog';
+import { courseTrack, type CourseTrack } from '@/data/course-groups';
 import { SEMINARS } from '@/data/seminars';
 import { GREK_101_SESSIONS, type LanguageSession } from '@/data/grek101';
 import { GREK_201_SESSIONS } from '@/data/grek201';
@@ -98,7 +99,7 @@ export interface AppCatalogCourse {
   title: string;
   description: string;
   term: string;
-  track: 'core' | 'logic' | 'language' | 'seminar';
+  track: CourseTrack;
   /** Free members may open it. */
   openAccess: boolean;
   /** Sessions gate on the previous quiz (the PHIL sequence and PHIL 705). */
@@ -109,14 +110,6 @@ export interface AppCatalogCourse {
 }
 
 // ── Catalog ──────────────────────────────────────────────────────────────────
-
-const LANGUAGE = new Set(['grek-101', 'latn-101', 'grek-201', 'latn-201']);
-
-function trackOf(id: string): AppCatalogCourse['track'] {
-  if (LANGUAGE.has(id)) return 'language';
-  if (id === 'phil-705' || id === 'phil-801') return 'logic';
-  return 'core';
-}
 
 export function appCatalog(): AppCatalogCourse[] {
   const curriculum = new Map<string, CurriculumCourse>([...PHIL_CURRICULUM, ...PARALLEL_CURRICULUM].map(c => [c.id, c]));
@@ -134,11 +127,11 @@ export function appCatalog(): AppCatalogCourse[] {
       title: course.title,
       description: course.description,
       term: course.term,
-      track: trackOf(c.id),
+      track: courseTrack(c.id),
       openAccess: OPEN_ACCESS_COURSES.has(c.id),
       // The language tracks are open within a course; every PHIL course,
       // 705 included, opens session N once N-1's quiz is passed.
-      gated: !LANGUAGE.has(c.id),
+      gated: courseTrack(c.id) !== 'language',
       native: true,
       sessions: c.sessions.map(s => ({ id: s.id, title: s.title, hasQuiz: s.hasQuiz, block: blocks?.get(s.id) ?? null })),
     }];

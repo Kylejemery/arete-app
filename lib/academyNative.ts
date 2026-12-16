@@ -1,6 +1,7 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { supabase } from '@/lib/supabase';
 import { ACADEMY_ORIGIN } from '@/lib/academyResume';
+import type { AcademyCourseGroup } from '@/lib/academyGroups';
 import type { TrackedWork } from '@/lib/seminarBook';
 
 // ─── The Academy, native ─────────────────────────────────────────────────────
@@ -62,7 +63,8 @@ export interface AcademyCourse {
 
 export interface AcademyStanding { tier: 'free' | 'premium' | 'pro'; isPremium: boolean; isAdmin: boolean }
 
-export interface AcademyCatalog { standing: AcademyStanding; courses: AcademyCourse[] }
+/** groups is absent on older Academy deploys; the app then uses its own. */
+export interface AcademyCatalog { standing: AcademyStanding; courses: AcademyCourse[]; groups?: AcademyCourseGroup[] }
 
 export class AcademyError extends Error {
   status: number;
