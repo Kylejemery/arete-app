@@ -89,7 +89,8 @@ const ms = (iso: string | null | undefined): number => {
  * grows by the item's ease, more slowly after a hard answer.
  */
 export function schedule(row: ReviewRow, grade: ReviewGrade, now: number): ReviewRow {
-  let { ease, reps, lapses } = row;
+  let { ease, reps } = row;
+  const { lapses } = row;
   let intervalDays = row.interval_days;
   const stamp = new Date(now).toISOString();
   if (grade === 'again') {
