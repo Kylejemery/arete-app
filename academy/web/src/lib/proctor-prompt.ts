@@ -2,6 +2,7 @@ import { SYSTEM_PROMPTS } from '@/lib/agents';
 import type { Objective } from '@/data/objectives';
 import { getLibraryForSession } from '@/data/library';
 import { ladderParagraph, type LadderDirective, type LadderMark, type LadderPointers } from '@/lib/proctor-ladder';
+import { reviewParagraph, type ReviewMark } from '@/lib/spaced-review';
 
 // The Socratic Proctor's system prompt for one seminar session: the agent's
 // base prompt, then the session context (the discussion prompt and the open
@@ -31,6 +32,13 @@ export interface ProctorContextInput {
    * change of approach, so the reply has one instruction to follow.
    */
   ladder?: { directive: LadderDirective; pointers: LadderPointers } | null;
+  /**
+   * Spaced review (lib/spaced-review.ts): set for the one reply that follows
+   * the student's answer to the opening review question. The reply responds
+   * to that answer and then asks the session's own opening question, so it
+   * takes the place of the direct question and of the ladder for this turn.
+   */
+  review?: { description: string; todaysOpener: string | null } | null;
 }
 
 /** The agent's base prompt with the course placeholders filled in. */
@@ -66,7 +74,10 @@ export function proctorContext(input: ProctorContextInput): string[] {
     courseId, sessionId: activeSessionId, sessionTitle, discussionPrompt, rubric, objectiveStatus,
     target, suggestedRemediate, capstone, practicumRecent,
   } = input;
-  const ladder = input.ladder ?? null;
+  const review = input.review ?? null;
+  // The reply after a review answer has its own instruction; the ladder and
+  // the direct question wait for the next turn.
+  const ladder = review ? null : input.ladder ?? null;
   const sessionMeta = sessionTitle ? { title: sessionTitle } : undefined;
   const ctx: string[] = [
     `Current seminar session: Session ${activeSessionId}${sessionMeta ? ` — ${sessionMeta.title}` : ''}.`,
@@ -90,7 +101,7 @@ export function proctorContext(input: ProctorContextInput): string[] {
       ctx.push(
         'Do not conclude or close the seminar while any of these objectives is open: do not say the session is over, deliver a closing synthesis, or send the student away. Whether an objective is met is decided by a separate assessment, not by you. If you judge that the student has now done what the open objectives require, say so plainly and tell them to press "Assess my understanding" in the objectives panel (or to ask "am I done"); otherwise keep questioning.'
       );
-      if (target && !ladder) {
+      if (target && !ladder && !review) {
         ctx.push(
           `This objective is still open after an assessment of the dialogue so far:\n- ${target.description}` +
           (target.note ? `\nWhat the assessment found missing: ${target.note}` : '') +
@@ -98,7 +109,7 @@ export function proctorContext(input: ProctorContextInput): string[] {
         );
       }
     }
-    if (suggestedRemediate && !ladder) {
+    if (suggestedRemediate && !ladder && !review) {
       ctx.push(
         'The student has repeatedly failed to demonstrate one or more of the open objectives. Change your approach: replace abstract questioning with one concrete everyday scenario, or suggest the student revisit the session material before continuing.'
       );
@@ -119,6 +130,7 @@ export function proctorContext(input: ProctorContextInput): string[] {
       ctx.push(ladderParagraph(ladder.directive, ladder.pointers));
     }
   }
+  if (review) ctx.push(reviewParagraph(review, review.todaysOpener));
   return ctx;
 }
 
@@ -129,6 +141,8 @@ export interface ThreadMessage {
   content: string;
   /** Set on a Proctor reply that asked about one objective (the stuck student ladder). */
   ladder?: LadderMark;
+  /** Set on the opening message when it asked a spaced review question. */
+  review?: ReviewMark;
 }
 
 // Threads saved before October 2026 can hold each Proctor reply twice (the

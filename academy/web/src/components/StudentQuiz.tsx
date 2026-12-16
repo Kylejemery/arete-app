@@ -17,6 +17,15 @@
 // and >= the pass mark (passThresholdFor) marks the session 'passed' — which unlocks the next
 // session via the course page's completion gate. Below threshold marks
 // 'failed' and the student may retake.
+//
+// Spaced review (lib/spaced-review.ts, PHIL 701): when the page passes
+// `review`, the quiz also carries two questions from the quizzes of earlier
+// sessions the student has passed. They are answered and graded with the
+// rest and shown with their answers, but they are not part of the score, so
+// they cannot change whether the session is passed. Their verdicts set when
+// each comes back (the member's `spaced_review` rows). They are shown while
+// the quiz is being taken and straight after it is graded; a later visit to
+// a graded quiz shows the session's own questions alone.
 
 import { useEffect, useState, useCallback } from 'react';
 import { supabase } from '@/lib/supabase';
@@ -33,6 +42,8 @@ import {
   type Verdict,
 } from '@/lib/quiz-scoring';
 import { answersHeld, HELD_ANSWER_LINE, heldGrading, holdsQuizAnswers } from '@/lib/quiz-hold';
+import { dueQuestions, reviewAfterQuiz, type ReviewMap, type ReviewQuestionRef } from '@/lib/spaced-review';
+import { loadReview, saveReviewRows } from '@/lib/spaced-review-store';
 
 // The question types and scoring live in lib/quiz-scoring.ts, shared with the
 // Arete app's quiz API. Re-exported here for the pages that import them from
@@ -44,7 +55,15 @@ interface Props {
   sessionId: number;
   questions: QuizQuestion[];
   onSubmitted?: () => void;
+  /**
+   * Spaced review: set where this quiz carries earlier questions. `quizFor`
+   * gives an earlier session's quiz.
+   */
+  review?: { quizFor: (session: number) => QuizQuestion[] };
 }
+
+/** An earlier question carried by this quiz. */
+interface ReviewQuestion { item: ReviewQuestionRef; q: QuizQuestion }
 
 type SubmissionStatus = 'not_started' | 'completed' | 'passed' | 'failed';
 
@@ -67,8 +86,9 @@ function VerdictBadge({ verdict }: { verdict: Verdict }) {
 
 // ── Component ─────────────────────────────────────────────────────────────────
 
-export default function StudentQuiz({ courseId, sessionId, questions, onSubmitted }: Props) {
+export default function StudentQuiz({ courseId, sessionId, questions, onSubmitted, review }: Props) {
   const storageKey = `quiz-v2-${courseId}-${sessionId}`;
+  const reviewStorageKey = `${storageKey}-review`;
 
   const [answers, setAnswers] = useState<AnswerValue[]>(() => questions.map(emptyAnswer));
   const [status, setStatus] = useState<SubmissionStatus | null>(null);
@@ -78,6 +98,15 @@ export default function StudentQuiz({ courseId, sessionId, questions, onSubmitte
   const [submitting, setSubmitting] = useState(false);
   const [gradeError, setGradeError] = useState<string | null>(null);
   const [loadingStatus, setLoadingStatus] = useState(true);
+  // Spaced review: the earlier questions this quiz carries, the answers to
+  // them (by item), and their verdicts once graded in this visit.
+  const [reviewQs, setReviewQs] = useState<ReviewQuestion[]>([]);
+  const [reviewAnswers, setReviewAnswers] = useState<Record<string, AnswerValue>>({});
+  const [reviewGrading, setReviewGrading] = useState<Record<string, GradeResult> | null>(null);
+  const [reviewRows, setReviewRows] = useState<ReviewMap>({});
+  const [reviewRound, setReviewRound] = useState(0);
+  const reviewOn = !!review;
+  const quizFor = review?.quizFor;
 
   // Restore localStorage draft on mount
   useEffect(() => {
@@ -126,6 +155,42 @@ export default function StudentQuiz({ courseId, sessionId, questions, onSubmitte
     return () => { cancelled = true; };
   }, [courseId, sessionId, questions.length]);
 
+  // Spaced review: pick the earlier questions that are due. Where the
+  // schedule cannot be read there are none, and the quiz is as it was.
+  useEffect(() => {
+    if (!reviewOn || !quizFor) { setReviewQs([]); return; }
+    let cancelled = false;
+    (async () => {
+      const { data: { user } } = await supabase.auth.getUser();
+      if (!user || cancelled) return;
+      const state = await loadReview(supabase, user.id, courseId, sessionId);
+      if (cancelled || !state) return;
+      const quizSizes: Record<number, number> = {};
+      for (const p of state.passed) quizSizes[p.session] = quizFor(p.session).length;
+      const picked = dueQuestions({ courseId, quizSizes, passed: state.passed, reviews: state.reviews, now: Date.now() })
+        .map(item => ({ item, q: quizFor(item.session)[item.index] }))
+        .filter((r): r is ReviewQuestion => !!r.q);
+      let saved: Record<string, AnswerValue> = {};
+      try {
+        const stored: unknown = JSON.parse(localStorage.getItem(reviewStorageKey) ?? '{}');
+        if (stored && typeof stored === 'object' && !Array.isArray(stored)) saved = stored as Record<string, AnswerValue>;
+      } catch {}
+      setReviewRows(state.reviews);
+      setReviewQs(picked);
+      setReviewAnswers(Object.fromEntries(picked.map(r => [r.item.item_id, saved[r.item.item_id] ?? emptyAnswer(r.q)])));
+      setReviewGrading(null);
+    })();
+    return () => { cancelled = true; };
+  }, [reviewOn, quizFor, courseId, sessionId, reviewStorageKey, reviewRound]);
+
+  const setReviewAnswer = (itemId: string, value: AnswerValue) => {
+    setReviewAnswers(prev => {
+      const next = { ...prev, [itemId]: value };
+      try { localStorage.setItem(reviewStorageKey, JSON.stringify(next)); } catch {}
+      return next;
+    });
+  };
+
   const saveToLocalStorage = useCallback((next: AnswerValue[]) => {
     try { localStorage.setItem(storageKey, JSON.stringify(next)); } catch {}
   }, [storageKey]);
@@ -149,9 +214,12 @@ export default function StudentQuiz({ courseId, sessionId, questions, onSubmitte
     });
   };
 
-  const allValid = questions.every((q, i) => answerIsValid(q, answers[i]));
   const isGraded = status === 'passed' || status === 'failed';
   const isLegacySubmitted = status === 'completed'; // pre-grading submissions awaiting manual review
+  // The earlier questions are part of the quiz while it is being taken.
+  const reviewOpen = reviewQs.length > 0 && !isGraded && !isLegacySubmitted;
+  const allValid = questions.every((q, i) => answerIsValid(q, answers[i])) &&
+    (!reviewOpen || reviewQs.every(r => answerIsValid(r.q, reviewAnswers[r.item.item_id] ?? null)));
 
   const handleSubmit = async () => {
     if (!allValid || submitting) return;
@@ -176,6 +244,18 @@ export default function StudentQuiz({ courseId, sessionId, questions, onSubmitte
           results.push(gradeChoice(q, answers[i], i));
         }
       });
+      // Spaced review: the earlier questions are graded in the same pass,
+      // numbered after the session's own so the two can be told apart.
+      const carried = reviewOpen ? reviewQs : [];
+      carried.forEach((r, k) => {
+        const i = questions.length + k;
+        const a = reviewAnswers[r.item.item_id] ?? null;
+        if (isOpen(r.q)) {
+          openItems.push({ index: i, question: r.q.question, referenceAnswer: r.q.answer, studentAnswer: String(a ?? '') });
+        } else {
+          results.push(gradeChoice(r.q, a, i));
+        }
+      });
 
       // 2. Send open-text answers to the Proctor for grading
       if (openItems.length > 0) {
@@ -194,6 +274,10 @@ export default function StudentQuiz({ courseId, sessionId, questions, onSubmitte
         }
       }
 
+      // The earlier questions leave the results here: the score and the
+      // saved submission are the session's own questions alone.
+      const carriedResults = results.filter(r => r.index >= questions.length);
+      results.splice(0, results.length, ...results.filter(r => r.index < questions.length));
       results.sort((a, b) => a.index - b.index);
 
       // 3. Score and persist
@@ -218,6 +302,21 @@ export default function StudentQuiz({ courseId, sessionId, questions, onSubmitte
         );
 
       if (!error) {
+        // Spaced review: each verdict sets when that question comes back.
+        if (carried.length > 0) {
+          const now = Date.now();
+          const graded: Record<string, GradeResult> = {};
+          const rows = [];
+          for (const [k, r] of carried.entries()) {
+            const res = carriedResults.find(x => x.index === questions.length + k);
+            if (!res) continue;
+            graded[r.item.item_id] = res;
+            rows.push(reviewAfterQuiz(r.item, reviewRows[r.item.item_id], res.verdict, now));
+          }
+          setReviewGrading(graded);
+          void saveReviewRows(supabase, user.id, courseId, rows);
+          try { localStorage.removeItem(reviewStorageKey); } catch {}
+        }
         setGrading(results);
         setScore(pct);
         setStatus(newStatus);
@@ -251,6 +350,10 @@ export default function StudentQuiz({ courseId, sessionId, questions, onSubmitte
         { onConflict: 'user_id,course_id,session_id' }
       );
     try { localStorage.removeItem(storageKey); } catch {}
+    // A retake carries whichever earlier questions are due now.
+    setReviewGrading(null);
+    setReviewQs([]);
+    setReviewRound(n => n + 1);
     setAnswers(questions.map(emptyAnswer));
     setGrading(null);
     setScore(null);
@@ -274,6 +377,111 @@ export default function StudentQuiz({ courseId, sessionId, questions, onSubmitte
   const held = answersHeld(courseId, status);
   const shownGrading = held ? heldGrading(questions, grading ?? []) : (grading ?? []);
   const gradingByIndex = new Map(shownGrading.map(g => [g.index, g]));
+
+  // One question, as it is asked and as it is shown once graded. Used for the
+  // session's own questions and for the earlier ones spaced review adds.
+  const renderQuestion = (p: {
+    key: string;
+    label: string;
+    q: QuizQuestion;
+    answer: AnswerValue;
+    setValue: (value: AnswerValue) => void;
+    toggle: (option: number) => void;
+    result: GradeResult | undefined;
+    graded: boolean;
+    held: boolean;
+  }) => {
+    const { key, label, q, answer, setValue, toggle, result, graded, held } = p;
+    const locked = graded || isLegacySubmitted;
+    return (
+      <div key={key}>
+        <div className="flex items-start justify-between gap-3 mb-3">
+          <p className="text-academy-text text-sm font-medium leading-relaxed">
+            <span className="text-academy-gold font-mono mr-2">{label}</span>
+            {q.question}
+            {q.type === 'msq' && (
+              <span className="text-academy-muted text-xs italic ml-2">(select all that apply)</span>
+            )}
+          </p>
+          {result && <VerdictBadge verdict={result.verdict} />}
+        </div>
+
+        {/* ── Open text ── */}
+        {isOpen(q) && (
+          <>
+            <textarea
+              className="w-full bg-navy border border-academy-border rounded-lg px-4 py-3 text-academy-text placeholder-academy-muted focus:border-academy-gold focus:outline-none text-sm resize-none leading-relaxed disabled:opacity-60 disabled:cursor-not-allowed"
+              rows={4}
+              placeholder="Write your answer here…"
+              value={typeof answer === 'string' ? answer : ''}
+              disabled={locked}
+              onChange={e => setValue(e.target.value)}
+            />
+            {!locked && typeof answer === 'string' &&
+              answer.trim().length > 0 && answer.trim().length < 10 && (
+              <p className="text-academy-muted text-xs mt-1">
+                {10 - answer.trim().length} more characters required
+              </p>
+            )}
+          </>
+        )}
+
+        {/* ── Multiple choice / select-all ── */}
+        {!isOpen(q) && (
+          <div className="space-y-1.5">
+            {q.options.map((opt, oi) => {
+              const chosen = q.type === 'mc'
+                ? answer === oi
+                : Array.isArray(answer) && answer.includes(oi);
+              const isCorrectOption = q.type === 'mc'
+                ? oi === q.correct
+                : (q.correct as number[]).includes(oi);
+              let cls = 'border-academy-border text-academy-muted';
+              if (graded && isCorrectOption && (!held || chosen)) cls = 'border-green-500/60 bg-green-500/10 text-green-300';
+              else if (graded && chosen && !isCorrectOption) cls = 'border-red-500/50 bg-red-500/10 text-red-300';
+              else if (chosen) cls = 'border-academy-gold/50 text-academy-text';
+              return (
+                <label
+                  key={oi}
+                  className={`flex items-start gap-2.5 px-3 py-2 rounded-lg border text-sm transition-colors ${cls} ${
+                    locked ? 'cursor-default' : 'cursor-pointer'
+                  }`}
+                >
+                  <input
+                    type={q.type === 'mc' ? 'radio' : 'checkbox'}
+                    name={`q-${courseId}-${sessionId}-${key}`}
+                    checked={chosen}
+                    disabled={locked}
+                    onChange={() => q.type === 'mc' ? setValue(oi) : toggle(oi)}
+                    className="mt-0.5 accent-academy-gold"
+                  />
+                  <span>{opt}</span>
+                </label>
+              );
+            })}
+          </div>
+        )}
+
+        {/* ── Graded feedback ── */}
+        {result && (
+          <div className="mt-3 border-l-2 border-academy-gold/40 pl-4 space-y-2">
+            {result.feedback && (
+              <p className="text-academy-muted text-sm leading-relaxed">
+                <span className="text-academy-gold text-xs font-semibold uppercase tracking-widest mr-2">Proctor</span>
+                {result.feedback}
+              </p>
+            )}
+            {isOpen(q) && (
+              <p className="text-academy-muted text-sm leading-relaxed">
+                <span className="text-academy-gold text-xs font-semibold uppercase tracking-widest mr-2">Reference Answer</span>
+                {held ? <span className="italic">{HELD_ANSWER_LINE}</span> : q.answer}
+              </p>
+            )}
+          </div>
+        )}
+      </div>
+    );
+  };
 
   // ── Render ──────────────────────────────────────────────────────────────────
 
@@ -349,98 +557,50 @@ export default function StudentQuiz({ courseId, sessionId, questions, onSubmitte
 
       {/* Questions */}
       <div className="space-y-8">
-        {questions.map((q, i) => {
-          const result = isGraded ? gradingByIndex.get(i) : undefined;
-          return (
-            <div key={i}>
-              <div className="flex items-start justify-between gap-3 mb-3">
-                <p className="text-academy-text text-sm font-medium leading-relaxed">
-                  <span className="text-academy-gold font-mono mr-2">{i + 1}.</span>
-                  {q.question}
-                  {q.type === 'msq' && (
-                    <span className="text-academy-muted text-xs italic ml-2">(select all that apply)</span>
-                  )}
-                </p>
-                {result && <VerdictBadge verdict={result.verdict} />}
-              </div>
-
-              {/* ── Open text ── */}
-              {isOpen(q) && (
-                <>
-                  <textarea
-                    className="w-full bg-navy border border-academy-border rounded-lg px-4 py-3 text-academy-text placeholder-academy-muted focus:border-academy-gold focus:outline-none text-sm resize-none leading-relaxed disabled:opacity-60 disabled:cursor-not-allowed"
-                    rows={4}
-                    placeholder="Write your answer here…"
-                    value={typeof answers[i] === 'string' ? (answers[i] as string) : ''}
-                    disabled={isGraded || isLegacySubmitted}
-                    onChange={e => setAnswer(i, e.target.value)}
-                  />
-                  {!isGraded && !isLegacySubmitted && typeof answers[i] === 'string' &&
-                    (answers[i] as string).trim().length > 0 && (answers[i] as string).trim().length < 10 && (
-                    <p className="text-academy-muted text-xs mt-1">
-                      {10 - (answers[i] as string).trim().length} more characters required
-                    </p>
-                  )}
-                </>
-              )}
-
-              {/* ── Multiple choice / select-all ── */}
-              {!isOpen(q) && (
-                <div className="space-y-1.5">
-                  {q.options.map((opt, oi) => {
-                    const chosen = q.type === 'mc'
-                      ? answers[i] === oi
-                      : Array.isArray(answers[i]) && (answers[i] as number[]).includes(oi);
-                    const isCorrectOption = q.type === 'mc'
-                      ? oi === q.correct
-                      : (q.correct as number[]).includes(oi);
-                    let cls = 'border-academy-border text-academy-muted';
-                    if (isGraded && isCorrectOption && (!held || chosen)) cls = 'border-green-500/60 bg-green-500/10 text-green-300';
-                    else if (isGraded && chosen && !isCorrectOption) cls = 'border-red-500/50 bg-red-500/10 text-red-300';
-                    else if (chosen) cls = 'border-academy-gold/50 text-academy-text';
-                    return (
-                      <label
-                        key={oi}
-                        className={`flex items-start gap-2.5 px-3 py-2 rounded-lg border text-sm transition-colors ${cls} ${
-                          isGraded || isLegacySubmitted ? 'cursor-default' : 'cursor-pointer'
-                        }`}
-                      >
-                        <input
-                          type={q.type === 'mc' ? 'radio' : 'checkbox'}
-                          name={`q-${courseId}-${sessionId}-${i}`}
-                          checked={chosen}
-                          disabled={isGraded || isLegacySubmitted}
-                          onChange={() => q.type === 'mc' ? setAnswer(i, oi) : toggleMsq(i, oi)}
-                          className="mt-0.5 accent-academy-gold"
-                        />
-                        <span>{opt}</span>
-                      </label>
-                    );
-                  })}
-                </div>
-              )}
-
-              {/* ── Graded feedback ── */}
-              {result && (
-                <div className="mt-3 border-l-2 border-academy-gold/40 pl-4 space-y-2">
-                  {result.feedback && (
-                    <p className="text-academy-muted text-sm leading-relaxed">
-                      <span className="text-academy-gold text-xs font-semibold uppercase tracking-widest mr-2">Proctor</span>
-                      {result.feedback}
-                    </p>
-                  )}
-                  {isOpen(q) && (
-                    <p className="text-academy-muted text-sm leading-relaxed">
-                      <span className="text-academy-gold text-xs font-semibold uppercase tracking-widest mr-2">Reference Answer</span>
-                      {held ? <span className="italic">{HELD_ANSWER_LINE}</span> : q.answer}
-                    </p>
-                  )}
-                </div>
-              )}
-            </div>
-          );
-        })}
+        {questions.map((q, i) => renderQuestion({
+          key: `q-${i}`,
+          label: `${i + 1}.`,
+          q,
+          answer: answers[i],
+          setValue: value => setAnswer(i, value),
+          toggle: option => toggleMsq(i, option),
+          result: isGraded ? gradingByIndex.get(i) : undefined,
+          graded: isGraded,
+          held,
+        }))}
       </div>
+
+      {/* Spaced review: two questions from earlier sessions */}
+      {reviewQs.length > 0 && (reviewOpen || reviewGrading) && (
+        <div className="mt-12 border-t border-academy-gold/20 pt-8">
+          <p className="text-academy-gold text-xs font-semibold uppercase tracking-widest mb-1">
+            From Earlier Sessions
+          </p>
+          <p className="text-academy-muted text-sm leading-relaxed mb-6">
+            {reviewQs.length === 1 ? 'One question' : `${reviewQs.length} questions`} from sessions you have
+            already passed, to answer from memory. {reviewQs.length === 1 ? 'It is' : 'They are'} graded with
+            the rest but {reviewQs.length === 1 ? 'does' : 'do'} not count toward your score.
+          </p>
+          <div className="space-y-8">
+            {reviewQs.map(r => renderQuestion({
+              key: r.item.item_id,
+              label: `Session ${r.item.session}.`,
+              q: r.q,
+              answer: reviewAnswers[r.item.item_id] ?? null,
+              setValue: value => setReviewAnswer(r.item.item_id, value),
+              toggle: option => {
+                const cur = reviewAnswers[r.item.item_id];
+                const picked = Array.isArray(cur) ? cur : [];
+                setReviewAnswer(r.item.item_id, picked.includes(option) ? picked.filter(o => o !== option) : [...picked, option]);
+              },
+              result: reviewGrading?.[r.item.item_id],
+              graded: !!reviewGrading,
+              // These sessions are passed, so their answers are open.
+              held: false,
+            }))}
+          </div>
+        </div>
+      )}
 
       {/* Submit */}
       {!isGraded && !isLegacySubmitted && (
