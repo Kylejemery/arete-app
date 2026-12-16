@@ -2,7 +2,7 @@
   "course": "phil-706",
   "session_id": 6,
   "title": "The Practice: Delay, the Evening Review, and the Morning Preparation",
-  "generated_at": "2026-12-12T14:44:00.780Z",
+  "generated_at": "2026-12-16T21:55:47.431Z",
   "model": "claude",
   "models_used": [
     "claude"
@@ -14,7 +14,7 @@
   "problems": [],
   "stats": {
     "briefingWords": 313,
-    "sessionWords": 2481,
+    "sessionWords": 2499,
     "parts": 4,
     "distinctCites": 16
   },
@@ -68,7 +68,7 @@
           ]
         },
         {
-          "text": "Seneca is not embarrassed by small tactics, and you need not be either. \"Whenever a controversy seems likely to be longer or more keenly disputed than usual, let us check its first beginnings, before it gathers strength,\" because \"it is easier to stand aloof than to extricate oneself from a struggle.\" He reports a stranger device from Sextius: \"Some angry people, as Sextius remarks, have been benefited by looking at the glass,\" shocked by the change in their own faces. Seneca doubts the mirror cures anyone in the moment, \"because when he came to the mirror to change his mind, he had changed it already,\" but the point survives his doubt. The outward signs of anger are worth noticing, because noticing them opens a gap between the impression and the assent. Walk before replying. Write the message and keep it until morning. None of this is the cure. All of it keeps the judgment unsigned until the examining mind arrives, and when you sign anyway, the episode goes into the log whole, as evidence and not as failure.",
+          "text": "Seneca is not embarrassed by small tactics, and you need not be either. \"Whenever a controversy seems likely to be longer or more keenly disputed than usual, let us check its first beginnings, before it gathers strength,\" because \"it is easier to stand aloof than to extricate oneself from a struggle.\" He reports a stranger device from Sextius: \"Some angry people, as Sextius remarks, have been benefited by looking at the glass,\" shocked by the change in their own faces. Seneca grants the skeptic's point that no one is scared out of anger by a mirror in the moment, \"because when he came to the mirror to change his mind, he had changed it already,\" but the point survives his doubt. The outward signs of anger are worth noticing, because noticing them opens a gap between the impression and the assent. Walk before replying. Write the message and keep it until morning. None of this is the cure. All of it keeps the judgment unsigned until the examining mind arrives, and when you sign anyway, the episode goes into the log whole, as evidence and not as failure.",
           "cites": [
             "6f0c7285-bbc7-4751-8731-6fd572875dd7",
             "cff108cd-20ff-45c7-924a-b2ddf5a2d6c2"
@@ -150,7 +150,7 @@
           ]
         },
         {
-          "text": "You have read Meditations 2.1 in two courses. This week you write your own, because Marcus' busybody, ungrateful, arrogant, deceitful, envious and unsocial were his own daily company, and yours is different. Seneca's version of the exercise names the people he expects to meet: \"Many men will meet me who are drunkards, lustful, ungrateful, greedy, and excited by the frenzy of ambition.\" A forecast works only when it is specific enough to be recognized on contact: the colleague who takes credit in the morning meeting, the relative who criticizes sideways, the driver at the merge. Even Seneca's petty example belongs on the list: \"When you are not given a sufficiently distinguished place at table you have begun to be angry with your fellow-guests, with your host, and with him who is preferred above you.\" His answer is a single question: \"Can a cushion give you honour or take it away?\"",
+          "text": "You have read Meditations 2.1 in more than one course. This week you write your own, because Marcus' busybody, ungrateful, arrogant, deceitful, envious and unsocial were his own daily company, and yours is different. Seneca's version of the exercise gives the wise man a list of the people he expects to meet: \"Many men will meet me who are drunkards, lustful, ungrateful, greedy, and excited by the frenzy of ambition.\" A forecast works only when it is specific enough to be recognized on contact: the colleague who takes credit in the morning meeting, the relative who criticizes sideways, the driver at the merge. Even Seneca's petty example belongs on the list: \"When you are not given a sufficiently distinguished place at table you have begun to be angry with your fellow-guests, with your host, and with him who is preferred above you.\" His answer is a single question: \"Can a cushion give you honour or take it away?\"",
           "cites": [
             "4b544a66-2eae-4c9d-b164-9b7c1cab7faa",
             "1cdcd90e-f166-4d96-b12a-b56ffd3b2f2b",

@@ -12,12 +12,13 @@ const COURSE_TITLES: Record<string, string> = {
   'phil-703': 'PHIL 703 — The School of Epictetus',
   'phil-704': 'PHIL 704 — The Examined Correspondence — Seneca',
   'phil-705': 'PHIL 705 — The Logic of Clear Seeing',
+  'phil-706': 'PHIL 706 — The Impossibility of Willing Evil',
   'phil-801': "PHIL 801 — Chrysippus' Syllogistic: Reconstruction, Evidence, Proof",
   'grek-101': 'GREK 101 — Ancient Greek for Philosophers',
   'latn-101': 'LATN 101 — Latin for Philosophers',
 };
 
-const COURSE_ORDER = ['phil-701', 'phil-702', 'phil-703', 'phil-704', 'phil-705', 'phil-801', 'grek-101', 'latn-101'];
+const COURSE_ORDER = ['phil-701', 'phil-702', 'phil-703', 'phil-704', 'phil-705', 'phil-706', 'phil-801', 'grek-101', 'latn-101'];
 
 const DIFFICULTY_STYLE: Record<LibraryItem['difficulty'], string> = {
   introductory: 'border-green-500/50 text-green-300',

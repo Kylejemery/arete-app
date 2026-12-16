@@ -52,7 +52,7 @@ export const PHIL706_READING: Record<number, ReadingItem[]> = {
     },
     {
       source: 'Seneca',
-      passage: 'De Ira 2.1–2.4 (the two-movements doctrine: first motion vs. assent)',
+      passage: 'De Ira 2.1–2.4 (first movement vs. assent; the three movements of 2.4)',
       note: 'Primary text — required reading.',
     },
     {
