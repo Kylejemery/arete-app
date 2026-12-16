@@ -8,6 +8,7 @@ import { getEnrollment, getRecentSessions, getPapers, getProfile } from '@/lib/d
 import { Card, CardLabel } from '@/components/ui/Card';
 import Topbar from '@/components/navigation/Topbar';
 import AdvisorPanel from '@/components/AdvisorPanel';
+import { COURSE_GROUPS } from '@/data/course-groups';
 import type { Enrollment, SeminarSession, Paper } from '@/types';
 
 const COURSE_TITLES: Record<string, string> = {
@@ -20,6 +21,11 @@ const COURSE_TITLES: Record<string, string> = {
   'phil-707': 'PHIL 707 — The Prokopton in the Digital Age',
   'phil-801': "PHIL 801 — Chrysippus' Syllogistic: Reconstruction, Evidence, Proof",
 };
+
+// The book seminars (seminar_courses), shown as their own group under the
+// Stoic program. A new one appears here once it is published.
+const READING_DEEPLY = COURSE_GROUPS.find(g => g.id === 'reading-deeply')!;
+interface BookSeminar { id: string; title: string; subtitle: string | null; status: string }
 
 type ExamSignal = { label: string; href: string } | { done: true } | null;
 
@@ -34,6 +40,7 @@ export default function DashboardPage() {
   const [sessions, setSessions] = useState<SeminarSession[]>([]);
   const [recentSeminars, setRecentSeminars] = useState<SeminarSession[]>([]);
   const [seminarTitles, setSeminarTitles] = useState<Record<string, string>>({});
+  const [bookSeminars, setBookSeminars] = useState<BookSeminar[]>([]);
   const [papers, setPapers] = useState<Paper[]>([]);
   const [userName, setUserName] = useState('');
   const [streak, setStreak] = useState(0);
@@ -117,6 +124,15 @@ export default function DashboardPage() {
           ((semRows ?? []) as { id: string; title: string }[]).map(r => [r.id, `${r.id.toUpperCase().replace('-', ' ')} — ${r.title}`]),
         ));
       }
+
+      // The book seminars this member can open. RLS returns the published
+      // ones within their standing (and every course to the admin), so a
+      // free member gets none and the group is left off the page.
+      const { data: bookRows } = await supabase
+        .from('seminar_courses')
+        .select('id, title, subtitle, status')
+        .order('id');
+      setBookSeminars((bookRows ?? []) as BookSeminar[]);
 
       // Compute streak from sessions
       const sessionDays = new Set(statSessions.map(s => s.created_at.split('T')[0]));
@@ -521,6 +537,32 @@ export default function DashboardPage() {
           )}
         </div>
       </div>
+
+      {/* Reading deeply: the book seminars, a little apart from the program */}
+      {bookSeminars.length > 0 && (
+        <div className="mb-8">
+          <div className="flex items-center gap-4 mb-1">
+            <CardLabel>{READING_DEEPLY.title}</CardLabel>
+            <div className="flex-1 h-px bg-academy-border" />
+          </div>
+          <p className="text-academy-muted text-xs mb-3">{READING_DEEPLY.note}</p>
+          <div className="grid md:grid-cols-2 gap-4">
+            {bookSeminars.map(sem => (
+              <Link key={sem.id} href={`/dashboard/courses/${sem.id}`}>
+                <Card className="hover:border-academy-gold transition-colors cursor-pointer h-full">
+                  <p className="text-academy-gold text-xs font-semibold uppercase tracking-widest mb-1">
+                    {sem.id.toUpperCase().replace('-', ' ')}
+                    {sem.status !== 'published' && <span className="text-academy-muted normal-case tracking-normal"> &middot; {sem.status}</span>}
+                  </p>
+                  <p className="font-serif text-academy-text text-base mb-1">{sem.title}</p>
+                  {sem.subtitle && <p className="text-academy-muted text-xs">{sem.subtitle}</p>}
+                  <p className="text-academy-gold text-xs font-semibold mt-3">Open the book seminar &rarr;</p>
+                </Card>
+              </Link>
+            ))}
+          </div>
+        </div>
+      )}
 
       <div className="grid md:grid-cols-2 gap-6">
         {/* Recent Sessions */}

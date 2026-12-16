@@ -1,5 +1,6 @@
 import { appCaller, appError } from '@/lib/app-academy-auth';
 import { appCatalog, canOpenCourse, type AppCatalogCourse } from '@/lib/app-academy';
+import { COURSE_GROUPS, seminarTerm } from '@/data/course-groups';
 import type { Tier } from '@/types';
 
 // GET /api/app/academy/catalog — the course list for the app's native
@@ -31,9 +32,11 @@ export async function GET(request: Request) {
       canOpen: canOpenCourse(c.id, caller),
     }));
 
-    // Seminar Track courses live in the database; RLS returns the published
-    // ones within the member's standing (and every course to the admin). The
-    // app lists them and opens them on the Academy site for now.
+    // Seminar Track courses, the book seminars, live in the database; RLS
+    // returns the published ones within the member's standing (and every
+    // course to the admin). Their track stays 'seminar': the app routes on it
+    // and the Cabinet's context (server/lib/member-app-context.js) filters on
+    // it. The app lists them under "Reading deeply" (data/course-groups).
     const { data } = await caller.db
       .from('seminar_courses')
       .select('id, title, subtitle, description, tier_required, status')
@@ -47,7 +50,7 @@ export async function GET(request: Request) {
           code: s.id.toUpperCase().replace('-', ' '),
           title: s.subtitle ? `${s.title}: ${s.subtitle}` : s.title,
           description: s.description ?? '',
-          term: s.status === 'published' ? 'Seminar' : `Seminar · ${s.status}`,
+          term: seminarTerm(s.status),
           track: 'seminar',
           openAccess: rank === 0,
           gated: false,
@@ -60,6 +63,9 @@ export async function GET(request: Request) {
     return Response.json({
       standing: { tier: caller.tier, isPremium: caller.isPremium, isAdmin: caller.isAdmin },
       courses: [...courses, ...seminars],
+      // How to group the list: headings, notes and which tracks sit under
+      // each. Older app builds ignore this and use their built-in sections.
+      groups: COURSE_GROUPS,
     }, { headers: { 'Cache-Control': 'private, no-store' } });
   } catch (err) {
     return appError(err);
