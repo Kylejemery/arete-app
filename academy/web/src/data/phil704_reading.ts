@@ -1,7 +1,8 @@
 // PHIL 704 — Required Reading (data seed)
 // Transcribed from PHIL_701_704_Required_Reading.docx. Dec 11: the session 8
 // Long chapter corrected against Long (2002) to the chapter on providence.
-// Not yet wired into any component — a data seed for the future PHIL 704 build.
+// Dec 16: Hadot chapters checked against the book's contents (Blackwell 1995):
+// session 6 now Ch. 8, session 7 Ch. 6 (the Marcus chapter), session 10 Ch. 3.
 // Keyed by session number (1–11).
 
 export interface ReadingItem {
@@ -78,9 +79,9 @@ export const PHIL704_READING: Record<number, ReadingItem[]> = {
       "note": "Primary text — required reading."
     },
     {
-      "source": "Hadot, PhWoL Ch. 9",
-      "passage": "as assigned",
-      "note": "Loss of philosophy as way of life in modernity. Best in PHIL 704 capstone."
+      "source": "Hadot, PhWoL Ch. 8",
+      "passage": "\"'Only the Present is our Happiness'\"",
+      "note": "The value of the present instant in ancient philosophy and in Goethe: the attention to the present that De Brevitate demands."
     }
   ],
   "7": [
@@ -90,8 +91,8 @@ export const PHIL704_READING: Record<number, ReadingItem[]> = {
       "note": "Primary text — required reading."
     },
     {
-      "source": "Hadot, PhWoL Ch. 4",
-      "passage": "as assigned",
+      "source": "Hadot, PhWoL Ch. 6",
+      "passage": "\"Marcus Aurelius\"",
       "note": "The Meditations as spiritual exercise. Essential for PHIL 702."
     }
   ],
@@ -127,7 +128,7 @@ export const PHIL704_READING: Record<number, ReadingItem[]> = {
     },
     {
       "source": "Hadot, PhWoL Ch. 3",
-      "passage": "as assigned",
+      "passage": "\"Spiritual Exercises\"",
       "note": "The philosopher's total commitment. Best pairing with Session 10 (telos)."
     }
   ],

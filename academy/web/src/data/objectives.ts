@@ -193,12 +193,12 @@ export const SESSION_OBJECTIVES: Record<string, Record<number, Objective[]>> = {
       { id: 'phil704-s1-obj3', description: 'Report the results of their own three-column time audit.' },
     ],
     2: [
-      { id: 'phil704-s2-obj1', description: "Explain 'the way is long through precepts, short through examples' and why the correspondence embodies it." },
+      { id: 'phil704-s2-obj1', description: "Explain 'the way is long if one follows precepts, but short and helpful, if one follows patterns' and why the correspondence embodies it." },
       { id: 'phil704-s2-obj2', description: 'Explain crowd contagion (Ep. 7) and the two-sided company rule.' },
       { id: 'phil704-s2-obj3', description: 'Perform the guardian exercise (Ep. 11) and report where the witness changed an action.' },
     ],
     3: [
-      { id: 'phil704-s3-obj1', description: "Explain the god within (Ep. 41) and 'praise only what is his.'" },
+      { id: 'phil704-s3-obj1', description: "Explain the god within (Ep. 41) and why we should praise in a man only 'that which is his own.'" },
       { id: 'phil704-s3-obj2', description: "Reconstruct Ep. 47's argument about slaves and name honestly the boundary it does not cross." },
       { id: 'phil704-s3-obj3', description: 'Perform the recognition practice and articulate what it tested in them.' },
     ],
@@ -209,7 +209,7 @@ export const SESSION_OBJECTIVES: Record<string, Record<number, Objective[]>> = {
     ],
     5: [
       { id: 'phil704-s5-obj1', description: 'Distinguish sagacity from wisdom (Ep. 90): what each makes.' },
-      { id: 'phil704-s5-obj2', description: "Explain the happy life as perfected reason and the demotion 'goods of the body, not of the man' (Ep. 92)." },
+      { id: 'phil704-s5-obj2', description: "Explain the happy life as perfected reason and why Ep. 92 seeks health and comfort as things according to nature, not as goods." },
       { id: 'phil704-s5-obj3', description: 'Apply the comfort-vs-character diagnostic to their own activities.' },
     ],
     6: [

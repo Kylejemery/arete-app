@@ -2,7 +2,7 @@
   "course": "phil-704",
   "session_id": 6,
   "title": "On the Shortness of Life: Time, Leisure, and the Annexed Past",
-  "generated_at": "2026-12-11T16:22:38.024Z",
+  "generated_at": "2026-12-16T19:26:57.864Z",
   "model": "claude",
   "models_used": [
     "claude"
@@ -13,8 +13,8 @@
   "status": "accepted",
   "problems": [],
   "stats": {
-    "briefingWords": 353,
-    "sessionWords": 3618,
+    "briefingWords": 352,
+    "sessionWords": 3633,
     "parts": 5,
     "distinctCites": 31
   },
@@ -38,7 +38,7 @@
       ]
     },
     {
-      "text": "Read with three questions in hand. What exactly does the occupied man lose, if the years keep coming either way? Why does Seneca say the past is the one tense we securely own, and what does it take to visit it? And is his advice to Paulinus, to retire from a vital public post, wisdom or an excuse? Seneca himself would spend years at the center of power before he took his own advice, and a Stoic historian of the school will press that point against him.",
+      "text": "Read with three questions in hand. What exactly does the occupied man lose, if the years keep coming either way? Why does Seneca say the past is the one tense we securely own, and what does it take to visit it? And is his advice to Paulinus, to retire from a vital public post, wisdom or an excuse? Seneca himself would spend years at the center of power before he took his own advice, and a historian of the school will press that point against him.",
       "cites": [
         "9eb3cc4d-6e65-4d3f-8783-d362aaac3b12",
         "0b394618-6684-4918-88de-e3efa5e8f57e",
@@ -57,7 +57,7 @@
       "title": "The Complaint Reversed",
       "paragraphs": [
         {
-          "text": "The essay begins with an argument people have been having with nature since there were people. Aristotle, the physicians, the crowd: all agree that life is short and art is long. Seneca refuses the premise. \"Life is long enough, if you know how to use it.\" The span nature gives is ample for a person who disposes of it well, the way a modest fortune grows in the hands of a careful manager and a great one vanishes in the hands of a spendthrift. What we call a short life is a long life badly spent. He then takes a line of poetry that sounds like a lament, \"We live a small part only of our lives,\" and reads it as an accusation. The rest of our time was not life at all: \"But all duration is time, not life.\"",
+          "text": "The essay begins with an argument people have been having with nature since there were people. The crowd mourns it, the physicians say that art is long and life is short, and even Aristotle quarreled with nature for giving some animals longer lives than human beings. Seneca refuses the premise. \"Life is long enough, if you know how to use it.\" The span nature gives is ample for a person who disposes of it well, the way a modest fortune grows in the hands of a careful manager and a great one vanishes in the hands of a spendthrift. What we call a short life is a long life badly spent. He then takes a line of poetry that sounds like a lament, \"We live a small part only of our lives,\" and reads it as an accusation. The rest of our time was not life at all: \"But all duration is time, not life.\"",
           "cites": [
             "daa38ee9-031e-4f6a-a4f2-f0a33e6b6928"
           ]
@@ -109,7 +109,7 @@
           ]
         },
         {
-          "text": "Even study can be a form of occupation. Seneca mocks the antiquarian who spends his days on how many rowers Ulysses had, or which Roman general first displayed elephants in a triumph. The trouble is not that such facts are false, though many are. It is that they change nothing in the one who knows them. Seneca's test is the test of the whole Stoic curriculum: \"whose mistakes will be made fewer by such stories? whose passions will be restrained? whom will they make more brave, more just, or more gentlemanly?\" The same complaint returns decades later in the hundred and eighth letter against teachers \"who teach us how to debate and not how to live,\" with a sentence that could stand as this paragraph's summary: \"Thus the study of wisdom has become the study of words.\"",
+          "text": "Even study can be a form of occupation. Seneca mocks the antiquarian who spends his days on how many rowers Ulysses had, or which Roman general first displayed elephants in a triumph. The trouble is not that such facts are false, though many are. It is that they change nothing in the one who knows them. Seneca's test is the test of the whole Stoic curriculum: \"whose mistakes will be made fewer by such stories? whose passions will be restrained? whom will they make more brave, more just, or more gentlemanly?\" The same complaint returns years later in the hundred and eighth letter against teachers \"who teach us how to debate and not how to live,\" with a sentence that could stand as this paragraph's summary: \"Thus the study of wisdom has become the study of words.\"",
           "cites": [
             "e5f9a441-0388-4e1c-8de7-9df4c454fb0c",
             "0c70051d-e694-439f-b37e-c09c71b95dce",

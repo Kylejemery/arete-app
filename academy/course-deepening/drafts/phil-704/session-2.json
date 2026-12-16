@@ -2,7 +2,7 @@
   "course": "phil-704",
   "session_id": 2,
   "title": "Transformation: Crowds, Friends, and Old Age",
-  "generated_at": "2026-12-11T16:04:43.573Z",
+  "generated_at": "2026-12-16T19:26:57.757Z",
   "model": "claude",
   "models_used": [
     "claude"
@@ -14,7 +14,7 @@
   "problems": [],
   "stats": {
     "briefingWords": 319,
-    "sessionWords": 2780,
+    "sessionWords": 2790,
     "parts": 4,
     "distinctCites": 21
   },
@@ -143,7 +143,7 @@
       "title": "Why the Sage Wants Friends: The Ninth Letter",
       "paragraphs": [
         {
-          "text": "The ninth letter takes up a technical dispute and turns it into a lesson about love. Epicurus had attacked philosophers who held that the wise man is self-sufficient and therefore needs no friends. Seneca agrees with part of the attack and corrects the rest. First he marks the difference between the schools: \"our ideal wise man feels his troubles, but overcomes them; their wise man does not even feel them.\" The Stoic sage is not numb. He is unconquered. And though self-sufficient, \"he desires friends, neighbours, and associates, no matter how much he is sufficient unto himself.\"",
+          "text": "The ninth letter takes up a technical dispute and turns it into a lesson about love. Epicurus had attacked philosophers who held that the wise man is self-sufficient and therefore needs no friends. Seneca agrees with part of the attack and corrects the rest. First he marks the difference between the Stoics and the school of Stilbo, the target of Epicurus's attack: \"our ideal wise man feels his troubles, but overcomes them; their wise man does not even feel them.\" The Stoic sage is not numb. He is unconquered. And though self-sufficient, \"he desires friends, neighbours, and associates, no matter how much he is sufficient unto himself.\"",
           "cites": [
             "4bacc94f-6f45-404a-8ef9-62751c4308b3"
           ]

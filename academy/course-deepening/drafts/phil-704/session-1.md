@@ -1,10 +1,10 @@
 # Session 1: Claim Yourself: The Correspondence Begins
 
-_Passed every check. Briefing 354 words, main session 2541 words, 15 passages cited. Written in a thread from the corpus; every quotation checked against rag_corpus by SQL._
+_Passed every check. Briefing 360 words, main session 2541 words, 15 passages cited. Written in a thread from the corpus; every quotation checked against rag_corpus by SQL._
 
 ## Pre-seminar briefing
 
-The Letters to Lucilius open with an order: set yourself free for your own sake. The Latin is two words and a pronoun, vindica te tibi, and Gummere renders it as a call to "gather and save your time, which till lately has been forced from you, or filched away, or has merely slipped from your hands." The writer is Seneca in his last years: rich past counting, retired from Nero's court, and aware that the retirement could be ended by a message. The reader is Lucilius, a working official with a busy calendar. The course you are starting is a reading of one man's direction of another, conducted by post, with you reading over Lucilius's shoulder. [1, 2]
+The Letters to Lucilius open with an order: set yourself free for your own sake. The Latin is three words, a verb and two pronouns, vindica te tibi, and the order that follows it in Gummere is a call to "gather and save your time, which till lately has been forced from you, or filched away, or has merely slipped from your hands." The writer is Seneca in his last years: rich past counting, retired from Nero's court, and aware that the retirement could be ended by a message. The reader is Lucilius, a working official with a busy calendar. The course you are starting is a reading of one man's direction of another, conducted by post, with you reading over Lucilius's shoulder. [1, 2]
 
 The first letter's subject is time, and its central claim is a reversal of Roman common sense. "Nothing, Lucilius, is ours, except time." Property can be recovered, loans can be repaid, and yet "time is the one loan which even a grateful recipient cannot repay." People guard the replaceable things and give away the irreplaceable one. Before the course asks you to want rightly, it asks you to see how much of your life is already being spent without any decision on your part. [1]
 

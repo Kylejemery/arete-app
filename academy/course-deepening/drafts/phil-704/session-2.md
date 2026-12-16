@@ -1,6 +1,6 @@
 # Session 2: Transformation: Crowds, Friends, and Old Age
 
-_Passed every check. Briefing 319 words, main session 2780 words, 21 passages cited. Written in a thread from the corpus; every quotation checked against rag_corpus by SQL._
+_Passed every check. Briefing 319 words, main session 2790 words, 21 passages cited. Written in a thread from the corpus; every quotation checked against rag_corpus by SQL._
 
 ## Pre-seminar briefing
 
@@ -42,7 +42,7 @@ The eighth letter immediately defends Seneca against the obvious charge. Luciliu
 
 ## Why the Sage Wants Friends: The Ninth Letter
 
-The ninth letter takes up a technical dispute and turns it into a lesson about love. Epicurus had attacked philosophers who held that the wise man is self-sufficient and therefore needs no friends. Seneca agrees with part of the attack and corrects the rest. First he marks the difference between the schools: "our ideal wise man feels his troubles, but overcomes them; their wise man does not even feel them." The Stoic sage is not numb. He is unconquered. And though self-sufficient, "he desires friends, neighbours, and associates, no matter how much he is sufficient unto himself." [12]
+The ninth letter takes up a technical dispute and turns it into a lesson about love. Epicurus had attacked philosophers who held that the wise man is self-sufficient and therefore needs no friends. Seneca agrees with part of the attack and corrects the rest. First he marks the difference between the Stoics and the school of Stilbo, the target of Epicurus's attack: "our ideal wise man feels his troubles, but overcomes them; their wise man does not even feel them." The Stoic sage is not numb. He is unconquered. And though self-sufficient, "he desires friends, neighbours, and associates, no matter how much he is sufficient unto himself." [12]
 
 The key distinction is between being able to do without something and wanting to do without it. "In this sense the wise man is self-sufficient, that he can do without friends, not that he desires to do without them." Seneca compares him to a sculptor: "Just as Phidias, if he lose a statue, can straightway carve another, even so our master in the art of making friendships can fill the place of a friend he has lost." The image is bracing, and the course should be honest that some readers find it cold. But Seneca's point is about where the capacity lies. The art of friendship belongs to the friend, not to the particular person befriended, and so a loss cannot strip him of the good itself. [12]
 

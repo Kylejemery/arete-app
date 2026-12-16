@@ -2,7 +2,7 @@
   "course": "phil-704",
   "session_id": 4,
   "title": "The Open Door: On Dying Well",
-  "generated_at": "2026-12-11T16:13:08.821Z",
+  "generated_at": "2026-12-16T19:26:57.792Z",
   "model": "claude",
   "models_used": [
     "claude"
@@ -13,8 +13,8 @@
   "status": "accepted",
   "problems": [],
   "stats": {
-    "briefingWords": 352,
-    "sessionWords": 2464,
+    "briefingWords": 371,
+    "sessionWords": 2478,
     "parts": 4,
     "distinctCites": 17
   },
@@ -22,7 +22,7 @@
   "cost_usd": 0,
   "briefing": [
     {
-      "text": "A note before you start. This session is about what Seneca says on ending one's own life, and he says it with more approval than most modern readers can accept. We read him as a historical thinker, with his arguments and the objections to them side by side. If the reading touches something in your own life, please talk to someone today. In the United States you can call or text 988 to reach the Suicide and Crisis Lifeline; elsewhere, contact your local emergency number. Seneca himself, as you will see in the seventy-eighth letter, credits his friends and his studies with keeping him alive: \"And so I commanded myself to live.\"",
+      "text": "A note before you start. This session is about what Seneca says on ending one's own life, and he says it with more approval than most modern readers can accept. We read him as a historical thinker, with his arguments and the objections to them side by side. If the reading touches something in your own life, please talk to someone today. In the United States you can call or text 988 to reach the Suicide and Crisis Lifeline; elsewhere, contact your local emergency number. Seneca himself, as you will see in the seventy-eighth letter, says that the thought of his father kept him from ending his life when he was young and ill, and credits his studies and his friends with his recovery: \"And so I commanded myself to live.\"",
       "cites": [
         "1043ec95-8c2c-43a8-8aea-632cc9366590"
       ]
@@ -90,7 +90,7 @@
       "title": "The Door and Its Guards",
       "paragraphs": [
         {
-          "text": "The famous sentence of the seventieth letter is a reply to Plato and to everyone who held that a person must wait for death. Seneca reports their view fairly: they \"hold it accursed for a man to be the means of his own destruction; we should wait, say they, for the end decreed by nature.\" His answer is that this shuts \"the path to freedom,\" and he adds that \"The best thing which eternal law ever ordained was that it allowed to us one entrance into life, but many exits.\" This is the doctrine later readers call the open door. You met it in Epictetus last course. Its job in the system is to say that no tyrant's threat can compel a person absolutely, because the threat of death has lost its hold on someone who does not fear death.",
+          "text": "The famous sentence of the seventieth letter is a reply to the philosophers, unnamed in the letter though the view goes back to Plato's Phaedo, who held that a person must wait for death. Seneca reports their view fairly: they \"hold it accursed for a man to be the means of his own destruction; we should wait, say they, for the end decreed by nature.\" His answer is that this shuts \"the path to freedom,\" and he adds that \"The best thing which eternal law ever ordained was that it allowed to us one entrance into life, but many exits.\" This is the doctrine later readers call the open door. You met it in Epictetus last course. Its job in the system is to say that no tyrant's threat can compel a person absolutely, because the threat of death has lost its hold on someone who does not fear death.",
           "cites": [
             "fc62448a-3246-4a7c-be4b-e12435d96903"
           ]
@@ -166,7 +166,7 @@
       "title": "The Seventy-Eighth Letter: Commanded to Live",
       "paragraphs": [
         {
-          "text": "The best reply to the seventy-seventh letter is the one that follows it, written by the same man. Lucilius is ill, and Seneca recalls his own long illness as a young man, so severe that he was reduced to almost nothing. \"I often entertained the impulse of ending my life then and there; but the thought of my kind old father kept me back.\" He goes on: \"For I reflected, not how bravely I had the power to die, but how little power he had to bear bravely the loss of me. And so I commanded myself to live. For sometimes it is an act of bravery even to live.\" Here Seneca weighs exactly what his advice to Marcellinus left out: the people who would have to bear the loss.",
+          "text": "The best reply to the seventy-seventh letter is the one that follows it, written by the same man. Lucilius is ill, and Seneca recalls his own long illness as a young man, so severe that he was reduced to almost nothing. \"I often entertained the impulse of ending my life then and there; but the thought of my kind old father kept me back.\" He goes on: \"For I reflected, not how bravely I had the power to die, but how little power he had to bear bravely the loss of me. And so I commanded myself to live. For sometimes it is an act of bravery even to live.\" Here Seneca weighs exactly what the advice he praised in the Marcellinus story left out: the people who would have to bear the loss.",
           "cites": [
             "1043ec95-8c2c-43a8-8aea-632cc9366590"
           ]

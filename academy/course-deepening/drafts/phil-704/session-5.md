@@ -1,6 +1,6 @@
 # Session 5: What Wisdom Makes: Philosophy and Civilization
 
-_Passed every check. Briefing 355 words, main session 2665 words, 32 passages cited. Written in a thread from the corpus; every quotation checked against rag_corpus by SQL._
+_Passed every check. Briefing 355 words, main session 2669 words, 32 passages cited. Written in a thread from the corpus; every quotation checked against rag_corpus by SQL._
 
 ## Pre-seminar briefing
 
@@ -28,7 +28,7 @@ When vice entered, the story goes on, kingship turned into tyranny and laws beca
 
 The argument is a distinction. "It was man’s ingenuity, not his wisdom, that discovered all these devices." The hammer and the tongs "were both invented by some man whose mind was nimble and keen, but not great or exalted." Later in the letter Seneca puts it more sharply still: "Reason did indeed devise all these things, but it was not right reason. It was man, but not the wise man, that discovered them." The Stoic term right reason names reason that has reached the truth about what is good. A clever person may have plenty of reason in the ordinary sense and very little of it in this one. [10, 11]
 
-Seneca's test case is a pair of famous names. "How, I ask, can you consistently admire both Diogenes and Daedalus?" Daedalus invented the saw. Diogenes, seeing a boy drink from his cupped hands, threw away his own cup and said, "Fool that I am, to have been carrying superfluous baggage all this time!" Seneca's point is that the two kinds of excellence pull in opposite directions. One adds tools to life; the other subtracts needs from it. "If mankind were willing to listen to this sage, they would know that the cook is as superfluous to them as the soldier." The things we truly need "require no elaborate pains for their acquisition; it is only the luxuries that call for labour." [12]
+Seneca's test case is a pair of famous names. "How, I ask, can you consistently admire both Diogenes and Daedalus?" Daedalus invented the saw. Diogenes, seeing a boy drink from his cupped hands, took his own cup from his wallet and broke it, saying, "Fool that I am, to have been carrying superfluous baggage all this time!" Seneca's point is that the two kinds of excellence pull in opposite directions. One adds tools to life; the other subtracts needs from it. "If mankind were willing to listen to this sage, they would know that the cook is as superfluous to them as the soldier." The things we truly need "require no elaborate pains for their acquisition; it is only the luxuries that call for labour." [12]
 
 Behind the distinction is a view of nature that you met in the first course. "All things were ready for us at our birth; it is we that have made everything difficult for ourselves, through our disdain for what is easy." In the beginning "the limit everywhere corresponded to the need." Luxury broke that correspondence, until things are prepared for the body not as a servant but as a master, and in Seneca's Rome "to want only what is enough is a sign both of boorishness and of utter destitution." Even Posidonius fell for the glamour of technique, Seneca says, describing looms and mills with loving detail: "It is hard to believe, my dear Lucilius, how easily the charm of eloquence wins even great men away from the truth." [13, 14]
 

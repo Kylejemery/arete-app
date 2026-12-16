@@ -2,7 +2,7 @@
   "course": "phil-704",
   "session_id": 5,
   "title": "What Wisdom Makes: Philosophy and Civilization",
-  "generated_at": "2026-12-11T16:17:31.594Z",
+  "generated_at": "2026-12-16T19:26:57.829Z",
   "model": "claude",
   "models_used": [
     "claude"
@@ -14,7 +14,7 @@
   "problems": [],
   "stats": {
     "briefingWords": 355,
-    "sessionWords": 2665,
+    "sessionWords": 2669,
     "parts": 5,
     "distinctCites": 32
   },
@@ -99,7 +99,7 @@
           ]
         },
         {
-          "text": "Seneca's test case is a pair of famous names. \"How, I ask, can you consistently admire both Diogenes and Daedalus?\" Daedalus invented the saw. Diogenes, seeing a boy drink from his cupped hands, threw away his own cup and said, \"Fool that I am, to have been carrying superfluous baggage all this time!\" Seneca's point is that the two kinds of excellence pull in opposite directions. One adds tools to life; the other subtracts needs from it. \"If mankind were willing to listen to this sage, they would know that the cook is as superfluous to them as the soldier.\" The things we truly need \"require no elaborate pains for their acquisition; it is only the luxuries that call for labour.\"",
+          "text": "Seneca's test case is a pair of famous names. \"How, I ask, can you consistently admire both Diogenes and Daedalus?\" Daedalus invented the saw. Diogenes, seeing a boy drink from his cupped hands, took his own cup from his wallet and broke it, saying, \"Fool that I am, to have been carrying superfluous baggage all this time!\" Seneca's point is that the two kinds of excellence pull in opposite directions. One adds tools to life; the other subtracts needs from it. \"If mankind were willing to listen to this sage, they would know that the cook is as superfluous to them as the soldier.\" The things we truly need \"require no elaborate pains for their acquisition; it is only the luxuries that call for labour.\"",
           "cites": [
             "39c4acb4-5c68-4441-b14e-a64cb26cb7aa"
           ]

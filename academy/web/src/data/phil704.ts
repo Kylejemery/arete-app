@@ -690,7 +690,7 @@ export const PHIL_704_SESSIONS_SOURCE: Phil704Session[] = [
         answer: "The mind always equal, going its way steadily, at peace with itself, glad of what it has, adding nothing from outside. It excludes dependence — a level set by outside deliveries. It does not exclude intensity, engagement, or grief's first bite; the tranquil mind is not the flat mind.",
       },
       {
-        question: "8. Explain 'the calm of a constitution ratified.'",
+        question: "8. Why can tranquility be described as a constitution ratified once and not renegotiated?",
         answer: "The tranquil person has settled the recurring questions once — measure of wealth, station of usefulness, obligations — and revisits them on schedule, not at every mood. The restless soul renegotiates its constitution every morning; tranquility is mostly the absence of perpetual self-renegotiation.",
       },
       {
@@ -765,7 +765,7 @@ export const PHIL_704_SESSIONS_SOURCE: Phil704Session[] = [
       },
       {
         question: "4. How does the chosen soldier read his hard assignment, and what does the reading teach?",
-        answer: "'He has judged well of me,' not 'he has wronged me.' Hard lots are commissions, evidence of estimation rather than neglect. The same event is injury or honor depending entirely on the judgment brought to it.",
+        answer: "'He has judged well of me,' not 'The general has dealt hardly with me.' Hard lots are commissions, evidence of estimation rather than neglect. The same event is injury or honor depending entirely on the judgment brought to it.",
       },
       {
         question: "5. Whom does Seneca pity most, and why?",
