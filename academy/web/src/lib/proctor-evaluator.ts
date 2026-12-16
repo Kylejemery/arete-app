@@ -2,6 +2,7 @@ import Anthropic from '@anthropic-ai/sdk'
 import { createAdminClient } from '@/lib/supabase-admin'
 import { isDoctoralCourse } from '@/lib/doctoral'
 import { shownAfterHelp, type HelpedObjective } from '@/lib/proctor-ladder'
+import type { ReviewForEvaluation } from '@/lib/spaced-review'
 
 // The Evaluator: judges a Socratic dialogue against the session's objectives.
 // Shared by POST /api/academy/evaluate (the web course page) and the Arete
@@ -57,6 +58,12 @@ This is a doctoral research seminar (course code 8xx). "Demonstrated" additional
 const HELPED_APPENDIX = `
 
 HELPED OBJECTIVES. Some objectives may be listed under HELPED OBJECTIVES. For each of these the Proctor gave the student heavy help earlier (a worked parallel case, or a choice between two answers), so what the student said about it before or straight after that help earns at most "partial". "Demonstrated" for a helped objective requires that the student handled, in their own words and with no hint, worked step or choice of answers from the Proctor, the new case the Proctor posed at the turn given, and every evidence quote for it must come from a student turn after that turn. Where no new case has been posed yet, the status is at most "partial".`
+
+// Spaced review (lib/spaced-review.ts): the dialogue opened with one question
+// on an objective from an earlier session, and that answer is judged too.
+const REVIEW_APPENDIX = `
+
+REVIEW OBJECTIVE. One more objective may be listed under REVIEW OBJECTIVE. It belongs to an earlier session the student has already passed: the dialogue opened with a question on it, and the student answered from memory at the turn given. Return one entry for it in "objectives", with its objective_id, like the others, but judge it on that one answer alone, and by recall, not by the rule on application: "demonstrated" if the answer gives the substance of the objective correctly in the student's own words; "partial" if it gives part of it, or the gist with a real gap or error; "not_demonstrated" if the student could not recall it, got it wrong, or did not answer the question. Every evidence quote for it must come from that turn. What the student says later in the dialogue, after the Proctor has responded, does not count for it, and it has no bearing on the other objectives.`
 
 const RESPONSE_SCHEMA = {
   type: 'object',
@@ -139,11 +146,21 @@ export interface EvaluateInput {
    * count from 0 in the transcript as sent.
    */
   helped?: HelpedObjective[]
+  /**
+   * Spaced review: the objective from an earlier session that the dialogue
+   * opened on, with the position of the student's answer in the transcript
+   * as sent. Judged alongside the session's objectives and returned apart
+   * from them, under `review`.
+   */
+  review?: ReviewForEvaluation | null
 }
 
 const HELPED_NOTE = '[Helped: the Proctor gave a worked case or a choice of answers for this objective, so it needs one new case answered without help before it counts.]'
 
-export type Evaluation = EvalResult & { evaluated_at_turn: number }
+/** The verdict on a spaced review answer. It is not one of the session's objectives. */
+export interface ReviewVerdict { objective_id: string; status: Status; assessment_note: string }
+
+export type Evaluation = EvalResult & { evaluated_at_turn: number; review?: ReviewVerdict | null }
 
 /** The request itself is malformed (the route answers 400). */
 export class EvaluationInputError extends Error {}
@@ -180,6 +197,18 @@ export async function evaluateDialogue(body: EvaluateInput): Promise<Evaluation>
     }
   }
 
+  // The review objective, when its answer is still inside the part of the
+  // transcript that is kept and it is not also one of this session's own.
+  const rv = body.review
+  const reviewTurn = rv && typeof rv.objective_id === 'string' && typeof rv.description === 'string'
+    && Number.isInteger(rv.answerTurn) && rv.answerTurn - dropped >= 0 && rv.answerTurn - dropped < transcript.length
+    && transcript[rv.answerTurn - dropped].role === 'user' && !objectives.some(o => o.id === rv.objective_id)
+    ? rv.answerTurn - dropped
+    : null
+  const reviewObjective = rv && reviewTurn !== null ? { id: rv.objective_id, description: rv.description.slice(0, 600) } : null
+  // Everything the model must return an entry for.
+  const judged = reviewObjective ? [...objectives, reviewObjective] : objectives
+
   const transcriptText = transcript
     .map((m, i) => `[turn ${i + 1}] ${m.role === 'user' ? 'STUDENT' : 'PROCTOR'}: ${m.content}`)
     .join('\n\n')
@@ -202,6 +231,15 @@ ${JSON.stringify(helpedHere.map(o => {
     }
   }), null, 2)}`
 
+  const reviewText = !reviewObjective ? '' : `
+
+REVIEW OBJECTIVE (from an earlier session; see the rule on the review objective):
+${JSON.stringify({
+    objective_id: reviewObjective.id,
+    description: reviewObjective.description,
+    answered_at: `turn ${reviewTurn! + 1}; judge it on that student turn alone`,
+  }, null, 2)}`
+
   const userMessage = `LEARNING OBJECTIVES:
 ${JSON.stringify(objectives.map(o => ({ objective_id: o.id, description: o.description })), null, 2)}
 
@@ -211,12 +249,13 @@ ${transcriptText}
 PRIOR OBJECTIVE STATUS (from previous evaluations this session, if any):
 ${JSON.stringify(priorStatus, null, 2)}
 
-Assess each objective. A previously "demonstrated" objective stays demonstrated unless the transcript reveals a contradicting misconception.${helpedText}`
+Assess each objective. A previously "demonstrated" objective stays demonstrated unless the transcript reveals a contradicting misconception.${helpedText}${reviewText}`
 
   const system = EVALUATOR_SYSTEM
     + (body.capstone ? CAPSTONE_APPENDIX : '')
     + (isDoctoralCourse(body.courseId) ? DOCTORAL_APPENDIX : '')
     + (helpedHere.length > 0 ? HELPED_APPENDIX : '')
+    + (reviewObjective ? REVIEW_APPENDIX : '')
 
   // Run the evaluator; on validation failure, retry once with the errors appended.
   const runOnce = async (extraNote?: string): Promise<EvalResult> => {
@@ -238,12 +277,12 @@ Assess each objective. A previously "demonstrated" objective stays demonstrated 
   const validate = (r: EvalResult): string | null => {
     const errors: string[] = []
     const ids = r.objectives.map(o => o.objective_id)
-    for (const o of objectives) {
+    for (const o of judged) {
       const n = ids.filter(id => id === o.id).length
       if (n !== 1) errors.push(`objective_id ${o.id} appears ${n} times (must be exactly once)`)
     }
     for (const id of ids) {
-      if (!objectives.some(o => o.id === id)) errors.push(`unknown objective_id ${id}`)
+      if (!judged.some(o => o.id === id)) errors.push(`unknown objective_id ${id}`)
     }
     for (const o of r.objectives) {
       if (o.status !== 'not_demonstrated') {
@@ -291,7 +330,7 @@ Assess each objective. A previously "demonstrated" objective stays demonstrated 
       // Ensure every rubric id present exactly once, synthesizing gaps.
       const seen = new Set<string>()
       result.objectives = result.objectives.filter(o => {
-        if (seen.has(o.objective_id) || !objectives.some(x => x.id === o.objective_id)) return false
+        if (seen.has(o.objective_id) || !judged.some(x => x.id === o.objective_id)) return false
         seen.add(o.objective_id)
         return true
       })
@@ -304,6 +343,29 @@ Assess each objective. A previously "demonstrated" objective stays demonstrated 
             assessment_note: 'Not assessed by the evaluator this round; prior status carried forward.',
             misconceptions: [],
           })
+        }
+      }
+    }
+
+    // Spaced review: the review objective's entry is taken out here, so
+    // nothing below (the recommendation, the outcome score, what callers
+    // save as the session's standing) counts it. Its evidence must come from
+    // the answer to the opening question; otherwise there is no verdict and
+    // the review stays open for the next assessment.
+    let review: ReviewVerdict | null = null
+    if (reviewObjective && reviewTurn !== null) {
+      const entry = result.objectives.find(o => o.objective_id === reviewObjective.id)
+      result.objectives = result.objectives.filter(o => o.objective_id !== reviewObjective.id)
+      if (entry) {
+        const answer = normalize(transcript[reviewTurn].content)
+        const quoted = entry.evidence.some(ev => {
+          const q = normalize(ev.student_quote)
+          return q.length >= 3 && answer.includes(q)
+        })
+        // An entry the validation above had to downgrade is not a verdict.
+        const downgraded = entry.assessment_note.includes('[Downgraded by validation')
+        if (!downgraded && (entry.status === 'not_demonstrated' || quoted)) {
+          review = { objective_id: entry.objective_id, status: entry.status, assessment_note: entry.assessment_note }
         }
       }
     }
@@ -385,7 +447,7 @@ Assess each objective. A previously "demonstrated" objective stays demonstrated 
       }
     }
 
-    return { ...result, evaluated_at_turn: body.turnCount ?? transcript.length }
+    return { ...result, evaluated_at_turn: body.turnCount ?? transcript.length, ...(reviewObjective ? { review } : {}) }
   } catch (e) {
     console.error('[academy/evaluate]', e)
     throw new EvaluatorUnavailable()

@@ -93,6 +93,11 @@ export interface SeminarMessage {
    * direct question after an assessment (lib/proctor-ladder.ts).
    */
   ladder?: { objective: string; rung?: number; recheck?: true; target?: true };
+  /**
+   * Set on the Proctor's opening message when it asked a spaced review
+   * question on an objective from an earlier session (lib/spaced-review.ts).
+   */
+  review?: { objective: string };
 }
 
 export interface Paper {

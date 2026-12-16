@@ -11,7 +11,10 @@ import { helpedForEvaluation, helpedLabel, ladderAfterAssessment, ladderEnabled,
 import { ladderPointers, loadLadder, saveLadderRows } from '@/lib/proctor-ladder-store';
 import { AgentSelector } from '@/components/seminar/AgentSelector';
 import { backendHeaders } from '@/lib/backend-auth';
-import { withOpener } from '@/lib/proctor-openers';
+import { proctorOpener, withOpener } from '@/lib/proctor-openers';
+import { reviewObjectives } from '@/data/review-prompts';
+import { dueObjective, emptyReviewRow, markAsked, reviewAfterAssessment, reviewBeingAnswered, reviewEnabled, reviewForEvaluation, reviewOpenerText } from '@/lib/spaced-review';
+import { loadReview, saveReviewRows, type ReviewState } from '@/lib/spaced-review-store';
 import { ChatMessage, TypingIndicator } from '@/components/seminar/ChatMessage';
 import PreSeminarBriefing from '@/components/PreSeminarBriefing';
 import LessonParagraph from '@/components/LessonParagraph';
@@ -1329,6 +1332,11 @@ function SeminarPage() {
     ladderRef.current = next;
     setLadder(next);
   };
+  // Spaced review (lib/spaced-review.ts, PHIL 701): which earlier sessions
+  // are passed and the member's review schedule, read when the session opens.
+  // Null where review does not run or could not be read; the session then
+  // opens and is assessed as it did before.
+  const reviewRef = useRef<ReviewState | null>(null);
   const [sendError, setSendError] = useState<string | null>(null);
   const [evaluating, setEvaluating] = useState(false);
   const [lastEvalTurn, setLastEvalTurn] = useState(0);
@@ -1425,6 +1433,22 @@ function SeminarPage() {
   // The stuck student ladder runs with the Socratic Proctor in PHIL 701's
   // ordinary sessions (not its capstone seminars).
   const ladderOn = agentId === 'socratic-proctor' && rubric.length > 0 && ladderEnabled(courseId, capstone);
+  // Spaced review: the objectives of earlier sessions that can come back.
+  const reviewItems = useMemo(
+    () => (reviewEnabled(courseId, capstone) ? reviewObjectives(courseId, activeSessionId) : []),
+    [courseId, activeSessionId, capstone]
+  );
+  // The review question a new dialogue opens on, or null when none is due.
+  const openingReview = (state: ReviewState | null) => {
+    if (!state) return null;
+    const o = dueObjective({ objectives: reviewItems, passed: state.passed, reviews: state.reviews, now: Date.now() });
+    return o ? { objective: o.id, text: reviewOpenerText(o) } : null;
+  };
+  // The quiz carries two earlier questions where review runs.
+  const quizReview = useMemo(
+    () => (reviewEnabled(courseId, capstone) ? { quizFor: (n: number) => getQuizQuestions(courseId, n) } : undefined),
+    [courseId, capstone]
+  );
   const demonstratedCount = rubric.filter(o => objectiveStatus[o.id]?.status === 'demonstrated').length;
   const allObjectivesDemonstrated = rubric.length > 0 && demonstratedCount === rubric.length;
 
@@ -1514,7 +1538,12 @@ function SeminarPage() {
       }
       setSessionProgress(progress);
       const sess = await getOrCreateSession(courseId, agentId, activeSessionId);
-      if (sess) { setSession(sess); showThread(cleanThread(sess.messages), agentId); }
+      // Spaced review is read before the thread is shown, because a session
+      // with no thread yet may open on a review question.
+      reviewRef.current = reviewEnabled(courseId, capstone)
+        ? await loadReview(supabase, user.id, courseId, activeSessionId)
+        : null;
+      if (sess) { setSession(sess); showThread(cleanThread(sess.messages), agentId, openingReview(reviewRef.current)); }
       setInitializing(false);
     }
     init();
@@ -1543,8 +1572,13 @@ function SeminarPage() {
   // A session with no thread yet opens on the Proctor's question (PHIL 701).
   // The opener is saved only with the student's first reply, so leaving the
   // page without answering writes nothing.
-  const showThread = (thread: SeminarMessage[], forAgent: AgentId) => {
-    const { messages: shown, unsaved } = withOpener(thread, courseId, activeSessionId, forAgent);
+  // When a spaced review is due, the opener is the review question.
+  const showThread = (
+    thread: SeminarMessage[],
+    forAgent: AgentId,
+    review: { objective: string; text: string } | null = null,
+  ) => {
+    const { messages: shown, unsaved } = withOpener(thread, courseId, activeSessionId, forAgent, Date.now(), review);
     pendingOpenerRef.current = unsaved;
     setMessages(shown);
   };
@@ -1555,7 +1589,7 @@ function SeminarPage() {
     setSession(null);
     setInitializing(true);
     const sess = await getOrCreateSession(courseId, newAgentId, activeSessionId);
-    if (sess) { setSession(sess); showThread(cleanThread(sess.messages), newAgentId); }
+    if (sess) { setSession(sess); showThread(cleanThread(sess.messages), newAgentId, openingReview(reviewRef.current)); }
     setInitializing(false);
   };
 
@@ -1597,6 +1631,9 @@ function SeminarPage() {
       // answered alone; the Evaluator is told which they are.
       const sentMsgs = msgs.slice(-40);
       const helped = ladderOn ? helpedForEvaluation(rubric, ladderRef.current, sentMsgs) : [];
+      // A dialogue that opened on a review question has that answer judged
+      // too, once; the verdict sets the item's next date and nothing else.
+      const review = reviewRef.current ? reviewForEvaluation(sentMsgs, reviewRef.current.reviews, reviewItems) : null;
       const res = await fetch('/api/academy/evaluate', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -1610,6 +1647,7 @@ function SeminarPage() {
           transcript: sentMsgs.map(m => ({ role: m.role, content: m.content })),
           priorStatus,
           ...(helped.length > 0 ? { helped } : {}),
+          ...(review ? { review } : {}),
         }),
       });
       if (!res.ok) return;
@@ -1634,6 +1672,14 @@ function SeminarPage() {
         raw_response: data,
         turn_count: msgs.length,
       });
+
+      const verdict = data.review as { objective_id?: string; status?: string } | null | undefined;
+      const reviewedItem = verdict ? reviewItems.find(o => o.id === verdict.objective_id) : undefined;
+      if (reviewedItem && reviewRef.current && typeof verdict?.status === 'string') {
+        const row = reviewAfterAssessment(reviewedItem, reviewRef.current.reviews[reviewedItem.id], verdict.status, Date.now());
+        reviewRef.current = { ...reviewRef.current, reviews: { ...reviewRef.current.reviews, [row.item_id]: row } };
+        void saveReviewRows(supabase, user.id, courseId, [row]);
+      }
 
       const map: Record<string, { status: string; note?: string }> = {};
       const stag: Record<string, number> = {};
@@ -1690,7 +1736,12 @@ function SeminarPage() {
       ? directTarget : null;
     // The stuck student ladder: a sign that the student is stuck raises the
     // help one rung for this reply; a new case owed after heavy help is posed.
-    const turn = ladderOn
+    // Spaced review: the first reply in a dialogue that opened on a review
+    // question answers that question. It is not an answer about this session,
+    // so the ladder does not read it and the direct question waits.
+    const answered = agentId === 'socratic-proctor' ? reviewBeingAnswered(messages) : null;
+    const reviewed = answered ? reviewItems.find(o => o.id === answered.objective) ?? null : null;
+    const turn = ladderOn && !reviewed
       ? ladderTurn({
           rubric,
           status: objectiveStatus,
@@ -1733,6 +1784,9 @@ function SeminarPage() {
           capstone,
           practicumRecent,
           ladder: directive ? { directive, pointers: ladderPointers(phil701Session) } : null,
+          review: reviewed
+            ? { description: reviewed.description, todaysOpener: proctorOpener(courseId, activeSessionId) }
+            : null,
         });
         systemPrompt += `\n\n${ctx.join('\n\n')}`;
       }
@@ -1757,7 +1811,7 @@ function SeminarPage() {
       // so an assessment can tell what was asked and what help was given.
       const mark = directive
         ? markFor(directive)
-        : ladderOn && target ? { objective: target.id, target: true as const } : null;
+        : ladderOn && target && !reviewed ? { objective: target.id, target: true as const } : null;
       const assistantMsg: SeminarMessage = {
         role: 'assistant', content: responseText, timestamp: Date.now(), ...(mark ? { ladder: mark } : {}),
       };
@@ -1779,8 +1833,18 @@ function SeminarPage() {
         applyLadder([turn.row]);
         if (userId) void saveLadderRows(supabase, userId, courseId, activeSessionId, [turn.row]);
       }
-      // A reply the ladder took did not ask the direct question; it stays due.
-      if (target && !directive) { lastTargetRef.current = target.id; setDirectTarget(null); }
+      // The review question has now been put and answered; the next
+      // assessment judges the answer.
+      if (reviewed && reviewRef.current) {
+        const row = markAsked(
+          reviewRef.current.reviews[reviewed.id] ?? emptyReviewRow(reviewed.id, 'objective', reviewed.session),
+          userMsg.timestamp,
+        );
+        reviewRef.current = { ...reviewRef.current, reviews: { ...reviewRef.current.reviews, [row.item_id]: row } };
+        if (userId) void saveReviewRows(supabase, userId, courseId, [row]);
+      }
+      // A reply the ladder or a review took did not ask the direct question; it stays due.
+      if (target && !directive && !reviewed) { lastTargetRef.current = target.id; setDirectTarget(null); }
       // Evaluator cadence — fires in the background; never blocks the dialogue.
       maybeEvaluate([...newMessages, assistantMsg], userMsg.content);
     } catch {
@@ -1930,6 +1994,7 @@ function SeminarPage() {
                       sessionId={activeSessionId}
                       questions={quizQs}
                       onSubmitted={refreshProgress}
+                      review={quizReview}
                     />
                   ) : (
                     <>

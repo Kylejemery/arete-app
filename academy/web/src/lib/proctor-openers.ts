@@ -44,6 +44,12 @@ export function proctorOpener(courseId: string, sessionNumber: number, agentId =
  * The thread as the student should see it: the saved thread, or, when the
  * session has none yet, the Proctor's opener alone. `unsaved` is the opener
  * message when it still has to be written to the thread with the first reply.
+ *
+ * With spaced review (lib/spaced-review.ts), a session that has an opener
+ * opens on the review question when one is due: `review` carries its words
+ * and the objective it asks about, and the message is marked so the reply
+ * that follows and the next assessment know what was asked. The session's own
+ * opening question is then asked by the Proctor's next reply.
  */
 export function withOpener<T extends { role: 'user' | 'assistant'; content: string; timestamp?: number }>(
   thread: T[],
@@ -51,10 +57,13 @@ export function withOpener<T extends { role: 'user' | 'assistant'; content: stri
   sessionNumber: number,
   agentId = 'socratic-proctor',
   now = Date.now(),
+  review: { objective: string; text: string } | null = null,
 ): { messages: T[]; unsaved: T | null } {
   if (thread.length > 0) return { messages: thread, unsaved: null };
   const text = proctorOpener(courseId, sessionNumber, agentId);
   if (!text) return { messages: thread, unsaved: null };
-  const opener = { role: 'assistant', content: text, timestamp: now } as T;
+  const opener = (review
+    ? { role: 'assistant', content: review.text, timestamp: now, review: { objective: review.objective } }
+    : { role: 'assistant', content: text, timestamp: now }) as unknown as T;
   return { messages: [opener], unsaved: opener };
 }

@@ -11,6 +11,7 @@ import { evaluateDialogue, EvaluationInputError, type EvaluateInput } from '@/li
 //   transcript: [{ role: 'user'|'assistant', content }],
 //   priorStatus: [{ objective_id, status, stagnation? }],
 //   helped?: [{ objective_id, recheckFromTurn }],  // the stuck student ladder
+//   review?: { objective_id, description, answerTurn },  // spaced review
 // }
 
 export const maxDuration = 120
