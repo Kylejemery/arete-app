@@ -2,7 +2,7 @@
   "course": "phil-706",
   "session_id": 3,
   "title": "Anger Anatomized: Seneca and the Two Movements",
-  "generated_at": "2026-12-12T14:28:58.329Z",
+  "generated_at": "2026-12-16T21:55:47.261Z",
   "model": "claude",
   "models_used": [
     "claude"
@@ -13,7 +13,7 @@
   "status": "accepted",
   "problems": [],
   "stats": {
-    "briefingWords": 410,
+    "briefingWords": 415,
     "sessionWords": 2642,
     "parts": 4,
     "distinctCites": 16
@@ -42,7 +42,7 @@
       ]
     },
     {
-      "text": "The third reading is a single chapter of Aulus Gellius, who watched a Stoic philosopher turn \"frightened and ghastly pale\" in a storm at sea and asked him afterward what had happened. The answer, read aloud from a book of Epictetus, is the same two-step theory applied to fear: the first shock comes unbidden, and what follows depends on assent.",
+      "text": "The third reading is a single chapter of Aulus Gellius, who watched a Stoic philosopher turn \"frightened and ghastly pale\" in a storm at sea and asked him afterward what had happened. The answer, which the philosopher handed him to read in a book of Epictetus, is the same two-step theory applied to fear: the first shock comes unbidden, and what follows depends on assent.",
       "cites": [
         "fb4ed988-a2b5-4dd7-8da1-cee2782a3ca6",
         "05423f4f-4736-4773-90b3-fae84433cfe8"
@@ -134,7 +134,7 @@
           ]
         },
         {
-          "text": "Seneca closes the analysis with the scheme you should know by heart. \"The first emotion is involuntary, and is, as it were, a preparation for a passion, and a threatening of one.\" The second \"is combined with a wish, though not an obstinate one,\" and he gives its content as a sentence the angry person says inwardly: \"It is my duty to avenge myself, because I have been injured.\" The third \"is already beyond our control, because it overrides reason, and wishes to avenge itself, not if it be its duty, but whether or no.\" Notice where the voluntary step sits. It is the second movement, the judgment that revenge is owed, while it is still revisable. The first cannot be helped, any more than \"we cannot help winking when fingers are suddenly darted at our eyes.\" The third cannot be stopped once it is running. Philosophy does its work at the second.",
+          "text": "Seneca closes the analysis with the scheme you should know by heart. \"The first emotion is involuntary, and is, as it were, a preparation for a passion, and a threatening of one.\" The second \"is combined with a wish, though not an obstinate one,\" and he gives its content as a sentence the angry person says inwardly: \"It is my duty to avenge myself, because I have been injured.\" The third \"is already beyond our control, because it overrides reason, and wishes to avenge itself, not if it be its duty, but whether or no.\" Notice where the voluntary step sits. It is the second movement, the judgment that revenge is owed, while it is still revisable. The first cannot be helped, just as \"we cannot help winking when fingers are suddenly darted at our eyes.\" The third cannot be stopped once it is running. Philosophy does its work at the second.",
           "cites": [
             "b3e0a8c3-c364-4cda-afc8-7a3b4606e610",
             "f4855b39-03ba-46dd-9a50-9d7d5fb5861a"
@@ -192,7 +192,7 @@
           ]
         },
         {
-          "text": "Seneca's first reply is practical. \"It is easier to banish dangerous passions than to rule them; it is easier not to admit them than to keep them in order when admitted.\" His second reply is about reason itself. Reason \"is only strong while she remains apart from the passions,\" because \"the mind, when once excited and shaken up, goes whither the passions drive it.\" He reaches for the image of a fall: those who have \"flung themselves over a precipice have no control over their movements.\" That is the third movement of Book 2, seen from outside. Once assent has been given, the measured anger the moderate promises is no longer on offer.",
+          "text": "Seneca's first reply is practical. \"It is easier to banish dangerous passions than to rule them; it is easier not to admit them than to keep them in order when admitted.\" His second reply is about reason itself. Reason \"is only strong while she remains apart from the passions,\" because \"the mind, when once excited and shaken up, goes whither the passions drive it.\" He reaches for the image of a fall: those who have \"flung themselves over a precipice have no control over their movements.\" That is the third movement of Book 2, seen from outside. Once the passion has been admitted, the measured anger the moderate promises is no longer on offer.",
           "cites": [
             "8ce6097a-d1d5-499a-a6ee-45a8083b420d",
             "7736902e-9e81-409b-b774-10697a1c034f"

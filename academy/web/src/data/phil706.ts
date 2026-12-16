@@ -26,13 +26,13 @@ export const PHIL_706_SESSIONS_SOURCE: Phil706Session[] = [
     id: 1,
     title: 'No One Does Wrong Willingly — The Socratic Foundation',
     briefing:
-      "This course assembles one argument across six sessions: all anger is unnecessary because no one does wrong willingly. Not two doctrines — one argument. Anger presupposes that the offender knowingly chose evil; Socratic intellectualism denies that this ever happens; therefore anger always rests on a false judgment, and what rests on a false judgment can be eliminated, not merely managed. The argument begins four centuries before the Stoa, in three Platonic dialogues where Socrates defends the most counterintuitive claim in ancient ethics: virtue is knowledge, vice is ignorance, and nobody — not the thief, not the tyrant, not you at your worst — has ever done wrong while seeing it clearly as wrong. Your task this session is not to believe the thesis. It is to understand exactly what it claims, why Socrates thought it followed from the structure of desire itself, and what it must explain away. You will meet the strongest objection — 'I knew it was wrong and did it anyway' — and you will not resolve it yet. That is Session 5's work. This session only plants the charge.",
+      "This course assembles one argument across seven sessions: all anger is unnecessary because no one does wrong willingly. Not two doctrines — one argument. Anger presupposes that the offender knowingly chose evil; Socratic intellectualism denies that this ever happens; therefore anger always rests on a false judgment, and what rests on a false judgment can be eliminated, not merely managed. The argument begins about a century before the Stoa, in three Platonic dialogues where Socrates defends the most counterintuitive claim in ancient ethics: virtue is knowledge, vice is ignorance, and nobody — not the thief, not the tyrant, not you at your worst — has ever done wrong while seeing it clearly as wrong. Your task this session is not to believe the thesis. It is to understand exactly what it claims, why Socrates thought it followed from the structure of desire itself, and what it must explain away. You will meet the strongest objection — 'I knew it was wrong and did it anyway' — and you will not resolve it yet. That is Session 5's work. This session only plants the charge.",
     parts: [
       {
         title: 'Virtue Is Knowledge — The Protagoras Argument',
         content: [
           "In the Protagoras (352a–358d), Socrates confronts the common picture of moral failure: a person knows what is best but is 'overcome by pleasure' — dragged past their own knowledge like a slave. Most people, then and now, treat this as the obvious description of everyday experience. You knew the second bottle was a bad idea; pleasure overpowered the knowing. Socrates calls this picture absurd, and his argument is a masterpiece of reduction. Suppose, as the many do, that the good just is pleasure and the bad just is pain. Then 'I did the bad thing because I was overcome by pleasure' translates to 'I chose the greater pain because I was overcome by the lesser pleasure' — which is not weakness but bad arithmetic. The agent mismeasured. Nearby pleasures loom large the way nearby objects do; distant pains shrink. What looks like being overpowered is actually a perspective error in the measurement of goods.",
-          "The conclusion Socrates draws is radical: if wrongdoing is mismeasurement, then what the wrongdoer lacks is not willpower but an art of measurement (metrētikē technē) — a knowledge that would hold appearances steady the way a ruler corrects the illusion of the shrinking road. 'No one who either knows or believes that there is another possible course of action, better than the one he is following, will ever continue on his present course.' Knowledge, for Socrates, is not a passenger that desire can overrule. If it is present — genuinely present, not recited — it governs. What we call akrasia, being overcome, is knowledge failing to be present at the moment of action: eclipsed, distorted, or never real knowledge at all, only opinion wearing its clothes.",
+          "The conclusion Socrates draws is radical: if wrongdoing is mismeasurement, then what the wrongdoer lacks is not willpower but an art of measurement (metrētikē technē) — a knowledge that would hold appearances steady the way a ruler corrects the illusion of the shrinking road. 'if the pleasant is the good, nobody does anything under the idea or conviction that some other thing would be better and is also attainable, when he might do the better.' Knowledge, for Socrates, is not a passenger that desire can overrule. If it is present — genuinely present, not recited — it governs. What we call akrasia, being overcome, is knowledge failing to be present at the moment of action: eclipsed, distorted, or never real knowledge at all, only opinion wearing its clothes.",
           "Notice what this argument does not claim. It does not claim people never act badly — the dialogues exist because they constantly do. It does not claim people always act on their considered, reflective judgment. It claims that at the moment of action, the agent always pursues what then and there appears best to them. The failure is upstream of the will, in the appearing. This relocation is the entire foundation of the course: if the failure lives in how things appear — in judgment — then the fitting response to wrongdoing is whatever corrects judgment. Punishment might do that. Teaching might. Rage cannot; rage has never once made anything appear more truly.",
         ],
       },
@@ -208,7 +208,7 @@ export const PHIL_706_SESSIONS_SOURCE: Phil706Session[] = [
       },
       {
         type: 'msq',
-        question: '8. Per this session, which of the following are true of the phantasia–sunkatathesis analysis of an offense?',
+        question: '8. On the Stoic analysis, which of the following are true of the phantasia–sunkatathesis analysis of an offense?',
         options: [
           'The arriving impression is already the error',
           'The error is the assent — the stamp of TRUE on a false impression of the good',
@@ -256,7 +256,7 @@ export const PHIL_706_SESSIONS_SOURCE: Phil706Session[] = [
         title: 'The Two Movements — De Ira 2.1–2.4',
         content: [
           "Book 2 opens with the question the whole anatomy serves: does anger begin from judgment or from impulse — 'does it arise of its own accord, or like much else that goes on within us, with our knowledge?' Seneca's answer creates the two-stage structure. First: a movement of the mind that is not voluntary — the jolt at an insult, heat rising at the sight of injustice, the start at bad news. These first movements (what the Greek tradition called propatheiai) are 'a preparation for passion, not passion itself.' They cannot be prevented by reason, any more than a shiver at cold water, a wince at a scraping sound, vertigo at a cliff edge. 'None of these things is in our power; no reasoning avails to keep them from occurring.' The strongest proof is theatrical: we flush at a staged insult, weep at a fiction, tense at a shipwreck in a painting. No one judges the painting to have wronged them. The body rehearses passion without the mind's signature.",
-          "Anger proper begins at the second movement: assent. The impression arrives — 'I have been injured; it would be fitting to avenge this' — and the mind, 'with the approval of the will' (cum voluntatis adsensu), stamps it true. Seneca is exact about the content: anger is 'a movement of a mind proceeding to revenge by choice and judgment' — the mind 'assents to the appearance of injury received.' This is why anger 'never occurs without the mind's approval': it dares nothing on its own; it must have the judgment 'I was wronged, retaliation is owed' underwritten before it can act. The composite structure matters for practice: two clauses, either of which can be refused. 'I was wronged' — was I? By an agent choosing evil knowingly, or by someone assenting to a false good, Session 2's blind man with a hammer? 'Retaliation is fitting' — is it? What exactly does the suffering of the mistaken correct? Anger needs both clauses signed. Decline either signature and the flash dies where it stood: a propatheia, a body-event, weather.",
+          "Anger proper begins at the second movement: assent. The impression arrives — 'I have been injured; it would be fitting to avenge this' — and the mind, 'with the approval of the mind' (animo adprobante), stamps it true. Seneca is exact about the content: anger is 'a movement of a mind proceeding to revenge by choice and judgment' — the mind 'assents to the appearance of injury received.' This is why anger 'never occurs without the mind's approval': it dares nothing on its own; it must have the judgment 'I was wronged, retaliation is owed' underwritten before it can act. The composite structure matters for practice: two clauses, either of which can be refused. 'I was wronged' — was I? By an agent choosing evil knowingly, or by someone assenting to a false good, Session 2's blind man with a hammer? 'Retaliation is fitting' — is it? What exactly does the suffering of the mistaken correct? Anger needs both clauses signed. Decline either signature and the flash dies where it stood: a propatheia, a body-event, weather.",
           "Aulus Gellius preserves the perfect field test (Attic Nights 19.1). A Stoic philosopher is caught in a violent storm at sea; the passengers watch him go pale, tremble — visibly shaken like everyone else. When the storm passes, a rich passenger mocks him: what kind of sage turns white? The philosopher pulls out a book of Epictetus and reads the doctrine: the appearances strike sage and fool alike — the pallor, the contraction, the jolt are nature's tax, paid by everyone. What distinguishes the sage is what happens next: he 'does not assent' — he withholds the judgment 'something terrible is happening to me' that would convert the body's alarm into the soul's passion. The fool's mind 'approves' the first movement and collapses into it. Pallor without passion: the entire two-movements doctrine in one seasick philosopher. Your practicum flashes are the pallor. What you sign afterward is the passion.",
         ],
       },
@@ -275,12 +275,12 @@ export const PHIL_706_SESSIONS_SOURCE: Phil706Session[] = [
         question: "1. Seneca's formal definition of anger is:",
         options: [
           'An excess of the spirited part of the soul, needing moderation',
-          'A burning desire to avenge a wrong — impulse toward retaliation judged fitting against injury judged unjust',
+          'A desire to avenge an injury — impulse toward retaliation judged fitting against injury judged unjust',
           'An involuntary physiological storm triggered by insult',
           'A social display evolved to deter repeat offenses',
         ],
         correct: 1,
-        explanation: "Cupiditas ulciscendae iniuriae. Every word is a judgment: injury judged to have occurred and been unjust, retaliation judged fitting. Anger is a conclusion with premises — and premises can be false.",
+        explanation: "Cupiditas ulciscendae iniuriae (De Ira 1.2.3b, a sentence lost from the manuscripts and preserved by Lactantius; in 1.3 Seneca calls anger 'a desire to inflict punishment'). Every word is a judgment: injury judged to have occurred and been unjust, retaliation judged fitting. Anger is a conclusion with premises — and premises can be false.",
       },
       {
         question: "2. Why does Seneca report that the wisest men called anger 'a short madness,' and what is clinical rather than rhetorical in the comparison?",
@@ -340,7 +340,7 @@ export const PHIL_706_SESSIONS_SOURCE: Phil706Session[] = [
       coreIdea: 'The flash is nature and carries no guilt; anger begins at your signature — and signatures can be withheld.',
       assignment: "This week your practicum log gains precision. For every episode, mark the exact seam between the two movements: describe the first movement in purely physical terms (heat, clench, surge — weather report language), then quote the judgment that sought your assent, verbatim, in its two clauses: what told you 'I was wronged,' and what told you 'retaliation is fitting.' Record whether you signed — one clause, both, or neither — and at what moment the signing happened (instantly? after rehearsing the offense?). Once this week, attempt a live refusal: at the flash, name it aloud or internally as weather — 'first movement' — and delay any judgment for ten breaths. Log what the impression did when left unsigned: held, faded, or returned with reinforcements.",
       duration: '15 min per episode + nightly',
-      greekTerms: 'propatheia — first movement / pathos — passion / orgē — anger / brevis insania — brief madness / cum voluntatis adsensu — with the will’s assent',
+      greekTerms: 'propatheia — first movement / pathos — passion / orgē — anger / brevis insania — brief madness / animo adprobante — with the mind’s approval (De Ira 2.1)',
     },
   },
 
@@ -432,7 +432,7 @@ export const PHIL_706_SESSIONS_SOURCE: Phil706Session[] = [
           'Anger hinders itself in attaining what it hastens toward',
         ],
         correct: [0, 1, 3, 4],
-        explanation: 'The frantic haste that defines anger makes it incompetent even at vengeance (On Anger 1.12): it "hinders itself in the attainment of its own object." Book 3 adds the rest of the ledger: "anger pays a penalty at the same moment that it exacts one," and the angry master "loses more by his anger than the value of what he originally became angry about." Nothing in the treatise claims anger sharpens memory for real wrongs.',
+        explanation: 'The frantic haste that defines anger makes it incompetent even at vengeance (On Anger 1.12): it "hinders itself in the attainment of its own object." Book 3 adds the rest of the ledger: "anger pays a penalty at the same moment that it exacts one," and the angry master: "how much more he loses by his anger than the value of what he originally became angry about." Nothing in the treatise claims anger sharpens memory for real wrongs.',
       },
       {
         question: "9. State the concession hidden inside the 'anger management' frame, and the Stoic alternative to both venting and suppression.",
@@ -502,7 +502,7 @@ export const PHIL_706_SESSIONS_SOURCE: Phil706Session[] = [
       },
       {
         question: '3. Analyze the structure of Meditations 2.1 as a proof run rather than a comfort.',
-        answer: 'Premeditation (the offenses forecast, denying surprise its leverage), diagnosis (ignorance of good and evil — the intellectualist premise applied in advance), consequence (no harm possible to the prohairesis, no anger at kin, cooperation as the shared nature). By the time the treacherous colleague appears, the conclusion is pre-loaded: this is the diagnosed ignorance, wearing a face.',
+        answer: 'Premeditation (the offenses forecast, denying surprise its leverage), diagnosis (ignorance of good and evil — the intellectualist premise applied in advance), consequence (no one can fix on me what is ugly, no anger at kin, cooperation as the shared nature). By the time the treacherous colleague appears, the conclusion is pre-loaded: this is the diagnosed ignorance, wearing a face.',
       },
       {
         question: '4. Why does premeditation thicken rather than thin the fraudster\'s error?',
@@ -546,7 +546,7 @@ export const PHIL_706_SESSIONS_SOURCE: Phil706Session[] = [
       coreIdea: "Anger is a belief about the offender's mind — and the belief is always false.",
       assignment: "Take the sentence you wrote at the end of Session 4 — what your last-wall anger must believe about the offender's mind — and put it through the syllogism in writing. Name the apparent good the offender was pursuing (the practicum's third field, now at full strength: premeditation, cruelty, and 'they knew exactly what they were doing' are no longer exemptions). Then write the corrected response the case actually calls for — restraint, restitution, teaching, distance, protection — and mark explicitly what dropped out: the retributive remainder, the suffering-because-deserved. Finally, run the mirror check: write the same analysis for your own worst act from Session 1, and confirm the two entries use the same machinery. If the offender's entry says 'evil' where yours says 'error,' one of them is dishonest — find which.",
       duration: '40 min',
-      greekTerms: 'akontas — unwillingly (Marcus’s own word) / thumos — rage, spirit / hamartia — missing the mark / dikaiosunē — justice',
+      greekTerms: 'akontes — unwillingly (Marcus’s own word) / thumos — rage, spirit / hamartia — missing the mark / dikaiosunē — justice',
     },
   },
 
@@ -588,7 +588,7 @@ export const PHIL_706_SESSIONS_SOURCE: Phil706Session[] = [
         question: "1. 'Maximum remedium irae mora est' works because:",
         options: [
           'Time heals emotional wounds through natural forgetting',
-          'The anger-impression has a half-life — assent can only be signed at maximum swelling, and delay lets the claim become examinable',
+          'The anger-impression has a half-life — assent comes most easily at maximum swelling, and delay lets the claim become examinable',
           'Delayed retaliation is more effective retaliation',
           'The offender usually apologizes if given time',
         ],
@@ -629,7 +629,7 @@ export const PHIL_706_SESSIONS_SOURCE: Phil706Session[] = [
       },
       {
         question: "8. Give the three movements of the morning preparation and identify the load-bearing clause.",
-        answer: "Forecast (today I will meet — the actual roster, named by behavior); diagnosis (they act through ignorance of good and evil — with the specific mistaken good written for each figure); consequence (none can harm my prohairesis without my assent; none is my enemy — kin through reason, made for cooperation). Load-bearing: the diagnosis, which pre-computes the practicum's third field so the anger-impression arrives pre-refuted.",
+        answer: "Forecast (today I will meet — the actual roster, named by behavior); diagnosis (they act through ignorance of good and evil — with the specific mistaken good written for each figure); consequence (no one can fix on me what is ugly; none is my enemy — kin through reason, made for cooperation). Load-bearing: the diagnosis, which pre-computes the practicum's third field so the anger-impression arrives pre-refuted.",
       },
       {
         question: '9. What does the fig-tree clause add when turned on yourself?',
@@ -644,7 +644,7 @@ export const PHIL_706_SESSIONS_SOURCE: Phil706Session[] = [
       coreIdea: 'Judgment tended at dawn, defended at noon, examined at night — the doctrine becomes a day.',
       assignment: "Install the full regimen this week, all three practices daily. Morning: write your own 2.1 — your roster named by behavior, the specific mistaken good diagnosed for each figure, the consequence clause, the fig tree turned on yourself — and rewrite it each morning rather than rereading it; the composition is the preparation. Contact: the delay, with its cross-examination, at every flash; log per protocol. Night: the Sextius tribunal in full form — total scan, near-misses included, retrospective fields completed for every episode, closing with the three questions verbatim. Then, before the capstone: convene your own practicum review. Read all five weeks of entries and write the two answers the Proctor will demand: your most frequent constituting judgment, quoted in your own recurring words — and beneath it, the standing belief about yourself or the world that keeps issuing that judgment. Bring both, with the log, to the capstone.",
       duration: '10 min morning + 10 min night + per-episode',
-      greekTerms: 'askēsis — training / prokoptōn — the one making progress / mora — delay / premeditatio malorum — rehearsal of ills',
+      greekTerms: 'askēsis — training / prokoptōn — the one making progress / mora — delay / praemeditatio malorum — rehearsal of ills',
     },
   },
 

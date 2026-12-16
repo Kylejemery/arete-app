@@ -2,7 +2,7 @@
   "course": "phil-706",
   "session_id": 4,
   "title": "Against Useful Anger: Seneca Answers the Defenders",
-  "generated_at": "2026-12-12T14:32:50.404Z",
+  "generated_at": "2026-12-16T21:55:47.325Z",
   "model": "claude",
   "models_used": [
     "claude"
@@ -14,7 +14,7 @@
   "problems": [],
   "stats": {
     "briefingWords": 417,
-    "sessionWords": 2443,
+    "sessionWords": 2453,
     "parts": 4,
     "distinctCites": 18
   },
@@ -82,7 +82,7 @@
           ]
         },
         {
-          "text": "Two shorter arguments close the military case. The first is a reductio. If anger is good because \"it makes men more ready to fight,\" then by the same reasoning \"drunkenness also is a good thing,\" since it too makes men daring. The second concerns quantity. Real goods are better in larger amounts; no one wants less justice or less courage. But no one wants anger increased, so \"that which grows bad by increase cannot be a good thing.\" Seneca sums up the whole section in a sentence worth memorizing: \"No man becomes braver through anger, except one who without anger would not have been brave at all: anger does not therefore come to assist courage, but to take its place.\"",
+          "text": "Two shorter arguments from 1.13 complete the case against useful anger. The first is a reductio. If anger is good because \"it makes men more ready to fight,\" then by the same reasoning \"drunkenness also is a good thing,\" since it too makes men daring. The second concerns quantity. Real goods are better in larger amounts; no one wants less justice or less courage. But no one wants anger increased, so \"that which grows bad by increase cannot be a good thing.\" Seneca sums up the whole section in a sentence worth memorizing: \"No man becomes braver through anger, except one who without anger would not have been brave at all: anger does not therefore come to assist courage, but to take its place.\"",
           "cites": [
             "f74cfae0-a50a-42ed-8359-a5c063b31865",
             "da30c62c-c404-44d2-a169-7e63787ae64a"
@@ -94,7 +94,7 @@
       "title": "My Father Murdered: Love Without Anger",
       "paragraphs": [
         {
-          "text": "The hardest case comes next, and Seneca states it himself: \"is a good man not to be angry if he sees his father murdered or his mother outraged?\" His answer is firm and easy to misread. \"No, he will not be angry, but will avenge them, or protect them.\" This is not pacifism. Seneca's good man defends his father and pursues the killer: \"My father will be murdered: then I will defend him: he has been slain, then I will avenge him.\" What he denies is that the action needs anger to drive it. \"Why do you fear that filial piety will not prove a sufficient spur to him even without anger?\" Love and duty supply the motive. Anger adds nothing they lack.",
+          "text": "The hardest case comes next, and Seneca puts it in his adversary's mouth: \"is a good man not to be angry if he sees his father murdered or his mother outraged?\" His answer is firm and easy to misread. \"No, he will not be angry, but will avenge them, or protect them.\" This is not pacifism. Seneca's good man defends his father and pursues the killer: \"My father will be murdered: then I will defend him: he has been slain, then I will avenge him.\" What he denies is that the action needs anger to drive it. \"Why do you fear that filial piety will not prove a sufficient spur to him even without anger?\" Love and duty supply the motive. Anger adds nothing they lack.",
           "cites": [
             "8409264a-939f-46dd-acc7-0b2434457da3"
           ]
@@ -123,14 +123,14 @@
       "title": "The Judge Without Anger",
       "paragraphs": [
         {
-          "text": "If anger is not needed to fight or to defend, perhaps it is needed to punish. Seneca's answer begins with the image of a man lost in our fields: \"it is better to place him on the right path than to drive him away.\" Correction may use \"both gentle and harsh means,\" but never anger, \"for who is angry with the patient whose wounds he is tending?\" The principle is stated plainly: \"since anger is a crime of the mind, it is not right that sins should be punished by sin.\" To the objector who asks whether he may at least be angry with a robber or a poisoner, Seneca answers: \"No: for I am not angry with myself when I bleed myself. I apply all kinds of punishment as remedies.\"",
+          "text": "If anger is not needed to fight or to defend, perhaps it is needed to punish. Seneca's answer begins with the image of a man lost in our fields: \"it is better to place him on the right path than to drive him away.\" Correction may use \"both by gentle and harsh means,\" but never anger, \"for who is angry with the patient whose wounds he is tending?\" The principle is stated plainly: \"since anger is a crime of the mind, it is not right that sins should be punished by sin.\" To the objector who asks whether he may at least be angry with a robber or a poisoner, Seneca answers: \"No: for I am not angry with myself when I bleed myself. I apply all kinds of punishment as remedies.\"",
           "cites": [
             "fad8fb56-bd47-4188-96f8-d877b0a2f22a",
             "62023340-cc4d-40ab-96b1-f64c98ccd09c"
           ]
         },
         {
-          "text": "Seneca's favorite illustration is a story about Socrates. Angry with a slave, Socrates said to him, \"I would strike you, were I not angry.\" He \"put off the correction of the slave to a calmer season; at the moment, he corrected himself.\" The story is easy to tell as a joke, but its logic is exact. Socrates does not say the slave deserves nothing. He says that the present state of his own mind disqualifies him from judging what the slave deserves. The correction is postponed, not cancelled. That is the whole pattern of this part of the treatise: the wrong is real, a response is owed, and anger is the one thing that makes the response worse.",
+          "text": "One of Seneca's illustrations is a story about Socrates. Angry with a slave, Socrates said to him, \"I would strike you, were I not angry.\" He \"put off the correction of the slave to a calmer season; at the moment, he corrected himself.\" The story is easy to tell as a joke, but its logic is exact. Socrates does not say the slave deserves nothing. He says that the present state of his own mind disqualifies him from judging what the slave deserves. The correction is postponed, not cancelled. That is the whole pattern of this part of the treatise: the wrong is real, a response is owed, and anger is the one thing that makes the response worse.",
           "cites": [
             "fad8fb56-bd47-4188-96f8-d877b0a2f22a",
             "62023340-cc4d-40ab-96b1-f64c98ccd09c"
@@ -158,7 +158,7 @@
           ]
         },
         {
-          "text": "Seneca's example is the governor Gnaeus Piso, \"one who mistook harshness for consistency.\" Piso ordered a soldier executed for returning from leave without his comrade, on the assumption that he had killed him. At the last moment the comrade appeared, and the centurion brought both men back to Piso, expecting a pardon. Piso \"ordered them both to be executed, both him who had not murdered and him who had not been slain,\" and then the centurion as well. \"Because one was proved to be innocent, two perished.\" Seneca's comment is the lesson for this course: \"O, how clever is anger at inventing reasons for its frenzy!\" Piso \"discovered the means of charging them with three crimes, because he could find no crime in them.\"",
+          "text": "Seneca's example is the governor Gnaeus Piso, \"one who mistook harshness for consistency.\" Piso ordered a soldier executed for returning from leave without his comrade, on the assumption that he had killed him. At the last moment the comrade appeared, and the centurion brought both men back to Piso, expecting a pardon. Piso \"ordered them both to be executed, both him who had not murdered and him who had not been slain.\" \"Because one was proved to be innocent, two perished.\" Then he added the centurion as well. Seneca's comment is the lesson for this course: \"O, how clever is anger at inventing reasons for its frenzy!\" Piso \"discovered the means of charging them with three crimes, because he could find no crime in them.\"",
           "cites": [
             "6e752e9a-7744-43ab-aa1b-a9cec0801325",
             "1c2a6563-98bb-4a08-a89b-fff836ee2c14"

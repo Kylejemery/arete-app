@@ -247,7 +247,7 @@ export const SESSION_OBJECTIVES: Record<string, Record<number, Objective[]>> = {
   'phil-706': {
     1: [
       { id: 'phil706-s1-obj1', description: 'States the intellectualist thesis in their own words: all wrongdoing stems from mistaken judgment about the good, not willing choice of evil.' },
-      { id: 'phil706-s1-obj2', description: 'Reconstructs the Gorgias argument that wrongdoers do "what seems best" but not "what they will."' },
+      { id: 'phil706-s1-obj2', description: 'Reconstructs the Gorgias argument that wrongdoers do "only what they think best" but "nothing which they will."' },
       { id: 'phil706-s1-obj3', description: 'Explains hamartia as "missing the mark" and contrasts it with willful transgression.' },
       { id: 'phil706-s1-obj4', description: 'Articulates the strongest objection (apparent akrasia — "I knew it was wrong and did it anyway") without yet resolving it.' },
     ],

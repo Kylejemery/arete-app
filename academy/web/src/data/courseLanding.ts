@@ -124,11 +124,11 @@ export const COURSE_CONTENT: Record<string, CourseContent> = {
     assignedText: 'Plato, Epictetus, Seneca (De Ira), Marcus Aurelius',
     sessions: {
       1: {
-        quote: '“No one who either knows or believes that there is another possible course of action, better than the one he is following, will ever continue on his present course.”',
-        quoteSource: '— Plato, Protagoras 358b',
+        quote: '“if the pleasant is the good, nobody does anything under the idea or conviction that some other thing would be better and is also attainable, when he might do the better.”',
+        quoteSource: '— Plato, Protagoras 358b–c (tr. Jowett)',
         intro: [
           'This course assembles one argument across seven sessions: all anger is unnecessary because no one does wrong willingly. Anger presupposes that the offender knowingly chose evil; Socratic intellectualism denies that this ever happens; therefore anger always rests on a false judgment — and what rests on a false judgment can be eliminated, not merely managed.',
-          'The argument begins four centuries before the Stoa, in three Platonic dialogues where Socrates defends the most counterintuitive claim in ancient ethics: virtue is knowledge, vice is ignorance, and nobody has ever done wrong while seeing it clearly as wrong.',
+          'The argument begins about a century before the Stoa, in three Platonic dialogues where Socrates defends the most counterintuitive claim in ancient ethics: virtue is knowledge, vice is ignorance, and nobody has ever done wrong while seeing it clearly as wrong.',
           'Your task is not yet to believe the thesis. It is to understand exactly what it claims, why Socrates thought it followed from the structure of desire itself — and to carry, unresolved, the strongest objection: "I knew it was wrong and did it anyway."',
         ],
         readings: [],
