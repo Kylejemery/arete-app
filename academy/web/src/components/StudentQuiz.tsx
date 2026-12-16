@@ -9,7 +9,10 @@
 //   msq   — select-all-that-apply, graded locally (exact match = correct;
 //           a correct-only subset = partial credit)
 //
-// Reference answers are never shown before submission. On submit, everything
+// Reference answers are never shown before submission. In a course that
+// holds its answers until the quiz is passed (lib/quiz-hold.ts, PHIL 701),
+// a failed attempt shows the score, the verdicts and feedback, but not the
+// reference answers or the right options. On submit, everything
 // is graded, the score is computed (correct 1.0 / partial 0.5 / incorrect 0),
 // and >= the pass mark (passThresholdFor) marks the session 'passed' — which unlocks the next
 // session via the course page's completion gate. Below threshold marks
@@ -29,6 +32,7 @@ import {
   type QuizQuestion,
   type Verdict,
 } from '@/lib/quiz-scoring';
+import { answersHeld, HELD_ANSWER_LINE, heldGrading, holdsQuizAnswers } from '@/lib/quiz-hold';
 
 // The question types and scoring live in lib/quiz-scoring.ts, shared with the
 // Arete app's quiz API. Re-exported here for the pages that import them from
@@ -264,7 +268,12 @@ export default function StudentQuiz({ courseId, sessionId, questions, onSubmitte
     );
   }
 
-  const gradingByIndex = new Map((grading ?? []).map(g => [g.index, g]));
+  // A failed attempt in a course that holds its answers until the quiz is
+  // passed: nothing below may show a reference answer or a right option the
+  // student did not pick.
+  const held = answersHeld(courseId, status);
+  const shownGrading = held ? heldGrading(questions, grading ?? []) : (grading ?? []);
+  const gradingByIndex = new Map(shownGrading.map(g => [g.index, g]));
 
   // ── Render ──────────────────────────────────────────────────────────────────
 
@@ -312,6 +321,12 @@ export default function StudentQuiz({ courseId, sessionId, questions, onSubmitte
               </button>
             )}
           </div>
+          {held && (
+            <p className="text-academy-muted text-sm leading-relaxed mt-3">
+              The reference answers stay closed until you pass. Use the feedback below to see where to
+              return to the lesson, or work the question through with the Proctor, then retake the quiz.
+            </p>
+          )}
           {adminNotes && (
             <p className="text-academy-text text-sm leading-relaxed mt-3 whitespace-pre-line border-t border-academy-border/40 pt-3">
               {adminNotes}
@@ -380,7 +395,7 @@ export default function StudentQuiz({ courseId, sessionId, questions, onSubmitte
                       ? oi === q.correct
                       : (q.correct as number[]).includes(oi);
                     let cls = 'border-academy-border text-academy-muted';
-                    if (isGraded && isCorrectOption) cls = 'border-green-500/60 bg-green-500/10 text-green-300';
+                    if (isGraded && isCorrectOption && (!held || chosen)) cls = 'border-green-500/60 bg-green-500/10 text-green-300';
                     else if (isGraded && chosen && !isCorrectOption) cls = 'border-red-500/50 bg-red-500/10 text-red-300';
                     else if (chosen) cls = 'border-academy-gold/50 text-academy-text';
                     return (
@@ -417,7 +432,7 @@ export default function StudentQuiz({ courseId, sessionId, questions, onSubmitte
                   {isOpen(q) && (
                     <p className="text-academy-muted text-sm leading-relaxed">
                       <span className="text-academy-gold text-xs font-semibold uppercase tracking-widest mr-2">Reference Answer</span>
-                      {q.answer}
+                      {held ? <span className="italic">{HELD_ANSWER_LINE}</span> : q.answer}
                     </p>
                   )}
                 </div>
@@ -442,7 +457,9 @@ export default function StudentQuiz({ courseId, sessionId, questions, onSubmitte
           )}
           <p className="text-academy-muted text-xs mt-3 leading-relaxed">
             Written answers are graded by the Proctor against the course material.
-            You will receive your score, the correct answers, and feedback immediately.
+            {holdsQuizAnswers(courseId)
+              ? ' You will receive your score and feedback immediately. The correct answers open once you pass.'
+              : ' You will receive your score, the correct answers, and feedback immediately.'}
           </p>
         </div>
       )}

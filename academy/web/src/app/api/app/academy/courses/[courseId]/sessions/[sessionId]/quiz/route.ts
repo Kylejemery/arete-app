@@ -3,6 +3,7 @@ import { canOpenCourse } from '@/lib/app-academy';
 import {
   checkAnswers,
   gradeChoices,
+  heldReveal,
   publicQuestions,
   reveal,
   scorePercent,
@@ -12,6 +13,7 @@ import {
 import { bearerOf, isSeminarCourse, seminarErrorResponse, seminarQuiz, seminarUnit } from '@/lib/app-seminar';
 import { gradeOpenAnswers, GradingError } from '@/lib/proctor-grading';
 import type { GradeResult } from '@/lib/quiz-scoring';
+import { answersHeld, heldGrading } from '@/lib/quiz-hold';
 
 // /api/app/academy/courses/<courseId>/sessions/<n>/quiz — the session quiz
 // for the Arete app's native quiz screen. Bearer-authenticated (see
@@ -22,6 +24,9 @@ import type { GradeResult } from '@/lib/quiz-scoring';
 //
 //   GET     the questions (no answers) and the saved attempt. A graded
 //           Proctor attempt also returns its grading and what it reveals.
+//           In a course that holds its answers until the quiz is passed
+//           (lib/quiz-hold.ts, PHIL 701), a failed attempt reveals only the
+//           student's own right picks, and `held` is true.
 //   POST    { answers } grades an attempt and records it. Proctor quizzes
 //           grade open answers with the Proctor (lib/proctor-grading.ts);
 //           drill quizzes keep the best score.
@@ -93,6 +98,8 @@ export async function GET(request: Request, ctx: Params) {
       proctorGraded && Array.isArray(row?.submitted_answers) && row.submitted_answers.length === quiz.questions.length
         ? row.submitted_answers
         : null;
+    const held = proctorGraded && answersHeld(courseId, row?.status);
+    const savedGrading = proctorGraded && Array.isArray(row?.grading) ? row.grading as GradeResult[] : null;
     return Response.json(
       {
         quiz: { style: quiz.style, passMark: quiz.passMark, questions: publicQuestions(quiz) },
@@ -101,11 +108,12 @@ export async function GET(request: Request, ctx: Params) {
               status: row.status,
               score: row.score,
               answers,
-              grading: proctorGraded && Array.isArray(row.grading) ? row.grading : null,
+              grading: savedGrading && held ? heldGrading(quiz.questions, savedGrading) : savedGrading,
               adminNotes: row.admin_notes ?? null,
             }
           : null,
-        reveal: proctorGraded ? reveal(quiz) : null,
+        reveal: proctorGraded ? (held ? heldReveal(quiz, answers ?? []) : reveal(quiz)) : null,
+        held,
       },
       { headers: NO_STORE },
     );
@@ -168,8 +176,16 @@ export async function POST(request: Request, ctx: Params) {
         { onConflict: 'user_id,course_id,session_id' },
       );
       if (error) throw error;
+      // The full grading is saved; a failed attempt in a course that holds
+      // its answers is shown without what would give them away.
+      const held = answersHeld(courseId, status);
       return Response.json(
-        { attempt: { status, score: pct, grading }, best: { status, score: pct }, reveal: reveal(quiz) },
+        {
+          attempt: { status, score: pct, grading: held ? heldGrading(quiz.questions, grading) : grading },
+          best: { status, score: pct },
+          reveal: held ? heldReveal(quiz, answers) : reveal(quiz),
+          held,
+        },
         { headers: NO_STORE },
       );
     }

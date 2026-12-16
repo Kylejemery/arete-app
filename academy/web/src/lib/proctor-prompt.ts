@@ -1,6 +1,7 @@
 import { SYSTEM_PROMPTS } from '@/lib/agents';
 import type { Objective } from '@/data/objectives';
 import { getLibraryForSession } from '@/data/library';
+import { ladderParagraph, type LadderDirective, type LadderMark, type LadderPointers } from '@/lib/proctor-ladder';
 
 // The Socratic Proctor's system prompt for one seminar session: the agent's
 // base prompt, then the session context (the discussion prompt and the open
@@ -23,6 +24,13 @@ export interface ProctorContextInput {
   capstone: boolean;
   /** PHIL 706: recent practicum log entries, one line each. */
   practicumRecent: string | null;
+  /**
+   * The stuck student ladder (lib/proctor-ladder.ts): what this one reply is
+   * told to do for a student who is stuck, or the new case owed after heavy
+   * help. When set it takes the place of the direct question and of the
+   * change of approach, so the reply has one instruction to follow.
+   */
+  ladder?: { directive: LadderDirective; pointers: LadderPointers } | null;
 }
 
 /** The agent's base prompt with the course placeholders filled in. */
@@ -58,6 +66,7 @@ export function proctorContext(input: ProctorContextInput): string[] {
     courseId, sessionId: activeSessionId, sessionTitle, discussionPrompt, rubric, objectiveStatus,
     target, suggestedRemediate, capstone, practicumRecent,
   } = input;
+  const ladder = input.ladder ?? null;
   const sessionMeta = sessionTitle ? { title: sessionTitle } : undefined;
   const ctx: string[] = [
     `Current seminar session: Session ${activeSessionId}${sessionMeta ? ` — ${sessionMeta.title}` : ''}.`,
@@ -81,7 +90,7 @@ export function proctorContext(input: ProctorContextInput): string[] {
       ctx.push(
         'Do not conclude or close the seminar while any of these objectives is open: do not say the session is over, deliver a closing synthesis, or send the student away. Whether an objective is met is decided by a separate assessment, not by you. If you judge that the student has now done what the open objectives require, say so plainly and tell them to press "Assess my understanding" in the objectives panel (or to ask "am I done"); otherwise keep questioning.'
       );
-      if (target) {
+      if (target && !ladder) {
         ctx.push(
           `This objective is still open after an assessment of the dialogue so far:\n- ${target.description}` +
           (target.note ? `\nWhat the assessment found missing: ${target.note}` : '') +
@@ -89,7 +98,7 @@ export function proctorContext(input: ProctorContextInput): string[] {
         );
       }
     }
-    if (suggestedRemediate) {
+    if (suggestedRemediate && !ladder) {
       ctx.push(
         'The student has repeatedly failed to demonstrate one or more of the open objectives. Change your approach: replace abstract questioning with one concrete everyday scenario, or suggest the student revisit the session material before continuing.'
       );
@@ -105,13 +114,22 @@ export function proctorContext(input: ProctorContextInput): string[] {
         `Recent entries from the student's anger practicum log (most recent first). Use them to ground the dialogue in the student's actual episodes rather than hypotheticals; in the capstone, examine the student on this data — their most frequent constituting judgment and the standing belief beneath it:\n${practicumRecent}`
       );
     }
+    // Last, so it is the nearest instruction to the reply it governs.
+    if (ladder && rubric.some(o => o.id === ladder.directive.objective.id && objectiveStatus[o.id]?.status !== 'demonstrated')) {
+      ctx.push(ladderParagraph(ladder.directive, ladder.pointers));
+    }
   }
   return ctx;
 }
 
 // ── Thread and evaluation helpers, shared with the app route ────────────────
 
-export interface ThreadMessage { role: 'user' | 'assistant'; content: string }
+export interface ThreadMessage {
+  role: 'user' | 'assistant';
+  content: string;
+  /** Set on a Proctor reply that asked about one objective (the stuck student ladder). */
+  ladder?: LadderMark;
+}
 
 // Threads saved before October 2026 can hold each Proctor reply twice (the
 // server and the page both wrote it) and "temporarily unavailable" notices

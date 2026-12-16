@@ -1,6 +1,7 @@
 import Anthropic from '@anthropic-ai/sdk'
 import { isDoctoralCourse } from '@/lib/doctoral'
 import type { Verdict } from '@/lib/quiz-scoring'
+import { GRADER_HOLD_APPENDIX, holdsQuizAnswers } from '@/lib/quiz-hold'
 
 // The Proctor grades open-text quiz answers. Shared by the web quiz's route
 // (app/api/academy/grade) and the Arete app's quiz API
@@ -86,7 +87,10 @@ export async function gradeOpenAnswers(
       model: 'claude-opus-4-8',
       max_tokens: 8000,
       thinking: { type: 'adaptive' },
-      system: GRADER_SYSTEM + (isDoctoralCourse(courseId) ? DOCTORAL_APPENDIX : ''),
+      system: GRADER_SYSTEM
+        + (isDoctoralCourse(courseId) ? DOCTORAL_APPENDIX : '')
+        // Courses that keep their answers back until the quiz is passed.
+        + (holdsQuizAnswers(courseId) ? GRADER_HOLD_APPENDIX : ''),
       messages: [{ role: 'user', content: userContent }],
       output_config: {
         format: {

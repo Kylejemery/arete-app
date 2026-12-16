@@ -11,6 +11,7 @@ import {
   type GradeResult,
   type QuizQuestion,
 } from '@/lib/quiz-scoring';
+import { rightPicks } from '@/lib/quiz-hold';
 
 // ─── Session quizzes for the Arete app ───────────────────────────────────────
 // The quiz behind the app's native quiz screen, read from the same course data
@@ -99,6 +100,19 @@ export function reveal(quiz: SessionQuiz): AppQuizReveal[] {
       ? { index, correct: [], answer: q.answer }
       : { index, correct: q.type === 'mc' ? [q.correct] : [...q.correct], answer: null }
   );
+}
+
+/**
+ * What a failed attempt reveals in a course that holds its answers until the
+ * quiz is passed (lib/quiz-hold.ts): the student's own right picks, and no
+ * reference answer. The same shape as `reveal`, so the app shows it as is.
+ */
+export function heldReveal(quiz: SessionQuiz, answers: unknown[]): AppQuizReveal[] {
+  return quiz.questions.map((q, index) => ({
+    index,
+    correct: rightPicks(q, (answers[index] ?? null) as AnswerValue),
+    answer: null,
+  }));
 }
 
 /**
