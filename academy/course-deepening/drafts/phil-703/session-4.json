@@ -2,7 +2,7 @@
   "course": "phil-703",
   "session_id": 4,
   "title": "Freedom and the Good: Confidence and Caution",
-  "generated_at": "2026-12-11T14:53:10.188Z",
+  "generated_at": "2026-12-16T15:36:23.106Z",
   "model": "claude",
   "models_used": [
     "claude"
@@ -14,7 +14,7 @@
   "problems": [],
   "stats": {
     "briefingWords": 328,
-    "sessionWords": 3002,
+    "sessionWords": 3021,
     "parts": 4,
     "distinctCites": 17
   },
@@ -155,7 +155,7 @@
           ]
         },
         {
-          "text": "It is easy to misread 2.2 as advice to stop caring how the trial goes. Epictetus says the opposite. He criticises his friend Heraclitus, who won his case in Rhodes and then told the judges that he did not care what they decided and that they were the ones on trial. There was no need for that. If you have chosen to submit to the trial, \"to plead your cause as well as you can, you must do what is consistent with this object, provided you maintain what is your own (your proper character).\" Make the argument, call the witnesses, plead with full competence. The defence is your own action, and you can do it well. Only the verdict is not yours. The energy most people spend fearing the verdict, the student spends preparing the defence.",
+          "text": "It is easy to misread 2.2 as advice to stop caring how the trial goes. Epictetus says the opposite. He criticises his friend Heraclitus, who had a small suit in Rhodes about a piece of land. Having shown the judges that his case was just, he told them in his closing words that he did not care what they decided and that they were the ones on trial. Epictetus asks what need there was of this. If you have chosen to submit to the trial, \"to plead your cause as well as you can, you must do what is consistent with this object, provided you maintain what is your own (your proper character).\" Make the argument, call the witnesses, plead with full competence. The defence is your own action, and you can do it well. Only the verdict is not yours. The energy most people spend fearing the verdict, the student spends preparing the defence.",
           "cites": [
             "ad278928-4600-4248-8f3a-0fdff99d6b8e"
           ]
@@ -225,7 +225,7 @@
       "id": "a64596e9-fa82-49f0-be75-7a699d30dfd8",
       "author": "Epictetus",
       "work": "Discourses",
-      "locator": "1.30",
+      "locator": "1.30–2.1",
       "translator": "George Long",
       "text_type": "primary"
     },

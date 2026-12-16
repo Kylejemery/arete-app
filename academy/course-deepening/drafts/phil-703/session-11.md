@@ -1,6 +1,6 @@
 # Session 11: Qualifying Conversation: The School Examined
 
-_Passed every check. Briefing 361 words, main session 2990 words, 48 passages cited. Written in a thread from the corpus; every quotation checked against rag_corpus by SQL._
+_Passed every check. Briefing 361 words, main session 2995 words, 48 passages cited. Written in a thread from the corpus; every quotation checked against rag_corpus by SQL._
 
 ## Pre-seminar briefing
 
@@ -48,7 +48,7 @@ The second objection concerns the body. The division puts the body on the far si
 
 The third objection concerns wrongdoing. Discourses 1.18 says the person who wrongs you should be pitied rather than hated, because he acts on how things appear to him: "They are mistaken about good and evil. Ought we then to be angry with them, or to pity them?" The thief is "blinded, not in the faculty of vision which distinguishes white and black, but in the faculty which distinguishes good and bad". The anger, Epictetus says, comes from your own valuation: "Do not admire your clothes, and then you will not be angry with the thief." Follow this to its edge. Does it survive the deliberate abuser, or the tyrant who knows exactly what he is doing? Hicks names the assumption underneath: "No one sins of his own free-will; you have only to will and you are good." He also names its cost. However willing to help, the Stoic "never forgets that vice is folly, and can hardly repress a smile at the human comedy". [38, 39, 40]
 
-Hicks presses the point with a comparison. Stoic kindness, he writes, "lacked the force, warmth, and influence which a deeper conviction of sin and the conception of self-sacrificing love lend to the teaching of the New Testament." Hicks wrote as a Christian scholar in 1910, and you may judge the comparison as you like. But the worry survives without it: if every wrong is an error, the wrongdoer is never quite a person who chose, and pity can shade into condescension. The Stoic reply is that the alternative to pity is anger, and by Discourses 2.18 every bout of anger increases the habit and is fuel thrown upon fire. Is there a wrong the doctrine cannot digest? Or is your resistance to it the untrained judgment that Epictetus predicted you would defend? [40, 23]
+Hicks presses the point with a comparison. Stoic kindness, he writes, "lacked the force, warmth, and influence which a deeper conviction of sin and the conception of self-sacrificing love lend to the teaching of the New Testament." Hicks wrote in 1910 and here measures the Stoics against the New Testament, and you may judge the comparison as you like. But the worry survives without it: if every wrong is an error, the wrongdoer is never quite a person who chose, and pity can shade into condescension. The Stoic reply is that the alternative to pity is anger, and by Discourses 2.18 every bout of anger increases the habit and is fuel thrown upon fire. Is there a wrong the doctrine cannot digest? Or is your resistance to it the untrained judgment that Epictetus predicted you would defend? [40, 23]
 
 ## The School Attended
 

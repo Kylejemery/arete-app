@@ -2,7 +2,7 @@
   "course": "phil-703",
   "session_id": 11,
   "title": "Qualifying Conversation: The School Examined",
-  "generated_at": "2026-12-11T15:48:28.518Z",
+  "generated_at": "2026-12-16T15:36:23.311Z",
   "model": "claude",
   "models_used": [
     "claude"
@@ -14,7 +14,7 @@
   "problems": [],
   "stats": {
     "briefingWords": 361,
-    "sessionWords": 2990,
+    "sessionWords": 2995,
     "parts": 4,
     "distinctCites": 48
   },
@@ -175,7 +175,7 @@
           ]
         },
         {
-          "text": "Hicks presses the point with a comparison. Stoic kindness, he writes, \"lacked the force, warmth, and influence which a deeper conviction of sin and the conception of self-sacrificing love lend to the teaching of the New Testament.\" Hicks wrote as a Christian scholar in 1910, and you may judge the comparison as you like. But the worry survives without it: if every wrong is an error, the wrongdoer is never quite a person who chose, and pity can shade into condescension. The Stoic reply is that the alternative to pity is anger, and by Discourses 2.18 every bout of anger increases the habit and is fuel thrown upon fire. Is there a wrong the doctrine cannot digest? Or is your resistance to it the untrained judgment that Epictetus predicted you would defend?",
+          "text": "Hicks presses the point with a comparison. Stoic kindness, he writes, \"lacked the force, warmth, and influence which a deeper conviction of sin and the conception of self-sacrificing love lend to the teaching of the New Testament.\" Hicks wrote in 1910 and here measures the Stoics against the New Testament, and you may judge the comparison as you like. But the worry survives without it: if every wrong is an error, the wrongdoer is never quite a person who chose, and pity can shade into condescension. The Stoic reply is that the alternative to pity is anger, and by Discourses 2.18 every bout of anger increases the habit and is fuel thrown upon fire. Is there a wrong the doctrine cannot digest? Or is your resistance to it the untrained judgment that Epictetus predicted you would defend?",
           "cites": [
             "5a0ce602-b99d-48d9-a8f8-97e25a2802e2",
             "a94fa3df-51dd-41e2-b090-d798e616362c"

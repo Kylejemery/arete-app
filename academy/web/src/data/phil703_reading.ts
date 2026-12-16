@@ -84,7 +84,7 @@ export const PHIL703_READING: Record<number, ReadingItem[]> = {
   "6": [
     {
       "source": "Epictetus",
-      "passage": "Discourses II.14–18 (on society and the Cynic)",
+      "passage": "Discourses II.14–18 (on learning philosophy, firmness, and training against habit)",
       "note": "Primary text — required reading."
     },
     {
@@ -96,7 +96,7 @@ export const PHIL703_READING: Record<number, ReadingItem[]> = {
   "7": [
     {
       "source": "Epictetus",
-      "passage": "Discourses III.1–5 (on God and nature)",
+      "passage": "Discourses III.1–5 (on the three fields of training and the good person's work)",
       "note": "Primary text — required reading."
     },
     {
@@ -141,7 +141,7 @@ export const PHIL703_READING: Record<number, ReadingItem[]> = {
       "note": "Primary text — required reading."
     },
     {
-      "source": "Hadot, PhWoL Ch. 7",
+      "source": "Hadot, PhWoL Ch. 11",
       "passage": "as assigned",
       "note": "Argument vs. practice. Best in PHIL 703 with Epictetus's methodology."
     }
