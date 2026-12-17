@@ -30,6 +30,10 @@
 // question for session 6 would never be asked). The passages named are the
 // ones the sessions teach (Gorgias; Discourses 1.18, 1.28 and 1.29; On
 // Anger 1 to 3).
+//
+// PHIL 707, sessions 1 to 7 (session 9 is the capstone seminar, so a
+// question for session 8 would never be asked). The passages named are the
+// ones the sessions teach (Discourses 2.18, 2.22, 4.12; Letters 9 and 13).
 
 import { SESSION_OBJECTIVES } from '@/data/objectives';
 import type { ReviewObjective } from '@/lib/spaced-review';
@@ -173,6 +177,35 @@ const REVIEW_PROMPTS: Record<string, Record<string, string>> = {
     'phil706-s5-obj2': 'Someone plans a harm for months and "knew what they were doing." What are they still mistaken about, and what did all that planning add to the error?',
     'phil706-s5-obj3': 'Medea says she understands the evil she is about to do. On the Stoic reading, what false judgment about the good is she still acting on?',
     'phil706-s5-obj4': 'Does this doctrine excuse wrongdoers? Separate explaining from excusing, and correction from retribution, and say which kind of responsibility survives.',
+  },
+  'phil-707': {
+    'phil707-s1-obj1': 'Describe the attention economy in the impression and assent vocabulary. Who designs the impressions, what do they present as good, and what are they built to get past?',
+    'phil707-s1-obj2': 'Pick one interface element you met this week, such as a badge, an autoplay or an infinite scroll. What good does it present, stated in plain words, and is that good real?',
+    'phil707-s1-obj3': 'Why is the Stoic answer to engineered impressions trained assent rather than simply staying away? Where does a planned fast from a device still fit?',
+    'phil707-s2-obj1': 'Prosoche is a standing guard over assent, not concentration on a task. Using Discourses 4.12, explain why constant interruption makes that guard impossible.',
+    'phil707-s2-obj2': 'The problem with short video is its cadence, not its quality. Why can examination not keep pace with what it delivers, and what does that train the mind to do?',
+    'phil707-s2-obj3': 'What is in your attention protocol for notifications, phone placement and single tasking? Give the Stoic reason for one rule, and say whether it has held.',
+    'phil707-s2-obj4': 'From your own logged phone use, give one case of using the phone as a tool and one of consuming impressions. What told them apart?',
+    'phil707-s3-obj1': 'Where does a like actually exist, and is it up to you? What happens to the maker whose standard moves from "is this good?" to "will this perform?"',
+    'phil707-s3-obj2': 'Take an online pile-on. What good do the people joining it take themselves to be pursuing, and what are they mistaken about?',
+    'phil707-s3-obj3': 'Why does a feed of other people\'s posts mislead you about how others live? Give an example from your own life of posting the peak of a day.',
+    'phil707-s3-obj4': 'State your social media rule of life: your posting intention, your limits on consumption, and what you do when someone provokes you.',
+    'phil707-s4-obj1': 'Using Discourses 2.18, explain how each assent to an appetite makes the next impression stronger. What is the counter-arithmetic?',
+    'phil707-s4-obj2': 'Analyze pornography on Stoic terms: what false impression it presents, what it trains desire toward, and where the harm actually lands.',
+    'phil707-s4-obj3': 'How does the Stoic case for temperance differ from moralism? Make the argument from freedom and self-command, with no appeal to shame.',
+    'phil707-s4-obj4': 'Which appetite pattern did you choose for your graduated askesis? Describe your delay, your substitution and your fast, and what your relapse log has shown.',
+    'phil707-s5-obj1': 'Wealth is a preferred indifferent. How should a career be pursued on that view, and what may it never become? Use the archer if it helps.',
+    'phil707-s5-obj2': 'What does hustle culture mistake for the good, and what is the fear that gives it away?',
+    'phil707-s5-obj3': 'Read day trading through Seneca on Fortuna. What has the speculator handed over to fortune, and how would you test whether a position is too large?',
+    'phil707-s5-obj4': 'What did your possessions and purchases audit show? Name one thing you own for use, one for signal and one for consolation, and the test that sorted them.',
+    'phil707-s6-obj1': 'Seneca says we suffer more often in imagination than in reality (Letters 13). How do you tell information you can act on from fear rehearsal in a news feed?',
+    'phil707-s6-obj2': 'Describe your news protocol: what you follow, when, from where, and what you do with a headline before you assent to it.',
+    'phil707-s6-obj3': 'Take a political opponent\'s position. State the good they believe it secures and why you judge them mistaken, without a straw man and without anger.',
+    'phil707-s6-obj4': 'Apply the dichotomy to worry about your health. What is not up to you, what is your care, and where does rumination about a prognosis go wrong?',
+    'phil707-s7-obj1': 'Using Discourses 2.22, compare what browsing people on a dating app trains you toward with what friendship requires.',
+    'phil707-s7-obj2': 'What impression does a parasocial attachment ask you to assent to? Why is it false even when the feeling is real?',
+    'phil707-s7-obj3': 'What can an AI companion honestly offer on Stoic terms, and what can it never be? State the boundary in a sentence.',
+    'phil707-s7-obj4': 'Using Letters 9, distinguish solitude as deprivation from solitude as self-sufficiency. Why do many thin connections not cure loneliness?',
   },
 };
 
