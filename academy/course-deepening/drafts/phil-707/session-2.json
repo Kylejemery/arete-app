@@ -2,7 +2,7 @@
   "course": "phil-707",
   "session_id": 2,
   "title": "Prosoche Under Siege: Phones, Short Video, and the Scattered Guard",
-  "generated_at": "2026-12-12T15:02:58.692Z",
+  "generated_at": "2026-12-16T23:09:07.601Z",
   "model": "claude",
   "models_used": [
     "claude"
@@ -13,7 +13,7 @@
   "status": "accepted",
   "problems": [],
   "stats": {
-    "briefingWords": 343,
+    "briefingWords": 341,
     "sessionWords": 2416,
     "parts": 3,
     "distinctCites": 9
@@ -28,7 +28,7 @@
       ]
     },
     {
-      "text": "Seneca, in the second letter of his collection, diagnosed restless consumption as the mark of a scattered mind. Lucilius was reading many authors and sampling everything, and Seneca warned him that this \"may tend to make you discursive and unsteady.\" His verdict is three words long in Gummere's English: \"Everywhere means nowhere.\" Neither man saw a phone. Both described its user.",
+      "text": "Seneca, in the second letter of his collection, diagnosed restless consumption as the mark of a scattered mind. Seneca warned Lucilius that reading many authors and books of every sort \"may tend to make you discursive and unsteady.\" His verdict is three words long in Gummere's English: \"Everywhere means nowhere.\" Neither man saw a phone. Both described its user.",
       "cites": [
         "5e909dad-610b-4b6a-83da-eabdd0baa59a"
       ]

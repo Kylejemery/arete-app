@@ -1,12 +1,12 @@
 # Session 2: Prosoche Under Siege: Phones, Short Video, and the Scattered Guard
 
-_Passed every check. Briefing 343 words, main session 2416 words, 9 passages cited. Written in a thread from the corpus; every quotation checked against rag_corpus by SQL._
+_Passed every check. Briefing 341 words, main session 2416 words, 9 passages cited. Written in a thread from the corpus; every quotation checked against rag_corpus by SQL._
 
 ## Pre-seminar briefing
 
 Attention is not one practice among the others. It is the condition of all of them. The morning preparation, the examination of impressions, the evening review: every exercise in this Academy assumes a mind that can stay at its post. Epictetus gives a whole discourse to this, Discourses 4.12, "On Attention," and he opens it against the most tempting sentence in a busy life, that you will pay attention later: "When you have remitted your attention for a short time, do not imagine this: that you will recover it when you choose." [1]
 
-Seneca, in the second letter of his collection, diagnosed restless consumption as the mark of a scattered mind. Lucilius was reading many authors and sampling everything, and Seneca warned him that this "may tend to make you discursive and unsteady." His verdict is three words long in Gummere's English: "Everywhere means nowhere." Neither man saw a phone. Both described its user. [2]
+Seneca, in the second letter of his collection, diagnosed restless consumption as the mark of a scattered mind. Seneca warned Lucilius that reading many authors and books of every sort "may tend to make you discursive and unsteady." His verdict is three words long in Gummere's English: "Everywhere means nowhere." Neither man saw a phone. Both described its user. [2]
 
 This session applies the doctrine of attention to two modern pressures: the phone's steady stream of interruptions, and the short video feed, which delivers complete impressions faster than anyone can examine them. Read Discourses 4.12 first, marking what Epictetus says attention is for. It is not concentration on a task. It is keeping your principles "in readiness" and testing what arrives against them. Then read Letter 2, which is short, and mark every image of food and digestion. [3, 4]
 

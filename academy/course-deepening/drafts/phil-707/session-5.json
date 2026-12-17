@@ -2,7 +2,7 @@
   "course": "phil-707",
   "session_id": 5,
   "title": "Externals and the Market Self: Wealth, Hustle, and Fortune",
-  "generated_at": "2026-12-12T15:14:59.159Z",
+  "generated_at": "2026-12-16T23:09:07.734Z",
   "model": "claude",
   "models_used": [
     "claude"
@@ -14,7 +14,7 @@
   "problems": [],
   "stats": {
     "briefingWords": 379,
-    "sessionWords": 2470,
+    "sessionWords": 2473,
     "parts": 3,
     "distinctCites": 16
   },
@@ -98,7 +98,7 @@
       "title": "Hustle Culture and the Career Self: The Confusion Diagnosed",
       "paragraphs": [
         {
-          "text": "Define hustle culture before diagnosing it. It is the outlook that treats relentless work as good in itself, rest as a moral failure, and the self as a venture to be grown. The Stoic analysis has to be careful here, because the outlook is half right, and that half is its power. Effort, discipline, and the full use of one's powers accord with nature; the Stoics worked as hard as anyone, and Seneca wrote, governed, and taught to the end of his life. The error is precise. Hustle culture takes the preferred indifferents that work produces, money, standing, the company, and promotes them to goods. It then derives the virtue of the work from the value of what the work produces. Seneca's warning about wealth applies to every product of work: \"riches shower upon us a semblance of the good, which is like the reality and wins credence in the eyes of many men.\"",
+          "text": "Define hustle culture before diagnosing it. It is the outlook that treats relentless work as good in itself, rest as a moral failure, and the self as a venture to be grown. The Stoic analysis has to be careful here, because the outlook is half right, and that half is its power. Effort, discipline, and the full use of one's powers accord with nature; the Stoics worked as hard as anyone, and Seneca governed for years and wrote and taught to the end of his life. The error is precise. Hustle culture takes the preferred indifferents that work produces, money, standing, the company, and promotes them to goods. It then derives the virtue of the work from the value of what the work produces. Seneca's warning about wealth applies to every product of work: \"riches shower upon us a semblance of the good, which is like the reality and wins credence in the eyes of many men.\"",
           "cites": [
             "67de9e0d-768e-4c04-8a7e-c1bc7f0d4060"
           ]

@@ -2,7 +2,7 @@
   "course": "phil-707",
   "session_id": 9,
   "title": "Capstone Dialogue: The Assayer Examined",
-  "generated_at": "2026-12-12T15:29:19.518Z",
+  "generated_at": "2026-12-16T23:09:07.923Z",
   "model": "claude",
   "models_used": [
     "claude"
@@ -14,7 +14,7 @@
   "problems": [],
   "stats": {
     "briefingWords": 367,
-    "sessionWords": 2469,
+    "sessionWords": 2470,
     "parts": 3,
     "distinctCites": 11
   },
@@ -84,13 +84,13 @@
           ]
         },
         {
-          "text": "Here is the method run once on a case the course did not cover, so you can see its shape. Take a live shopping stream: a host demonstrates products in real time, a counter shows how many units remain, viewers' purchases scroll past as a running feed, and prices drop for a few minutes at a time. The impression, stated as a sentence, is roughly this: buy now, while it is still available, and you will have joined the people who got it. The judgment error invited is that scarcity and the crowd's choice are evidence of value, when both are produced by the stream itself. The doctrine that applies is the first distinction of the Enchiridion, applied to whether the thing \"relates to the things which are in our power or to things which are not in our power,\" together with Session 4's account of engineered appetite and Session 2's account of borrowed opinion. The training is a provision with a dose: no purchases from a live stream, items of interest written down and revisited after forty eight hours, and a weekly check on how many survived the wait. That is the whole form. The Evaluator will want each step, not just the last.",
+          "text": "Here is the method run once on a case the course did not cover, so you can see its shape. Take a live shopping stream: a host demonstrates products in real time, a counter shows how many units remain, viewers' purchases scroll past as a running feed, and prices drop for a few minutes at a time. The impression, stated as a sentence, is roughly this: buy now, while it is still available, and you will have joined the people who got it. The judgment error invited is that scarcity and the crowd's choice are evidence of value, when both are produced by the stream itself. The doctrine that applies is the first distinction of the Enchiridion, applied to whether the thing \"relates to the things which are in our power or to things which are not in our power,\" together with Session 4's account of engineered appetite and Session 3's account of borrowed opinion. The training is a provision with a dose: no purchases from a live stream, items of interest written down and revisited after forty eight hours, and a weekly check on how many survived the wait. That is the whole form. The Evaluator will want each step, not just the last.",
           "cites": [
             "e4d670f7-3eb1-4233-a37e-e48369c23cd2"
           ]
         },
         {
-          "text": "One warning about preparation itself. It is possible to prepare for this examination by memorizing the course, and Epictetus has already described what that produces. A man who prides himself on explaining Chrysippus has become, he says, \"a grammarian instead of a philosopher,\" and the honest response to being asked to read Chrysippus aloud is shame \"when I cannot show my acts like to and consistent with his words.\" What you want to understand is stated in Enchiridion 49 in nine words: \"But what is it that I wish? To understand Nature and to follow it.\" Prepare by running the method on two cases of your own choosing, in writing, rather than by rereading the readings.",
+          "text": "One warning about preparation itself. It is possible to prepare for this examination by memorizing the course, and Epictetus has already described what that produces. A man who prides himself on explaining Chrysippus has become, he says, \"a grammarian instead of a philosopher,\" and the honest response to being asked to read Chrysippus aloud is shame \"when I cannot show my acts like to and consistent with his words.\" What you want to understand is stated in Enchiridion 49 in two short sentences: \"But what is it that I wish? To understand Nature and to follow it.\" Prepare by running the method on two cases of your own choosing, in writing, rather than by rereading the readings.",
           "cites": [
             "37d6935e-36c9-4674-8886-bfb2df2de91c"
           ]

@@ -2,7 +2,7 @@
   "course": "phil-707",
   "session_id": 4,
   "title": "Appetite by Design: Desire with a Research Department",
-  "generated_at": "2026-12-12T15:10:37.094Z",
+  "generated_at": "2026-12-16T23:09:07.689Z",
   "model": "claude",
   "models_used": [
     "claude"
@@ -14,7 +14,7 @@
   "problems": [],
   "stats": {
     "briefingWords": 392,
-    "sessionWords": 2717,
+    "sessionWords": 2716,
     "parts": 3,
     "distinctCites": 17
   },
@@ -80,7 +80,7 @@
           ]
         },
         {
-          "text": "Gambling and its licensed descendants run on rewards that come at unpredictable intervals, the schedule of reward that produces the strongest compulsion known to the study of behavior. It drives the slot machine, the paid loot box in a game, and the pull to refresh a feed that you met in the first session. The checking itself is a lever pull, the payoff is unpredictable, and the schedule is tuned. In Stoic terms the unpredictable schedule has a dark elegance: it makes the impression impossible to disprove. An empty pull never refutes the thought that the next one will pay, so disappointment, however much of it piles up, never starves the habit by itself. Epictetus foresaw where that leads: \"you will at last be in so wretched a condition and so weak that you will not even know afterwards that you are doing wrong.\" The starving has to be chosen.",
+          "text": "Gambling and its licensed descendants run on rewards that come at unpredictable intervals, a schedule of reward known in behavioral research for producing the most persistent responding. It drives the slot machine, the paid loot box in a game, and the pull to refresh a feed that you met in the first session. The checking itself is a lever pull, the payoff is unpredictable, and the schedule is tuned. In Stoic terms the unpredictable schedule has a dark elegance: it makes the impression impossible to disprove. An empty pull never refutes the thought that the next one will pay, so disappointment, however much of it piles up, never starves the habit by itself. Epictetus foresaw where that leads: \"you will at last be in so wretched a condition and so weak that you will not even know afterwards that you are doing wrong.\" The starving has to be chosen.",
           "cites": [
             "e2bb3346-e979-4736-a8f3-17560de15922"
           ]

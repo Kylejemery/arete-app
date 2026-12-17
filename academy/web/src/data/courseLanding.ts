@@ -143,7 +143,7 @@ export const COURSE_CONTENT: Record<string, CourseContent> = {
     assignedText: 'Epictetus, Seneca (Letters), Musonius Rufus',
     sessions: {
       1: {
-        quote: '“Every habit and faculty is maintained and increased by the corresponding actions... if you would not be of an angry temper, do not feed the habit; throw nothing on it that will increase it.”',
+        quote: '“Every habit and faculty is maintained and increased by the corresponding actions... If then you wish not to be of an angry temper, do not feed the habit: throw nothing on it which will increase it.”',
         quoteSource: '— Epictetus, Discourses 2.18',
         intro: [
           'Modern technologies and markets are industrial-scale phantasia machines — systems engineered to present false impressions of the good faster and more persistently than an untrained prohairesis can examine them.',
