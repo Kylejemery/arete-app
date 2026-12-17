@@ -72,7 +72,7 @@ import { loadReview, saveReviewRows, type ReviewState } from '@/lib/spaced-revie
 // rising help as on the web with no change to the app. Where those rows
 // cannot be read, the ladder is off and the turn goes on as before.
 //
-// Spaced review (lib/spaced-review.ts, PHIL 701) is not part of `state`
+// Spaced review (lib/spaced-review.ts, the courses in REVIEW_COURSES) is not part of `state`
 // either. A session with no thread yet opens on one question from an earlier
 // session the member has passed, when one is due; the reply to the member's
 // answer responds to it and then asks the session's own opening question; and

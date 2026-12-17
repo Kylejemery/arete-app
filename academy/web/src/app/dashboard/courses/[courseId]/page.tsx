@@ -1332,7 +1332,7 @@ function SeminarPage() {
     ladderRef.current = next;
     setLadder(next);
   };
-  // Spaced review (lib/spaced-review.ts, PHIL 701): which earlier sessions
+  // Spaced review (lib/spaced-review.ts, the courses in REVIEW_COURSES): which earlier sessions
   // are passed and the member's review schedule, read when the session opens.
   // Null where review does not run or could not be read; the session then
   // opens and is assessed as it did before.
