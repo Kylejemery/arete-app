@@ -33,7 +33,7 @@ const OBJECTIVES = [
 ];
 const passed = (session, at, missed = []) => ({ session, passedAt: at, missed });
 
-test('review runs in PHIL 701 to 704, 706, 707 and 801 only, and never in a capstone session', opts, async () => {
+test('review runs in PHIL 701 to 707 and 801 only, and never in a capstone session', opts, async () => {
   const R = await load();
   assert.equal(R.reviewEnabled('phil-701'), true);
   assert.equal(R.reviewEnabled('phil-701', true), false);
@@ -43,7 +43,9 @@ test('review runs in PHIL 701 to 704, 706, 707 and 801 only, and never in a caps
   assert.equal(R.reviewEnabled('phil-703', true), false);
   assert.equal(R.reviewEnabled('phil-704'), true);
   assert.equal(R.reviewEnabled('phil-704', true), false);
-  assert.equal(R.reviewEnabled('phil-705'), false);
+  assert.equal(R.reviewEnabled('phil-705'), true);
+  assert.equal(R.reviewEnabled('phil-705', true), false);
+  assert.equal(R.reviewEnabled('grek-101'), false);
   assert.equal(R.reviewEnabled('phil-706'), true);
   assert.equal(R.reviewEnabled('phil-706', true), false);
   assert.equal(R.reviewEnabled('phil-707'), true);
@@ -360,4 +362,61 @@ test('the later courses have one question for each objective they review', () =>
     const expected = objectiveIds.filter(id => sessions.includes(Number(id.match(/-s(\d+)-/)[1])) && !leftOut.includes(id));
     assert.deepEqual([...promptIds].sort(), [...expected].sort(), course);
   }
+});
+
+// PHIL 705 has the quiz half only: its multiple choice quizzes are the review
+// material. phil705.ts imports its rewrites through the site's '@/' alias,
+// which Node cannot resolve, so a copy with that one import pointed at the
+// real file is loaded from a temporary folder.
+async function loadPhil705() {
+  const os = require('node:os');
+  const src = fs.readFileSync(path.join(WEB, 'data/phil705.ts'), 'utf8');
+  const deepened = pathToFileURL(path.join(WEB, 'data/phil705_deepened.ts')).href;
+  const patched = src.replace("from '@/data/phil705_deepened'", `from '${deepened}'`);
+  assert.notEqual(patched, src, 'phil705.ts no longer imports its rewrites as expected');
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'phil705-'));
+  const file = path.join(dir, 'phil705.ts');
+  fs.writeFileSync(file, patched);
+  return import(pathToFileURL(file).href);
+}
+
+test('PHIL 705: sessions 1 to 19 each have ten well formed quiz questions to review, the exam none', opts, async () => {
+  const P = await loadPhil705();
+  const LETTERS = ['A', 'B', 'C', 'D'];
+  for (const s of P.PHIL_705_SESSIONS) {
+    if (s.isFinalExam) { assert.equal(s.quiz.length, 0, `session ${s.id}`); continue; }
+    assert.equal(s.quiz.length, 10, `session ${s.id}`);
+    const lesson = P.phil705ToLesson(s);
+    s.quiz.forEach((q, i) => {
+      assert.equal(q.options.length, 4, `s${s.id} q${i}`);
+      q.options.forEach((o, k) => assert.ok(o.startsWith(`${LETTERS[k]}) `), `s${s.id} q${i} option ${k}`));
+      assert.ok(LETTERS.includes(q.correct), `s${s.id} q${i} answer`);
+      assert.equal(lesson.quiz[i].correct, LETTERS.indexOf(q.correct), `s${s.id} q${i} index`);
+    });
+  }
+  assert.deepEqual(P.PHIL_705_SESSIONS.filter(s => s.quiz.length > 0).map(s => s.id), Array.from({ length: 19 }, (_, i) => i + 1));
+});
+
+test('PHIL 705: a quiz carries two earlier questions from different passed sessions', opts, async () => {
+  const R = await load();
+  const P = await loadPhil705();
+  const quizSizes = Object.fromEntries(P.PHIL_705_SESSIONS.map(s => [s.id, s.quiz.length]));
+  const picked = R.dueQuestions({
+    courseId: 'phil-705',
+    quizSizes,
+    passed: [passed(1, T0), passed(2, T0), passed(3, T0 + 2 * DAY)],
+    reviews: {},
+    now: T0 + DAY,
+  });
+  assert.equal(picked.length, R.QUIZ_REVIEW_COUNT);
+  assert.deepEqual(picked.map(q => q.session).sort(), [1, 2]);
+  for (const q of picked) {
+    assert.match(q.item_id, /^phil-705:s\d+:q\d$/);
+    assert.ok(q.index >= 0 && q.index < 10);
+  }
+  // A right answer moves the question out; a wrong one brings it back at the next quiz.
+  const right = R.reviewAfterQuiz(picked[0], undefined, 'correct', T0 + DAY);
+  const wrong = R.reviewAfterQuiz(picked[1], undefined, 'incorrect', T0 + DAY);
+  assert.equal(Date.parse(right.due_at), T0 + 2 * DAY);
+  assert.equal(Date.parse(wrong.due_at), T0 + DAY + 10 * MINUTE);
 });
