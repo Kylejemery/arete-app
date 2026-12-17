@@ -34,6 +34,10 @@
 // PHIL 707, sessions 1 to 7 (session 9 is the capstone seminar, so a
 // question for session 8 would never be asked). The passages named are the
 // ones the sessions teach (Discourses 2.18, 2.22, 4.12; Letters 9 and 13).
+//
+// PHIL 801, sessions 1 to 12 (session 14 is the viva, so a question for
+// session 13 would never be asked). The questions keep to the objectives' own
+// loci and ask for loci in the answer, as the doctoral rubric does.
 
 import { SESSION_OBJECTIVES } from '@/data/objectives';
 import type { ReviewObjective } from '@/lib/spaced-review';
@@ -206,6 +210,46 @@ const REVIEW_PROMPTS: Record<string, Record<string, string>> = {
     'phil707-s7-obj2': 'What impression does a parasocial attachment ask you to assent to? Why is it false even when the feeling is real?',
     'phil707-s7-obj3': 'What can an AI companion honestly offer on Stoic terms, and what can it never be? State the boundary in a sentence.',
     'phil707-s7-obj4': 'Using Letters 9, distinguish solitude as deprivation from solitude as self-sufficiency. Why do many thin connections not cure loneliness?',
+  },
+  'phil-801': {
+    'phil801-s1-obj1': 'Pick three witnesses to Stoic logic, say Diogenes Laertius, Sextus and Alexander. For each, give the date, what the writer wanted, and what his report can and cannot establish.',
+    'phil801-s1-obj2': 'Run the admission tests on the abridged Sorites at DL 7.82. Which tests lower confidence in it, and what is your verdict, with reasons?',
+    'phil801-s1-obj3': 'What is the difference between a reduction thesis for syllogisms and a completeness claim? Use DL 7.78 and Sextus PH 2.156 to 157 to show which the sources support.',
+    'phil801-s2-obj1': 'How does an assertible differ from a sentence and from propositional content? Give a case of an assertible whose truth value changes over time.',
+    'phil801-s2-obj2': 'Give one definite, one middle and one indefinite assertible, and state the truth conditions that connect them (Sextus M 8.96 to 100).',
+    'phil801-s2-obj3': 'What is a destroyed assertible, as in "this one is dead" (Alexander in An. Pr. 177 to 178), and why is it not simply false?',
+    'phil801-s2-obj4': 'Construe DL 7.69 on double negation. What does it settle about the contradictory of "not p", and what does it leave open?',
+    'phil801-s3-obj1': 'State the Philonian, Diodorean, Chrysippean and emphasis accounts of the conditional (PH 2.110 to 112), and give one conditional that the accounts classify differently.',
+    'phil801-s3-obj2': 'State the conflict criterion for a true conditional (DL 7.73). How does it explain Chrysippus\'s advice to the diviners in Cicero De Fato 12 to 15?',
+    'phil801-s3-obj3': 'Does one notion of consequence serve both the conditional and validity? Take a side and name what your side costs.',
+    'phil801-s4-obj1': 'State Chrysippus\'s four modal definitions with both clauses of each, and say how they differ from Diodorus\'s (DL 7.75; Boethius in Int. 234 to 235).',
+    'phil801-s4-obj2': 'Reconstruct the Master Argument from Epictetus 2.19. Which premiss did Diodorus, Cleanthes and Chrysippus each reject?',
+    'phil801-s4-obj3': 'Over a discrete time line, which inclusions hold among the three accounts of possibility? How does your result compare with Bobzien\'s 1993 reconstruction and her supplement to the definition of the impossible?',
+    'phil801-s5-obj1': 'State the Stoic criterion of validity (PH 2.137) and the four ways an argument fails (PH 2.146 to 150), with an example of each.',
+    'phil801-s5-obj2': 'Why does a redundant premiss make an argument invalid rather than merely inelegant, and what follows for weakening?',
+    'phil801-s5-obj3': 'Set out the dispute between Chrysippus and Antipater on one-premiss arguments, with loci. What evidence could decide between them?',
+    'phil801-s5-obj4': 'Explain the Themata F1 finding: how do S011 and S016 conflict under the strict reading of parelkon, and what does the Greek allow?',
+    'phil801-s6-obj1': 'State the five indemonstrables in the order of DL 7.80 to 81, and distinguish argument, mode, type and account.',
+    'phil801-s6-obj2': 'Why these five? Explain the role of the connective in the choice, and why the many-disjunct fifth (PH 1.69) does not reduce to the others.',
+    'phil801-s6-obj3': 'Make up an argument whose premisses have negated or compound parts. Which indemonstrable is it, if any, and how do you tell?',
+    'phil801-s7-obj1': 'Translate and construe the first thema (Apuleius Int. 209) and the two versions of the third (Alexander in An. Pr. 278; Simplicius in Cael. 237). Where do the two versions differ?',
+    'phil801-s7-obj2': 'What is the evidence for the second and fourth themata (Alexander 284; Galen PHP 2.3; Sextus M 8.231), and what are the synthetic and dialectical theorems?',
+    'phil801-s7-obj3': 'Bobzien prefers Simplicius to Alexander on the third thema. State her case, then the strongest reply on Alexander\'s behalf.',
+    'phil801-s8-obj1': 'State Bobzien\'s T1 to T4 and Frede\'s rival rules. Why can Frede\'s second thema not reduce an argument on its own?',
+    'phil801-s8-obj2': 'Take a three or four premiss argument and reduce it to indemonstrables step by step, naming the thema at each step.',
+    'phil801-s8-obj3': 'Give an argument that cannot be reduced. Would the Stoics count it a syllogism, valid in the specific sense, or invalid, and why?',
+    'phil801-s9-obj1': 'In Bobzien\'s system, which structural properties hold (cut, permutation, antilogism) and which fail (reflexivity, monotonicity, premiss repetition)? Give the reason for each.',
+    'phil801-s9-obj2': 'What parallels does the Stoic system have with relevance and connexive logics (McCall), and where do the parallels stop?',
+    'phil801-s9-obj3': 'What could completeness mean for the Stoic system, and why does Post\'s theorem not settle the question?',
+    'phil801-s10-obj1': 'State the Themata research question and its parameter space. Present one finding with its caveats, as unreviewed work in progress.',
+    'phil801-s10-obj2': 'Derive S020 (Origen Cels. 7.15) by hand under the Mates candidate, marking where contraction is used. Why does the attested-only candidate fail?',
+    'phil801-s10-obj3': 'Check the Sugihara countermodel to S016, and say in plain words what the Lean statement S020_needs_first_thema claims.',
+    'phil801-s11-obj1': 'Distinguish syllogisms, subsyllogistic arguments and unmethodically concluding arguments, with loci (DL 7.78; Alexander 84, 345, 373; Galen Inst. Log. 17 to 19).',
+    'phil801-s11-obj2': 'Regiment an Aristotelian syllogism in Stoic form. Why is the result valid but not a syllogism?',
+    'phil801-s11-obj3': 'Regiment a sentence with two quantifiers in both scope readings using only Stoic devices. Which steps rest on the summary of Bobzien and Shogry?',
+    'phil801-s12-obj1': 'State Williamson\'s three arguments that the Stoics held sharp cut-offs, and Bobzien\'s reply to each, with loci.',
+    'phil801-s12-obj2': 'On the dialectical reading, what is Chrysippus doing when he falls silent in the Sorites (Cicero Acad. 2.93 to 94; Sextus M 7.416 to 421), and why is it not an admission of ignorance?',
+    'phil801-s12-obj3': 'Sketch two of Bobzien\'s models of higher-order obscurity and show that each is compatible with truth-value gaps.',
   },
 };
 
