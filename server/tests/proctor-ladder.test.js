@@ -26,11 +26,14 @@ const RUBRIC = [
   { id: 'p701-s2-o2', description: 'Say why an impression is not yet a judgement.' },
 ];
 
-test('the ladder runs in PHIL 701 only, and never in a capstone session', opts, async () => {
+test('the ladder runs in every Proctor course, and never in a capstone session', opts, async () => {
   const L = await load();
-  assert.equal(L.ladderEnabled('phil-701'), true);
+  for (const c of ['phil-701', 'phil-702', 'phil-703', 'phil-704', 'phil-706', 'phil-707', 'phil-801']) {
+    assert.equal(L.ladderEnabled(c), true, c);
+  }
   assert.equal(L.ladderEnabled('phil-701', true), false);
-  assert.equal(L.ladderEnabled('phil-702'), false);
+  assert.equal(L.ladderEnabled('phil-705'), false);
+  assert.equal(L.ladderEnabled(undefined), false);
 });
 
 test('a student who says they are stuck is heard; an answer with a doubt in it is not', opts, async () => {

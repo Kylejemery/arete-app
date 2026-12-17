@@ -47,6 +47,16 @@ import {
   reviewOpenerText,
 } from '@/lib/spaced-review';
 import { loadReview, saveReviewRows, type ReviewState } from '@/lib/spaced-review-store';
+import {
+  practiceBeingAnswered,
+  practiceDue,
+  practiceEnabled,
+  practiceOpenerText,
+  teachBackEnabled,
+  teachBackMark,
+  teachBackTurn,
+} from '@/lib/proctor-methods';
+import { sessionPractice, sessionWorkedCases } from '@/lib/proctor-sources';
 
 // /api/app/academy/courses/<courseId>/sessions/<n>/proctor — the Socratic
 // Proctor for the Arete app. Bearer-authenticated (lib/app-academy-auth.ts);
@@ -79,6 +89,11 @@ import { loadReview, saveReviewRows, type ReviewState } from '@/lib/spaced-revie
 // the next assessment judges that answer and sets the item's next date in the
 // member's `spaced_review` rows. All of it is in the thread and the prompt,
 // so the app needs no change. Where those rows cannot be read, review is off.
+//
+// Teach it back and practice follow up (lib/proctor-methods.ts) are not part
+// of `state` either: each lives in a mark on the Proctor's reply in the
+// thread, so the next turn reads where it stands from the thread alone, on
+// the app or the web.
 //
 // Seminar Track units (sem-NNN) have the web classroom's Proctor: the unit's
 // readings and brief as context (lib/seminar-track.ts), no objectives and no
@@ -145,6 +160,18 @@ function openingReview(seminar: ProctorSession, review: ReviewState | null, now:
   return o ? { objective: o.id, text: reviewOpenerText(o) } : null;
 }
 
+/** The question about the last session's practice a new dialogue asks, or null when none is due. */
+function openingPractice(seminar: ProctorSession, review: ReviewState | null, now: number) {
+  if (!review || !practiceEnabled(seminar.courseId, seminar.capstone)) return null;
+  const p = practiceDue({
+    session: seminar.sessionId,
+    passed: review.passed,
+    previous: sessionPractice(seminar.courseId, seminar.sessionId - 1),
+    now,
+  });
+  return p ? { session: p.session, text: practiceOpenerText(p) } : null;
+}
+
 function objectivesOut(seminar: ProctorSession, status: StatusMap, ladder: LadderMap | null = null) {
   return seminar.rubric.map(o => {
     const st = (status[o.id]?.status ?? 'not_demonstrated') as Status;
@@ -204,13 +231,15 @@ export async function GET(request: Request, ctx: Params) {
     // A session with no thread yet may open on a review question.
     const saved = visibleThread(thread);
     const now = Date.now();
-    const review = saved.length === 0 ? openingReview(seminar, await reviewFor(caller, seminar), now) : null;
+    const reviewState = saved.length === 0 ? await reviewFor(caller, seminar) : null;
+    const review = openingReview(seminar, reviewState, now);
+    const practice = review ? null : openingPractice(seminar, reviewState, now);
     return Response.json({
       proctor: { name: 'The Socratic Proctor', tagline: 'I do not lecture. I question.' },
       session: { title: seminar.title, prompt: seminar.discussionPrompt, capstone: seminar.capstone },
       // An empty session opens on the Proctor's question (PHIL 701), as on
       // the web; it is saved with the member's first reply.
-      messages: withOpener(saved, seminar.courseId, seminar.sessionId, 'socratic-proctor', now, review).messages
+      messages: withOpener(saved, seminar.courseId, seminar.sessionId, 'socratic-proctor', now, review, practice).messages
         .map(m => ({ role: m.role, content: m.content })),
       objectives: objectivesOut(seminar, status, ladder),
     }, { headers: NO_STORE });
@@ -253,7 +282,7 @@ async function askProctor(
   systemPrompt: string,
   newMessages: { role: string; content: string }[],
   toSave: StoredMessage[],
-  mark: LadderMark | null = null,
+  marks: Partial<Pick<StoredMessage, 'ladder' | 'teachBack' | 'practice'>> = {},
 ): Promise<string | null> {
   let reply: string | undefined;
   try {
@@ -278,7 +307,7 @@ async function askProctor(
     console.error('[api/app/academy/proctor] seminar', e);
   }
   if (!reply) return null;
-  const assistantMsg: StoredMessage = { role: 'assistant', content: reply, timestamp: Date.now(), ...(mark ? { ladder: mark } : {}) };
+  const assistantMsg: StoredMessage = { role: 'assistant', content: reply, timestamp: Date.now(), ...marks };
   await appendToThread(caller.db, threadId, [...toSave, assistantMsg]);
   return reply;
 }
@@ -325,8 +354,12 @@ async function send(caller: AppCaller, seminar: ProctorSession, state: ClientSta
   const saved = visibleThread(thread);
   const sentAt = Date.now();
   const reviewState = saved.length === 0 ? await reviewFor(caller, seminar) : null;
+  const opening = openingReview(seminar, reviewState, sentAt);
+  // With a review due too, the practice question comes in the reply to the
+  // review answer rather than as the opener.
+  const practiceOpening = openingPractice(seminar, reviewState, sentAt);
   const { messages: history, unsaved: opener } = withOpener(
-    saved, seminar.courseId, seminar.sessionId, 'socratic-proctor', sentAt, openingReview(seminar, reviewState, sentAt),
+    saved, seminar.courseId, seminar.sessionId, 'socratic-proctor', sentAt, opening, opening ? null : practiceOpening,
   );
   const userMsg: StoredMessage = { role: 'user', content: text, timestamp: sentAt };
   const newMessages = [...history, userMsg];
@@ -334,6 +367,12 @@ async function send(caller: AppCaller, seminar: ProctorSession, state: ClientSta
   const reviewed = answered
     ? reviewObjectives(seminar.courseId, seminar.sessionId).find(o => o.id === answered.objective) ?? null
     : null;
+  // The reply to a review answer asks about the practice, when one is due.
+  const practiceNext = reviewed ? practiceOpening : null;
+  // This message reports on the last session's practice.
+  const reported = practiceBeingAnswered(history);
+  const practiceReport = reported ? sessionPractice(seminar.courseId, reported.session) : null;
+  const answering = !!(reviewed || practiceReport);
 
   const targetObjective = state.targetId ? seminar.rubric.find(o => o.id === state.targetId) : undefined;
   const target = targetObjective && status[targetObjective.id]?.status !== 'demonstrated'
@@ -344,7 +383,7 @@ async function send(caller: AppCaller, seminar: ProctorSession, state: ClientSta
   // help one rung for this reply; a new case owed after heavy help is posed.
   // The answer to a review question is not an answer about this session, so
   // the ladder does not read it.
-  const turn = ladder && !reviewed
+  const turn = ladder && !answering
     ? ladderTurn({
         rubric: seminar.rubric,
         status,
@@ -356,9 +395,16 @@ async function send(caller: AppCaller, seminar: ProctorSession, state: ClientSta
       })
     : null;
   const directive = turn?.directive ?? null;
+  // Teach it back, when the ladder has nothing for this reply.
+  const teach = seminar.rubric.length > 0 && teachBackEnabled(seminar.courseId, seminar.capstone) && !answering && !directive
+    ? teachBackTurn({ rubric: seminar.rubric, status, thread: history, targetId: target ? state.targetId ?? null : null })
+    : null;
+  // The direct question is asked in this reply, as itself or as the start of a teach back.
+  const askingTarget = !!target && !!targetObjective && !directive && !answering &&
+    (!teach || (teach.stage === 'start' && teach.objective.id === targetObjective.id));
   const mark: LadderMark | null = directive
     ? markFor(directive)
-    : ladder && target && targetObjective && !reviewed ? { objective: targetObjective.id, target: true } : null;
+    : ladder && targetObjective && askingTarget ? { objective: targetObjective.id, target: true } : null;
 
   const systemPrompt = proctorBasePrompt(seminar.courseId, seminar.assignedText, ACADEMY_TIER[caller.tier]) + '\n\n' +
     proctorContext({
@@ -374,11 +420,20 @@ async function send(caller: AppCaller, seminar: ProctorSession, state: ClientSta
       practicumRecent: practicum,
       ladder: directive ? { directive, pointers: seminar.pointers } : null,
       review: reviewed
-        ? { description: reviewed.description, todaysOpener: proctorOpener(seminar.courseId, seminar.sessionId) }
+        ? { description: reviewed.description, todaysOpener: practiceNext?.text ?? proctorOpener(seminar.courseId, seminar.sessionId) }
         : null,
+      practice: practiceReport
+        ? { assignment: practiceReport, todaysOpener: proctorOpener(seminar.courseId, seminar.sessionId) }
+        : null,
+      teachBack: teach,
+      workedCases: sessionWorkedCases(seminar.courseId, seminar.sessionId),
     }).join('\n\n');
 
-  const reply = await askProctor(caller, seminar.courseId, seminar.sessionId, thread.id, systemPrompt, newMessages, opener ? [opener, userMsg] : [userMsg], mark);
+  const reply = await askProctor(caller, seminar.courseId, seminar.sessionId, thread.id, systemPrompt, newMessages, opener ? [opener, userMsg] : [userMsg], {
+    ...(mark ? { ladder: mark } : {}),
+    ...(teach ? { teachBack: teachBackMark(teach) } : {}),
+    ...(practiceNext ? { practice: { session: practiceNext.session } } : {}),
+  });
   if (!reply) {
     return Response.json({ error: 'The Proctor could not answer just now. Send your message again.' }, { status: 502 });
   }
@@ -397,8 +452,9 @@ async function send(caller: AppCaller, seminar: ProctorSession, state: ClientSta
     // The web's cadence: every 5 student turns, or when the student asks.
     assessDue: seminar.rubric.length > 0 && evaluationDue(studentTurns, state.lastEvalTurn ?? 0, text),
     // The direct question has been asked; the next evaluation picks again.
-    // (A reply the ladder took did not ask it.)
-    targetUsed: target && !directive && !reviewed ? state.targetId : null,
+    // (A reply the ladder, a review, a practice report or a teach back under
+    // way took did not ask it.)
+    targetUsed: askingTarget ? state.targetId : null,
   }, { headers: NO_STORE });
 }
 

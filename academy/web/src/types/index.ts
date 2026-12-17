@@ -98,6 +98,10 @@ export interface SeminarMessage {
    * question on an objective from an earlier session (lib/spaced-review.ts).
    */
   review?: { objective: string };
+  /** Set on a Proctor reply that was part of a teach back (lib/proctor-methods.ts). */
+  teachBack?: { objective: string; step: number };
+  /** Set on the Proctor message that asked how the last session's practice went (lib/proctor-methods.ts). */
+  practice?: { session: number };
 }
 
 export interface Paper {

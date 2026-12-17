@@ -21,13 +21,15 @@
 // `proctor_ladder` table (lib/proctor-ladder-store.ts); each Proctor reply
 // that used the ladder carries a `ladder` mark in the saved thread.
 //
-// A pilot: PHIL 701 only, and never in a capstone session, where transfer
-// without help is the thing being examined.
+// It ran as a pilot in PHIL 701 from December 2026 and now runs in every
+// course whose Proctor keeps a saved, assessed thread (the PROCTOR_COURSES of
+// lib/app-proctor.ts), never in a capstone session, where transfer without
+// help is the thing being examined.
 
 export interface LadderObjective { id: string; description: string }
 export type LadderStatusMap = Record<string, { status: string; note?: string }>;
 
-export const LADDER_COURSES = new Set(['phil-701']);
+export const LADDER_COURSES = new Set(['phil-701', 'phil-702', 'phil-703', 'phil-704', 'phil-706', 'phil-707', 'phil-801']);
 
 /** Whether the ladder runs in this course's seminar. */
 export function ladderEnabled(courseId: string, capstone = false): boolean {

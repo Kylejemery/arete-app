@@ -8,13 +8,25 @@ import { getEnrollment, getOrCreateSession, appendSeminarMessage } from '@/lib/d
 import { AGENT_MAP, SYSTEM_PROMPTS } from '@/lib/agents';
 import { cleanThread, evaluationDue, pickTarget, practicumLine, proctorContext, SENDS_TO_ASSESSMENT } from '@/lib/proctor-prompt';
 import { helpedForEvaluation, helpedLabel, ladderAfterAssessment, ladderEnabled, ladderTurn, markFor, type LadderMap, type LadderRow } from '@/lib/proctor-ladder';
-import { ladderPointers, loadLadder, saveLadderRows } from '@/lib/proctor-ladder-store';
+import { loadLadder, saveLadderRows } from '@/lib/proctor-ladder-store';
 import { AgentSelector } from '@/components/seminar/AgentSelector';
 import { backendHeaders } from '@/lib/backend-auth';
 import { proctorOpener, withOpener } from '@/lib/proctor-openers';
 import { reviewObjectives } from '@/data/review-prompts';
 import { dueObjective, emptyReviewRow, markAsked, reviewAfterAssessment, reviewBeingAnswered, reviewEnabled, reviewForEvaluation, reviewOpenerText } from '@/lib/spaced-review';
 import { loadReview, saveReviewRows, type ReviewState } from '@/lib/spaced-review-store';
+import {
+  practiceBeingAnswered,
+  practiceDue,
+  practiceEnabled,
+  practiceOpenerText,
+  teachBackEnabled,
+  teachBackMark,
+  teachBackTurn,
+} from '@/lib/proctor-methods';
+import { sessionPointers, sessionPractice, sessionWorkedCases } from '@/lib/proctor-sources';
+import WorkedCaseBlock from '@/components/WorkedCaseBlock';
+import { workedCase } from '@/data/worked-cases';
 import { ChatMessage, TypingIndicator } from '@/components/seminar/ChatMessage';
 import PreSeminarBriefing from '@/components/PreSeminarBriefing';
 import LessonParagraph from '@/components/LessonParagraph';
@@ -887,6 +899,7 @@ function Phil701SessionContent({ session, courseId, onQuizClick }: { session: Ph
     <>
       <LanguageLessonContent session={phil701ToLesson(session)} />
       {session.sources && session.sources.length > 0 && <SessionSources sources={session.sources} />}
+      <SessionWorkedCase courseId={courseId ?? 'phil-701'} sessionId={session.id} />
       {interactive?.()}
       {session.practiceAssignment && (
         <PracticeAssignmentBlock pa={session.practiceAssignment} courseId={courseId} sessionId={session.id} />
@@ -895,6 +908,12 @@ function Phil701SessionContent({ session, courseId, onQuizClick }: { session: Ph
       {session.isViva && <VivaCta courseId={courseId} />}
     </>
   );
+}
+
+// A worked case with fading help (data/worked-cases.ts), where the session has one.
+function SessionWorkedCase({ courseId, sessionId }: { courseId: string; sessionId: number }) {
+  const wc = workedCase(courseId, sessionId);
+  return wc ? <WorkedCaseBlock wc={wc} courseId={courseId} sessionId={sessionId} /> : null;
 }
 
 // The corpus passages a rewritten session cites, each opening in the Library.
@@ -930,6 +949,7 @@ function Phil702SessionContent({ session, courseId, onQuizClick }: { session: Ph
         afterPart={courseId === 'phil-801' ? heading => <Phil801PartFigures sessionId={session.id} partTitle={heading} /> : undefined}
       />
       {session.sources && session.sources.length > 0 && <SessionSources sources={session.sources} />}
+      {courseId && <SessionWorkedCase courseId={courseId} sessionId={session.id} />}
       {session.practiceAssignment && (
         <PracticeAssignmentBlock pa={session.practiceAssignment} courseId={courseId} sessionId={session.id} />
       )}
@@ -1444,6 +1464,21 @@ function SeminarPage() {
     const o = dueObjective({ objectives: reviewItems, passed: state.passed, reviews: state.reviews, now: Date.now() });
     return o ? { objective: o.id, text: reviewOpenerText(o) } : null;
   };
+  // Teach it back: a partly shown objective is taught back to a sceptical
+  // newcomer before the Proctor questions on it again.
+  const teachBackOn = agentId === 'socratic-proctor' && rubric.length > 0 && teachBackEnabled(courseId, capstone);
+  // Practice follow up: the question about the last session's practice, when
+  // one is due. It reads the passed sessions spaced review loads.
+  const openingPractice = (state: ReviewState | null) => {
+    if (!state || !practiceEnabled(courseId, capstone)) return null;
+    const p = practiceDue({
+      session: activeSessionId,
+      passed: state.passed,
+      previous: sessionPractice(courseId, activeSessionId - 1),
+      now: Date.now(),
+    });
+    return p ? { session: p.session, text: practiceOpenerText(p) } : null;
+  };
   // The quiz carries two earlier questions where review runs.
   const quizReview = useMemo(
     () => (reviewEnabled(courseId, capstone) ? { quizFor: (n: number) => getQuizQuestions(courseId, n) } : undefined),
@@ -1543,7 +1578,7 @@ function SeminarPage() {
       reviewRef.current = reviewEnabled(courseId, capstone)
         ? await loadReview(supabase, user.id, courseId, activeSessionId)
         : null;
-      if (sess) { setSession(sess); showThread(cleanThread(sess.messages), agentId, openingReview(reviewRef.current)); }
+      if (sess) { setSession(sess); showThread(cleanThread(sess.messages), agentId, openingReview(reviewRef.current), openingPractice(reviewRef.current)); }
       setInitializing(false);
     }
     init();
@@ -1572,13 +1607,15 @@ function SeminarPage() {
   // A session with no thread yet opens on the Proctor's question (PHIL 701).
   // The opener is saved only with the student's first reply, so leaving the
   // page without answering writes nothing.
-  // When a spaced review is due, the opener is the review question.
+  // When a spaced review is due, the opener is the review question; when
+  // only a practice follow up is due, it is the question about the practice.
   const showThread = (
     thread: SeminarMessage[],
     forAgent: AgentId,
     review: { objective: string; text: string } | null = null,
+    practice: { session: number; text: string } | null = null,
   ) => {
-    const { messages: shown, unsaved } = withOpener(thread, courseId, activeSessionId, forAgent, Date.now(), review);
+    const { messages: shown, unsaved } = withOpener(thread, courseId, activeSessionId, forAgent, Date.now(), review, practice);
     pendingOpenerRef.current = unsaved;
     setMessages(shown);
   };
@@ -1589,7 +1626,7 @@ function SeminarPage() {
     setSession(null);
     setInitializing(true);
     const sess = await getOrCreateSession(courseId, newAgentId, activeSessionId);
-    if (sess) { setSession(sess); showThread(cleanThread(sess.messages), newAgentId, openingReview(reviewRef.current)); }
+    if (sess) { setSession(sess); showThread(cleanThread(sess.messages), newAgentId, openingReview(reviewRef.current), openingPractice(reviewRef.current)); }
     setInitializing(false);
   };
 
@@ -1741,7 +1778,15 @@ function SeminarPage() {
     // so the ladder does not read it and the direct question waits.
     const answered = agentId === 'socratic-proctor' ? reviewBeingAnswered(messages) : null;
     const reviewed = answered ? reviewItems.find(o => o.id === answered.objective) ?? null : null;
-    const turn = ladderOn && !reviewed
+    // When a practice follow up is due too, the reply to the review answer
+    // asks about the practice in place of the session's opener.
+    const practiceNext = reviewed ? openingPractice(reviewRef.current) : null;
+    // Practice follow up: this message reports on the last session's
+    // practice. Like a review answer, the ladder does not read it.
+    const reported = agentId === 'socratic-proctor' ? practiceBeingAnswered(messages) : null;
+    const practiceReport = reported ? sessionPractice(courseId, reported.session) : null;
+    const answering = !!(reviewed || practiceReport);
+    const turn = ladderOn && !answering
       ? ladderTurn({
           rubric,
           status: objectiveStatus,
@@ -1754,6 +1799,12 @@ function SeminarPage() {
         })
       : null;
     const directive = turn?.directive ?? null;
+    // Teach it back, when the ladder has nothing for this reply.
+    const teach = teachBackOn && !answering && !directive
+      ? teachBackTurn({ rubric, status: objectiveStatus, thread: messages, targetId: target?.id ?? null })
+      : null;
+    // The direct question is asked in this reply, as itself or as the start of a teach back.
+    const askingTarget = !!target && !directive && !answering && (!teach || (teach.stage === 'start' && teach.objective.id === target.id));
     setMessages(newMessages);
     if (override === undefined) setInput('');
     setSendError(null);
@@ -1783,10 +1834,15 @@ function SeminarPage() {
           suggestedRemediate: ladderOn ? false : suggestedRemediate,
           capstone,
           practicumRecent,
-          ladder: directive ? { directive, pointers: ladderPointers(phil701Session) } : null,
+          ladder: directive ? { directive, pointers: sessionPointers(courseId, activeSessionId) } : null,
           review: reviewed
-            ? { description: reviewed.description, todaysOpener: proctorOpener(courseId, activeSessionId) }
+            ? { description: reviewed.description, todaysOpener: practiceNext?.text ?? proctorOpener(courseId, activeSessionId) }
             : null,
+          practice: practiceReport
+            ? { assignment: practiceReport, todaysOpener: proctorOpener(courseId, activeSessionId) }
+            : null,
+          teachBack: teach,
+          workedCases: sessionWorkedCases(courseId, activeSessionId),
         });
         systemPrompt += `\n\n${ctx.join('\n\n')}`;
       }
@@ -1811,9 +1867,12 @@ function SeminarPage() {
       // so an assessment can tell what was asked and what help was given.
       const mark = directive
         ? markFor(directive)
-        : ladderOn && target && !reviewed ? { objective: target.id, target: true as const } : null;
+        : ladderOn && target && askingTarget ? { objective: target.id, target: true as const } : null;
       const assistantMsg: SeminarMessage = {
-        role: 'assistant', content: responseText, timestamp: Date.now(), ...(mark ? { ladder: mark } : {}),
+        role: 'assistant', content: responseText, timestamp: Date.now(),
+        ...(mark ? { ladder: mark } : {}),
+        ...(teach ? { teachBack: teachBackMark(teach) } : {}),
+        ...(practiceNext ? { practice: { session: practiceNext.session } } : {}),
       };
       setMessages(prev => [...prev, assistantMsg]);
       if (agentId === 'socratic-proctor' && SENDS_TO_ASSESSMENT.test(responseText)) {
@@ -1843,8 +1902,9 @@ function SeminarPage() {
         reviewRef.current = { ...reviewRef.current, reviews: { ...reviewRef.current.reviews, [row.item_id]: row } };
         if (userId) void saveReviewRows(supabase, userId, courseId, [row]);
       }
-      // A reply the ladder or a review took did not ask the direct question; it stays due.
-      if (target && !directive && !reviewed) { lastTargetRef.current = target.id; setDirectTarget(null); }
+      // A reply the ladder, a review, a practice report or a teach back under
+      // way took did not ask the direct question; it stays due.
+      if (target && askingTarget) { lastTargetRef.current = target.id; setDirectTarget(null); }
       // Evaluator cadence — fires in the background; never blocks the dialogue.
       maybeEvaluate([...newMessages, assistantMsg], userMsg.content);
     } catch {

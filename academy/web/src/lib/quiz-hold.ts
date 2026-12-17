@@ -9,15 +9,15 @@ import type { AnswerValue, GradeResult, QuizQuestion } from '@/lib/quiz-scoring'
 // that does not give the answer; the reference answers and right options
 // open when the quiz is passed.
 //
-// Part of the PHIL 701 pilot with the stuck student ladder
-// (lib/proctor-ladder.ts). No imports that run, so the tests load this file
-// directly.
+// Started with the stuck student ladder (lib/proctor-ladder.ts) in PHIL
+// 701, and runs in the same courses as the ladder. No imports that run, so
+// the tests load this file directly.
 //
 // What this does not do: on the web the questions and their answers are part
 // of the page's own data, so a student who goes looking in the browser can
 // still find them. The Arete app never receives a held answer.
 
-export const HOLD_COURSES = new Set(['phil-701']);
+export const HOLD_COURSES = new Set(['phil-701', 'phil-702', 'phil-703', 'phil-704', 'phil-706', 'phil-707', 'phil-801']);
 
 /** Whether this course's quiz keeps its answers back until the quiz is passed. */
 export function holdsQuizAnswers(courseId: string | undefined): boolean {

@@ -3,6 +3,14 @@ import type { Objective } from '@/data/objectives';
 import { getLibraryForSession } from '@/data/library';
 import { ladderParagraph, type LadderDirective, type LadderMark, type LadderPointers } from '@/lib/proctor-ladder';
 import { reviewParagraph, type ReviewMark } from '@/lib/spaced-review';
+import {
+  practiceParagraph,
+  teachBackParagraph,
+  type PracticeAssignment,
+  type PracticeMark,
+  type TeachBackDirective,
+  type TeachBackMark,
+} from '@/lib/proctor-methods';
 
 // The Socratic Proctor's system prompt for one seminar session: the agent's
 // base prompt, then the session context (the discussion prompt and the open
@@ -39,6 +47,25 @@ export interface ProctorContextInput {
    * takes the place of the direct question and of the ladder for this turn.
    */
   review?: { description: string; todaysOpener: string | null } | null;
+  /**
+   * Practice follow up (lib/proctor-methods.ts): set for the one reply that
+   * follows the student's report on the previous session's practice. Like a
+   * review answer, it takes the place of the ladder and the direct question
+   * for this turn, and goes on to the session's own opening question.
+   */
+  practice?: { assignment: PracticeAssignment; todaysOpener: string | null } | null;
+  /**
+   * Teach it back (lib/proctor-methods.ts): the Proctor plays a sceptical
+   * newcomer and the student teaches a partly shown objective. Set only when
+   * the ladder has nothing for this reply; it takes the place of the direct
+   * question and of the change of approach.
+   */
+  teachBack?: TeachBackDirective | null;
+  /**
+   * The cases the session's lesson works in full (data/worked-cases.ts), so
+   * the Proctor does not offer one of them as a new case.
+   */
+  workedCases?: string[];
 }
 
 /** The agent's base prompt with the course placeholders filled in. */
@@ -75,9 +102,13 @@ export function proctorContext(input: ProctorContextInput): string[] {
     target, suggestedRemediate, capstone, practicumRecent,
   } = input;
   const review = input.review ?? null;
-  // The reply after a review answer has its own instruction; the ladder and
-  // the direct question wait for the next turn.
-  const ladder = review ? null : input.ladder ?? null;
+  // The reply after a review answer, or after a report on the practice, has
+  // its own instruction; the ladder, teach back and the direct question wait
+  // for the next turn.
+  const practice = review ? null : input.practice ?? null;
+  const answering = !!(review || practice);
+  const ladder = answering ? null : input.ladder ?? null;
+  const teachBack = answering || ladder ? null : input.teachBack ?? null;
   const sessionMeta = sessionTitle ? { title: sessionTitle } : undefined;
   const ctx: string[] = [
     `Current seminar session: Session ${activeSessionId}${sessionMeta ? ` — ${sessionMeta.title}` : ''}.`,
@@ -101,7 +132,7 @@ export function proctorContext(input: ProctorContextInput): string[] {
       ctx.push(
         'Do not conclude or close the seminar while any of these objectives is open: do not say the session is over, deliver a closing synthesis, or send the student away. Whether an objective is met is decided by a separate assessment, not by you. If you judge that the student has now done what the open objectives require, say so plainly and tell them to press "Assess my understanding" in the objectives panel (or to ask "am I done"); otherwise keep questioning.'
       );
-      if (target && !ladder && !review) {
+      if (target && !ladder && !answering && !teachBack) {
         ctx.push(
           `This objective is still open after an assessment of the dialogue so far:\n- ${target.description}` +
           (target.note ? `\nWhat the assessment found missing: ${target.note}` : '') +
@@ -109,9 +140,16 @@ export function proctorContext(input: ProctorContextInput): string[] {
         );
       }
     }
-    if (suggestedRemediate && !ladder && !review) {
+    if (suggestedRemediate && !ladder && !answering && !teachBack) {
       ctx.push(
         'The student has repeatedly failed to demonstrate one or more of the open objectives. Change your approach: replace abstract questioning with one concrete everyday scenario, or suggest the student revisit the session material before continuing.'
+      );
+    }
+    const worked = input.workedCases ?? [];
+    if (worked.length > 0 && !capstone) {
+      ctx.push(
+        `The lesson for this session works these cases through in full, and the student may have done them: ${worked.join('; ')}. ` +
+        'You may refer to them, but when you pose a new case, choose a different one.'
       );
     }
     if (capstone) {
@@ -129,8 +167,12 @@ export function proctorContext(input: ProctorContextInput): string[] {
     if (ladder && rubric.some(o => o.id === ladder.directive.objective.id && objectiveStatus[o.id]?.status !== 'demonstrated')) {
       ctx.push(ladderParagraph(ladder.directive, ladder.pointers));
     }
+    if (teachBack && rubric.some(o => o.id === teachBack.objective.id && objectiveStatus[o.id]?.status !== 'demonstrated')) {
+      ctx.push(teachBackParagraph(teachBack));
+    }
   }
   if (review) ctx.push(reviewParagraph(review, review.todaysOpener));
+  if (practice) ctx.push(practiceParagraph(practice.assignment, practice.todaysOpener));
   return ctx;
 }
 
@@ -143,6 +185,10 @@ export interface ThreadMessage {
   ladder?: LadderMark;
   /** Set on the opening message when it asked a spaced review question. */
   review?: ReviewMark;
+  /** Set on a Proctor reply that was part of a teach back. */
+  teachBack?: TeachBackMark;
+  /** Set on the Proctor message that asked how the last session's practice went. */
+  practice?: PracticeMark;
 }
 
 // Threads saved before October 2026 can hold each Proctor reply twice (the
