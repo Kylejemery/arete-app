@@ -33,11 +33,46 @@ const OBJECTIVES = [
 ];
 const passed = (session, at, missed = []) => ({ session, passedAt: at, missed });
 
-test('review runs in PHIL 701 only, and never in a capstone session', opts, async () => {
+test('review runs in PHIL 701 and 702 only, and never in a capstone session', opts, async () => {
   const R = await load();
   assert.equal(R.reviewEnabled('phil-701'), true);
   assert.equal(R.reviewEnabled('phil-701', true), false);
-  assert.equal(R.reviewEnabled('phil-702'), false);
+  assert.equal(R.reviewEnabled('phil-702'), true);
+  assert.equal(R.reviewEnabled('phil-702', true), false);
+  assert.equal(R.reviewEnabled('phil-703'), false);
+});
+
+const loadOpeners = () => import(pathToFileURL(path.join(WEB, 'lib/proctor-openers.ts')).href);
+const REVIEW = { objective: 'phil702-s2-obj1', text: 'Before today\'s question, one from session 2.' };
+
+test('a due review opens a session even where the course has no opener (PHIL 702)', opts, async () => {
+  const O = await loadOpeners();
+  assert.equal(O.proctorOpener('phil-702', 3), null);
+  // No review due: the panel stays empty, as before.
+  assert.deepEqual(O.withOpener([], 'phil-702', 3, 'socratic-proctor', T0, null), { messages: [], unsaved: null });
+  // A review due: the thread opens on it, marked for the next reply.
+  const { messages, unsaved } = O.withOpener([], 'phil-702', 3, 'socratic-proctor', T0, REVIEW);
+  assert.equal(messages.length, 1);
+  assert.deepEqual(unsaved, { role: 'assistant', content: REVIEW.text, timestamp: T0, review: { objective: 'phil702-s2-obj1' } });
+  // Never for another agent, and never over a saved thread.
+  assert.deepEqual(O.withOpener([], 'phil-702', 3, 'other-agent', T0, REVIEW), { messages: [], unsaved: null });
+  const saved = [{ role: 'user', content: 'hi' }];
+  assert.equal(O.withOpener(saved, 'phil-702', 3, 'socratic-proctor', T0, REVIEW).messages, saved);
+  // PHIL 701 still opens on its own opener when no review is due.
+  assert.equal(O.withOpener([], 'phil-701', 3, 'socratic-proctor', T0, null).unsaved.content, O.proctorOpener('phil-701', 3));
+});
+
+test('every review question names a real objective, and PHIL 702 covers sessions 1 to 9', () => {
+  const prompts = fs.readFileSync(path.join(WEB, 'data/review-prompts.ts'), 'utf8');
+  const objectives = fs.readFileSync(path.join(WEB, 'data/objectives.ts'), 'utf8');
+  const ids = [...prompts.matchAll(/'(phil70[12]-s\d+-obj\d+)':/g)].map(m => m[1]);
+  for (const id of ids) assert.ok(objectives.includes(`id: '${id}'`), `${id} is not an objective`);
+  assert.equal(new Set(ids).size, ids.length);
+  const p702 = ids.filter(id => id.startsWith('phil702-'));
+  const sessions = new Set(p702.map(id => Number(id.match(/-s(\d+)-/)[1])));
+  assert.deepEqual([...sessions].sort((a, b) => a - b), [1, 2, 3, 4, 5, 6, 7, 8, 9]);
+  const inObjectives = [...objectives.matchAll(/id: '(phil702-s[1-9]-obj\d+)'/g)].map(m => m[1]);
+  assert.deepEqual([...p702].sort(), [...inObjectives].sort());
 });
 
 test('the gaps follow the vocabulary drill\'s rule', opts, async () => {
