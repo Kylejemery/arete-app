@@ -167,7 +167,8 @@ with no embedding cannot be retrieved by any `match_rag_corpus*` function.
 | `stoic-life-courage-fearing-only-what-is-shameful.v1.md` | 8 | 5 corpus_verified, 3 interpretive |
 | `stoic-life-self-control-wanting-less-and-enjoying-it-more.v1.md` | 9 | 4 corpus_verified, 3 interpretive, 2 unverified |
 | `stoic-life-rules-for-living-what-musonius-epictetus-seneca-and-marcus.v1.md` | 9 | 5 corpus_verified, 4 interpretive |
-| `stoic-life-justice-how-to-treat-the-people-around-you.v1.md` | 9 | 5 interpretive, 2 corpus_verified, 2 unverified |
+| `stoic-life-justice-how-to-treat-the-people-around-you.v2.md` (live once its migration is applied) | 9 | 5 interpretive, 2 corpus_verified, 2 unverified |
+| `stoic-life-justice-how-to-treat-the-people-around-you.v1.md` (inactive once v2 is loaded, kept for history) | 9 | 5 interpretive, 2 corpus_verified, 2 unverified |
 | `stoic-life-diet-eating-as-a-stoic.v1.md` | 8 | 6 corpus_verified, 2 interpretive |
 
 Converted from Kyle's Claude Docs exports (PDF) on 2026-09-29; the Virtues
@@ -202,6 +203,15 @@ no longer true. The Eating animals row now says what Lutz prints: meat a less
 civilized food, fitter for wild animals, heavy and an obstacle to thinking.
 The same claim check found every other Musonius rule citing VIII, XI, XVI or
 XVIIIA still true of the filled text.
+
+Justice version 2 (2026-12-17) corrects one citation of version 1. "Then
+anger is simply unjust (On Anger, 2.10)" now cites 2.30: the child, the
+father, the woman and the man acting under orders are Seneca's list in
+chapter 30 of Book 2 (Stewart 1889; corpus chunk 2.29–2.30). Nothing else
+changed. Its migration (`20261217190000_synthesis_justice_v2_on_anger_citation`)
+is the `--emit-sql` output plus one step that gives each v2 chunk the
+embedding of the v1 chunk for the same section, so loading it calls no
+embedding API.
 
 ## Tests
 
