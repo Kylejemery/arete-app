@@ -9,6 +9,12 @@
 // PHIL 701, sessions 2 to 10: the sessions with a quiz to pass. An objective
 // with no question here is never reviewed (session 3's fourth objective is a
 // marker for Year 2, and session 12's are about the student's own paper).
+//
+// PHIL 702, sessions 1 to 9. Session 10 has none: the only session after it
+// is the Qualifying Conversation, a capstone, where review does not run. The
+// passages named (II.1, II.14, IV.3, V.20, VI.24, VIII.36, XI.18) are the ones
+// the sessions themselves teach, checked against Long's translation in the
+// corpus.
 
 import { SESSION_OBJECTIVES } from '@/data/objectives';
 import type { ReviewObjective } from '@/lib/spaced-review';
@@ -42,6 +48,36 @@ const REVIEW_PROMPTS: Record<string, Record<string, string>> = {
     'phil701-s10-obj1': 'State the Stoic formula for the telos. In what three senses is "nature" meant in it?',
     'phil701-s10-obj2': 'Where do the Stoics and Aristotle part ways on whether virtue is enough for eudaimonia?',
     'phil701-s10-obj3': 'What does it mean to be engaged without being attached? Give an example from your own life.',
+  },
+  'phil-702': {
+    'phil702-s1-obj1': 'Why does Hadot read the Meditations as a practice log and not a treatise? Point to what in the way Marcus writes shows it.',
+    'phil702-s1-obj2': 'What is a spiritual exercise, and which one is Marcus performing when he opens Book II by saying he will meet meddling and ungrateful people today?',
+    'phil702-s1-obj3': 'Write a short morning premeditation, in the manner of Meditations II.1, for a real day coming up this week.',
+    'phil702-s2-obj1': 'Name the three disciplines, with their Greek terms, and say what each one governs.',
+    'phil702-s2-obj2': 'Meditations IV.3 begins, "Men seek retreats for themselves." Which discipline does that passage belong to, and why?',
+    'phil702-s2-obj3': 'Think of something that disturbed you recently. Which of the three disciplines slipped?',
+    'phil702-s3-obj1': 'What is the radical claim of the discipline of desire, and why is it not the same as wanting things moderately?',
+    'phil702-s3-obj2': 'Explain the substitution method for retraining a desire.',
+    'phil702-s3-obj3': 'Take one external thing you want right now. What would you put in its place by substitution?',
+    'phil702-s4-obj1': "In the image of the archer, what is the archer's job, what is indifferent, and where does the reserve clause come in?",
+    'phil702-s4-obj2': 'Marcus holds that nobody does wrong willingly. How should that change the way you respond to someone who wrongs you, and why is it not an excuse for them?',
+    'phil702-s4-obj3': "Name a real duty of yours that depends partly on other people. What would doing it without requiring their cooperation look like?",
+    'phil702-s5-obj1': 'What are the hēgemonikon and hupolēpsis, and what exactly does Marcus mean when he says "life is opinion"?',
+    'phil702-s5-obj2': 'What is the guard at the gate, and what happens in the pause between an impression and your assent?',
+    'phil702-s5-obj3': 'Describe one impression you caught at the gate recently. What did it claim, and what did you do with it?',
+    'phil702-s6-obj1': 'Describe the two forms of the view from above, the spatial and the temporal.',
+    'phil702-s6-obj2': 'Why is the view from above clarifying rather than nihilistic? Marcus on Alexander and his mule driver (VI.24) is a good place to start.',
+    'phil702-s6-obj3': 'Run the zoom on something you are anxious about now. At which frame did it shrink, and what does that tell you?',
+    'phil702-s7-obj1': 'What is the Stoic contemplation of death not, and what is it for?',
+    'phil702-s7-obj2': 'Meditations II.14 says no one loses any life but the one they are now living. What does that teach, and what follows for how to live?',
+    'phil702-s7-obj3': 'Pick a real decision in front of you. How does holding your death in view change it?',
+    'phil702-s8-obj1': 'What is the principle of Meditations V.20, and how does the reserve clause let the obstacle become the way?',
+    'phil702-s8-obj2': 'How does amor fati go beyond merely accepting what happens?',
+    'phil702-s8-obj3': 'Take an obstacle in your life now. Which virtues does it give you the material to practise?',
+    'phil702-s9-obj1': 'Why does Marcus treat anger as a failure of the discipline of desire, and what is the Socratic diagnosis of the wrongdoer behind it?',
+    'phil702-s9-obj2': 'What is Book XI.18, and what does it correct when you use it in the moment?',
+    'phil702-s9-obj3': 'Think of a recent time you were angry. Run the diagnostic: which desire was frustrated?',
+    'phil702-s9-obj4': 'Name two of the arguments against anger in Meditations XI.18. Which of them depend on the claim that wrongdoers err unwillingly?',
   },
 };
 
