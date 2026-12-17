@@ -1,4 +1,4 @@
-// Spaced review for the Academy (PHIL 701 to 704).
+// Spaced review for the Academy (PHIL 701 to 704 and 706).
 //
 // Until now a session a student had passed was never asked about again. With
 // spaced review, material from earlier sessions comes back after it has had
@@ -28,7 +28,7 @@
 // rows is in lib/spaced-review-store.ts.
 
 /** Courses with spaced review. PHIL 701 was the pilot; later courses followed. */
-export const REVIEW_COURSES = new Set(['phil-701', 'phil-702', 'phil-703', 'phil-704']);
+export const REVIEW_COURSES = new Set(['phil-701', 'phil-702', 'phil-703', 'phil-704', 'phil-706']);
 
 /** Review runs in these courses, and never in a seminar (capstone) session. */
 export function reviewEnabled(courseId: string, capstone = false): boolean {
