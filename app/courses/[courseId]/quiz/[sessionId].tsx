@@ -35,7 +35,12 @@ interface Graded {
     score: number;
     grading: AcademyQuizGrade[];
     reveal: AcademyQuizReveal[];
+    /** A failed attempt in a course that keeps its answers until the quiz is passed. */
+    held: boolean;
 }
+
+// The site's own words for a held answer (academy/web/src/lib/quiz-hold.ts).
+const HELD_ANSWER_LINE = 'The reference answer opens once you pass the quiz.';
 
 /**
  * The session quiz, native. The Academy site grades it: choice questions on
@@ -83,7 +88,7 @@ export default function QuizScreen() {
             if (q.saved?.answers && q.saved.grading && q.reveal && typeof q.saved.score === 'number') {
                 // A graded Proctor attempt stands until the student retakes it.
                 setAnswers(q.saved.answers);
-                setGraded({ status: q.saved.status, score: q.saved.score, grading: q.saved.grading, reveal: q.reveal });
+                setGraded({ status: q.saved.status, score: q.saved.score, grading: q.saved.grading, reveal: q.reveal, held: q.held === true });
             } else {
                 setAnswers((await loadQuizDraft(courseId, sessionId, blank.length)) ?? blank);
                 setGraded(null);
@@ -123,7 +128,7 @@ export default function QuizScreen() {
         setSubmitError(null);
         try {
             const r = await submitAcademyQuiz(courseId, sessionId, answers);
-            setGraded({ status: r.attempt.status, score: r.attempt.score, grading: r.attempt.grading, reveal: r.reveal });
+            setGraded({ status: r.attempt.status, score: r.attempt.score, grading: r.attempt.grading, reveal: r.reveal, held: r.held === true });
             setBest(data.quiz.style === 'drill' ? r.best : null);
             if (data.quiz.style === 'proctor') saveQuizDraft(courseId, sessionId, null);
             scroll.current?.scrollTo({ y: 0, animated: true });
@@ -205,6 +210,11 @@ export default function QuizScreen() {
                                         ? nextSession ? `You need ${data.quiz.passMark}% to pass, and ${unitWord.toLowerCase()} ${nextSession} is now open.` : `You need ${data.quiz.passMark}% to pass.`
                                         : `You need ${data.quiz.passMark}% to pass. Review the feedback below, then take it again.`}
                                 </Text>
+                                {graded.held && (
+                                    <Text style={[s.body, { fontSize: 15, lineHeight: 22, color: '#bbb' }]}>
+                                        The reference answers stay closed until you pass. Use the feedback below to see where to return to the lesson, or work the question through with the Proctor, then take the quiz again.
+                                    </Text>
+                                )}
                                 {best && best.score > graded.score && (
                                     <Text style={s.meta}>Your best score, {best.score}%, still stands.</Text>
                                 )}
@@ -322,6 +332,8 @@ export default function QuizScreen() {
                                                     <Text style={s.kicker}>Reference answer</Text>
                                                     <Prose text={r.answer} style={{ fontSize: 15, lineHeight: 22, color: WARM }} />
                                                 </View>
+                                            ) : graded?.held && q.type === 'open' ? (
+                                                <Text style={[s.meta, { fontStyle: 'italic' }]}>{HELD_ANSWER_LINE}</Text>
                                             ) : null}
                                         </View>
                                     )}
