@@ -1,6 +1,6 @@
 # Session 5: Externals and the Market Self: Wealth, Hustle, and Fortune
 
-_Passed every check. Briefing 379 words, main session 2470 words, 16 passages cited. Written in a thread from the corpus; every quotation checked against rag_corpus by SQL._
+_Passed every check. Briefing 379 words, main session 2473 words, 16 passages cited. Written in a thread from the corpus; every quotation checked against rag_corpus by SQL._
 
 ## Pre-seminar briefing
 
@@ -28,7 +28,7 @@ Seneca ends Letter 16 with a test you can apply to any goal, financial or otherw
 
 ## Hustle Culture and the Career Self: The Confusion Diagnosed
 
-Define hustle culture before diagnosing it. It is the outlook that treats relentless work as good in itself, rest as a moral failure, and the self as a venture to be grown. The Stoic analysis has to be careful here, because the outlook is half right, and that half is its power. Effort, discipline, and the full use of one's powers accord with nature; the Stoics worked as hard as anyone, and Seneca wrote, governed, and taught to the end of his life. The error is precise. Hustle culture takes the preferred indifferents that work produces, money, standing, the company, and promotes them to goods. It then derives the virtue of the work from the value of what the work produces. Seneca's warning about wealth applies to every product of work: "riches shower upon us a semblance of the good, which is like the reality and wins credence in the eyes of many men." [10]
+Define hustle culture before diagnosing it. It is the outlook that treats relentless work as good in itself, rest as a moral failure, and the self as a venture to be grown. The Stoic analysis has to be careful here, because the outlook is half right, and that half is its power. Effort, discipline, and the full use of one's powers accord with nature; the Stoics worked as hard as anyone, and Seneca governed for years and wrote and taught to the end of his life. The error is precise. Hustle culture takes the preferred indifferents that work produces, money, standing, the company, and promotes them to goods. It then derives the virtue of the work from the value of what the work produces. Seneca's warning about wealth applies to every product of work: "riches shower upon us a semblance of the good, which is like the reality and wins credence in the eyes of many men." [10]
 
 The Stoic derivation runs the other way. Work is excellent when it is the virtuous exercise of a person's roles: craftsmanship, service, provision for dependents. Its products are preferred outcomes, held in reserve. The hours can be the same, and the beliefs behind them opposite. The test that separates the two is the test of failure. A Stoic who loses the company has lost an outcome, the archer's arrow blown off course by a gust, and remains whole, because the self was staked on the shooting. A person who has made the company their identity has lost themselves, because the self was the company. Epictetus's sentence from Enchiridion 44 applies to the career exactly as to the bank account: you are neither possession nor speech, and you are not your title either. To build your identity on a career is to volunteer as a hostage. [6]
 

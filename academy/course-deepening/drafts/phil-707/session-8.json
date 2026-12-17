@@ -2,7 +2,7 @@
   "course": "phil-707",
   "session_id": 8,
   "title": "The Digital Askesis: Assembling the Rule of Life",
-  "generated_at": "2026-12-12T15:26:50.164Z",
+  "generated_at": "2026-12-16T23:09:07.872Z",
   "model": "claude",
   "models_used": [
     "claude"
@@ -14,7 +14,7 @@
   "problems": [],
   "stats": {
     "briefingWords": 419,
-    "sessionWords": 2898,
+    "sessionWords": 2895,
     "parts": 3,
     "distinctCites": 14
   },
@@ -68,7 +68,7 @@
           ]
         },
         {
-          "text": "Duration matters too. \"Endure all this for three or four days at a time, sometimes for more, so that it may be a test of yourself instead of a mere hobby.\" A test and a hobby differ in what they remove. A hobby removes something you could take or leave. A test removes the thing your log shows you reach for, at the hours you reach for it, for long enough that the reaching has to declare itself. Most of the course's logs show that the first day of a fast is easy and the second and third are not, which is why Seneca's three or four days is a useful minimum rather than an antique figure.",
+          "text": "Duration matters too. \"Endure all this for three or four days at a time, sometimes for more, so that it may be a test of yourself instead of a mere hobby.\" A test and a hobby differ in what they remove. A hobby removes something you could take or leave. A test removes the thing your log shows you reach for, at the hours you reach for it, for long enough that the reaching has to declare itself. Many people find that the first day of a fast is easy and the second and third are not, which is why Seneca's three or four days is a useful minimum rather than an antique figure.",
           "cites": [
             "d4797230-646a-4e20-9ff9-6487578d6215"
           ]
@@ -165,7 +165,7 @@
           ]
         },
         {
-          "text": "Assemble it in six articles, one from each session's protocol. The article on opinion comes from Session 2: the metrics you have hidden, the comparison you no longer feed, the rule for the pile-on. The article on attention comes from Session 3: notification defaults, where the phone sleeps, the hours of single tasks. The article on appetite comes from Session 4: the graduated regimen you designed and the products it names. Each article states provisions and gives each one a reason in a sentence. Musonius gives the form of such reasons when he says the person in training \"must strive to habituate himself not to love pleasure, not to avoid hardship,\" and when he asks that the proofs about false goods be \"always ready at hand.\" A provision you can justify that briefly is one you can use at the moment of the reach.",
+          "text": "Assemble it in six articles, one from each session's protocol. The article on attention comes from Session 2: notification defaults, where the phone sleeps, the hours of single tasks. The article on opinion comes from Session 3: the metrics you have hidden, the comparison you no longer feed, the rule for the pile-on. The article on appetite comes from Session 4: the graduated regimen you designed and the products it names. Each article states provisions and gives each one a reason in a sentence. Musonius gives the form of such reasons when he says the person in training \"must strive to habituate himself not to love pleasure, not to avoid hardship,\" and when he asks that the proofs about false goods be \"always ready at hand.\" A provision you can justify that briefly is one you can use at the moment of the reach.",
           "cites": [
             "f7c58538-f076-430b-a923-54cfd2b85d38",
             "066e4ecc-9aa8-4ba8-b69c-c2b05e3cde69"

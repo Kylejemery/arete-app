@@ -2,7 +2,7 @@
   "course": "phil-707",
   "session_id": 7,
   "title": "Connection and Eros in the Digital Age: Friendship, Parasocial Bonds, and the AI Companion",
-  "generated_at": "2026-12-12T15:21:20.846Z",
+  "generated_at": "2026-12-16T23:09:07.828Z",
   "model": "claude",
   "models_used": [
     "claude"
@@ -14,7 +14,7 @@
   "problems": [],
   "stats": {
     "briefingWords": 377,
-    "sessionWords": 2491,
+    "sessionWords": 2501,
     "parts": 3,
     "distinctCites": 16
   },
@@ -74,7 +74,7 @@
           ]
         },
         {
-          "text": "Musonius gave advice on choosing a spouse nearly two thousand years before the first profile, and it reads as a direct correction. Those considering marriage \"ought to have regard neither for family, whether either one be of high-born parents, nor for wealth, whether on either side there be great possessions, nor for physical traits, whether one or the other have beauty.\" His reason is practical, not puritanical: \"For neither wealth nor beauty nor high birth is effective in promoting partnership of interest or sympathy.\" What should be sought instead is character: a person \"habituated to self-control and justice.\" He asks only that the body be healthy. Everything a profile emphasizes, he treats as nearly irrelevant, and everything a profile hides, he treats as decisive. Seneca's rule in Letter 3 completes the advice: \"When friendship is settled, you must trust; before friendship is formed, you must pass judgment.\" Judge slowly, on the things that matter, and then commit fully.",
+          "text": "Musonius gave advice on choosing a spouse nearly two thousand years before the first profile, and it reads as a direct correction. Those considering marriage \"ought to have regard neither for family, whether either one be of high-born parents, nor for wealth, whether on either side there be great possessions, nor for physical traits, whether one or the other have beauty.\" His reason is practical, not puritanical: \"For neither wealth nor beauty nor high birth is effective in promoting partnership of interest or sympathy.\" What should be sought instead is character: a person \"habituated to self-control and justice.\" Of the body he asks only that it be \"healthy, of normal appearance, and capable of hard work.\" Everything a profile emphasizes, he treats as nearly irrelevant, and everything a profile hides, he treats as decisive. Seneca's rule in Letter 3 completes the advice: \"When friendship is settled, you must trust; before friendship is formed, you must pass judgment.\" Judge slowly, on the things that matter, and then commit fully.",
           "cites": [
             "8dce853a-fd71-4fe2-bdc4-cbcbc3b0e5c1",
             "8b35602f-817e-4f53-976a-1f699d21b8dd"
@@ -320,7 +320,7 @@
     "9b4da290-fbd8-4137-ba6d-0b76fd39a846": "but that you may know what friendship is, throw a bit of flesh among them, and you will learn. ... Were not Eteocles and Polynices from the same mother and from the same father? Were they not brought up together; had they not lived together, drunk together, slept together, and often kissed one another? ... For universally, be not deceived, every animal is attached to nothing so much as to its own interest.",
     "8b35602f-817e-4f53-976a-1f699d21b8dd": "When friendship is settled, you must trust; before friendship is formed, you must pass judgment. ... Ponder for a long time whether you shall admit a given person to your friendship; but when you have decided to admit him, welcome him with all your heart and soul. Speak as boldly with him as with yourself. ... Regard him as loyal, and you will make him loyal.",
     "e999b495-120f-4bed-9da8-1d92ae6775eb": "But in marriage there must be above all perfect companionship and mutual love of husband and wife, both in health and in sickness and under all conditions ... Where, then, this love for each other is perfect and the two share it completely, each striving to outdo the other in devotion, the marriage is ideal and worthy of envy ... eventually they separate entirely or they remain together and suffer what is worse than loneliness.",
-    "8dce853a-fd71-4fe2-bdc4-cbcbc3b0e5c1": "Therefore those who contemplate marriage ought to have regard neither for family, whether either one be of high-born parents, nor for wealth, whether on either side there be great possessions, nor for physical traits, whether one or the other have beauty. For neither wealth nor beauty nor high birth is effective in promoting partnership of interest or sympathy ... With respect to character or soul one should expect that it be habituated to self-control and justice, and in a word, naturally disposed to virtue.",
+    "8dce853a-fd71-4fe2-bdc4-cbcbc3b0e5c1": "Therefore those who contemplate marriage ought to have regard neither for family, whether either one be of high-born parents, nor for wealth, whether on either side there be great possessions, nor for physical traits, whether one or the other have beauty. For neither wealth nor beauty nor high birth is effective in promoting partnership of interest or sympathy ... But as for the body it is enough for marriage that it be healthy, of normal appearance, and capable of hard work ... With respect to character or soul one should expect that it be habituated to self-control and justice, and in a word, naturally disposed to virtue.",
     "099ed63f-89f4-47cb-8619-52efc9ce99be": "But examine, not what other men examine⁠—if they are born of the same parents and brought up together, and under the same pedagogue⁠—but examine this only, wherein they place their interest, whether in externals or in the will. ... For where else is friendship than where there is fidelity, and modesty, where there is a communion of honest things and of nothing else?",
     "d743a41b-155c-4246-9066-6bc8ce6ff124": "For where the I and the Mine are placed, to that place of necessity the animal inclines: if in the flesh, there is the ruling power: if in the will, it is there: and if it is in externals, it is there. If then I am there where my will is, then only shall I be a friend such as I ought to be, and son, and father; for this will be my interest, to maintain the character of fidelity, of modesty, of patience, of abstinence, of active cooperation, of observing my relations (towards all).",
     "0c99ba43-5cf5-4eb4-895e-fa1e3df3eee6": "Does a man bathe quickly (early)? do not say that he bathes badly, but that he bathes quickly. Does a man drink much wine? do not say that he does this badly, but say that he drinks much. For before you shall have determined the opinion, how do you know whether he is acting wrong? Thus it will not happen to you to comprehend some appearances which are capable of being comprehended, but to assent to others.",

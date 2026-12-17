@@ -112,7 +112,7 @@ export const PHIL_707_SESSIONS_SOURCE: Phil707Session[] = [
       },
       {
         question: '8. Why does the digital ascetic with the deleted accounts fail the Discourses 3.12 test?',
-        answer: "Askēsis is calibrated resistance targeted at one's own weak faculty — 'if hasty in assent, train the check.' Serenity produced by an empty environment is the environment's property, not the soul's; the first borrowed phone reveals the training's worth. He is the monk gentle only in silence — and role-duties now routed through the channels are abandoned with them.",
+        answer: "Askēsis is calibrated resistance targeted at one's own weak faculty — the one hasty in assent trains the check. Serenity produced by an empty environment is the environment's property, not the soul's; the first borrowed phone reveals the training's worth. He is the monk gentle only in silence — and role-duties now routed through the channels are abandoned with them.",
       },
       {
         question: '9. Name the three functions of the deliberate fast that no continuous practice reaches.',
@@ -290,7 +290,7 @@ export const PHIL_707_SESSIONS_SOURCE: Phil707Session[] = [
       },
       {
         question: "3. Run Marcus's after-fame argument at feed-speed.",
-        answer: "The like exists in the attention of people who scroll past within the hour; the viral post is famous among strangers 'whom you cannot bear now,' whose individual judgment you would weigh at nothing; its half-life is days. The follower count is a census of the non-attending, held as a possession by one who cannot inspect it. The making is yours; the counting is theirs.",
+        answer: "The like exists in the attention of people who scroll past within the hour; the viral post is famous among strangers like those 'whom they cannot bear now' (Meditations 8.44), whose individual judgment you would weigh at nothing; its half-life is days. The follower count is a census of the non-attending, held as a possession by one who cannot inspect it. The making is yours; the counting is theirs.",
       },
       {
         question: '4. State the precise epistemology of comparison culture — what kind of error is it?',
@@ -486,7 +486,7 @@ export const PHIL_707_SESSIONS_SOURCE: Phil707Session[] = [
           'The rich are unhappy; the poor are happy; therefore poverty is the good',
         ],
         correct: 1,
-        explanation: "The good of a flute-player makes him a flute-player; wealth confers no goodness on the pander or the slave-dealer who holds it. Glittering outwardly, wretched within — and the crowd admires the mules.",
+        explanation: "What is good in music makes the musician; wealth confers no goodness on the pander or the trainer of gladiators who holds it. Glittering outwardly, wretched within — and the crowd admires the mules.",
       },
       {
         question: "3. Correct the inference of Enchiridion 44 and apply it to a modern encounter.",
@@ -797,8 +797,8 @@ export const PHIL_707_SESSIONS_SOURCE: Phil707Session[] = [
         answer: 'Reaching data — every phantom reach with trigger: the habit\'s true depth and host conditions (the reveal). Weather data — mood, sleep, attention, the felt length of days: De Brevitate confirmed personally; the time was there, being consumed. Collision data — what arose in the unfilled intervals that the cadence had been outrunning: the deepest, least comfortable yield — the anesthesia lifting.',
       },
       {
-        question: "5. State Musonius's case that philosophy requires bodily training, and his individualization rule.",
-        answer: "Virtue is practical like medicine — theory untrained is a doctor who has only read anatomy; soul and body train together because the soul distinguishing true from false goods needs the body's testimony that losing false goods is bearable — that fear being their entire power. Individualization: train the actual weakness, not the generic one — the athlete strengthens the injured side; your log names the side.",
+        question: "5. State Musonius's case that philosophy requires bodily training, and the individualization rule Epictetus adds in Discourses 3.12.",
+        answer: "Virtue is practical like medicine — theory untrained is a doctor who has only read anatomy; soul and body train together because the soul distinguishing true from false goods needs the body's testimony that losing false goods is bearable — that fear being their entire power. Individualization (Epictetus, Discourses 3.12): one must practice more against one thing and another against another — train the actual weakness, not the generic one; your log names it.",
       },
       {
         type: 'mc',

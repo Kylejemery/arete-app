@@ -79,7 +79,7 @@ export const CATALOG_COURSES: Course[] = [
     assignedTexts: [
       { title: 'Discourses 2.18, 2.22, 3.12, 4.12', author: 'Epictetus', sourceSlug: 'epictetus' },
       { title: 'Letters 2, 9, 13, 18, 83, 87, 108', author: 'Seneca', sourceSlug: 'seneca' },
-      { title: 'Lectures 6–7, 12, 18', author: 'Musonius Rufus', sourceSlug: 'musonius' },
+      { title: 'Lectures 6–7, 12, 13, 18', author: 'Musonius Rufus', sourceSlug: 'musonius' },
     ],
   },
   {

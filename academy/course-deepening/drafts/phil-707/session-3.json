@@ -2,7 +2,7 @@
   "course": "phil-707",
   "session_id": 3,
   "title": "The Opinion of Others, Industrialized: Metrics, Comparison, Outrage",
-  "generated_at": "2026-12-12T15:07:09.296Z",
+  "generated_at": "2026-12-16T23:09:07.646Z",
   "model": "claude",
   "models_used": [
     "claude"
@@ -14,7 +14,7 @@
   "problems": [],
   "stats": {
     "briefingWords": 417,
-    "sessionWords": 2958,
+    "sessionWords": 2960,
     "parts": 3,
     "distinctCites": 13
   },
@@ -123,7 +123,7 @@
           ]
         },
         {
-          "text": "The practice against comparison is not looking away. It is seeing correctly, plus one addition to the evening review. Seeing correctly means that for any post that stings, you write down two descriptions. The first is the plain one: what actually appeared, an image and a caption chosen by its subject for publication. The second is what you inferred: the life you built from it. Then mark the gap between them. The sting lives entirely in that gap, which is why Enchiridion 45 can remove it. The addition to the review: when the day held a comparison sting, log it as an impression event, with what appeared, what you inferred, and which external was presented to you as a good. Comparison is not a mood that happens to you. It is an assent, and assents are what you have spent five courses learning to examine.",
+          "text": "The practice against comparison is not looking away. It is seeing correctly, plus one addition to the evening review. Seeing correctly means that for any post that stings, you write down two descriptions. The first is the plain one: what actually appeared, an image and a caption chosen by its subject for publication. The second is what you inferred: the life you built from it. Then mark the gap between them. The sting lives entirely in that gap, which is why Enchiridion 45 can remove it. The addition to the review: when the day held a comparison sting, log it as an impression event, with what appeared, what you inferred, and which external was presented to you as a good. Comparison is not a mood that happens to you. It is an assent, and assents are what every course since PHIL 701 has taught you to examine.",
           "cites": [
             "0c99ba43-5cf5-4eb4-895e-fa1e3df3eee6"
           ]

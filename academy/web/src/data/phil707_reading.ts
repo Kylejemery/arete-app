@@ -88,7 +88,7 @@ export const PHIL707_READING: Record<number, ReadingItem[]> = {
   6: [
     {
       source: 'Seneca',
-      passage: 'Letters 13, 14 (we suffer more in imagination), 24',
+      passage: 'Letters 13 (we suffer more in imagination), 14, 24',
       note: 'Primary text — required reading.',
     },
     {

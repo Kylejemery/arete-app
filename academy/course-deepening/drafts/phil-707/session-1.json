@@ -2,7 +2,7 @@
   "course": "phil-707",
   "session_id": 1,
   "title": "The Engineered Impression: The Attention Economy on Stoic Terms",
-  "generated_at": "2026-12-12T15:00:20.449Z",
+  "generated_at": "2026-12-16T23:09:07.555Z",
   "model": "claude",
   "models_used": [
     "claude"
@@ -14,7 +14,7 @@
   "problems": [],
   "stats": {
     "briefingWords": 351,
-    "sessionWords": 2429,
+    "sessionWords": 2427,
     "parts": 3,
     "distinctCites": 8
   },
@@ -135,7 +135,7 @@
           ]
         },
         {
-          "text": "The second mistake is retreat dressed as purity: the deleted account, the basic phone, the cabin, abstinence as the whole answer. Discourses 3.12 is aimed at this. Training should be calibrated to your own weak point, \"for this reason one man must practice himself more against one thing and another against another thing,\" and Epictetus mocks training that is mostly costume: \"What then is it to the purpose to set up a palm tree, or to carry about a tent of skins, or a mortar and pestle?\" Whatever \"is for display\" is the mark of someone \"who looks for spectators.\" The person who is calm only because nothing buzzes has trained the room, not the mind, and the first borrowed phone will show what the training was worth. The Stoic is in the world as a citizen, a worker, a friend, and many of those roles now run through these channels.",
+          "text": "The second mistake is retreat dressed as purity: the deleted account, the basic phone, the cabin, abstinence as the whole answer. Discourses 3.12 is aimed at this. Training should be calibrated to your own weak point, \"for this reason one man must practice himself more against one thing and another against another thing,\" and Epictetus mocks training that is mostly costume: \"What then is it to the purpose to set up a palm tree, or to carry about a tent of skins, or a mortar and pestle?\" Whatever is done \"for display\" marks someone \"who looks for spectators.\" The person who is calm only because nothing buzzes has trained the room, not the mind, and the first borrowed phone will show what the training was worth. The Stoic is in the world as a citizen, a worker, a friend, and many of those roles now run through these channels.",
           "cites": [
             "c8924223-604e-4ede-b1d5-cf0fcc205e65",
             "e66c6876-db37-463d-ab01-4a6b53e79440"
