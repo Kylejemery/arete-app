@@ -1486,7 +1486,7 @@ export const LIBRARY_ITEMS: LibraryItem[] = [
     year: 2000,
     type: 'paper',
     accessType: 'open-access',
-    url: 'https://repositorio.uca.edu.ar/handle/123456789/12140',
+    url: 'https://repositorio.uca.edu.ar/bitstream/123456789/12140/1/sacer-spiritus-in-seneca.pdf',
     urlLabel: 'Universidad Católica Argentina repository (free PDF, in Italian, CC BY-NC-SA 4.0)',
     description: "Stylos 9 (2000), 253 to 262, in Italian. On the sacred spirit that the forty-first letter places within us: what Seneca means by it, where the idea comes from in Stoic theology, and why it is not a sign of Christian influence.",
     proctor: {
@@ -1876,8 +1876,8 @@ export const LIBRARY_ITEMS: LibraryItem[] = [
     year: 2018,
     type: 'paper',
     accessType: 'open-access',
-    url: "https://impactum-journals.uc.pt/ploutarchos/article/download/15_5/6807",
-    urlLabel: "Journal site (open access PDF)",
+    url: "https://impactum-journals.uc.pt/ploutarchos/article/view/15_5",
+    urlLabel: "Journal site (open access, CC BY 4.0; PDF on the page)",
     description: "Ploutarchos n.s. 15 (2018), 59-74; published version. Where the rival ideal to Stoic apatheia comes from: the Academic and Peripatetic claim, reported by Cicero and Plutarch, that some passions are natural, cannot be removed and do useful work, so that reason should moderate them rather than uproot them. Background for the metriopatheia side of Seneca's quarrel with the Peripatetics; it is mostly about grief, not anger.",
     proctor: {
       citation: "Georgia Tsouni, \"Academic and Peripatetic Views on Natural and Moderate Passions and a Case of Intertextuality in Plutarch\", Ploutarchos n.s. 15 (2018): 59-74. DOI 10.14195/0258-655X_15_5.",
