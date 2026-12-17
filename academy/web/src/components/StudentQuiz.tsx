@@ -18,7 +18,7 @@
 // session via the course page's completion gate. Below threshold marks
 // 'failed' and the student may retake.
 //
-// Spaced review (lib/spaced-review.ts, PHIL 701 to 703): when the page passes
+// Spaced review (lib/spaced-review.ts, PHIL 701 to 704): when the page passes
 // `review`, the quiz also carries two questions from the quizzes of earlier
 // sessions the student has passed. They are answered and graded with the
 // rest and shown with their answers, but they are not part of the score, so

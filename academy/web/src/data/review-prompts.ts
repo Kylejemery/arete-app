@@ -21,6 +21,10 @@
 // a marker for PHIL 706 in Year 2. The passages named are the ones the
 // sessions teach (Discourses I.1, I.11, I.16, I.17, I.18, II.1, II.5, II.8,
 // II.10, II.16 to 18, III.2, III.5, III.22 to 24, IV.1; Enchiridion 5).
+//
+// PHIL 704, sessions 1 to 9 (session 11 is the capstone). The letters and
+// essays named are the ones the sessions teach; the quoted phrases are
+// the objectives' own words.
 
 import { SESSION_OBJECTIVES } from '@/data/objectives';
 import type { ReviewObjective } from '@/lib/spaced-review';
@@ -113,6 +117,35 @@ const REVIEW_PROMPTS: Record<string, Record<string, string>> = {
     'phil703-s9-obj1': 'What is the law of mastery in IV.1, and how does the census of supposedly free people show it?',
     'phil703-s9-obj2': 'Why does the open door matter in IV.1 even though it is rarely used? What does its existence do to every threat?',
     'phil703-s9-obj3': 'Name one of your own masters: something you cannot bear to lose, and who controls it. Which key have you revoked, or are you revoking, and how?',
+  },
+  'phil-704': {
+    'phil704-s1-obj1': 'Seneca opens the letters with vindica te tibi, claim yourself for yourself. What are the three ways time leaks away, and which does he call the most shameful, and why?',
+    'phil704-s1-obj2': "Describe Seneca's method of reading: what is settled reading, what is unum aliquid, and what is the daily gift for?",
+    'phil704-s1-obj3': 'What did your three-column time audit show? If you did not run it, run it on yesterday: what was snatched, what was stolen, and what seeped away?',
+    'phil704-s2-obj1': "What does 'the way is long if one follows precepts, but short and helpful, if one follows patterns' mean, and how does the correspondence itself put it to work?",
+    'phil704-s2-obj2': 'What happened to Seneca at the midday games (Ep. 7), and what rule about company does he draw from it, on both sides?',
+    'phil704-s2-obj3': "Whom did you choose as your guardian for Ep. 11's exercise, and where did imagining them watching change what you did?",
+    'phil704-s3-obj1': "What does Seneca mean by the god within (Ep. 41), and why should we praise in a man only 'that which is his own'?",
+    'phil704-s3-obj2': 'Reconstruct the argument of Ep. 47 about slaves. What boundary does the letter not cross?',
+    'phil704-s3-obj3': 'Who are the people your day looks through? Describe one act of full recognition toward one of them, and what it tested in you.',
+    'phil704-s4-obj1': 'Why does Seneca hold that the quality of a life matters and not its length, and what work does the open door of Ep. 70 do even when it is never used?',
+    'phil704-s4-obj2': 'What does it mean that a life is complete if it is honourable, whatever its length? Why can added years not complete a life that never found its form?',
+    'phil704-s4-obj3': "When you closed a day with Ep. 12's sentence, 'I have lived', did it make the day heavier or lighter? Why?",
+    'phil704-s5-obj1': 'In Ep. 90, what separates sagacity, or cleverness, from wisdom? What does each one make?',
+    'phil704-s5-obj2': 'Why is the happy life perfected reason (Ep. 92), and why does Seneca still seek health and comfort, though not as goods?',
+    'phil704-s5-obj3': 'Take one ordinary day of yours. Which activities made comfort and which made character? Which convenience has become a dependency?',
+    'phil704-s6-obj1': 'What is the thesis of On the Shortness of Life, and who are the occupati? What is wrong with how they live?',
+    'phil704-s6-obj2': 'What does Seneca say about the past, the present and the future, and why is a life as long as the past it can bear to visit?',
+    'phil704-s6-obj3': 'Run the chapter 10 audit honestly: about how much of your life so far was claimed by others, lost to drift, or spent performing? Describe one hour you deliberately banked.',
+    'phil704-s7-obj1': "What is Serenus's complaint at the start of On Tranquility of Mind, and what is euthymia? What does it exclude, and what does it leave in place?",
+    'phil704-s7-obj2': 'What is calibrated engagement in public life, and what is the middle measure of property that Seneca recommends?',
+    'phil704-s7-obj3': 'State the three articles of your own constitution: what is enough, where you are useful, and your rhythm. How often did you catch yourself renegotiating them?',
+    'phil704-s8-obj1': 'On Providence turns two common ideas upside down. What are its two claims about the good person and hardship?',
+    'phil704-s8-obj2': 'What is the training doctrine of On Providence, and what does it not license? Name its guard-rails.',
+    'phil704-s8-obj3': "Take a hardship in your life now and give the soldier's reading of it: what does it demand, what could it prove, and what is the trained response?",
+    'phil704-s9-obj1': 'Reconstruct the doctrine of On the Happy Life. Where does happiness come from, and where does pleasure come in?',
+    'phil704-s9-obj2': "What is the strongest form of Seneca's answer to the charge that he lives worse than he speaks, and what is the strongest evidence against him that it never answers?",
+    'phil704-s9-obj3': 'What is your own verdict on Seneca? Keep the doctrine, his sincerity and his life apart.',
   },
 };
 
