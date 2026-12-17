@@ -1,4 +1,4 @@
-// Spaced review for the Academy (PHIL 701 to 704, 706, 707 and 801).
+// Spaced review for the Academy (PHIL 701 to 707 and 801).
 //
 // Until now a session a student had passed was never asked about again. With
 // spaced review, material from earlier sessions comes back after it has had
@@ -27,8 +27,14 @@
 // load it directly (server/tests/spaced-review.test.js). Reading and saving
 // rows is in lib/spaced-review-store.ts.
 
-/** Courses with spaced review. PHIL 701 was the pilot; later courses followed. */
-export const REVIEW_COURSES = new Set(['phil-701', 'phil-702', 'phil-703', 'phil-704', 'phil-706', 'phil-707', 'phil-801']);
+/**
+ * Courses with spaced review. PHIL 701 was the pilot; later courses followed.
+ * PHIL 705 has the quiz half only (2 below): it has its own course page, with
+ * a multiple choice quiz graded in the browser (QuizSection), no written
+ * session objectives and a plain Proctor chat, so no review question opens
+ * its dialogue.
+ */
+export const REVIEW_COURSES = new Set(['phil-701', 'phil-702', 'phil-703', 'phil-704', 'phil-705', 'phil-706', 'phil-707', 'phil-801']);
 
 /** Review runs in these courses, and never in a seminar (capstone) session. */
 export function reviewEnabled(courseId: string, capstone = false): boolean {

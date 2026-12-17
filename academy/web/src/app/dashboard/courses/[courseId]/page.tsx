@@ -13,7 +13,7 @@ import { AgentSelector } from '@/components/seminar/AgentSelector';
 import { backendHeaders } from '@/lib/backend-auth';
 import { proctorOpener, withOpener } from '@/lib/proctor-openers';
 import { reviewObjectives } from '@/data/review-prompts';
-import { dueObjective, emptyReviewRow, markAsked, reviewAfterAssessment, reviewBeingAnswered, reviewEnabled, reviewForEvaluation, reviewOpenerText } from '@/lib/spaced-review';
+import { dueObjective, dueQuestions, emptyReviewRow, markAsked, reviewAfterAssessment, reviewAfterQuiz, reviewBeingAnswered, reviewEnabled, reviewForEvaluation, reviewOpenerText, type ReviewMap, type ReviewQuestionRef } from '@/lib/spaced-review';
 import { loadReview, saveReviewRows, type ReviewState } from '@/lib/spaced-review-store';
 import {
   practiceBeingAnswered,
@@ -512,18 +512,72 @@ function ExerciseCard({ ex }: { ex: LanguageSession['exercises'][number] }) {
 // session_progress (best score kept; >= 70% marks the session 'passed').
 // Language tracks stay open-access — recording is for the advisor's
 // standing, not for gating.
-function QuizSection({ quiz, courseId, sessionId, onRecorded }: {
+//
+// Spaced review (lib/spaced-review.ts): where the page passes `review` (PHIL
+// 705), the quiz also carries up to two questions from the quizzes of
+// earlier sessions the student has passed, chosen and scheduled exactly as
+// StudentQuiz does for the other PHIL courses. They are answered with the
+// rest and marked right or wrong, but they are not part of the score, so
+// they cannot change whether the session is passed. Each one's result sets
+// when it comes back (the member's `spaced_review` rows). Where the schedule
+// cannot be read there are none, and the quiz is as it was.
+type DrillQuestion = LanguageSession['quiz'][number];
+interface DrillReviewQuestion { item: ReviewQuestionRef; q: DrillQuestion }
+
+function QuizSection({ quiz, courseId, sessionId, onRecorded, review }: {
   quiz: LanguageSession['quiz'];
   courseId?: string;
   sessionId?: number;
   // Fires when a result is written to session_progress, so a host page whose
   // sidebar gates on progress can refresh without a reload.
   onRecorded?: () => void;
+  // Spaced review: set where this quiz carries earlier questions. `quizFor`
+  // gives an earlier session's quiz. Keep it a stable reference.
+  review?: { quizFor: (session: number) => LanguageSession['quiz'] };
 }) {
   const [answers, setAnswers] = useState<Record<number, number>>({});
   const [submitted, setSubmitted] = useState(false);
   const [best, setBest] = useState<{ score: number; status: string } | null>(null);
   const score = quiz.reduce((acc, q, i) => acc + (answers[i] === q.correct ? 1 : 0), 0);
+  // Spaced review: the earlier questions carried, the answers to them (by
+  // item), and the schedule they were picked from.
+  const [reviewQs, setReviewQs] = useState<DrillReviewQuestion[]>([]);
+  const [reviewAnswers, setReviewAnswers] = useState<Record<string, number>>({});
+  const [reviewRows, setReviewRows] = useState<ReviewMap>({});
+  const [reviewRound, setReviewRound] = useState(0);
+  const quizFor = review?.quizFor;
+
+  useEffect(() => {
+    setReviewQs([]);
+    setReviewAnswers({});
+    if (!quizFor || !courseId || sessionId == null) return;
+    let cancelled = false;
+    (async () => {
+      const { data: { user } } = await supabase.auth.getUser();
+      if (!user || cancelled) return;
+      const state = await loadReview(supabase, user.id, courseId, sessionId);
+      if (cancelled || !state) return;
+      const quizSizes: Record<number, number> = {};
+      for (const p of state.passed) quizSizes[p.session] = quizFor(p.session).length;
+      const picked = dueQuestions({ courseId, quizSizes, passed: state.passed, reviews: state.reviews, now: Date.now() })
+        .map(item => ({ item, q: quizFor(item.session)[item.index] }))
+        .filter((r): r is DrillReviewQuestion => !!r.q);
+      setReviewRows(state.reviews);
+      setReviewQs(picked);
+    })();
+    return () => { cancelled = true; };
+  }, [quizFor, courseId, sessionId, reviewRound]);
+
+  // Each carried question's result sets when it comes back.
+  const recordReview = async () => {
+    if (!courseId || reviewQs.length === 0) return;
+    const { data: { user } } = await supabase.auth.getUser();
+    if (!user) return;
+    const now = Date.now();
+    const rows = reviewQs.map(r =>
+      reviewAfterQuiz(r.item, reviewRows[r.item.item_id], reviewAnswers[r.item.item_id] === r.q.correct ? 'correct' : 'incorrect', now));
+    void saveReviewRows(supabase, user.id, courseId, rows);
+  };
 
   useEffect(() => {
     if (!courseId || sessionId == null) return;
@@ -616,11 +670,56 @@ function QuizSection({ quiz, courseId, sessionId, onRecorded }: {
           </div>
         ))}
       </div>
+      {reviewQs.length > 0 && (
+        <div className="mt-8 border-t border-academy-border pt-6">
+          <h3 className="font-serif text-lg text-academy-text mb-1">From earlier sessions</h3>
+          <p className="text-academy-muted text-xs mb-5">
+            Review: not counted in your score. A miss brings the question back sooner.
+          </p>
+          <div className="space-y-5">
+            {reviewQs.map(({ item, q }, k) => (
+              <div key={item.item_id}>
+                <p className="text-academy-text text-sm font-medium mb-2">
+                  <span className="text-academy-gold font-mono mr-2">R{k + 1}.</span>
+                  <span className="text-academy-muted text-xs font-mono mr-2">Session {item.session}</span>
+                  {q.question}
+                </p>
+                <div className="space-y-1.5 pl-6">
+                  {q.options.map((opt, oi) => {
+                    const chosen = reviewAnswers[item.item_id] === oi;
+                    const isCorrect = oi === q.correct;
+                    let cls = 'border-academy-border text-academy-muted';
+                    if (submitted && isCorrect) cls = 'border-green-500/60 bg-green-500/10 text-green-300';
+                    else if (submitted && chosen && !isCorrect) cls = 'border-red-500/50 bg-red-500/10 text-red-300';
+                    else if (chosen) cls = 'border-academy-gold/50 text-academy-text';
+                    return (
+                      <label
+                        key={oi}
+                        className={`flex items-start gap-2.5 px-3 py-2 rounded-lg border text-sm cursor-pointer transition-colors ${cls}`}
+                      >
+                        <input
+                          type="radio"
+                          name={`review-${item.item_id}`}
+                          checked={chosen}
+                          disabled={submitted}
+                          onChange={() => setReviewAnswers(a => ({ ...a, [item.item_id]: oi }))}
+                          className="mt-0.5 accent-academy-gold"
+                        />
+                        <span style={GREEK_RE.test(opt) ? { fontFamily: DM_MONO } : undefined}>{opt}</span>
+                      </label>
+                    );
+                  })}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
       <div className="mt-6 flex items-center gap-4">
         {!submitted ? (
           <button
-            onClick={() => { setSubmitted(true); recordResult(score); }}
-            disabled={Object.keys(answers).length < quiz.length}
+            onClick={() => { setSubmitted(true); recordResult(score); void recordReview(); }}
+            disabled={Object.keys(answers).length < quiz.length || reviewQs.some(r => reviewAnswers[r.item.item_id] === undefined)}
             className="bg-academy-gold text-navy font-semibold rounded-lg px-5 py-2.5 text-sm hover:opacity-90 disabled:opacity-40 disabled:cursor-not-allowed"
           >
             Submit Quiz
@@ -631,7 +730,7 @@ function QuizSection({ quiz, courseId, sessionId, onRecorded }: {
               Score: <span className="text-academy-gold">{score} / {quiz.length}</span>
             </p>
             <button
-              onClick={() => { setSubmitted(false); setAnswers({}); }}
+              onClick={() => { setSubmitted(false); setAnswers({}); setReviewRound(n => n + 1); }}
               className="text-academy-muted text-xs underline hover:text-academy-text"
             >
               Retake
@@ -643,7 +742,7 @@ function QuizSection({ quiz, courseId, sessionId, onRecorded }: {
   );
 }
 
-function LanguageLessonContent({ session, mono = false, courseId, onQuizRecorded, afterPart }: { session: LessonSession; mono?: boolean; courseId?: string; onQuizRecorded?: () => void; afterPart?: (heading: string) => React.ReactNode }) {
+function LanguageLessonContent({ session, mono = false, courseId, onQuizRecorded, afterPart, quizReview }: { session: LessonSession; mono?: boolean; courseId?: string; onQuizRecorded?: () => void; afterPart?: (heading: string) => React.ReactNode; quizReview?: { quizFor: (session: number) => LanguageSession['quiz'] } }) {
   return (
     <article>
       <div className="flex items-center gap-2 mb-2">
@@ -720,7 +819,7 @@ function LanguageLessonContent({ session, mono = false, courseId, onQuizRecorded
 
       {/* Quiz */}
       {session.quiz.length > 0 && (
-        <QuizSection quiz={session.quiz} courseId={courseId} sessionId={session.id} onRecorded={onQuizRecorded} />
+        <QuizSection quiz={session.quiz} courseId={courseId} sessionId={session.id} onRecorded={onQuizRecorded} review={quizReview} />
       )}
     </article>
   );
@@ -2415,6 +2514,17 @@ function SeminarPage() {
 
 const PHIL_705_BLOCK_ORDER = ['Introduction', 'Block A', 'Block B', 'Block C', 'Block D', 'Block E', 'Block F', 'Block G', 'Block H'];
 
+// Spaced review in PHIL 705 is the quiz half only: a session's quiz carries
+// earlier sessions' multiple choice questions (QuizSection). The course has no
+// written session objectives (data/objectives.ts) and its Proctor panel is a
+// plain chat, so there is no opening review question in the dialogue.
+const PHIL_705_QUIZ_REVIEW = {
+  quizFor: (n: number) => {
+    const s = PHIL_705_SESSIONS.find(x => x.id === n);
+    return s ? phil705ToLesson(s).quiz : [];
+  },
+};
+
 function Phil705SessionPill({ kind }: { kind: 'seminar' | 'exam' }) {
   return (
     <span className="text-[9px] font-bold tracking-widest uppercase text-academy-gold border border-academy-gold/50 rounded-full px-1.5 py-0.5 leading-none">
@@ -2797,6 +2907,7 @@ function Phil705CoursePage() {
                   session={phil705ToLesson(activeSession)}
                   courseId="phil-705"
                   onQuizRecorded={refreshProgress}
+                  quizReview={reviewEnabled('phil-705') ? PHIL_705_QUIZ_REVIEW : undefined}
                 />
                 {activeSession.sources && activeSession.sources.length > 0 && <SessionSources sources={activeSession.sources} />}
               </>
