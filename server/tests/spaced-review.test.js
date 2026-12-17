@@ -33,13 +33,15 @@ const OBJECTIVES = [
 ];
 const passed = (session, at, missed = []) => ({ session, passedAt: at, missed });
 
-test('review runs in PHIL 701 and 702 only, and never in a capstone session', opts, async () => {
+test('review runs in PHIL 701 to 703 only, and never in a capstone session', opts, async () => {
   const R = await load();
   assert.equal(R.reviewEnabled('phil-701'), true);
   assert.equal(R.reviewEnabled('phil-701', true), false);
   assert.equal(R.reviewEnabled('phil-702'), true);
   assert.equal(R.reviewEnabled('phil-702', true), false);
-  assert.equal(R.reviewEnabled('phil-703'), false);
+  assert.equal(R.reviewEnabled('phil-703'), true);
+  assert.equal(R.reviewEnabled('phil-703', true), false);
+  assert.equal(R.reviewEnabled('phil-704'), false);
 });
 
 const loadOpeners = () => import(pathToFileURL(path.join(WEB, 'lib/proctor-openers.ts')).href);
@@ -325,4 +327,25 @@ test('every review question belongs to a PHIL 701 objective, and sessions 2 to 1
     return session >= 2 && session <= 10 && id !== 'phil701-s3-obj4';
   });
   assert.deepEqual([...promptIds].sort(), [...expected].sort());
+});
+
+// The later courses: which sessions have review questions, and which of their
+// objectives are left out on purpose. Every other objective in those sessions
+// must have exactly one question.
+const COVERAGE = {
+  'phil703': { sessions: [1, 2, 3, 4, 5, 6, 7, 8, 9], leftOut: ['phil703-s3-obj4'] },
+};
+
+test('the later courses have one question for each objective they review', () => {
+  const prompts = fs.readFileSync(path.join(WEB, 'data/review-prompts.ts'), 'utf8');
+  const objectives = fs.readFileSync(path.join(WEB, 'data/objectives.ts'), 'utf8');
+  for (const [course, { sessions, leftOut }] of Object.entries(COVERAGE)) {
+    const re = new RegExp(`^\\s+'(${course}-s\\d+-obj\\d+)':\\s*["']`, 'gm');
+    const promptIds = [...prompts.matchAll(re)].map(m => m[1]);
+    const objectiveIds = [...objectives.matchAll(new RegExp(`id: '(${course}-s\\d+-obj\\d+)'`, 'g'))].map(m => m[1]);
+    assert.equal(new Set(promptIds).size, promptIds.length, `${course}: a question is written twice`);
+    for (const id of promptIds) assert.ok(objectiveIds.includes(id), `${id} is not an objective`);
+    const expected = objectiveIds.filter(id => sessions.includes(Number(id.match(/-s(\d+)-/)[1])) && !leftOut.includes(id));
+    assert.deepEqual([...promptIds].sort(), [...expected].sort(), course);
+  }
 });
