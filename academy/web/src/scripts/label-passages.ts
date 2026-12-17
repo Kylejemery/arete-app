@@ -21,87 +21,29 @@
 //   LABEL_PASSAGES=1 npx tsx src/scripts/label-passages.ts          # dry run
 //   LABEL_PASSAGES=1 APPLY=1 npx tsx src/scripts/label-passages.ts  # write
 //
+// A write refuses any work whose labels would differ from the database (a
+// hand correction would be undone) until the dry-run list has been read and
+// ALLOW_RELABEL=1 is added. Tests: node --test src/scripts/label-passages.test.mjs
+//
 // Also sets rag_corpus.translator for these works (used by Scribe's
 // reference lists) — it is currently null everywhere.
 
 import { readFileSync } from 'fs'
 import { join } from 'path'
 import { createAdminClient } from '../lib/supabase-admin'
+import {
+  STRIDE,
+  romanToInt,
+  findBoundaries,
+  findTokenBoundaries,
+  reconstructWords,
+  labelFor,
+  onAngerTokenMatcher,
+  type Boundary,
+  type MatcherState,
+} from './label-passages-lib'
 
 const SOURCE_DIR = join(__dirname, '../../../corpus-ingestion/source_texts')
-
-const ROMAN: Record<string, number> = { I: 1, V: 5, X: 10, L: 50, C: 100 }
-function romanToInt(s: string): number {
-  let n = 0
-  for (let i = 0; i < s.length; i++) {
-    const v = ROMAN[s[i]]
-    const next = ROMAN[s[i + 1]] ?? 0
-    n += v < next ? -v : v
-  }
-  return n
-}
-
-// A passage boundary: the word offset (in the file's word stream) where the
-// passage starts, and its label.
-interface Boundary {
-  offset: number
-  label: string
-}
-
-// Walk the file line by line, tracking the cumulative word count, and let a
-// per-work matcher decide when a line starts a new passage.
-type MatcherState = Record<string, number | string>
-
-function findBoundaries(
-  lines: string[],
-  matcher: (line: string, state: MatcherState) => string | null
-): Boundary[] {
-  const boundaries: Boundary[] = [{ offset: 0, label: 'front matter' }]
-  const state: MatcherState = {}
-  let offset = 0
-  for (const line of lines) {
-    const label = matcher(line, state)
-    if (label !== null) boundaries.push({ offset, label })
-    offset += line.split(/\s+/).filter(Boolean).length
-  }
-  return boundaries
-}
-
-function findTokenBoundaries(
-  tokens: string[],
-  tokenMatcher: (tokens: string[], i: number, state: MatcherState) => string | null
-): Boundary[] {
-  const boundaries: Boundary[] = [{ offset: 0, label: 'front matter' }]
-  const state: MatcherState = {}
-  for (let i = 0; i < tokens.length; i++) {
-    const label = tokenMatcher(tokens, i, state)
-    if (label !== null) boundaries.push({ offset: i, label })
-  }
-  return boundaries
-}
-
-// Rebuild the exact ingested word stream from the stored chunks: chunk 0 in
-// full, then each subsequent chunk minus its 50-word overlap. The overlap is
-// verified word-for-word, so the reconstruction is provably identical to the
-// original text.
-function reconstructWords(chunks: { chunk_index: number; chunk_text: string }[]): string[] {
-  const OVERLAP = 50
-  let words: string[] = []
-  for (const c of chunks) {
-    const w = c.chunk_text.split(/\s+/).filter(Boolean)
-    if (c.chunk_index === 0) {
-      words = w
-      continue
-    }
-    const tail = words.slice(-OVERLAP).join(' ')
-    const head = w.slice(0, OVERLAP).join(' ')
-    if (tail !== head) {
-      throw new Error(`reconstruction overlap mismatch at chunk ${c.chunk_index}`)
-    }
-    words = words.concat(w.slice(OVERLAP))
-  }
-  return words
-}
 
 interface WorkSpec {
   author: string
@@ -256,40 +198,11 @@ const WORKS: WorkSpec[] = [
     work: 'On Anger',
     file: null,
     translator: 'Aubrey Stewart',
-    tokenMatcher: (tokens, i, state) => {
-      if (tokens[i] === 'BOOK' && /^[123]$/.test(tokens[i + 1] ?? '')) {
-        state.book = parseInt(tokens[i + 1], 10)
-        state.next = 1
-        return null // the "1." token right after carries the label
-      }
-      if (!state.book) return null
-      const m = tokens[i].match(/^(\d+)\.$/)
-      if (m && parseInt(m[1], 10) === state.next) {
-        const n = state.next as number
-        state.next = n + 1
-        return `${state.book}.${n}`
-      }
-      return null
-    },
+    // Chapter 11 of Books 1 and 2 is OCR'd as "ll.": onAngerTokenMatcher
+    // reads it, so a rerun keeps the 2026-12-15 corrected labels.
+    tokenMatcher: onAngerTokenMatcher,
   },
 ]
-
-const STRIDE = 350 // CHUNK_SIZE 400 − OVERLAP 50
-
-function labelFor(boundaries: Boundary[], start: number, end: number): string {
-  // Passage in force at `start`, plus any passages beginning before `end`.
-  let first = boundaries[0]
-  for (const b of boundaries) {
-    if (b.offset <= start) first = b
-    else break
-  }
-  const spanned = boundaries.filter(b => b.offset > start && b.offset < end)
-  const last = spanned.length ? spanned[spanned.length - 1] : first
-  if (first.label === last.label) return first.label
-  if (first.label === 'front matter') return spanned.length === 1 ? last.label : `front matter–${last.label}`
-  if (last.label === 'end matter') return `${first.label}–end matter`
-  return `${first.label}–${last.label}`
-}
 
 const norm = (s: string) => s.replace(/\s+/g, ' ').trim()
 
@@ -306,16 +219,23 @@ async function main() {
 
     const { data: chunks, error } = await admin
       .from('rag_corpus')
-      .select('id, chunk_index, chunk_text, word_count')
+      .select('id, chunk_index, chunk_text, word_count, section_label')
       .eq('author', spec.author)
       .eq('work', spec.work)
       .eq('text_type', 'primary')
+      // Deprecated rows are superseded and stay as they are. They would also
+      // break the overlap check when the text is rebuilt from the chunks
+      // (On Anger's deprecated 18-word chunk 112).
+      .eq('deprecated', false)
       .order('chunk_index')
     if (error) throw new Error(error.message)
     if (!chunks?.length) { console.log('no chunks — skipped'); continue }
 
     let words: string[]
     let boundaries: Boundary[]
+    // Chunk start offsets, known exactly when the text is rebuilt from the
+    // chunks; null means the file's own 350-word stride.
+    let starts: Map<number, number> | null = null
     if (spec.file) {
       const raw = readFileSync(join(SOURCE_DIR, spec.file), 'utf8')
       words = raw.split(/\s+/).filter(Boolean)
@@ -323,7 +243,9 @@ async function main() {
     } else {
       // No source file on disk — rebuild the word stream from the chunks
       // (overlap-verified, so alignment is exact by construction).
-      words = reconstructWords(chunks)
+      const rebuilt = reconstructWords(chunks)
+      words = rebuilt.words
+      starts = rebuilt.starts
       boundaries = findTokenBoundaries(words, spec.tokenMatcher!)
       console.log('source: reconstructed from stored chunks')
     }
@@ -335,16 +257,17 @@ async function main() {
     // chunks: a partial duplicate). They can't be aligned to this file, so
     // they're labeled explicitly rather than guessed at.
     const fileChunkCount = Math.ceil(words.length / STRIDE)
-    const aligned = chunks.filter(c => c.chunk_index < fileChunkCount)
-    const appended = chunks.filter(c => c.chunk_index >= fileChunkCount)
+    const startOf = (chunkIndex: number) => starts?.get(chunkIndex) ?? chunkIndex * STRIDE
+    const aligned = chunks.filter(c => (starts ? starts.has(c.chunk_index) : c.chunk_index < fileChunkCount))
+    const appended = chunks.filter(c => !aligned.includes(c))
 
     // Alignment check: the first 8 words of every 25th aligned chunk must
-    // match the file's word stream at 350*i.
+    // match the word stream at its start (350*i for a file).
     let checked = 0
     let misaligned = 0
     for (let i = 0; i < aligned.length; i += 25) {
       const c = aligned[i]
-      const expected = norm(words.slice(c.chunk_index * STRIDE, c.chunk_index * STRIDE + 8).join(' '))
+      const expected = norm(words.slice(startOf(c.chunk_index), startOf(c.chunk_index) + 8).join(' '))
       const actual = norm(c.chunk_text.split(/\s+/).filter(Boolean).slice(0, 8).join(' '))
       checked++
       if (expected !== actual) {
@@ -356,37 +279,48 @@ async function main() {
       console.log(`ABORT ${spec.work}: ${misaligned}/${checked} sample chunks misaligned — file no longer matches the ingested text.`)
       continue
     }
-    console.log(`alignment: ${checked}/${checked} sample chunks match at stride ${STRIDE}`)
+    console.log(`alignment: ${checked}/${checked} sample chunks match ${starts ? 'their rebuilt offsets' : `at stride ${STRIDE}`}`)
 
-    let updated = 0
+    const planned: { c: (typeof aligned)[number]; label: string }[] = []
     const sample: string[] = []
     for (const c of aligned) {
-      const start = c.chunk_index * STRIDE
+      const start = startOf(c.chunk_index)
       const end = start + (c.word_count ?? c.chunk_text.split(/\s+/).filter(Boolean).length)
       const label = labelFor(boundaries, start, end)
       if (sample.length < 6 || c.chunk_index % 50 === 0) {
         sample.push(`  chunk ${c.chunk_index} → ${label}`)
       }
-      if (apply) {
+      planned.push({ c, label })
+    }
+    for (const c of appended) planned.push({ c, label: 'duplicate ingestion' })
+    console.log(sample.join('\n'))
+
+    // Labels in the database may have been corrected by hand since the last
+    // run (On Anger's 45 chapter labels on 2026-12-15). Never overwrite a
+    // label silently: list every change, and refuse to write a work that has
+    // any unless ALLOW_RELABEL=1 says the list was reviewed.
+    const changes = planned.filter(p => p.label !== p.c.section_label)
+    if (changes.length) {
+      console.log(`${changes.length} label(s) would change:`)
+      for (const p of changes) console.log(`  chunk ${p.c.chunk_index}: ${p.c.section_label ?? '(none)'} → ${p.label}`)
+    } else {
+      console.log('labels: all match the database')
+    }
+    if (apply && changes.length && process.env.ALLOW_RELABEL !== '1') {
+      console.log(`SKIPPED ${spec.work}: nothing written. Review the changes above, then rerun with ALLOW_RELABEL=1 to write them.`)
+      continue
+    }
+
+    if (apply) {
+      for (const { c, label } of planned) {
         const { error: upErr } = await admin
           .from('rag_corpus')
           .update({ section_label: label, translator: spec.translator })
           .eq('id', c.id)
         if (upErr) throw new Error(`chunk ${c.chunk_index}: ${upErr.message}`)
       }
-      updated++
     }
-    for (const c of appended) {
-      if (apply) {
-        const { error: upErr } = await admin
-          .from('rag_corpus')
-          .update({ section_label: 'duplicate ingestion', translator: spec.translator })
-          .eq('id', c.id)
-        if (upErr) throw new Error(`appended chunk ${c.chunk_index}: ${upErr.message}`)
-      }
-    }
-    console.log(sample.join('\n'))
-    console.log(`${apply ? 'UPDATED' : 'DRY RUN'}: ${updated} chunks labeled${appended.length ? ` · ${appended.length} appended duplicates marked` : ''} · translator = ${spec.translator}`)
+    console.log(`${apply ? 'UPDATED' : 'DRY RUN'}: ${aligned.length} chunks labeled${appended.length ? ` · ${appended.length} appended duplicates marked` : ''} · ${changes.length} label change(s) · translator = ${spec.translator}`)
   }
 }
 
