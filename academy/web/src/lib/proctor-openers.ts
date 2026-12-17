@@ -52,6 +52,13 @@ export function proctorOpener(courseId: string, sessionNumber: number, agentId =
  * session's own opening question, or, in a course with no openers yet (PHIL
  * 702 and later), one opening question of its own. With no review due, a session with
  * no opener still opens empty.
+ *
+ * With practice follow up (lib/proctor-methods.ts), `practice` carries the
+ * question about the last session's practice and the session it came from.
+ * With no review due it is the opener, marked so the reply that follows
+ * responds to the report. With a review due the review opens, and the reply
+ * to the review answer asks about the practice instead of the session's
+ * opener (the caller sees to that).
  */
 export function withOpener<T extends { role: 'user' | 'assistant'; content: string; timestamp?: number }>(
   thread: T[],
@@ -60,13 +67,16 @@ export function withOpener<T extends { role: 'user' | 'assistant'; content: stri
   agentId = 'socratic-proctor',
   now = Date.now(),
   review: { objective: string; text: string } | null = null,
+  practice: { session: number; text: string } | null = null,
 ): { messages: T[]; unsaved: T | null } {
   if (thread.length > 0) return { messages: thread, unsaved: null };
   if (agentId !== 'socratic-proctor') return { messages: thread, unsaved: null };
   const text = proctorOpener(courseId, sessionNumber, agentId);
-  if (!text && !review) return { messages: thread, unsaved: null };
+  if (!text && !review && !practice) return { messages: thread, unsaved: null };
   const opener = (review
     ? { role: 'assistant', content: review.text, timestamp: now, review: { objective: review.objective } }
-    : { role: 'assistant', content: text, timestamp: now }) as unknown as T;
+    : practice
+      ? { role: 'assistant', content: practice.text, timestamp: now, practice: { session: practice.session } }
+      : { role: 'assistant', content: text, timestamp: now }) as unknown as T;
   return { messages: [opener], unsaved: opener };
 }

@@ -23,15 +23,18 @@ const QUESTIONS = [
   { type: 'msq', question: 'Which are passions?', options: ['Fear', 'Joy', 'Distress', 'Caution'], correct: [0, 2], explanation: 'Fear and distress.' },
 ];
 
-test('PHIL 701 holds its answers, and only on a failed attempt', opts, async () => {
+test('the Proctor courses hold their answers, and only on a failed attempt', opts, async () => {
   const H = await load();
-  assert.equal(H.holdsQuizAnswers('phil-701'), true);
-  assert.equal(H.holdsQuizAnswers('phil-702'), false);
+  for (const c of ['phil-701', 'phil-702', 'phil-703', 'phil-704', 'phil-706', 'phil-707', 'phil-801']) {
+    assert.equal(H.holdsQuizAnswers(c), true, c);
+  }
+  assert.equal(H.holdsQuizAnswers('phil-705'), false);
   assert.equal(H.holdsQuizAnswers(undefined), false);
   assert.equal(H.answersHeld('phil-701', 'failed'), true);
   assert.equal(H.answersHeld('phil-701', 'passed'), false);
   assert.equal(H.answersHeld('phil-701', 'not_started'), false);
-  assert.equal(H.answersHeld('phil-801', 'failed'), false);
+  assert.equal(H.answersHeld('phil-801', 'failed'), true);
+  assert.equal(H.answersHeld('phil-705', 'failed'), false);
 });
 
 test('a held attempt marks only the picks the student got right', opts, async () => {

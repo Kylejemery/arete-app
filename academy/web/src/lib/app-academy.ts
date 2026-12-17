@@ -35,6 +35,7 @@ import { PHIL706_READING } from '@/data/phil706_reading';
 import { PHIL707_READING } from '@/data/phil707_reading';
 import { PHIL801_READING } from '@/data/phil801_reading';
 import { readingLink, type ReadingLink } from '@/data/reading-links';
+import { workedCase } from '@/data/worked-cases';
 
 // ── Shapes sent to the app ───────────────────────────────────────────────────
 
@@ -173,6 +174,39 @@ function practiceOf(pa: { coreIdea: string; assignment: string; duration: string
   return pa ? { coreIdea: pa.coreIdea, assignment: pa.assignment, duration: pa.duration, terms: pa.greekTerms ?? null } : null;
 }
 
+/**
+ * A session's worked case (data/worked-cases.ts) in the shape the app already
+ * shows, so it reaches the phone with no app update: the worked case as one
+ * more lesson part, the half done case as an exercise whose answer is the
+ * model completion, and the student's own case as an exercise with none.
+ */
+function addWorkedCase(lesson: AppLesson): void {
+  const wc = workedCase(lesson.courseId, lesson.sessionId);
+  if (!wc) return;
+  const stepLines = (texts: string[], from = 0) => texts.map((t, i) => `${from + i + 1}. ${wc.steps[from + i]}: ${t}`);
+  lesson.parts.push({
+    heading: 'Worked case',
+    paragraphs: [wc.worked.situation, ...stepLines(wc.worked.steps)],
+    tables: [],
+    callout: { label: 'The method', text: wc.method },
+  });
+  const from = wc.faded.given.length;
+  lesson.exercises.push({
+    label: 'Half done',
+    prompt: [
+      wc.faded.situation,
+      ...stepLines(wc.faded.given),
+      `Finish it: ${wc.steps.slice(from).map((st, i) => `${from + i + 1}. ${st}`).join('; ')}.`,
+    ].join('\n'),
+    answer: stepLines(wc.faded.answer, from).join('\n'),
+  });
+  lesson.exercises.push({
+    label: 'Your own case',
+    prompt: `${wc.own}\nSteps: ${wc.steps.map((st, i) => `${i + 1}. ${st}`).join('; ')}.`,
+    answer: null,
+  });
+}
+
 const webPathFor = (courseId: string, sessionId: number) => `/dashboard/courses/${courseId}?session=${sessionId}`;
 
 function base(courseId: string, sessionId: number, title: string): AppLesson {
@@ -249,6 +283,7 @@ export function appLesson(courseId: string, sessionId: number): AppLesson | null
     lesson.readings = readingsOf(s.preSeminarBriefing.requiredReading);
     lesson.practice = practiceOf(s.practiceAssignment);
     lesson.quiz = quizSummary(s.quiz);
+    addWorkedCase(lesson);
     return lesson;
   }
 
@@ -274,6 +309,7 @@ export function appLesson(courseId: string, sessionId: number): AppLesson | null
     }));
     lesson.practice = practiceOf(s.practiceAssignment);
     lesson.quiz = quizSummary(s.quiz);
+    addWorkedCase(lesson);
     return lesson;
   }
 

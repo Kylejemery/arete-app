@@ -5,7 +5,7 @@ import { PHIL_701_SESSIONS } from '@/data/phil701';
 import { getSeminarObjectives, type Objective } from '@/data/objectives';
 import { PHIL_702_SHAPE } from '@/lib/app-academy';
 import { cleanThread, practicumLine, type ThreadMessage } from '@/lib/proctor-prompt';
-import { ladderPointers } from '@/lib/proctor-ladder-store';
+import { sessionPointers } from '@/lib/proctor-sources';
 import type { LadderPointers } from '@/lib/proctor-ladder';
 import type { AreteTier } from '@/lib/tier';
 
@@ -60,7 +60,7 @@ export function proctorSession(courseId: string, sessionId: number): ProctorSess
     rubric: objectives,
     capstone,
     assignedText: landing.assignedText,
-    pointers: ladderPointers(p701),
+    pointers: sessionPointers(courseId, sessionId),
   };
 }
 
