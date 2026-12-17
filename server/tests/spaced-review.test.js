@@ -33,7 +33,7 @@ const OBJECTIVES = [
 ];
 const passed = (session, at, missed = []) => ({ session, passedAt: at, missed });
 
-test('review runs in PHIL 701 to 704 only, and never in a capstone session', opts, async () => {
+test('review runs in PHIL 701 to 704 and 706 only, and never in a capstone session', opts, async () => {
   const R = await load();
   assert.equal(R.reviewEnabled('phil-701'), true);
   assert.equal(R.reviewEnabled('phil-701', true), false);
@@ -44,6 +44,9 @@ test('review runs in PHIL 701 to 704 only, and never in a capstone session', opt
   assert.equal(R.reviewEnabled('phil-704'), true);
   assert.equal(R.reviewEnabled('phil-704', true), false);
   assert.equal(R.reviewEnabled('phil-705'), false);
+  assert.equal(R.reviewEnabled('phil-706'), true);
+  assert.equal(R.reviewEnabled('phil-706', true), false);
+  assert.equal(R.reviewEnabled('phil-707'), false);
 });
 
 const loadOpeners = () => import(pathToFileURL(path.join(WEB, 'lib/proctor-openers.ts')).href);
@@ -337,6 +340,7 @@ test('every review question belongs to a PHIL 701 objective, and sessions 2 to 1
 const COVERAGE = {
   'phil703': { sessions: [1, 2, 3, 4, 5, 6, 7, 8, 9], leftOut: ['phil703-s3-obj4'] },
   'phil704': { sessions: [1, 2, 3, 4, 5, 6, 7, 8, 9], leftOut: [] },
+  'phil706': { sessions: [1, 2, 3, 4, 5], leftOut: [] },
 };
 
 test('the later courses have one question for each objective they review', () => {

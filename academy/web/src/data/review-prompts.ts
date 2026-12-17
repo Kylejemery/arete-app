@@ -25,6 +25,11 @@
 // PHIL 704, sessions 1 to 9 (session 11 is the capstone). The letters and
 // essays named are the ones the sessions teach; the quoted phrases are
 // the objectives' own words.
+//
+// PHIL 706, sessions 1 to 5 (session 7 is the capstone seminar, so a
+// question for session 6 would never be asked). The passages named are the
+// ones the sessions teach (Gorgias; Discourses 1.18, 1.28 and 1.29; On
+// Anger 1 to 3).
 
 import { SESSION_OBJECTIVES } from '@/data/objectives';
 import type { ReviewObjective } from '@/lib/spaced-review';
@@ -146,6 +151,28 @@ const REVIEW_PROMPTS: Record<string, Record<string, string>> = {
     'phil704-s9-obj1': 'Reconstruct the doctrine of On the Happy Life. Where does happiness come from, and where does pleasure come in?',
     'phil704-s9-obj2': "What is the strongest form of Seneca's answer to the charge that he lives worse than he speaks, and what is the strongest evidence against him that it never answers?",
     'phil704-s9-obj3': 'What is your own verdict on Seneca? Keep the doctrine, his sincerity and his life apart.',
+  },
+  'phil-706': {
+    'phil706-s1-obj1': 'State the Socratic thesis that no one does wrong willingly in your own words. Where, on this view, does every wrong act go wrong: in the willing or in the judging?',
+    'phil706-s1-obj2': 'In the Gorgias, the tyrant does "only what they think best" but "nothing which they will." Rebuild the argument: what does everyone will, and why does the tyrant fail to get it?',
+    'phil706-s1-obj3': 'Hamartia is an archery word, missing the mark. How does that picture of wrongdoing differ from the picture of a willful stepping across a known line?',
+    'phil706-s1-obj4': 'Put the strongest objection to intellectualism as an objector would: "I knew it was wrong and did it anyway." What would one clear case of that show?',
+    'phil706-s2-obj1': 'Why does Epictetus treat the wrongdoer like someone with impaired vision rather than as an enemy? What would you have to believe about the offender to stay angry with him?',
+    'phil706-s2-obj2': 'Using phantasia and sunkatathesis, say where the offender goes wrong. What is the impression, and what does he add to it?',
+    'phil706-s2-obj3': 'Take a theft or an insult from your own life, as in Discourses 1.18. What did the offender take to be good, and what mistaken judgment drove the act?',
+    'phil706-s2-obj4': 'Epictetus says the man who stole his lamp is the one actually harmed. What did the thief lose, and why does it count as harm on Stoic terms?',
+    'phil706-s3-obj1': 'What is the first movement in Seneca\'s account of anger, and why is it not yet anger? At what point does responsibility begin?',
+    'phil706-s3-obj2': 'Anger is made of a judgment with two clauses. State both in your own words, and say why refusing either one is enough to stop anger.',
+    'phil706-s3-obj3': 'A driver cuts you off and heat rises in your chest. Has anger occurred yet? What exactly would have to happen next for it to become anger?',
+    'phil706-s3-obj4': 'Why does the two movements doctrine make anger voluntary, and why does that make it something to eliminate rather than merely moderate?',
+    'phil706-s4-obj1': 'Someone defends anger as the right response to injustice. Rebuild Seneca\'s answer: why does justice need a judge whose judgment is undistorted?',
+    'phil706-s4-obj2': 'Without anger, what moves the sage to act hard against wrongdoing? Answer the claim that we need anger for motivation.',
+    'phil706-s4-obj3': 'Eliminating anger is not the same as shrugging at injustice. Give an example of firm corrective action taken without anger, and say what drives it.',
+    'phil706-s4-obj4': 'How does the modern anger management frame differ from the Stoic claim that anger can be eliminated, and why does elimination follow from sessions 1 and 2?',
+    'phil706-s5-obj1': 'State the full syllogism from intellectualism to the elimination of anger. Which premise does anger deny?',
+    'phil706-s5-obj2': 'Someone plans a harm for months and "knew what they were doing." What are they still mistaken about, and what did all that planning add to the error?',
+    'phil706-s5-obj3': 'Medea says she understands the evil she is about to do. On the Stoic reading, what false judgment about the good is she still acting on?',
+    'phil706-s5-obj4': 'Does this doctrine excuse wrongdoers? Separate explaining from excusing, and correction from retribution, and say which kind of responsibility survives.',
   },
 };
 
