@@ -50,7 +50,7 @@ export function proctorOpener(courseId: string, sessionNumber: number, agentId =
  * asks about, and the message is marked so the reply that follows and the
  * next assessment know what was asked. The Proctor's next reply then asks the
  * session's own opening question, or, in a course with no openers yet (PHIL
- * 702), one opening question of its own. With no review due, a session with
+ * 702 and later), one opening question of its own. With no review due, a session with
  * no opener still opens empty.
  */
 export function withOpener<T extends { role: 'user' | 'assistant'; content: string; timestamp?: number }>(

@@ -15,6 +15,12 @@
 // passages named (II.1, II.14, IV.3, V.20, VI.24, VIII.36, XI.18) are the ones
 // the sessions themselves teach, checked against Long's translation in the
 // corpus.
+//
+// PHIL 703, sessions 1 to 9, for the same reason (session 11 is the
+// capstone). Session 3's fourth objective is left out, as in PHIL 701: it is
+// a marker for PHIL 706 in Year 2. The passages named are the ones the
+// sessions teach (Discourses I.1, I.11, I.16, I.17, I.18, II.1, II.5, II.8,
+// II.10, II.16 to 18, III.2, III.5, III.22 to 24, IV.1; Enchiridion 5).
 
 import { SESSION_OBJECTIVES } from '@/data/objectives';
 import type { ReviewObjective } from '@/lib/spaced-review';
@@ -78,6 +84,35 @@ const REVIEW_PROMPTS: Record<string, Record<string, string>> = {
     'phil702-s9-obj2': 'What is Book XI.18, and what does it correct when you use it in the moment?',
     'phil702-s9-obj3': 'Think of a recent time you were angry. Run the diagnostic: which desire was frustrated?',
     'phil702-s9-obj4': 'Name two of the arguments against anger in Meditations XI.18. Which of them depend on the claim that wrongdoers err unwillingly?',
+  },
+  'phil-703': {
+    'phil703-s1-obj1': 'Discourses I.1 opens with one distinction. What is it, and what is the one thing given to us as fully our own?',
+    'phil703-s1-obj2': 'Why is prohairesis, the faculty of choice, by nature unenslavable? Why can even Zeus not compel your assent?',
+    'phil703-s1-obj3': 'Run the two-column audit on what is worrying you this week. Which item was hardest to place, and in which column did it belong?',
+    'phil703-s2-obj1': 'What is the true measure of progress (prokopē) for Epictetus, and why is mastering the texts of Chrysippus not it?',
+    'phil703-s2-obj2': 'Walk through how Epictetus questions the father who fled from his sick daughter (I.11). What does the exchange show about judgment?',
+    'phil703-s2-obj3': 'Think of the last few times you blamed someone or something. Where do they fall on the scale of Enchiridion 5, and what does that say about where you stand?',
+    'phil703-s3-obj1': 'Why does Epictetus hold that logic is necessary (I.17)? What can reason do that no other faculty can?',
+    'phil703-s3-obj2': 'Why does the wrongdoer deserve pity rather than anger (I.18), and why does that pity not mean leaving him alone?',
+    'phil703-s3-obj3': "Take one strong impression you had recently and put it through the assayer's test. What does it claim, is the good or harm it names within your prohairesis, and what is your verdict?",
+    'phil703-s4-obj1': 'Where does confidence belong and where does caution belong (II.1)? How do most people get the two the wrong way round?',
+    'phil703-s4-obj2': "Explain the image of the ball players (II.5). What is the ball, what is the play, and what does 'they can kill me, but they cannot harm me' mean?",
+    'phil703-s4-obj3': 'Take a high-stakes situation of your own and split it into the ball and the play. What would you judge yourself on afterwards?',
+    'phil703-s5-obj1': 'What does Epictetus mean in II.8 when he says your reason is a fragment of God, and what follows for how you regard people of any rank?',
+    'phil703-s5-obj2': 'How does II.10 have you find your duties? When two of your roles pull against each other, which ranks first, and why?',
+    'phil703-s5-obj3': 'Name three roles you hold. For one of them, what duty does it give you that you are not doing now?',
+    'phil703-s6-obj1': 'State the law of habit from II.18. What is the gap between the classroom and life that II.16 describes?',
+    'phil703-s6-obj2': 'According to II.17, people never disagree about their preconceptions. Where do their disputes actually begin? Give an example.',
+    'phil703-s6-obj3': 'Describe a habit you have tried to starve as II.18 prescribes. What was it, how many days did you count, and what kept or broke the count?',
+    'phil703-s7-obj1': 'Name the three fields of training in III.2, in order, and say why the discipline of desire has to come first.',
+    'phil703-s7-obj2': 'In I.16 Epictetus says that a nightingale does the work of a nightingale. What can the rational creature do that nothing else in nature can, and what is its work?',
+    'phil703-s7-obj3': 'Dedicate one real day as III.5 asks: which external would you hand back, and what is your post? If you have tried it, did you keep the post?',
+    'phil703-s8-obj1': 'What does the Cynic of III.22 prove about the good and externals, and why is he a limit case rather than a model most students should copy?',
+    'phil703-s8-obj2': 'What separates a teaching that is a show from one that is surgery (III.23)? Apply the exit test to something you have read, watched or heard lately.',
+    'phil703-s8-obj3': "Apply 'given back, not lost' (III.24) to someone or something you love. What did calling it a loan do to how present you were with it?",
+    'phil703-s9-obj1': 'What is the law of mastery in IV.1, and how does the census of supposedly free people show it?',
+    'phil703-s9-obj2': 'Why does the open door matter in IV.1 even though it is rarely used? What does its existence do to every threat?',
+    'phil703-s9-obj3': 'Name one of your own masters: something you cannot bear to lose, and who controls it. Which key have you revoked, or are you revoking, and how?',
   },
 };
 
