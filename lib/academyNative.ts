@@ -155,12 +155,20 @@ export interface AcademyQuiz {
     adminNotes: string | null;
   } | null;
   reveal: AcademyQuizReveal[] | null;
+  /**
+   * A failed attempt in a course that keeps its answers until the quiz is
+   * passed: grading and reveal then carry only the student's own right picks
+   * and no reference answers. Absent from older Academy deploys.
+   */
+  held?: boolean;
 }
 
 export interface AcademyQuizResult {
   attempt: { status: 'passed' | 'failed'; score: number; grading: AcademyQuizGrade[] };
   best: { status: string; score: number };
   reveal: AcademyQuizReveal[];
+  /** As AcademyQuiz.held. */
+  held?: boolean;
 }
 
 const quizPath = (courseId: string, sessionId: number) =>
