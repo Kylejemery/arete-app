@@ -1,20 +1,22 @@
 -- Justice Toward the People Around You, version 2.
 -- Version 1 cites "On Anger, 2.10" for the passage on pardoning a child and
 -- not being angry at what is done under compulsion. That passage is On Anger
--- 2.30 (corpus chunk 802f9b3b, Stewart 1889, chapter 30). Version 2 changes
--- only that citation; version 1 stays in rag_corpus, deprecated, as history.
+-- 2.30 (corpus chunk 802f9b3b, Stewart 1889, chapter 30). Version 2 cites
+-- 2.30, and in the same sentence gives Seneca's "father" where version 1
+-- paraphrased it as "a friend". Version 1 stays in rag_corpus, deprecated,
+-- as history.
 --
 -- Written by `node ingest-synthesis.js --emit-sql --file
 -- stoic-life-justice-how-to-treat-the-people-around-you.v2.md`, plus one step:
 -- each v2 chunk takes the embedding of the v1 chunk for the same section
 -- (chunk_index - 1000). Eight sections are word for word the same; the ninth
--- differs only in "2.10" -> "2.30". This loads v2 with no embedding API call,
--- so the nightly sync finds nothing to embed.
-
+-- differs in one sentence ("2.10" -> "2.30", "A friend? Consider what has
+-- been given." -> "A father? Consider what he has given."). This loads v2
+-- with no embedding API call, so the nightly sync finds nothing to embed.
 -- Justice Toward the People Around You, version 2: 9 chunks
 insert into public.corpus_synthesis_documents
   (doc_key, version, title, author, created_at, generated_with, reviewed_by, sources_used, regenerate_when, review_by, file_path, content_sha256)
-values ($q$stoic-life-justice-how-to-treat-the-people-around-you$q$, 2, $q$Justice Toward the People Around You$q$, $q$Arete (AI-assisted)$q$, $q$2026-10-14$q$::date, $q$claude-sonnet-4-6, Arete Synthesis Agent (Stoic Life mode)$q$, $q$Kyle$q$, array[$q$Seneca | Morals$q$, $q$Marcus Aurelius | Meditations$q$, $q$Musonius Rufus | Lectures$q$, $q$Diogenes Laërtius | Lives of Eminent Philosophers, Book VII$q$, $q$Epictetus | Discourses$q$, $q$Seneca | Clemency$q$]::text[], array[$q$World observation of 2026-10-12 superseded$q$]::text[], $q$2027-10-14$q$::date, $q$academy/corpus-ingestion/synthesis/stoic-life-justice-how-to-treat-the-people-around-you.v2.md$q$, $q$eea223ec13e48f9b5059f1adea8f87fceb2bbc1d18cf5852262684c07ef6eb9b$q$)
+values ($q$stoic-life-justice-how-to-treat-the-people-around-you$q$, 2, $q$Justice Toward the People Around You$q$, $q$Arete (AI-assisted)$q$, $q$2026-10-14$q$::date, $q$claude-sonnet-4-6, Arete Synthesis Agent (Stoic Life mode)$q$, $q$Kyle$q$, array[$q$Seneca | Morals$q$, $q$Marcus Aurelius | Meditations$q$, $q$Musonius Rufus | Lectures$q$, $q$Diogenes Laërtius | Lives of Eminent Philosophers, Book VII$q$, $q$Epictetus | Discourses$q$, $q$Seneca | Clemency$q$]::text[], array[$q$World observation of 2026-10-12 superseded$q$]::text[], $q$2027-10-14$q$::date, $q$academy/corpus-ingestion/synthesis/stoic-life-justice-how-to-treat-the-people-around-you.v2.md$q$, $q$bab111f9e6be518838cee2052c6432ff859810cf45ba2b13f5fe8f9b66a0ee6e$q$)
 on conflict (doc_key, version) do nothing;
 insert into public.rag_corpus (program_id, author, work, section_label, chunk_index, chunk_text, word_count, translator, source_url, edition_year, text_type, source_type, language, difficulty, verification_status, deprecated, synthesis_document_id)
 select v.*, sd.id from (values
@@ -67,7 +69,7 @@ Do not present this section as what any ancient author said.
 Review by: 2027-10-14. After that date, treat this application to the present as possibly out of date.
 Citing: cite the ancient or scholarly source this passage names, not this summary. Where it names none, say the point comes from an Arete synthesis.
 
-Whatever the scale of the world, the daily practice of justice begins in particular encounters. Someone speaks ill of you. A colleague takes credit for your work. A neighbor is thoughtless in a way that costs you time or peace. Seneca's On Anger offers a discipline for these moments: before responding, examine the disposition and purpose of the person who has wronged you. Is it a child? Pardon youth. A friend? Consider what has been given. Someone under compulsion? Then anger is simply unjust (On Anger, 2.30). This is not a technique for avoiding conflict. It is a structural habit of asking, before you react, whether you actually understand what happened and why. Marcus Aurelius returned to this in a single compressed instruction: "in every movement have respect to justice, and on the occasion of every impression maintain the faculty of comprehension" (Meditations, 4.13). The faculty of comprehension is what the Stoics called the capacity to hold an impression steady long enough to examine it before assenting. In practice, it means the pause before you reply to the message, the moment before you say what you feel to the person who has frustrated you.$q$, 194, $q$original$q$, $q$https://github.com/Kylejemery/arete-app/blob/main/academy/corpus-ingestion/synthesis/stoic-life-justice-how-to-treat-the-people-around-you.v2.md$q$, 2026, $q$synthesis$q$, $q$synthesis$q$, $q$english$q$, $q$Intermediate$q$, array[$q$interpretive$q$]::text[], true),
+Whatever the scale of the world, the daily practice of justice begins in particular encounters. Someone speaks ill of you. A colleague takes credit for your work. A neighbor is thoughtless in a way that costs you time or peace. Seneca's On Anger offers a discipline for these moments: before responding, examine the disposition and purpose of the person who has wronged you. Is it a child? Pardon youth. A father? Consider what he has given. Someone under compulsion? Then anger is simply unjust (On Anger, 2.30). This is not a technique for avoiding conflict. It is a structural habit of asking, before you react, whether you actually understand what happened and why. Marcus Aurelius returned to this in a single compressed instruction: "in every movement have respect to justice, and on the occasion of every impression maintain the faculty of comprehension" (Meditations, 4.13). The faculty of comprehension is what the Stoics called the capacity to hold an impression steady long enough to examine it before assenting. In practice, it means the pause before you reply to the message, the moment before you say what you feel to the person who has frustrated you.$q$, 194, $q$original$q$, $q$https://github.com/Kylejemery/arete-app/blob/main/academy/corpus-ingestion/synthesis/stoic-life-justice-how-to-treat-the-people-around-you.v2.md$q$, 2026, $q$synthesis$q$, $q$synthesis$q$, $q$english$q$, $q$Intermediate$q$, array[$q$interpretive$q$]::text[], true),
   ($q$stoicism-phd$q$, $q$Arete (AI-assisted)$q$, $q$Justice Toward the People Around You$q$, $q$Benefits, Ingratitude, and the Limits of Law$q$, 2008, $q$[ARETE SYNTHESIS: an AI-assisted summary written for teaching. Not a primary text and not published scholarship.]
 Document: Justice Toward the People Around You (version 2). Section: Benefits, Ingratitude, and the Limits of Law.
 Verification: interpretive: application or guidance, not a report of what the sources say.

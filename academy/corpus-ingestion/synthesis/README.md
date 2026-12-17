@@ -204,11 +204,13 @@ civilized food, fitter for wild animals, heavy and an obstacle to thinking.
 The same claim check found every other Musonius rule citing VIII, XI, XVI or
 XVIIIA still true of the filled text.
 
-Justice version 2 (2026-12-17) corrects one citation of version 1. "Then
+Justice version 2 (2026-12-17) corrects one sentence of version 1. "Then
 anger is simply unjust (On Anger, 2.10)" now cites 2.30: the child, the
 father, the woman and the man acting under orders are Seneca's list in
-chapter 30 of Book 2 (Stewart 1889; corpus chunk 2.29–2.30). Nothing else
-changed. Its migration (`20261217190000_synthesis_justice_v2_on_anger_citation`)
+chapter 30 of Book 2 (Stewart 1889; corpus chunk 2.29–2.30). The same
+sentence's "A friend? Consider what has been given." now reads "A father?
+Consider what he has given.", since Seneca's list has a father, not a
+friend. Nothing else changed. Its migration (`20261217190000_synthesis_justice_v2_on_anger_citation`)
 is the `--emit-sql` output plus one step that gives each v2 chunk the
 embedding of the v1 chunk for the same section, so loading it calls no
 embedding API.
