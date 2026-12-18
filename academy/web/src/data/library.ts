@@ -1096,7 +1096,7 @@ export const LIBRARY_ITEMS: LibraryItem[] = [
     year: 2002,
     type: 'encyclopedia',
     accessType: 'open-access',
-    url: 'https://iep.utm.edu/marcus',
+    url: 'https://iep.utm.edu/marcus-aurelius/',
     urlLabel: 'Internet Encyclopedia of Philosophy',
     description: "A short, plain introduction by a leading scholar of Roman Stoicism, written in 2002. Sections 1 and 2 give the life and the history of the notebook; 3c sets out the three areas of training taken from Epictetus; 3d treats the Meditations as written exercises; 3e covers the point of view of the cosmos. Read 3c beside Sellars's 2022 paper listed under session 2, where he changes his mind about how the three areas map onto physics, ethics and logic.",
     proctor: {
@@ -2094,7 +2094,7 @@ export const LIBRARY_ITEMS: LibraryItem[] = [
     year: 2020,
     type: 'paper',
     accessType: 'open-access',
-    url: "https://discovery-pp.ucl.ac.uk/10108618/1/Meckled-Garcia_Against_Online_Public_Shaming%20Acad%20Edu%20version%20Aug%202020.pdf",
+    url: "https://discovery.ucl.ac.uk/id/eprint/10108618/1/Meckled-Garcia_Against_Online_Public_Shaming%20Acad%20Edu%20version%20Aug%202020.pdf",
     urlLabel: "UCL Discovery (accepted manuscript)",
     description: "Social Theory and Practice 47.1 (2021), 1 to 31; the free copy is the accepted manuscript. The stronger case against: mass online shaming is an informal punishment that judges a whole character, denies due process and fails to show its targets equal respect. Read beside Billingham and Parr.",
     proctor: {
