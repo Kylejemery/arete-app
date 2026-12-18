@@ -1,0 +1,25 @@
+{
+  "files": {
+    "38427-tei.tei": {
+      "url": "https://github.com/GITenberg/The-World-As-Will-And-Idea--Vol.-1-of-3-_38427/blob/153d1323fa5943b6da2233d10e91c06a586e409f/38427-tei/38427-tei.tei",
+      "retrieved_at": "2026-12-14T19:30:00Z",
+      "sha256": "f836be1f7776718cee25e12e7a227b9439766207394a162544771551d0695b87",
+      "bytes": 1205803,
+      "note": "Project Gutenberg eBook #38427 (The World as Will and Idea, Vol. 1 of 3, tr. R. B. Haldane and J. Kemp), in Gutenberg's TEI, read from a shallow git clone of the GITenberg mirror at commit 153d1323fa5943b6da2233d10e91c06a586e409f. Its title page gives the printing transcribed: the Seventh Edition, London: Kegan Paul, Trench, Trübner & Co., 1909. The session's egress proxy refused www.gutenberg.org and archive.org, so fetch.js was not used and the file is read through localFiles, as for the Perseus files."
+    },
+    "40097-tei.tei": {
+      "url": "https://github.com/GITenberg/The-World-As-Will-And-Idea--Vol.-2-of-3-_40097/blob/ea47b6cf0437bd2ec8b53308da9300c1386373f0/40097-tei/40097-tei.tei",
+      "retrieved_at": "2026-12-14T19:30:00Z",
+      "sha256": "fcabacad927f05f04778795104c771fdbe29cc1d299ef06e0910e2c017fd68fb",
+      "bytes": 1107913,
+      "note": "Project Gutenberg eBook #40097 (The World as Will and Idea, Vol. 2 of 3, tr. R. B. Haldane and J. Kemp), in Gutenberg's TEI, read from a shallow git clone of the GITenberg mirror at commit ea47b6cf0437bd2ec8b53308da9300c1386373f0. Its title page gives the printing transcribed: the Sixth Edition, London: Kegan Paul, Trench, Trübner & Co., 1909. The session's egress proxy refused www.gutenberg.org and archive.org, so fetch.js was not used and the file is read through localFiles, as for the Perseus files."
+    },
+    "40868-tei.tei": {
+      "url": "https://github.com/GITenberg/The-World-As-Will-And-Idea--Vol.-3-of-3-_40868/blob/f17690ffb0c4d0d633bbc0e510d0d530dcb4287b/40868-tei/40868-tei.tei",
+      "retrieved_at": "2026-12-14T19:30:00Z",
+      "sha256": "5536c8bed03977a3f54a104f9e874d444a5800e302ca9cd8ed9faf917cd45ffa",
+      "bytes": 1206395,
+      "note": "Project Gutenberg eBook #40868 (The World as Will and Idea, Vol. 3 of 3, tr. R. B. Haldane and J. Kemp), in Gutenberg's TEI, read from a shallow git clone of the GITenberg mirror at commit f17690ffb0c4d0d633bbc0e510d0d530dcb4287b. Its title page gives the printing transcribed: the Sixth Edition, London: Kegan Paul, Trench, Trübner & Co., 1909. The session's egress proxy refused www.gutenberg.org and archive.org, so fetch.js was not used and the file is read through localFiles, as for the Perseus files."
+    }
+  }
+}

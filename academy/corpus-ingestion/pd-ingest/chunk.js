@@ -11,6 +11,10 @@
 // whole sections until the next one would pass the target size, and never
 // cross a parent. A section is never split: one longer than the maximum
 // becomes a chunk of its own and is reported, not cut.
+//
+// A section marked `cont: true` is the next part of a printed paragraph a
+// parser had to cut (pg-tei cuts paragraphs over 600 words at sentence ends):
+// it joins the section before it with a space, not a paragraph break.
 
 const { countWords } = require('./lib');
 
@@ -26,6 +30,10 @@ function pageRange(pages) {
   return ps.length === 1 ? ps[0] : `${ps[0]}–${ps[ps.length - 1]}`;
 }
 
+function joinSections(sections) {
+  return sections.map((s, i) => (i === 0 ? '' : s.cont ? ' ' : '\n\n') + s.text).join('');
+}
+
 function chunkSections(sections, opts = {}) {
   const { targetWords, maxWords, minWords } = { ...DEFAULTS, ...opts };
   const chunks = [];
@@ -36,7 +44,7 @@ function chunkSections(sections, opts = {}) {
     if (!cur) return;
     const first = cur.sections[0];
     const last = cur.sections[cur.sections.length - 1];
-    const text = cur.sections.map((s) => s.text).join('\n\n');
+    const text = joinSections(cur.sections);
     chunks.push({
       locator: first.cite == null ? null : locatorOf(first.cite, last.cite),
       parent: first.parent,
@@ -45,6 +53,7 @@ function chunkSections(sections, opts = {}) {
       word_count: countWords(text),
       printed_pages: pageRange(cur.sections.flatMap((s) => s.pages || [])),
       cites: cur.sections.map((s) => s.cite),
+      startsCont: !!cur.sections[0].cont,
     });
     cur = null;
   };
@@ -71,7 +80,7 @@ function chunkSections(sections, opts = {}) {
     const p = chunks[i - 1];
     if (c.word_count < minWords && c.parent === p.parent && p.word_count + c.word_count <= maxWords) {
       const cites = p.cites.concat(c.cites);
-      const text = `${p.chunk_text}\n\n${c.chunk_text}`;
+      const text = `${p.chunk_text}${c.startsCont ? ' ' : '\n\n'}${c.chunk_text}`;
       chunks.splice(i - 1, 2, {
         ...p,
         locator: p.locator == null ? null : locatorOf(cites[0], cites[cites.length - 1]),
@@ -83,7 +92,7 @@ function chunkSections(sections, opts = {}) {
     }
   }
 
-  return { chunks, warnings };
+  return { chunks: chunks.map(({ startsCont, ...c }) => c), warnings };
 }
 
 module.exports = { chunkSections, locatorOf, pageRange, DEFAULTS };

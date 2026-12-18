@@ -149,3 +149,22 @@ printed number. Chunks are cited "Fragment 6, pp. 106–107". The Circles of
 Concern exhibit quotes it, and `test/hierocles-taylor.test.js` checks each
 quotation against the transcription. Built only, not staged. Admission record:
 `docs/corpus/ADMISSIONS_2026-12-10_HIEROCLES_TAYLOR.md`.
+
+## Schopenhauer, The World as Will and Idea, Haldane & Kemp 1909 (2026-12-14)
+
+`schopenhauer-world-as-will-haldane-kemp-1909`: all three volumes of Haldane
+and Kemp's translation, from Project Gutenberg's own TEI files (#38427,
+#40097, #40868) in the GITenberg git mirror at pinned commits, through
+`localFiles` (gutenberg.org and archive.org were refused by the egress proxy).
+A new parser, `parsers/pg-tei.js`, reads Gutenberg's older PGTEI dialect:
+unnumbered `<div>`s opened by a `<head>`, which the source's `headAction`
+names (a unit, a sub-heading, text to skip). Each printed paragraph is a
+section; Schopenhauer's § numbers open sections inside the four Books. A
+paragraph over 600 words is cut at sentence ends into parts marked `cont`,
+which `chunk.js` joins with a space instead of a paragraph break (no other
+source has `cont`, and every other source builds to the same chunks, checked
+by hash). Schopenhauer's footnotes stay with his text as sections of their
+own, after the paragraph that calls them. Forty-three of the translators' own
+corrections to vol. 1 are applied as `parse.fixes`, keyed by volume. 1,581
+chunks, about 518,000 words. Built only, not staged. Admission record:
+`docs/corpus/ADMISSIONS_2026-12-14_SCHOPENHAUER_HALDANE_KEMP.md`.
