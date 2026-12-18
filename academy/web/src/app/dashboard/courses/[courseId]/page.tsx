@@ -55,6 +55,8 @@ import { PHIL707_READING } from '@/data/phil707_reading';
 import { PHIL_801_SESSIONS, type Phil801Session } from '@/data/phil801';
 import { PHIL801_READING } from '@/data/phil801_reading';
 import { getSeminarObjectives } from '@/data/objectives';
+import { objectivesView, standingOf, STANDING_LABEL } from '@/lib/objective-view';
+import SessionObjectives from '@/components/SessionObjectives';
 import StudentQuiz, { type QuizQuestion } from '@/components/StudentQuiz';
 import SeminarTrackCourse from '@/components/seminar-track/SeminarTrackCourse';
 import { ReadingControls, useReadingView } from '@/components/ReadingView';
@@ -1431,6 +1433,10 @@ function SeminarPage() {
   // ── Evaluator state (two-role architecture: the Proctor teaches, the
   // Evaluator judges; code gates completion) ──
   const [objectiveStatus, setObjectiveStatus] = useState<Record<string, { status: string; note?: string }>>({});
+  // Whether the saved marks for this session have been read. The lesson and
+  // quiz tabs show no marks until they have, so a student is never told
+  // "nothing assessed" before that is known.
+  const [objectiveMarks, setObjectiveMarks] = useState<'loading' | 'ready' | 'failed'>('loading');
   const [stagnation, setStagnation] = useState<Record<string, number>>({});
   const [suggestedRemediate, setSuggestedRemediate] = useState(false);
   // An objective still open after an evaluation: the Proctor's next reply asks
@@ -1594,12 +1600,13 @@ function SeminarPage() {
     setStagnation({});
     ladderRef.current = {};
     setLadder({});
-    if (rubric.length === 0) { setObjectiveStatus({}); return; }
+    if (rubric.length === 0) { setObjectiveStatus({}); setObjectiveMarks('ready'); return; }
+    setObjectiveMarks('loading');
     let cancelled = false;
     (async () => {
       const { data: { user } } = await supabase.auth.getUser();
       if (!user || cancelled) return;
-      const { data } = await supabase
+      const { data, error } = await supabase
         .from('objective_status')
         .select('objective_id, status, assessment_note')
         .eq('user_id', user.id)
@@ -1608,6 +1615,7 @@ function SeminarPage() {
       const map: Record<string, { status: string; note?: string }> = {};
       for (const r of data ?? []) map[r.objective_id as string] = { status: r.status as string, note: (r.assessment_note as string) ?? undefined };
       setObjectiveStatus(map);
+      setObjectiveMarks(error ? 'failed' : 'ready');
       if (ladderEnabled(courseId, capstone)) {
         const saved = await loadLadder(supabase, user.id, rubric.map(o => o.id));
         if (cancelled) return;
@@ -1824,6 +1832,7 @@ function SeminarPage() {
         stag[o.objective_id] = o.status === 'not_demonstrated' ? (stagnation[o.objective_id] ?? 0) + 1 : 0;
       }
       setObjectiveStatus(map);
+      setObjectiveMarks('ready');
       setStagnation(stag);
       // With the ladder on, an objective that stays open raises the help a
       // rung at a time; that takes the place of the change of approach.
@@ -2117,6 +2126,25 @@ function SeminarPage() {
           const isLocked = currentSession?.locked ?? false;
           const quizQs = getQuizQuestions(courseId, activeSessionId);
           const showQuizTab = !isLocked && quizQs.length > 0;
+          // The session's objectives with the student's marks, on the lesson
+          // and quiz tabs. It shows and decides nothing: the quiz alone
+          // passes a session, and the card says so.
+          const objectivesCard = (compact: boolean) => rubric.length === 0 ? null : (
+            <SessionObjectives
+              view={objectivesView({
+                objectives: rubric,
+                status: objectiveStatus,
+                quiz: quizQs.length === 0 ? 'none' : sessionProgress[activeSessionId] === 'passed' ? 'passed' : 'open',
+              })}
+              capstone={capstone}
+              marks={objectiveMarks}
+              compact={compact}
+              helped={ladderEnabled(courseId, capstone)
+                ? Object.fromEntries(rubric.map(o => [o.id, helpedLabel(ladder[o.id], objectiveStatus[o.id]?.status)]))
+                : undefined}
+              onOpenDialogue={view.fullPage ? undefined : () => setMobilePane('agent')}
+            />
+          );
           return (
             <div className={`${paneClass('lesson', pane, 'flex')} flex-1 min-h-0 flex-col overflow-hidden`}>
               {/* Tab bar — Lesson / Quiz */}
@@ -2148,19 +2176,23 @@ function SeminarPage() {
                   {isLocked ? (
                     <CompletionGateLock sessionId={activeSessionId} sessions={sessions} />
                   ) : activeTab === 'quiz' && quizQs.length > 0 ? (
-                    <StudentQuiz
-                      courseId={courseId}
-                      sessionId={activeSessionId}
-                      questions={quizQs}
-                      onSubmitted={refreshProgress}
-                      review={quizReview}
-                    />
+                    <>
+                      {objectivesCard(true)}
+                      <StudentQuiz
+                        courseId={courseId}
+                        sessionId={activeSessionId}
+                        questions={quizQs}
+                        onSubmitted={refreshProgress}
+                        review={quizReview}
+                      />
+                    </>
                   ) : (
                     <>
                       <LectureVideoBlock
                         sessionId={activeSessionId}
                         videoUrl={currentSession?.videoUrl}
                       />
+                      {objectivesCard(false)}
                       {phil701Session ? (
                         <>
                           <PreSeminarBriefing
@@ -2373,11 +2405,12 @@ function SeminarPage() {
                           className="flex items-start gap-2 text-xs leading-snug"
                           title={objectiveStatus[o.id]?.note}
                         >
-                          <span className={`mt-px flex-shrink-0 ${
+                          <span aria-hidden title={STANDING_LABEL[standingOf(st)]} className={`mt-px flex-shrink-0 ${
                             st === 'demonstrated' ? 'text-green-400' : st === 'partial' ? 'text-academy-gold' : 'text-academy-muted/50'
                           }`}>
                             {st === 'demonstrated' ? '●' : st === 'partial' ? '◐' : '○'}
                           </span>
+                          <span className="sr-only">{STANDING_LABEL[standingOf(st)]}:</span>
                           <span className={st === 'demonstrated' ? 'text-academy-muted/70' : 'text-academy-muted'}>
                             {o.description}
                             {helped && (
@@ -2390,7 +2423,7 @@ function SeminarPage() {
                   </ul>
                   {allObjectivesDemonstrated ? (
                     <p className="mt-2.5 text-green-400 text-xs font-semibold">
-                      ✓ All objectives demonstrated — the Proctor will conclude the seminar. Proceed to the quiz.
+                      ✓ All objectives shown. The Proctor will conclude the seminar. The quiz is what decides the pass.
                     </p>
                   ) : (
                     <>
