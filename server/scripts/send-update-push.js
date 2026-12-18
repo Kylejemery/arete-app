@@ -1,33 +1,38 @@
-// One-off: ask users still on an old iOS build to update from the App Store.
+// One-off: ask members still on an old iOS build to update from the App Store.
 //
-// Build 94 (v1.4.1) sends no Authorization header to /api/onboard-web and no
-// over-the-air update can reach it (fingerprint runtime policy), so its users
-// get errors the app cannot explain. Build 101 is live in the store. Approved
-// by Kyle on 2026-09-30, recipients and wording included.
+// December 2026 run: build 107 (1.4.5) is live in the store, but members on
+// build 101 (1.4.3) can't load main's over-the-air updates, so they miss the
+// native Academy, book notes, the reading streak and the 2027 Arete card.
+// Wording and audience approved by Kyle on 2026-12-08.
+//
+// (September 2026 run: build 94 to 101, same script, wording since replaced.)
 //
 // Recipients: every account with a push token that is not admin or internal
-// and has not been seen on a current build, meaning profiles.last_app_build is
-// unset or below MIN_CURRENT_BUILD, and no product_events row from the iOS
-// app (build 94 predates event logging, so any iOS event means a newer build).
-// There are no Android builds, so every push token is an iPhone.
+// and whose profiles.last_app_build is exactly TARGET_BUILD. Build 101 reports
+// its build number, so members whose build is unknown are left out. There are
+// no Android builds, so every push token is an iPhone. Duplicate tokens are
+// sent once.
 //
-// Dry run by default: prints the count and the recipients' emails. Sending
-// needs --send, and a network that can reach exp.host.
+// Dry run by default: prints the count and the recipients' emails, sends
+// nothing. Sending needs --send and a network that can reach exp.host.
 //
+//   cd server
 //   node scripts/send-update-push.js           # dry run
 //   node scripts/send-update-push.js --send    # send once
 //
+// Run --send once only. A chunk that errors is reported, not retried.
 // Needs SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY (server/.env).
 require('dotenv').config();
 const { createClient } = require('@supabase/supabase-js');
 const { Expo } = require('expo-server-sdk');
 
-const MIN_CURRENT_BUILD = 101;
-const TITLE = 'A new version of Arete';
-const BODY = 'The version on your phone is out of date, and some of it no longer works, the Future Self conversation among them. Update from the App Store to continue.';
-// No seedMessage, counselorName or route: build 94 neither seeds this into the
-// Cabinet thread nor routes the tap anywhere. A tap just opens the app.
-const DATA = { type: 'update_required', min_build: MIN_CURRENT_BUILD };
+const TARGET_BUILD = 101;
+const CURRENT_BUILD = 107;
+const TITLE = 'A new Arete is ready';
+const BODY = 'Kyle here. The new version of Arete is in the App Store. It brings Academy courses into the app, book notes, a daily reading streak and your 2027 Arete card. Update to get them.';
+// No route: a tap just opens the app, where build 101 also shows the
+// "new version" screen once its over-the-air prompt has loaded.
+const DATA = { type: 'update_available', current_build: CURRENT_BUILD };
 
 async function main() {
   const send = process.argv.includes('--send');
@@ -52,23 +57,13 @@ async function main() {
     .in('id', ids);
   if (pErr) throw new Error(`profiles: ${pErr.message}`);
 
-  const { data: events, error: eErr } = await supabase
-    .from('product_events')
-    .select('user_id')
-    .eq('platform', 'ios')
-    .not('app_version', 'is', null)
-    .in('user_id', ids);
-  if (eErr) throw new Error(`product_events: ${eErr.message}`);
-  const onNewerBuild = new Set(events.map(e => e.user_id));
-
   const profileById = new Map(profiles.map(p => [p.id, p]));
   const seenTokens = new Set();
   const recipients = [];
   for (const s of settings) {
     const p = profileById.get(s.user_id);
     if (!p || p.is_admin || p.is_internal) continue;
-    if (p.last_app_build != null && p.last_app_build >= MIN_CURRENT_BUILD) continue;
-    if (onNewerBuild.has(s.user_id)) continue;
+    if (p.last_app_build !== TARGET_BUILD) continue;
     if (!Expo.isExpoPushToken(s.expo_push_token) || seenTokens.has(s.expo_push_token)) continue;
     seenTokens.add(s.expo_push_token);
     recipients.push({ email: p.email, token: s.expo_push_token });
