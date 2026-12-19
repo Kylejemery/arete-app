@@ -2,19 +2,19 @@
   "course": "phil-705",
   "session_id": 10,
   "title": "Seminar I: The Conditional and Ethical Inference",
-  "generated_at": "2026-12-16T20:54:33.850Z",
+  "generated_at": "2026-12-19T17:18:03.832Z",
   "model": "claude",
   "models_used": [
     "claude"
   ],
   "effort": null,
   "method": "Written in a Claude thread from rag_corpus searches, no API run. Every quotation was checked against the stored passage by SQL.",
-  "sql_checked_at": "2026-12-11: 38 quotations and 18 cited passages checked against rag_corpus, 0 failed",
+  "sql_checked_at": "2026-12-11: 38 quotations and 18 cited passages checked against rag_corpus, 0 failed; 2026-12-19: one paragraph rewritten with no new quotation, every cited passage confirmed present and not deprecated",
   "status": "accepted",
   "problems": [],
   "stats": {
     "briefingWords": 402,
-    "sessionWords": 2565,
+    "sessionWords": 2635,
     "parts": 4,
     "distinctCites": 18
   },
@@ -141,7 +141,7 @@
           ]
         },
         {
-          "text": "Now put last session's tools to work. The lazy argument's conditionals say that recovery follows from fate whether or not you take medicine. By the conflict test, If fate wills that you recover, you recover whether or not you take medicine would need the falsity of the whole consequent, recovery whether or not you take medicine, to conflict with fate's willing your recovery. Chrysippus rejects the whether or not clause, because what fate wills is not a bare recovery but a compound, a recovery joined to a consultation, so the branch in which you do not consult is not left open. Read this way, his reply is not a metaphysical evasion. It is a claim that the lazy argument's conditionals are false, because their consequent describes the fated event wrongly.",
+          "text": "Now put last session's tools to work, one step at a time. The reconstruction is the course's own. The lazy argument needs this conditional: if fate wills that you recover, then you recover whether or not you take medicine. By the conflict test it is true only if fate's willing your recovery conflicts with the denial of its consequent. The denial of you recover whether or not you take medicine is that in at least one of the two cases, taking it or not taking it, you do not recover. Does that conflict with a fated recovery? Chrysippus says no. What is fated, on his account, is not a bare recovery but a compound, a recovery joined to a consultation. A world in which you would not have recovered without the physician is perfectly compatible with that fate, and is in fact the world the fate describes. So the antecedent and the denied consequent can stand together, and the conditional is false. Read this way, his reply is not a metaphysical evasion. It is a claim that the lazy argument's first premise fails the school's own test for a conditional, because its consequent says more than the fated event contains.",
           "cites": [
             "29bee12f-0e76-4ca9-af7e-8fc39eb115db",
             "05958d2e-5680-46e2-a7aa-bb5c95a250b7"

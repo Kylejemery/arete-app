@@ -2,19 +2,19 @@
   "course": "phil-705",
   "session_id": 13,
   "title": "The Liar Paradox and the Limits of Logic",
-  "generated_at": "2026-12-16T20:54:34.048Z",
+  "generated_at": "2026-12-19T17:17:51.053Z",
   "model": "claude",
   "models_used": [
     "claude"
   ],
   "effort": null,
   "method": "Written in a Claude thread from rag_corpus searches, no API run. Every quotation was checked against the stored passage by SQL.",
-  "sql_checked_at": "2026-12-11: 51 quotations and 22 cited passages checked against rag_corpus, 0 failed",
+  "sql_checked_at": "2026-12-11: 51 quotations and 22 cited passages checked against rag_corpus, 0 failed; 2026-12-19: 0 added quotations checked against rag_corpus and every cited passage confirmed present and not deprecated, 0 failed",
   "status": "accepted",
   "problems": [],
   "stats": {
     "briefingWords": 501,
-    "sessionWords": 2670,
+    "sessionWords": 3107,
     "parts": 4,
     "distinctCites": 22
   },
@@ -128,6 +128,13 @@
           ]
         },
         {
+          "text": "It is worth deriving the contradiction slowly, because the speed of Arnold's sentence hides how little is assumed. The layout is the course's own. Call what the man says L: L says that L is false. Now use the one principle the Stoics will not give up, that every proposition is either true or false, and try each side. Suppose L is true. Then things are as L says. L says that L is false. So L is false. Suppose instead that L is false. Then things are not as L says. L says that it is false, so it is not false, and by the same principle it must be true. Each supposition leads to its opposite. Three things did the work: the principle that every proposition is true or false, the ordinary link between a statement's being true and things being as it says, and the assumption that L is a proposition at all. Nothing else was used. Anyone who wants to escape must give up one of the three, and it will help to keep that short list beside you when Part 3 turns to the solutions Chrysippus rejected and the one he may have preferred.",
+          "cites": [
+            "b7b9c49e-5112-4c1d-b094-15d1ac63da3c",
+            "cbdc328a-d0df-4b2d-9b3c-0f681343fbe5"
+          ]
+        },
+        {
           "text": "Why should a Stoic care so much? Diogenes reports that the Stoics defined dialectic as \"the science of statements true, false, and neither true nor false.\" The phrase neither true nor false appears in that definition, but the proposition proper, the axiōma, was defined by the school as what is either true or false. Cicero's Academic speaker presses this directly: it is \"the foundation of dialectics, that whatever is enunciated\" is either true or false, and the Liar is a statement that will not sit on either side.",
           "cites": [
             "7b5b8c1e-e6ca-4515-a93d-5626c62d540c",
@@ -221,6 +228,12 @@
           "cites": [
             "e624f24d-83d0-4efd-98d3-19457ace3554",
             "6a33f045-1c35-4799-92d3-04fe5330989d"
+          ]
+        },
+        {
+          "text": "Set the argument out with the tools of the last two sessions and its difficulty becomes exact. The analysis is the course's own. There are eight conditional premisses, if two is few then three is few, and so on up to if nine is few then ten is few, and one simple premiss, two is few. From the simple premiss and the first conditional, the first indemonstrable gives three is few. That result and the second conditional give four is few, and the third thema lets each intermediate conclusion drop out as the chain moves on. Eight applications of the most secure form in Stoic logic lead to ten is few. Diogenes's wording can also be read as denying a conjunction at each step, that two is few and three is not, in which case the third indemonstrable does the work and the result is the same. So the argument cannot be faulted for its form. If the conclusion is false, a premiss is false, and since two is few can hardly be the one, some step in the chain must be. Yet each step looks as good as its neighbours, and a person who names one as the false one has claimed that a single unit turns few into not few. That is the bind. To accept every premiss is to accept the conclusion, and to reject a premiss is to draw a line nobody can defend.",
+          "cites": [
+            "e624f24d-83d0-4efd-98d3-19457ace3554"
           ]
         },
         {

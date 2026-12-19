@@ -2,21 +2,21 @@
   "course": "phil-705",
   "session_id": 9,
   "title": "Connectives and the Logic of Conditionals",
-  "generated_at": "2026-12-16T20:54:33.801Z",
+  "generated_at": "2026-12-19T17:17:50.896Z",
   "model": "claude",
   "models_used": [
     "claude"
   ],
   "effort": null,
   "method": "Written in a Claude thread from rag_corpus searches, no API run. Every quotation was checked against the stored passage by SQL.",
-  "sql_checked_at": "2026-12-11: 40 quotations and 23 cited passages checked against rag_corpus, 0 failed",
+  "sql_checked_at": "2026-12-11: 40 quotations and 23 cited passages checked against rag_corpus, 0 failed; 2026-12-19: 4 added quotations checked against rag_corpus and every cited passage confirmed present and not deprecated, 0 failed",
   "status": "accepted",
   "problems": [],
   "stats": {
     "briefingWords": 498,
-    "sessionWords": 3042,
+    "sessionWords": 3411,
     "parts": 4,
-    "distinctCites": 23
+    "distinctCites": 25
   },
   "usage": {},
   "cost_usd": 0,
@@ -273,6 +273,19 @@
           ]
         },
         {
+          "text": "Epictetus also shows the conflict test at work on the inferences people actually live by. Near the end of the Enchiridion he sets two pairs side by side. \"These reasonings do not cohere: I am richer than you, therefore I am better than you; I am more eloquent than you, therefore I am better than you.\" Then the repaired versions: \"I am richer than you, therefore my possessions are greater than yours: I am more eloquent than you, therefore my speech is superior to yours.\" Run the first pair as conditionals under the test of Part 2. If I am richer than you, I am better than you is true only if being richer conflicts with not being better. It plainly does not, since a rich scoundrel is no contradiction, so the conditional is false and the inference built on it proves nothing. The repaired conditional passes, because being richer and not having greater possessions cannot be combined. Epictetus's last line says why the first pair fails: \"But you are neither possession nor speech.\" The conclusion was about the person and the premise was about his property.",
+          "cites": [
+            "cbb88797-24a1-4ef3-b879-0c634bcf033a"
+          ]
+        },
+        {
+          "text": "Now compare what Philo's criterion would say. On a day when the speaker happens to be both richer and better, If I am richer than you, I am better than you has a true antecedent and a true consequent, and Philo counts it true. That is the practical danger of a weak conditional. It lets coincidence pass for connection, and many of the bad inferences in ethics are coincidences that have been promoted. The same test reaches the conditional behind a flash of resentment. Epictetus says: \"it is not he who reviles you or strikes you, who insults you, but it is your opinion about these things as being insulting.\" Put as a conditional, the angry person is reasoning: if he reviled me, I have been harmed. The Stoic asks whether being reviled conflicts with not being harmed, and answers that it does not, since the same words leave another hearer untouched. The application to anger is the course's own framing of Epictetus's sentence, but it shows why he thought a lesson in logic and a lesson in conduct were one lesson.",
+          "cites": [
+            "e709d03e-11c2-4d45-9f22-9355a7f85566",
+            "524a0d82-8e4b-4147-a8ef-0cfa6cb6d760"
+          ]
+        },
+        {
           "text": "He is also clear about the price of neglecting this. In another discourse he mocks the man who is elated by praise from someone who, \"in such small matters as a hypothetical syllogism,\" cannot see what follows from the hypothesis. The Roman Stoic did not want logic for its own sake; Zeller judges that Chrysippus erred in making the hypothetical rather than the categorical \"the original form of inference.\" But the Stoic answer, from Chrysippus to Epictetus, is consistent. A person who cannot tell what a conditional promises cannot tell when a premise has been slipped in, and a person who cannot tell that will give assent where it was not earned.",
           "cites": [
             "5686ae94-ba94-4b55-b9f9-ce124b697b04",
@@ -452,6 +465,22 @@
       "text_type": "primary"
     },
     {
+      "id": "cbb88797-24a1-4ef3-b879-0c634bcf033a",
+      "author": "Epictetus",
+      "work": "Enchiridion",
+      "locator": "44",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "e709d03e-11c2-4d45-9f22-9355a7f85566",
+      "author": "Epictetus",
+      "work": "Enchiridion",
+      "locator": "20",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
       "id": "5686ae94-ba94-4b55-b9f9-ce124b697b04",
       "author": "Epictetus",
       "work": "Discourses",
@@ -490,6 +519,8 @@
     "549c888b-0585-43eb-80ed-1e959d7eb678": "The axioms of the astrologers, then, are something of this sort ; \" If any one,\" say they, \" is born at the period when the dog-star rises, he will never be drowned in the sea \" Take care, Chrysippus, and defend your cause as well as you can, for Diodorus, a powerful logician, will have a great contest with you on this subject.",
     "fcdf4b9c-1f28-4d6b-89a3-936a405e584e": "",
     "7f047d3a-ebec-40a8-b0f4-93c6ee32aaf4": "What proposition is there which, by the employment of such means, cannot be changed from a conditional affirmative into a negative conjunctive ? ... There are many ways of enunciating a proposition, ... But there is no danger of their adopting it ; for it would be harder to understand these contortions of phraseology, than to learn with precision the rising and setting of every star in the heavens.",
+    "cbb88797-24a1-4ef3-b879-0c634bcf033a": "These reasonings do not cohere: I am richer than you, therefore I am better than you; I am more eloquent than you, therefore I am better than you. On the contrary these rather cohere, I am richer than you, therefore my possessions are greater than yours: I am more eloquent than you, therefore my speech is superior to yours. But you are neither possession nor speech.",
+    "e709d03e-11c2-4d45-9f22-9355a7f85566": "Remember that it is not he who reviles you or strikes you, who insults you, but it is your opinion about these things as being insulting.",
     "5686ae94-ba94-4b55-b9f9-ce124b697b04": "and if he praises anyone, is the man elated, when in such small matters as a hypothetical syllogism he who praises cannot see what is consequent on the hypothesis?",
     "ef102252-9e87-4f45-9ce9-417bb572e8fa": "No very high estimate can therefore be formed of the formal logic of the Stoics. ... Assuredly it was no improvement for Chrysippus to regard the hypothetical rather than the categorical as the original form of inference."
   }

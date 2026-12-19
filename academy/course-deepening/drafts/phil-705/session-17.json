@@ -2,21 +2,21 @@
   "course": "phil-705",
   "session_id": 17,
   "title": "Passions as False Judgments",
-  "generated_at": "2026-12-16T20:54:34.258Z",
+  "generated_at": "2026-12-19T17:17:51.186Z",
   "model": "claude",
   "models_used": [
     "claude"
   ],
   "effort": null,
   "method": "Written in a Claude thread from rag_corpus searches, no API run. Every quotation was checked against the stored passage by SQL.",
-  "sql_checked_at": "2026-12-11: 74 quotations and 21 cited passages checked against rag_corpus, 0 failed",
+  "sql_checked_at": "2026-12-11: 74 quotations and 21 cited passages checked against rag_corpus, 0 failed; 2026-12-19: 2 added quotations checked against rag_corpus and every cited passage confirmed present and not deprecated, 0 failed",
   "status": "accepted",
   "problems": [],
   "stats": {
     "briefingWords": 410,
-    "sessionWords": 3481,
+    "sessionWords": 3688,
     "parts": 4,
-    "distinctCites": 21
+    "distinctCites": 22
   },
   "usage": {},
   "cost_usd": 0,
@@ -120,6 +120,14 @@
           "text": "The two opinions lead to two strategies of consolation, and Cicero names their authors. \"There are some who think with Cleanthes, that the only duty of a comforter is to prove, that what one is lamenting is by no means an evil.\" That attacks the first opinion. \"But Chrysippus thinks that the main thing in comforting is, to remove the opinion from the person who is grieving, that to grieve is his bounden duty.\" That attacks the second. Between them Cicero places the Peripatetics, who argue \"that the evil is not great,\" and he lists the methods of Epicurus and the Cyrenaics as well.",
           "cites": [
             "c4fae32b-4e72-4e22-b54f-3db297b9560f"
+          ]
+        },
+        {
+          "text": "The same two-part structure can be found in anger, and Seneca points to it himself. Diogenes defines anger as \"a craving or desire to punish one who is thought to have done you an undeserved injury.\" Seneca, arguing that anger needs the mind's consent, says that to be angry is \"to join the two propositions, that we ought not to have been injured and that it is our duty to avenge our injuries.\" There they are, stated as propositions by a Stoic author: one about the event, that a wrong has been done to me, and one about the response, that retaliation is called for. Take a driver cut off in traffic who leans on the horn. The first opinion is that he has been wronged. The second is that the wrong ought to be answered. A friend in the passenger seat can attack either. He can say that the other driver did not see him, which goes after the first opinion, or that sounding the horn will mend nothing, which goes after the second. The traffic case is the course's own, but the analysis is Seneca's, and it shows that Cicero's two opinions are a general feature of the passions and not a peculiarity of grief.",
+          "cites": [
+            "b5719c02-ab31-4275-944b-d8597e5b6c1b",
+            "1b7ddd6e-64ad-4c19-8393-bf150a7545e7",
+            "f8df1b13-9250-40ad-a36a-11610dc179b6"
           ]
         },
         {
@@ -320,6 +328,14 @@
       "text_type": "primary"
     },
     {
+      "id": "f8df1b13-9250-40ad-a36a-11610dc179b6",
+      "author": "Seneca",
+      "work": "On Anger",
+      "locator": "2.1–2.2",
+      "translator": "Aubrey Stewart",
+      "text_type": "primary"
+    },
+    {
       "id": "16fb73e9-af59-4128-8d26-4fa0f880dc71",
       "author": "Cicero",
       "work": "Tusculan Disputations",
@@ -433,6 +449,7 @@
     "8d2ab274-ccba-4047-81e6-92e528f5416b": "I shall use the partitions and definitions of the Stoics in describing these perturbations; who seem to me to have shown very great acuteness on this question. ... is a commotion of the mind repugnant to reason, and against nature. Some of them define it even more briefly, saying that a perturbation is a somewhat too vehement appetite; but by too vehement they mean an appetite that recedes further from the constancy of nature. But they would have the divisions of perturbations to arise from two imagined goods, and from two imagined evils; and thus they become four:",
     "545205f9-d2df-45b0-989e-7aa9b95ad21d": "from the good proceed lust and joy ... joy having reference to some present good, and lust to some future one. They suppose fear and grief to proceed from evils: fear from something future, ... grief from something present; for whatever things are dreaded as approaching, always occasion grief when present.",
     "1b7ddd6e-64ad-4c19-8393-bf150a7545e7": "anger a craving or desire to punish one who is thought to have done you an undeserved injury. ... Pleasure is an irrational elation at the accruing of what seems to be choiceworthy; ... Also they say that there are three emotional states which are good, namely, joy, caution, and wishing. Joy, the counterpart of pleasure, is rational elation; caution, the counterpart of fear, rational avoidance; for though the wise man will never feel fear, he will yet use caution. And they make wishing the counterpart of desire (or craving), inasmuch as it is rational appetency.",
+    "f8df1b13-9250-40ad-a36a-11610dc179b6": "Our (the Stoics’) opinion is, that anger can venture upon nothing by itself, without the approval of mind: for to conceive the idea of a wrong having been done, to long to avenge it, and to join the two propositions, that we ought not to have been injured and that it is our duty to avenge our injuries, cannot belong to a mere impulse which is excited without our consent.",
     "16fb73e9-af59-4128-8d26-4fa0f880dc71": "But since we find that grief is removed by length of time, we have the greatest proof that the strength of it depends not merely on time, but on the daily consideration of it. For if the cause continues the same, and the man be the same, how can there be any alteration in the grief, if there is no change in what occasioned the grief, nor in him who grieves? Therefore it is from daily reflecting that there is no real evil in the circumstance for which you grieve, and not from the length of time, that you procure a remedy for your grief.",
     "62296063-1ff0-4a48-bb5f-382f53f7d0d5": "all the evil which there is in affliction has nothing natural in it, but is contracted by our own voluntary judgment of it, and the error of opinion. ... that a wise man is free from all sorrow, because it is vain, because it answers no purpose, because it is not founded in nature, but on opinion and prejudice, and is engendered by a kind of invitation to grieve, when once men have imagined that it is their duty to do so. When then we have subtracted what is altogether voluntary, that mournful uneasiness will be removed; yet some little anxiety, some slight pricking will still remain.",
     "1b1df25e-7a3e-4214-b9e2-5c628dea0f9c": "To the perturbation of Grief no good affection is named as bearing any resemblance; but we need not for that reason question but that the wise man may entertain some quiet form of sympathy for the troubles of others, and of regret for the blows which fortune deals to him in political disappointment or personal bereavement ... The ‘ good affections’ are possessed by the wise man only; ... The whole doctrine of ‘good affections’ may be conceived as an answer to those who accuse the Stoic of lack of feeling’; for the much derided ‘apathy’ of the school is substituted the doctrine of ‘eupathy.’ Wisdom is not to be compared to the surface of a frozen sea, but to that of a rippling river.",

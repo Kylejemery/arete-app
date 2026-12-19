@@ -2,19 +2,19 @@
   "course": "phil-705",
   "session_id": 2,
   "title": "The Lekton: What Language Is About",
-  "generated_at": "2026-12-16T20:54:33.513Z",
+  "generated_at": "2026-12-19T17:17:50.572Z",
   "model": "claude",
   "models_used": [
     "claude"
   ],
   "effort": null,
   "method": "Written in a Claude thread from rag_corpus searches, no API run. Every quotation was checked against the stored passage by SQL.",
-  "sql_checked_at": "2026-12-11: 43 quotations and 19 cited passages checked against rag_corpus, 0 failed",
+  "sql_checked_at": "2026-12-11: 43 quotations and 19 cited passages checked against rag_corpus, 0 failed; 2026-12-19: 1 added quotation checked against rag_corpus and every cited passage confirmed present and not deprecated, 0 failed",
   "status": "accepted",
   "problems": [],
   "stats": {
     "briefingWords": 474,
-    "sessionWords": 2651,
+    "sessionWords": 3235,
     "parts": 4,
     "distinctCites": 19
   },
@@ -107,6 +107,12 @@
           ]
         },
         {
+          "text": "Two simple tests show that the truth of what is said cannot live in the sound. First, one sound can carry two sayings. Diogenes records the school's definition: \"Verbal ambiguity arises when a word properly, rightfully, and in accordance with fixed usage denotes two or more different things,\" and his Greek example is a string of syllables that can mean either that a house has fallen three times or that a dancing girl has fallen. One sound, two things said, and one of them may be true while the other is false. Second, two sounds can carry one saying. It is day can be said in Greek and in Latin, and at noon both speakers have said something true though their sentences share no syllable. Sextus Empiricus, in a passage this course can report but not quote, has the Stoics make the same point from the hearer's side: people who do not know Greek hear the sound perfectly well and grasp nothing of what is signified. So the sound is neither enough for the saying nor needed for it. What is true or false has to be something else.",
+          "cites": [
+            "ccd12ad3-a59d-4677-b77f-629cc660b865"
+          ]
+        },
+        {
           "text": "Diogenes marks the place where that something enters by a series of distinctions. \"There is a difference between voice and speech; because, while voice may include mere noise, speech is always articulate.\" Articulate speech is still not enough: speech \"differs from a sentence or statement, because the latter always signifies something,\" and the Stoic example of a nonsense word, blituri, shows that a perfectly articulate sound may mean nothing at all. Finally: \"And to frame a sentence is more than mere utterance, for while vocal sounds are uttered, things are meant, that is, are matters of discourse.\" Hicks's phrase matters of discourse is his rendering of lekta. The sounds are uttered. What is meant is something else, and it is that something else this session is about.",
           "cites": [
             "eca76d01-abd9-4e94-bb11-aa8ae75e6fe9"
@@ -140,6 +146,14 @@
           "cites": [
             "ffa5a40e-c47f-409a-9c81-643f9e30b964",
             "ccd12ad3-a59d-4677-b77f-629cc660b865"
+          ]
+        },
+        {
+          "text": "Try the distinctions on a single case, which is the course's own. A Roman says Cato ambulat, and a Greek standing beside him says the same thing in Greek. Count what there is. There are two sounds, different in every syllable, each a body: struck air. There are two impressions, one in each speaker's soul, each a body in a certain state. There is one man, Cato, a body, moving his legs. And there is one thing said, that Cato is walking, which both speakers have said and which a third person can now deny. Ask of each item whether it can be true or false. The sounds cannot, since the same sounds made by a parrot assert nothing. The impressions are private, and when the third person disagrees he is not disagreeing with a state of someone's soul. Cato is a man, not a truth. Only the fourth item is left, and it is the only one of which there is exactly one. That is the lekton, and the count shows why the Stoics could not do without it.",
+          "cites": [
+            "eca76d01-abd9-4e94-bb11-aa8ae75e6fe9",
+            "ccd12ad3-a59d-4677-b77f-629cc660b865",
+            "d6addcd4-182f-4fa0-b1ea-4bbc6301da02"
           ]
         },
         {
@@ -223,6 +237,12 @@
           "cites": [
             "ccd12ad3-a59d-4677-b77f-629cc660b865",
             "2cd281a0-6e6b-454d-a3eb-c87ad8d3108e"
+          ]
+        },
+        {
+          "text": "The hardest question about the lekton is one the Stoics' own principle raises. If only bodies act, and the lekton is not a body, how does it ever reach a mind? A teacher's words change a pupil, and it seems that what changes him is what the words mean. Sextus reports a Stoic answer and attacks it at once. Some things, the Stoics said, produce an impression by contact, as a trainer takes a boy's hands and moves them through the drill. Other things are grasped without contact, as when the trainer stands off and goes through the movements for the boy to copy. The soul forms its impression in relation to the lekton and not by the lekton's agency. Sextus's reply is short: the trainer who stands at a distance is still a body, so the comparison assumes what it was meant to show. Sextus's text is outside this course's corpus, so the exchange is given here in outline only, but it is worth knowing, because it shows the school working inside the limit of Cleanthes's principle that only \"the corporeal by the corporeal\" can be affected. On one reading, which is the course's, the sound does the pushing, and the lekton is what a mind that knows the language makes of the push.",
+          "cites": [
+            "7d3e0290-0fd1-491c-8bb5-bcc2a0b05525"
           ]
         },
         {
@@ -401,7 +421,7 @@
     "6fc8fcf1-81e4-47b4-9ee1-e026eee78f33": "nothing real exists except what is material; whereas of what is incorporeal only a certain modified kind of Being can be predicated.",
     "c572fc1b-0fbb-4c1e-8f46-37b5ac420b62": "A judgement is that which is either true or false, Now, if it really is day, the judgement before us is true, but if not, it is false.",
     "da846961-db46-44ee-bbcb-9dbcbf74d196": "Now voice is a percussion of the air or the proper object of the sense of hearing, as Diogenes the Babylonian says in his handbook On Voice . While the voice or cry of an animal is just a percussion of air brought about by natural impulse, an utterance of reason, having the quality of coming to maturity at the age of fourteen. Furthermore, voice according to the Stoics is something corporeal: For whatever produces an effect is body; and voice, as it proceeds from those who utter it to those who hear it, does produce an effect. A statement or proposition is speech that issues from the mind and signifies something,",
-    "ccd12ad3-a59d-4677-b77f-629cc660b865": "Posidonius defines Dialectic as the science dealing with truth, falsehood, and that which is neither true nor false; whereas Chrysippus takes its subject to be signs and things signified. Such then is the gist of what the Stoics say in their theory of language. By verbal expression they mean that of which the content corresponds to some rational presentation. Of such expressions the Stoics say that some are complete in themselves and others defective.",
+    "ccd12ad3-a59d-4677-b77f-629cc660b865": "Posidonius defines Dialectic as the science dealing with truth, falsehood, and that which is neither true nor false; whereas Chrysippus takes its subject to be signs and things signified. Such then is the gist of what the Stoics say in their theory of language. By verbal expression they mean that of which the content corresponds to some rational presentation. Of such expressions the Stoics say that some are complete in themselves and others defective. Verbal ambiguity arises when a word properly, rightfully, and in accordance with fixed usage denotes two or more different things, so that at one and the same time we may take it in several distinct senses",
     "ffa5a40e-c47f-409a-9c81-643f9e30b964": "differing alike from the external object to which it refers, from the sound by which it is expressed, and from the power of mind which produces it. even the process of thought consists in a material change within the soul, and an uttered word, in a certain movement of the atmosphere. How far was it correct for the Stoics to speak of thoughts as existing, seeing they are not material,",
     "c39191c4-8868-4f0f-883b-951512de1e4e": "Your query is, whether the Stoic belief is true: that wisdom is a Good, but that being wise is not a Good. We of the Stoic school believe that the Good is corporeal, because the Good is active, and whatever is active is corporeal.",
     "db5b7b0e-f7b3-4db2-8c37-b452e9d6239b": "For I only wish to be a wise man in order to be wise",

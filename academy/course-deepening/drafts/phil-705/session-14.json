@@ -2,21 +2,21 @@
   "course": "phil-705",
   "session_id": 14,
   "title": "Epistemology: Knowledge, Opinion, and the Sage",
-  "generated_at": "2026-12-16T20:54:34.099Z",
+  "generated_at": "2026-12-19T17:17:51.097Z",
   "model": "claude",
   "models_used": [
     "claude"
   ],
   "effort": null,
   "method": "Written in a Claude thread from rag_corpus searches, no API run. Every quotation was checked against the stored passage by SQL.",
-  "sql_checked_at": "2026-12-11: 61 quotations and 18 cited passages checked against rag_corpus, 0 failed",
+  "sql_checked_at": "2026-12-11: 61 quotations and 18 cited passages checked against rag_corpus, 0 failed; 2026-12-19: 5 added quotations checked against rag_corpus and every cited passage confirmed present and not deprecated, 0 failed",
   "status": "accepted",
   "problems": [],
   "stats": {
     "briefingWords": 482,
-    "sessionWords": 2519,
+    "sessionWords": 2942,
     "parts": 4,
-    "distinctCites": 18
+    "distinctCites": 20
   },
   "usage": {},
   "cost_usd": 0,
@@ -142,6 +142,14 @@
           ]
         },
         {
+          "text": "Three everyday assents, which are the course's own examples, show how the classes come apart. You look out at noon and assent to It is day. The impression comes from what is, shows it as it is, and could not have come from anything else, so the assent is a comprehension, and it is one whether you are a sage or not. A neighbour tells you that the bridge is closed and you assent. Perhaps it is closed, but hearsay of that kind could just as well have reached you when the bridge was open, so the assent is opinion even if it turns out true. Then you watch a colleague leave early and assent to He is lazy. Here two things have been run together, and Epictetus separates them in the school's technical terms. Say that a man bathes quickly, he advises, and not that he bathes badly, so that you do not \"comprehend some appearances which are capable of being comprehended, but to assent to others.\" The early departure was grasped. The laziness was added. The cases bring out a point the ladder can hide: opinion is not a kind of subject matter. The same person, about the same event, can have a comprehension and an opinion at once, and the work is to tell them apart.",
+          "cites": [
+            "0c99ba43-5cf5-4eb4-895e-fa1e3df3eee6",
+            "862c6685-81ae-411d-bb06-e646d001db5d",
+            "a8d4fb15-aace-473a-b02c-ed1f8385a33e"
+          ]
+        },
+        {
           "text": "Why does Varro say comprehension is \"neither among what was right or what was wrong\"? I take this to mean that a comprehension is not yet a virtuous act or a vicious one. When a sage grasps that it is day, that grasp belongs to a mind in which nothing is loose, and it is part of knowledge. When a fool grasps the same thing, it belongs to a mind full of opinions, and it is a true belief that he could still be argued out of. The act is the same; what surrounds it differs. This is my reconstruction from Cicero and Diogenes, not a doctrine either states in these words.",
           "cites": [
             "862c6685-81ae-411d-bb06-e646d001db5d",
@@ -207,6 +215,12 @@
           "text": "If knowledge belongs only to the wise, the obvious question is whether anyone has it. Cicero's Academic speaker presses the point with relish. Zeno and Antiochus, he says, \"deny that any of you know anything,\" and \"no one except a wise man knows one single thing.\" After describing the gripped fist he adds: \"But even those who are themselves wise men do not venture to say so, nor any one who has ever lived and been a wise man.\" The Stoic theory seems to make knowledge something no one has.",
           "cites": [
             "4efe45f7-9f29-4a94-94c1-6c2cbc23bc22"
+          ]
+        },
+        {
+          "text": "The Academic case can be stated as a single argument, and Cicero's speaker states it. \"If the wise man ever assents to anything, he will likewise sometimes form opinions: but he never will form opinions: therefore he will never assent to anything.\" The form is the second indemonstrable of Session 11, so the argument is valid, and all three parties to the debate knew it. They differed over which premiss to hold. \"This conclusion was approved of by Arcesilas\": he kept both premisses and accepted that the wise man assents to nothing. Carneades, the report continues, \"sometimes granted that minor premiss, that the wise man did at times assent,\" and then had to allow that the wise man holds opinions. The Stoics kept the second premiss and attacked the first. In Cicero's words the conditional \"is denied by the Stoics and their follower on this point, Antiochus,\" because they held that some impressions can be told apart from false ones, so that a person may assent to those and never opine. Seen this way, the theory of comprehension in Part 2 is not a decoration. It is the Stoic reason for rejecting one premiss of a valid argument whose conclusion would end their philosophy.",
+          "cites": [
+            "a71a0e44-454a-4bd8-a760-70f7d66d7569"
           ]
         },
         {
@@ -335,6 +349,14 @@
       "text_type": "scholarship"
     },
     {
+      "id": "0c99ba43-5cf5-4eb4-895e-fa1e3df3eee6",
+      "author": "Epictetus",
+      "work": "Enchiridion",
+      "locator": "45",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
       "id": "dfecb012-a5f9-4b35-a128-1b8216ae761a",
       "author": "Epictetus",
       "work": "Discourses",
@@ -356,6 +378,14 @@
       "work": "Discourses",
       "locator": "2.26",
       "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "a71a0e44-454a-4bd8-a760-70f7d66d7569",
+      "author": "Cicero",
+      "work": "Academica",
+      "locator": "2.66–2.67",
+      "translator": "C.D. Yonge",
       "text_type": "primary"
     },
     {
@@ -410,9 +440,11 @@
     "675f68f4-aa92-4260-9c04-e116116e4051": "He stretched out his fingers and shewed the open palm, saying ‘Such is a picture’ He partially contracted his fingers, and said ‘This is assent.",
     "e361a079-2ced-4b35-af25-7fae8337bf08": "The foundations of his state must be surely laid, not upon the changing tide of opinion, but on the rock of knowledge. That a wise man should hesitate, change his views, withdraw his advice, he felt would be a bitter reproach ... But it is for the man to consider well whether this suggestion is true, and only to give his ‘assent’ ... when he is so assured. Assent is an act of the will, and therefore in our power.",
     "ebf69c58-f453-4bf6-9175-d0b43b16d665": "The Stoics can only reply by pointing to a relative, but not to an absolute, test—the degree of strength with which certain perceptions force themselves on our notice. By itself a perception does not necessarily carry conviction or assent ... for there can be no assent until the faculty of judgment is directed towards the perception, either for the purpose of allowing or of rejecting it, truth and error residing in judgment. Assent therefore, generally speaking, rests with us, as does also the power of decision; and a wise man differs from a fool quite as much by conviction as by action. Some of our perceptions are, however, of such a kind that they at once oblige us to bestow on them assent",
+    "0c99ba43-5cf5-4eb4-895e-fa1e3df3eee6": "Does a man bathe quickly (early)? do not say that he bathes badly, but that he bathes quickly. For before you shall have determined the opinion, how do you know whether he is acting wrong? Thus it will not happen to you to comprehend some appearances which are capable of being comprehended, but to assent to others.",
     "dfecb012-a5f9-4b35-a128-1b8216ae761a": "Imagine (persuade yourself), if you can, that it is now night. It is not possible. Take away your persuasion that it is day. It is not possible. ... When then any man assents to that which is false, be assured that he did not intend to assent to it as false, for every soul is unwillingly deprived of the truth, as Plato says; but the falsity seemed to him to be true. ... She thought that to indulge her passion and take vengeance on her husband was more profitable than to spare her children. It was so; but she was deceived. Show her plainly that she is deceived, and she will not do it",
     "c3b74da1-fddb-4143-94a1-64d514c70528": "The material for the wise and good man is his own ruling faculty ... The business of the wise and good man is to use appearances conformably to nature: and as it is the nature of every soul to assent to the truth, to dissent from the false, and to remain in suspense as to that which is uncertain; so it is its nature to be moved towards the desire of the good, and to aversion from the evil",
     "6c74e73c-4d59-4c2c-b56c-e9c425481315": "when it does understand the contradiction, it must of necessity avoid the contradiction and avoid it as much as a man must dissent from the false when he sees that a thing is false; but so long as this falsehood does not appear to him, he assents to it as to truth. ... Show the rational governing faculty a contradiction, and it will withdraw from it; but if you do not show it, rather blame yourself than him who is not persuaded.",
+    "a71a0e44-454a-4bd8-a760-70f7d66d7569": "If the wise man ever assents to anything, he will likewise sometimes form opinions: but he never will form opinions: therefore he will never assent to anything. This conclusion was approved of by Arcesilas, for it confirmed both his first and second proposition. But Carneades sometimes granted that minor premiss, that the wise man did at times assent: then it followed that he also was at times guided by opinion; which you will not allow; and you are right, as it seems to me: but the first proposition, that the wise man, if he expresses assent, must also be guided by opinion, is denied by the Stoics and their follower on this point, Antiochus.",
     "5d64bfdf-6477-42e4-a4ff-2dd5b85638d1": "Has that friend of yours already made you believe that he is a good man? And yet it is impossible in so short a time for one either to become good or be known as such. ... I mean one of the second grade, like your friend. For one of the first class perhaps springs into existence, like the phoenix, only once in five hundred years. ... This man, however, of whom you spoke, is still far from the state which he professes to have reached.",
     "b9591360-b24d-4a82-bc36-1a0e1d326365": "who have already laid aside all passions and vices, who have learned what things are to be embraced; but their assurance is not yet tested. They have not yet put their good into practice, yet from now on they cannot slip back into the faults which they have escaped. They have already arrived at a point from which there is no slipping back, but they are not yet aware of the fact ... It has now been vouchsafed to them to enjoy their good, but not yet to be sure of it. ... because no one is beyond the dangers of evil except him who has cleared himself of it wholly.",
     "15593449-2722-44a7-b363-96dd6cb07efe": "The second class is composed of those who have laid aside both the greatest ills of the mind and its passions, but yet are not in assured possession of immunity. For they can still slip back into their former state. 14. The third class are beyond the reach of many of the vices and particularly of the great vices, but not beyond the reach of all. They have escaped avarice, for example, but still feel anger ... they scorn death, but are in terror of pain.",

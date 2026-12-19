@@ -2,21 +2,21 @@
   "course": "phil-705",
   "session_id": 11,
   "title": "The Five Indemonstrables",
-  "generated_at": "2026-12-16T20:54:33.914Z",
+  "generated_at": "2026-12-19T17:17:51.004Z",
   "model": "claude",
   "models_used": [
     "claude"
   ],
   "effort": null,
   "method": "Written in a Claude thread from rag_corpus searches, no API run. Every quotation was checked against the stored passage by SQL.",
-  "sql_checked_at": "2026-12-11: 32 quotations and 19 cited passages checked against rag_corpus, 0 failed",
+  "sql_checked_at": "2026-12-11: 32 quotations and 19 cited passages checked against rag_corpus, 0 failed; 2026-12-19: 2 added quotations checked against rag_corpus and every cited passage confirmed present and not deprecated, 0 failed",
   "status": "accepted",
   "problems": [],
   "stats": {
     "briefingWords": 350,
-    "sessionWords": 2526,
+    "sessionWords": 2843,
     "parts": 4,
-    "distinctCites": 19
+    "distinctCites": 21
   },
   "usage": {},
   "cost_usd": 0,
@@ -162,6 +162,20 @@
           "cites": [
             "dbaf3427-c4d5-4f04-bd95-b5c332606b3a",
             "f9d254ff-01b0-4b37-b98d-9d71132839a9"
+          ]
+        },
+        {
+          "text": "The forms are easiest to believe in when you catch them in a text that was not written to illustrate them. Take the most quoted chapter of the Enchiridion. Epictetus says that death is nothing terrible, \"for if it were, it would have seemed so to Socrates.\" Written out, the reasoning is: if death were terrible, it would have seemed terrible to Socrates; it did not seem terrible to Socrates; therefore death is not terrible. That is the second indemonstrable, and Epictetus has left its minor premiss unstated because his hearers knew how Socrates died. Stating the form does two useful things. It shows that the argument is valid, so anyone who rejects the conclusion must reject a premiss. And it shows which premiss carries the weight: the conditional, which claims that Socrates would not have missed a real evil. A reader who doubts the argument now knows exactly where to push.",
+          "cites": [
+            "d55a3201-ab5b-4bd8-9c04-aa71b3dac66b",
+            "dbaf3427-c4d5-4f04-bd95-b5c332606b3a"
+          ]
+        },
+        {
+          "text": "The fifth form turns up where the Stoics argue by elimination. Diogenes reports Chrysippus's ground for the claim that every animal is attached to itself from birth: \"for it was not likely that nature should estrange the living thing from itself or that she should leave the creature she has made without either estrangement from or affection for its own constitution.\" Session 7 set this out as three options, of which two are struck off. In schematic form: either the first or the second or the third; not the first; not the second; therefore the third. That is the fifth indemonstrable applied twice, the first application leaving a shorter disjunction for the second to finish. Both analyses are the course's own. Two lessons follow for your practice. Real arguments usually leave a premiss unspoken, and the first job of analysis is to supply it. And a disjunction with three members is handled one member at a time, which is the business of the next session.",
+          "cites": [
+            "cb38aee8-3775-4638-96e0-1881d8d23f42",
+            "dbaf3427-c4d5-4f04-bd95-b5c332606b3a"
           ]
         }
       ]
@@ -339,6 +353,22 @@
       "text_type": "paper_summary"
     },
     {
+      "id": "d55a3201-ab5b-4bd8-9c04-aa71b3dac66b",
+      "author": "Epictetus",
+      "work": "Enchiridion (tr. Long)",
+      "locator": "5",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "cb38aee8-3775-4638-96e0-1881d8d23f42",
+      "author": "Diogenes Laërtius",
+      "work": "Lives of Eminent Philosophers, Book VII",
+      "locator": "7.84–7.87",
+      "translator": "R.D. Hicks",
+      "text_type": "primary"
+    },
+    {
       "id": "8026da9e-bbf9-4a39-b1e7-d2ca5604b7ca",
       "author": "Eduard Zeller",
       "work": "The Stoics, Epicureans and Sceptics",
@@ -422,6 +452,8 @@
     "0b12119b-5019-4600-98b9-20bc2cc1139a": "An argument, according to the followers of Crinis, consists of a major premiss, a minor premiss, and a conclusion, such as for example this: “If it is day, it is light; but it is day, there",
     "3fb549bd-cfe1-420d-925d-413d3f1bbcbb": "Proof is ‘speech on every subject gathering what is less clear from that which is more clear™’ Its most important form is the syllogism, of which Chrysippus recognises five forms: ... All these matters admit of endless qualifications, subdivisions, and developments, and were therefore serviceable to those Stoi¢s who were before all things makers of books",
     "4d2bce88-d7d7-4b9e-af84-ef824da42aa6": "",
+    "d55a3201-ab5b-4bd8-9c04-aa71b3dac66b": "Men are disturbed not by the things which happen, but by the opinions about the things: for example, death is nothing terrible, for if it were, it would have seemed so to Socrates; for the opinion about death, that it is terrible, is the terrible thing.",
+    "cb38aee8-3775-4638-96e0-1881d8d23f42": "for it was not likely that nature should estrange the living thing from itself or that she should leave the creature she has made without either estrangement from or affection for its own constitution. We are forced then to conclude that nature in constituting the animal made it near and dear to itself;",
     "8026da9e-bbf9-4a39-b1e7-d2ca5604b7ca": "There are, according to Chrysippus, [237] who herein adopted the division of Theophrastus, five original forms of hypothetical inference, the accuracy of which is beyond dispute, and to which all other forms of inference may be referred and by which they may be tested. [238] Yet even among these five, importance is attached to some in which the same sentence is repeated tautologically in the form of a conclusion, [239] which proves how mechanical and barren must have been the formalism with which the Stoic logic abounds.",
     "8e7bb081-9d8b-481f-b3ac-57183751efa5": "According to Diog. 79, Sext. Pyrrh. ii. 157, others added other forms of ἀναπόδεικτοι. Cic., in adding a sixth and seventh (Top. 14, 57), must have been following these authorities.",
     "6a33f045-1c35-4799-92d3-04fe5330989d": "On the Analysis of Syllogisms, one book. ... Syllogistic Arguments by Resolution in Indemonstrable Arguments, one book.",

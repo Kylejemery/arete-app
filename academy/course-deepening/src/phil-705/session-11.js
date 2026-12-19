@@ -11,7 +11,7 @@ module.exports = {
   course: 'phil-705',
   session: 11,
   title: 'The Five Indemonstrables',
-  sqlChecked: '2026-12-11: 32 quotations and 19 cited passages checked against rag_corpus, 0 failed',
+  sqlChecked: '2026-12-11: 32 quotations and 19 cited passages checked against rag_corpus, 0 failed; 2026-12-19: 2 added quotations checked against rag_corpus and every cited passage confirmed present and not deprecated, 0 failed',
   refs: {
     dl72: DL('14f8f3d9-bf33-4ed6-a6ed-ae36b9bfdc6b', '7.72–7.74'),
     dl74: DL('0b12119b-5019-4600-98b9-20bc2cc1139a', '7.74–7.77'),
@@ -32,6 +32,8 @@ module.exports = {
     matesFourFive: MATES('4d2bce88-d7d7-4b9e-af84-ef824da42aa6'),
     matesInvalid: MATES('6dea256b-8bed-46db-9df4-e015a90e5636'),
     matesPrantl: MATES('c4e1d2cf-5d91-45db-9a42-0c3d36cf3102'),
+    ench5: { id: 'd55a3201-ab5b-4bd8-9c04-aa71b3dac66b', author: 'Epictetus', work: 'Enchiridion (tr. Long)', locator: '5', translator: 'George Long', text_type: 'primary' },
+    dl85: { id: 'cb38aee8-3775-4638-96e0-1881d8d23f42', author: 'Diogenes Laërtius', work: 'Lives of Eminent Philosophers, Book VII', locator: '7.84–7.87', translator: 'R.D. Hicks', text_type: 'primary' },
   },
   excerpts: {
     dl72: `This conjunction guarantees that one or other of the alternatives is false. ... A hypothetical proposition is therefore true, if the contradictory of its conclusion is incompatible with its premiss, e.g. “If it is day, it is light.”`,
@@ -53,6 +55,8 @@ module.exports = {
     matesFourFive: '',
     matesInvalid: '',
     matesPrantl: '',
+    ench5: `Men are disturbed not by the things which happen, but by the opinions about the things: for example, death is nothing terrible, for if it were, it would have seemed so to Socrates; for the opinion about death, that it is terrible, is the terrible thing.`,
+    dl85: `for it was not likely that nature should estrange the living thing from itself or that she should leave the creature she has made without either estrangement from or affection for its own constitution. We are forced then to conclude that nature in constituting the animal made it near and dear to itself;`,
   },
   briefingFields: {
     problem: [
@@ -91,6 +95,8 @@ module.exports = {
         [`The fifth: "The fifth kind is that in which the argument as a whole is constructed of a disjunctive proposition and the contradictory of one of the alternatives in the disjunction, its conclusion being the other alternative". Either the first or the second; not the first; therefore the second. Diogenes's example is either it is day or it is night; it is not night; therefore it is day. Unlike the fourth, the fifth is valid on either reading of or. Mates notes that the text of Diogenes has some problems at the fifth form, but its schema is not in doubt.`, ['dl81', 'matesFive']],
         [`Set side by side, the five divide neatly by connective. Two use the conditional, one the negated conjunction, two the disjunction. Each pairs a compound premiss with a simple one and draws a simple conclusion. Diogenes adds that the forms "are assumed alike in reasoning specifically conclusive and in syllogisms both categorical and hypothetical". The claim is that every inference, whatever its subject, rests on one or more of these five moves.`, ['dl81', 'arnSyl']],
         [`Here is how that works on a short ethical argument, set out as an illustration of my own rather than one from the sources. Suppose a student reasons: if death is an evil, the wise man fears it; it is not the case that the wise man both is free and fears death; the wise man is free; therefore death is not an evil. Take the second and third premisses first. By the third form, not both the first and the second, the first, therefore not the second, it follows that the wise man does not fear death. Now take that result with the first premiss. By the second form, if the first, then the second, not the second, therefore not the first, it follows that death is not an evil. Two indemonstrables, applied in order, carry the whole argument, and the intermediate conclusion is the hinge between them. Whether the premisses are true is a separate question; this is only a demonstration that the argument is valid.`, ['dl81', 'dl77']],
+        [`The forms are easiest to believe in when you catch them in a text that was not written to illustrate them. Take the most quoted chapter of the Enchiridion. Epictetus says that death is nothing terrible, "for if it were, it would have seemed so to Socrates." Written out, the reasoning is: if death were terrible, it would have seemed terrible to Socrates; it did not seem terrible to Socrates; therefore death is not terrible. That is the second indemonstrable, and Epictetus has left its minor premiss unstated because his hearers knew how Socrates died. Stating the form does two useful things. It shows that the argument is valid, so anyone who rejects the conclusion must reject a premiss. And it shows which premiss carries the weight: the conditional, which claims that Socrates would not have missed a real evil. A reader who doubts the argument now knows exactly where to push.`, ['ench5', 'dl81']],
+        [`The fifth form turns up where the Stoics argue by elimination. Diogenes reports Chrysippus's ground for the claim that every animal is attached to itself from birth: "for it was not likely that nature should estrange the living thing from itself or that she should leave the creature she has made without either estrangement from or affection for its own constitution." Session 7 set this out as three options, of which two are struck off. In schematic form: either the first or the second or the third; not the first; not the second; therefore the third. That is the fifth indemonstrable applied twice, the first application leaving a shorter disjunction for the second to finish. Both analyses are the course's own. Two lessons follow for your practice. Real arguments usually leave a premiss unspoken, and the first job of analysis is to supply it. And a disjunction with three members is handled one member at a time, which is the business of the next session.`, ['dl85', 'dl81']],
       ],
     },
     {

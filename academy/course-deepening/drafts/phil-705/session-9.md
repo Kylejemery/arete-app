@@ -1,6 +1,6 @@
 # Session 9: Connectives and the Logic of Conditionals
 
-_Passed every check. Briefing 498 words, main session 3042 words, 23 passages cited. Written in a thread from the corpus; every quotation checked against rag_corpus by SQL._
+_Passed every check. Briefing 498 words, main session 3411 words, 25 passages cited. Written in a thread from the corpus; every quotation checked against rag_corpus by SQL._
 
 ## Pre-seminar briefing
 
@@ -78,7 +78,11 @@ Cicero thinks this is ridiculous. He calls it a joke, says that Chrysippus would
 
 Epictetus brings the topic home. He asks how we should handle hypotheses in argument: "it is necessary sometimes to demand the granting of some hypothesis as a kind of passage to the argument which follows." Must we grant every hypothesis? And what of the man who says, "If you admit the hypothesis of a possibility, I will draw you to an impossibility"? Epictetus does not tell the sensible person to refuse all such contests. He tells him to enter them carefully, knowing what follows from what, because only someone with that training "is skillful in questioning and answering" and cannot be cheated by false reasoning. [9]
 
-He is also clear about the price of neglecting this. In another discourse he mocks the man who is elated by praise from someone who, "in such small matters as a hypothetical syllogism," cannot see what follows from the hypothesis. The Roman Stoic did not want logic for its own sake; Zeller judges that Chrysippus erred in making the hypothetical rather than the categorical "the original form of inference." But the Stoic answer, from Chrysippus to Epictetus, is consistent. A person who cannot tell what a conditional promises cannot tell when a premise has been slipped in, and a person who cannot tell that will give assent where it was not earned. [22, 23]
+Epictetus also shows the conflict test at work on the inferences people actually live by. Near the end of the Enchiridion he sets two pairs side by side. "These reasonings do not cohere: I am richer than you, therefore I am better than you; I am more eloquent than you, therefore I am better than you." Then the repaired versions: "I am richer than you, therefore my possessions are greater than yours: I am more eloquent than you, therefore my speech is superior to yours." Run the first pair as conditionals under the test of Part 2. If I am richer than you, I am better than you is true only if being richer conflicts with not being better. It plainly does not, since a rich scoundrel is no contradiction, so the conditional is false and the inference built on it proves nothing. The repaired conditional passes, because being richer and not having greater possessions cannot be combined. Epictetus's last line says why the first pair fails: "But you are neither possession nor speech." The conclusion was about the person and the premise was about his property. [22]
+
+Now compare what Philo's criterion would say. On a day when the speaker happens to be both richer and better, If I am richer than you, I am better than you has a true antecedent and a true consequent, and Philo counts it true. That is the practical danger of a weak conditional. It lets coincidence pass for connection, and many of the bad inferences in ethics are coincidences that have been promoted. The same test reaches the conditional behind a flash of resentment. Epictetus says: "it is not he who reviles you or strikes you, who insults you, but it is your opinion about these things as being insulting." Put as a conditional, the angry person is reasoning: if he reviled me, I have been harmed. The Stoic asks whether being reviled conflicts with not being harmed, and answers that it does not, since the same words leave another hearer untouched. The application to anger is the course's own framing of Epictetus's sentence, but it shows why he thought a lesson in logic and a lesson in conduct were one lesson. [23, 10]
+
+He is also clear about the price of neglecting this. In another discourse he mocks the man who is elated by praise from someone who, "in such small matters as a hypothetical syllogism," cannot see what follows from the hypothesis. The Roman Stoic did not want logic for its own sake; Zeller judges that Chrysippus erred in making the hypothetical rather than the categorical "the original form of inference." But the Stoic answer, from Chrysippus to Epictetus, is consistent. A person who cannot tell what a conditional promises cannot tell when a premise has been slipped in, and a person who cannot tell that will give assent where it was not earned. [24, 25]
 
 ## Sources
 
@@ -103,5 +107,7 @@ He is also clear about the price of neglecting this. In another discourse he moc
 19. Cicero, De Fato (tr. C.D. Yonge) [549c888b-0585-43eb-80ed-1e959d7eb678]
 20. Benson Mates, Stoic Logic [fcdf4b9c-1f28-4d6b-89a3-936a405e584e]
 21. Cicero, De Fato (tr. C.D. Yonge) [7f047d3a-ebec-40a8-b0f4-93c6ee32aaf4]
-22. Epictetus, Discourses 1.26 (tr. George Long) [5686ae94-ba94-4b55-b9f9-ce124b697b04]
-23. Eduard Zeller, The Stoics, Epicureans and Sceptics (tr. Oswald J. Reichel) [ef102252-9e87-4f45-9ce9-417bb572e8fa]
+22. Epictetus, Enchiridion 44 (tr. George Long) [cbb88797-24a1-4ef3-b879-0c634bcf033a]
+23. Epictetus, Enchiridion 20 (tr. George Long) [e709d03e-11c2-4d45-9f22-9355a7f85566]
+24. Epictetus, Discourses 1.26 (tr. George Long) [5686ae94-ba94-4b55-b9f9-ce124b697b04]
+25. Eduard Zeller, The Stoics, Epicureans and Sceptics (tr. Oswald J. Reichel) [ef102252-9e87-4f45-9ce9-417bb572e8fa]

@@ -2,21 +2,21 @@
   "course": "phil-705",
   "session_id": 5,
   "title": "Impressions II: The Cognitive Impression",
-  "generated_at": "2026-12-16T20:54:33.625Z",
+  "generated_at": "2026-12-19T17:17:50.705Z",
   "model": "claude",
   "models_used": [
     "claude"
   ],
   "effort": null,
   "method": "Written in a Claude thread from rag_corpus searches, no API run. Every quotation was checked against the stored passage by SQL.",
-  "sql_checked_at": "2026-12-11: 67 quotations and 20 cited passages checked against rag_corpus, 0 failed",
+  "sql_checked_at": "2026-12-11: 67 quotations and 20 cited passages checked against rag_corpus, 0 failed; 2026-12-19: 3 added quotations checked against rag_corpus and every cited passage confirmed present and not deprecated, 0 failed",
   "status": "accepted",
   "problems": [],
   "stats": {
     "briefingWords": 533,
-    "sessionWords": 3385,
+    "sessionWords": 4035,
     "parts": 4,
-    "distinctCites": 20
+    "distinctCites": 22
   },
   "usage": {},
   "cost_usd": 0,
@@ -130,6 +130,12 @@
           ]
         },
         {
+          "text": "Run the three clauses on an ordinary case, which is the course's own. You see a friend across the street in clear daylight and think, there is Anna. Clause one asks where the impression came from: from Anna herself, or from a stranger of her height and colouring, or from nothing at all, as in a dream. Clause two asks whether it shows her as she is, since a real Anna seen through rain might still be shown wrongly. Clause three asks the hard question: is the impression stamped in such detail that a stranger could not have produced one just like it? At twenty paces in good light, with her walk and her face in view, the Stoic says yes. At two hundred paces, with only a coat and a height to go on, the first two clauses may still happen to be met, because it really is Anna and she really is wearing that coat. The third is not, because her sister in the same coat would have looked the same. On the Stoic account only the first sighting is cognitive, though both are true. That is what the third clause adds: the difference between being right and being in a position to tell.",
+          "cites": [
+            "fde949db-460a-4fb1-8e58-1fa63deb7f8d"
+          ]
+        },
+        {
           "text": "Why the third clause? Cicero tells the story as a dialogue that Arcesilas might have had with Zeno. Arcesilas asked what a wise man could perceive. Zeno \"gave a definition, That it was such as is impressed and stamped upon and figured in us, according to and conformably to something which exists.\" That is the first two clauses. \"Afterwards the question was asked, whether, if such a perception was true, it was of the same character as one that was false?\" Zeno saw the danger at once: if a true impression could look exactly like a false one, nothing could be grasped at all.",
           "cites": [
             "8b29936f-f4b7-4529-a72d-d1e409d73004"
@@ -216,6 +222,13 @@
           "cites": [
             "8dbf3d06-24f8-4638-9584-89c2677ba074"
           ]
+        },
+        {
+          "text": "An obvious question follows, and the Stoics pressed it hard: how does a person who assents to nothing get through a day? Carneades had an answer, and Cicero, speaking for the Academy, gives it. Some impressions are probable, and a person may follow them without claiming to have grasped anything. He asks \"what will hinder the action of that man who follows probability, without any obstacle arising to embarrass him?\" The Stoic himself, Cicero adds, lives this way more often than he admits, \"in sailing, in planting, in marrying a wife, in becoming the parent of children, and in many things in which you follow nothing except what is probable.\" Nobody boards a ship with a cognitive impression that it will arrive. Lucullus has his rejoinder ready: \"But what rule can there be, if we have no notion whatever of true or false, because it is impossible to distinguish one from the other?\" The thought behind the question, as the course reads it, is that to call an impression probable is to say it is like the truth, and that comparison seems to need some grasp of the truth it is like. Keep both moves in view. The Academic says that life needs only likelihood. The Stoic says that likelihood is borrowed from knowledge.",
+          "cites": [
+            "d09cf5a5-06f0-4b20-ad91-c75a594e87f7",
+            "a05e17ee-efc9-4983-8397-4255fa19784c"
+          ]
         }
       ]
     },
@@ -255,6 +268,12 @@
         },
         {
           "text": "Is the reply good enough? Arnold is candid. The ancient reports \"differ greatly as to what the Stoic criterion is; and this vacillation must have placed the Stoics at a great disadvantage in their controversy with the Academics, who maintain that there is no criterion.\" The cognitive impression \"appears at first sight to provide a criterion which can be applied by the percipient at the moment when it is needed, and it was doubtless intended to be a practical tool in this sense; but under the pressure of criticism the Stoics were frequently compelled to modify it.\" The added conditions about health, light and practice are such modifications.",
+          "cites": [
+            "84f21b88-fc0a-4329-b39f-f3ed1b3e121e"
+          ]
+        },
+        {
+          "text": "Sextus Empiricus records the most important of those modifications, and although his text is outside this course's corpus, the report can be given in outline. The older Stoics, he says, made the cognitive impression the criterion without qualification. The later Stoics added a clause: provided that it has no obstacle. Their examples come from the stage. When Heracles brought Alcestis back from the dead and set her before her husband, Admetus received an impression from the real Alcestis, exactly as she was, and did not believe it, because he was sure that the dead do not return. Menelaus, having left what he took to be Helen on his ship, met the real Helen in Egypt and doubted his eyes for the same kind of reason. In both cases the impression met all three clauses of the definition and still did not win assent, because something the person already believed stood in its way. Where nothing stands in the way, Sextus has the Stoics say, such an impression all but seizes us by the hair and drags us to assent. The addition is an admission. Whether an impression is trusted depends not only on the impression but on the rest of what the person believes, and a false background belief can block a true perception. That is one more reason the school tied knowledge to the condition of the whole mind.",
           "cites": [
             "84f21b88-fc0a-4329-b39f-f3ed1b3e121e"
           ]
@@ -442,6 +461,22 @@
       "locator": null,
       "translator": "C.D. Yonge",
       "text_type": "primary"
+    },
+    {
+      "id": "d09cf5a5-06f0-4b20-ad91-c75a594e87f7",
+      "author": "Cicero",
+      "work": "Academica",
+      "locator": null,
+      "translator": "C.D. Yonge",
+      "text_type": "primary"
+    },
+    {
+      "id": "a05e17ee-efc9-4983-8397-4255fa19784c",
+      "author": "Cicero",
+      "work": "Academica",
+      "locator": null,
+      "translator": "C.D. Yonge",
+      "text_type": "primary"
     }
   ],
   "passages": {
@@ -464,6 +499,8 @@
     "ebf69c58-f453-4bf6-9175-d0b43b16d665": "the degree of strength with which certain perceptions force themselves on our notice. By itself a perception does not necessarily carry conviction or assent (συγκατάθεσις); for there can be no assent until the faculty of judgment is directed towards the perception, either for the purpose of allowing or of rejecting it, truth and error residing in judgment. ... Some of our perceptions are, however, of such a kind that they at once oblige us to bestow on them assent, compelling us not only to regard them as probable, but also as true ... Whenever a perception forces itself upon us in this irresistible form, we are no longer dealing with a fiction of the imagination, but with something real; but whenever the strength of conviction is wanting, we cannot be sure of the truth of our perception.",
     "5f66940a-3468-408e-95be-21e6f933359a": "but subsequently it was perfected by Carneades, who was the fourth in succession from Arcesilas; ... but Carneades maintained it for a long time, for he lived ninety years;",
     "6dffc67c-1bbb-417a-a788-222e635e3b09": "Now of these four principles, the second and third are admitted by every one. Epicurus does not admit the first, but you, with whom we are now arguing, admit that one too,—the whole contest is about the fourth. The man, then, who saw Publius Servilius Geminus, if he thought that he saw Quintus, fell into a perception of that kind that could not be perceived; because what was true was distinguished by no characteristic mark from what was false: ... You say that such a likeness as that is not in the nature of things. You fight the question vigorously, but you are fighting a peaceably disposed adversary. Grant, then, that it is not; at all events, it is possible that it should seem to be so; therefore it will deceive the senses. And if one likeness deceives them, it will have made everything doubtful; ... You say that everything has its own peculiar genus; that there is nothing the same as something else. That is a stoic doctrine, and one not very credible, for they say that there is not a single hair or a single grain in every respect like another hair or grain.",
-    "8dbf3d06-24f8-4638-9584-89c2677ba074": "In the first place, how can you avoid being hindered, when what is false does not differ from what is true? Secondly, what judgment can be formed of what is true, when what is true is undistinguishable from what is false? From these facts there springs unavoidably ἐποχὴ, that is to say, a suspension of assent: ... For if nothing can be perceived, as they both agree in thinking, then all assent is taken away. For what is so childish as to talk of approving of what is not known? ... To me, indeed, it is not so certain that there is anything which can be comprehended, a question which I have now spent too much time in discussing, as that a wise man is never guided by opinion, that is to say, never assents to anything which is either false or unknown."
+    "8dbf3d06-24f8-4638-9584-89c2677ba074": "In the first place, how can you avoid being hindered, when what is false does not differ from what is true? Secondly, what judgment can be formed of what is true, when what is true is undistinguishable from what is false? From these facts there springs unavoidably ἐποχὴ, that is to say, a suspension of assent: ... For if nothing can be perceived, as they both agree in thinking, then all assent is taken away. For what is so childish as to talk of approving of what is not known? ... To me, indeed, it is not so certain that there is anything which can be comprehended, a question which I have now spent too much time in discussing, as that a wise man is never guided by opinion, that is to say, never assents to anything which is either false or unknown.",
+    "d09cf5a5-06f0-4b20-ad91-c75a594e87f7": "what will hinder the action of that man who follows probability, without any obstacle arising to embarrass him? And that will hinder you, also, in sailing, in planting, in marrying a wife, in becoming the parent of children, and in many things in which you follow nothing except what is probable.",
+    "a05e17ee-efc9-4983-8397-4255fa19784c": "For they contend, (and I noticed that you were especially moved by this,) that there is something probable, and, as I may say, likely; and that they adopt that likelihood as a rule in steering their course of life, and in making inquiries and conducting discussions. But what rule can there be, if we have no notion whatever of true or false, because it is impossible to distinguish one from the other?"
   }
 }

@@ -2,21 +2,21 @@
   "course": "phil-705",
   "session_id": 6,
   "title": "Assent: Synkatathesis",
-  "generated_at": "2026-12-16T20:54:33.679Z",
+  "generated_at": "2026-12-19T17:17:50.756Z",
   "model": "claude",
   "models_used": [
     "claude"
   ],
   "effort": null,
   "method": "Written in a Claude thread from rag_corpus searches, no API run. Every quotation was checked against the stored passage by SQL.",
-  "sql_checked_at": "2026-12-11: 51 quotations and 18 cited passages checked against rag_corpus, 0 failed",
+  "sql_checked_at": "2026-12-11: 51 quotations and 18 cited passages checked against rag_corpus, 0 failed; 2026-12-19: 6 added quotations checked against rag_corpus and every cited passage confirmed present and not deprecated, 0 failed",
   "status": "accepted",
   "problems": [],
   "stats": {
     "briefingWords": 491,
-    "sessionWords": 2770,
+    "sessionWords": 3231,
     "parts": 4,
-    "distinctCites": 18
+    "distinctCites": 21
   },
   "usage": {},
   "cost_usd": 0,
@@ -134,6 +134,12 @@
           ]
         },
         {
+          "text": "Epictetus states the sense of voluntary that the Stoics have in mind when he imagines a diviner reading a man's freedom in the entrails: \"Can any man hinder you from assenting to the truth? No man can. Can any man compel you to receive what is false? No man can.\" The freedom claimed here is freedom from other people and from outside force. A tyrant can chain the leg and cannot make the mind accept that two and two are five. Nothing in the passage says that the mind could have answered the evidence in some other way. So the two halves of the doctrine do not collide. Assent is ours because nothing outside us produces it, and assent to the evident is fixed because of what we are. Session 16 will meet the same thought in Chrysippus's image of a cylinder, which rolls because it was pushed and rolls as it does because of its own shape.",
+          "cites": [
+            "26fd6cad-02bc-4286-87b2-56f750ca2e87"
+          ]
+        },
+        {
           "text": "The same passage gives the other half. \"But so long as this falsehood does not appear to him, he assents to it as to truth.\" Here is the source of every error. Nobody assents to what he sees to be false. People assent to falsehoods because the falsehood appears true to them. This has a striking consequence for how we should treat wrongdoers, which Epictetus draws in the next lines of Book I. A person who does wrong has assented to an appearance. If that is so, the fault is a mistake about what is good, and anger at the person is misplaced.",
           "cites": [
             "6c74e73c-4d59-4c2c-b56c-e9c425481315",
@@ -151,6 +157,19 @@
           "cites": [
             "dea7b615-8cb2-4fae-abf2-3eae8fa22f39",
             "a8d4fb15-aace-473a-b02c-ed1f8385a33e"
+          ]
+        },
+        {
+          "text": "What does holding back look like in practice? The Enchiridion gives two small cases. \"Does a man bathe quickly (early)? do not say that he bathes badly, but that he bathes quickly. Does a man drink much wine? do not say that he does this badly, but say that he drinks much.\" The first statement in each pair reports what was seen. The second adds a verdict that was not seen, and Epictetus asks: \"For before you shall have determined the opinion, how do you know whether he is acting wrong?\" He closes with a sentence in the technical vocabulary of the last session. The aim is that you should not \"comprehend some appearances which are capable of being comprehended, but to assent to others.\" The speed of the bathing was grasped. The badness was only assented to.",
+          "cites": [
+            "0c99ba43-5cf5-4eb4-895e-fa1e3df3eee6"
+          ]
+        },
+        {
+          "text": "Marcus Aurelius turns the same rule on his own troubles. \"Say nothing more to thyself than what the first appearances report. Suppose that it has been reported to thee that a certain person speaks ill of thee. This has been reported; but that thou hast been injured, that has not been reported.\" And again: \"I see that my child is sick. I do see; but that he is in danger, I do not see.\" Each example splits one impression into two propositions. One is evident, and assent to it is the kind that cannot be withheld. The other has been added from within, and it is exactly here that the mind is free to wait. This is the working method behind the whole doctrine. Most impressions that disturb us arrive as a bundle, a plain report with a verdict folded inside it, and the first skill of assent is to take the bundle apart and say yes only to the part that was actually shown.",
+          "cites": [
+            "598901a5-9e07-4335-b07d-4994a4a046db",
+            "0c99ba43-5cf5-4eb4-895e-fa1e3df3eee6"
           ]
         }
       ]
@@ -354,10 +373,34 @@
       "text_type": "primary"
     },
     {
+      "id": "26fd6cad-02bc-4286-87b2-56f750ca2e87",
+      "author": "Epictetus",
+      "work": "Discourses",
+      "locator": "1.17",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
       "id": "77284b8b-3304-4ffe-9225-559fa15c3586",
       "author": "Epictetus",
       "work": "Discourses",
       "locator": "1.28",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "0c99ba43-5cf5-4eb4-895e-fa1e3df3eee6",
+      "author": "Epictetus",
+      "work": "Enchiridion",
+      "locator": "45",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
+      "id": "598901a5-9e07-4335-b07d-4994a4a046db",
+      "author": "Marcus Aurelius",
+      "work": "Meditations",
+      "locator": "8.49",
       "translator": "George Long",
       "text_type": "primary"
     },
@@ -415,7 +458,10 @@
     "a8d4fb15-aace-473a-b02c-ed1f8385a33e": "Freedom from precipitancy is a knowledge when to give or withhold the mind’s assent to impressions.",
     "c3b74da1-fddb-4143-94a1-64d514c70528": "The business of the wise and good man is to use appearances conformably to nature: and as it is the nature of every soul to assent to the truth, to dissent from the false, and to remain in suspense as to that which is uncertain; so it is its nature to be moved towards the desire of the good, and to aversion from the evil; ... For as the money-changer (banker) is not allowed to reject Caesar’s coin, nor the seller of herbs, but if you show the coin, whether he chooses or not, he must give up what is sold for the coin; so it is also in the matter of the soul.",
     "6c74e73c-4d59-4c2c-b56c-e9c425481315": "when it does understand the contradiction, it must of necessity avoid the contradiction and avoid it as much as a man must dissent from the false when he sees that a thing is false; but so long as this falsehood does not appear to him, he assents to it as to truth.",
+    "26fd6cad-02bc-4286-87b2-56f750ca2e87": "Can any man hinder you from assenting to the truth? No man can. Can any man compel you to receive what is false? No man can. You see that in this matter you have the faculty of the will free from hindrance, free from compulsion, unimpeded.",
     "77284b8b-3304-4ffe-9225-559fa15c3586": "So then all these great and dreadful deeds have this origin, in the appearance (opinion)? Yes, this origin and no other. The Iliad is nothing else than appearance and the use of appearances. ... If then it had appeared to Menelaus to feel that it was a gain to be deprived of such a wife, what would have happened? Not only would the Iliad have been lost, but the Odyssey also.",
+    "0c99ba43-5cf5-4eb4-895e-fa1e3df3eee6": "Does a man bathe quickly (early)? do not say that he bathes badly, but that he bathes quickly. Does a man drink much wine? do not say that he does this badly, but say that he drinks much. For before you shall have determined the opinion, how do you know whether he is acting wrong? Thus it will not happen to you to comprehend some appearances which are capable of being comprehended, but to assent to others.",
+    "598901a5-9e07-4335-b07d-4994a4a046db": "Say nothing more to thyself than what the first appearances report. Suppose that it has been reported to thee that a certain person speaks ill of thee. This has been reported; but that thou hast been injured, that has not been reported. I see that my child is sick. I do see; but that he is in danger, I do not see. Thus then always abide by the first appearances, and add nothing thyself from within, and then nothing happens to thee.",
     "fb4ed988-a2b5-4dd7-8da1-cee2782a3ca6": "The reply of a certain philosopher, when he was asked why he turned pale in a storm at sea. ... In our company was an eminent philosopher of the Stoic sect, ... And then I beheld the man frightened and ghastly pale, not indeed uttering any lamentations, as all the rest were doing, nor any outcries of that kind, but in his loss of colour and distracted expression not differing much from the others.",
     "53d751f4-a30b-4abe-be87-3841b90771a6": "even the mind of a wise man must necessarily be disturbed, must shrink and feel alarm, not from a preconceived idea of any danger, but from certain swift and unexpected attacks which overthrow the power of the mind and of reason. ... but he rejects and scorns them, nor does he see in them anything that ought to excite fear. ... the foolish man thinks that such 'visions' are in fact as dreadful and terrifying as they appear at the original impact of them on his mind, and by his assent he approves of such ideas as if they were rightly to be feared, ... But the wise man, after being affected for a short time and slightly in his colour and expression, ... retains the steadfastness and strength of the opinion which he has always had about visions of this kind, namely that they are in no wise to be feared but excite terror by a false appearance and vain alarms. ... that to fear for a time and, as it were, turn white is the mark of a foolish and weak man, but in that brief but natural impulse we yield rather to human weakness than because we believe that those things are what they seem.",
     "85d939bc-6a33-4bfa-b8f1-502b9e64f8b5": "You must not think that our human virtue transcends nature; the wise man will tremble, will feel pain, will turn pale, For all these are sensations of the body.",
