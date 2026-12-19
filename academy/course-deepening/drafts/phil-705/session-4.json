@@ -2,21 +2,21 @@
   "course": "phil-705",
   "session_id": 4,
   "title": "Impressions I: Phantasia",
-  "generated_at": "2026-12-16T20:54:33.578Z",
+  "generated_at": "2026-12-19T17:17:50.661Z",
   "model": "claude",
   "models_used": [
     "claude"
   ],
   "effort": null,
   "method": "Written in a Claude thread from rag_corpus searches, no API run. Every quotation was checked against the stored passage by SQL.",
-  "sql_checked_at": "2026-12-11: 50 quotations and 22 cited passages checked against rag_corpus, 0 failed",
+  "sql_checked_at": "2026-12-11: 50 quotations and 22 cited passages checked against rag_corpus, 0 failed; 2026-12-19: 2 added quotations checked against rag_corpus and every cited passage confirmed present and not deprecated, 0 failed",
   "status": "accepted",
   "problems": [],
   "stats": {
     "briefingWords": 478,
-    "sessionWords": 2562,
+    "sessionWords": 2995,
     "parts": 4,
-    "distinctCites": 22
+    "distinctCites": 23
   },
   "usage": {},
   "cost_usd": 0,
@@ -182,6 +182,13 @@
           ]
         },
         {
+          "text": "A rational impression is a thought, but it is not yet a belief, and one old example makes the difference easy to see. An oar half in the water looks bent. A rower who has handled oars all his life still receives that impression every time he dips the blade: the oar appears bent. He does not believe it. Lucullus, who defends the Stoic theory of knowledge in Cicero's Academica, mentions the case in passing, \"the illustration drawn from a bent oar, or the neck of a dove,\" whose colours shift as the bird turns, and he concedes the point at once: \"I am not a man to say that everything which seems is exactly of that character of which it seems to be.\" The concession carries a theory. The impression has a content that can be put into words, the oar is bent, and the content is false. The rower entertains it and declines it. If impressions were beliefs, he would be believing and disbelieving the same thing at once. Because they are not, there is room between the appearing and the accepting, and the whole of Stoic training goes on in that room.",
+          "cites": [
+            "f3564e54-e873-4013-ae96-a21639599456",
+            "2cd281a0-6e6b-454d-a3eb-c87ad8d3108e"
+          ]
+        },
+        {
           "text": "Arnold puts the difference in a vivid case. A hunting dog follows a scent, and in a way it recognises that the scent is a sign of the animal it hunts; \"still he is incapable of expressing this belief in the form of a correct syllogism.\" The Stoics granted animals a rough ruling part that lets them tell the healthful from the harmful and move toward one and away from the other. But \"for in every point the animals are like men, but inferior.\" The gap is not in sharpness of sense, where a dog beats us. It is in the form the impression takes. A human impression comes already able to be laid out as this is so, and therefore able to be questioned.",
           "cites": [
             "a41808ae-03c3-4a3a-9ddf-ce4c99c28e0e",
@@ -215,6 +222,15 @@
           "text": "The same handbook passage lists other habits that belong to this skill, and they show how practical the Stoic theory of impressions was meant to be. One of them is a kind of seriousness: \"Earnestness (or absence of frivolity) is a habit of referring presentations to right reason.\" The frivolous person is not someone who laughs too much. It is someone who lets impressions pass straight into belief and action without holding them up against reason first. On this account carelessness about impressions is not a small fault of temperament. It is a failure in logic, and because logic and ethics share one ruling part, it is a moral failure as well.",
           "cites": [
             "a8d4fb15-aace-473a-b02c-ed1f8385a33e"
+          ]
+        },
+        {
+          "text": "The briefing promised that the claim about responsibility would become an argument, and the pieces are now on the table. It runs in four steps, and the arrangement is the course's own. One: an impression is a change in the ruling part produced by something acting on it, so its arrival is not up to the person who receives it. Two: in a rational animal the impression comes with a content that can be said, that this is so, and anything that can be said in that form can be true or false. Three: what can be true or false can be examined before it is accepted, as the rower examines the bent oar and the assayer rings the coin. Four: so the place where a person can go right or wrong is not the arrival of the impression but what is done with it, and that is where praise and blame belong. Epictetus's phrase for the fourth step is \"the right use of appearances.\" Each step can be challenged. A critic might deny the third and say that some impressions sweep us along before any examining can happen, and Session 6 will take up that objection through a story about a storm at sea. But notice what the argument does not need. It does not need impressions to be chosen, or always true, or weak. It needs only the gap between what appears and what is accepted.",
+          "cites": [
+            "fde949db-460a-4fb1-8e58-1fa63deb7f8d",
+            "2cd281a0-6e6b-454d-a3eb-c87ad8d3108e",
+            "aee6a314-b33b-4adb-97eb-97a31706210d",
+            "4dd2977f-7191-43e4-bd35-95b7a79083b8"
           ]
         },
         {
@@ -333,6 +349,14 @@
       "text_type": "scholarship"
     },
     {
+      "id": "f3564e54-e873-4013-ae96-a21639599456",
+      "author": "Cicero",
+      "work": "Academica",
+      "locator": null,
+      "translator": "C.D. Yonge",
+      "text_type": "primary"
+    },
+    {
       "id": "a41808ae-03c3-4a3a-9ddf-ce4c99c28e0e",
       "author": "E. Vernon Arnold",
       "work": "Roman Stoicism",
@@ -419,6 +443,7 @@
     "cdc33c1a-501d-4a4d-b7d8-706024d328af": "Objection had, however, been raised to this definition, on the ground that not every change of the soul gives rise to a perception, for a perception is not the only feeling of change in the soul.",
     "b4850a55-88b9-432a-843f-a0f80365f640": "By ruling part of the soul is meant that which is most truly soul proper, in which arise presentations and impulses and from which issues rational speech. And it has its seat in the heart.",
     "cddce8cd-d7c0-4550-9cb3-090c9c111890": "the seat of the soul must be in the breast, not in the brain; since not only breath and warm blood, but also the voice, the immediate expression of thought, comes from the breast. the Stoics upheld the oneness of the substance of the soul with greater vigour than either Plato or Aristotle had done.",
+    "f3564e54-e873-4013-ae96-a21639599456": "Nor while speaking on this topic need you wait while I reply to the illustration drawn from a bent oar, or the neck of a dove; for I am not a man to say that everything which seems is exactly of that character of which it seems to be.",
     "a41808ae-03c3-4a3a-9ddf-ce4c99c28e0e": "still he is incapable of expressing this belief in the form of a correct syllogism. for in every point the animals are like men, but inferior.",
     "2c380bbc-091d-44a1-9bc3-378920b13ae2": "(cited, not quoted: Arnold on the rough ruling part of animals, which lets them tell the healthful from the injurious)",
     "61555103-6c68-421a-b031-b0e58216b27a": "we do not simply receive impressions from them, but we also select",

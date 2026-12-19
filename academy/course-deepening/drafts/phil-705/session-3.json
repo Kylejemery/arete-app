@@ -2,19 +2,19 @@
   "course": "phil-705",
   "session_id": 3,
   "title": "Simple and Complete Lekta",
-  "generated_at": "2026-12-11T21:14:32.789Z",
+  "generated_at": "2026-12-19T17:17:50.620Z",
   "model": "claude",
   "models_used": [
     "claude"
   ],
   "effort": null,
   "method": "Written in a Claude thread from rag_corpus searches, no API run. Every quotation was checked against the stored passage by SQL.",
-  "sql_checked_at": "2026-12-11: 42 quotations and 13 cited passages checked against rag_corpus, 0 failed",
+  "sql_checked_at": "2026-12-11: 42 quotations and 13 cited passages checked against rag_corpus, 0 failed; 2026-12-19: 1 added quotation checked against rag_corpus and every cited passage confirmed present and not deprecated, 0 failed",
   "status": "accepted",
   "problems": [],
   "stats": {
     "briefingWords": 448,
-    "sessionWords": 2489,
+    "sessionWords": 2900,
     "parts": 4,
     "distinctCites": 13
   },
@@ -144,6 +144,13 @@
           ]
         },
         {
+          "text": "A short sorting exercise fixes the cuts made so far and one still to come. Take six sayings: walks; Dion walks; Is Dion walking?; Walk, Dion; How well Dion walks!; If Dion walks, he moves. The first is defective, a predicate waiting for a subject. The other five are complete. Of those five, the question asks for an answer and the command asks for an act, and neither can be called true or false. The exclamation has the shape of a statement but, on Diogenes's account, falls outside the class of judgements because of its tone. That leaves two that assert: Dion walks, and If Dion walks, he moves. Both are axiomata. The first is simple. The second is built from two simple ones by a connective, and Part 4 will ask what makes such a compound true. Notice that the second can be true while Dion is sitting still. What it asserts is a connection, not a walk.",
+          "cites": [
+            "ccd12ad3-a59d-4677-b77f-629cc660b865",
+            "75979fa4-711e-4168-971c-f4e8972e88fc"
+          ]
+        },
+        {
           "text": "The Romans struggled to find a word for it. Cicero opens his treatise on fate by saying that \"here we have to explain the nature and force of certain propositions which the Greeks term axioms,\" and Raul Corazzon's survey of Roman logic records how unsettled the Latin stayed: Varro used proloquium, and Cicero moved between effatum, pronuntiatum and enuntiatum without settling on one. The trouble is not just vocabulary. Latin had no school tradition in which a sentence's content was treated as a thing in its own right, and the Stoic axioma needed exactly that.",
           "cites": [
             "1c92c67e-119f-44e3-864f-01df8cdc0265",
@@ -182,7 +189,7 @@
           ]
         },
         {
-          "text": "The definite proposition was the Stoics' favourite, because it is the most closely tied to the world. This man is walking is true just when the man pointed at is walking. Someone is walking is true when some definite proposition of that form is true. Zeller adds the old rule that governs the whole field: \"Of two propositions which are related as contradictories, according to the old rule, one must be true and the other false.\" The negation and its original are such a pair. The denial and the privative are not, which is another reason the Stoics took care to keep them apart.",
+          "text": "The definite proposition was the Stoics' favourite, because it is the most closely tied to the world. This man is walking is true just when the man pointed at is walking. Sextus Empiricus, whose text is outside this course's corpus, reports the rule that connects the two: the indefinite Someone is walking becomes true when a definite proposition, This man is walking, is found to be true, and if no particular person is walking the indefinite cannot be true either. Zeller adds the old rule that governs the whole field: \"Of two propositions which are related as contradictories, according to the old rule, one must be true and the other false.\" The negation and its original are such a pair. The denial and the privative are not, which is another reason the Stoics took care to keep them apart.",
           "cites": [
             "273f302f-1f2e-455e-a516-09032262b788"
           ]
@@ -209,6 +216,13 @@
         {
           "text": "The other connectives get truth conditions of the same kind, and comparing them shows how finely the Stoics distinguished commitments that ordinary speech runs together. \"An inferential proposition is true if starting from a true premiss it also has a consequent conclusion,\" so Since it is day, the sun is above the horizon is true by day and false by night, even though the connection between its parts never changes. The causal proposition asks for more again: \"A causal proposition is true if its conclusion really follows from a premiss itself true, though the premiss does not follow conversely from the conclusion.\" Because it is day, it is light passes; Because it is light, it is day fails, since light does not bring day with it. If, since and because all link the same two clauses, but each makes a different promise, and an argument that swaps one for another can go wrong without anyone noticing.",
           "cites": [
+            "14f8f3d9-bf33-4ed6-a6ed-ae36b9bfdc6b"
+          ]
+        },
+        {
+          "text": "Two of the connectives need a closer look, because later sessions lean on them. Diogenes gives no truth condition for the conjunction. For that we depend on Sextus Empiricus, who reports the Stoic rule in order to attack it: a conjunction is true when all of its parts are true, and false when even one part is false. Sextus objects that a conjunction with one true part and one false part ought to be no more false than true, and that the Stoics are simply laying down the law. A homely case, which is the course's, shows why the Stoic rule is the right one. Someone who says I paid the rent and I locked the door has said something false if the door is open, however faithfully the rent was paid. For the disjunction Diogenes does give a condition, and it is stricter than the everyday either. The disjunctive \"guarantees that one or other of the alternatives is false,\" and on the reading most scholars give, for which Session 8 sets out the evidence, Either it is day or it is night claims that exactly one of the two holds. An either that allowed both would be a different connective, and Session 11 will show an argument form that is valid only on the strict reading.",
+          "cites": [
+            "0188bfdf-30f2-4517-8244-1fa27d5ae588",
             "14f8f3d9-bf33-4ed6-a6ed-ae36b9bfdc6b"
           ]
         },

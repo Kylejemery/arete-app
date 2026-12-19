@@ -2,21 +2,21 @@
   "course": "phil-705",
   "session_id": 16,
   "title": "Fate, Providence, and the Rational Cosmos",
-  "generated_at": "2026-12-16T20:54:34.204Z",
+  "generated_at": "2026-12-19T17:17:51.139Z",
   "model": "claude",
   "models_used": [
     "claude"
   ],
   "effort": null,
   "method": "Written in a Claude thread from rag_corpus searches, no API run. Every quotation was checked against the stored passage by SQL.",
-  "sql_checked_at": "2026-12-11: 56 quotations and 21 cited passages checked against rag_corpus, 0 failed",
+  "sql_checked_at": "2026-12-11: 56 quotations and 21 cited passages checked against rag_corpus, 0 failed; 2026-12-19: 5 added quotations checked against rag_corpus and every cited passage confirmed present and not deprecated, 0 failed",
   "status": "accepted",
   "problems": [],
   "stats": {
     "briefingWords": 400,
-    "sessionWords": 2461,
+    "sessionWords": 2920,
     "parts": 4,
-    "distinctCites": 21
+    "distinctCites": 23
   },
   "usage": {},
   "cost_usd": 0,
@@ -183,6 +183,20 @@
           ]
         },
         {
+          "text": "The worked case invites the strongest objection to the cylinder, and it should be stated plainly. A cylinder did not make itself round. If my response to an insult flows from the shape of my mind, and that shape came from my birth, my upbringing and a thousand earlier impressions, then the principal cause is as much handed to me as the push was. Cicero raises a version of this earlier in the treatise and answers it in his own voice. He grants that it does \"not depend upon ourselves to be clever or stupid, robust or weak,\" and denies that anything follows about what we do. His evidence is two lives. Stilpo of Megara was by nature given to wine and women, and his friends report that \"his philosophy so tamed and subdued his vicious nature that no one ever saw in him the slightest trace of drunkenness or debauchery.\" The physiognomist Zopyrus read dullness and lust in the face of Socrates. Such inclinations, Cicero concludes, may come from natural causes, but rooting them out \"would not depend so much on natural causes as on energy of will, study and discipline.\"",
+          "cites": [
+            "893c3cd5-7d9b-487b-8c83-429b10e42861"
+          ]
+        },
+        {
+          "text": "Cicero's answer cuts against Chrysippus as much as it helps him, since Cicero adds that will and discipline are exactly what a doctrine of fate discards. A Stoic has to say more, and Epictetus supplies the material. The shape of a mind is not fixed at birth. It is built, and it is built by acts of the very kind the cylinder was meant to explain. Every habit and faculty, he says, \"is maintained and increased by the corresponding actions: the habit of walking by walking, the habit of running by running.\" And the rule he draws: \"Generally then if you would make anything a habit, do it; if you would not make it a habit, do not do it.\" Each assent leaves the mind a little more disposed to assent the same way again. So the principal cause of today's response is partly the deposit of yesterday's responses, and the agent is among the makers of his own shape. That does not end the argument, and the course will not pretend it does. An opponent will say that the earliest assents came from a shape the child never made, and that each later act of training was fated too. The Stoic can reply only as Chrysippus replied to the lazy argument: the training and the character are fated together, and the character comes through the training. Whether owning a shape one did not originally choose is enough for praise and blame is the question on which readers of the cylinder still divide. The use of Epictetus here is the course's own, not a report of Chrysippus.",
+          "cites": [
+            "671526df-342d-4dcc-91b0-c357b6c0adf3",
+            "893c3cd5-7d9b-487b-8c83-429b10e42861",
+            "29bee12f-0e76-4ca9-af7e-8fc39eb115db"
+          ]
+        },
+        {
           "text": "The cylinder has had hostile readers. Šuster's paper, summarised in the corpus, notes that Kant dismissed this kind of compatibilism as a wretched subterfuge, and that Alexander of Aphrodisias objected that the model fits non-rational things as well as rational ones. Šuster's own defence is that the image is an explanatory analogy, not a proof: it separates, in imagination, the factors that bear on responsibility from those that do not. He is candid that the De Fato passages are textually difficult, and that Bobzien concludes the Chrysippean texts bear little resemblance to modern freedom-of-will arguments. That caution should temper any claim that Chrysippus anticipated a modern position.",
           "cites": [
             "ad878d0c-21b2-4eec-8de3-b5c55b2bcbb8",
@@ -345,6 +359,22 @@
       "text_type": "paper_summary"
     },
     {
+      "id": "893c3cd5-7d9b-487b-8c83-429b10e42861",
+      "author": "Cicero",
+      "work": "De Fato",
+      "locator": "ch. 5 (Yonge)",
+      "translator": "C.D. Yonge",
+      "text_type": "primary"
+    },
+    {
+      "id": "671526df-342d-4dcc-91b0-c357b6c0adf3",
+      "author": "Epictetus",
+      "work": "Discourses",
+      "locator": "2.17–2.18",
+      "translator": "George Long",
+      "text_type": "primary"
+    },
+    {
       "id": "ad878d0c-21b2-4eec-8de3-b5c55b2bcbb8",
       "author": "Danilo Šuster",
       "work": "Chrysippus, Cylinder, Causation and Compatibilism",
@@ -423,6 +453,8 @@
     "9ad45844-dcb8-44a4-8385-85ee92f6337a": "I would rather expose myself to criticism for this, than grant that fate governs all things. For this last opinion is entirely untenable, while the former is merely doubtful. ... so Chrysippus, on the other hand, fears that, if he cannot establish his point that every proposition is either true or false, then it will be im- possible to prove that everything is done in consequence of fate, and of the eternal causes of all future events. Epicurus, however, thinks that the necessity of fate is avoided by his fortuitous concourse of atoms. ... And he is compelled in fact, if not in express words, to confess that this is an effect without a cause.",
     "0d976da7-ba07-4e30-a43c-b48009fb81b9": "Thus in the above cases it may be determined by fate that you should both call in a physician and recover, both consort with your wife and beget a son. ... There is no such thing as a watch kept by sleepers, a victory won by runaways, or a harvest reaped except after sowing good clean soil",
     "0506fab9-4bed-43a2-bc7f-ff1e20de7054": "",
+    "893c3cd5-7d9b-487b-8c83-429b10e42861": "not depend upon ourselves to be clever or stupid, robust or weak ; but he who thinks that it therefore follows that it does not depend upon our own will whether we shall sit or walk, is plainly ignorant of what consequences flow from what premises. Stilpo, a philosopher of Megara, a particularly shrewd man, and famous enough in his day, was, according to the account of his friends, vehemently addicted to wine and women. Nor do they mention this to diminish his credit, but to illustrate his virtue ; for they assert that his philosophy so tamed and subdued his vicious nature that no one ever saw in him the slightest trace of drunkenness or debauchery. But such vicious inclinations may arise from natural causes, and yet for them to be so extirpated and entirely eradicated, that a person who was originally inclined to them may have wholly repressed their influence, would not depend so much on natural causes as on energy of will, study and discipline ; all which things are discarded if the power and nature of fate is to be confirmed on principles of divination.",
+    "671526df-342d-4dcc-91b0-c357b6c0adf3": "is maintained and increased by the corresponding actions: the habit of walking by walking, the habit of running by running. If you would be a good reader, read; if a writer, write. Generally then if you would make anything a habit, do it; if you would not make it a habit, do not do it, but accustom yourself to do something else in place of it.",
     "ad878d0c-21b2-4eec-8de3-b5c55b2bcbb8": "",
     "038428f4-5062-4ef5-aa46-24da054624a2": "",
     "5c7a0506-79c6-44a2-b62a-6204750ad209": "",

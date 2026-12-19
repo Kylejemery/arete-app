@@ -2,21 +2,21 @@
   "course": "phil-705",
   "session_id": 18,
   "title": "Value Theory: Goods, Evils, and Indifferents",
-  "generated_at": "2026-12-16T20:54:34.310Z",
+  "generated_at": "2026-12-19T17:17:51.234Z",
   "model": "claude",
   "models_used": [
     "claude"
   ],
   "effort": null,
   "method": "Written in a Claude thread from rag_corpus searches, no API run. Every quotation was checked against the stored passage by SQL.",
-  "sql_checked_at": "2026-12-11: 75 quotes, 25 cites, 0 failed against rag_corpus",
+  "sql_checked_at": "2026-12-11: 75 quotes, 25 cites, 0 failed against rag_corpus; 2026-12-19: 4 added quotations checked against rag_corpus and every cited passage confirmed present and not deprecated, 0 failed",
   "status": "accepted",
   "problems": [],
   "stats": {
     "briefingWords": 498,
-    "sessionWords": 3370,
+    "sessionWords": 3738,
     "parts": 4,
-    "distinctCites": 25
+    "distinctCites": 26
   },
   "usage": {},
   "cost_usd": 0,
@@ -85,6 +85,20 @@
           "text": "Why does health not belong among the goods? Diogenes preserves two short arguments, and both deserve to be tested as arguments. The first: \"as the property of hot is to warm, not to cool, so the property of good is to benefit, not to injure; but wealth and health do no more benefit than injury, therefore neither wealth nor health is good.\" The second: \"that is not good of which both good and bad use can be made; but of wealth and health both good and bad use can be made; therefore wealth and health are not goods.\" The second can be rewritten in the form of Session 11's second indemonstrable, and the course offers this version as its own: if wealth is good, no bad use can be made of it; a bad use can be made of wealth; therefore wealth is not good. The argument is valid. Its whole weight falls on the first premise, that a good cannot be misused. Decide whether you accept that premise before you decide whether you accept the conclusion.",
           "cites": [
             "f796fb00-33da-4e38-96ff-084da75b85d7"
+          ]
+        },
+        {
+          "text": "The second argument is older than the Stoa. In Plato's Meno, Socrates lists health, strength, beauty and wealth and asks whether \"these, and the like of these, we call profitable?\" Meno agrees, and Socrates adds the turn on which the Stoic argument depends: \"And yet these things may also sometimes do us harm.\" What decides which way they go? \"Are they not profitable when they are rightly used, and hurtful when they are not rightly used?\" Strength in the hands of a bully and wealth in the hands of a fool do damage. So these things have no fixed direction of their own. Something else, the knowledge of how to use them, makes them benefit or injure, and that something else is what deserves to be called good. The Stoics took over the argument and hardened its conclusion. In the Meno the result is that such things benefit only under the guidance of wisdom. The Stoics say that a thing which needs a guide in order to benefit was never a good, and they give it another name. The link to Plato is the course's own observation, since Diogenes does not name a source for the argument.",
+          "cites": [
+            "3741e2fc-24fa-4800-9682-aac2f5c7a316",
+            "f796fb00-33da-4e38-96ff-084da75b85d7"
+          ]
+        },
+        {
+          "text": "The first premise now has to face its best objection: cannot the virtues themselves be misused? A burglar may be brave. If courage can serve a crime, then by the Stoic test courage is not a good either, and the argument proves too much. Plato has Socrates raise the case and answer it in the same passage. Courage without understanding, he says, is not really courage: it is \"courage wanting prudence, which is only a sort of confidence.\" What the burglar has is nerve. The Stoics give the same answer in their own terms, and Part 3 will show the doctrine behind it, that the virtues involve one another, so that whoever has one has all. On that view nothing that could serve injustice counts as courage in the first place. You may think this saves the premise by definition. If so, you have found the right place to press, and the reply you owe the Stoic is an example of a real virtue, fully possessed, put to a bad use.",
+          "cites": [
+            "3741e2fc-24fa-4800-9682-aac2f5c7a316",
+            "6c741f68-4cff-4810-9fe8-15e1d729026c"
           ]
         },
         {
@@ -314,6 +328,22 @@
       "text_type": "primary"
     },
     {
+      "id": "3741e2fc-24fa-4800-9682-aac2f5c7a316",
+      "author": "Plato",
+      "work": "Meno",
+      "locator": null,
+      "translator": "Benjamin Jowett",
+      "text_type": "primary"
+    },
+    {
+      "id": "6c741f68-4cff-4810-9fe8-15e1d729026c",
+      "author": "Diogenes Laërtius",
+      "work": "Lives of Eminent Philosophers, Book VII",
+      "locator": "7.123–126",
+      "translator": "R.D. Hicks",
+      "text_type": "primary"
+    },
+    {
       "id": "6083215c-915a-49e8-a23d-00a5b088d610",
       "author": "Diogenes Laërtius",
       "work": "Lives of Eminent Philosophers, Book VII",
@@ -410,14 +440,6 @@
       "text_type": "primary"
     },
     {
-      "id": "6c741f68-4cff-4810-9fe8-15e1d729026c",
-      "author": "Diogenes Laërtius",
-      "work": "Lives of Eminent Philosophers, Book VII",
-      "locator": "7.123–126",
-      "translator": "R.D. Hicks",
-      "text_type": "primary"
-    },
-    {
       "id": "7274d04f-a660-42e9-af40-583c9c298cf5",
       "author": "Cicero",
       "work": "De Finibus",
@@ -452,6 +474,8 @@
     "631240be-7183-4ea7-8699-71521455d156": "One must endure all things in defence of that which is honourable; but this would not be necessary if there existed any other good besides that which is honourable. ... whether, at the call of duty, you would be willing to die for your country, and buy the safety of all your fellow-citizens at the price of your own ... If you would do this, there is no other good in your eyes.",
     "b7638063-3a3c-40cc-b242-c10292e7c5cc": "And wisdom they define as the knowledge of things good and evil and of what is neither good nor evil; ... Good in general is that from which some advantage comes, and more particularly what is either identical with or not distinct from benefit. ... Another particular definition of good which they give is “the natural perfection of a rational being qua rational.”",
     "afd6aea1-693c-4f84-a42e-08d5eceeb226": "So with evils: either they are vices, folly, cowardice, injustice, and the like; or things which partake of vice, including vicious acts and wicked persons as well as their accompaniments, despair, moroseness, and the like.",
+    "3741e2fc-24fa-4800-9682-aac2f5c7a316": "Health and strength, and beauty and wealth--these, and the like of these, we call profitable? MENO: True. SOCRATES: And yet these things may also sometimes do us harm: would you not think so? MENO: Yes. SOCRATES: And what is the guiding principle which makes them profitable or the reverse? Are they not profitable when they are rightly used, and hurtful when they are not rightly used? MENO: Certainly. And such of these as are not knowledge, but of another sort, are sometimes profitable and sometimes hurtful; as, for example, courage wanting prudence, which is only a sort of confidence? When a man has no sense he is harmed by courage, but when he has sense he is profited? And in general, all that the soul attempts or endures, when under the guidance of wisdom, ends in happiness; but when she is under the guidance of folly, in the opposite?",
+    "6c741f68-4cff-4810-9fe8-15e1d729026c": "They hold that the virtues involve one another, and that the possessor of one is the possessor of all, inasmuch as they have common principles, as Chrysippus says in the first book of his work On Virtues",
     "6083215c-915a-49e8-a23d-00a5b088d610": "For if magnanimity by itself alone can raise us far above everything, and if magnanimity is but a part of virtue, then too virtue as a whole will be sufficient in itself for well-being ... Panaetius, however, and Posidonius deny that virtue is self-sufficing: on the contrary, health is necessary, and some means of living and strength.",
     "6f71f289-0850-4764-88bf-3abe071537d3": "Man has body; so also have trees. Man has the power to act and to move at will; so have beasts and worms. ... What then is peculiar to man? Reason. When this is right and has reached perfection, man’s felicity is complete. ... Hence that in man is alone a good which alone belongs to man. ... If a man possess all other things, such as health, riches, pedigree, a crowded reception-hall, but is confessedly bad, you will disapprove of him.",
     "2fe10b0d-bb7a-433d-aff2-48e10f669432": "Therefore, that alone is good which will make the soul better. ... A good man will do what he thinks it will be honourable for him to do, even if it involves toil; he will do it even if it involves harm to him; he will do it even if it involves peril",
@@ -464,7 +488,6 @@
     "e8f1ffef-6ed0-4440-acbe-c8b13aeace22": "For being wounded, wasting away over a fire, being afflicted with bad health,—such things are contrary to nature; but it is in accordance with nature for a man to preserve an indomitable soul amid such distresses. 39. To explain my thought briefly, the material with which a good is concerned is sometimes contrary to nature, but a good itself never is contrary, since no good is without reason, and reason is in accordance with nature. ... with regard to goods, the only point to be considered is that they are in agreement with nature; and this is equal in the case of all goods.",
     "6998985d-9aa1-49d3-9384-b286b98e28b7": "and the welfare of one’s country. Others are of the second order, moulded in an unhappy material, such as the endurance of suffering, and self-control during severe illness. We shall pray outright for the goods of the first class; for the second class we shall pray only if the need shall arise.",
     "07ea3394-72b5-4a59-9444-0fb113ed9579": "For if a man be possessed of virtue, he is at once able to discover and to put into practice what he ought to do. Now such rules of conduct comprise rules for choosing, enduring, staying, and distributing; so that if a man does some things by intelligent choice, some things with fortitude, some things by way of just distribution, and some steadily, he is at once wise, courageous, just, and temperate. ... It is a tenet of theirs that between virtue and vice there is nothing intermediate, whereas according to the Peripatetics there is, namely, the state of moral improvement. For, say the Stoics, just as a stick must be either straight or crooked, so a man must be either just or unjust. Nor again are there degrees of justice and injustice ... Moreover, they hold that it is in itself sufficient to ensure well-being: thus Zeno, and Chrysippus in the first book of his treatise On Virtues , and Hecato in the second book of his treatise On Goods",
-    "6c741f68-4cff-4810-9fe8-15e1d729026c": "They hold that the virtues involve one another, and that the possessor of one is the possessor of all, inasmuch as they have common principles, as Chrysippus says in the first book of his work On Virtues",
     "7274d04f-a660-42e9-af40-583c9c298cf5": "used to ridicule the Stoics for their language on this topic: for what was he used to say? “You deny that riches are a good, but call them something to be preferred. What good do you do by that? do you diminish avarice?” ... Therefore, he insisted upon it, that more consequence was attributed to riches by Zeno, who placed them among things preferred, than by Aristotle, who admitted that they were a good.",
     "34e081a1-dfaf-4d8c-ad09-6a495e12538a": "What will Zeno say? He says that all these ideas are monstrous, and that it is totally impossible for any one to live on these principles; but that there is some extravagant, some immense difference between what is honourable and what is base; that between other things, indeed, there is no difference at all.",
     "cc3a16f8-0dcc-466f-86cf-668d518df3e2": "For as it is a sin to betray one’s country, to injure one’s parents, to plunder temples, which are all sins of commission; so it is likewise a sin to be afraid, to grieve, to be under the dominion of lust, even if no overt act follows these feelings."

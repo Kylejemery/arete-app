@@ -2,19 +2,19 @@
   "course": "phil-705",
   "session_id": 1,
   "title": "What is Logic? The Stoic Answer",
-  "generated_at": "2026-12-11T21:06:14.739Z",
+  "generated_at": "2026-12-19T17:17:50.516Z",
   "model": "claude",
   "models_used": [
     "claude"
   ],
   "effort": null,
   "method": "Written in a Claude thread from rag_corpus searches, no API run. Every quotation was checked against the stored passage by SQL.",
-  "sql_checked_at": "2026-12-11: 70 quotations and 24 cited passages checked against rag_corpus, 0 failed",
+  "sql_checked_at": "2026-12-11: 70 quotations and 24 cited passages checked against rag_corpus, 0 failed; 2026-12-19: 3 added quotations checked against rag_corpus and every cited passage confirmed present and not deprecated, 0 failed",
   "status": "accepted",
   "problems": [],
   "stats": {
     "briefingWords": 498,
-    "sessionWords": 3627,
+    "sessionWords": 4139,
     "parts": 4,
     "distinctCites": 24
   },
@@ -191,6 +191,12 @@
           ]
         },
         {
+          "text": "Put the pieces of the last three paragraphs in order and the startling claim becomes an argument. The reconstruction is the course's own, built from Diogenes's sentences. First, every belief a person holds and every act a person does passes through assent: nothing is believed or done until the mind has said yes to some impression. Second, the Stoics count as a virtue a settled condition of the mind that reliably gets its own province right, and Session 18 gives their definitions. Third, the dispositions Diogenes lists are settled conditions of the mind that get assent right: when to give it, when to hold it back, when not to be argued out of it. It follows that they are virtues in the same sense as courage or justice, and that someone who lacks them has a defect of character and not only a gap in training. The step most worth testing is the second. Aristotle could accept the first and the third and still call logic a tool, because a tool can be used well by a bad person. The Stoic reply is that these dispositions cannot be used badly, since using them is nothing other than assenting as one should.",
+          "cites": [
+            "a8d4fb15-aace-473a-b02c-ed1f8385a33e"
+          ]
+        },
+        {
           "text": "Epictetus, who taught mostly young men preparing for public careers, makes the same point in a chapter on sophistical and hypothetical arguments. The handling of such arguments, he says, \"relates to the duties of life, though the many do not know this truth.\" He then states the aim of reasoning in three verbs: \"To establish true propositions, to remove the false, to withhold assent from those which are not plain.\" And he explains why the aim alone is not enough with a picture from the marketplace. A money changer who has learned the rule to accept good coins and reject bad ones has learned nothing useful until he has the skill to tell them apart. What he needs is \"the faculty which proves and distinguishes the genuine and the spurious drachmae.\" Logic is that faculty for propositions.",
           "cites": [
             "4d171351-f505-4e5d-b1ff-785ba53c4629"
@@ -244,6 +250,20 @@
           "cites": [
             "0b6776b9-c742-4ecc-a45e-1bba4a506890",
             "37d4a320-2b3c-4220-9c7f-ea2a3bbf0ac2"
+          ]
+        },
+        {
+          "text": "Seneca does not stop to solve these puzzles, but a student of logic should, because the solutions show what the Stoic subject was built to do. Take the mouse. The first premise is about a word: the sound mouse is one syllable long. The second is about an animal. Nothing links them except the look of the sentence, and Seneca's own division of dialectic names the gap, since it separates \"things which are said, and the words in which they are said.\" An argument needs a subject that stays the same from premise to premise, and here the subject has changed from the word to the thing while the spelling stayed put. Seneca even supplies a twin that runs the trick backwards: \"Now a syllable does not eat cheese. Therefore a mouse does not eat cheese.\" Two arguments with the same first premise and opposite conclusions cannot both be good, which tells you that the fault lies in how that premise is being used.",
+          "cites": [
+            "0b6776b9-c742-4ecc-a45e-1bba4a506890",
+            "0972bf43-62a4-43fa-b507-942c36e2f69a"
+          ]
+        },
+        {
+          "text": "The Horned argument fails in a different place, and the difference is instructive. Its words do not shift. Its first premise is false as a general claim. What you have not lost, you have, is true of the things you once had and still have. It says nothing true about things you never had at all. Apply it to horns and you have applied a rule outside the cases where it holds. So one puzzle hides a change of subject, and the other hides a false premise behind a familiar saying. Diogenes's list of what dialectic gives the wise man fits both cases: the power \"to discriminate what is merely plausible and what is ambiguously expressed.\" The mouse is ambiguously expressed. The horns are merely plausible. These diagnoses are the course's own, since Seneca gives none, but the two headings under which they fall are the school's.",
+          "cites": [
+            "37d4a320-2b3c-4220-9c7f-ea2a3bbf0ac2",
+            "a8d4fb15-aace-473a-b02c-ed1f8385a33e"
           ]
         },
         {
@@ -486,7 +506,7 @@
     "9cd234b8-a6ac-43ad-9f6b-620d1ab02c06": "the premises undergo variations, and give occasion to the foolish to be confounded, if they do not see what conclusions (consequences) are.",
     "8ef20876-6556-4d7d-bb00-37967a5545c2": "I suppose, I said, that I have burnt the Capitol. Slave, he replied, was the thing omitted here the Capitol? But for a man to use the appearances presented to him rashly and foolishly and carelessly, and not to understand argument, nor demonstration, nor sophism,",
     "26fd6cad-02bc-4286-87b2-56f750ca2e87": "For we have no need of Chrysippus for his own sake, but in order that we may understand nature.",
-    "0b6776b9-c742-4ecc-a45e-1bba4a506890": "“ ‘Mouse’ is a syllable. Now a mouse eats cheese; therefore, a syllable eats cheese.” Philosophy offers counsel. It is no occasion for jest; you are retained as counsel for unhappy mankind.",
+    "0b6776b9-c742-4ecc-a45e-1bba4a506890": "“ ‘Mouse’ is a syllable. Now a mouse eats cheese; therefore, a syllable eats cheese.” Philosophy offers counsel. It is no occasion for jest; you are retained as counsel for unhappy mankind. Now a syllable does not eat cheese. Therefore a mouse does not eat cheese.",
     "cf956cc3-8cd0-49f1-bbc9-bb97617c55e7": "It is things that lead us astray: it is between things that you must discriminate. How closely flattery resembles friendship! Vices creep into our hearts under the name of virtues, rashness lurks beneath the appellation of bravery, Not to know them does no harm, and mastering them does no good.",
     "07dd0d41-6c1c-40d6-bcbd-5d280450b8d1": "I am not trying to discourage you, excellent Lucilius, from reading on this subject, provided only that you promptly relate to conduct all that you have read.",
     "dd48163f-3cc3-45b9-b853-542f0e7d1983": "So renowned was he for dialectic that most people thought, if the gods took to dialectic, they would adopt no other system than that of Chrysippus. He had abundance of matter, but in style he was not successful. In industry he surpassed every one, as the list of his writings shows; for there are more than 705 of them.",

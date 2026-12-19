@@ -2,21 +2,21 @@
   "course": "phil-705",
   "session_id": 7,
   "title": "Impulse and Action: Hormē",
-  "generated_at": "2026-12-11T21:35:28.437Z",
+  "generated_at": "2026-12-19T17:17:50.807Z",
   "model": "claude",
   "models_used": [
     "claude"
   ],
   "effort": null,
   "method": "Written in a Claude thread from rag_corpus searches, no API run. Every quotation was checked against the stored passage by SQL.",
-  "sql_checked_at": "2026-12-11: 55 quotations and 20 cited passages checked against rag_corpus, 0 failed",
+  "sql_checked_at": "2026-12-11: 55 quotations and 20 cited passages checked against rag_corpus, 0 failed; 2026-12-19: 6 added quotations checked against rag_corpus and every cited passage confirmed present and not deprecated, 0 failed",
   "status": "accepted",
   "problems": [],
   "stats": {
     "briefingWords": 403,
-    "sessionWords": 2767,
+    "sessionWords": 3169,
     "parts": 4,
-    "distinctCites": 20
+    "distinctCites": 21
   },
   "usage": {},
   "cost_usd": 0,
@@ -127,6 +127,12 @@
           ]
         },
         {
+          "text": "Chrysippus's reasoning deserves to be set out, because it is an argument by elimination of the kind this course will later meet as a formal pattern. There are three ways nature could have made an animal stand toward itself: hostile, indifferent, or attached. Diogenes preserves the rejection of the first two in a single clause: \"for it was not likely that nature should estrange the living thing from itself or that she should leave the creature she has made without either estrangement from or affection for its own constitution.\" A creature set against itself would not survive its first day, and a creature with no leaning either way would have no reason to eat or to flee. Two of the three options fall, and the text draws the conclusion in the language of necessity: \"We are forced then to conclude that nature in constituting the animal made it near and dear to itself.\" Notice what the argument rests on. It is not an observation of infants. It is a claim that the three options are all there are, together with a judgment about what a well-ordered nature would do. An opponent can attack either support.",
+          "cites": [
+            "cb38aee8-3775-4638-96e0-1881d8d23f42"
+          ]
+        },
+        {
           "text": "Cicero's Stoic speaker Cato in De Finibus gives the same account and adds a proof. As soon as an animal is born, \"he is instinctively induced and excited to preserve himself and his existing condition, and to feel attachment to those things which have a tendency to preserve that condition.\" How do we know? \"Because, before either pleasure or pain has affected it, even while it is very little, it seeks what is salutary, and shuns the contrary.\" The newborn moves toward what helps it before it has any experience of what feels good.",
           "cites": [
             "951ea011-b5d9-4989-9d6f-147029f59b62"
@@ -178,6 +184,13 @@
         {
           "text": "If impulse shaped by reason is the natural life of a human being, then impulse that escapes reason is a disorder. That is exactly how Zeno defined passion. \"Passion, or emotion, is defined by Zeno as an irrational and unnatural movement in the soul, or again as impulse in excess.\" The source of the excess is a mistake in judgment: \"from falsehood there results perversion, which extends to the mind; and from this perversion arise many passions or emotions, which are causes of instability.\"",
           "cites": [
+            "9efd52c6-a4d0-405e-b36e-87d511212c4a"
+          ]
+        },
+        {
+          "text": "What does excess mean here? It is tempting to hear too strong, as though a passion were an ordinary impulse turned up loud. Seneca's account in the first book of his treatise on anger points somewhere else. \"There are certain things whose beginnings lie in our own power, but which, when developed, drag us along by their own force and leave us no retreat.\" His picture is a fall: \"Those who have flung themselves over a precipice have no control over their movements, nor can they stop or slacken their pace when once started.\" A person walking can stop at will, and a person falling cannot, though both are moving. An excessive impulse is one that has passed out of reach of the reason that started it, so that a change of mind no longer changes anything. Seneca also explains why no inner referee can step in: \"The mind does not stand apart and view its passions from without,\" because the mind \"is itself changed into a passion.\" This is the single ruling part of Session 4 at work. There is no second, calm self standing behind the angry one. That is why the Stoics put all their effort into the moment of assent, before the edge.",
+          "cites": [
+            "7736902e-9e81-409b-b774-10697a1c034f",
             "9efd52c6-a4d0-405e-b36e-87d511212c4a"
           ]
         },
@@ -402,6 +415,14 @@
       "text_type": "primary"
     },
     {
+      "id": "7736902e-9e81-409b-b774-10697a1c034f",
+      "author": "Seneca",
+      "work": "On Anger",
+      "locator": "1.7–1.8",
+      "translator": "Aubrey Stewart",
+      "text_type": "primary"
+    },
+    {
       "id": "b5719c02-ab31-4275-944b-d8597e5b6c1b",
       "author": "Diogenes Laërtius",
       "work": "Lives of Eminent Philosophers, Book VII",
@@ -436,7 +457,7 @@
   ],
   "passages": {
     "9e4f3e59-98b0-4d84-bed8-deb5a504d1e0": "18. Every living thing possessed of reason is inactive if it is not first stirred by some external impression; then the impulse comes, and finally assent confirms the impulse. Now what assent is, I shall explain. Suppose that I ought to take a walk: I do walk, but only after uttering the command to myself and approving this opinion of mine. Or suppose that I ought to seat myself; I do seat myself, but only after the same process.",
-    "cb38aee8-3775-4638-96e0-1881d8d23f42": "An animal’s first impulse, say the Stoics, is to self-preservation, because nature from the outset endears it to itself, as Chrysippus affirms in the first book of his work On Ends : his words are, “The dearest thing to every animal is its own constitution and its consciousness thereof”; ... We are forced then to conclude that nature in constituting the animal made it near and dear to itself; for so it comes to repel all that is injurious and give free access to all that is serviceable or akin to it. ... For pleasure, if it is really felt, they declare to be a by-product, which never comes until nature by itself has sought and found the means suitable to the animal’s existence or constitution; it is an aftermath comparable to the condition of animals thriving and plants in full bloom. And nature, they say, made no difference originally between plants and animals, for she regulates the life of plants too, in their case without impulse and sensation, ... But when in the case of animals impulse has been superadded, whereby they are enabled to go in quest of their proper aliment, for them, say the Stoics, Nature’s rule is to follow the direction of impulse. But when reason by way of a more perfect leadership has been bestowed on the beings we call rational, for them life according to reason rightly becomes the natural life. For reason supervenes to shape impulse scientifically.",
+    "cb38aee8-3775-4638-96e0-1881d8d23f42": "An animal’s first impulse, say the Stoics, is to self-preservation, because nature from the outset endears it to itself, as Chrysippus affirms in the first book of his work On Ends : his words are, “The dearest thing to every animal is its own constitution and its consciousness thereof”; ... We are forced then to conclude that nature in constituting the animal made it near and dear to itself; for so it comes to repel all that is injurious and give free access to all that is serviceable or akin to it. ... For pleasure, if it is really felt, they declare to be a by-product, which never comes until nature by itself has sought and found the means suitable to the animal’s existence or constitution; it is an aftermath comparable to the condition of animals thriving and plants in full bloom. And nature, they say, made no difference originally between plants and animals, for she regulates the life of plants too, in their case without impulse and sensation, ... But when in the case of animals impulse has been superadded, whereby they are enabled to go in quest of their proper aliment, for them, say the Stoics, Nature’s rule is to follow the direction of impulse. But when reason by way of a more perfect leadership has been bestowed on the beings we call rational, for them life according to reason rightly becomes the natural life. For reason supervenes to shape impulse scientifically. for it was not likely that nature should estrange the living thing from itself or that she should leave the creature she has made without either estrangement from or affection for its own constitution. We are forced then to conclude that nature in constituting the animal made it near and dear to itself;",
     "9efd52c6-a4d0-405e-b36e-87d511212c4a": "For of the acts done at the prompting of impulse some, they observe, are fit and meet, others the reverse, while there is a third class which is neither the one nor the other. Befitting acts are all those which reason prevails with us to do; ... Acts which fall under neither of the foregoing classes are those which reason neither urges us to do nor forbids, such as picking up a twig, holding a style or a scraper, and the like. ... Now from falsehood there results perversion, which extends to the mind; and from this perversion arise many passions or emotions, which are causes of instability. Passion, or emotion, is defined by Zeno as an irrational and unnatural movement in the soul, or again as impulse in excess.",
     "3d0cf524-709c-4c8f-92fa-2d93b6ab032c": "Wherefore, as it is evident that we are by nature averse to pain; so also it is clear that we are impelled by nature herself to love those whose existence we have caused. And from this it arises that there is such a recommendation by nature of one man to another, that one man ought never to appear unfriendly to another, for the simple reason that he is a man. ... And therefore we are by nature adapted for companionship, for taking counsel together, for forming states. But they think that this world is regulated by the wisdom of the gods, and that it is, as it were, a common city and state of men and gods, and that every individual of us is a part of the world. From which that appears to follow by nature, that we should prefer the general advantage to our own.",
     "b3e0a8c3-c364-4cda-afc8-7a3b4606e610": "now, no impulse can take place without the consent of the mind:",
@@ -451,6 +472,7 @@
     "42890c6e-e9ea-4c01-89ce-7aef736f43a0": "17. First of all, the living being is adapted to itself, for there must be a pattern to which all other things may be referred. I seek pleasure; for whom? For myself. I am therefore looking out for myself. I shrink from pain; on behalf of whom? Myself. ... Why should the hen show no fear of the peacock or the goose, and yet run from the hawk, which is a so much smaller animal not even familiar to the hen?",
     "47f820e7-9e0b-4234-bd29-bb329f9bd718": "Everyone of us understands that there is something which stirs his impulses, but he does not know what it is. He knows that he has a sense of striving, although he does not know what it is or its source.",
     "247fdd57-48c2-4b0a-b638-fadbc1406272": "Impulses towards useful objects, and revulsion from the opposite, are according to nature; without any reflection to prompt the idea, and without any advice, whatever Nature has prescribed, is done.",
+    "7736902e-9e81-409b-b774-10697a1c034f": "There are certain things whose beginnings lie in our own power, but which, when developed, drag us along by their own force and leave us no retreat. Those who have flung themselves over a precipice have no control over their movements, nor can they stop or slacken their pace when once started, for their own headlong and irremediable rashness has left no room for either reflexion or remorse, and they cannot help going to lengths which they might have avoided. The mind does not stand apart and view its passions from without, so as not to permit them to advance further than they ought, but it is itself changed into a passion,",
     "b5719c02-ab31-4275-944b-d8597e5b6c1b": "Passion, or emotion, is defined by Zeno as an irrational and unnatural movement in the soul, or again as impulse in excess. The main, or most universal, emotions, ... constitute four great classes, grief, fear, desire or craving, pleasure. SECTION 111. . They hold the emotions to be judgements, as is stated by Chrysippus in his treatise On the Passions : avarice being a supposition that money is a good, while the case is similar with drunkenness and profligacy and all the other emotions. And grief or pain they hold to be an irrational mental contraction. ... Fear is an expectation of evil. ... Desire or craving is irrational appetency, ... anger a craving or desire to punish one who is thought to have done you an undeserved injury.",
     "1b7ddd6e-64ad-4c19-8393-bf150a7545e7": "Pleasure is an irrational elation at the accruing of what seems to be choiceworthy; ... SECTION 116. . Also they say that there are three emotional states which are good, namely, joy, caution, and wishing. Joy, the counterpart of pleasure, is rational elation; caution, the counterpart of fear, rational avoidance; for though the wise man will never feel fear, he will yet use caution. And they make wishing the counterpart of desire (or craving), inasmuch as it is rational appetency.",
     "4dbe152d-46f5-47bd-b792-99a2a3f2bb9a": "the first duty (for that is how I translate the word καθῆκον) is, for a man to preserve himself in his natural condition; next to that, to maintain those things which are in accordance with nature, and reject what is opposite to it; and when this principle of selection and rejection has been discovered, then follows selection in accordance with duty; ... For the first attraction of man is to those things which are according to nature. But as soon as he has received that intelligence, or perhaps I should say, notion, which they call ἔννοια, and has seen the order and, if I may so say, the harmony in which things are to be done, he then estimates it at a higher value than all the things which he loved at first;",
